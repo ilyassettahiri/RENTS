@@ -47,7 +47,8 @@ class CollectionController extends JsonApiController
     {
         $user = Auth::user();
         $collections = Collection::where('user_id', $user->id)
-        ->withCount('listing') // Count related listings
+        ->withCount('listing')
+        ->orderBy('created_at', 'desc')
         ->get();
 
 

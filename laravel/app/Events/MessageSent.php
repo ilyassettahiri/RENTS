@@ -36,9 +36,6 @@ class MessageSent implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-
-
-
         return new PrivateChannel('chat.' . $this->message->conversation_id);
     }
 
@@ -49,32 +46,8 @@ class MessageSent implements ShouldBroadcast
      */
     public function broadcastAs()
     {
-
-
         return 'message.sent';
     }
-
-
-    public function sendMessage(Request $request)
-    {
-
-
-        $message = Message::create([
-            'body' => $request->input('body'),
-            'sender_id' => auth()->id(),
-            'receiver_id' => $request->input('receiver_id'),
-            'conversation_id' => $request->input('conversation_id'),
-        ]);
-
-
-
-        broadcast(new MessageSent($message))->toOthers();
-
-
-
-        return response()->json(['message' => $message], 201);
-    }
-
 
 
 

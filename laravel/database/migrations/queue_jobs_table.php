@@ -15,10 +15,11 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('queue')->index();
             $table->longText('payload');
-            $table->unsignedTinyInteger('attempts');
-            $table->timestamp('reserved_at')->nullable();
-            $table->timestamp('available_at');
-            $table->timestamp('created_at');
+            $table->unsignedTinyInteger('attempts')->default(0);
+            $table->unsignedBigInteger('reserved_at')->nullable(); // Use unsignedBigInteger for UNIX timestamps
+            $table->unsignedBigInteger('available_at'); // Use unsignedBigInteger for UNIX timestamps
+            $table->unsignedBigInteger('created_at'); // Use unsignedBigInteger for UNIX timestamps
+
         });
     }
 

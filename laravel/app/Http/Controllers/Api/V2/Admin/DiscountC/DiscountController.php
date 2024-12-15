@@ -122,7 +122,7 @@ class DiscountController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $discounts = Discount::where('user_id', $user->id)->get();
+        $discounts = Discount::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
 
         return response()->json([

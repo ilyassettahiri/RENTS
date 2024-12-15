@@ -35,6 +35,7 @@ class UpcomingController extends JsonApiController
         $user = Auth::user();
         $reservations = Reservation::where('user_id', $user->id)
                            ->where('status', 'pending')
+                           ->orderBy('created_at', 'desc')
                            ->get();
 
         // Ensure JSON:API compliance

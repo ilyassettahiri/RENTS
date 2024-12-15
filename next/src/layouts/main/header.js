@@ -128,7 +128,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white'}
         <Link component={RouterLink} href="/" aria-label="go to homepage">
           <Box
             sx={{
-              width: 90,
+              width: 100,
               lineHeight: 0,
               cursor: 'pointer',
               display: 'inline-flex',
@@ -203,7 +203,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white'}
                     variant="text"
                     rel="noopener"
                     target="_blank"
-                    href="https://accounts.rents.ma"
+                    href="https://accounts.rents.ma/dashboard"
                     sx={{ px: 2 }}
                   >
                     {t('createListing')}

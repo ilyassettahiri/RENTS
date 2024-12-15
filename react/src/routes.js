@@ -547,12 +547,12 @@ const routes = [
       //   route: "/finance/payment-settings",
       //   component: <Paymentsettings />,
       // },
-      {
-        name: "Invoices",
-        key: "invoices",
-        route: "/finance/invoices",
-        component: <ListInvoice />,
-      },
+      // {
+      //   name: "Invoices",
+      //   key: "invoices",
+      //   route: "/finance/invoices",
+      //   component: <ListInvoice />,
+      // },
       
     ],
   },

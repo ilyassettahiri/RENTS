@@ -13,7 +13,10 @@ use Illuminate\Support\Facades\Log;
 
 class NotificationSent implements ShouldBroadcast
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+
+
+    use InteractsWithSockets, SerializesModels;
 
     public $userId;
     public $message;
@@ -28,8 +31,6 @@ class NotificationSent implements ShouldBroadcast
     {
         $this->userId = $userId;
         $this->message = $message;
-
-
     }
 
     /**
@@ -39,11 +40,7 @@ class NotificationSent implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        $channelName = 'notifications.' . $this->userId;
-
-
-
-        return new PrivateChannel($channelName);
+        return new PrivateChannel('notifications.' . $this->userId);
     }
 
     /**
@@ -53,11 +50,7 @@ class NotificationSent implements ShouldBroadcast
      */
     public function broadcastWith()
     {
-
-
-        return [
-            'message' => $this->message,
-        ];
+        return ['message' => $this->message];
     }
 
     /**
@@ -69,4 +62,6 @@ class NotificationSent implements ShouldBroadcast
     {
         return 'notification.sent';
     }
+
+
 }

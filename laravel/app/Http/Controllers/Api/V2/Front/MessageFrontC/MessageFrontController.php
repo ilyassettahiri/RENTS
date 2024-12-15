@@ -18,6 +18,9 @@ use App\Events\MessageSent;
 
 use App\Events\NotificationSent;
 
+use App\Jobs\BroadcastMessageJob;
+use App\Jobs\BroadcastNotificationJob;
+
 
 use App\Models\Conversation;
 use App\Models\Message;
@@ -406,14 +409,15 @@ class MessageFrontController extends JsonApiController
         // Save the message
         $message->save();
 
-        broadcast(new MessageSent($message))->toOthers();
+        BroadcastMessageJob::dispatch($message);
 
-        broadcast(new NotificationSent($userId, [
+
+        BroadcastNotificationJob::dispatch($userId, [
             'title' => 'New Message',
             'body' => $message->body,
             'sender' => $authUser->name,
             'conversation_id' => $conversationId,
-        ]))->toOthers();
+        ]);
 
 
 

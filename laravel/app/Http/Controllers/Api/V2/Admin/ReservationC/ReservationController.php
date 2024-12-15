@@ -34,7 +34,7 @@ class ReservationController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $reservations = Reservation::where('user_id', $user->id)->get();
+        $reservations = Reservation::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
         // Ensure JSON:API compliance
         return response()->json([

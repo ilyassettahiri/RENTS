@@ -66,7 +66,7 @@ export default function NavMobile({ data }) {
             <Link component={RouterLink} href="/" aria-label="go to homepage">
               <Box
                 sx={{
-                  width: 80,
+                  width: 90,
                   lineHeight: 0,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -118,7 +118,7 @@ export default function NavMobile({ data }) {
                 variant="contained"
                 rel="noopener"
                 target="_blank"
-                href="https://accounts.rents.ma"
+                href="https://accounts.rents.ma/dashboard"
               >
                 {t('createListing')}
               </Button>

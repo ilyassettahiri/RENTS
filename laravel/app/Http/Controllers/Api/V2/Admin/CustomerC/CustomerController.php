@@ -33,7 +33,7 @@ class CustomerController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $customers = Customer::where('user_id', $user->id)->get();
+        $customers = Customer::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
         // Ensure JSON:API compliance
         return response()->json([

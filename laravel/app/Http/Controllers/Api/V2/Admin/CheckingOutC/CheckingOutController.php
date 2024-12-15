@@ -34,7 +34,8 @@ class CheckingOutController extends JsonApiController
     {
         $user = Auth::user();
         $reservations = Reservation::where('user_id', $user->id)
-                           ->where('status', 'active')
+                           ->where('status', 'checking out')
+                           ->orderBy('created_at', 'desc')
                            ->get();
 
         // Ensure JSON:API compliance

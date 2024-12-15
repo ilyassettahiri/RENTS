@@ -35,7 +35,10 @@ class CompletedController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $listings = Listing::where('user_id', $user->id)->where('status', 'completed')->get();
+        $listings = Listing::where('user_id', $user->id)
+        ->where('status', 'completed')
+        ->orderBy('created_at', 'desc')
+        ->get();
 
         // Ensure JSON:API compliance
         return response()->json([

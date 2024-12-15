@@ -11,6 +11,8 @@ use Illuminate\Queue\SerializesModels;
 
 class ReservationPlaced implements ShouldBroadcast
 {
+
+
     use InteractsWithSockets, SerializesModels;
 
     public $reservation;
@@ -32,7 +34,6 @@ class ReservationPlaced implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        // Notify the specific seller related to the reservation
         return new PrivateChannel('reservations.' . $this->reservation->user_id);
     }
 
@@ -45,4 +46,5 @@ class ReservationPlaced implements ShouldBroadcast
     {
         return 'reservation.placed';
     }
+
 }

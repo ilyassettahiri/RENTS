@@ -7,26 +7,33 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use App\Events\MessageSent;
+use App\Models\Message;
 
-class TestJob implements ShouldQueue
+class BroadcastMessageJob implements ShouldQueue
 {
+
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public $message;
 
     /**
      * Create a new job instance.
+     *
+     * @param Message $message
      */
-    public function __construct()
+    public function __construct(Message $message)
     {
-        //
+        $this->message = $message;
     }
 
     /**
      * Execute the job.
+     *
+     * @return void
      */
-    public function handle(): void
+    public function handle()
     {
-        \Log::info('TestJob has been executed.');
-
-
+        broadcast(new MessageSent($this->message))->toOthers();
     }
 }

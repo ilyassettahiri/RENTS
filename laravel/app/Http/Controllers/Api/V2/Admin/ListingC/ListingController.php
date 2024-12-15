@@ -197,7 +197,7 @@ class ListingController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $listings = Listing::where('user_id', $user->id)->get();
+        $listings = Listing::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
         $getJobOrServiceType = function ($listing) {
             if ($listing->category === 'jobs') {

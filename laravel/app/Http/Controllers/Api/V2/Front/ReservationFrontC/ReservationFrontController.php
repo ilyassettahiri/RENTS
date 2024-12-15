@@ -96,6 +96,7 @@ use App\Models\Mechanicaltool  ;
 use App\Models\Powertool  ;
 use App\Models\Pressurewasher  ;
 
+use App\Jobs\BroadcastReservationJob;
 
 
 use App\Models\Service  ;
@@ -2922,7 +2923,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3009,7 +3010,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -3094,7 +3095,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3183,7 +3184,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -3270,7 +3271,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3358,7 +3359,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3447,7 +3448,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3535,7 +3536,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3624,7 +3625,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3711,7 +3712,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3800,7 +3801,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3885,7 +3886,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -3974,7 +3975,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4064,7 +4065,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4151,7 +4152,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4241,7 +4242,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4330,7 +4331,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4417,7 +4418,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4505,7 +4506,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4594,7 +4595,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4683,7 +4684,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4770,7 +4771,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4858,7 +4859,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -4946,7 +4947,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5034,7 +5035,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5122,7 +5123,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5209,7 +5210,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5296,7 +5297,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5385,7 +5386,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5471,7 +5472,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5559,7 +5560,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -5645,7 +5646,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -5731,7 +5732,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5819,7 +5820,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -5907,7 +5908,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -5992,7 +5993,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6079,7 +6080,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6166,7 +6167,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6253,7 +6254,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6341,7 +6342,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6427,7 +6428,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6513,7 +6514,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6599,7 +6600,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6684,7 +6685,7 @@ class ReservationFrontController extends JsonApiController
 
                         ]);
 
-                        broadcast(new ReservationPlaced($reservation))->toOthers();
+                        BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6772,7 +6773,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                            broadcast(new ReservationPlaced($reservation))->toOthers();
+                            BroadcastReservationJob::dispatch($reservation);
 
 
                             return response()->json([
@@ -6860,7 +6861,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -6946,7 +6947,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7031,7 +7032,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7116,7 +7117,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7201,7 +7202,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7289,7 +7290,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7375,7 +7376,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7461,7 +7462,7 @@ class ReservationFrontController extends JsonApiController
 
                 ]);
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
@@ -7549,7 +7550,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
                 return response()->json([
@@ -7636,7 +7637,7 @@ class ReservationFrontController extends JsonApiController
                 ]);
 
 
-                broadcast(new ReservationPlaced($reservation))->toOthers();
+                BroadcastReservationJob::dispatch($reservation);
 
 
 
