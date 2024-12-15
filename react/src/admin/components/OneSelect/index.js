@@ -3,8 +3,13 @@ import PropTypes from 'prop-types';
 import { Radio, RadioGroup, FormControlLabel, Box } from '@mui/material';
 import SoftTypography from "components/SoftTypography";
 
-const OneSelect = ({ name, options, onChange }) => {
+const OneSelect = ({ name, options,value, onChange }) => {
   const [selectedOption, setSelectedOption] = useState('');
+
+
+  useEffect(() => {
+    setSelectedOption(value); // Update state when value prop changes
+  }, [value]);
 
   const handleOptionChange = (optionValue) => {
     setSelectedOption((prev) => (prev === optionValue ? '' : optionValue));
@@ -66,6 +71,7 @@ OneSelect.propTypes = {
       label: PropTypes.string.isRequired,
     })
   ).isRequired,
+  value: PropTypes.string,
   onChange: PropTypes.func.isRequired,
 };
 

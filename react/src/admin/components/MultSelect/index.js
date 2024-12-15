@@ -3,8 +3,28 @@ import PropTypes from 'prop-types';
 import { Checkbox, FormControlLabel, Box } from '@mui/material';
 import SoftTypography from "components/SoftTypography";
 
-const MultSelect = ({ name, options, onChange }) => {
+const MultSelect = ({ name, options, value, onChange }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
+
+
+
+  // Ensure the value is always in the correct format
+  useEffect(() => {
+    if (Array.isArray(value)) {
+      
+      setSelectedOptions(value);
+    } else if (typeof value === 'string') {
+      const processedValue = value.split(',').map((item) => item.trim());
+      
+      setSelectedOptions(processedValue);
+    } else {
+      
+      setSelectedOptions([]);
+    }
+  }, [value]);
+
+
+
 
   const updateSelectedOptions = (optionValue) => {
     setSelectedOptions((prev) => {
@@ -79,6 +99,8 @@ MultSelect.propTypes = {
       label: PropTypes.string.isRequired,
     })
   ).isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.array]), // Allow string or array
+
   onChange: PropTypes.func.isRequired,
 };
 

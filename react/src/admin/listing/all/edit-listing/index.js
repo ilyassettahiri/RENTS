@@ -1532,6 +1532,7 @@ function EditListing() {
         
         const fetchedData = res.data.attributes;
         
+
         setData(fetchedData);
 
         // Common fields
@@ -1603,283 +1604,934 @@ function EditListing() {
         // Switch statement to handle category-specific data
         switch (category) {
           case 'billiard': {
-            const { billiards } = data;
+            
+            setBilliardsData({
+              tableDetails: fetchedData.billiards.tableDetails || '',
+              condition: fetchedData.billiards.condition || '',
+              ballsDesign: fetchedData.billiards.ballsDesign || [],
+              bridgeAndStick: fetchedData.billiards.bridgeAndStick || [],
+              chalk: fetchedData.billiards.chalk || [],
+              otherInformation: fetchedData.billiards.otherInformation || [],
+              moreDetails: fetchedData.billiards.moreDetails || [],
+            });
 
-            setBilliardsData(billiards);
             break;
           }
           case 'boxing': {
-            const { boxings } = data;
-            setBoxingsData(boxings);
+
+
+            setBoxingsData({
+              ringDimensions: fetchedData.boxings.ringDimensions || '',
+              padding: fetchedData.boxings.padding || '',
+              clothing: fetchedData.boxings.clothing || [],
+              brand: fetchedData.boxings.brand || '',
+              otherEquipment: fetchedData.boxings.otherEquipment || [],
+              moreDetails: fetchedData.boxings.moreDetails || [],
+            });
+
+
             break;
           }
           case 'diving': {
-            const { divings } = data;
-            setDivingsData(divings);
+
+
+            setDivingsData({
+              brandName: fetchedData.divings.brandName || '',
+              material: fetchedData.divings.material || '',
+              otherEquipment: fetchedData.divings.otherEquipment || [],
+              moreDetails: fetchedData.divings.moreDetails || [],
+            });
+
+
             break;
           }
           case 'football': {
-            const { footballs } = data;
-            setFootballsData(footballs);
+            
+
+            setFootballsData({
+              type: fetchedData.footballs.type || '',
+              equipment: fetchedData.footballs.equipment || [],
+              moreDetails: fetchedData.footballs.moreDetails || [],
+            });
+
             break;
           }
           case 'golf': {
-            const { golfs } = data;
-            setGolfsData(golfs);
+            
+            setGolfsData({
+              clothing: fetchedData.golfs.clothing || [],
+              cars: fetchedData.golfs.cars || '',
+              otherEquipment: fetchedData.golfs.otherEquipment || [],
+              moreDetails: fetchedData.golfs.moreDetails || [],
+            });
+
             break;
           }
           case 'hunting': {
-            const { huntings } = data;
-            setHuntingsData(huntings);
+            
+
+
+            setHuntingsData({
+              bowArrow: fetchedData.huntings.bowArrow || '',
+              crossbow: fetchedData.huntings.crossbow || '',
+              decoy: fetchedData.huntings.decoy || [],
+              gameCall: fetchedData.huntings.gameCall || [],
+              binoculars: fetchedData.huntings.binoculars || [],
+              clothing: fetchedData.huntings.clothing || [],
+              equipment: fetchedData.huntings.equipment || [],
+              moreDetails: fetchedData.huntings.moreDetails || [],
+            });
+
+
             break;
           }
           case 'gym': {
-            const { musculations } = data;
-            setMusculationsData(musculations);
+              setMusculationsData({
+              brand: fetchedData.musculations.brand || [],
+              arms: fetchedData.musculations.arms || [],
+              back: fetchedData.musculations.back || [],
+              shoulders: fetchedData.musculations.shoulders || [],
+              glutes: fetchedData.musculations.glutes || [],
+              legs: fetchedData.musculations.legs || [],
+              chest: fetchedData.musculations.chest || [],
+              abs: fetchedData.musculations.abs || [],
+              cardio: fetchedData.musculations.cardio || [],
+              other: fetchedData.musculations.other || [],
+              moreDetails: fetchedData.musculations.moreDetails || [],
+            });
             break;
           }
           case 'surf': {
-            const { surfs } = data;
-            setSurfsData(surfs);
+            
+
+            setSurfsData({
+              surfCategory: fetchedData.surfs.surfCategory || '',
+              surfTypes: fetchedData.surfs.surfTypes || '',
+              surfingSize: fetchedData.surfs.surfingSize || '',
+              surfWetsuits: fetchedData.surfs.surfWetsuits || [],
+              surfOther: fetchedData.surfs.surfOther || [],
+              moreDetails: fetchedData.surfs.moreDetails || [],
+            });
+
             break;
           }
           case 'tennis': {
-            const { tennis } = data;
-            setTennisData(tennis);
+            
+
+            setTennisData({
+              tennisTerrain: fetchedData.tennis.tennisTerrain || '',
+              brandName: fetchedData.tennis.brandName || '',
+              clothing: fetchedData.tennis.clothing || [],
+              moreDetails: fetchedData.tennis.moreDetails || [],
+            });
+
             break;
           }
           case 'audio': {
-            const { audios } = data;
-            setAudiosData(audios);
+            
+
+            setAudiosData({
+              audioType: fetchedData.audios.audioType || '',
+              soundQuality: fetchedData.audios.soundQuality || '',
+              connectivity: fetchedData.audios.connectivity || [],
+              maxWirelessRange: fetchedData.audios.maxWirelessRange || '',
+              batteryLife: fetchedData.audios.batteryLife || '',
+              chargingTime: fetchedData.audios.chargingTime || '',
+              condition: fetchedData.audios.condition || '',
+              compatibility: fetchedData.audios.compatibility || [],
+              moreDetails: fetchedData.audios.moreDetails || [],
+            });
+
             break;
           }
           case 'cameras': {
-            const { cameras } = data;
-            setCamerasData(cameras);
+            
+
+            setCamerasData({
+              photoSize: fetchedData.cameras.photoSize || '',
+              sensorSize: fetchedData.cameras.sensorSize || '',
+              imageStabilization: fetchedData.cameras.imageStabilization || '',
+              shutterSpeed: fetchedData.cameras.shutterSpeed || '',
+              exposureControl: fetchedData.cameras.exposureControl || '',
+              imageResolution: fetchedData.cameras.imageResolution || '',
+              condition: fetchedData.cameras.condition || '',
+              connectivity: fetchedData.cameras.connectivity || [],
+              memory: fetchedData.cameras.memory || '',
+              lens: fetchedData.cameras.lens || '',
+              moreDetails: fetchedData.cameras.moreDetails || [],
+            });
+
+
             break;
           }
           case 'chargers': {
-            const { chargers } = data;
-            setChargersData(chargers);
+            
+
+            setChargersData({
+              compatibility: fetchedData.chargers.compatibility || [],
+              numberOfPorts: fetchedData.chargers.numberOfPorts || '',
+              length: fetchedData.chargers.length || '',
+              inputVoltage: fetchedData.chargers.inputVoltage || '',
+              wattage: fetchedData.chargers.wattage || '',
+              condition: fetchedData.chargers.condition || '',
+              connectorType: fetchedData.chargers.connectorType || '',
+              amperage: fetchedData.chargers.amperage || '',
+              moreDetails: fetchedData.chargers.moreDetails || [],
+            });
+
             break;
           }
           case 'drones': {
-            const { drones } = data;
-            setDronesData(drones);
+            
+
+            setDronesData({
+              flightTime: fetchedData.drones.flightTime || '',
+              batteryLife: fetchedData.drones.batteryLife || '',
+              condition: fetchedData.drones.condition || '',
+              videoResolution: fetchedData.drones.videoResolution || '',
+              connectivity: fetchedData.drones.connectivity || [],
+              batteryCapacity: fetchedData.drones.batteryCapacity || '',
+              memory: fetchedData.drones.memory || '',
+              imageResolution: fetchedData.drones.imageResolution || '',
+              includedComponents: fetchedData.drones.includedComponents || [],
+              remoteControl: fetchedData.drones.remoteControl || '',
+              maxDistance: fetchedData.drones.maxDistance || '',
+              moreDetails: fetchedData.drones.moreDetails || [],
+            });
+
             break;
           }
           case 'gaming': {
-            const { gamings } = data;
-            setGamingsData(gamings);
+            
+            setGamingsData({
+              storage: fetchedData.gamings.storage || '',
+              connectivity: fetchedData.gamings.connectivity || [],
+              ports: fetchedData.gamings.ports || [],
+              onlineServices: fetchedData.gamings.onlineServices || '',
+              condition: fetchedData.gamings.condition || '',
+              games: fetchedData.gamings.games || [],
+              controller: fetchedData.gamings.controller || [],
+              moreDetails: fetchedData.gamings.moreDetails || [],
+            });
+
             break;
           }
           case 'laptops': {
-            const { laptops } = data;
-            setLaptopsData(laptops);
+            
+
+            setLaptopsData({
+              ram: fetchedData.laptops.ram || '',
+              graphicsCard: fetchedData.laptops.graphicsCard || '',
+              operatingSystem: fetchedData.laptops.operatingSystem || '',
+              numberPorts: fetchedData.laptops.numberPorts || [],
+              batteryLife: fetchedData.laptops.batteryLife || '',
+              storage: fetchedData.laptops.storage || '',
+              resolution: fetchedData.laptops.resolution || '',
+              weight: fetchedData.laptops.weight || '',
+              screenSize: fetchedData.laptops.screenSize || '',
+              cpu: fetchedData.laptops.cpu || '',
+              condition: fetchedData.laptops.condition || '',
+              moreDetails: fetchedData.laptops.moreDetails || [],
+            });
+
             break;
           }
           case 'lighting': {
-            const { lightings } = data;
-            setLightingsData(lightings);
+            
+
+            setLightingsData({
+              connectivity: fetchedData.lightings.connectivity || [],
+              includedAccessories: fetchedData.lightings.includedAccessories || [],
+              condition: fetchedData.lightings.condition || '',
+              colorTemperature: fetchedData.lightings.colorTemperature || [],
+              compatibility: fetchedData.lightings.compatibility || [],
+              moreDetails: fetchedData.lightings.moreDetails || [],
+            });
+
             break;
           }
           case 'printers': {
-            const { printers } = data;
-            setPrintersData(printers);
+            
+
+            setPrintersData({
+              printSpeed: fetchedData.printers.printSpeed || '',
+              printResolution: fetchedData.printers.printResolution || [],
+              connectivity: fetchedData.printers.connectivity || [],
+              paperSize: fetchedData.printers.paperSize || [],
+              compatibleInk: fetchedData.printers.compatibleInk || [],
+              condition: fetchedData.printers.condition || '',
+              inputSheets: fetchedData.printers.inputSheets || '',
+              printMedia: fetchedData.printers.printMedia || [],
+              moreDetails: fetchedData.printers.moreDetails || [],
+            });
+
             break;
           }
           case 'routers': {
-            const { routers } = data;
-            setRoutersData(routers);
+            
+
+            setRoutersData({
+              gbpsSpeed: fetchedData.routers.gbpsSpeed || '',
+              wireless: fetchedData.routers.wireless || '',
+              frequency: fetchedData.routers.frequency || '',
+              connectivity: fetchedData.routers.connectivity || [],
+              antennas: fetchedData.routers.antennas || '',
+              condition: fetchedData.routers.condition || '',
+              compatible: fetchedData.routers.compatible || [],
+              signalCoverage: fetchedData.routers.signalCoverage || '',
+              moreDetails: fetchedData.routers.moreDetails || [],
+            });
+
             break;
           }
           case 'tablets': {
-            const { tablettes } = data;
-            setTablettesData(tablettes);
+            
+            setTablettesData({
+              operatingSystem: fetchedData.tablettes.operatingSystem || '',
+              ram: fetchedData.tablettes.ram || '',
+              storage: fetchedData.tablettes.storage || '',
+              displaySize: fetchedData.tablettes.displaySize || '',
+              displayResolution: fetchedData.tablettes.displayResolution || '',
+              connectivity: fetchedData.tablettes.connectivity || [],
+              condition: fetchedData.tablettes.condition || '',
+              moreDetails: fetchedData.tablettes.moreDetails || [],
+            });
+
             break;
           }
           case 'eclairage': {
-            const { eclairages } = data;
-            setEclairagesData(eclairages);
+            
+
+            setEclairagesData({
+              brandName: fetchedData.eclairages.brandName || '',
+              size: fetchedData.eclairages.size || '',
+              voltage: fetchedData.eclairages.voltage || '',
+              chandeliers: fetchedData.eclairages.chandeliers || [],
+              lamps: fetchedData.eclairages.lamps || [],
+              light: fetchedData.eclairages.light || [],
+              projectors: fetchedData.eclairages.projectors || [],
+              led: fetchedData.eclairages.led || [],
+              power: fetchedData.eclairages.power || '',
+              lightSourceType: fetchedData.eclairages.lightSourceType || '',
+              lightColor: fetchedData.eclairages.lightColor || [],
+              lightingMethod: fetchedData.eclairages.lightingMethod || [],
+              controller: fetchedData.eclairages.controller || '',
+              other: fetchedData.eclairages.other || [],
+              moreDetails: fetchedData.eclairages.moreDetails || [],
+            });
+
             break;
           }
           case 'mobilier': {
-            const { mobiliers } = data;
-            setMobiliersData(mobiliers);
+            
+
+            setMobiliersData({
+              material: fetchedData.mobiliers.material || [],
+              theme: fetchedData.mobiliers.theme || '',
+              plantDecorations: fetchedData.mobiliers.plantDecorations || [],
+              lightDecorations: fetchedData.mobiliers.lightDecorations || [],
+              festiveDecorations: fetchedData.mobiliers.festiveDecorations || '',
+              otherEquipment: fetchedData.mobiliers.otherEquipment || [],
+              moreDetails: fetchedData.mobiliers.moreDetails || [],
+            });
+
             break;
           }
           case 'photography': {
-            const { photographies } = data;
-            setPhotographiesData(photographies);
+            
+
+            setPhotographiesData({
+              brand: fetchedData.photographies.brand || '',
+              size: fetchedData.photographies.size || '',
+              camera: fetchedData.photographies.camera || [],
+              sensor: fetchedData.photographies.sensor || [],
+              wideAngle: fetchedData.photographies.wideAngle || [],
+              lcd: fetchedData.photographies.lcd || [],
+              battery: fetchedData.photographies.battery || '',
+              otherEquipment: fetchedData.photographies.otherEquipment || [],
+              moreDetails: fetchedData.photographies.moreDetails || [],
+            });
+
             break;
           }
           case 'sound-systems': {
-            const { sonorisations } = data;
-            setSonorisationsData(sonorisations);
+            
+
+            setSonorisationsData({
+              brand: fetchedData.sonorisations.brand || '',
+              size: fetchedData.sonorisations.size || '',
+              connectivityTechnology: fetchedData.sonorisations.connectivityTechnology || '',
+              fastenerType: fetchedData.sonorisations.fastenerType || '',
+              powerSource: fetchedData.sonorisations.powerSource || '',
+              outputPower: fetchedData.sonorisations.outputPower || '',
+              numberOfChannels: fetchedData.sonorisations.numberOfChannels || '',
+              deviceCompatibility: fetchedData.sonorisations.deviceCompatibility || '',
+              powerInWatts: fetchedData.sonorisations.powerInWatts || '',
+              powerType: fetchedData.sonorisations.powerType || [],
+              battery: fetchedData.sonorisations.battery || [],
+              weight: fetchedData.sonorisations.weight || '',
+              microphone: fetchedData.sonorisations.microphone || [],
+              mixageTable: fetchedData.sonorisations.mixageTable || '',
+              amplifier: fetchedData.sonorisations.amplifier || '',
+              cablesAndConnectors: fetchedData.sonorisations.cablesAndConnectors || [],
+              speaker: fetchedData.sonorisations.speaker || [],
+              moreDetails: fetchedData.sonorisations.moreDetails || [],
+            });
+
             break;
           }
           case 'tents': {
-            const { tentes } = data;
-            setTentesData(tentes);
+            
+
+            setTentesData({
+              material: fetchedData.tentes.material || '',
+              style: fetchedData.tentes.style || '',
+              fabric: fetchedData.tentes.fabric || '',
+              otherEquipment: fetchedData.tentes.otherEquipment || [],
+              moreDetails: fetchedData.tentes.moreDetails || [],
+            });
+
             break;
           }
           case 'clothes': {
-            const { clothes } = data;
-            setClothesData(clothes);
+            
+
+            setClothesData({
+              numberOfPieces: fetchedData.clothes.numberOfPieces || '',
+              closureType: fetchedData.clothes.closureType || '',
+              strapType: fetchedData.clothes.strapType || [],
+              numberOfPockets: fetchedData.clothes.numberOfPockets || '',
+              heelHeight: fetchedData.clothes.heelHeight || '',
+              condition: fetchedData.clothes.condition || '',
+              color: fetchedData.clothes.color || '',
+              moreDetails: fetchedData.clothes.moreDetails || [],
+            });
+
+
             break;
           }
           case 'jewelry': {
-            const { jewelrys } = data;
-            setJewelrysData(jewelrys);
+            
+
+            setJewelrysData({
+              type: fetchedData.jewelrys.type || '',
+              material: fetchedData.jewelrys.material || '',
+              occasion: fetchedData.jewelrys.occasion || '',
+              chainType: fetchedData.jewelrys.chainType || '',
+              gemType: fetchedData.jewelrys.gemType || '',
+              color: fetchedData.jewelrys.color || '',
+              closureType: fetchedData.jewelrys.closureType || [],
+              condition: fetchedData.jewelrys.condition || '',
+              moreDetails: fetchedData.jewelrys.moreDetails || [],
+            });
+
             break;
           }
           case 'apartments': {
-            const { apartments } = data;
-            setApartmentsData(apartments);
+            
+
+            setApartmentsData({
+              facilities: fetchedData.apartments.facilities || [],
+              service: fetchedData.apartments.service || [],
+              kitchen: fetchedData.apartments.kitchen || [],
+              securitySystem: fetchedData.apartments.securitySystem || [],
+              livingRooms: fetchedData.apartments.livingRooms || '',
+              bathrooms: fetchedData.apartments.bathrooms || '',
+              rooms: fetchedData.apartments.rooms || '',
+              bedrooms: fetchedData.apartments.bedrooms || '',
+              moreDetails: fetchedData.apartments.moreDetails || [],
+            });
+
             break;
           }
           case 'offices': {
-            const { bureauxs } = data;
-            setBureauxsData(bureauxs);
+            
+
+            setBureauxsData({
+              propertyType: fetchedData.bureauxs.propertyType || '',
+              security: fetchedData.bureauxs.security || [],
+              soilType: fetchedData.bureauxs.soilType || [],
+              parking: fetchedData.bureauxs.parking || '',
+              bathrooms: fetchedData.bureauxs.bathrooms || '',
+              conferenceRoom: fetchedData.bureauxs.conferenceRoom || '',
+              buildingSize: fetchedData.bureauxs.buildingSize || '',
+              lighting: fetchedData.bureauxs.lighting || '',
+              capacity: fetchedData.bureauxs.capacity || '',
+              bailType: fetchedData.bureauxs.bailType || '',
+              securityDeposit: fetchedData.bureauxs.securityDeposit || '',
+              officeTaxes: fetchedData.bureauxs.officeTaxes || '',
+              facilities: fetchedData.bureauxs.facilities || [],
+              amenities: fetchedData.bureauxs.amenities || [],
+              services: fetchedData.bureauxs.services || [],
+              moreDetails: fetchedData.bureauxs.moreDetails || [],
+            });
+
             break;
           }
           case 'shops': {
-            const { magasins } = data;
-            setMagasinsData(magasins);
+            
+
+            setMagasinsData({
+              propertyType: fetchedData.magasins.propertyType || '',
+              surfaceArea: fetchedData.magasins.surfaceArea || '',
+              capacity: fetchedData.magasins.capacity || '',
+              officeNumber: fetchedData.magasins.officeNumber || '',
+              individualOffices: fetchedData.magasins.individualOffices || '',
+              numberOfFloors: fetchedData.magasins.numberOfFloors || '',
+              garage: fetchedData.magasins.garage || '',
+              approvedUses: fetchedData.magasins.approvedUses || [],
+              totalFacilitySize: fetchedData.magasins.totalFacilitySize || [],
+              operatingDays: fetchedData.magasins.operatingDays || [],
+              lighting: fetchedData.magasins.lighting || '',
+              transports: fetchedData.magasins.transports || [],
+              facilities: fetchedData.magasins.facilities || [],
+              amenities: fetchedData.magasins.amenities || [],
+              moreDetails: fetchedData.magasins.moreDetails || [],
+            });
+
             break;
           }
           case 'houses': {
-            const { maisons } = data;
-            setMaisonsData(maisons);
+            
+
+            setMaisonsData({
+              securitySystem: fetchedData.maisons.securitySystem || [],
+              rooms: fetchedData.maisons.rooms || '',
+              livingRooms: fetchedData.maisons.livingRooms || '',
+              bedrooms: fetchedData.maisons.bedrooms || '',
+              bathrooms: fetchedData.maisons.bathrooms || '',
+              floors: fetchedData.maisons.floors || '',
+              amenities: fetchedData.maisons.amenities || [],
+              facilities: fetchedData.maisons.facilities || [],
+              moreDetails: fetchedData.maisons.moreDetails || [],
+            });
+
+
             break;
           }
           case 'riads': {
-            const { riads } = data;
-            setRiadsData(riads);
+            
+
+            setRiadsData({
+              securitySystem: fetchedData.riads.securitySystem || [],
+              rooms: fetchedData.riads.rooms || '',
+              livingRooms: fetchedData.riads.livingRooms || '',
+              bedrooms: fetchedData.riads.bedrooms || '',
+              bathrooms: fetchedData.riads.bathrooms || '',
+              view: fetchedData.riads.view || '',
+              facilities: fetchedData.riads.facilities || [],
+              amenities: fetchedData.riads.amenities || [],
+              services: fetchedData.riads.services || [],
+              moreDetails: fetchedData.riads.moreDetails || [],
+            });
+
             break;
           }
           case 'lands': {
-            const { terrains } = data;
-            setTerrainsData(terrains);
+            
+
+            setTerrainsData({
+              propertyType: fetchedData.terrains.propertyType || '',
+              propertySubtype: fetchedData.terrains.propertySubtype || '',
+              totalLotSize: fetchedData.terrains.totalLotSize || '',
+              landValuation: fetchedData.terrains.landValuation || '',
+              totalRating: fetchedData.terrains.totalRating || '',
+              roadAccess: fetchedData.terrains.roadAccess || '',
+              slopeDescription: fetchedData.terrains.slopeDescription || '',
+              propertyUsage: fetchedData.terrains.propertyUsage || '',
+              annualTaxes: fetchedData.terrains.annualTaxes || '',
+              deededAcres: fetchedData.terrains.deededAcres || '',
+              leasedAcres: fetchedData.terrains.leasedAcres || '',
+              elevation: fetchedData.terrains.elevation || '',
+              vegetation: fetchedData.terrains.vegetation || '',
+              nearbyUsage: fetchedData.terrains.nearbyUsage || [],
+              topography: fetchedData.terrains.topography || [],
+              zoning: fetchedData.terrains.zoning || '',
+              moreDetails: fetchedData.terrains.moreDetails || [],
+            });
+
             break;
           }
           case 'villas': {
-            const { villas } = data;
-            setVillasData(villas);
+            
+
+            setVillasData({
+              rooms: fetchedData.villas.rooms || '',
+              livingRooms: fetchedData.villas.livingRooms || '',
+              bedrooms: fetchedData.villas.bedrooms || '',
+              bathrooms: fetchedData.villas.bathrooms || '',
+              view: fetchedData.villas.view || '',
+              securitySystem: fetchedData.villas.securitySystem || [],
+              facilities: fetchedData.villas.facilities || [],
+              amenities: fetchedData.villas.amenities || [],
+              services: fetchedData.villas.services || [],
+              moreDetails: fetchedData.villas.moreDetails || [],
+            });
+
             break;
           }
           case 'activities': {
-            const { activities } = data;
-            setActivitiesData(activities);
+           
+
+            setActivitiesData({
+              type: fetchedData.activities.type || '',
+              equipment: fetchedData.activities.equipment || [],
+              ageRequirement: fetchedData.activities.ageRequirement || '',
+              duration: fetchedData.activities.duration || '',
+              language: fetchedData.activities.language || [],
+              cancellation: fetchedData.activities.cancellation || '',
+              safetyEquipment: fetchedData.activities.safetyEquipment || [],
+              monitor: fetchedData.activities.monitor || '',
+              moreDetails: fetchedData.activities.moreDetails || [],
+            });
+
+
             break;
           }
           case 'books': {
-            const { livres } = data;
-            setLivresData(livres);
+            
+
+            setLivresData({
+              genre: fetchedData.livres.genre || '',
+              type: fetchedData.livres.type || '',
+              language: fetchedData.livres.language || [],
+              format: fetchedData.livres.format || '',
+              duration: fetchedData.livres.duration || [],
+              moreDetails: fetchedData.livres.moreDetails || [],
+            });
+
             break;
           }
           case 'musical': {
-            const { musicals } = data;
-            setMusicalsData(musicals);
+            
+
+            setMusicalsData({
+              musicType: fetchedData.musicals.musicType || '',
+              material: fetchedData.musicals.material || '',
+              style: fetchedData.musicals.style || '',
+              finishType: fetchedData.musicals.finishType || '',
+              moreDetails: fetchedData.musicals.moreDetails || [],
+            });
+
             break;
           }
           case 'furniture': {
-            const { furnitures } = data;
-            setFurnituresData(furnitures);
+            
+
+            setFurnituresData({
+              type: fetchedData.furnitures.type || '',
+              material: fetchedData.furnitures.material || '',
+              shape: fetchedData.furnitures.shape || '',
+              cushionThickness: fetchedData.furnitures.cushionThickness || '',
+              capacity: fetchedData.furnitures.capacity || '',
+              fillMaterial: fetchedData.furnitures.fillMaterial || '',
+              condition: fetchedData.furnitures.condition || '',
+              color: fetchedData.furnitures.color || [],
+              moreDetails: fetchedData.furnitures.moreDetails || [],
+            });
+
             break;
           }
           case 'home-appliances': {
-            const { houseappliances } = data;
-            setHouseappliancesData(houseappliances);
+            
+
+            setHouseappliancesData({
+              accessLocation: fetchedData.houseappliances.accessLocation || '',
+              finishType: fetchedData.houseappliances.finishType || '',
+              cycleOptions: fetchedData.houseappliances.cycleOptions || '',
+              inletWater: fetchedData.houseappliances.inletWater || [],
+              installationMethod: fetchedData.houseappliances.installationMethod || '',
+              components: fetchedData.houseappliances.components || [],
+              controlType: fetchedData.houseappliances.controlType || '',
+              certification: fetchedData.houseappliances.certification || '',
+              moreDetails: fetchedData.houseappliances.moreDetails || [],
+            });
+
             break;
           }
           case 'electrical-tools': {
-            const { electricaltools } = data;
-            setElectricaltoolsData(electricaltools);
+            
+
+            setElectricaltoolsData({
+              toolType: fetchedData.electricaltools.toolType || '',
+              condition: fetchedData.electricaltools.condition || '',
+              voltage: fetchedData.electricaltools.voltage || '',
+              amperage: fetchedData.electricaltools.amperage || [],
+              cordLength: fetchedData.electricaltools.cordLength || [],
+              batteryLife: fetchedData.electricaltools.batteryLife || [],
+              display: fetchedData.electricaltools.display || '',
+              frequency: fetchedData.electricaltools.frequency || '',
+              temperature: fetchedData.electricaltools.temperature || [],
+              voltageSensingRanges: fetchedData.electricaltools.voltageSensingRanges || '',
+              detector: fetchedData.electricaltools.detector || '',
+              operatingAltitude: fetchedData.electricaltools.operatingAltitude || '',
+              compatible: fetchedData.electricaltools.compatible || '',
+              bindingAngle: fetchedData.electricaltools.bindingAngle || [],
+              accessories: fetchedData.electricaltools.accessories || '',
+              style: fetchedData.electricaltools.style || '',
+              moreDetails: fetchedData.electricaltools.moreDetails || [],
+            });
+
             break;
           }
           case 'ladders': {
-            const { ladders } = data;
-            setLaddersData(ladders);
+            
+
+            setLaddersData({
+              toolType: fetchedData.ladders.toolType || '',
+              condition: fetchedData.ladders.condition || '',
+              powerSource: fetchedData.ladders.powerSource || '',
+              material: fetchedData.ladders.material || '',
+              height: fetchedData.ladders.height || '',
+              weight: fetchedData.ladders.weight || '',
+              numberOfSteps: fetchedData.ladders.numberOfSteps || '',
+              loadCapacity: fetchedData.ladders.loadCapacity || '',
+              batteryLife: fetchedData.ladders.batteryLife || '',
+              style: fetchedData.ladders.style || [],
+              wheelSize: fetchedData.ladders.wheelSize || '',
+              moreDetails: fetchedData.ladders.moreDetails || [],
+            });
+
             break;
           }
           case 'mechanical-tools': {
-            const { mechanicaltools } = data;
-            setMechanicaltoolsData(mechanicaltools);
+            
+
+            setMechanicaltoolsData({
+              toolType: fetchedData.mechanicaltools.toolType || '',
+              condition: fetchedData.mechanicaltools.condition || '',
+              powerSource: fetchedData.mechanicaltools.powerSource || '',
+              voltage: fetchedData.mechanicaltools.voltage || '',
+              batteryLife: fetchedData.mechanicaltools.batteryLife || '',
+              bladeDiameter: fetchedData.mechanicaltools.bladeDiameter || '',
+              material: fetchedData.mechanicaltools.material || '',
+              style: fetchedData.mechanicaltools.style || '',
+              cuttingWidth: fetchedData.mechanicaltools.cuttingWidth || '',
+              carburetorType: fetchedData.mechanicaltools.carburetorType || '',
+              moreDetails: fetchedData.mechanicaltools.moreDetails || [],
+            });
+
             break;
           }
           case 'power-tools': {
-            const { powertools } = data;
-            setPowertoolsData(powertools);
+            
+
+            setPowertoolsData({
+              toolType: fetchedData.powertools.toolType || '',
+              condition: fetchedData.powertools.condition || '',
+              powerSource: fetchedData.powertools.powerSource || '',
+              voltage: fetchedData.powertools.voltage || '',
+              batteryLife: fetchedData.powertools.batteryLife || '',
+              material: fetchedData.powertools.material || '',
+              noiseLevel: fetchedData.powertools.noiseLevel || '',
+              gritNumber: fetchedData.powertools.gritNumber || '',
+              rotationalSpeed: fetchedData.powertools.rotationalSpeed || '',
+              bladeMaterial: fetchedData.powertools.bladeMaterial || '',
+              surface: fetchedData.powertools.surface || '',
+              style: fetchedData.powertools.style || '',
+              amperage: fetchedData.powertools.amperage || '',
+              moreDetails: fetchedData.powertools.moreDetails || [],
+            });
+
             break;
           }
           case 'pressure-washers': {
-            const { pressurewashers } = data;
-            setPressurewashersData(pressurewashers);
+            
+
+            setPressurewashersData({
+              toolType: fetchedData.pressurewashers.toolType || '',
+              condition: fetchedData.pressurewashers.condition || '',
+              powerSource: fetchedData.pressurewashers.powerSource || '',
+              powerOutput: fetchedData.pressurewashers.powerOutput || '',
+              enginePower: fetchedData.pressurewashers.enginePower || '',
+              hoseLength: fetchedData.pressurewashers.hoseLength || '',
+              cordLength: fetchedData.pressurewashers.cordLength || '',
+              weight: fetchedData.pressurewashers.weight || '',
+              maximumFlowRate: fetchedData.pressurewashers.maximumFlowRate || [],
+              specificationMet: fetchedData.pressurewashers.specificationMet || [],
+              inletConnectionType: fetchedData.pressurewashers.inletConnectionType || [],
+              outletConnectionSize: fetchedData.pressurewashers.outletConnectionSize || '',
+              maxWorkingTemperature: fetchedData.pressurewashers.maxWorkingTemperature || '',
+              connectionType: fetchedData.pressurewashers.connectionType || '',
+              moreDetails: fetchedData.pressurewashers.moreDetails || [],
+            });
+
             break;
           }
           case 'services': {
-            const { services } = data;
-            setServicesData(services);
+            
+
+            setServicesData({
+              languages: fetchedData.services.languages || [],
+              experience: fetchedData.services.experience || '',
+              type: fetchedData.services.type || '',
+              education: fetchedData.services.education || '',
+              deliveryTime: fetchedData.services.deliveryTime || '',
+              moreDetails: fetchedData.services.moreDetails || [],
+            });
+
             break;
           }
 
           case 'jobs': {
-            const { jobs } = data;
-            setJobsData(jobs);
+            
+
+            setJobsData({
+              languages: fetchedData.jobs.languages || [],
+              experience: fetchedData.jobs.experience || '',
+              employmentType: fetchedData.jobs.employmentType || '',
+              salary: fetchedData.jobs.salary || '',
+              skills: fetchedData.jobs.skills || [],
+              responsibilities: fetchedData.jobs.responsibilities || '',
+              benefits: fetchedData.jobs.benefits || [],
+              requirements: fetchedData.jobs.requirements || [],
+              moreDetails: fetchedData.jobs.moreDetails || [],
+            });
+
             break;
           }
 
           case 'boats': {
-            const { boats } = data;
-            console.log("Fetched boats:", boats);
+            
+            
 
-            setBoatsData(boats);
+              setBoatsData({
+                boatsType: fetchedData.boats.boatType || '',
+                cruiseCapacity: fetchedData.boats.cruiseCapacity || '',
+                numberOfCabins: fetchedData.boats.numberOfCabins || '',
+                berthsInCabin: fetchedData.boats.berthsInCabin || '',
+                dailyCruisingTime: fetchedData.boats.dailyCruisingTime || '',
+                length: fetchedData.boats.length || '',
+                security: fetchedData.boats.security || [],
+                navigation: fetchedData.boats.navigation || [],
+                kitchenEquipment: fetchedData.boats.kitchenEquipment || [],
+                moreDetails: fetchedData.boats.moreDetails || [],
+              });
+
+              
+              
+
             break;
           }
           case 'trucks': {
-            const { camions } = data;
-            setCamionsData(camions);
+            
+            setCamionsData({
+              type: fetchedData.camions.type || '',
+              fuelType: fetchedData.camions.fuelType || '',
+              condition: fetchedData.camions.condition || '',
+              transmission: fetchedData.camions.transmission || '',
+              insurance: fetchedData.camions.insurance || '',
+              navigation: fetchedData.camions.navigation || '',
+              moreDetails: fetchedData.camions.moreDetails || [],
+            });
+
             break;
           }
           case 'caravans': {
-            const { caravans } = data;
-            setCaravansData(caravans);
+            
+            setCaravansData({
+              gearbox: fetchedData.caravans.gearbox || '',
+              fuelType: fetchedData.caravans.fuelType || '',
+              kitchenEquipment: fetchedData.caravans.kitchenEquipment || [],
+              toilet: fetchedData.caravans.toilet || '',
+              furniture: fetchedData.caravans.furniture || [],
+              accessories: fetchedData.caravans.accessories || [],
+              moreDetails: fetchedData.caravans.moreDetails || [],
+            });
+
             break;
           }
           case 'cars': {
-            const { cars } = data;
-            setCarsData(cars);
+            
+
+            setCarsData({
+              transmission: fetchedData.cars.transmission || '',
+              fuelType: fetchedData.cars.fuelType || '',
+              numberOfDoors: fetchedData.cars.numberOfDoors || '',
+              condition: fetchedData.cars.condition || '',
+              seats: fetchedData.cars.seats || '',
+              moreDetails: fetchedData.cars.moreDetails || [],
+            });
+
             break;
           }
           case 'engins': {
-            const { engins } = data;
-            setEnginsData(engins);
+            
+            setEnginsData({
+              type: fetchedData.engins.type || '',
+              mechanicalCondition: fetchedData.engins.mechanicalCondition || '',
+              transmissionType: fetchedData.engins.transmissionType || '',
+              cabType: fetchedData.engins.cabType || '',
+              cabCondition: fetchedData.engins.cabCondition || '',
+              couplerType: fetchedData.engins.couplerType || '',
+              hydraulicsType: fetchedData.engins.hydraulicsType || '',
+              seats: fetchedData.engins.seats || '',
+              moreDetails: fetchedData.engins.moreDetails || [],
+            });
+
             break;
           }
           case 'motorcycles': {
-            const { motos } = data;
-            setMotosData(motos);
+            
+            setMotosData({
+              condition: fetchedData.motos.condition || '',
+              gearbox: fetchedData.motos.gearbox || '',
+              insurance: fetchedData.motos.insurance || '',
+              power: fetchedData.motos.power || '',
+              speed: fetchedData.motos.speed || '',
+              toolkit: fetchedData.motos.toolkit || '',
+              intercom: fetchedData.motos.intercom || '',
+              moreDetails: fetchedData.motos.moreDetails || [],
+            });
+
             break;
           }
           case 'scooters': {
-            const { scooters } = data;
-            setScootersData(scooters);
+            
+
+            setScootersData({
+              condition: fetchedData.scooters.condition || '',
+              moreDetails: fetchedData.scooters.moreDetails || [],
+            });
             break;
           }
           case 'airport-taxis': {
-            const { taxiaeroports } = data;
-            setTaxiaeroportsData(taxiaeroports);
+            
+            setTaxiaeroportsData({
+              passengers: fetchedData.taxiaeroports.passengers || '',
+              luggage: fetchedData.taxiaeroports.luggage || '',
+              storage: fetchedData.taxiaeroports.storage || '',
+              moreDetails: fetchedData.taxiaeroports.moreDetails || [],
+            });
+
+            
             break;
           }
           case 'transportation': {
-            const { transportations } = data;
-            setTransportationsData(transportations);
+            
+            setTransportationsData({
+              passengers: fetchedData.transportations.passengers || '',
+              luggage: fetchedData.transportations.luggage || '',
+              condition: fetchedData.transportations.condition || '',
+              duration: fetchedData.transportations.duration || [],
+              gearbox: fetchedData.transportations.gearbox || '',
+              moreDetails: fetchedData.transportations.moreDetails || [],
+            });
+            
             break;
           }
           case 'bicycles': {
-            const { velos } = data;
-            setVelosData(velos);
+            
+            setVelosData({
+              bikeType: fetchedData.velos.bikeType || '',
+              seatpost: fetchedData.velos.seatpost || '',
+              condition: fetchedData.velos.condition || [],
+              storage: fetchedData.velos.storage || [],
+              fork: fetchedData.velos.fork || [],
+              gear: fetchedData.velos.gear || [],
+              moreDetails: fetchedData.velos.moreDetails || [],
+            });
+            
             break;
           }
           default:
@@ -1897,7 +2549,7 @@ function EditListing() {
   //console.log("Initial billiardsData:", billiardsData);  // This should log your initial state
 
   
-
+  
 
   const updateBilliardsData = (field, value) => {
     setBilliardsData(prevData => ({
