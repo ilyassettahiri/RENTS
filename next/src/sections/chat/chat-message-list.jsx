@@ -8,7 +8,7 @@ import { useMessagesScroll } from './hooks/use-messages-scroll';
 
 // ----------------------------------------------------------------------
 
-export function ChatMessageList({ messages = [], participants, sender, loading }) {
+export function ChatMessageList({authuser, messages = [], participants, sender, loading }) {
   const { messagesEndRef } = useMessagesScroll(messages);
 
   const slides = messages
@@ -43,6 +43,7 @@ export function ChatMessageList({ messages = [], participants, sender, loading }
             key={message.id}
             message={message}
             sender={sender}
+            authuser={authuser}
             participants={participants}
             onOpenLightbox={() => lightbox.onOpen(message.body)}
           />
@@ -78,5 +79,6 @@ ChatMessageList.propTypes = {
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
   }).isRequired,
+  authuser: PropTypes.object,
   loading: PropTypes.bool.isRequired,
 };

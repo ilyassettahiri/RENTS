@@ -13,11 +13,14 @@ import { useMessage } from './hooks/use-message';
 
 // ----------------------------------------------------------------------
 
-export function ChatMessageItem({ message, participants, sender, onOpenLightbox }) {
+export function ChatMessageItem({authuser, message, participants, sender, onOpenLightbox }) {
   const currentUser = sender;
   const otherParticipant = participants[0]; // Since participants only contains the receiver
 
-  const isMessageFromCurrentUser = message.sender_id === currentUser.id;
+  const isMessageFromCurrentUser = message.sender_id === authuser.id;
+
+
+
 
   const firstName = isMessageFromCurrentUser ? currentUser.name : otherParticipant?.name;
   const avatarUrl = isMessageFromCurrentUser ? currentUser.avatarUrl : otherParticipant?.avatarUrl;
@@ -149,6 +152,10 @@ ChatMessageItem.propTypes = {
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     avatarUrl: PropTypes.string,
+  }).isRequired,
+  authuser: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+
   }).isRequired,
   onOpenLightbox: PropTypes.func.isRequired,
 };

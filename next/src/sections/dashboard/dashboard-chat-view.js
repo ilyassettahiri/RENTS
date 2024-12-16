@@ -39,6 +39,8 @@ export default function DashboardChatPage() {
   const [recipients, setRecipients] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [currentSender, setCurrentSender] = useState([]);
+  const [authuser, setAuthuser] = useState([]);
+
 
   const userID = searchParams.get('userID');
   const selectedConversationId = searchParams.get('id') || '';
@@ -152,6 +154,7 @@ export default function DashboardChatPage() {
 
         const sender = conversationList[0]?.sender;
         setCurrentSender(sender);
+        setAuthuser(authuser);
       }
     }, [conversationList]);
 
@@ -161,6 +164,8 @@ export default function DashboardChatPage() {
       if (userConversation?.data?.id) {
         // Correctly access the receiver and redirect
         setParticipants(userConversation.data.attributes.receiver);
+        setAuthuser(userConversation.data.attributes.authuser);
+
         router.push(`${paths.eCommerce.chat}?id=${userConversation.data.id}`);
       } else if (userConversation) {
         // Handle the case when there is no conversation but user data exists
@@ -175,6 +180,7 @@ export default function DashboardChatPage() {
       if (currentConversation) {
         setParticipants(currentConversation.receiver);
         setCurrentSender(currentConversation.sender);
+        setAuthuser(currentConversation.authuser);
       }
     }, [currentConversation]);
 
@@ -185,6 +191,8 @@ export default function DashboardChatPage() {
   const handleConversationClick = (conversationData) => {
 
     setParticipants(conversationData.receiver);
+    setAuthuser(conversationData.authuser);
+
   };
 
 
@@ -306,6 +314,8 @@ export default function DashboardChatPage() {
                   messages={currentConversation?.messages ?? []}
                   participants={[participants]}
                   sender={currentSender}
+                  authuser={authuser}
+
                   loading={isConversationDetailLoading}
 
                 />
