@@ -20,40 +20,15 @@ import CrudService from 'src/services/cruds-service';
 export function ChatMessageInput({
   disabled,
   recipients,
-  sender,
+  authuser,
   selectedConversationId,
-  onMessageSent, // Callback to notify the parent component
 }) {
   const router = useRouter();
   const fileRef = useRef(null);
   const [message, setMessage] = useState('');
-  const { t } = useTranslation();
+  const { i18n , t } = useTranslation();
 
-  const { i18n } = useTranslation();
   const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
-
-  const messageData = useMemo(
-    () => ({
-      id: uuidv4(),
-      attachments: [],
-      body: message,
-      contentType: 'text',
-      createdAt: formatISO(new Date()), // Set the current time in ISO format
-      sender_id: sender.id, // Include sender_id
-    }),
-    [message, sender.id]
-  );
-
-  const conversationData = useMemo(
-    () => ({
-      id: uuidv4(),
-      messages: [messageData],
-      participants: recipients,
-      type: recipients.length > 1 ? 'GROUP' : 'ONE_TO_ONE',
-      unreadCount: 0,
-    }),
-    [messageData, recipients]
-  );
 
   const handleAttach = useCallback(() => {
     if (fileRef.current) {
@@ -65,37 +40,52 @@ export function ChatMessageInput({
     setMessage(event.target.value);
   }, []);
 
-  const handleSendMessage = useCallback(
-    async (event) => {
+  const handleSendMessage = useCallback(async () => {
+    if (!message) return;
+
+    try {
+      const messageData = {
+        id: uuidv4(),
+        attachments: [],
+        body: message,
+        contentType: 'text',
+        createdAt: formatISO(new Date()), // Current time
+        sender_id: authuser.id,
+      };
+
+      if (selectedConversationId) {
+        // Send message to the existing conversation
+        await CrudService.sendMessage(messageData, selectedConversationId);
+      } else if (recipients.length > 0) {
+        // Create a new conversation if one doesn't exist
+        const conversationData = {
+          id: uuidv4(),
+          messages: [messageData],
+          participants: recipients,
+          type: recipients.length > 1 ? 'GROUP' : 'ONE_TO_ONE',
+        };
+
+        const response = await CrudService.createConversation(conversationData, recipients[0].id);
+        const newConversationId = response.data.id;
+
+        console.log('New Conversation ID:', newConversationId);
+        // Redirect to the new conversation
+        router.push(`${paths.eCommerce.chat}?id=${newConversationId}`);
+      }
+
+      setMessage(''); // Clear input
+    } catch (error) {
+      console.error('Failed to send message:', error);
+    }
+  }, [message, authuser.id, recipients, selectedConversationId, router, paths.eCommerce.chat]);
+
+  const handleKeyUp = useCallback(
+    (event) => {
       if (event.key === 'Enter') {
-        try {
-          if (message) {
-            let response;
-
-            if (selectedConversationId) {
-              response = await CrudService.sendMessage(messageData, selectedConversationId);
-              if (onMessageSent) {
-                onMessageSent(messageData); // Send the new message data to the parent
-              }
-            } else {
-              response = await CrudService.createConversation(conversationData, recipients[0].id);
-              const newConversationId = response.data.id;
-
-              if (onMessageSent) {
-                onMessageSent(response.data.attributes.messages[0]); // Send the first message of the new conversation to the parent
-              }
-
-              router.push(`${paths.eCommerce.chat}?id=${newConversationId}`);
-            }
-
-            setMessage('');
-          }
-        } catch (error) {
-          console.error('Failed to send message or create conversation:', error);
-        }
+        handleSendMessage();
       }
     },
-    [conversationData, message, messageData, onMessageSent, recipients, router, selectedConversationId, paths.eCommerce.chat]
+    [handleSendMessage]
   );
 
   return (
@@ -104,9 +94,9 @@ export function ChatMessageInput({
         name="chat-message"
         id="chat-message-input"
         value={message}
-        onKeyUp={handleSendMessage}
+        onKeyUp={handleKeyUp}
         onChange={handleChangeMessage}
-        placeholder={t('Typemessage')}
+        placeholder={t('Type a message')}
         disabled={disabled}
         startAdornment={
           <IconButton>
@@ -115,6 +105,9 @@ export function ChatMessageInput({
         }
         endAdornment={
           <Stack direction="row" sx={{ flexShrink: 0 }}>
+            <IconButton onClick={handleSendMessage}>
+              <Iconify icon="eva:paper-plane-fill" />
+            </IconButton>
             <IconButton onClick={handleAttach}>
               <Iconify icon="solar:gallery-add-bold" />
             </IconButton>
@@ -147,9 +140,8 @@ ChatMessageInput.propTypes = {
       id: PropTypes.number.isRequired,
     })
   ).isRequired,
-  sender: PropTypes.shape({
+  authuser: PropTypes.shape({
     id: PropTypes.number.isRequired,
   }).isRequired,
   selectedConversationId: PropTypes.string,
-  onMessageSent: PropTypes.func.isRequired,
 };

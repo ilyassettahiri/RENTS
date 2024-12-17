@@ -154,7 +154,7 @@ export default function DashboardChatPage() {
 
         const sender = conversationList[0]?.sender;
         setCurrentSender(sender);
-        setAuthuser(authuser);
+        setAuthuser(conversationList[0]?.authuser);
       }
     }, [conversationList]);
 
@@ -203,41 +203,6 @@ export default function DashboardChatPage() {
 
 
 
-  const handleMessageSent = (newMessage) => {
-    queryClient.setQueryData(['conversations'], (oldConversations) => {
-      let updatedConversations;
-      if (selectedConversationId) {
-        updatedConversations = oldConversations.map((conv) =>
-          conv.id === selectedConversationId
-            ? { ...conv, messages: [...conv.messages, newMessage] }
-            : conv
-        );
-      } else {
-        const newConversation = {
-          id: newMessage.id,
-          messages: [newMessage],
-          participants: recipients,
-          unreadCount: 0,
-          receiver: recipients[0],
-          sender: currentSender,
-        };
-        updatedConversations = [newConversation, ...oldConversations];
-      }
-
-      updatedConversations.sort((a, b) => {
-        const lastMessageA = a.messages[a.messages.length - 1];
-        const lastMessageB = b.messages[b.messages.length - 1];
-        return new Date(lastMessageB.created_at) - new Date(lastMessageA.created_at);
-      });
-
-      return updatedConversations;
-    });
-
-    queryClient.setQueryData(['conversationDetail', selectedConversationId], (prevConversation) => ({
-      ...prevConversation,
-      messages: [...(prevConversation?.messages || []), newMessage],
-    }));
-  };
 
 
 
@@ -331,9 +296,10 @@ export default function DashboardChatPage() {
                 recipients={recipients}
                 selectedConversationId={selectedConversationId}
                 disabled={!recipients.length && !selectedConversationId}
-                onMessageSent={handleMessageSent}
+
                 sender={currentSender}
 
+                authuser={authuser}
               />
             </Box>
           ),

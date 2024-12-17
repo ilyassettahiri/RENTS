@@ -60,7 +60,15 @@
         "Tents": "Tents",
         "Billiard": "Billiard",
 
-
+        "Month": "Month",
+          "Year": "Year",
+          "boats": "boats",
+          "Services": "Services",
+          "Jobs": "Jobs",
+          "Images": "Images",
+          "Hour": "Hour",
+          "Week": "Week",
+  
 
 
         "Dashboard": "Dashboard",

@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 // @mui material components
@@ -232,243 +232,6 @@ export {
 
 
 
-function getCategory(
-  category,
-  updateBilliardsData,
-  updateBoxingsData,
-  updateDivingsData,
-  updateFootballsData,
-  updateGolfsData,
-  updateHuntingsData,
-  updateMusculationsData,
-  updateSurfsData,
-  updateTennisData,
-  updateAudiosData,
-  updateCamerasData,
-  updateChargersData,
-  updateDronesData,
-  updateGamingsData,
-  updateLaptopsData,
-  updateLightingsData,
-  updatePrintersData,
-  updateRoutersData,
-  updateTablettesData,
-  updateEclairagesData,
-  updateMobiliersData,
-  updatePhotographiesData,
-  updateSonorisationsData,
-  updateTentesData,
-  updateClothesData,
-  updateJewelrysData,
-  updateApartmentsData,
-  updateBureauxsData,
-  updateMagasinsData,
-  updateMaisonsData,
-  updateRiadsData,
-  updateTerrainsData,
-  updateVillasData,
-  updateActivitiesData,
-  updateLivresData,
-  updateMusicalsData,
-  updateFurnituresData,
-  updateHouseappliancesData,
-  updateElectricaltoolsData,
-  updateLaddersData,
-  updateMechanicaltoolsData,
-  updatePowertoolsData,
-  updatePressurewashersData,
-  updateServicesData,
-  updateJobsData,
-
-  updateBoatsData,
-  updateCamionsData,
-  updateCaravansData,
-  updateCarsData,
-  updateEnginsData,
-  updateMotosData,
-  updateScootersData,
-  updateTaxiaeroportsData,
-  updateTransportationsData,
-  updateVelosData,
-
-
-
-  billiardsData,
-  boxingsData,
-  divingsData,
-  footballsData,
-  golfsData,
-  huntingsData,
-  musculationsData,
-  surfsData,
-  tennisData,
-  audiosData,
-  camerasData,
-  chargersData,
-  dronesData,
-  gamingsData,
-  laptopsData,
-  lightingsData,
-  printersData,
-  routersData,
-  tablettesData,
-  eclairagesData,
-  mobiliersData,
-  photographiesData,
-  sonorisationsData,
-  tentesData,
-  clothesData,
-  jewelrysData,
-  apartmentsData,
-  bureauxsData,
-  magasinsData,
-  maisonsData,
-  riadsData,
-  terrainsData,
-  villasData,
-  activitiesData,
-  livresData,
-  musicalsData,
-  furnituresData,
-  houseappliancesData,
-  electricaltoolsData,
-  laddersData,
-  mechanicaltoolsData,
-  powertoolsData,
-  pressurewashersData,
-  servicesData,
-  jobsData,
-
-  boatsData,
-  camionsData,
-  caravansData,
-  carsData,
-  enginsData,
-  motosData,
-  scootersData,
-  taxiaeroportsData,
-  transportationsData,
-  velosData
-
-) {
-  switch (category) {
-    case 'billiard':
-      return <Billiards onDataChange={updateBilliardsData} initialState={billiardsData} isOpen={true}/>;
-    case 'boxing':
-      return <Boxings onDataChange={updateBoxingsData} initialState={boxingsData} isOpen={true}/>;
-    case 'diving':
-      return <Divings onDataChange={updateDivingsData} initialState={divingsData} isOpen={true}/>;
-    case 'football':
-      return <Footballs onDataChange={updateFootballsData} initialState={footballsData} isOpen={true}/>;
-    case 'golf':
-      return <Golfs onDataChange={updateGolfsData} initialState={golfsData} isOpen={true}/>;
-    case 'hunting':
-      return <Huntings onDataChange={updateHuntingsData} initialState={huntingsData} isOpen={true}/>;
-    case 'gym':
-      return <Musculations onDataChange={updateMusculationsData} initialState={musculationsData} isOpen={true}/>;
-    case 'surf':
-      return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={true}/>;
-    case 'tennis':
-      return <Tennis onDataChange={updateTennisData} initialState={tennisData} isOpen={true}/>;
-    case 'audio':
-      return <Audios onDataChange={updateAudiosData} initialState={audiosData} isOpen={true}/>;
-    case 'cameras':
-      return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={true}/>;
-    case 'chargers':
-      return <Chargers onDataChange={updateChargersData} initialState={chargersData} isOpen={true}/>;
-    case 'drones':
-      return <Drones onDataChange={updateDronesData} initialState={dronesData} isOpen={true}/>;
-    case 'gaming':
-      return <Gamings onDataChange={updateGamingsData} initialState={gamingsData} isOpen={true}/>;
-    case 'laptops':
-      return <Laptops onDataChange={updateLaptopsData} initialState={laptopsData} isOpen={true}/>;
-    case 'lighting':
-      return <Lightings onDataChange={updateLightingsData} initialState={lightingsData} isOpen={true}/>;
-    case 'printers':
-      return <Printers onDataChange={updatePrintersData} initialState={printersData} isOpen={true}/>;
-    case 'routers':
-      return <Routers onDataChange={updateRoutersData} initialState={routersData} isOpen={true}/>;
-    case 'tablets':
-      return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={true}/>;
-    case 'eclairage':
-      return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
-    case 'mobilier':
-      return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={true}/>;
-    case 'photography':
-      return <Photographies onDataChange={updatePhotographiesData} initialState={photographiesData} isOpen={true}/>;
-    case 'sound-systems':
-      return <Sonorisations onDataChange={updateSonorisationsData} initialState={sonorisationsData} isOpen={true}/>;
-    case 'tents':
-      return <Tentes onDataChange={updateTentesData} initialState={tentesData} isOpen={true} />;
-    case 'clothes':
-      return <Clothes onDataChange={updateClothesData} initialState={clothesData} isOpen={true}/>;
-    case 'jewelry':
-      return <Jewelrys onDataChange={updateJewelrysData} initialState={jewelrysData} isOpen={true}/>;
-    case 'apartments':
-      return <Apartments onDataChange={updateApartmentsData} initialState={apartmentsData} isOpen={true}/>;
-    case 'offices':
-      return <Bureauxs onDataChange={updateBureauxsData} initialState={bureauxsData} isOpen={true}/>;
-    case 'shops':
-      return <Magasins onDataChange={updateMagasinsData} initialState={magasinsData} isOpen={true}/>;
-    case 'houses':
-      return <Maisons onDataChange={updateMaisonsData} initialState={maisonsData} isOpen={true}/>;
-    case 'riads':
-      return <Riads onDataChange={updateRiadsData} initialState={riadsData} isOpen={true}/>;
-    case 'lands':
-      return <Terrains onDataChange={updateTerrainsData} initialState={terrainsData} isOpen={true}/>;
-    case 'villas':
-      return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={true}/>;
-    case 'activities':
-      return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={true}/>;
-    case 'books':
-      return <Livres onDataChange={updateLivresData} initialState={livresData} isOpen={true}/>;
-    case 'musical':
-      return <Musicals onDataChange={updateMusicalsData} initialState={musicalsData} isOpen={true}/>;
-    case 'furniture':
-      return <Furnitures onDataChange={updateFurnituresData} initialState={furnituresData} isOpen={true}/>;
-    case 'home-appliances':
-      return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={true}/>;
-    case 'electrical-tools':
-      return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={true}/>;
-    case 'ladders':
-      return <Ladders onDataChange={updateLaddersData} initialState={laddersData} isOpen={true}/>;
-    case 'mechanical-tools':
-      return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={true}/>;
-    case 'power-tools':
-      return <Powertools onDataChange={updatePowertoolsData} initialState={powertoolsData} isOpen={true}/>;
-    case 'pressure-washers':
-      return <Pressurewashers onDataChange={updatePressurewashersData} initialState={pressurewashersData} isOpen={true}/>;
-    case 'services':
-      return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={true}/>;
-
-    case 'jobs':
-        return <Jobs onDataChange={updateJobsData} initialState={jobsData} isOpen={true}/>;
-  
-    case 'boats':
-      return <Boats onDataChange={updateBoatsData} initialState={boatsData} isOpen={true}/>;
-    case 'trucks':
-      return <Camions onDataChange={updateCamionsData} initialState={camionsData} isOpen={true}/>;
-    case 'caravans':
-      return <Caravans onDataChange={updateCaravansData} initialState={caravansData} isOpen={true}/>;
-    case 'cars':
-      return <Cars onDataChange={updateCarsData} initialState={carsData} isOpen={true}/>;
-    case 'engins':
-      return <Engins onDataChange={updateEnginsData} initialState={enginsData} isOpen={true}/>;
-    case 'motorcycles':
-      return <Motos onDataChange={updateMotosData} initialState={motosData} isOpen={true}/>;
-    case 'scooters':
-      return <Scooters onDataChange={updateScootersData} initialState={scootersData} isOpen={true}/>;
-    case 'airport-taxis':
-      return <Taxiaeroports onDataChange={updateTaxiaeroportsData} initialState={taxiaeroportsData} isOpen={true}/>;
-    case 'transportation':
-      return <Transportations onDataChange={updateTransportationsData} initialState={transportationsData} isOpen={true}/>;
-    case 'bicycles':
-      return <Velos onDataChange={updateVelosData} initialState={velosData} isOpen={true}/>;
-    default:
-      return null;
-  }
-  
-}
 
 
 
@@ -2549,7 +2312,7 @@ function EditListing() {
   //console.log("Initial billiardsData:", billiardsData);  // This should log your initial state
 
   
-  
+ 
 
   const updateBilliardsData = (field, value) => {
     setBilliardsData(prevData => ({
@@ -2938,6 +2701,134 @@ function EditListing() {
   };
   
 
+
+
+  const renderedComponent = useMemo(() => {
+
+  
+    switch (selectedCategory.value) {
+      case 'billiard':
+        return <Billiards onDataChange={updateBilliardsData} initialState={billiardsData} isOpen={true}/>;
+      case 'boxing':
+        return <Boxings onDataChange={updateBoxingsData} initialState={boxingsData} isOpen={true}/>;
+      case 'diving':
+        return <Divings onDataChange={updateDivingsData} initialState={divingsData} isOpen={true}/>;
+      case 'football':
+        return <Footballs onDataChange={updateFootballsData} initialState={footballsData} isOpen={true}/>;
+      case 'golf':
+        return <Golfs onDataChange={updateGolfsData} initialState={golfsData} isOpen={true}/>;
+      case 'hunting':
+        return <Huntings onDataChange={updateHuntingsData} initialState={huntingsData} isOpen={true}/>;
+      case 'gym':
+        return <Musculations onDataChange={updateMusculationsData} initialState={musculationsData} isOpen={true}/>;
+      case 'surf':
+        return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={true}/>;
+      case 'tennis':
+        return <Tennis onDataChange={updateTennisData} initialState={tennisData} isOpen={true}/>;
+      case 'audio':
+        return <Audios onDataChange={updateAudiosData} initialState={audiosData} isOpen={true}/>;
+      case 'cameras':
+        return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={true}/>;
+      case 'chargers':
+        return <Chargers onDataChange={updateChargersData} initialState={chargersData} isOpen={true}/>;
+      case 'drones':
+        return <Drones onDataChange={updateDronesData} initialState={dronesData} isOpen={true}/>;
+      case 'gaming':
+        return <Gamings onDataChange={updateGamingsData} initialState={gamingsData} isOpen={true}/>;
+      case 'laptops':
+        return <Laptops onDataChange={updateLaptopsData} initialState={laptopsData} isOpen={true}/>;
+      case 'lighting':
+        return <Lightings onDataChange={updateLightingsData} initialState={lightingsData} isOpen={true}/>;
+      case 'printers':
+        return <Printers onDataChange={updatePrintersData} initialState={printersData} isOpen={true}/>;
+      case 'routers':
+        return <Routers onDataChange={updateRoutersData} initialState={routersData} isOpen={true}/>;
+      case 'tablets':
+        return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={true}/>;
+      case 'eclairage':
+        return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
+      case 'mobilier':
+        return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={true}/>;
+      case 'photography':
+        return <Photographies onDataChange={updatePhotographiesData} initialState={photographiesData} isOpen={true}/>;
+      case 'sound-systems':
+        return <Sonorisations onDataChange={updateSonorisationsData} initialState={sonorisationsData} isOpen={true}/>;
+      case 'tents':
+        return <Tentes onDataChange={updateTentesData} initialState={tentesData} isOpen={true} />;
+      case 'clothes':
+        return <Clothes onDataChange={updateClothesData} initialState={clothesData} isOpen={true}/>;
+      case 'jewelry':
+        return <Jewelrys onDataChange={updateJewelrysData} initialState={jewelrysData} isOpen={true}/>;
+      case 'apartments':
+        return <Apartments onDataChange={updateApartmentsData} initialState={apartmentsData} isOpen={true}/>;
+      case 'offices':
+        return <Bureauxs onDataChange={updateBureauxsData} initialState={bureauxsData} isOpen={true}/>;
+      case 'shops':
+        return <Magasins onDataChange={updateMagasinsData} initialState={magasinsData} isOpen={true}/>;
+      case 'houses':
+        return <Maisons onDataChange={updateMaisonsData} initialState={maisonsData} isOpen={true}/>;
+      case 'riads':
+        return <Riads onDataChange={updateRiadsData} initialState={riadsData} isOpen={true}/>;
+      case 'lands':
+        return <Terrains onDataChange={updateTerrainsData} initialState={terrainsData} isOpen={true}/>;
+      case 'villas':
+        return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={true}/>;
+      case 'activities':
+        return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={true}/>;
+      case 'books':
+        return <Livres onDataChange={updateLivresData} initialState={livresData} isOpen={true}/>;
+      case 'musical':
+        return <Musicals onDataChange={updateMusicalsData} initialState={musicalsData} isOpen={true}/>;
+      case 'furniture':
+        return <Furnitures onDataChange={updateFurnituresData} initialState={furnituresData} isOpen={true}/>;
+      case 'home-appliances':
+        return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={true}/>;
+      case 'electrical-tools':
+        return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={true}/>;
+      case 'ladders':
+        return <Ladders onDataChange={updateLaddersData} initialState={laddersData} isOpen={true}/>;
+      case 'mechanical-tools':
+        return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={true}/>;
+      case 'power-tools':
+        return <Powertools onDataChange={updatePowertoolsData} initialState={powertoolsData} isOpen={true}/>;
+      case 'pressure-washers':
+        return <Pressurewashers onDataChange={updatePressurewashersData} initialState={pressurewashersData} isOpen={true}/>;
+      case 'services':
+        return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={true}/>;
+
+      case 'jobs':
+          return <Jobs onDataChange={updateJobsData} initialState={jobsData} isOpen={true}/>;
+    
+      case 'boats':
+
+      
+        return <Boats onDataChange={updateBoatsData} initialState={boatsData} isOpen={true}/>;
+      case 'trucks':
+        return <Camions onDataChange={updateCamionsData} initialState={camionsData} isOpen={true}/>;
+      case 'caravans':
+        return <Caravans onDataChange={updateCaravansData} initialState={caravansData} isOpen={true}/>;
+      case 'cars':
+        return <Cars onDataChange={updateCarsData} initialState={carsData} isOpen={true}/>;
+      case 'engins':
+        return <Engins onDataChange={updateEnginsData} initialState={enginsData} isOpen={true}/>;
+      case 'motorcycles':
+        return <Motos onDataChange={updateMotosData} initialState={motosData} isOpen={true}/>;
+      case 'scooters':
+        return <Scooters onDataChange={updateScootersData} initialState={scootersData} isOpen={true}/>;
+      case 'airport-taxis':
+        return <Taxiaeroports onDataChange={updateTaxiaeroportsData} initialState={taxiaeroportsData} isOpen={true}/>;
+      case 'transportation':
+        return <Transportations onDataChange={updateTransportationsData} initialState={transportationsData} isOpen={true}/>;
+      case 'bicycles':
+        return <Velos onDataChange={updateVelosData} initialState={velosData} isOpen={true}/>;
+      default:
+        return null;
+    }
+    
+  }, [selectedCategory.value]);
+
+
+
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 
@@ -3153,8 +3044,7 @@ function EditListing() {
 
 
 
-
-
+ 
 
 
 
@@ -3570,124 +3460,8 @@ function EditListing() {
 
 
 
-                                {getCategory(
-                                  selectedCategory.value,
-                                  updateBilliardsData,
-                                  updateBoxingsData,
-                                  updateDivingsData,
-                                  updateFootballsData,
-                                  updateGolfsData,
-                                  updateHuntingsData,
-                                  updateMusculationsData,
-                                  updateSurfsData,
-                                  updateTennisData,
-                                  updateAudiosData,
-                                  updateCamerasData,
-                                  updateChargersData,
-                                  updateDronesData,
-                                  updateGamingsData,
-                                  updateLaptopsData,
-                                  updateLightingsData,
-                                  updatePrintersData,
-                                  updateRoutersData,
-                                  updateTablettesData,
-                                  updateEclairagesData,
-                                  updateMobiliersData,
-                                  updatePhotographiesData,
-                                  updateSonorisationsData,
-                                  updateTentesData,
-                                  updateClothesData,
-                                  updateJewelrysData,
-                                  updateApartmentsData,
-                                  updateBureauxsData,
-                                  updateMagasinsData,
-                                  updateMaisonsData,
-                                  updateRiadsData,
-                                  updateTerrainsData,
-                                  updateVillasData,
-                                  updateActivitiesData,
-                                  updateLivresData,
-                                  updateMusicalsData,
-                                  updateFurnituresData,
-                                  updateHouseappliancesData,
-                                  updateElectricaltoolsData,
-                                  updateLaddersData,
-                                  updateMechanicaltoolsData,
-                                  updatePowertoolsData,
-                                  updatePressurewashersData,
-                                  updateServicesData,
-                                  updateJobsData,
-
-                                  updateBoatsData,
-                                  updateCamionsData,
-                                  updateCaravansData,
-                                  updateCarsData,
-                                  updateEnginsData,
-                                  updateMotosData,
-                                  updateScootersData,
-                                  updateTaxiaeroportsData,
-                                  updateTransportationsData,
-                                  updateVelosData,
-
-
-                                  billiardsData,
-                                  boxingsData,
-                                  divingsData,
-                                  footballsData,
-                                  golfsData,
-                                  huntingsData,
-                                  musculationsData,
-                                  surfsData,
-                                  tennisData,
-                                  audiosData,
-                                  camerasData,
-                                  chargersData,
-                                  dronesData,
-                                  gamingsData,
-                                  laptopsData,
-                                  lightingsData,
-                                  printersData,
-                                  routersData,
-                                  tablettesData,
-                                  eclairagesData,
-                                  mobiliersData,
-                                  photographiesData,
-                                  sonorisationsData,
-                                  tentesData,
-                                  clothesData,
-                                  jewelrysData,
-                                  apartmentsData,
-                                  bureauxsData,
-                                  magasinsData,
-                                  maisonsData,
-                                  riadsData,
-                                  terrainsData,
-                                  villasData,
-                                  activitiesData,
-                                  livresData,
-                                  musicalsData,
-                                  furnituresData,
-                                  houseappliancesData,
-                                  electricaltoolsData,
-                                  laddersData,
-                                  mechanicaltoolsData,
-                                  powertoolsData,
-                                  pressurewashersData,
-                                  servicesData,
-                                  jobsData,
-
-                                  boatsData,
-                                  camionsData,
-                                  caravansData,
-                                  carsData,
-                                  enginsData,
-                                  motosData,
-                                  scootersData,
-                                  taxiaeroportsData,
-                                  transportationsData,
-                                  velosData
-                                  
-                                )}
+                            {renderedComponent || <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
+                              Please select a category to view details.</SoftTypography>}
 
 
 
