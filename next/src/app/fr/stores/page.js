@@ -4,6 +4,9 @@ import Script from 'next/script';
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
+
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+
   return {
     title: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
     description: 'Explorez les meilleurs magasins et entreprises sur RENTS.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
@@ -16,7 +19,7 @@ export async function generateMetadata() {
       description: 'Découvrez des entreprises fiables sur RENTS.ma. Explorez des magasins proposant des locations de voitures, propriétés, équipements et plus encore.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: categoryImage, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
@@ -27,7 +30,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
       description: 'Explorez les meilleurs magasins et entreprises sur RENTS.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: categoryImage, // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: 'https://rents.ma/fr/stores',

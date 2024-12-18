@@ -4,6 +4,9 @@ import Script from 'next/script';
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
+
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+
   return {
     title: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
     description: 'استكشف أفضل المتاجر والأعمال على RENTS.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
@@ -16,7 +19,7 @@ export async function generateMetadata() {
       description: 'اكتشف الأعمال الموثوقة على RENTS.ma. استكشف المتاجر التي تقدم تأجير السيارات والعقارات والمعدات والمزيد.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
+          url: categoryImage, // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
@@ -27,7 +30,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
       description: 'استكشف أفضل المتاجر والأعمال على RENTS.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
+      image: categoryImage, // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
     },
     alternates: {
       canonical: 'https://rents.ma/ar/stores',

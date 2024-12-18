@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 
 export async function generateMetadata({ params }) {
   const { city, category, type } = params;
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
     title: `استئجار ${type} في ${city} - RENTS.ma`,
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }) {
       description: `استكشف عروض تأجير ${type} موثوقة في ${city}. اعثر على أفضل العروض من مزودين موثوقين على RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
+          url: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `استئجار ${type} في ${city} - RENTS.ma`,
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `استئجار ${type} في ${city} - RENTS.ma`,
       description: `اكتشف أفضل خيارات تأجير ${type} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، اعثر على أفضل العروض المتاحة في ${city}.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
+      image: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/${city}/${category}/${type}`,

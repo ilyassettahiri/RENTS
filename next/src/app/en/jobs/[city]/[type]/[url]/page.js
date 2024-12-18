@@ -10,6 +10,27 @@ import PropTypes from 'prop-types';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/jobs/${params.url}`;
+
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
   return {
     title: `${type} Job in ${city} - Apply on RENTS.ma`,
     description: `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`,
@@ -22,7 +43,7 @@ export async function generateMetadata({ params }) {
       description: `View details for this ${type} job in ${city}. Discover requirements, job description, and connect with the hiring company.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a job-specific or generic image
+          url: listingPicture, // Replace with a job-specific or generic image
           width: 1200,
           height: 630,
           alt: `${type} Job in ${city} - Apply on RENTS.ma`,
@@ -33,7 +54,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${type} Job in ${city} - Apply on RENTS.ma`,
       description: `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a job-specific or generic image
+      image: listingPicture, // Replace with a job-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,

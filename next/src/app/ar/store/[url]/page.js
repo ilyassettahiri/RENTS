@@ -6,6 +6,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { url } = params;
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
     title: `متجر ${url} - RENTS.ma | اكتشف أعمالاً موثوقة`,
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }) {
       description: `استكشف متجر ${url} على RENTS.ma. اكتشف تأجيرات موثوقة للسيارات والعقارات والمعدات والمزيد.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
+          url: categoryImage, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `متجر ${url} - RENTS.ma`,
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `متجر ${url} - RENTS.ma | اكتشف أعمالاً موثوقة`,
       description: `اكتشف التأجيرات والخدمات الموثوقة في متجر ${url} على RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
+      image: categoryImage, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/store/${url}`,

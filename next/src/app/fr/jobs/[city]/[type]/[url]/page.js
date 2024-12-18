@@ -10,6 +10,28 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/jobs/${params.url}`;
+
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
   return {
     title: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
     description: `Découvrez cette opportunité d'emploi ${type} à ${city} sur RENTS.ma. Consultez les détails du poste, les exigences et contactez l'entreprise recruteuse.`,
@@ -22,7 +44,7 @@ export async function generateMetadata({ params }) {
       description: `Consultez les détails de ce poste ${type} à ${city}. Découvrez les exigences, la description et contactez l'entreprise recruteuse.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
@@ -33,7 +55,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
       description: `Découvrez cette opportunité d'emploi ${type} à ${city} sur RENTS.ma. Consultez les détails du poste et contactez l'entreprise recruteuse.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: listingPicture, // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: `https://rents.ma/fr/jobs/${city}/${type}/${params.url}`,

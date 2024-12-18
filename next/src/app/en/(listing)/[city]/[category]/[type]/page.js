@@ -8,6 +8,8 @@ import PropTypes from 'prop-types';
 export async function generateMetadata({ params }) {
   const { city, category, type } = params;
 
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
+
   return {
     title: `Find ${type} for Rent in ${city} - RENTS.ma`,
     description: `Explore top listings for ${type} rentals in ${city} on RENTS.ma. Find quality options and trusted providers to meet your needs in ${city}.`,
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }) {
       description: `Explore trusted listings for ${type} rentals in ${city}. Find quality options from trusted providers on RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+          url: categoryImage, // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
           alt: `Find ${type} for Rent in ${city} - RENTS.ma`,
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Find ${type} for Rent in ${city} - RENTS.ma`,
       description: `Discover top ${type} rental options in ${city} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${city}.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+      image: categoryImage, // Replace with a type-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/${city}/${category}/${type}`,

@@ -10,6 +10,30 @@ import PropTypes from 'prop-types';
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
 
+
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+  const listingEndpoint = `${API_URL}/services/${params.url}`;
+
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
   return {
     title: `توظيف ${type} في ${city} - خدمات موثوقة على RENTS.ma`,
     description: `اكتشف جميع تفاصيل خدمات ${type} في ${city}. تواصل مع مقدمي الخدمات الموثوقين على RENTS.ma للحصول على خدمات موثوقة ومحترفة.`,
@@ -22,7 +46,7 @@ export async function generateMetadata({ params }) {
       description: `اكتشف خدمات ${type} موثوقة في ${city}. اعرف التفاصيل وتواصل مع المحترفين على RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
+          url: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
           width: 1200,
           height: 630,
           alt: `توظيف ${type} في ${city} - خدمات موثوقة على RENTS.ma`,
@@ -33,7 +57,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `توظيف ${type} في ${city} - خدمات موثوقة على RENTS.ma`,
       description: `اكتشف خدمات ${type} موثوقة في ${city}. اعرف التفاصيل وتواصل مع المحترفين على RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
+      image: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
     },
     alternates: {
       canonical: `https://rents.ma/ar/services/${city}/${type}/${url}`,

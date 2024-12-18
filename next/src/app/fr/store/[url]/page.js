@@ -6,6 +6,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { url } = params;
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
     title: `Magasin ${url} - RENTS.ma | Découvrez des Entreprises de Confiance`,
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }) {
       description: `Explorez le magasin ${url} sur RENTS.ma. Découvrez des locations fiables pour voitures, propriétés, équipements et plus encore.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: categoryImage, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: `Magasin ${url} - RENTS.ma`,
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Magasin ${url} - RENTS.ma | Découvrez des Entreprises de Confiance`,
       description: `Découvrez des services et des locations fiables au magasin ${url} sur RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: categoryImage, // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: `https://rents.ma/fr/store/${url}`,

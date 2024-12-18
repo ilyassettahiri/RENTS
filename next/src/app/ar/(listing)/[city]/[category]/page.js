@@ -4,6 +4,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { city, category } = params;
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
     title: `استئجار ${category} في ${city} - RENTS.ma`,
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }) {
       description: `اكتشف أفضل خيارات تأجير ${category} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
+          url: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `استئجار ${category} في ${city} - RENTS.ma`,
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `استئجار ${category} في ${city} - RENTS.ma`,
       description: `اكتشف أفضل خيارات تأجير ${category} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، استأجر الآن بسهولة.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
+      image: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/${city}/${category}`,

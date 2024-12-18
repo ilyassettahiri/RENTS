@@ -6,6 +6,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { url } = params;
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
     title: `${url} Store - RENTS.ma | Discover Trusted Businesses`,
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }) {
       description: `Explore the ${url} store on RENTS.ma. Discover trusted rentals for cars, properties, equipment, and more.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a store-specific or generic image
+          url: categoryImage, // Replace with a store-specific or generic image
           width: 1200,
           height: 630,
           alt: `${url} Store - RENTS.ma`,
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${url} Store - RENTS.ma | Discover Trusted Businesses`,
       description: `Discover trusted rentals and services at ${url} on RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a store-specific or generic image
+      image: categoryImage, // Replace with a store-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/store/${url}`,

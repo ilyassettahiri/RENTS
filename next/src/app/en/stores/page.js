@@ -4,6 +4,9 @@ import Script from 'next/script';
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
+
+  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+
   return {
     title: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
     description: 'Explore the top stores and businesses on RENTS.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
@@ -16,7 +19,7 @@ export async function generateMetadata() {
       description: 'Discover trusted businesses on RENTS.ma. Explore stores offering rentals for cars, properties, equipment, and more.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a store-specific or generic image
+          url: categoryImage, // Replace with a store-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
@@ -27,7 +30,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
       description: 'Explore the top stores and businesses on RENTS.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a store-specific or generic image
+      image: categoryImage, // Replace with a store-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/en/stores',

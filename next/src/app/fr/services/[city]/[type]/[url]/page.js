@@ -11,6 +11,30 @@ import PropTypes from 'prop-types';
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
 
+
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+  const listingEndpoint = `${API_URL}/services/${params.url}`;
+
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
   return {
     title: `Engagez ${type} à ${city} - Services Fiables sur RENTS.ma`,
     description: `Découvrez tous les détails sur les services ${type} à ${city}. Connectez-vous avec des prestataires de confiance sur RENTS.ma pour des services fiables et professionnels.`,
@@ -23,7 +47,7 @@ export async function generateMetadata({ params }) {
       description: `Découvrez des services ${type} fiables à ${city}. Consultez les détails et connectez-vous avec des professionnels sur RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: `Engagez ${type} à ${city} - Services Fiables sur RENTS.ma`,
@@ -34,7 +58,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Engagez ${type} à ${city} - Services Fiables sur RENTS.ma`,
       description: `Découvrez des services ${type} fiables à ${city}. Consultez les détails et connectez-vous avec des professionnels sur RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: listingPicture, // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: `https://rents.ma/fr/services/${city}/${type}/${url}`,
