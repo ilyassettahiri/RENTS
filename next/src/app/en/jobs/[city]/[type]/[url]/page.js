@@ -19,6 +19,9 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+
 
   try {
     // Fetch the listing data
@@ -30,21 +33,33 @@ export async function generateMetadata({ params }) {
     });
 
     const listingData = response.data;
+
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
 
   return {
-    title: `${type} Job in ${city} - Apply on RENTS.ma`,
-    description: `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
+
+
     keywords: `${type} job in ${city}, ${city} ${type} job opportunity, ${type} careers in ${city}, ${type} job details ${city}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
-      title: `${type} Job in ${city} - Apply on RENTS.ma`,
-      description: `View details for this ${type} job in ${city}. Discover requirements, job description, and connect with the hiring company.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       images: [
         {
           url: listingPicture, // Replace with a job-specific or generic image
@@ -56,8 +71,10 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${type} Job in ${city} - Apply on RENTS.ma`,
-      description: `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       image: listingPicture, // Replace with a job-specific or generic image
     },
     alternates: {

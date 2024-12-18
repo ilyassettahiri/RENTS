@@ -4,23 +4,59 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
+
 export async function generateMetadata({ params }) {
   const { url } = params;
-  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/stores/${url}`;
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `${url} Store - RENTS.ma | Discover Trusted Businesses`; // Default title
+  let listingDescription = `Explore the ${url} store on RENTS.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingTitle = listingData?.data?.attributes?.name || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_UR}${listingData?.data?.attributes?.profile_picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
 
   return {
-    title: `متجر ${url} - RENTS.ma | اكتشف أعمالاً موثوقة`,
-    description: `استكشف متجر ${url} على RENTS.ma. اكتشف تأجيرات موثوقة للسيارات والعقارات والمعدات والمزيد.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
+
     keywords: `متجر ${url}, أعمال موثوقة, خدمات التأجير, تأجيرات ${url}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/store/${url}`,
-      title: `متجر ${url} - RENTS.ma | اكتشف أعمالاً موثوقة`,
-      description: `استكشف متجر ${url} على RENTS.ma. اكتشف تأجيرات موثوقة للسيارات والعقارات والمعدات والمزيد.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       images: [
         {
-          url: categoryImage, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
+          url: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `متجر ${url} - RENTS.ma`,
@@ -29,9 +65,10 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `متجر ${url} - RENTS.ma | اكتشف أعمالاً موثوقة`,
-      description: `اكتشف التأجيرات والخدمات الموثوقة في متجر ${url} على RENTS.ma.`,
-      image: categoryImage, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+      image: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/store/${url}`,

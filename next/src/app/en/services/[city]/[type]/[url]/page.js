@@ -7,6 +7,10 @@ import ServicePageView from 'src/sections/service-page/service-page-view';
 import PropTypes from 'prop-types';
 
 // ----------------------------------------------------------------------
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
@@ -18,6 +22,10 @@ export async function generateMetadata({ params }) {
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
 
+  let listingTitle = `Hire ${type} in ${city} - Trusted Services on RENTS.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${city}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+
+
   try {
     // Fetch the listing data
     const response = await axios.get(listingEndpoint, {
@@ -28,6 +36,13 @@ export async function generateMetadata({ params }) {
     });
 
     const listingData = response.data;
+
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
@@ -36,15 +51,19 @@ export async function generateMetadata({ params }) {
 
 
   return {
-    title: `Hire ${type} in ${city} - Trusted Services on RENTS.ma`,
-    description: `Discover all the details about ${type} services in ${city}. Connect with trusted providers on RENTS.ma for reliable and professional services.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
+
     keywords: `${type} in ${city}, Hire ${type} in ${city}, Reliable ${type} services ${city}, ${type} professionals ${city}, ${type} on RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/services/${city}/${type}/${url}`,
-      title: `Hire ${type} in ${city} - Trusted Services on RENTS.ma`,
-      description: `Discover trusted ${type} services in ${city}. View details and connect with professionals on RENTS.ma.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       images: [
         {
           url: listingPicture, // Replace with a type-specific or generic image
@@ -56,8 +75,10 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Hire ${type} in ${city} - Trusted Services on RENTS.ma`,
-      description: `Discover trusted ${type} services in ${city}. View details and connect with professionals on RENTS.ma.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       image: listingPicture, // Replace with a type-specific or generic image
     },
     alternates: {

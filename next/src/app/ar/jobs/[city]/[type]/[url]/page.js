@@ -5,7 +5,11 @@ import { cookies } from 'next/headers';
 import JobPageView from 'src/sections/job-page/job-page-view';
 import PropTypes from 'prop-types';
 
-// ----------------------------------------------------------------------
+
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
@@ -14,6 +18,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -25,21 +31,32 @@ export async function generateMetadata({ params }) {
     });
 
     const listingData = response.data;
+
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+
+
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
 
   return {
-    title: `${type} وظيفة في ${city} - قدم الآن على RENTS.ma`,
-    description: `اكتشف فرصة العمل ${type} في ${city} على RENTS.ma. شاهد جميع تفاصيل الوظيفة، المتطلبات، وتواصل مع الشركة المعلنة لتطوير مسيرتك المهنية.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
+
     keywords: `${type} وظيفة في ${city}, فرصة عمل ${type} في ${city}, وظائف ${type} في ${city}, تفاصيل وظيفة ${type} في ${city}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}/${type}/${params.url}`,
-      title: `${type} وظيفة في ${city} - قدم الآن على RENTS.ma`,
-      description: `شاهد تفاصيل وظيفة ${type} في ${city}. اكتشف المتطلبات، وصف الوظيفة، وتواصل مع الشركة المعلنة.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       images: [
         {
           url: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
@@ -51,8 +68,9 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${type} وظيفة في ${city} - قدم الآن على RENTS.ma`,
-      description: `اكتشف فرصة العمل ${type} في ${city} على RENTS.ma. شاهد جميع تفاصيل الوظيفة، المتطلبات، وتواصل مع الشركة المعلنة.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       image: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {

@@ -6,6 +6,10 @@ import JobPageView from 'src/sections/job-page/job-page-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
@@ -15,6 +19,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -26,6 +32,13 @@ export async function generateMetadata({ params }) {
     });
 
     const listingData = response.data;
+
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
@@ -33,15 +46,17 @@ export async function generateMetadata({ params }) {
 
 
   return {
-    title: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
-    description: `Découvrez cette opportunité d'emploi ${type} à ${city} sur RENTS.ma. Consultez les détails du poste, les exigences et contactez l'entreprise recruteuse.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
     keywords: `Emploi ${type} à ${city}, Opportunité d'emploi ${type} ${city}, Carrières ${type} ${city}, Détails d'emploi ${type} à ${city}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/jobs/${city}/${type}/${params.url}`,
-      title: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
-      description: `Consultez les détails de ce poste ${type} à ${city}. Découvrez les exigences, la description et contactez l'entreprise recruteuse.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       images: [
         {
           url: listingPicture, // Remplacez par une image spécifique ou générique
@@ -53,8 +68,9 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
-      description: `Découvrez cette opportunité d'emploi ${type} à ${city} sur RENTS.ma. Consultez les détails du poste et contactez l'entreprise recruteuse.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },
     alternates: {

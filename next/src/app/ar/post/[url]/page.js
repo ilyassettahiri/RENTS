@@ -5,22 +5,61 @@ import ArticleView from 'src/sections/blog/article-view';
 
 import PropTypes from 'prop-types';
 
+
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
+
 export async function generateMetadata({ params }) {
   const { url } = params;
 
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/article/${params.url}`;
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `${url} - Blog Post | RENTS.ma`; // Default title
+  let listingDescription = `Read the blog post "${url}" on RENTS.ma. Explore insights, tips, and information related to rentals in Morocco.`;
+
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingTitle = listingData?.data?.article?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.article?.attributes?.content || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
+
   return {
-    title: `${url} - منشور مدونة | RENTS.ma`,
-    description: `اقرأ منشور المدونة "${url}" على موقع RENTS.ma. اكتشف الرؤى والنصائح والمعلومات المتعلقة بالإيجارات في المغرب.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
     keywords: `مدونة ${url}, مدونة RENTS.ma, إيجارات المغرب, نصائح التأجير, مقال ${url}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/post/${url}`,
-      title: `${url} - منشور مدونة | RENTS.ma`,
-      description: `اكتشف أحدث الرؤى والنصائح مع المقال "${url}" على موقع RENTS.ma.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة محددة للمدونة إذا كانت متوفرة
+          url: listingPicture, // استبدل بصورة محددة للمدونة إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `${url} - منشور مدونة | RENTS.ma`,
@@ -29,9 +68,10 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${url} - منشور مدونة | RENTS.ma`,
-      description: `اكتشف الرؤى والنصائح من المقال "${url}" على موقع RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة محددة للمدونة إذا كانت متوفرة
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+      image: listingPicture, // استبدل بصورة محددة للمدونة إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/post/${url}`,
