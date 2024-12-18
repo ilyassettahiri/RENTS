@@ -6,6 +6,10 @@ import { cookies } from 'next/headers';
 import JobPageView from 'src/sections/job-page/job-page-view';
 import PropTypes from 'prop-types';
 
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;

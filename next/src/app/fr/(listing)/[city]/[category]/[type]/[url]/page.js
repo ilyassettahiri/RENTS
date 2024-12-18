@@ -6,6 +6,10 @@ import { cookies } from 'next/headers';
 import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+}
 
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
@@ -15,6 +19,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingTitle = `Best ${category} for Rent in ${city} - ${type} Available`; // Default title
+  let listingDescription = `Discover this exclusive ${category} (${type}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -26,6 +32,11 @@ export async function generateMetadata({ params }) {
     });
 
     const listingData = response.data;
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
@@ -34,15 +45,17 @@ export async function generateMetadata({ params }) {
 
 
   return {
-    title: `Meilleur ${category} à louer à ${city} - ${type} disponible | RENTS.ma`,
-    description: `Découvrez ce ${category} exclusif (${type}) à louer à ${city}. Explorez les détails, les prix et connectez-vous avec des fournisseurs de confiance sur RENTS.ma.`,
+
+    title: `${listingTitle} | RENTS.ma`,
+    description: listingDescription,
     keywords: `${category} à louer à ${city}, ${city} ${category} en location, Meilleur ${type} à ${city}, Fournisseurs fiables de ${type} à ${city}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}/${type}/${url}`,
-      title: `Meilleur ${category} à louer à ${city} - ${type} disponible | RENTS.ma`,
-      description: `Découvrez des locations exclusives de ${category} (${type}) à ${city}. Consultez les détails et contactez des fournisseurs fiables.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
@@ -54,8 +67,10 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleur ${category} à louer à ${city} - ${type} disponible | RENTS.ma`,
-      description: `Découvrez ce ${category} exclusif (${type}) en location à ${city}. Explorez les détails et contactez des fournisseurs fiables.`,
+
+      title: `${listingTitle} | RENTS.ma`,
+      description: listingDescription,
+
       image: listingPicture, // Replace with listing-specific or generic image
     },
     alternates: {
