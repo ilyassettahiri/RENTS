@@ -10,6 +10,27 @@ import PropTypes from 'prop-types';
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
 
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
+  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+
+  try {
+    // Fetch the listing data
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+
   return {
     title: `Best ${category} for Rent in ${city} - ${type} Available | RENTS.ma`,
     description: `Discover this exclusive ${category} (${type}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`,
@@ -22,7 +43,7 @@ export async function generateMetadata({ params }) {
       description: `Discover exclusive ${category} (${type}) rentals in ${city}. Check details and contact trusted providers.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with listing-specific or generic image
+          url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
           alt: `Best ${category} for Rent in ${city} - ${type}`,
@@ -33,7 +54,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Best ${category} for Rent in ${city} - ${type} Available | RENTS.ma`,
       description: `Discover this exclusive ${category} (${type}) rental in ${city}. Explore details and contact trusted providers.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with listing-specific or generic image
+      image: listingPicture, // Replace with listing-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/${city}/${category}/${type}/${url}`,

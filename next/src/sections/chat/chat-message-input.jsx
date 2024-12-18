@@ -4,31 +4,30 @@
 
 
 import PropTypes from 'prop-types'; // Import PropTypes
-import { useRef, useMemo, useState, useCallback } from 'react';
+import { useRef, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
-import { useRouter } from 'src/routes/hooks';
-import { paths as getPaths } from 'src/routes/paths';
-import { formatISO } from 'date-fns';
+
 import { useTranslation } from 'react-i18next';
 
-import { uuidv4 } from 'src/utils/uuidv4';
+
 import { Iconify } from 'src/components/iconifyy';
-import CrudService from 'src/services/cruds-service';
+
 
 export function ChatMessageInput({
   disabled,
-  recipients,
-  authuser,
-  selectedConversationId,
+
+  message,
+  setMessage,
+  handleSendMessage,
 }) {
-  const router = useRouter();
+
   const fileRef = useRef(null);
-  const [message, setMessage] = useState('');
+
   const { i18n , t } = useTranslation();
 
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+
 
   const handleAttach = useCallback(() => {
     if (fileRef.current) {
@@ -38,46 +37,7 @@ export function ChatMessageInput({
 
   const handleChangeMessage = useCallback((event) => {
     setMessage(event.target.value);
-  }, []);
-
-  const handleSendMessage = useCallback(async () => {
-    if (!message) return;
-
-    try {
-      const messageData = {
-        id: uuidv4(),
-        attachments: [],
-        body: message,
-        contentType: 'text',
-        createdAt: formatISO(new Date()), // Current time
-        sender_id: authuser.id,
-      };
-
-      if (selectedConversationId) {
-        // Send message to the existing conversation
-        await CrudService.sendMessage(messageData, selectedConversationId);
-      } else if (recipients.length > 0) {
-        // Create a new conversation if one doesn't exist
-        const conversationData = {
-          id: uuidv4(),
-          messages: [messageData],
-          participants: recipients,
-          type: recipients.length > 1 ? 'GROUP' : 'ONE_TO_ONE',
-        };
-
-        const response = await CrudService.createConversation(conversationData, recipients[0].id);
-        const newConversationId = response.data.id;
-
-        console.log('New Conversation ID:', newConversationId);
-        // Redirect to the new conversation
-        router.push(`${paths.eCommerce.chat}?id=${newConversationId}`);
-      }
-
-      setMessage(''); // Clear input
-    } catch (error) {
-      console.error('Failed to send message:', error);
-    }
-  }, [message, authuser.id, recipients, selectedConversationId, router, paths.eCommerce.chat]);
+  }, [setMessage]);
 
   const handleKeyUp = useCallback(
     (event) => {
@@ -132,16 +92,12 @@ export function ChatMessageInput({
   );
 }
 
-// Define prop types
+
 ChatMessageInput.propTypes = {
   disabled: PropTypes.bool.isRequired,
-  recipients: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.number.isRequired,
-    })
-  ).isRequired,
-  authuser: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-  }).isRequired,
-  selectedConversationId: PropTypes.string,
+
+
+  message: PropTypes.string.isRequired,
+  setMessage: PropTypes.func.isRequired,
+  handleSendMessage: PropTypes.func.isRequired, // Add prop type
 };

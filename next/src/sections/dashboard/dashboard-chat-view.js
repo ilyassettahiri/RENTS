@@ -14,6 +14,8 @@ import { useRouter, useSearchParams } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { EmptyContent } from 'src/components/empty-content';
 import { useCollapseNav } from 'src/sections/chat/hooks/use-collapse-nav';
+import { formatISO } from 'date-fns';
+import { uuidv4 } from 'src/utils/uuidv4';
 
 import { Layout } from 'src/sections/chat/layout';
 import { ChatNav } from 'src/sections/chat/chat-nav';
@@ -48,6 +50,7 @@ export default function DashboardChatPage() {
   const roomNav = useCollapseNav(true);
   const conversationsNav = useCollapseNav();
 
+  const [message, setMessage] = useState('');
 
 
 
@@ -109,24 +112,23 @@ export default function DashboardChatPage() {
 
 
 
-        // Update the conversations list
-        queryClient.setQueryData(['conversations'], (prevConversations) =>
+        queryClient.setQueryData(['conversations'], (prevConversations = []) =>
           prevConversations.map((conversation) => {
             if (conversation.id === newMessage.conversation_id) {
-              // Update unreadCount if the conversation is not selected
               const unreadCount = conversation.id === selectedConversationId
                 ? conversation.unreadCount
                 : (conversation.unreadCount || 0) + 1;
 
               return {
                 ...conversation,
-                messages: [...conversation.messages, newMessage],
+                messages: [...(conversation.messages || []), newMessage],
                 unreadCount,
               };
             }
             return conversation;
           })
         );
+
 
 
       });
@@ -203,6 +205,63 @@ export default function DashboardChatPage() {
 
 
 
+  const handleSendMessage = useCallback(async () => {
+    if (!message) return;
+
+
+    try {
+      const messageData = {
+        id: uuidv4(),
+        attachments: [],
+        body: message,
+        contentType: 'text',
+        createdAt: formatISO(new Date()), // Current time
+        sender_id: authuser.id,
+      };
+
+      if (selectedConversationId) {
+        // Send message to the existing conversation
+        await CrudService.sendMessage(messageData, selectedConversationId);
+      } else if (recipients.length > 0) {
+        // Create a new conversation if one doesn't exist
+        const conversationData = {
+          id: uuidv4(),
+          messages: [messageData],
+          participants: recipients,
+          type: recipients.length > 1 ? 'GROUP' : 'ONE_TO_ONE',
+        };
+
+
+
+
+        const response = await CrudService.createConversation(conversationData, recipients[0].id);
+
+
+        const newConversation = response.data;
+
+
+        const newConversationId = response.data.id;
+
+
+
+        queryClient.setQueryData(['conversations'], (prevConversations = []) => [
+          ...prevConversations,
+          {
+            ...newConversation.attributes, // Include new conversation attributes
+            id: newConversation.id,        // Add the ID
+            messages: [messageData],       // Initialize messages with the new message
+          },
+        ]);
+
+        // Redirect to the new conversation
+        router.push(`${paths.eCommerce.chat}?id=${newConversationId}`);
+      }
+
+      setMessage(''); // Clear input
+    } catch (error) {
+      console.error('Failed to send message:', error);
+    }
+  }, [message, authuser.id, queryClient, recipients, selectedConversationId, router, paths.eCommerce.chat]);
 
 
 
@@ -293,13 +352,11 @@ export default function DashboardChatPage() {
               )}
 
               <ChatMessageInput
-                recipients={recipients}
-                selectedConversationId={selectedConversationId}
                 disabled={!recipients.length && !selectedConversationId}
 
-                sender={currentSender}
-
-                authuser={authuser}
+                message={message}
+                setMessage={setMessage}
+                handleSendMessage={handleSendMessage} // Pass as a prop
               />
             </Box>
           ),

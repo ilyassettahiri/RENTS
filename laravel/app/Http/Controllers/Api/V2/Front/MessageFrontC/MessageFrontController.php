@@ -184,6 +184,25 @@ class MessageFrontController extends JsonApiController
                         'phoneNumber' => $receiver->phone_number, // Assuming you have a phone_number field
                         'status' => 'online', // Assuming you determine the user's status
                         'created_at' => $receiver->created_at->toIso8601String(),
+
+
+
+
+                        'authuser' => [
+                            'id' => $authuser->id,
+                            'role' => 'admin', // Assuming role is a field in the users table
+                            'email' => $authuser->email,
+                            'address' => $authuser->address,
+                            'name' => $authuser->name,
+                            'lastActivity' => $authuser->updated_at->toIso8601String(),
+                            'avatarUrl' => $authuser->profile_image,
+                            'phoneNumber' => $authuser->phone_number, // Assuming you have a phone_number field
+                            'status' => 'online', // Assuming you determine the user's status
+                            'created_at' => $authuser->created_at->toIso8601String(),
+                        ],
+
+
+
                     ],
                 ],
             ], 200); // HTTP 200 OK
