@@ -261,7 +261,7 @@ export default function DashboardChatPage() {
     } catch (error) {
       console.error('Failed to send message:', error);
     }
-  }, [message, authuser.id, queryClient, recipients, selectedConversationId, router, paths.eCommerce.chat]);
+  }, [message, authuser.id, userID, queryClient, selectedConversationId, router, paths.eCommerce.chat]);
 
 
 

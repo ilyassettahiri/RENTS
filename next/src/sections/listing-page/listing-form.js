@@ -114,27 +114,35 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
             }}
           />
 
-          <Box
-            sx={{
-              py: 0.5,
-              px: 1.5,
-              borderRadius: 1,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
-            }}
-          >
-            <FilterGuests
-              guests={guests}
-              onDecreaseGuests={handleDecreaseGuests}
-              onIncrementGuests={handleIncrementGuests}
-            />
-          </Box>
+          {category !== 'services' && category !== 'jobs' && (
+
+                    <Box
+                      sx={{
+                        py: 0.5,
+                        px: 1.5,
+                        borderRadius: 1,
+                        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+                      }}
+                    >
+
+
+                          <FilterGuests
+                            guests={guests}
+                            onDecreaseGuests={handleDecreaseGuests}
+                            onIncrementGuests={handleIncrementGuests}
+                          />
+
+
+                    </Box>
+          )}
+
         </Stack>
       </Stack>
 
       <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
 
       <Stack spacing={3} sx={{ p: 2,  }}>
-        {startDate && endDate && (
+        {startDate && endDate && category !== 'jobs'  && (
           <>
             <Box display="flex">
               <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
