@@ -521,11 +521,12 @@ class MessageFrontController extends JsonApiController
         $authuser = Auth::user();
         $userId = $request->query('userID');
 
-        // Log the incoming conversation data for debugging
-        Log::info('Received conversation data:', $request->all());
+
 
         // Extract the first message from the conversation data
         $messageData = $request->input('messages.0'); // Assuming there's only one message in the request
+
+
 
         // If no conversation exists, create a new one
         $conversation = new Conversation();

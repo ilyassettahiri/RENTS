@@ -23,7 +23,7 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import FilterTime from 'src/sections/components/listings/filters/filter-time';
 import FilterGuests from 'src/sections/components/listings/filters/filter-guests';
 
-export default function ListingForm({ tour }) {
+export default function ListingForm({ tour, action = 'Reserve' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const { t } = useTranslation();
@@ -198,7 +198,7 @@ export default function ListingForm({ tour }) {
           }}
         >
 
-          {t('Reserve')} ( <ProductPrice
+          {t(action)} ( <ProductPrice
 
                 price={price}
 
@@ -211,6 +211,8 @@ export default function ListingForm({ tour }) {
     </Card>
   );
 }
+
+
 
 ListingForm.propTypes = {
   tour: PropTypes.shape({
@@ -230,4 +232,6 @@ ListingForm.propTypes = {
       ).isRequired,
     }).isRequired,
   }).isRequired,
+  action: PropTypes.string.isRequired,
+
 };

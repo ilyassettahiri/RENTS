@@ -129,7 +129,7 @@ export default function JobPageView({ params, jobData }) {
                     {isLoading ? (
                       <ListingFormSkeleton />
                     ) : (
-                      <ListingForm tour={jobData.data} />
+                      <ListingForm tour={jobData.data} action = 'Postuler'/>
                     )}
                   </Grid>
 
@@ -171,7 +171,7 @@ export default function JobPageView({ params, jobData }) {
                 {isLoading ? (
                   <ListingFormSkeleton />
                 ) : (
-                  <ListingForm tour={jobData.data} />
+                  <ListingForm tour={jobData.data} action = 'Postuler'/>
                 )}
               </Box>
 

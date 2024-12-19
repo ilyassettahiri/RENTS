@@ -95,8 +95,6 @@ export default function StoreView({ params }) {
   useEffect(() => {
     if (storeData?.favorites) {
 
-      console.log('Store Data:', storeData); // Log storeData
-      console.log('Favorites:', storeData.favorites); // Log favorites from storeData
 
       setFavorites(storeData.favorites);
     }

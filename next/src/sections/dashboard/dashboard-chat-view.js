@@ -222,19 +222,19 @@ export default function DashboardChatPage() {
       if (selectedConversationId) {
         // Send message to the existing conversation
         await CrudService.sendMessage(messageData, selectedConversationId);
-      } else if (recipients.length > 0) {
+      } else {
         // Create a new conversation if one doesn't exist
         const conversationData = {
           id: uuidv4(),
           messages: [messageData],
-          participants: recipients,
-          type: recipients.length > 1 ? 'GROUP' : 'ONE_TO_ONE',
+
         };
 
 
 
 
-        const response = await CrudService.createConversation(conversationData, recipients[0].id);
+
+        const response = await CrudService.createConversation(conversationData, userID);
 
 
         const newConversation = response.data;
