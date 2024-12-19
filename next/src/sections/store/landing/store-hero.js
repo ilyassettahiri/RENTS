@@ -246,17 +246,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
                                 </Link>
-                                <Iconify icon="carbon:star-filled" sx={{ ml:1, color: 'warning.main' }} />
-                                <Box sx={{ typography: 'h6' }}>
-                                  {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
-                                </Box>
-                                <Link variant="body2" sx={{ color: 'text.secondary' }}>
 
-                                    <TextMaxLine variant="body2" line={1}>
-                                      ({fShortenNumber(total_reviews)} {t('Reviews')})
-                                    </TextMaxLine>
-
-                                </Link>
 
                             </Stack>
 
@@ -275,19 +265,17 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                                 </Box>
 
-                                <Iconify icon="carbon:location" sx={{  ml:1 }}/>
-
-                                <Box sx={{ typography: 'body2' }}>
-
-
-
+                                <Iconify icon="carbon:star-filled" sx={{ ml:1, color: 'warning.main' }} />
+                                <Box sx={{ typography: 'h6' }}>
+                                  {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
+                                </Box>
+                                <Link variant="body2" sx={{ color: 'text.secondary' }}>
 
                                     <TextMaxLine variant="body2" line={1}>
-
-                                      {capitalizeFirstLetter(city)}
+                                      ({fShortenNumber(total_reviews)} {t('Reviews')})
                                     </TextMaxLine>
 
-                                </Box>
+                                </Link>
 
 
 

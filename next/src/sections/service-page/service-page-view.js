@@ -17,14 +17,20 @@ import Review from 'src/sections/review/review';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+import ListingImageSkeleton from 'src/sections/listing-page/listing-image-skeleton';
+import ListingImage from 'src/sections/listing-page/listing-image';
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
 import ListingForm from 'src/sections/listing-page/listing-form';
 import ListingsCarouselService from 'src/sections/home/lisings-carousel-service';
-import Map from 'src/components/map';
-
-
 import ListingHeaderSkeleton from 'src/sections/listing-page/listing-header-skeleton';
+
+import ListingHeader from 'src/sections/listing-page/listing-header';
+
+import Map from 'src/components/map';
+import MarkdownSkeleton from 'src/components/markdown/markdown-skeleton';
+
+
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
 import ListingFormSkeleton from 'src/sections/listing-page/listing-form-skeleton';
 import ServicesDetailsHero from '../components/services/details/services-details-hero';
@@ -54,21 +60,23 @@ export default function ServicePageView({ params, serviceData }) {
 
 
 
+
+
+
   const memoizedserviceData = useMemo(() => {
-    const specifications = serviceData?.data?.attributes?.specifications || [];
-    const recentListings = serviceData?.data?.attributes?.recentlistings || [];
-    const sellerlistings = serviceData?.data?.attributes?.sellerlistings || [];
-
-    const serviceEmpty = !recentListings.length;
-
+    const attributes = serviceData.data?.attributes || {};
     return {
-      specifications,
-      recentListings,
-      sellerlistings,
-      favorites: serviceData?.favorites || [],
-      serviceEmpty,
+      images: attributes.images || [],
+      specifications: attributes.specifications || [],
+      recentListings: attributes.recentlistings || [],
+      sellerListings: attributes.sellerlistings || [],
+      reviewsListings: attributes.reviewslistings || [],
+      description: attributes.description || '',
+      seller: attributes.seller || {},
+
     };
   }, [serviceData]);
+
 
 
 
@@ -85,15 +93,21 @@ export default function ServicePageView({ params, serviceData }) {
   return (
 
 
+
+
+
     <>
-          {isLoading? (
-            <ServicesDetailsHeroSkeleton />
-          ) : (
-
-            <ServicesDetailsHero job={serviceData.data} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
 
 
-          )}
+
+
+        {isLoading ? (
+          <ListingImageSkeleton />
+        ) : (
+            <ListingImage images={memoizedserviceData.images || []}  params={params}/>
+        )}
+
+
 
         <Container
           maxWidth={false}
@@ -135,13 +149,34 @@ export default function ServicePageView({ params, serviceData }) {
               <Grid xs={12} md={7} lg={8}>
 
 
+
+
+              {isLoading ? (
+                  <ListingHeaderSkeleton />
+                ) : (
+
+                  <ListingHeader
+                  tour={serviceData.data}
+                  seller={memoizedserviceData.seller}
+                  favorites={favorites}
+                  onFavoriteToggle={handleFavoriteToggle}
+                />
+
+
+                )}
+
+
+              <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+
+
+
                 {isLoading ? (
                   <ListingHeaderSkeleton />
                 ) : (
                   <ListingSummary
-                  specifications={memoizedserviceData.specifications}
-                  description={serviceData?.data?.attributes?.description}
-                  category="services"
+                    specifications={memoizedserviceData.specifications}
+                    description={memoizedserviceData.description}
+                    category="services"
                   />
                 )}
 
@@ -180,8 +215,8 @@ export default function ServicePageView({ params, serviceData }) {
               <Review
                 category="services"
                 url={url}
-                reviews={serviceData.data.attributes.reviewslistings}
-                seller={serviceData.data.attributes.seller}
+                reviews={memoizedserviceData.reviewsListings}
+                seller={memoizedserviceData.seller}
               />
             )}
 
@@ -189,7 +224,7 @@ export default function ServicePageView({ params, serviceData }) {
             <Divider sx={{ my: 10 }} />
 
 
-            {serviceData && <ListingsCarouselService tours={memoizedserviceData.sellerlistings} title={t('Other listings from this store')} />}
+            {serviceData && <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />}
 
 
 
@@ -199,7 +234,9 @@ export default function ServicePageView({ params, serviceData }) {
         </Container>
 
 
+
     </>
+
   );
 }
 

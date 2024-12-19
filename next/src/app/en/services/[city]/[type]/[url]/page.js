@@ -101,8 +101,15 @@ export async function generateMetadata({ params }) {
 export default async function ServicePage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const serviceEndpoint = `${API_URL}/services/${params.url}`;
-  const { city, type, url } = params;
+
   const authToken = cookies().get('authToken')?.value;
+
+  const enhancedParams = {
+    ...params,
+    category: params.category || 'services', // Add 'category' if not present
+  };
+
+  const { city, type, url, category } = enhancedParams;
 
   try {
     // Fetch job data server-side
@@ -142,7 +149,7 @@ export default async function ServicePage({ params }) {
             }),
           }}
         />
-        <ServicePageView params={params} serviceData={serviceData} />
+        <ServicePageView params={enhancedParams} serviceData={serviceData} />
       </>
     );
 
@@ -151,7 +158,7 @@ export default async function ServicePage({ params }) {
     console.error('Error fetching service data:', error);
 
 
-    return <ServicePageView params={params} serviceData={null} />;
+    return <ServicePageView params={enhancedParams} serviceData={null} />;
   }
 }
 
@@ -159,6 +166,8 @@ ServicePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
+    category: PropTypes.string.isRequired,
+
     url: PropTypes.string.isRequired,
   }).isRequired,
 };
