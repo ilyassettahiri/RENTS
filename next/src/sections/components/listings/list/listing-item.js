@@ -33,6 +33,8 @@ import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import ProductPrice from 'src/sections/store/common/product-price';
 
+import Verified from 'src/sections/components/listings/list/verified';
+
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
@@ -310,7 +312,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                       <TextMaxLine variant="subtitle2" line={1}>
 
-                        {capitalizeFirstLetter(seller.name)}
+                        {capitalizeFirstLetter(seller.name)} <Verified/>
                       </TextMaxLine>
 
 

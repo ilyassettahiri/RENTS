@@ -442,8 +442,15 @@ class ServicePageController extends JsonApiController
 
 
                     'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
-                        return $image->picture;
+
+
+                        return [
+                            'picture' => $image->picture,
+                            'alttext' => $image->alttext,
+                        ];
                     }),
+
+
 
                     'seller' => [
                         'name' => $userStore ? $userStore->name : $user->name,

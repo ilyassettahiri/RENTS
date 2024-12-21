@@ -216,7 +216,6 @@ ListingImage.propTypes = {
 
 function PhotoItem({ photo,  id , alttext, params }) {
 
-  console.log('Params:', params);
 
   const isMdUp = useResponsive('up', 'md');
 

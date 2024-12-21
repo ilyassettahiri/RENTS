@@ -30,6 +30,7 @@ import { useRouter } from 'src/routes/hooks';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import TextMaxLine from 'src/components/text-max-line';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import Popover from '@mui/material/Popover';
 import Checkbox from '@mui/material/Checkbox';
@@ -265,13 +266,13 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                       color="inherit"
                     >
                           <TextMaxLine variant="subtitle2" line={1}>
-                            {capitalizeFirstLetter(name)}
+                            {capitalizeFirstLetter(name)} <Verified/>
                           </TextMaxLine>
                     </Link>
                   ) : (
 
                           <TextMaxLine variant="subtitle2" line={1}>
-                            {capitalizeFirstLetter(name)}
+                            {capitalizeFirstLetter(name)} <Verified/>
                           </TextMaxLine>
 
 

@@ -33,6 +33,7 @@ import { fCurrency } from 'src/utils/format-number';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import ProductPrice from 'src/sections/store/common/product-price';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import TextMaxLine from 'src/components/text-max-line';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -72,8 +73,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
     if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
     return jobtypee
       .toLowerCase()
-      .normalize("NFD") // Normalize accents
-      .replace(/[\u0300-\u036f]/g, "") // Remove accents
+
       .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
       .trim()
       .replace(/\s+/g, "-"); // Replace spaces with hyphens
@@ -287,7 +287,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                           <TextMaxLine variant="subtitle2" line={1}>
 
-                            {capitalizeFirstLetter(seller.name)}
+                            {capitalizeFirstLetter(seller.name)} <Verified/>
                           </TextMaxLine>
 
 

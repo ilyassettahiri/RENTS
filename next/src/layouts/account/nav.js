@@ -17,6 +17,7 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useRouter, useActiveLink } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import Typography from '@mui/material/Typography';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import Iconify from 'src/components/iconify';
@@ -168,7 +169,7 @@ export default function Nav({ open, onClose }) {
 
         <Stack spacing={0.5} alignItems="center">
           <TextMaxLine variant="subtitle1" line={1}>
-            {user ? `${user.name} ` : 'Loading...'}
+            {user ? `${user.name} ` : 'Loading...'} <Verified/>
           </TextMaxLine>
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
             {user ? user.emailAddress : 'Loading...'}

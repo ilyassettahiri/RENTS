@@ -30,6 +30,7 @@ import Stack from '@mui/material/Stack';
 import Link from '@mui/material/Link';
 import IconButton from '@mui/material/IconButton';
 import Checkbox from '@mui/material/Checkbox';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { fShortenNumber } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
@@ -241,7 +242,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                                     <TextMaxLine variant="h5" line={1}>
 
-                                      {capitalizeFirstLetter(name)}
+                                      {capitalizeFirstLetter(name)} <Verified/>
                                     </TextMaxLine>
 
 

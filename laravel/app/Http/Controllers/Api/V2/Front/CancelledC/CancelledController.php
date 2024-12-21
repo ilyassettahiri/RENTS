@@ -99,6 +99,7 @@ use App\Models\Pressurewasher  ;
 use App\Models\Service  ;
 
 
+use App\Models\Article  ;
 
 use App\Models\Boat  ;
 use App\Models\Camion  ;
@@ -193,10 +194,38 @@ class CancelledController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $listings = Listing::all();
+        $stores = Onlinestore::all();
+        $articles = Article::all();
+
+
+        $getJobOrServiceType = function ($listing) {
+            $removeSpecialCharacters = function ($string) {
+                // Remove all special characters except spaces and hyphens
+                $string = preg_replace('/[^a-zA-Z0-9\s-]/', '', $string);
+
+                // Replace spaces with hyphens, convert to lowercase
+                return strtolower(str_replace(' ', '-', $string));
+            };
+
+            if ($listing->category === 'jobs') {
+                $job = Job::where('url', $listing->url)->first();
+                return $job ? $removeSpecialCharacters($job->responsibilities) : null;
+            } elseif ($listing->category === 'services') {
+                $service = Service::where('url', $listing->url)->first();
+                return $service ? $removeSpecialCharacters($service->type_service) : null;
+            }
+            return null; // Return null if not jobs or services
+        };
+
+
+
 
         // Ensure JSON:API compliance
         return response()->json([
-            'data' => $listings->map(function ($listing) {
+            'listings' => $listings->map(function ($listing) use ($getJobOrServiceType) {
+
+                $jobtype = $getJobOrServiceType($listing);
+
                 return [
                     'type' => 'listings',
                     'id' => $listing->id,
@@ -206,10 +235,10 @@ class CancelledController extends JsonApiController
                         'title' => $listing->title,
                         'city' => $listing->city,
                         'price' => $listing->price,
+                        'type' => $jobtype,
                         'status' => $listing->status,
                         'picture' => $listing->picture,
                         'id' => $listing->id,
-
                         'user_id' => $listing->user_id,
                         'created_at' => $listing->created_at,
                         'updated_at' => $listing->updated_at,
@@ -221,6 +250,30 @@ class CancelledController extends JsonApiController
                                 'id' => $listing->user_id,
                             ],
                         ],
+                    ],
+                ];
+            }),
+            'stores' => $stores->map(function ($store) {
+                return [
+                    'type' => 'stores',
+                    'id' => $store->id,
+                    'attributes' => [
+                        'url' => $store->url,
+                        'name' => $store->name,
+                        'created_at' => $store->created_at,
+                        'updated_at' => $store->updated_at,
+                    ],
+                ];
+            }),
+            'articles' => $articles->map(function ($article) {
+                return [
+                    'type' => 'articles',
+                    'id' => $article->id,
+                    'attributes' => [
+                        'url' => $article->url,
+                        'title' => $article->title,
+                        'created_at' => $article->created_at,
+                        'updated_at' => $article->updated_at,
                     ],
                 ];
             }),

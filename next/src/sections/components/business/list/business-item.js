@@ -26,6 +26,7 @@ import { useTranslation } from 'react-i18next';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 import Popover from '@mui/material/Popover';
@@ -208,7 +209,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   >
                   <TextMaxLine variant="h6" line={1}>
 
-                    {capitalizeFirstLetter(name)}
+                    {capitalizeFirstLetter(name)} <Verified/>
                   </TextMaxLine>
                 </Link>
 
@@ -295,7 +296,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                         <TextMaxLine variant="subtitle2" line={1}>
 
-                        {capitalizeFirstLetter(name)}
+                        {capitalizeFirstLetter(name)} <Verified/>
                         </TextMaxLine>
 
                         </Link>

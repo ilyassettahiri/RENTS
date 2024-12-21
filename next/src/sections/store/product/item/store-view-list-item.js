@@ -62,8 +62,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
     if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
     return jobtypee
       .toLowerCase()
-      .normalize("NFD") // Normalize accents
-      .replace(/[\u0300-\u036f]/g, "") // Remove accents
+
       .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
       .trim()
       .replace(/\s+/g, "-"); // Replace spaces with hyphens
