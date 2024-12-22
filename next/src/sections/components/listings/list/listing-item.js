@@ -310,10 +310,13 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
 
-                      <TextMaxLine variant="subtitle2" line={1}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                    <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {capitalizeFirstLetter(seller.name)}
+                    </TextMaxLine>
+                    <Verified />
+                  </Box>
 
-                        {capitalizeFirstLetter(seller.name)} <Verified/>
-                      </TextMaxLine>
 
 
 

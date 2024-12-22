@@ -240,10 +240,14 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
 
-                                    <TextMaxLine variant="h5" line={1}>
 
-                                      {capitalizeFirstLetter(name)} <Verified/>
-                                    </TextMaxLine>
+
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                                      <TextMaxLine variant="h5" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                        {capitalizeFirstLetter(name)}
+                                      </TextMaxLine>
+                                      <Verified />
+                                    </Box>
 
 
                                 </Link>

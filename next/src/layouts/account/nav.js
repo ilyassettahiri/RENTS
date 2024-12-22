@@ -168,9 +168,20 @@ export default function Nav({ open, onClose }) {
         </Stack>
 
         <Stack spacing={0.5} alignItems="center">
-          <TextMaxLine variant="subtitle1" line={1}>
-            {user ? `${user.name} ` : 'Loading...'} <Verified/>
-          </TextMaxLine>
+
+
+
+
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                    <TextMaxLine variant="subtitle1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {user ? `${user.name} ` : 'Loading...'}
+                    </TextMaxLine>
+                    <Verified />
+          </Box>
+
+
+
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
             {user ? user.emailAddress : 'Loading...'}
           </TextMaxLine>

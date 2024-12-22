@@ -3,9 +3,14 @@ import Avatar from '@mui/material/Avatar';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types'; // Import PropTypes
+import TextMaxLine from 'src/components/text-max-line';
+import Box from '@mui/material/Box';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { Iconify } from 'src/components/iconifyy';
 import { CollapseButton } from './styles';
+import Verified from 'src/sections/components/listings/list/verified';
+
 
 export function ChatRoomSingle({ participant }) {
   const collapse = useBoolean(true);
@@ -18,7 +23,15 @@ export function ChatRoomSingle({ participant }) {
         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${participant?.avatarUrl}`}
         sx={{ width: 96, height: 96, mb: 2 }}
       />
-      <Typography variant="subtitle1">{participant?.name}</Typography>
+
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                          <TextMaxLine variant="subtitle1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {participant?.name}
+                          </TextMaxLine>
+                          <Verified />
+                </Box>
+
+
       <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
         {participant?.role}
       </Typography>

@@ -207,10 +207,18 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                     href={`${paths.eCommerce.stores}/${url}`}
                   >
-                  <TextMaxLine variant="h6" line={1}>
 
-                    {capitalizeFirstLetter(name)} <Verified/>
-                  </TextMaxLine>
+
+
+
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                    <TextMaxLine  variant="h6" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {capitalizeFirstLetter(name)}
+                    </TextMaxLine>
+                    <Verified />
+                  </Box>
+
+
                 </Link>
 
 
@@ -294,10 +302,14 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                        <TextMaxLine variant="subtitle2" line={1}>
 
-                        {capitalizeFirstLetter(name)} <Verified/>
-                        </TextMaxLine>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                          <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {capitalizeFirstLetter(name)}
+                          </TextMaxLine>
+                          <Verified />
+                        </Box>
+
 
                         </Link>
                       <Stack

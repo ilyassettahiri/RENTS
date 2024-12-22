@@ -5,6 +5,9 @@ import PropTypes from 'prop-types'; // Import PropTypes
 import { useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import MenuList from '@mui/material/MenuList';
@@ -12,6 +15,7 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fToNow } from 'src/utils/format-time';
@@ -54,7 +58,16 @@ export function ChatHeaderDetail({ collapseNav, participants, loading }) {
       </Badge>
 
       <ListItemText
-        primary={singleParticipant?.name}
+
+
+        primary={
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+            <Typography noWrap component="span" variant="subtitle2">
+              {singleParticipant?.name}
+            </Typography>
+            <Verified />
+          </Box>
+        }
         secondary={
           singleParticipant?.status === 'offline'
             ? fToNow(singleParticipant?.lastActivity)

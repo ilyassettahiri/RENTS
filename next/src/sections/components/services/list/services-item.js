@@ -285,12 +285,15 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-                          <TextMaxLine variant="subtitle2" line={1}>
-
-                            {capitalizeFirstLetter(seller.name)} <Verified/>
-                          </TextMaxLine>
 
 
+
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                            <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {capitalizeFirstLetter(seller.name)}
+                            </TextMaxLine>
+                            <Verified />
+                          </Box>
 
 
 

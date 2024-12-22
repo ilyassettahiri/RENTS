@@ -13,6 +13,7 @@ import PropTypes from 'prop-types'; // Import PropTypes
 import { paths as getPaths } from 'src/routes/paths';
 import { useTranslation } from 'react-i18next';
 
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { useRouter } from 'src/routes/hooks';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -87,7 +88,17 @@ export function ChatNavItem({ selected, collapse, conversation, onCloseMobile, o
         {!collapse && (
           <>
             <ListItemText
-              primary={name}
+
+
+              primary={
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                  <Typography noWrap component="span" variant="subtitle2">
+                    {name}
+                  </Typography>
+                  <Verified />
+                </Box>
+              }
+
               primaryTypographyProps={{ noWrap: true, component: 'span', variant: 'subtitle2' }}
               secondary={lastMessageText}
               secondaryTypographyProps={{

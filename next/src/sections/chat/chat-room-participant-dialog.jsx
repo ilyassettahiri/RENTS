@@ -3,10 +3,15 @@ import Avatar from '@mui/material/Avatar';
 import Dialog from '@mui/material/Dialog';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import TextMaxLine from 'src/components/text-max-line';
+import Box from '@mui/material/Box';
+
 import DialogContent from '@mui/material/DialogContent';
+
 import PropTypes from 'prop-types'; // Import PropTypes
 import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconifyy';
+import Verified from 'src/sections/components/listings/list/verified';
 
 // ----------------------------------------------------------------------
 
@@ -30,7 +35,15 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
             {participant.role}
           </Typography>
 
-          <Typography variant="subtitle1">{participant.name}</Typography>
+
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                    <TextMaxLine variant="subtitle1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {participant.name}
+                    </TextMaxLine>
+                    <Verified />
+          </Box>
+
 
           <Stack direction="row" sx={{ typography: 'caption', color: 'text.disabled' }}>
             <Iconify
