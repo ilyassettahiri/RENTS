@@ -302,7 +302,16 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                       <StyledButton>
 
-                        <Iconify icon="mdi:whatsapp" width={22}  onClick={() => window.open(`https://wa.me/${phone}`, '_blank')}/>
+                        <Iconify icon="mdi:whatsapp" width={22}
+
+
+
+                        onClick={() => {
+                          const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+                          window.open(`https://wa.me/${formattedPhone}`, '_blank');
+                        }}
+
+                        />
                       </StyledButton>
 
 

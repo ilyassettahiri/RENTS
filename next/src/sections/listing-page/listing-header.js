@@ -352,7 +352,17 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
         <Stack direction="row" alignItems="center" flexShrink={0}>
 
-          <StyledButton onClick={() => window.open(`https://wa.me/${phone}`, '_blank')}>
+          <StyledButton
+
+
+
+          onClick={() => {
+            const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+            window.open(`https://wa.me/${formattedPhone}`, '_blank');
+          }}
+
+
+          >
             <Iconify icon="mdi:whatsapp" width={26} />
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Whatsapp')}</Typography>
 

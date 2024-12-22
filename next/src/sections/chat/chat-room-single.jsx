@@ -5,11 +5,11 @@ import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types'; // Import PropTypes
 import TextMaxLine from 'src/components/text-max-line';
 import Box from '@mui/material/Box';
+import Verified from 'src/sections/components/listings/list/verified';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { Iconify } from 'src/components/iconifyy';
 import { CollapseButton } from './styles';
-import Verified from 'src/sections/components/listings/list/verified';
 
 
 export function ChatRoomSingle({ participant }) {
