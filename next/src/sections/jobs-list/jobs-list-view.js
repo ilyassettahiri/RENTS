@@ -1167,10 +1167,10 @@ export default function JobsListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services'],
+    queryKey: ['jobs'],
     queryFn: () => CrudService.getJobs(),
     onError: (error) => {
-      console.error('Failed to fetch initial services:', error);
+      console.error('Failed to fetch initial jobs:', error);
     },
   });
 
@@ -1192,19 +1192,19 @@ export default function JobsListView() {
 
 
 
-  const services = useMemo(() =>  initialData?.data || [], [initialData]);
+  const jobs = useMemo(() =>  initialData?.data || [], [initialData]);
   const isLoading = isInitialLoading ;
 
 
 
   const memoizedValue = useMemo(() => ({
-    services,
+    jobs,
     favorites,
-    servicesLoading:  isInitialLoading,
-    servicesError:  initialError,
-    servicesFetching: isLoading,
-    servicesEmpty: !isInitialLoading && !(services.length),
-  }), [ isLoading, isInitialLoading, initialError, services, favorites,]);
+    jobsLoading:  isInitialLoading,
+    jobsError:  initialError,
+    jobsFetching: isLoading,
+    jobsEmpty: !isInitialLoading && !(jobs.length),
+  }), [ isLoading, isInitialLoading, initialError, jobs, favorites,]);
 
 
 
@@ -1308,7 +1308,7 @@ export default function JobsListView() {
 
 
 
-      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <ServiceList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
     </Container>
   );
 }

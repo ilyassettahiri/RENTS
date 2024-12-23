@@ -376,6 +376,11 @@ class JobPageController extends JsonApiController
 
                     'phone' => $service->phone,
 
+                    'startdate' => $service->startdate,
+
+                    'enddate' => $service->enddate,
+
+
                     'picture' => $service->picture,
 
                     'id' => $service->id,

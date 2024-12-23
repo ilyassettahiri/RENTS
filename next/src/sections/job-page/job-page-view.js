@@ -21,14 +21,14 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
-import ListingForm from 'src/sections/listing-page/listing-form';
+import JobForm from 'src/sections/job-page/job-form';
 import ListingsCarouselService from 'src/sections/home/lisings-carousel-service';
 import Map from 'src/components/map';
 
 
 import ListingHeaderSkeleton from 'src/sections/listing-page/listing-header-skeleton';
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
-import ListingFormSkeleton from 'src/sections/listing-page/listing-form-skeleton';
+import JobFormSkeleton from 'src/sections/job-page/job-form-skeleton';
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
 
 // ----------------------------------------------------------------------
@@ -127,9 +127,9 @@ export default function JobPageView({ params, jobData }) {
                   }}
                   >
                     {isLoading ? (
-                      <ListingFormSkeleton />
+                      <JobFormSkeleton />
                     ) : (
-                      <ListingForm tour={jobData.data} action = 'Postuler'/>
+                      <JobForm tour={jobData.data} action = 'Postuler'/>
                     )}
                   </Grid>
 
@@ -169,9 +169,9 @@ export default function JobPageView({ params, jobData }) {
 
               <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
                 {isLoading ? (
-                  <ListingFormSkeleton />
+                  <JobFormSkeleton />
                 ) : (
-                  <ListingForm tour={jobData.data} action = 'Postuler'/>
+                  <JobForm tour={jobData.data} action = 'Postuler'/>
                 )}
               </Box>
 
@@ -180,23 +180,14 @@ export default function JobPageView({ params, jobData }) {
 
             <Divider sx={{ my: 10 }} />
 
-            {jobData && (
-              <Review
-                category="jobs"
-                url={url}
-                reviews={jobData.data.attributes.reviewslistings}
-                seller={jobData.data.attributes.seller}
-              />
-            )}
-
-            <Divider sx={{ my: 10 }} />
-
-
-            {jobData && <ListingsCarouselService tours={memoizedJobData.sellerlistings} title={t('Other listings from this store')} />}
 
 
 
-            {jobData && <ListingsCarouselService tours={memoizedJobData.recentListings} title={t('Recommendedforyou')} />}
+
+
+
+
+            {jobData && <ListingsCarouselService tours={memoizedJobData.recentListings} title={t('Similar jobs')} />}
 
 
         </Container>

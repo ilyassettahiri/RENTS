@@ -1134,7 +1134,7 @@ export default function JobsListViewType({ params }) {
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services', city, type, getsearchKeyword],
+    queryKey: ['jobs', city, type, getsearchKeyword],
     queryFn: () => CrudService.getSearchJobType(city, type, getsearchKeyword),
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
@@ -1159,19 +1159,19 @@ export default function JobsListViewType({ params }) {
 
 
 
-  const services = useMemo(() =>  initialData?.data || [], [initialData]);
+  const jobs = useMemo(() =>  initialData?.data || [], [initialData]);
   const isLoading = isInitialLoading ;
 
 
 
   const memoizedValue = useMemo(() => ({
-    services,
+    jobs,
     favorites,
-    servicesLoading:  isInitialLoading,
-    servicesError:  initialError,
-    servicesFetching: isLoading,
-    servicesEmpty: !isInitialLoading && !(services.length),
-  }), [ isLoading, isInitialLoading, initialError, services, favorites,]);
+    jobsLoading:  isInitialLoading,
+    jobsError:  initialError,
+    jobsFetching: isLoading,
+    jobsEmpty: !isInitialLoading && !(jobs.length),
+  }), [ isLoading, isInitialLoading, initialError, jobs, favorites,]);
 
 
 
@@ -1210,7 +1210,7 @@ export default function JobsListViewType({ params }) {
   });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: services, filters: filters.state, sortBy });
+  const dataFiltered = applyFilter({ inputData: jobs, filters: filters.state, sortBy });
 
 
   const canReset =
@@ -1229,7 +1229,7 @@ export default function JobsListViewType({ params }) {
 
 
 
-  const productsEmpty = !services.length;
+  const productsEmpty = !jobs.length;
 
 
 

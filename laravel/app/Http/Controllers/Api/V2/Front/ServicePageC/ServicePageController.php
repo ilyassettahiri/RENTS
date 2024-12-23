@@ -368,6 +368,9 @@ class ServicePageController extends JsonApiController
                     'phone' => $service->phone,
                     'price' => $service->price,
 
+                    'startdate' => $service->startdate,
+
+                    'enddate' => $service->enddate,
 
                     'picture' => $service->picture,
 
