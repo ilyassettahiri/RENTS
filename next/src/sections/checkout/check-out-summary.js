@@ -111,7 +111,7 @@ export default function CheckOutSummary({
     <Card>
       <Box
         sx={{
-          p: 4,
+          px: 2, py: 4,
           pb: 0,
           gap: 3,
           display: 'grid',
@@ -220,7 +220,7 @@ export default function CheckOutSummary({
 
       </Box>
       <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
-      <Stack sx={{ p: 4, pb: 3 }}>
+      <Stack sx={{ px: 2, py: 4, pb: 3 }}>
         <Stack
           spacing={2.5}
           direction={{ xs: 'column', sm: 'row' }}

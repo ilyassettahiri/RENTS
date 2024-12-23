@@ -17,11 +17,7 @@ import { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 const PAYMENT_OPTIONS = [
-  {
-    label: 'Paypal',
-    value: 'paypal',
-    description: 'You will be redirected to PayPal website to complete your purchase securely.',
-  },
+
   {
     label: 'Credit / Debit',
     value: 'creditcard',

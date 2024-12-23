@@ -166,7 +166,7 @@ export default function CheckoutView({ params }) {
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
             <Stack>
-              <StepLabel title="Shipping Information" step="1" />
+              <StepLabel title="Personal Information" step="1" />
 
               {isLoading ? (
                 <ShippingFormSkeleton />

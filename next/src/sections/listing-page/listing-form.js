@@ -85,18 +85,13 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
 
   return (
     <Card>
-      <Stack spacing={3} sx={{ px: 1.5, py: 2 }}>
+      <Stack spacing={3} sx={{ px: 2, py: 4 }}>
 
 
 
-              <ProductPrice
 
-                price={price}
 
-                per={per}
-                sx={{ typography: 'h4' }}
 
-              />
 
 
 
@@ -114,7 +109,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
             }}
           />
 
-          {category !== 'services' && category !== 'jobs' && (
+          {category !== 'services' && (
 
                     <Box
                       sx={{
@@ -139,10 +134,10 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
         </Stack>
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
+      <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
 
-      <Stack spacing={3} sx={{ p: 2,  }}>
-        {startDate && endDate && category !== 'jobs'  && (
+      <Stack spacing={3} sx={{ px: 2, py: 4  }}>
+        {startDate && endDate && (
           <>
             <Box display="flex">
               <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
@@ -204,6 +199,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
             sessionStorage.setItem('startDate', startDate);
             sessionStorage.setItem('endDate', endDate);
           }}
+          sx={{ typography: 'subtitle1' }}
         >
 
           {t(action)} ( <ProductPrice
@@ -211,7 +207,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                 price={price}
 
                 per={per}
-                sx={{ typography: 'body2' }}
+                sx={{ typography: 'subtitle1' }}
 
                 /> )
         </Button>
