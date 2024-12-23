@@ -225,7 +225,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
       </Stack>
 
 
-      <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+      <Divider sx={{ borderStyle: 'dashed', my: 4 }} />
 
       <Stack spacing={{ xs: 3, lg: 0 }} direction={{ xs: 'column', md: 'row' }}>
 

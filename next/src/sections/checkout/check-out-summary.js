@@ -101,9 +101,300 @@ export default function CheckOutSummary({
   }
 
 
+  let content;
 
 
 
+  if (category === 'jobs') {
+
+
+    content = (
+      <Stack spacing={3} sx={{ p: 3 }}>
+
+
+      <LoadingButton
+        type="submit"
+        size="large"
+        variant="contained"
+        color="primary"
+        loading={isSubmitting}
+      >
+        Postuler
+      </LoadingButton>
+      </Stack>
+
+    );
+
+  } else if (category === 'services') {
+
+
+    content = (
+      <>
+
+
+        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+          <Stack
+            spacing={2.5}
+            direction={{ xs: 'column', sm: 'row' }}
+            sx={{
+              p: 2.5,
+              borderRadius: 2,
+              color: 'text.disabled',
+              bgcolor: 'background.neutral',
+            }}
+          >
+            <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+
+
+
+
+
+                <FilterTime
+                  departureDay={departureDay}
+                  onChangeDepartureDay={handleChangeDepartureDay}
+                  sx={{
+                    [`& .${inputBaseClasses.input}`]: {
+                      typography: 'subtitle1',
+                    },
+                    [`& .${inputAdornmentClasses.root}`]: {
+                      display: 'none',
+                    },
+                  }}
+                />
+
+            </Stack>
+
+
+
+          </Stack>
+
+
+
+
+          <Stack spacing={2} sx={{ pt: 3 }}>
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Sub total
+            </Typography>
+            <ProductPriceSample
+
+                      price={subtotal}
+
+
+                      sx={{ typography: 'subtitle1' }}
+
+            />
+          </Box>
+
+            <Box display="flex">
+              <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
+                Discount
+              </Typography>
+              <Typography component="span" variant="subtitle2">
+                {discountValue ? `${discountValue}%` : '-'}
+              </Typography>
+            </Box>
+
+            <Divider sx={{ borderStyle: 'dashed' }} />
+
+            <Box display="flex">
+              <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+                Total
+              </Typography>
+              <Box sx={{ textAlign: 'right' }}>
+                  <ProductPriceSample
+                    price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
+                    sx={{ typography: 'subtitle1', color: 'error.main' }}
+                  />
+              </Box>
+            </Box>
+
+            <TextField
+              fullWidth
+              placeholder="Discount codes / Gifts"
+              value={discountCode}
+              onChange={(e) => setDiscountCode(e.target.value)}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button color="primary" onClick={applyDiscount}>
+                      Apply
+                    </Button>
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            {error && (
+              <Typography variant="body2" color="error">
+                {error}
+              </Typography>
+            )}
+          </Stack>
+
+
+
+
+
+
+
+        </Stack>
+
+
+        <Stack spacing={3} sx={{ p: 3 }}>
+
+
+          <LoadingButton
+            type="submit"
+            size="large"
+            variant="contained"
+            color="primary"
+            loading={isSubmitting}
+          >
+            Complete Booking
+          </LoadingButton>
+        </Stack>
+      </>
+
+    );
+  } else {
+
+    content = (
+      <>
+        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+        <Stack
+          spacing={2.5}
+          direction={{ xs: 'column', sm: 'row' }}
+          sx={{
+            p: 2.5,
+            borderRadius: 2,
+            color: 'text.disabled',
+            bgcolor: 'background.neutral',
+          }}
+        >
+          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+
+
+
+
+
+              <FilterTime
+                departureDay={departureDay}
+                onChangeDepartureDay={handleChangeDepartureDay}
+                sx={{
+                  [`& .${inputBaseClasses.input}`]: {
+                    typography: 'subtitle1',
+                  },
+                  [`& .${inputAdornmentClasses.root}`]: {
+                    display: 'none',
+                  },
+                }}
+              />
+
+          </Stack>
+
+
+
+        </Stack>
+
+
+
+
+        <Stack spacing={2} sx={{ pt: 3 }}>
+        <Box display="flex">
+          <Typography
+            component="span"
+            variant="body2"
+            sx={{ flexGrow: 1, color: 'text.secondary' }}
+          >
+            Sub total
+          </Typography>
+          <ProductPriceSample
+
+                    price={subtotal}
+
+
+                    sx={{ typography: 'subtitle1' }}
+
+          />
+        </Box>
+
+          <Box display="flex">
+            <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
+              Discount
+            </Typography>
+            <Typography component="span" variant="subtitle2">
+              {discountValue ? `${discountValue}%` : '-'}
+            </Typography>
+          </Box>
+
+          <Divider sx={{ borderStyle: 'dashed' }} />
+
+          <Box display="flex">
+            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+              Total
+            </Typography>
+            <Box sx={{ textAlign: 'right' }}>
+                <ProductPriceSample
+                  price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
+                  sx={{ typography: 'subtitle1', color: 'error.main' }}
+                />
+            </Box>
+          </Box>
+
+          <TextField
+            fullWidth
+            placeholder="Discount codes / Gifts"
+            value={discountCode}
+            onChange={(e) => setDiscountCode(e.target.value)}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Button color="primary" onClick={applyDiscount}>
+                    Apply
+                  </Button>
+                </InputAdornment>
+              ),
+            }}
+          />
+
+          {error && (
+            <Typography variant="body2" color="error">
+              {error}
+            </Typography>
+          )}
+        </Stack>
+
+
+
+
+
+
+
+        </Stack>
+
+
+        <Stack spacing={3} sx={{ p: 3 }}>
+
+
+          <LoadingButton
+            type="submit"
+            size="large"
+            variant="contained"
+            color="primary"
+            loading={isSubmitting}
+          >
+            Complete Booking
+          </LoadingButton>
+        </Stack>
+      </>
+
+    );
+  }
 
 
 
@@ -222,291 +513,9 @@ export default function CheckOutSummary({
       <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
 
 
+        {content}
 
 
-      {category === 'jobs' ? (
-
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-
-
-          <LoadingButton
-            type="submit"
-            size="large"
-            variant="contained"
-            color="primary"
-            loading={isSubmitting}
-          >
-            Postuler
-          </LoadingButton>
-          </Stack>
-
-      ) : category === 'services' ? (
-
-
-        <>
-
-
-          <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-            <Stack
-              spacing={2.5}
-              direction={{ xs: 'column', sm: 'row' }}
-              sx={{
-                p: 2.5,
-                borderRadius: 2,
-                color: 'text.disabled',
-                bgcolor: 'background.neutral',
-              }}
-            >
-              <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-
-
-
-
-
-                  <FilterTime
-                    departureDay={departureDay}
-                    onChangeDepartureDay={handleChangeDepartureDay}
-                    sx={{
-                      [`& .${inputBaseClasses.input}`]: {
-                        typography: 'subtitle1',
-                      },
-                      [`& .${inputAdornmentClasses.root}`]: {
-                        display: 'none',
-                      },
-                    }}
-                  />
-
-              </Stack>
-
-
-
-            </Stack>
-
-
-
-
-            <Stack spacing={2} sx={{ pt: 3 }}>
-            <Box display="flex">
-              <Typography
-                component="span"
-                variant="body2"
-                sx={{ flexGrow: 1, color: 'text.secondary' }}
-              >
-                Sub total
-              </Typography>
-              <ProductPriceSample
-
-                        price={subtotal}
-
-
-                        sx={{ typography: 'subtitle1' }}
-
-              />
-            </Box>
-
-              <Box display="flex">
-                <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
-                  Discount
-                </Typography>
-                <Typography component="span" variant="subtitle2">
-                  {discountValue ? `${discountValue}%` : '-'}
-                </Typography>
-              </Box>
-
-              <Divider sx={{ borderStyle: 'dashed' }} />
-
-              <Box display="flex">
-                <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-                  Total
-                </Typography>
-                <Box sx={{ textAlign: 'right' }}>
-                    <ProductPriceSample
-                      price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
-                      sx={{ typography: 'subtitle1', color: 'error.main' }}
-                    />
-                </Box>
-              </Box>
-
-              <TextField
-                fullWidth
-                placeholder="Discount codes / Gifts"
-                value={discountCode}
-                onChange={(e) => setDiscountCode(e.target.value)}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <Button color="primary" onClick={applyDiscount}>
-                        Apply
-                      </Button>
-                    </InputAdornment>
-                  ),
-                }}
-              />
-
-              {error && (
-                <Typography variant="body2" color="error">
-                  {error}
-                </Typography>
-              )}
-            </Stack>
-
-
-
-
-
-
-
-          </Stack>
-
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-
-
-            <LoadingButton
-              type="submit"
-              size="large"
-              variant="contained"
-              color="primary"
-              loading={isSubmitting}
-            >
-              Complete Booking
-            </LoadingButton>
-          </Stack>
-        </>
-
-      ) : (
-
-
-        <>
-          <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-          <Stack
-            spacing={2.5}
-            direction={{ xs: 'column', sm: 'row' }}
-            sx={{
-              p: 2.5,
-              borderRadius: 2,
-              color: 'text.disabled',
-              bgcolor: 'background.neutral',
-            }}
-          >
-            <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-
-
-
-
-
-                <FilterTime
-                  departureDay={departureDay}
-                  onChangeDepartureDay={handleChangeDepartureDay}
-                  sx={{
-                    [`& .${inputBaseClasses.input}`]: {
-                      typography: 'subtitle1',
-                    },
-                    [`& .${inputAdornmentClasses.root}`]: {
-                      display: 'none',
-                    },
-                  }}
-                />
-
-            </Stack>
-
-
-
-          </Stack>
-
-
-
-
-          <Stack spacing={2} sx={{ pt: 3 }}>
-          <Box display="flex">
-            <Typography
-              component="span"
-              variant="body2"
-              sx={{ flexGrow: 1, color: 'text.secondary' }}
-            >
-              Sub total
-            </Typography>
-            <ProductPriceSample
-
-                      price={subtotal}
-
-
-                      sx={{ typography: 'subtitle1' }}
-
-            />
-          </Box>
-
-            <Box display="flex">
-              <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
-                Discount
-              </Typography>
-              <Typography component="span" variant="subtitle2">
-                {discountValue ? `${discountValue}%` : '-'}
-              </Typography>
-            </Box>
-
-            <Divider sx={{ borderStyle: 'dashed' }} />
-
-            <Box display="flex">
-              <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-                Total
-              </Typography>
-              <Box sx={{ textAlign: 'right' }}>
-                  <ProductPriceSample
-                    price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
-                    sx={{ typography: 'subtitle1', color: 'error.main' }}
-                  />
-              </Box>
-            </Box>
-
-            <TextField
-              fullWidth
-              placeholder="Discount codes / Gifts"
-              value={discountCode}
-              onChange={(e) => setDiscountCode(e.target.value)}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <Button color="primary" onClick={applyDiscount}>
-                      Apply
-                    </Button>
-                  </InputAdornment>
-                ),
-              }}
-            />
-
-            {error && (
-              <Typography variant="body2" color="error">
-                {error}
-              </Typography>
-            )}
-          </Stack>
-
-
-
-
-
-
-
-          </Stack>
-
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-
-
-            <LoadingButton
-              type="submit"
-              size="large"
-              variant="contained"
-              color="primary"
-              loading={isSubmitting}
-            >
-              Complete Booking
-            </LoadingButton>
-          </Stack>
-        </>
-      )}
     </Card>
   );
 }

@@ -200,7 +200,7 @@ export default function ListingView({ params, listingData }) {
 
                 <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
 
-                  <Divider sx={{ my: 10 }} />
+
 
 
                     {isLoading ? (
@@ -244,7 +244,7 @@ export default function ListingView({ params, listingData }) {
                 )}
 
 
-                  <Divider sx={{ my: 10 }} />
+                  <Divider sx={{ my: 7 }} />
 
 
 

@@ -85,133 +85,157 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
 
   return (
     <Card>
-      <Stack spacing={3} sx={{ px: 2, py: 4 }}>
+
+
+        <Stack spacing={3} sx={{ px: 2, py: 4 }}>
+
+
+
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography sx={{ typography: 'h5' }}>Price</Typography>
+              <ProductPrice
+                price={price}
+                per={per}
+                sx={{ typography: 'h5' }}
+              />
+            </Stack>
+
+
+
+
+            <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
+
+
+            <Stack spacing={1.5}>
+              <FilterTime
+                departureDay={[startDate, endDate]}
+                onChangeDepartureDay={handleChangeDepartureDay}
+                minDate={new Date(startdate)}
+                maxDate={new Date(enddate)}
+                disabledDateRanges={disabledDateRanges}
+                sx={{
+
+                  borderRadius: 1,
+                  bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+                }}
+              />
+
+              {category !== 'services' && (
+
+                        <Box
+                          sx={{
+                            py: 0.5,
+                            px: 1.5,
+                            borderRadius: 1,
+                            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+                          }}
+                        >
+
+
+                              <FilterGuests
+                                guests={guests}
+                                onDecreaseGuests={handleDecreaseGuests}
+                                onIncrementGuests={handleIncrementGuests}
+                              />
+
+
+                        </Box>
+              )}
+
+            </Stack>
 
 
 
 
 
+          <Stack spacing={3} >
 
 
+            {startDate && endDate && (
+              <>
+                <Box display="flex">
+                  <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
 
+                    {t('TotalDays')}
+                  </Typography>
 
-        <Stack spacing={1.5}>
-          <FilterTime
-            departureDay={[startDate, endDate]}
-            onChangeDepartureDay={handleChangeDepartureDay}
-            minDate={new Date(startdate)}
-            maxDate={new Date(enddate)}
-            disabledDateRanges={disabledDateRanges}
-            sx={{
+                  <Box sx={{ textAlign: 'right' }}>
+                    <Typography
+                      component="span"
+                      variant="subtitle1"
+                      sx={{ display: 'block', color: 'error.main' }}
+                    >
+                      {totalDays} {t('Day')}
+                    </Typography>
+                  </Box>
+                </Box>
 
-              borderRadius: 1,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
-            }}
-          />
+                <Box display="flex">
+                  <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
 
-          {category !== 'services' && (
+                    {t('Total')}
+                  </Typography>
 
-                    <Box
-                      sx={{
-                        py: 0.5,
-                        px: 1.5,
-                        borderRadius: 1,
-                        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
-                      }}
+                  <Box sx={{ textAlign: 'right' }}>
+                    <Typography
+                      component="span"
+                      variant="subtitle1"
+                      sx={{ display: 'block', color: 'error.main' }}
                     >
 
 
-                          <FilterGuests
-                            guests={guests}
-                            onDecreaseGuests={handleDecreaseGuests}
-                            onIncrementGuests={handleIncrementGuests}
-                          />
 
 
-                    </Box>
-          )}
+                      <ProductPriceSample
 
-        </Stack>
-      </Stack>
-
-      <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
-
-      <Stack spacing={3} sx={{ px: 2, py: 4  }}>
-        {startDate && endDate && (
-          <>
-            <Box display="flex">
-              <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-
-                {t('TotalDays')}
-              </Typography>
-
-              <Box sx={{ textAlign: 'right' }}>
-                <Typography
-                  component="span"
-                  variant="subtitle1"
-                  sx={{ display: 'block', color: 'error.main' }}
-                >
-                  {totalDays} {t('Day')}
-                </Typography>
-              </Box>
-            </Box>
-
-            <Box display="flex">
-              <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-
-                {t('Total')}
-              </Typography>
-
-              <Box sx={{ textAlign: 'right' }}>
-                <Typography
-                  component="span"
-                  variant="subtitle1"
-                  sx={{ display: 'block', color: 'error.main' }}
-                >
+                        price={totalPrice}
 
 
+                        sx={{ typography: 'subtitle1' }}
 
+                      />
 
-                  <ProductPriceSample
+                    </Typography>
+                    <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                      (VAT included if applicable)
+                    </Typography>
+                  </Box>
+                </Box>
+              </>
+            )}
 
-                    price={totalPrice}
+            <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
 
+            <Button
+              href={`${paths.travel.checkout}/${category}/${url}`}
+              size="large"
+              variant="contained"
+              color="primary"
+              onClick={() => {
+                sessionStorage.setItem('startDate', startDate);
+                sessionStorage.setItem('endDate', endDate);
+              }}
+              sx={{ typography: 'subtitle1' }}
+            >
 
+              {t(action)} ( <ProductPrice
+
+                    price={price}
+
+                    per={per}
                     sx={{ typography: 'subtitle1' }}
 
-                  />
+                    /> )
+            </Button>
+          </Stack>
 
-                </Typography>
-                <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                  (VAT included if applicable)
-                </Typography>
-              </Box>
-            </Box>
-          </>
-        )}
 
-        <Button
-          href={`${paths.travel.checkout}/${category}/${url}`}
-          size="large"
-          variant="contained"
-          color="primary"
-          onClick={() => {
-            sessionStorage.setItem('startDate', startDate);
-            sessionStorage.setItem('endDate', endDate);
-          }}
-          sx={{ typography: 'subtitle1' }}
-        >
+        </Stack>
 
-          {t(action)} ( <ProductPrice
 
-                price={price}
 
-                per={per}
-                sx={{ typography: 'subtitle1' }}
 
-                /> )
-        </Button>
-      </Stack>
+
     </Card>
   );
 }

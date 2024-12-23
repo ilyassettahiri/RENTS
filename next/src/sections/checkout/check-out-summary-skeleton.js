@@ -15,6 +15,207 @@ import LoadingButton from '@mui/lab/LoadingButton';
 // ----------------------------------------------------------------------
 
 export default function CheckOutSummarySkeleton({category}) {
+
+  let content;
+
+
+  if (category === 'jobs') {
+
+
+    content = (
+          <>
+          </>
+
+    );
+
+  } else if (category === 'services') {
+
+
+    content = (
+        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+        <Stack
+          spacing={2.5}
+          direction={{ xs: 'column', sm: 'row' }}
+          sx={{
+            p: 2.5,
+            borderRadius: 2,
+            color: 'text.disabled',
+            bgcolor: 'background.neutral',
+          }}
+        >
+          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+            <Skeleton variant="rectangular" width={24} height={24} />
+
+            <Stack spacing={0.5}>
+
+              <Skeleton variant="text" width="100%" height={40} />
+            </Stack>
+          </Stack>
+
+          <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />
+
+          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+            <Skeleton variant="rectangular" width={24} height={24} />
+
+            <Stack spacing={0.5}>
+
+              <Skeleton variant="text" width="100%" height={40} />
+            </Stack>
+          </Stack>
+        </Stack>
+
+        <Stack spacing={2} sx={{ pt: 3 }}>
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Sub total
+            </Typography>
+            <Skeleton variant="text" width={80} />
+          </Box>
+
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Discount
+            </Typography>
+            <Skeleton variant="text" width={80} />
+          </Box>
+
+          <Divider sx={{ borderStyle: 'dashed' }} />
+
+          <Box display="flex">
+            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+              Total
+            </Typography>
+
+            <Box sx={{ textAlign: 'right' }}>
+              <Skeleton variant="text" width={100} />
+              <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                (VAT included if applicable)
+              </Typography>
+            </Box>
+          </Box>
+
+          <TextField
+            fullWidth
+            placeholder="Discount codes / Gifts"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Button color="primary" sx={{ mr: -0.5 }}>
+                    Apply
+                  </Button>
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Stack>
+        </Stack>
+
+    );
+
+  } else {
+
+    content = (
+        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+        <Stack
+          spacing={2.5}
+          direction={{ xs: 'column', sm: 'row' }}
+          sx={{
+            p: 2.5,
+            borderRadius: 2,
+            color: 'text.disabled',
+            bgcolor: 'background.neutral',
+          }}
+        >
+          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+            <Skeleton variant="rectangular" width={24} height={24} />
+
+            <Stack spacing={0.5}>
+
+              <Skeleton variant="text" width="100%" height={40} />
+            </Stack>
+          </Stack>
+
+          <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />
+
+          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+            <Skeleton variant="rectangular" width={24} height={24} />
+
+            <Stack spacing={0.5}>
+
+              <Skeleton variant="text" width="100%" height={40} />
+            </Stack>
+          </Stack>
+        </Stack>
+
+        <Stack spacing={2} sx={{ pt: 3 }}>
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Sub total
+            </Typography>
+            <Skeleton variant="text" width={80} />
+          </Box>
+
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Discount
+            </Typography>
+            <Skeleton variant="text" width={80} />
+          </Box>
+
+          <Divider sx={{ borderStyle: 'dashed' }} />
+
+          <Box display="flex">
+            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+              Total
+            </Typography>
+
+            <Box sx={{ textAlign: 'right' }}>
+              <Skeleton variant="text" width={100} />
+              <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                (VAT included if applicable)
+              </Typography>
+            </Box>
+          </Box>
+
+          <TextField
+            fullWidth
+            placeholder="Discount codes / Gifts"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Button color="primary" sx={{ mr: -0.5 }}>
+                    Apply
+                  </Button>
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Stack>
+        </Stack>
+
+    );
+
+
+  }
+
+
+
   return (
     <Card>
       <Box
@@ -52,191 +253,8 @@ export default function CheckOutSummarySkeleton({category}) {
 
       <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
 
-      {category === 'jobs' ? (
 
-        <>
-        </>
-
-      ) : category === 'services' ? (
-
-        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-        <Stack
-          spacing={2.5}
-          direction={{ xs: 'column', sm: 'row' }}
-          sx={{
-            p: 2.5,
-            borderRadius: 2,
-            color: 'text.disabled',
-            bgcolor: 'background.neutral',
-          }}
-        >
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Skeleton variant="rectangular" width={24} height={24} />
-
-            <Stack spacing={0.5}>
-
-              <Skeleton variant="text" width="100%" height={40} />
-            </Stack>
-          </Stack>
-
-          <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />
-
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Skeleton variant="rectangular" width={24} height={24} />
-
-            <Stack spacing={0.5}>
-
-              <Skeleton variant="text" width="100%" height={40} />
-            </Stack>
-          </Stack>
-        </Stack>
-
-        <Stack spacing={2} sx={{ pt: 3 }}>
-          <Box display="flex">
-            <Typography
-              component="span"
-              variant="body2"
-              sx={{ flexGrow: 1, color: 'text.secondary' }}
-            >
-              Sub total
-            </Typography>
-            <Skeleton variant="text" width={80} />
-          </Box>
-
-          <Box display="flex">
-            <Typography
-              component="span"
-              variant="body2"
-              sx={{ flexGrow: 1, color: 'text.secondary' }}
-            >
-              Discount
-            </Typography>
-            <Skeleton variant="text" width={80} />
-          </Box>
-
-          <Divider sx={{ borderStyle: 'dashed' }} />
-
-          <Box display="flex">
-            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-              Total
-            </Typography>
-
-            <Box sx={{ textAlign: 'right' }}>
-              <Skeleton variant="text" width={100} />
-              <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                (VAT included if applicable)
-              </Typography>
-            </Box>
-          </Box>
-
-          <TextField
-            fullWidth
-            placeholder="Discount codes / Gifts"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Button color="primary" sx={{ mr: -0.5 }}>
-                    Apply
-                  </Button>
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Stack>
-        </Stack>
-
-      ) : (
-
-
-        <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-        <Stack
-          spacing={2.5}
-          direction={{ xs: 'column', sm: 'row' }}
-          sx={{
-            p: 2.5,
-            borderRadius: 2,
-            color: 'text.disabled',
-            bgcolor: 'background.neutral',
-          }}
-        >
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Skeleton variant="rectangular" width={24} height={24} />
-
-            <Stack spacing={0.5}>
-
-              <Skeleton variant="text" width="100%" height={40} />
-            </Stack>
-          </Stack>
-
-          <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />
-
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Skeleton variant="rectangular" width={24} height={24} />
-
-            <Stack spacing={0.5}>
-
-              <Skeleton variant="text" width="100%" height={40} />
-            </Stack>
-          </Stack>
-        </Stack>
-
-        <Stack spacing={2} sx={{ pt: 3 }}>
-          <Box display="flex">
-            <Typography
-              component="span"
-              variant="body2"
-              sx={{ flexGrow: 1, color: 'text.secondary' }}
-            >
-              Sub total
-            </Typography>
-            <Skeleton variant="text" width={80} />
-          </Box>
-
-          <Box display="flex">
-            <Typography
-              component="span"
-              variant="body2"
-              sx={{ flexGrow: 1, color: 'text.secondary' }}
-            >
-              Discount
-            </Typography>
-            <Skeleton variant="text" width={80} />
-          </Box>
-
-          <Divider sx={{ borderStyle: 'dashed' }} />
-
-          <Box display="flex">
-            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-              Total
-            </Typography>
-
-            <Box sx={{ textAlign: 'right' }}>
-              <Skeleton variant="text" width={100} />
-              <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                (VAT included if applicable)
-              </Typography>
-            </Box>
-          </Box>
-
-          <TextField
-            fullWidth
-            placeholder="Discount codes / Gifts"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Button color="primary" sx={{ mr: -0.5 }}>
-                    Apply
-                  </Button>
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Stack>
-        </Stack>
-
-      )}
-
-
+        {content}
 
 
       <Stack spacing={3} sx={{ p: 3 }}>

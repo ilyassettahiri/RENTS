@@ -67,14 +67,48 @@ export default function JobForm({ tour, action = 'Reserve' }) {
       <Stack spacing={3} sx={{ px: 1.5, py: 2 }}>
 
 
-          <Stack direction="row" alignItems="center" justifyContent="space-between">
-            <Typography sx={{ typography: 'h5' }}>Salary:</Typography>
-            <ProductPrice
-              price={price}
-              per={per}
-              sx={{ typography: 'h5' }}
-            />
-          </Stack>
+              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                <Typography sx={{ typography: 'h5' }}>Salary</Typography>
+                <ProductPrice
+                  price={price}
+                  per={per}
+                  sx={{ typography: 'h5' }}
+                />
+              </Stack>
+
+
+
+
+
+              <Stack spacing={3} >
+
+                  <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
+
+                  <Button
+                    href={`${paths.travel.checkout}/${category}/${url}`}
+                    size="large"
+                    variant="contained"
+                    color="primary"
+
+                  >
+
+                    {t(action)}
+                  </Button>
+
+
+                  <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
+                    <Typography sx={{ typography: 'subtitle2' }}>
+                      Expiration date:
+                    </Typography>
+                    <Typography sx={{ typography: 'subtitle2', color: 'primary.main' }}>
+                      {fDate(enddate)}
+                    </Typography>
+                  </Stack>
+
+
+
+              </Stack>
+
 
 
 
@@ -83,32 +117,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
 
 
-      <Stack spacing={3} sx={{ p: 2,  }}>
 
-
-        <Button
-          href={`${paths.travel.checkout}/${category}/${url}`}
-          size="large"
-          variant="contained"
-          color="primary"
-
-        >
-
-          {t(action)}
-        </Button>
-
-        <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
-          <Typography sx={{ typography: 'subtitle1' }}>
-            Expiration date:
-          </Typography>
-          <Typography sx={{ typography: 'subtitle1', color: 'primary.main' }}>
-            {fDate(enddate)}
-          </Typography>
-        </Stack>
-
-
-
-      </Stack>
     </Card>
   );
 }
