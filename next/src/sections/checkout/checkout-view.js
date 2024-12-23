@@ -187,7 +187,7 @@ export default function CheckoutView({ params }) {
 
           <Grid xs={12} md={5}>
               {isLoading ? (
-                <CheckOutSummarySkeleton />
+                <CheckOutSummarySkeleton category={category}/>
               ) : (
                 <CheckOutSummary
                   tour={memoizedReservationData}

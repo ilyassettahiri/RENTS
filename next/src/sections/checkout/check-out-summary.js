@@ -45,7 +45,7 @@ export default function CheckOutSummary({
 
 
   const { attributes } = tour || {};
-  const { title, price, picture, url, per } = attributes || {};
+  const { title, price, picture, url, per, category } = attributes || {};
 
   const [discountCode, setDiscountCode] = useState(''); // State for the discount code input
   const [discountValue, setDiscountValue] = useState(0); // State to store the discount percentage
@@ -158,7 +158,7 @@ export default function CheckOutSummary({
                   variant="rounded"
                   alt={title}
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
-                  sx={{ width: 80, height: 80 }}
+                  sx={{ width: 70, height: 70 }}
                 />
 
                 <Stack spacing={0}>
@@ -182,7 +182,7 @@ export default function CheckOutSummary({
 
 
 
-                        <Box sx={{ typography: 'caption' }}>
+
 
                           <ProductPrice
 
@@ -193,7 +193,7 @@ export default function CheckOutSummary({
 
                           />
 
-                        </Box>
+
 
 
 
@@ -220,116 +220,268 @@ export default function CheckOutSummary({
 
       </Box>
       <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
-      <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-        <Stack
-          spacing={2.5}
-          direction={{ xs: 'column', sm: 'row' }}
-          sx={{
-            p: 2.5,
-            borderRadius: 2,
-            color: 'text.disabled',
-            bgcolor: 'background.neutral',
-          }}
-        >
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Iconify icon="carbon:events" width={24} />
 
-            <Stack spacing={0.5}>
-              <Typography variant="caption">Departure day</Typography>
 
-              <FilterTime
-                departureDay={departureDay}
-                onChangeDepartureDay={handleChangeDepartureDay}
-                sx={{
-                  [`& .${inputBaseClasses.input}`]: {
-                    typography: 'subtitle1',
-                  },
-                  [`& .${inputAdornmentClasses.root}`]: {
-                    display: 'none',
-                  },
+
+
+      {category === 'jobs' ? (
+
+
+          <Stack spacing={3} sx={{ p: 3 }}>
+
+
+          <LoadingButton
+            type="submit"
+            size="large"
+            variant="contained"
+            color="primary"
+            loading={isSubmitting}
+          >
+            Postuler
+          </LoadingButton>
+          </Stack>
+
+      ) : category === 'services' ? (
+
+
+        <>
+
+
+          <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+            <Stack
+              spacing={2.5}
+              direction={{ xs: 'column', sm: 'row' }}
+              sx={{
+                p: 2.5,
+                borderRadius: 2,
+                color: 'text.disabled',
+                bgcolor: 'background.neutral',
+              }}
+            >
+              <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
+
+
+
+
+
+                  <FilterTime
+                    departureDay={departureDay}
+                    onChangeDepartureDay={handleChangeDepartureDay}
+                    sx={{
+                      [`& .${inputBaseClasses.input}`]: {
+                        typography: 'subtitle1',
+                      },
+                      [`& .${inputAdornmentClasses.root}`]: {
+                        display: 'none',
+                      },
+                    }}
+                  />
+
+              </Stack>
+
+
+
+            </Stack>
+
+
+
+
+            <Stack spacing={2} sx={{ pt: 3 }}>
+            <Box display="flex">
+              <Typography
+                component="span"
+                variant="body2"
+                sx={{ flexGrow: 1, color: 'text.secondary' }}
+              >
+                Sub total
+              </Typography>
+              <ProductPriceSample
+
+                        price={subtotal}
+
+
+                        sx={{ typography: 'subtitle1' }}
+
+              />
+            </Box>
+
+              <Box display="flex">
+                <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
+                  Discount
+                </Typography>
+                <Typography component="span" variant="subtitle2">
+                  {discountValue ? `${discountValue}%` : '-'}
+                </Typography>
+              </Box>
+
+              <Divider sx={{ borderStyle: 'dashed' }} />
+
+              <Box display="flex">
+                <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+                  Total
+                </Typography>
+                <Box sx={{ textAlign: 'right' }}>
+                    <ProductPriceSample
+                      price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
+                      sx={{ typography: 'subtitle1', color: 'error.main' }}
+                    />
+                </Box>
+              </Box>
+
+              <TextField
+                fullWidth
+                placeholder="Discount codes / Gifts"
+                value={discountCode}
+                onChange={(e) => setDiscountCode(e.target.value)}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <Button color="primary" onClick={applyDiscount}>
+                        Apply
+                      </Button>
+                    </InputAdornment>
+                  ),
                 }}
               />
+
+              {error && (
+                <Typography variant="body2" color="error">
+                  {error}
+                </Typography>
+              )}
             </Stack>
+
+
+
+
+
+
+
           </Stack>
 
-          {smUp && <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />}
 
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Iconify icon="carbon:calendar" width={24} />
+          <Stack spacing={3} sx={{ p: 3 }}>
 
-            <Stack spacing={0.5}>
-              <Typography variant="caption">Guests</Typography>
-            </Stack>
+
+            <LoadingButton
+              type="submit"
+              size="large"
+              variant="contained"
+              color="primary"
+              loading={isSubmitting}
+            >
+              Complete Booking
+            </LoadingButton>
           </Stack>
-        </Stack>
+        </>
+
+      ) : (
 
 
-
-
-        <Stack spacing={2} sx={{ pt: 3 }}>
-        <Box display="flex">
-          <Typography
-            component="span"
-            variant="body2"
-            sx={{ flexGrow: 1, color: 'text.secondary' }}
-          >
-            Sub total
-          </Typography>
-          <ProductPriceSample
-
-                    price={subtotal}
-
-
-                    sx={{ typography: 'subtitle1' }}
-
-          />
-        </Box>
-
-          <Box display="flex">
-            <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
-              Discount
-            </Typography>
-            <Typography component="span" variant="subtitle2">
-              {discountValue ? `${discountValue}%` : '-'}
-            </Typography>
-          </Box>
-
-          <Divider sx={{ borderStyle: 'dashed' }} />
-
-          <Box display="flex">
-            <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-              Total
-            </Typography>
-            <Box sx={{ textAlign: 'right' }}>
-                <ProductPriceSample
-                  price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
-                  sx={{ typography: 'subtitle1', color: 'error.main' }}
-                />
-            </Box>
-          </Box>
-
-          <TextField
-            fullWidth
-            placeholder="Discount codes / Gifts"
-            value={discountCode}
-            onChange={(e) => setDiscountCode(e.target.value)}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Button color="primary" onClick={applyDiscount}>
-                    Apply
-                  </Button>
-                </InputAdornment>
-              ),
+        <>
+          <Stack sx={{ px: 2, py: 4, pb: 3 }}>
+          <Stack
+            spacing={2.5}
+            direction={{ xs: 'column', sm: 'row' }}
+            sx={{
+              p: 2.5,
+              borderRadius: 2,
+              color: 'text.disabled',
+              bgcolor: 'background.neutral',
             }}
-          />
+          >
+            <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
 
-          {error && (
-            <Typography variant="body2" color="error">
-              {error}
+
+
+
+
+                <FilterTime
+                  departureDay={departureDay}
+                  onChangeDepartureDay={handleChangeDepartureDay}
+                  sx={{
+                    [`& .${inputBaseClasses.input}`]: {
+                      typography: 'subtitle1',
+                    },
+                    [`& .${inputAdornmentClasses.root}`]: {
+                      display: 'none',
+                    },
+                  }}
+                />
+
+            </Stack>
+
+
+
+          </Stack>
+
+
+
+
+          <Stack spacing={2} sx={{ pt: 3 }}>
+          <Box display="flex">
+            <Typography
+              component="span"
+              variant="body2"
+              sx={{ flexGrow: 1, color: 'text.secondary' }}
+            >
+              Sub total
             </Typography>
-          )}
-        </Stack>
+            <ProductPriceSample
+
+                      price={subtotal}
+
+
+                      sx={{ typography: 'subtitle1' }}
+
+            />
+          </Box>
+
+            <Box display="flex">
+              <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
+                Discount
+              </Typography>
+              <Typography component="span" variant="subtitle2">
+                {discountValue ? `${discountValue}%` : '-'}
+              </Typography>
+            </Box>
+
+            <Divider sx={{ borderStyle: 'dashed' }} />
+
+            <Box display="flex">
+              <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+                Total
+              </Typography>
+              <Box sx={{ textAlign: 'right' }}>
+                  <ProductPriceSample
+                    price={discountedPrice} // Total: Subtotal - (Subtotal × discount%)
+                    sx={{ typography: 'subtitle1', color: 'error.main' }}
+                  />
+              </Box>
+            </Box>
+
+            <TextField
+              fullWidth
+              placeholder="Discount codes / Gifts"
+              value={discountCode}
+              onChange={(e) => setDiscountCode(e.target.value)}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button color="primary" onClick={applyDiscount}>
+                      Apply
+                    </Button>
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            {error && (
+              <Typography variant="body2" color="error">
+                {error}
+              </Typography>
+            )}
+          </Stack>
 
 
 
@@ -337,22 +489,24 @@ export default function CheckOutSummary({
 
 
 
-      </Stack>
+          </Stack>
 
 
-      <Stack spacing={3} sx={{ p: 3 }}>
+          <Stack spacing={3} sx={{ p: 3 }}>
 
 
-        <LoadingButton
-          type="submit"
-          size="large"
-          variant="contained"
-          color="primary"
-          loading={isSubmitting}
-        >
-          Complete Booking
-        </LoadingButton>
-      </Stack>
+            <LoadingButton
+              type="submit"
+              size="large"
+              variant="contained"
+              color="primary"
+              loading={isSubmitting}
+            >
+              Complete Booking
+            </LoadingButton>
+          </Stack>
+        </>
+      )}
     </Card>
   );
 }
