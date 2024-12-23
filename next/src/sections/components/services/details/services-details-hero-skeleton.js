@@ -20,7 +20,7 @@ export default function ServicesDetailsHeroSkeleton( { aa = 13, bb = 600 }) {
       display="grid"
       gridTemplateColumns={{
         xs: 'repeat(1, 1fr)',
-        md: 'repeat(2, 1fr)',
+        md: '5fr 6fr',
       }}
       sx={{
         alignItems: 'flex-start',
@@ -76,7 +76,7 @@ function CarouselSkeleton({bb }) {
             <Skeleton
               key={index}
               variant="rectangular"
-              sx={{ width: '100%',  height: {xs:bb , md: 550 }, borderRadius: 2 }}
+              sx={{ width: '100%',  height: {xs:bb , md: 500 }, borderRadius: 2 }}
             />
           ))}
         </Carousel>

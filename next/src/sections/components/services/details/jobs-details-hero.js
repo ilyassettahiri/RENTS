@@ -40,7 +40,7 @@ export default function ServicesDetailsHero({ job, favorites, onFavoriteToggle }
       display="grid"
       gridTemplateColumns={{
         xs: 'repeat(1, 1fr)',
-        md: 'repeat(2, 1fr)',
+        md: '5fr 6fr',
       }}
       sx={{
         alignItems: 'flex-start',
@@ -188,7 +188,7 @@ function CarouselBasic3({ data , jobUrl }) {
           position: 'relative',
           border: 'none',
           borderRadius: { xs: 0, md: 2 },
-          ml: { md: 10 },
+          ml: { md: 5 },
         }}
       >
         <CarouselArrows filled shape="rounded" onNext={carousel.onNext} onPrev={carousel.onPrev}>

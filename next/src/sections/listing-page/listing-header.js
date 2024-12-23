@@ -46,15 +46,7 @@ import LoginDialog from 'src/sections/auth/login-dialog';
 dayjs.extend(relativeTime);
 
 
-// ----------------------------------------------------------------------
-// Define the specific social media icons
-const socialMediaIcons = [
-  { label: 'Facebook', icon: 'eva:facebook-fill', color: '#3b5998' },
-  { label: 'Instagram', icon: 'ant-design:instagram-filled', color: '#E4405F' },
-  { label: 'TikTok', icon: 'cib:tiktok', color: '#000000' },
-  { label: 'Twitter', icon: 'eva:twitter-fill', color: '#1DA1F2' },
-  { label: 'LinkedIn', icon: 'eva:linkedin-fill', color: '#0077B5' },
-];
+
 
 const StyledButton = styled((props) => (
   <CardActionArea sx={{ borderRadius: 1, mr: 1 }}>
@@ -165,9 +157,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
         </Typography>
 
         <Stack direction="row" alignItems="center" flexShrink={0}>
-          <IconButton onClick={handleOpen} color={open ? 'primary' : 'default'}>
-            <Iconify icon="carbon:share" />
-          </IconButton>
+
 
           <Checkbox
             color="error"
@@ -203,17 +193,30 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-          {mdUp &&<Stack spacing={0.5} direction="row" alignItems="center">
-            <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
+          {mdUp && (
+            <>
+              {category === 'jobs' ? (
+                <Stack spacing={0.5} direction="row" alignItems="center">
+                  <Iconify icon="carbon:view" />
+                  <Box sx={{ typography: 'body2' }}>
+                    4600 {t('views')}
+                  </Box>
+                </Stack>
+              ) : (
+                <Stack spacing={0.5} direction="row" alignItems="center">
+                  <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
+                  <Box sx={{ typography: 'h6' }}>
+                    {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
+                  </Box>
+                  <Link variant="body2" sx={{ color: 'text.secondary' }}>
+                    ({fShortenNumber(total_reviews)} {t('Reviews')})
+                  </Link>
+                </Stack>
+              )}
+            </>
+          )}
 
-            <Box sx={{ typography: 'h6' }}>
-              {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
-            </Box>
 
-            <Link variant="body2" sx={{ color: 'text.secondary' }}>
-              ({fShortenNumber(total_reviews)} {t('Reviews')})
-            </Link>
-          </Stack>}
 
 
 
@@ -427,26 +430,6 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           </StyledButton>
       </Popover>
 
-      <Popover
-        open={!!open}
-        onClose={handleClose}
-        anchorEl={open}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'center' }}
-        slotProps={{
-          paper: {
-            sx: { width: 220 },
-          },
-        }}
-      >
-        {socialMediaIcons.map((social) => (
-          <MenuItem key={social.label} onClick={handleClose}>
-            <Iconify icon={social.icon} width={24} sx={{ mr: 1, color: social.color }} />
-
-            {t('Sharevia')} {social.label}
-          </MenuItem>
-        ))}
-      </Popover>
 
       <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
 
