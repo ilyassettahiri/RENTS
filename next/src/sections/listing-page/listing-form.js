@@ -125,6 +125,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                         <Box
                           sx={{
                             py: 0.5,
+                            mt: 2,
                             px: 1.5,
                             borderRadius: 1,
                             bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
@@ -214,7 +215,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                 sessionStorage.setItem('startDate', startDate);
                 sessionStorage.setItem('endDate', endDate);
               }}
-              sx={{ typography: 'subtitle1', mt: 3 }}
+              sx={{ typography: 'subtitle1', mt: 2 }}
             >
 
               {t(action)} ( <ProductPrice

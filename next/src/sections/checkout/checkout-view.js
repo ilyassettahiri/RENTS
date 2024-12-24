@@ -30,6 +30,9 @@ import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-ske
 import FormProvider from 'src/components/hook-form';
 
 import CheckOutSummary from './check-out-summary';
+
+import CheckOutUploadForm from 'src/sections/checkout/check-out-upload-form';
+
 import CheckOutPaymentForm from './check-out-payment-form';
 import CheckOutShippingForm from './check-out-shipping-form';
 
@@ -149,6 +152,31 @@ export default function CheckoutView({ params }) {
     setDepartureDay(newValue);
   }, []);
 
+
+
+  const renderContent = category === 'jobs' ? (
+    <>
+      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
+
+      <StepLabel title="Upload your CV" step="2" />
+      <CheckOutUploadForm />
+
+      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
+
+      <StepLabel title="Payment Methods" step="3" />
+      <CheckOutPaymentForm />
+    </>
+  ) : (
+    <>
+      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
+
+      <StepLabel title="Payment Methods" step="2" />
+      <CheckOutPaymentForm />
+    </>
+  );
+
+
+
   return (
     <Container
       maxWidth={false}
@@ -177,11 +205,8 @@ export default function CheckoutView({ params }) {
                 />
               )}
 
-              <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 
-              <StepLabel title="Payment Methods" step="2" />
-
-              <CheckOutPaymentForm />
+                {renderContent}
             </Stack>
           </Grid>
 

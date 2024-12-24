@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 
 import { varAlpha } from 'src/theme/styles';
 
-import { Image } from 'src/components/image';
+import Image from 'src/components/image';
 import { Iconify } from 'src/components/iconifyy';
 import { RejectionFiles } from './components/rejection-files';
 

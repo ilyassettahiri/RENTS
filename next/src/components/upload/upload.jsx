@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 
 import { varAlpha } from 'src/theme/styles';
 
-import { Iconify } from '../iconify';
+import { Iconify } from 'src/components/iconifyy';
 import { UploadPlaceholder } from './components/placeholder';
 import { RejectionFiles } from './components/rejection-files';
 import { MultiFilePreview } from './components/preview-multi-file';

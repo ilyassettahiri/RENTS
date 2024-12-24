@@ -4,7 +4,6 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 
 import PropTypes from 'prop-types';
 import CrudService from 'src/services/cruds-service';
-import { useBoolean } from 'src/hooks/use-boolean';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -20,7 +19,6 @@ import Button from '@mui/material/Button';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { FileManagerNewFolderDialog } from 'src/sections/checkout/file-manager-new-folder-dialog';
 
 import TextField from '@mui/material/TextField';
 
@@ -29,7 +27,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
 import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 
 import FilterTime from 'src/sections/components/listings/filters/filter-time';
@@ -45,7 +42,6 @@ export default function CheckOutSummary({
 }) {
   const smUp = useResponsive('up', 'sm');
 
-  const upload = useBoolean();
 
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category } = attributes || {};
@@ -116,15 +112,9 @@ export default function CheckOutSummary({
 
 
 
-          <Button
-            variant="contained"
-            size="large"
-            startIcon={<Iconify icon="eva:cloud-upload-fill" />}
-            onClick={upload.onTrue}
-          >
-            Upload your CV
-          </Button>
-          <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
+
+          <Divider sx={{ borderStyle: 'dashed' }} />
+
 
           <LoadingButton
             type="submit"
@@ -132,13 +122,13 @@ export default function CheckOutSummary({
             variant="contained"
             color="primary"
             loading={isSubmitting}
+            sx={{ mt: 2 }}
           >
             Apply now
           </LoadingButton>
 
 
 
-          <FileManagerNewFolderDialog open={upload.value} onClose={upload.onFalse} />
 
 
 
@@ -429,9 +419,9 @@ export default function CheckOutSummary({
           display: 'grid',
           gridTemplateColumns: {
             xs: 'repeat(1, 1fr)',
-            sm: 'repeat(2, 1fr)',
+            sm: 'repeat(1, 1fr)',
             md: 'repeat(1, 1fr)',
-            lg: 'repeat(2, 1fr)',
+            lg: 'repeat(1, 1fr)',
           },
         }}
       >
@@ -444,24 +434,12 @@ export default function CheckOutSummary({
 
 
 
-        <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} >
 
 
 
 
-            <Box
-              sx={{
-                flexGrow:  1,
-                gap: 1,
-                display: 'grid',
-                gridTemplateColumns: {
-                  xs: 'repeat(1, 1fr)',
-                  sm: 'repeat(1, 1fr)',
-                  md: 'repeat(1, 1fr)',
-                  lg: 'repeat(1, 1fr)',
-                },
-              }}
-            >
+
+
 
 
 
@@ -510,7 +488,6 @@ export default function CheckOutSummary({
 
               </Stack>
 
-            </Box>
 
 
 
@@ -521,7 +498,8 @@ export default function CheckOutSummary({
 
 
 
-        </Stack>
+
+
 
 
 
