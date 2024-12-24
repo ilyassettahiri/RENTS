@@ -253,7 +253,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                 variant="rounded"
                 alt={title}
                 src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
-                sx={{ width: 45, height: 45 }}
+                sx={{ width: 55, height: 55 }}
               />
 
               <Stack spacing={0.2}>

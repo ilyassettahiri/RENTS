@@ -87,7 +87,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
     <Card>
 
 
-        <Stack spacing={3} sx={{ px: 2, py: 4 }}>
+        <Stack spacing={3} sx={{ px: 2, py: 3 }}>
 
 
 
@@ -204,7 +204,6 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
               </>
             )}
 
-            <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
 
             <Button
               href={`${paths.travel.checkout}/${category}/${url}`}
@@ -215,7 +214,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                 sessionStorage.setItem('startDate', startDate);
                 sessionStorage.setItem('endDate', endDate);
               }}
-              sx={{ typography: 'subtitle1' }}
+              sx={{ typography: 'subtitle1', mt: 3 }}
             >
 
               {t(action)} ( <ProductPrice

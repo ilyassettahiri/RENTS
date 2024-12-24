@@ -64,7 +64,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
   return (
     <Card>
-      <Stack spacing={3} sx={{ px: 1.5, py: 2 }}>
+      <Stack spacing={3} sx={{ px: 2, py: 2 }}>
 
 
               <Stack direction="row" alignItems="center" justifyContent="space-between">
@@ -82,7 +82,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
               <Stack spacing={3} >
 
-                  <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
+                  <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
 
                   <Button
                     href={`${paths.travel.checkout}/${category}/${url}`}
@@ -90,6 +90,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
                     variant="contained"
                     color="primary"
 
+                    sx={{ typography: 'subtitle1', mt: 0.5 }}
                   >
 
                     {t(action)}

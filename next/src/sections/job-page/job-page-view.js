@@ -178,7 +178,7 @@ export default function JobPageView({ params, jobData }) {
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
 

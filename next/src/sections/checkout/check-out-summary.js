@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 
 import PropTypes from 'prop-types';
 import CrudService from 'src/services/cruds-service';
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -19,6 +20,7 @@ import Button from '@mui/material/Button';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
+import { FileManagerNewFolderDialog } from 'src/sections/checkout/file-manager-new-folder-dialog';
 
 import TextField from '@mui/material/TextField';
 
@@ -43,6 +45,7 @@ export default function CheckOutSummary({
 }) {
   const smUp = useResponsive('up', 'sm');
 
+  const upload = useBoolean();
 
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category } = attributes || {};
@@ -112,15 +115,33 @@ export default function CheckOutSummary({
       <Stack spacing={3} sx={{ p: 3 }}>
 
 
-      <LoadingButton
-        type="submit"
-        size="large"
-        variant="contained"
-        color="primary"
-        loading={isSubmitting}
-      >
-        Postuler
-      </LoadingButton>
+
+          <Button
+            variant="contained"
+            size="large"
+            startIcon={<Iconify icon="eva:cloud-upload-fill" />}
+            onClick={upload.onTrue}
+          >
+            Upload your CV
+          </Button>
+          <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
+
+          <LoadingButton
+            type="submit"
+            size="large"
+            variant="contained"
+            color="primary"
+            loading={isSubmitting}
+          >
+            Apply now
+          </LoadingButton>
+
+
+
+          <FileManagerNewFolderDialog open={upload.value} onClose={upload.onFalse} />
+
+
+
       </Stack>
 
     );
@@ -444,7 +465,7 @@ export default function CheckOutSummary({
 
 
 
-              <Stack spacing={1} direction="row" alignItems="center">
+              <Stack spacing={2} direction="row" alignItems="center">
                 <Avatar
                   variant="rounded"
                   alt={title}
@@ -452,24 +473,20 @@ export default function CheckOutSummary({
                   sx={{ width: 70, height: 70 }}
                 />
 
-                <Stack spacing={0}>
+                <Stack spacing={1}>
 
 
 
 
 
-                    <TextMaxLine variant="subtitle2" line={1}>
+                          <TextMaxLine variant="subtitle2" line={1}>
 
-                      {capitalizeFirstLetter(title)}
-                    </TextMaxLine>
+                            {capitalizeFirstLetter(title)}
+                          </TextMaxLine>
 
 
 
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    sx={{ typography: 'body2', color: 'text.secondary' }}
-                  >
+
 
 
 
@@ -488,7 +505,7 @@ export default function CheckOutSummary({
 
 
 
-                  </Stack>
+
                 </Stack>
 
               </Stack>
@@ -510,13 +527,21 @@ export default function CheckOutSummary({
 
 
       </Box>
-      <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
+
+
+
 
 
         {content}
 
 
+
+
+
     </Card>
+
+
+
   );
 }
 
