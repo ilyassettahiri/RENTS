@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 
 import { varAlpha } from 'src/theme/styles';
 
-import { Iconify } from '../iconify';
+import { Iconify } from 'src/components/iconifyy';
 
 // ----------------------------------------------------------------------
 

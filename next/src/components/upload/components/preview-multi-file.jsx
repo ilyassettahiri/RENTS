@@ -7,7 +7,7 @@ import { fData } from 'src/utils/format-number';
 
 import { varAlpha } from 'src/theme/styles';
 
-import { Iconify } from '../../iconifyy';
+import { Iconify } from 'src/components/iconifyy';
 import { fileData, FileThumbnail } from '../../file-thumbnail';
 
 // ----------------------------------------------------------------------

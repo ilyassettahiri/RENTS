@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 import { varAlpha } from 'src/theme/styles';
 
-import { Iconify } from '../../iconify';
+import { Iconify } from 'src/components/iconifyy';
 
 // ----------------------------------------------------------------------
 
