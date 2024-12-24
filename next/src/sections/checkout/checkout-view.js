@@ -28,10 +28,10 @@ import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-ske
 
 
 import FormProvider from 'src/components/hook-form';
+import CheckOutUploadForm from 'src/sections/checkout/check-out-upload-form';
 
 import CheckOutSummary from './check-out-summary';
 
-import CheckOutUploadForm from 'src/sections/checkout/check-out-upload-form';
 
 import CheckOutPaymentForm from './check-out-payment-form';
 import CheckOutShippingForm from './check-out-shipping-form';

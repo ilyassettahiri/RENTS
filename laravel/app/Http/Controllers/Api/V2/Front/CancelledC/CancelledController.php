@@ -200,11 +200,14 @@ class CancelledController extends JsonApiController
 
         $getJobOrServiceType = function ($listing) {
             $removeSpecialCharacters = function ($string) {
-                // Remove all special characters except spaces and hyphens
-                $string = preg_replace('/[^a-zA-Z0-9\s-]/', '', $string);
+                // Replace special characters with hyphens, keep accented characters
+                $string = preg_replace('/[^a-zA-Z0-9\p{L}\s-]/u', '-', $string); // Allow letters, digits, spaces, hyphens, and accented characters
 
-                // Replace spaces with hyphens, convert to lowercase
-                return strtolower(str_replace(' ', '-', $string));
+                // Replace multiple hyphens with a single hyphen
+                $string = preg_replace('/-+/', '-', $string);
+
+                // Replace spaces with hyphens, trim, and convert to lowercase
+                return strtolower(trim(preg_replace('/\s+/', '-', $string), '-'));
             };
 
             if ($listing->category === 'jobs') {
@@ -216,6 +219,7 @@ class CancelledController extends JsonApiController
             }
             return null; // Return null if not jobs or services
         };
+
 
 
 

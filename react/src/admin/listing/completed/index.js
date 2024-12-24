@@ -364,12 +364,11 @@ function ListCompleted() {
     const formatJobType = (jobtype) => {
       if (!jobtype) return ""; // Return an empty string if jobtype is null or undefined
       return jobtype
-        .toLowerCase()
-        .normalize("NFD") // Normalize accents
-        .replace(/[\u0300-\u036f]/g, "") // Remove accents
-        .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
-        .trim()
-        .replace(/\s+/g, "-"); // Replace spaces with hyphens
+      .toLowerCase()
+      .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
+      .trim()
+      .replace(/\s+/g, "-") // Replace spaces with hyphens
+      .replace(/-+/g, "-"); 
     };
   
     // Determine the type based on category
