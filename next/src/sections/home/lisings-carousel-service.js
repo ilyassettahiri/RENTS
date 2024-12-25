@@ -18,8 +18,10 @@ import {
 
 
 import ServiceItem from 'src/sections/components/services/list/services-item';
+import JobItem from 'src/sections/components/services/list/job-item';
 
-export default function ListingsCarouselService({ tours, title }) {
+
+export default function ListingsCarouselService({ tours, title, category = 'services' }) {
   const theme = useTheme();
   const mdUp = useResponsive('up', 'md');
 
@@ -36,6 +38,7 @@ export default function ListingsCarouselService({ tours, title }) {
 
   });
 
+  const ItemComponent = category === 'services' ? ServiceItem : JobItem;
 
 
 
@@ -49,7 +52,7 @@ export default function ListingsCarouselService({ tours, title }) {
 
       <Carousel carousel={carousel}>
         {tours.map((tour) => (
-          <ServiceItem job={tour} />
+          <ItemComponent job={tour} key={tour.id} />
         ))}
       </Carousel>
 
@@ -68,5 +71,5 @@ export default function ListingsCarouselService({ tours, title }) {
 ListingsCarouselService.propTypes = {
   tours: PropTypes.array.isRequired,
   title: PropTypes.string,
-
+  category: PropTypes.string,
 };

@@ -30,6 +30,7 @@ import ListingHeaderSkeleton from 'src/sections/listing-page/listing-header-skel
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
 import JobFormSkeleton from 'src/sections/job-page/job-form-skeleton';
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
+import JobList from 'src/sections/components/services/list/job-list';
 
 // ----------------------------------------------------------------------
 
@@ -183,11 +184,12 @@ export default function JobPageView({ params, jobData }) {
 
 
 
+            <Typography variant="h4" sx={{ mb: 5 }}> Similar jobs  </Typography>
 
 
 
 
-            {jobData && <ListingsCarouselService tours={memoizedJobData.recentListings} title={t('Similar jobs')} />}
+            <JobList jobs={memoizedJobData.recentListings} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
 
 
         </Container>

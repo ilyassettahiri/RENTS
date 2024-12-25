@@ -67,6 +67,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const { title, city,phone,jobtype, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
 
+
   const router = useRouter();
 
   const formatJobType = (jobtypee) => {
@@ -107,14 +108,9 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
   }, []);
 
   const getHref = () => {
-    if (category === 'services') {
-      return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
-    }
 
-    if (category === 'jobs') {
       return `${paths.job.root}/${city}/${type}/${url}`;  // Correct URL for jobs category
-    }
-    return ''; // Default return value if no conditions are met
+
 
 
   };
@@ -181,27 +177,20 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                                 <Stack direction="row" alignItems="center" spacing={2.5}>
 
 
-                                <Link
 
-
-
-                                  href={getHref()}
-
-
-                                  component={RouterLink}
-                                >
 
                                     <Image
 
                                       alt={title}
                                       src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
-                                      ratio="1/1"
+
+                                      sx={{ width: 48, height: 48, borderRadius: 1 }}
                                     />
 
-                                </Link>
+
                                 </Stack>
 
-                                <Stack spacing={1} sx={{ my: 2 }}>
+                                <Stack spacing={1.5} sx={{ my: 2 }}>
 
 
 
