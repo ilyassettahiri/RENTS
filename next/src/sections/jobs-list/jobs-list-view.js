@@ -31,7 +31,7 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 
 
-import ServiceList from '../components/services/list/services-list';
+import JobList from '../components/services/list/job-list';
 
 
 
@@ -1308,7 +1308,7 @@ export default function JobsListView() {
 
 
 
-      <ServiceList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
     </Container>
   );
 }

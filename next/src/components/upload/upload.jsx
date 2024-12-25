@@ -85,7 +85,7 @@ export function Upload({
 
           border: '1px dashed #ddd',
 
-          borderRadius: 2,
+
 
 
 

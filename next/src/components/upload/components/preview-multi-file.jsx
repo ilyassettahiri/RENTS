@@ -103,7 +103,6 @@ export function MultiFilePreview({
               alignItems: 'center',
               border: '1px solid #eee',
 
-              borderRadius: 2,
 
             }}
           >
