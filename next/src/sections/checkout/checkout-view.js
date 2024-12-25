@@ -137,7 +137,6 @@ export default function CheckoutView({ params }) {
 
   const onSubmit = handleSubmit(async (formData) => {
     try {
-      console.log('Files before submitting:', files); // Log files from the parent
 
       const payload = new FormData();
 
@@ -146,9 +145,6 @@ export default function CheckoutView({ params }) {
         payload.append(key, value);
       });
 
-      // Append reservation dates
-      payload.append('reservationstart', departureDay[0]?.toISOString() );
-      payload.append('reservationsend', departureDay[1]?.toISOString() );
 
       // Append files
       files.forEach((file, index) => {

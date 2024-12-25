@@ -18,7 +18,7 @@ export default function CheckOutUploadForm({onFilesChange }) {
       const newFiles = [...files, ...acceptedFiles];
       setFiles(newFiles);
       onFilesChange(newFiles); // Notify parent of file changes
-      console.log('Files after drop:', newFiles); // Log new files
+
     },
     [files, onFilesChange]
   );

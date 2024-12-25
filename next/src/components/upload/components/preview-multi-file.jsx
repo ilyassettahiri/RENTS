@@ -29,6 +29,7 @@ export function MultiFilePreview({
           width: 'auto',
           display: 'inline-flex',
         }),
+
       }}
     >
       {firstNode}
@@ -57,6 +58,9 @@ export function MultiFilePreview({
           flexWrap: 'wrap',
           flexDirection: 'row',
         }),
+
+
+
         ...sx,
       }}
     >
@@ -97,6 +101,9 @@ export function MultiFilePreview({
               display: 'flex',
               borderRadius: 1,
               alignItems: 'center',
+              border: '1px solid #eee',
+
+              borderRadius: 2,
 
             }}
           >

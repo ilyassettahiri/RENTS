@@ -14,6 +14,7 @@ export function UploadPlaceholder({ ...other }) {
         alignItems: 'center',
         flexDirection: 'column',
         justifyContent: 'center',
+
       }}
       {...other}
     >

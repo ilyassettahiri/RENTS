@@ -83,6 +83,11 @@ export function Upload({
           overflow: 'hidden',
           position: 'relative',
 
+          border: '1px dashed #ddd',
+
+          borderRadius: 2,
+
+
 
           transition: (theme) => theme.transitions.create(['opacity', 'padding']),
           '&:hover': { opacity: 0.72 },

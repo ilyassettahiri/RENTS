@@ -2340,6 +2340,7 @@ class ReservationFrontController extends JsonApiController
                             'city' => $this->listingcategory->city,
                             'country' => $this->listingcategory->country,
                             'zip' => $this->listingcategory->zip,
+                            'file' => $this->listingcategory->children,
                             'category' => $this->category,
                             'picture' => $this->listingcategory->picture,
                             'url' => $this->url,
@@ -6778,7 +6779,7 @@ class ReservationFrontController extends JsonApiController
 
                                 'onlinestore_id'=> $this->listingcategory->user_id,
 
-
+                                'children'=> $storedPaths[0],
                                 'status' => "pending",
 
 
