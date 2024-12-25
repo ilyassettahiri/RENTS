@@ -18,6 +18,13 @@ use App\Enums\ItemStatus;
 use Illuminate\Support\Str;
 
 
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+
+use Intervention\Image\Encoders\AutoEncoder;
+use Intervention\Image\Encoders\WebpEncoder;
+use Intervention\Image\Encoders\GifEncoder;
+
 
 
 use LaravelJsonApi\Contracts\Store\Store;
@@ -2820,6 +2827,10 @@ class ReservationFrontController extends JsonApiController
 
     }
 
+    private function generateUniqueFileName($extension)
+    {
+        return Str::random(40) . '.' . $extension;
+    }
 
     public function createReservation(Request $request, $category, $url)
     {
@@ -2843,6 +2854,10 @@ class ReservationFrontController extends JsonApiController
 
         $this->url = $url;
 
+
+
+
+
         // Generate a unique checkout ID
         $checkout_id = Str::random(30);
 
@@ -2852,8 +2867,32 @@ class ReservationFrontController extends JsonApiController
          $reservationEnd = Carbon::parse($validatedData['reservationsend'])->format('Y-m-d H:i:s');
 
 
+         $storedPaths = [];
+
+        if ($request->hasFile('files')) {
+            $files = $request->file('files');
+
+            foreach ($files as $file) {
+                try {
+                    // Generate a unique file name
+                    $fileName = $this->generateUniqueFileName($file->getClientOriginalExtension());
+
+                    $relativePath = 'cvfiles/' . $fileName;
+
+                    // Define the storage path in the CDN
+                    $cdnPath = 'storage/' . $relativePath;
 
 
+                    // Upload the file to the CDN
+                    Storage::disk('spaces')->put($cdnPath, file_get_contents($file->getRealPath()), 'public');
+
+                    $storedPaths[] = $relativePath;
+
+                } catch (\Exception $e) {
+                    Log::error('File upload to CDN failed.', ['error' => $e->getMessage()]);
+                }
+            }
+        }
 
 
 

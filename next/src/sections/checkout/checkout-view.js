@@ -47,7 +47,12 @@ export default function CheckoutView({ params }) {
   const paths = getPaths(i18n.language);
   const sameBilling = useBoolean();
 
-  const [departureDay, setDepartureDay] = useState([null, null]);
+  const today = new Date(); // Get today's date
+  const [departureDay, setDepartureDay] = useState([today, today]); // Set default values
+
+
+  const [files, setFiles] = useState([]); // State for files
+
 
   // Fetch reservation data using React Query
   const { data: reservationData, isLoading, error: reservationError } = useQuery({
@@ -127,19 +132,33 @@ export default function CheckoutView({ params }) {
     formState: { isSubmitting },
   } = methods;
 
+
+
+
   const onSubmit = handleSubmit(async (formData) => {
     try {
-      const payload = {
-        ...formData.billingAddress,
-        reservationstart: departureDay[0].toISOString(),
-        reservationsend: departureDay[1].toISOString(),
-      };
+      console.log('Files before submitting:', files); // Log files from the parent
 
+      const payload = new FormData();
 
+      // Append billing address fields
+      Object.entries(formData.billingAddress).forEach(([key, value]) => {
+        payload.append(key, value);
+      });
+
+      // Append reservation dates
+      payload.append('reservationstart', departureDay[0]?.toISOString() );
+      payload.append('reservationsend', departureDay[1]?.toISOString() );
+
+      // Append files
+      files.forEach((file, index) => {
+        payload.append(`files[${index}]`, file);
+      });
+
+      // Send the request
       const response = await CrudService.createReservationFront(payload, category, url);
 
       const checkout_id = response.data.attributes.checkout_id;
-
 
       reset();
       router.push(`${paths.travel.orderCompleted}/${checkout_id}`);
@@ -147,6 +166,7 @@ export default function CheckoutView({ params }) {
       console.error('Error:', error);
     }
   });
+
 
   const handleChangeDepartureDay = useCallback((newValue) => {
     setDepartureDay(newValue);
@@ -159,7 +179,11 @@ export default function CheckoutView({ params }) {
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 
       <StepLabel title="Upload your CV" step="2" />
-      <CheckOutUploadForm />
+      <CheckOutUploadForm
+
+
+        onFilesChange={setFiles}
+      />
 
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 

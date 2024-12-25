@@ -450,12 +450,17 @@ class CrudService {
       return HttpService.get(reservationfrontEndpoint);
     };
 
+
+
+
     createReservationFront = async (payload,category, url) => {
       const endpoint = `checkout/${category}/${url}`;
-      return HttpService.post(endpoint, payload);
+      return HttpService.post(endpoint, payload, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
     };
-
-
 
     // Thank YOu
 

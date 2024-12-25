@@ -60,6 +60,16 @@ return [
         ],
 
 
+        'spaces' => [
+            'driver' => 's3',
+            'key' => env('DO_SPACES_KEY'), // Your Spaces Access Key
+            'secret' => env('DO_SPACES_SECRET'), // Your Spaces Secret Key
+            'region' => env('DO_SPACES_REGION'), // Region (e.g., nyc3)
+            'bucket' => env('DO_SPACES_BUCKET'), // Bucket Name
+            'endpoint' => env('DO_SPACES_ENDPOINT'), // Spaces Endpoint
+            'visibility' => 'public', // Files should be public by default
+            'throw' => false,
+        ],
 
 
     ],

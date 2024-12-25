@@ -251,19 +251,29 @@ class ListingController extends JsonApiController
 
     private function generateUrl($title)
     {
+        // Convert to lowercase and preserve accented characters
+        $title = mb_strtolower($title, 'UTF-8');
 
-            // Convert accented characters to ASCII equivalents
-            $title = Str::ascii($title);
+        // Replace special characters with hyphens, keep accented characters
+        $title = preg_replace('/[^a-z0-9\p{L}\s-]/u', '-', $title);
 
-            // Generate slug from title
-            $url = Str::slug($title, '-', null);
+        // Replace spaces with hyphens
+        $title = preg_replace('/\s+/', '-', $title);
 
-            // Append a unique number to ensure uniqueness
-            $uniqueNumber = rand(1000, 9999);
-            $url .= '-' . $uniqueNumber;
+        // Replace multiple hyphens with a single hyphen
+        $title = preg_replace('/-+/', '-', $title);
 
-            return $url;
+        // Trim leading or trailing hyphens
+        $url = trim($title, '-');
+
+        // Append a unique number to ensure uniqueness
+        $uniqueNumber = rand(1000, 9999);
+        $url .= '-' . $uniqueNumber;
+
+        return $url;
     }
+
+
 
 
     function generateUniqueFileName($extension = 'webp')

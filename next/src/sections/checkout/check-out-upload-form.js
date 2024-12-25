@@ -1,52 +1,59 @@
 'use client';
 
-
+import { useState, useCallback } from 'react';
 import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
-
-import { useBoolean } from 'src/hooks/use-boolean';
 import Button from '@mui/material/Button';
-import Iconify from 'src/components/iconify';
 
-
-import Switch from '@mui/material/Switch';
-import Collapse from '@mui/material/Collapse';
-import Typography from '@mui/material/Typography';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import { useTranslation } from 'react-i18next';
-import { FileManagerNewFolderDialog } from 'src/sections/checkout/file-manager-new-folder-dialog';
-
-
+import { Upload } from 'src/components/upload';
 
 // ----------------------------------------------------------------------
 
-export default function CheckOutUploadForm() {
+export default function CheckOutUploadForm({onFilesChange }) {
+  const [files, setFiles] = useState([]);
 
-  const { t } = useTranslation();
+  const handleDrop = useCallback(
+    (acceptedFiles) => {
+      const newFiles = [...files, ...acceptedFiles];
+      setFiles(newFiles);
+      onFilesChange(newFiles); // Notify parent of file changes
+      console.log('Files after drop:', newFiles); // Log new files
+    },
+    [files, onFilesChange]
+  );
 
-  const upload = useBoolean();
+  const handleRemoveFile = (inputFile) => {
+    const filtered = files.filter((file) => file !== inputFile);
+    setFiles(filtered);
+    onFilesChange(filtered); // Notify parent of file changes
+    console.log('Files after removing one:', filtered); // Log remaining files
+  };
+
+  const handleRemoveAllFiles = () => {
+    setFiles([]);
+    onFilesChange([]); // Notify parent of file changes
+    console.log('Files after removing all:', []); // Log empty files
+  };
 
   return (
-    <Stack spacing={5}>
+    <Stack spacing={3}>
 
 
-          <Button
-            variant="contained"
-            size="large"
-            startIcon={<Iconify icon="eva:cloud-upload-fill" />}
-            onClick={upload.onTrue}
-          >
-            Upload
+      <Upload multiple value={files} onDrop={handleDrop} onRemove={handleRemoveFile} />
+
+      <Stack direction="row" spacing={2}>
+        {!!files.length && (
+          <Button variant="outlined" color="inherit" onClick={handleRemoveAllFiles}>
+            Remove all
           </Button>
-
-          <FileManagerNewFolderDialog open={upload.value} onClose={upload.onFalse} />
-
-
-
-
+        )}
+      </Stack>
     </Stack>
   );
 }
 
+CheckOutUploadForm.propTypes = {
 
+  onFilesChange: PropTypes.func.isRequired,
+};
