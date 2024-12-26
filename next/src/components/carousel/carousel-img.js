@@ -29,7 +29,7 @@ export default function CarouselImg({ data }) {
         },
       }}
     >
-      <CarouselArrows filled shape="rounded" onNext={carousel.onNext} onPrev={carousel.onPrev}>
+      <CarouselArrows filled  onNext={carousel.onNext} onPrev={carousel.onPrev}>
         <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
           {data.map((item) => (
             <CarouselItem key={item.id} item={item} />

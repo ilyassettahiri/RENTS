@@ -70,7 +70,7 @@ function CarouselSkeleton({bb }) {
         },
       }}
     >
-      <CarouselArrows filled shape="rounded" onNext={carousel.onNext} onPrev={carousel.onPrev}>
+      <CarouselArrows filled  onNext={carousel.onNext} onPrev={carousel.onPrev}>
         <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
           {[...Array(3)].map((_, index) => (
             <Skeleton

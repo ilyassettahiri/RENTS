@@ -4,6 +4,8 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
+import { filledInputClasses } from '@mui/material/FilledInput';
+
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 import Iconify from 'src/components/iconify';
@@ -44,7 +46,20 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
   return (
     <Autocomplete
       ref={autocompleteRef}
-      sx={{ width: 1, ...sx }}
+      sx={{ width: 1,
+
+        [`& .${filledInputClasses.input}`]: {
+          typography: 'body1',
+
+
+          '&::placeholder': {
+              color: colorr, // Change placeholder color to white
+              opacity: 1, // Ensure full visibility of the placeholder
+          },
+
+          },
+
+        ...sx }}
       options={Object.keys(keywordCategoryMap)}
       getOptionLabel={(option) => option}
       value={searchKeyword}
@@ -59,7 +74,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
       popupIcon={null}
       noOptionsText="No matches found"
       slotProps={{
-        popper: { placement: 'bottom-start', sx: { minWidth: 320 } },
+        popper: { placement: 'bottom-start', sx: { minWidth: 320,  } },
         paper: { sx: { [` .${autocompleteClasses.option}`]: { pl: 0.75 } } },
       }}
       renderInput={(params) => (
@@ -79,7 +94,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
             sx: {
               pb: 1,
               color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 50)' }),
+              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }),
             },
           }}
         />

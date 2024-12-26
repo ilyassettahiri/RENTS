@@ -116,7 +116,7 @@ export default function HomeHero({ tours, categoryy }) {
 
               </Typography>
 
-            <CarouselArrows filled shape="rounded" onNext={carouselThumb.onNext}
+            <CarouselArrows filled  onNext={carouselThumb.onNext}
               onPrev={carouselThumb.onPrev}
               isPrevDisabled={carouselThumb.isPrevDisabled}
               isNextDisabled={carouselThumb.isNextDisabled}

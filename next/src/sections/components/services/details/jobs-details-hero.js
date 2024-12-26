@@ -191,7 +191,7 @@ function CarouselBasic3({ data , jobUrl }) {
           ml: { md: 5 },
         }}
       >
-        <CarouselArrows filled shape="rounded" onNext={carousel.onNext} onPrev={carousel.onPrev}>
+        <CarouselArrows filled  onNext={carousel.onNext} onPrev={carousel.onPrev}>
           <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
             {data.map((item) => (
               <Box key={item.id} onClick={() => handleImageClick(item)} sx={{ cursor: 'pointer' }}>

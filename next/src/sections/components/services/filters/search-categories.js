@@ -2,6 +2,7 @@
 
 
 import PropTypes from 'prop-types';
+import { filledInputClasses } from '@mui/material/FilledInput';
 
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -23,7 +24,26 @@ export default function SearchCategories({ searchCategories, onChangeCategory, c
 
   return (
     <Autocomplete
-      sx={{ width: 1 }}
+      sx={{ width: 1,
+
+        [`& .${filledInputClasses.input}`]: {
+        typography: 'body1',
+        '&::placeholder': {
+          color: colorr, // Change placeholder color to white
+          opacity: 1, // Ensure full visibility of the placeholder
+        },
+        },
+
+        [`& .MuiAutocomplete-endAdornment`]: {
+          color: colorr, // Apply color to the end adornment buttons
+          [`& .MuiIconButton-root`]: {
+            color: colorr, // Apply color to icons in the buttons
+          },
+          [`& .MuiSvgIcon-root`]: {
+            color: colorr, // Apply color to the SVG icons
+          },
+        },
+     }}
       options={categories.map((category) => category.label)}
       getOptionLabel={(option) => option}
       value={categories.find((cat) => cat.value === searchCategories)?.label || ''}
@@ -50,7 +70,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory, c
               </InputAdornment>
             ),
             sx: { pb: 1, color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 50)' }), // Apply background color only if 'colorr' is white
+              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }), // Apply background color only if 'colorr' is white
 
              },
           }}
