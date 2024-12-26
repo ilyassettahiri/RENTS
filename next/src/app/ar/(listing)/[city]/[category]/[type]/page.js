@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import HomeViewType from 'src/sections/home/home-view-city';
 import Script from 'next/script';
 import PropTypes from 'prop-types';
@@ -46,7 +49,7 @@ const HomeTypePage = ({ params }) => {
   const { city, category, type } = params;
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالنوع */}
       <Script
         type="application/ld+json"
@@ -86,7 +89,7 @@ const HomeTypePage = ({ params }) => {
       />
       {/* عرض محتوى خاص بالنوع */}
       <HomeViewType params={params} />
-    </>
+    </MainLayout>
   );
 };
 

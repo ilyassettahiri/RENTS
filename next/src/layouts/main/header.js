@@ -48,7 +48,7 @@ import HeaderShadow from './header-shadow';
 
 
 
-export default function Header({ headerOnDark, onOpenNav, headerColor = 'white'}) {
+export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white'}) {
   const theme = useTheme();
   const offset = useOffSetTop();
   const mdUp = useResponsive('up', 'md');
@@ -228,7 +228,12 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white'}
             duration: theme.transitions.duration.shorter,
           }),
           ...(headerOnDark && {
-            color: headerColor === 'white' ? 'common.white' : 'text.primary', // Use headerColor dynamically
+
+            color: {
+              xs: headerColorMobile === 'white' ? 'common.white' : 'text.primary',
+              md: headerColor === 'white' ? 'common.white' : 'text.primary',
+            },
+
           }),
           ...(offset && {
             ...bgBlur({ color: theme.palette.background.default }),
@@ -280,5 +285,6 @@ Header.propTypes = {
   headerOnDark: PropTypes.bool,
   onOpenNav: PropTypes.func, // Add this prop type
   headerColor: PropTypes.oneOf(['white', 'black']), // Add new prop
+  headerColorMobile: PropTypes.oneOf(['white', 'black']), // New prop type
 
 };

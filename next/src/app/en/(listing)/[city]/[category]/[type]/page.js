@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import HomeViewType from 'src/sections/home/home-view-city';
 
 import Script from 'next/script';
@@ -50,7 +52,7 @@ const HomeTypePage = ({ params }) => {
   const { city, category, type } = params;
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -90,7 +92,7 @@ const HomeTypePage = ({ params }) => {
       />
       {/* Render Type-Specific Content */}
       <HomeViewType params={params} />
-    </>
+    </MainLayout>
   );
 };
 

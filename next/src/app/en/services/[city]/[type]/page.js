@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import ServicesListViewType from 'src/sections/services-list/services-list-view-type';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -48,7 +51,7 @@ const ServicesPageType = ({ params }) => {
   const { city, type } = params;
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="black">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -88,7 +91,7 @@ const ServicesPageType = ({ params }) => {
       />
       {/* Render Type-Specific Content */}
       <ServicesListViewType params={params} />
-    </>
+    </MainLayout>
   );
 };
 

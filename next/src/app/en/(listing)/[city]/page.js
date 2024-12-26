@@ -1,3 +1,6 @@
+
+import MainLayout from 'src/layouts/main';
+
 import HomeViewCity from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -46,7 +49,7 @@ const HomeCityPage = ({ params }) => {
   const { city } = params;
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -86,7 +89,7 @@ const HomeCityPage = ({ params }) => {
       />
       {/* Render City-Specific Content */}
       <HomeViewCity params={params} />
-    </>
+    </MainLayout>
   );
 };
 

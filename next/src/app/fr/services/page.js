@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import ServicesView from 'src/sections/services-list/services-list-view';
 import Script from 'next/script';
 
@@ -45,7 +48,7 @@ export default function ServicesPage() {
 
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="black">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -86,7 +89,7 @@ export default function ServicesPage() {
       />
       {/* Render Services Content */}
       <ServicesView />
-    </>
+    </MainLayout>
   );
 
 

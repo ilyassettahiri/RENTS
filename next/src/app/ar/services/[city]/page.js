@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import ServicesListViewCity from 'src/sections/services-list/services-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -47,7 +50,7 @@ const ServicesPageCity = ({ params }) => {
   const { city } = params;
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="black">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -87,7 +90,7 @@ const ServicesPageCity = ({ params }) => {
       />
       {/* Render Services-Specific Content */}
       <ServicesListViewCity params={params} />
-    </>
+    </MainLayout>
   );
 };
 
