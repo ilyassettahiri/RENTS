@@ -27,6 +27,9 @@ use App\Models\Onlinestore;
 use App\Models\Apartment  ;
 use App\Models\Apartmentsimg  ;
 
+use App\Models\Activity  ;
+use App\Models\Activitiesimg;
+
 use App\Models\Favorite;
 use App\Models\User;
 use App\Models\Velosimg;
@@ -55,6 +58,7 @@ class HomeController extends JsonApiController
         $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();
 
 
+        $activities = Activity::orderBy('created_at', 'desc')->take(12)->get();
 
 
 
@@ -67,7 +71,7 @@ class HomeController extends JsonApiController
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            Log::info('User Favorites:', ['favorites' => $favorites]);
+
 
             // Create an associative array of category names and their respective IDs
             $categories = [
@@ -324,12 +328,71 @@ class HomeController extends JsonApiController
 
 
 
+        $activitiesData = $activities->map(function ($activity) {
+
+            $user = User::where('id', $activity->user_id)->first();
+
+            $reviews = $activity->review()->orderBy('created_at')->get();
+            $totalReviews = $reviews->count();
+            $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0;
+            $userStore = Onlinestore::where('user_id', $user->id)->first();
+
+
+            return [
+                'type' => 'activities',
+                'id' => $activity->id,
+                'attributes' => [
+                    'title' => $activity->title,
+                    'price' => $activity->price,
+                    'currency' => $activity->currency,
+                    'per' => $activity->typea,
+                    'city' => $activity->city,
+                    'id' => $activity->id,
+
+                    'phone' => $activity->phone,
+
+
+
+
+                    'category' => 'activities',
+                    'url' => $activity->url,
+                    'created_at' => $activity->created_at,
+                    'picture' => $activity->picture,
+
+                    'images' => $activity->servicesimg->map(function ($image) {
+                        return [
+
+                            'picturesmall' => $image->picturesmall,
+                            'alttext' => $image->alttext,
+                        ];
+                    }),
+
+
+                    'seller' => [
+                        'name' => $userStore ? $userStore->name : $user->name,
+                        'id' => $user->id,
+
+                        'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
+
+                        'created_at' => $user->created_at->toIso8601String(),
+
+                    ],
+
+                    'averageRating' => $averageRating, // Include average rating
+
+
+
+                ],
+            ];
+        });
 
 
 
 
 
-        $mergedData = $billiardsData->merge($velosData)->merge($apartmentsData);
+
+
+        $mergedData = $billiardsData->merge($velosData)->merge($apartmentsData)->merge($activitiesData);
 
 
 

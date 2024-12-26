@@ -33,8 +33,9 @@ import MarkdownSkeleton from 'src/components/markdown/markdown-skeleton';
 
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
 import ListingFormSkeleton from 'src/sections/listing-page/listing-form-skeleton';
-import ServicesDetailsHero from '../components/services/details/services-details-hero';
 import ServicesList from 'src/sections/components/services/list/services-list';
+
+import ServicesDetailsHero from '../components/services/details/services-details-hero';
 
 // ----------------------------------------------------------------------
 
@@ -227,7 +228,7 @@ export default function ServicePageView({ params, serviceData }) {
 
             {serviceData && <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />}
 
-            <Typography variant="h4" sx={{ my: 5 }}> Similar Services  </Typography>
+            <Typography variant="h4" sx={{ my: 7 }}> Similar Services  </Typography>
 
 
 

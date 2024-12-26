@@ -6,7 +6,8 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import ServiceItem from './services-item';
-import ServiceItemSkeleton from './services-item-skeleton';
+
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -42,7 +43,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
           )
           : (
 
-          <ServiceItemSkeleton key={index}  />
+          <ListingsItemSkeleton key={index}  />
           )
         )}
       </Box>

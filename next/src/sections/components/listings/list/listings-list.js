@@ -6,7 +6,7 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import ListingItem from 'src/sections/components/listings/list/listing-item';
-import ListingsItemSkeleton from './listings-item-skeleton';
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 const ITEMS_PER_PAGE = 32;
 

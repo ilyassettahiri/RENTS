@@ -36,58 +36,80 @@ import ListingList from '../components/listings/list/listings-list';
 
 
 const categories = [
+
+  { value: 'activities', label: 'Activities' },
   { value: 'apartments', label: 'Apartments' },
   { value: 'cars', label: 'Cars' },
-  { value: 'offices', label: 'Offices' },
-  { value: 'activities', label: 'Activities' },
-  { value: 'engins', label: 'Engins' },
-  { value: 'lands', label: 'Lands' },
+
+  { value: 'motorcycles', label: 'Motorcycles' },
+
+  { value: 'surf', label: 'Surf' },
+
   { value: 'transportation', label: 'Transportation' },
+  { value: 'offices', label: 'Offices' },
+
+  { value: 'engins', label: 'Engins' },
+
+
   { value: 'bicycles', label: 'Bicycles' },
   { value: 'villas', label: 'Villas' },
-  { value: 'audio', label: 'Audio' },
+
   { value: 'boats', label: 'Boats' },
-  { value: 'boxing', label: 'Boxing' },
-  { value: 'cameras', label: 'Cameras' },
+
+  { value: 'airport-taxis', label: 'Airport Taxis' },
+  { value: 'riads', label: 'Riads' },
+
+  { value: 'scooters', label: 'Scooters' },
+  { value: 'diving', label: 'Diving' },
   { value: 'trucks', label: 'Trucks' },
   { value: 'caravans', label: 'Caravans' },
-  { value: 'chargers', label: 'Chargers' },
+
   { value: 'clothes', label: 'Clothes' },
-  { value: 'diving', label: 'Diving' },
+
   { value: 'drones', label: 'Drones' },
   { value: 'eclairage', label: 'Eclairage' },
   { value: 'electrical-tools', label: 'Electrical Tools' },
   { value: 'football', label: 'Football' },
+  { value: 'tennis', label: 'Tennis' },
   { value: 'furniture', label: 'Furniture' },
   { value: 'gaming', label: 'Gaming' },
   { value: 'golf', label: 'Golf' },
   { value: 'home-appliances', label: 'Home Appliances' },
-  { value: 'hunting', label: 'Hunting' },
+
   { value: 'jewelry', label: 'Jewelry' },
   { value: 'ladders', label: 'Ladders' },
-  { value: 'laptops', label: 'Laptops' },
+
   { value: 'lighting', label: 'Lighting' },
   { value: 'books', label: 'Books' },
   { value: 'shops', label: 'Shops' },
   { value: 'houses', label: 'Houses' },
   { value: 'mechanical-tools', label: 'Mechanical Tools' },
   { value: 'mobilier', label: 'Mobilier' },
-  { value: 'motorcycles', label: 'Motorcycles' },
+
+
+
+
+  { value: 'boxing', label: 'Boxing' },
+
+  { value: 'cameras', label: 'Cameras' },
+
+
+
+  { value: 'tents', label: 'Tents' },
+  { value: 'lands', label: 'Lands' },
+  { value: 'audio', label: 'Audio' },
+  { value: 'tablets', label: 'Tablets' },
+  { value: 'laptops', label: 'Laptops' },
+  { value: 'sound-systems', label: 'Sound Systems' },
+  { value: 'routers', label: 'Routers' },
+  { value: 'chargers', label: 'Chargers' },
   { value: 'gym', label: 'Gym' },
   { value: 'musical', label: 'Musical' },
   { value: 'photography', label: 'Photography' },
   { value: 'power-tools', label: 'Power Tools' },
   { value: 'pressure-washers', label: 'Pressure Washers' },
   { value: 'printers', label: 'Printers' },
-  { value: 'riads', label: 'Riads' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'scooters', label: 'Scooters' },
-  { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'surf', label: 'Surf' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'airport-taxis', label: 'Airport Taxis' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'tents', label: 'Tents' },
+  { value: 'hunting', label: 'Hunting' },
   { value: 'billiard', label: 'Billiard' }
 ];
 
@@ -163,6 +185,8 @@ export default function HomeView({ homeData }) {
       billiards: attributes.filter((item) => item.type === 'billiards'),
       velos: attributes.filter((item) => item.type === 'velos'),
       apartments: attributes.filter((item) => item.type === 'apartments'),
+      activities: attributes.filter((item) => item.type === 'activities'),
+
 
 
     };
@@ -172,6 +196,7 @@ export default function HomeView({ homeData }) {
     billiards = [],
     velos = [],
     apartments = [],
+    activities = [],
 
   } = memoizedHomeData;
 
@@ -225,7 +250,7 @@ export default function HomeView({ homeData }) {
           {isLoading ? (
             <HomeHeroSkeleton />
           ) : (
-            <HomeHero tours={tours} categoryy="apartments"/>
+            <HomeHero tours={tours} categoryy="activities"/>
 
           )}
 
@@ -323,7 +348,7 @@ export default function HomeView({ homeData }) {
 
 
 
-        <ListingList tours={apartments} favorites={favorites} loading={isLoading}  onFavoriteToggle={handleFavoriteToggle} />
+        <ListingList tours={activities} favorites={favorites} loading={isLoading}  onFavoriteToggle={handleFavoriteToggle} />
 
 
 

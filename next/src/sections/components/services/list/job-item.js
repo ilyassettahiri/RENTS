@@ -108,9 +108,14 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
   }, []);
 
   const getHref = () => {
+    if (category === 'services') {
+      return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
+    }
 
+    if (category === 'jobs') {
       return `${paths.job.root}/${city}/${type}/${url}`;  // Correct URL for jobs category
-
+    }
+    return ''; // Default return value if no conditions are met
 
 
   };

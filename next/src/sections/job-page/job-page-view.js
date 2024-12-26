@@ -29,8 +29,9 @@ import Map from 'src/components/map';
 import ListingHeaderSkeleton from 'src/sections/listing-page/listing-header-skeleton';
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
 import JobFormSkeleton from 'src/sections/job-page/job-form-skeleton';
-import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
 import JobList from 'src/sections/components/services/list/job-list';
+
+import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
 
 // ----------------------------------------------------------------------
 
@@ -179,12 +180,12 @@ export default function JobPageView({ params, jobData }) {
 
 
 
-            <Divider sx={{ my: 8 }} />
+            <Divider sx={{ my: 10 }} />
 
 
 
 
-            <Typography variant="h4" sx={{ mb: 5 }}> Similar jobs  </Typography>
+            <Typography variant="h4" sx={{ mb: 7 }}> Similar jobs  </Typography>
 
 
 
