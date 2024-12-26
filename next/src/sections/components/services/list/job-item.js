@@ -207,7 +207,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                                     color="inherit"
                                   >
-                                    <TextMaxLine variant="h6" line={1}>
+                                    <TextMaxLine variant="h6" line={2}>
 
                                       {capitalizeFirstLetter(title)}
                                     </TextMaxLine>

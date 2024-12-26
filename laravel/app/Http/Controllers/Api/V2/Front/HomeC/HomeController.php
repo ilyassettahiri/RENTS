@@ -34,6 +34,9 @@ use App\Models\Favorite;
 use App\Models\User;
 use App\Models\Velosimg;
 use App\Models\Velo;
+use App\Models\Moto;
+use App\Models\Motosimg;
+
 
 use App\Models\Carsimg;
 use App\Models\Car;
@@ -50,7 +53,7 @@ class HomeController extends JsonApiController
     {
 
 
-        $velos = Velo::orderBy('created_at', 'desc')->take(8)->get();
+        $velos = Moto::orderBy('created_at', 'desc')->take(8)->get();
 
         $apartments = Apartment::orderBy('created_at', 'desc')->take(8)->get();
 
@@ -301,7 +304,7 @@ class HomeController extends JsonApiController
 
 
 
-                    'category' => 'bicycles',
+                    'category' => 'motorcycles',
                     'url' => $velo->url,
                     'created_at' => $velo->created_at,
                     'picture' => $velo->picture,

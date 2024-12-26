@@ -185,7 +185,7 @@ export default function JobPageView({ params, jobData }) {
 
 
 
-            <Typography variant="h4" sx={{ mb: 7 }}> Similar jobs  </Typography>
+            <Typography variant="h4" sx={{ mb: 6 }}> Similar jobs  </Typography>
 
 
 

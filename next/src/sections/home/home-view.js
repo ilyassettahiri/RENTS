@@ -360,7 +360,7 @@ export default function HomeView({ homeData }) {
 
 
         <Stack sx={{ my: 5 }} >
-        <ListingsCarousel tours={velos} title={t('newBicycleListings')} />
+        <ListingsCarousel tours={velos} title={t('New Motorcycles Listings')} />
 
         </Stack>
 

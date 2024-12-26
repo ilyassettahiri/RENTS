@@ -5,9 +5,10 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
+
 import ServiceItem from './services-item';
 
-import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 // ----------------------------------------------------------------------
 

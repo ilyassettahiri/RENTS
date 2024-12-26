@@ -25,8 +25,6 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
   const handleOptionSelect = (event, value) => {
     if (value) {
       const mappedCategory = keywordCategoryMap[value] || 'Uncategorized';
-      console.log('Selected Keyword:', value);  // Log the selected keyword
-      console.log('Mapped Category:', mappedCategory);  // Log the mapped category
 
       onChangeKeyword(value);  // Call the onChangeKeyword with the selected value
       setInputValue(value);  // Update input value to selected value
@@ -81,7 +79,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
             sx: {
               pb: 1,
               color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.12)' }),
+              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 50)' }),
             },
           }}
         />

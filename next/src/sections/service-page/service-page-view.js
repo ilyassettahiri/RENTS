@@ -228,7 +228,7 @@ export default function ServicePageView({ params, serviceData }) {
 
             {serviceData && <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />}
 
-            <Typography variant="h4" sx={{ my: 7 }}> Similar Services  </Typography>
+            <Typography variant="h4" sx={{ my: 6 }}> Similar Services  </Typography>
 
 
 

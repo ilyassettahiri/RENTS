@@ -50,7 +50,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory, c
               </InputAdornment>
             ),
             sx: { pb: 1, color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.12)' }), // Apply background color only if 'colorr' is white
+              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 50)' }), // Apply background color only if 'colorr' is white
 
              },
           }}
