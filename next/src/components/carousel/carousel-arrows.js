@@ -25,7 +25,7 @@ const StyledIconButton = styled(IconButton, {
   }),
   ...(filled && {
     color: alpha(theme.palette.common.white, 0.8),
-    backgroundColor: alpha(theme.palette.grey[900], 0.48),
+    backgroundColor: alpha(theme.palette.grey[900], 0.7),
     '&:hover': {
       color: theme.palette.common.white,
       backgroundColor: theme.palette.grey[900],

@@ -18,7 +18,7 @@ export default function Newsletter({ sx, ...other }) {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ py: 8, bgcolor: 'background.neutral', ...sx }} {...other}>
+    <Box sx={{ mt: 5, py: 4, bgcolor: 'background.neutral', ...sx }} {...other}>
       <Container>
         <Stack
           spacing={3}
@@ -37,9 +37,7 @@ export default function Newsletter({ sx, ...other }) {
             <Stack spacing={1}>
               <Typography variant="h4">{t('signUpForNewsletter')}</Typography>
 
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {t('receiveDiscount')}
-              </Typography>
+
             </Stack>
           </Stack>
 
@@ -56,6 +54,7 @@ export default function Newsletter({ sx, ...other }) {
                     variant="contained"
                     sx={{
                       height: 54,
+
                       borderTopLeftRadius: 0,
                       borderBottomLeftRadius: 0,
                     }}

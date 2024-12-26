@@ -157,12 +157,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
     <>
         <Card
 
-          sx={{
-            '&:hover': {
-              boxShadow: (theme) => theme.customShadows.z12,
-            },
-            p: 1
-          }}
+          sx={{ px: 1, py: 2 , position: 'relative'}}
 
         >
                         <Checkbox
@@ -178,7 +173,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-                        <Stack sx={{ p: 1, pb: 0 }}>
+                        <Stack >
                                 <Stack direction="row" alignItems="center" spacing={2.5}>
 
 
@@ -239,10 +234,10 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                         </Stack>
 
-                        <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+                        <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
 
 
-          <Stack sx={{ px: 1, py: 1 }}>
+
 
 
 
@@ -381,7 +376,6 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-          </Stack>
 
 
 
