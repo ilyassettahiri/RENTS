@@ -30,7 +30,7 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
   }));
 
   return (
-    <Paper variant="outlined" sx={{ p: 4, pr: 3, borderRadius: 2 }}>
+    <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
       <Stack spacing={3}>
         <Stack spacing={3} direction="row" alignItems="center">
           <Typography variant="h1">{ratingNumber.toFixed(1)}</Typography>

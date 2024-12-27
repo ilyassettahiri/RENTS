@@ -45,16 +45,26 @@ export default function Review({ category, url, reviews, seller }) {
     <>
       <Container maxWidth={false} sx={{ overflow: 'hidden',  }}>
         <Grid container spacing={8}>
-          <Grid xs={12} md={5} lg={4}>
+
+          <Grid xs={12} md={5} lg={3}
+
+
+          sx={{
+            display: { xs: 'none', md: 'block' },
+          }}
+
+          >
             <ReviewSummary reviews={reviewList} reviewNumber={reviewList.length} />
           </Grid>
 
-          <Grid xs={12} md={7} lg={8}>
+          <Grid xs={12} md={7} lg={9}>
             <ReviewToolbar
               sort={sort}
               totalReviews={reviewList.length}
               onChangeSort={handleChangeSort}
               onOpenReview={formOpen.onToggle}
+              reviews={reviewList}
+              reviewNumber={reviewList.length}
             />
 
             <ReviewList reviews={reviewList} onLike={handleLike} category={category} url={url} />
