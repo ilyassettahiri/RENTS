@@ -62,9 +62,8 @@ const categoryTranslationsAr = {
   billiard: 'بلياردو',
 };
 
-const translateCategoryToAr = (category) => {
-  return categoryTranslationsAr[category] || category; // Return translation or the original value if not found
-};
+const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
+
 
 export async function generateMetadata({ params }) {
   const { city, category, type } = params;

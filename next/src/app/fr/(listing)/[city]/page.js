@@ -85,14 +85,13 @@ const categories = [
 ];
 
 
-const generateListItems = (categories, city) => {
-  return categories.map((category, index) => ({
+const generateListItems = (categoriess, city) =>
+  categoriess.map((categoryy, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `${category.label} for rent`, // Adjust this text for each specific language script
-    url: `https://rents.ma/fr/${city}/${category.value}`, // Locale removed
-  }));
-};
+    name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
+    url: `https://rents.ma/fr/${city}/${categoryy.value}`, // Locale removed
+}));
 
 export async function generateMetadata({ params }) {
   const { city } = params;
