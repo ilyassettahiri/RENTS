@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Best ${category} for Rent in ${city} - ${type} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${category} (${type}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingTitle = `Best ${category} for Rent in ${city} - ${category} Available`; // Default title
+  let listingDescription = `Discover this exclusive ${category} (${category}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle} | RENTS.ma`,
     description: listingDescription,
 
-    keywords: `${category} rentals in ${city}, ${city} ${category} for rent, Best ${type} in ${city}, Trusted ${type} providers in ${city}`,
+    keywords: `${category} rentals in ${city}, ${city} ${category} for rent, Best ${category} in ${city}, Trusted ${category} providers in ${city}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Best ${category} for Rent in ${city} - ${type}`,
+          alt: `Best ${category} for Rent in ${city} - ${category}`,
         },
       ],
     },
@@ -118,7 +118,7 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `${category} for Rent - ${type} in ${city}`,
+              name: `${category} for Rent - ${category} in ${city}`,
               url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
               description: `Discover this exclusive ${category} (${type}) rental in ${city} on RENTS.ma.`,
               brand: {
