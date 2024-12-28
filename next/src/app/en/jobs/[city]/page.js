@@ -60,29 +60,7 @@ const JobsPageCity = ({ params }) => {
             name: `Jobs in ${city} - RENTS.ma`,
             url: `https://rents.ma/en/jobs/${city}`,
             description: `Find job opportunities in ${city} across various industries. Connect with top employers and discover your next career step.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Software Developer Jobs',
-                  url: `https://rents.ma/en/jobs/${city}/software-developer`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Marketing Jobs',
-                  url: `https://rents.ma/en/jobs/${city}/marketing`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Sales Jobs',
-                  url: `https://rents.ma/en/jobs/${city}/sales`,
-                },
-              ],
-            },
+
           }),
         }}
       />

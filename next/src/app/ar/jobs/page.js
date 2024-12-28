@@ -2,6 +2,28 @@ import JobsView from 'src/sections/jobs-list/jobs-list-view';
 import Script from 'next/script';
 
 // ----------------------------------------------------------------------
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+// Generate structured data for cities
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Jobs in ${city.name}`,
+    url: `https://rents.ma/en/jobs/${city.url}`,
+}));
+
 
 export async function generateMetadata() {
   return {
@@ -60,26 +82,8 @@ export default function JobsPage() {
               'استكشف مجموعة واسعة من فرص العمل في المغرب. اكتشف الوظائف في صناعات متنوعة وتواصل مع أفضل أصحاب العمل.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'وظائف مطوري البرمجيات',
-                  url: 'https://rents.ma/ar/jobs/software-developer',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'وظائف التسويق',
-                  url: 'https://rents.ma/ar/jobs/marketing',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'وظائف المبيعات',
-                  url: 'https://rents.ma/ar/jobs/sales',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}

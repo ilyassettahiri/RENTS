@@ -60,29 +60,7 @@ const JobsPageCity = ({ params }) => {
             name: `Emplois à ${city} - RENTS.ma`,
             url: `https://rents.ma/fr/jobs/${city}`,
             description: `Trouvez des opportunités d’emploi à ${city} dans divers secteurs. Connectez-vous avec les meilleurs employeurs et découvrez votre prochaine carrière.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Emplois Développeur Logiciel',
-                  url: `https://rents.ma/fr/jobs/${city}/developpeur-logiciel`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Emplois Marketing',
-                  url: `https://rents.ma/fr/jobs/${city}/marketing`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Emplois Vente',
-                  url: `https://rents.ma/fr/jobs/${city}/vente`,
-                },
-              ],
-            },
+
           }),
         }}
       />

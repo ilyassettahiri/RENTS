@@ -59,29 +59,7 @@ const JobsPageType = ({ params }) => {
             name: `${type} وظائف في ${city} - RENTS.ma`,
             url: `https://rents.ma/ar/jobs/${city}/${type}`,
             description: `اكتشف أفضل فرص العمل في مجال ${type} في ${city} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${type} وظائف 1`,
-                  url: `https://rents.ma/ar/jobs/${city}/${type}/listing1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${type} وظائف 2`,
-                  url: `https://rents.ma/ar/jobs/${city}/${type}/listing2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${type} وظائف 3`,
-                  url: `https://rents.ma/ar/jobs/${city}/${type}/listing3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

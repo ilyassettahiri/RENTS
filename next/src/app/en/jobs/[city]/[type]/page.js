@@ -59,29 +59,7 @@ const JobsPageType = ({ params }) => {
             name: `${type} Jobs in ${city} - RENTS.ma`,
             url: `https://rents.ma/en/jobs/${city}/${type}`,
             description: `Discover top ${type} job openings in ${city}. Find positions tailored to your skills and connect with trusted employers.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${type} Job Listing 1`,
-                  url: `https://rents.ma/en/jobs/${city}/${type}/listing1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${type} Job Listing 2`,
-                  url: `https://rents.ma/en/jobs/${city}/${type}/listing2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${type} Job Listing 3`,
-                  url: `https://rents.ma/en/jobs/${city}/${type}/listing3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

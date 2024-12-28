@@ -3,6 +3,29 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+// Generate structured data for cities
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Jobs in ${city.name}`,
+    url: `https://rents.ma/en/jobs/${city.url}`,
+}));
+
+
 export async function generateMetadata() {
   return {
     title: 'Emplois au Maroc - Trouvez des Opportunités sur RENTS.ma',
@@ -60,26 +83,8 @@ export default function JobsPage() {
               'Explorez une large gamme d’opportunités d’emploi au Maroc. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Emplois Développeur Logiciel',
-                  url: 'https://rents.ma/fr/jobs/developpeur-logiciel',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Emplois Marketing',
-                  url: 'https://rents.ma/fr/jobs/marketing',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Emplois Vente',
-                  url: 'https://rents.ma/fr/jobs/vente',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}

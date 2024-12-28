@@ -60,29 +60,7 @@ const JobsPageType = ({ params }) => {
             name: `Emplois ${type} à ${city} - RENTS.ma`,
             url: `https://rents.ma/fr/jobs/${city}/${type}`,
             description: `Découvrez les meilleures offres d’emploi ${type} à ${city}. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `Offre d’emploi ${type} 1`,
-                  url: `https://rents.ma/fr/jobs/${city}/${type}/offre1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `Offre d’emploi ${type} 2`,
-                  url: `https://rents.ma/fr/jobs/${city}/${type}/offre2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `Offre d’emploi ${type} 3`,
-                  url: `https://rents.ma/fr/jobs/${city}/${type}/offre3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

@@ -4,92 +4,7 @@ import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-const categories = [
 
-  { value: 'activities', label: 'Activities' },
-  { value: 'apartments', label: 'Apartments' },
-  { value: 'cars', label: 'Cars' },
-
-  { value: 'motorcycles', label: 'Motorcycles' },
-
-  { value: 'surf', label: 'Surf' },
-
-  { value: 'transportation', label: 'Transportation' },
-  { value: 'offices', label: 'Offices' },
-
-  { value: 'engins', label: 'Engins' },
-
-
-  { value: 'bicycles', label: 'Bicycles' },
-  { value: 'villas', label: 'Villas' },
-
-  { value: 'boats', label: 'Boats' },
-
-  { value: 'airport-taxis', label: 'Airport Taxis' },
-  { value: 'riads', label: 'Riads' },
-
-  { value: 'scooters', label: 'Scooters' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'trucks', label: 'Trucks' },
-  { value: 'caravans', label: 'Caravans' },
-
-  { value: 'clothes', label: 'Clothes' },
-
-  { value: 'drones', label: 'Drones' },
-  { value: 'eclairage', label: 'Eclairage' },
-  { value: 'electrical-tools', label: 'Electrical Tools' },
-  { value: 'football', label: 'Football' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'furniture', label: 'Furniture' },
-  { value: 'gaming', label: 'Gaming' },
-  { value: 'golf', label: 'Golf' },
-  { value: 'home-appliances', label: 'Home Appliances' },
-
-  { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladders', label: 'Ladders' },
-
-  { value: 'lighting', label: 'Lighting' },
-  { value: 'books', label: 'Books' },
-  { value: 'shops', label: 'Shops' },
-  { value: 'houses', label: 'Houses' },
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
-  { value: 'mobilier', label: 'Mobilier' },
-
-
-
-
-  { value: 'boxing', label: 'Boxing' },
-
-  { value: 'cameras', label: 'Cameras' },
-
-
-
-  { value: 'tents', label: 'Tents' },
-  { value: 'lands', label: 'Lands' },
-  { value: 'audio', label: 'Audio' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'laptops', label: 'Laptops' },
-  { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'chargers', label: 'Chargers' },
-  { value: 'gym', label: 'Gym' },
-  { value: 'musical', label: 'Musical' },
-  { value: 'photography', label: 'Photography' },
-  { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
-  { value: 'printers', label: 'Printers' },
-  { value: 'hunting', label: 'Hunting' },
-  { value: 'billiard', label: 'Billiard' }
-];
-
-
-const generateListItems = (categoriess, city) =>
-  categoriess.map((categoryy, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
-    url: `https://rents.ma/en/${city}/${categoryy.value}`, // Locale removed
-}));
 
 export async function generateMetadata({ params }) {
   const { city, category } = params;
@@ -147,11 +62,7 @@ const HomeCategoryPage = ({ params }) => {
             name: `${category} Rentals in ${city} | RENTS.ma`,
             url: `https://rents.ma/en/${city}/${category}`,
             description: `Explore the best ${category} rentals in ${city}. Discover trusted listings and providers on RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: generateListItems(categories, city),
 
-            },
           }),
         }}
       />

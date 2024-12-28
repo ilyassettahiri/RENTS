@@ -64,29 +64,7 @@ const HomeTypePage = ({ params }) => {
             name: `${category} Rentals in ${city} | RENTS.ma`,
             url: `https://rents.ma/en/${city}/${category}/${type}`,
             description: `Explore the best ${category} rentals in ${city}. Discover trusted listings and providers on RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${category} Listing 1`,
-                  url: `https://rents.ma/en/${city}/${category}/${type}/listing1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${category} Listing 2`,
-                  url: `https://rents.ma/en/${city}/${category}/${type}/listing2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${category} Listing 3`,
-                  url: `https://rents.ma/en/${city}/${category}/${type}/listing3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

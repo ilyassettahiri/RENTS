@@ -90,7 +90,7 @@ const generateListItems = (categoriess, city) =>
     "@type": "ListItem",
     position: index + 1,
     name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
-    url: `https://rents.ma/en/${city}/${categoryy.value}`, // Locale removed
+    url: `https://rents.ma/en/${city}/${categoryy.value}/${categoryy.value}-for-rent`, // Locale removed
 }));
 
 export async function generateMetadata({ params }) {

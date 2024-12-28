@@ -123,29 +123,7 @@ const HomeTypePage = ({ params }) => {
             name: `${translatedCategory} للإيجار في ${city} | RENTS.ma`,
             url: `https://rents.ma/ar/${city}/${category}/${type}`,
             description: `استكشف أفضل عروض تأجير ${translatedCategory} في ${city}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${translatedCategory} العرض 1`,
-                  url: `https://rents.ma/ar/${city}/${category}/${type}/listing1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${translatedCategory} العرض 2`,
-                  url: `https://rents.ma/ar/${city}/${category}/${type}/listing2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${translatedCategory} العرض 3`,
-                  url: `https://rents.ma/ar/${city}/${category}/${type}/listing3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

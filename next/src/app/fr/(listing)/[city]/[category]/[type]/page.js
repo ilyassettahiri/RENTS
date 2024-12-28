@@ -124,29 +124,7 @@ const HomeTypePage = ({ params }) => {
             name: `${translatedCategory} à louer à ${city} | RENTS.ma`,
             url: `https://rents.ma/fr/${city}/${category}/${type}`,
             description: `Explorez les meilleures locations de ${translatedCategory} à ${city}. Découvrez des annonces fiables et des fournisseurs sur RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${translatedCategory} Annonce 1`,
-                  url: `https://rents.ma/fr/${city}/${category}/${type}/annonce1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${translatedCategory} Annonce 2`,
-                  url: `https://rents.ma/fr/${city}/${category}/${type}/annonce2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${translatedCategory} Annonce 3`,
-                  url: `https://rents.ma/fr/${city}/${category}/${type}/annonce3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

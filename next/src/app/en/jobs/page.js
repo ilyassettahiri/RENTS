@@ -3,6 +3,28 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+// Generate structured data for cities
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Jobs in ${city.name}`,
+    url: `https://rents.ma/en/jobs/${city.url}`,
+}));
+
 export async function generateMetadata() {
   return {
     title: 'Jobs in Morocco - Find Employment Opportunities on RENTS.ma',
@@ -63,26 +85,8 @@ export default function JobsPage() {
               'Explore a wide range of job opportunities in Morocco. Discover positions in various industries and connect with top employers.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Software Developer Jobs',
-                  url: 'https://rents.ma/en/jobs/software-developer',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Marketing Jobs',
-                  url: 'https://rents.ma/en/jobs/marketing',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Sales Jobs',
-                  url: 'https://rents.ma/en/jobs/sales',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}
