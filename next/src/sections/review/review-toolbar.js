@@ -15,11 +15,11 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import useAuthDialog from 'src/hooks/use-authdialog';
-import ReviewSummary from './review-summary';
 
 import FormControl from '@mui/material/FormControl';
 import Select, { selectClasses } from '@mui/material/Select';
 import LoginDialog from 'src/sections/auth/login-dialog';
+import ReviewSummary from './review-summary';
 
 // ----------------------------------------------------------------------
 
@@ -63,40 +63,33 @@ export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChan
           direction={{ xs: 'column', md: 'row' }}
           sx={{ mb: 5 }}
         >
-          <Typography variant="h4" sx={{ width: 1 }}>
-            {totalReviews} {t('Reviews')}
-          </Typography>
 
-          <Stack direction="row" spacing={2} flexShrink={0} alignItems="center">
-            <FormControl
-              hiddenLabel
+
+
+
+            <Typography
+              variant="h4"
               sx={{
-                [`& .${selectClasses.select}`]: {
-                  py: 1.75,
-                },
+                display: { xs: 'block', md: 'block' }, // Only visible on larger screens
+                width: 1,
               }}
             >
-              <Select value={sort} onChange={onChangeSort}>
-                {SORT_OPTIONS.map((option) => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-
-            <Button size="large" variant="contained"   onClick={handleSummaryOpen}
-
-              sx={{
-                display: { xs: 'flex', md: 'none' }, // Visible only on mobile screens
+              {totalReviews} {t('Reviews')}
+            </Typography>
 
 
-              }}
-              endIcon={<Iconify icon="carbon:chevron-down" />}
+          <Stack direction="row" spacing={2} flexShrink={0} alignItems="center" justifyContent="flex-end">
 
-            >
-              {t('Summary')}
-            </Button>
+              <Button
+                size="large"
+                variant="contained"
+                onClick={handleSummaryOpen}
+                endIcon={<Iconify icon="carbon:chevron-down" />}
+              >
+                {t('Summary')}
+              </Button>
+
+
 
 
             <Button size="large" variant="contained" color="primary" onClick={handleWriteReviewClick}>

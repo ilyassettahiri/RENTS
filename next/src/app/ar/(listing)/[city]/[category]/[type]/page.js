@@ -10,28 +10,28 @@ export async function generateMetadata({ params }) {
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
-    title: `استئجار ${type} في ${city} - RENTS.ma`,
-    description: `استكشف أفضل خيارات تأجير ${type} في ${city} على RENTS.ma. اعثر على أفضل العروض من مزودين موثوقين لتلبية احتياجاتك في ${city}.`,
-    keywords: `${type} للإيجار في ${city}, ${city} ${type} للإيجار, أفضل ${type} للإيجار في ${city}, تأجير ${type} موثوق في ${city}`,
+    title: `استئجار ${category} في ${city} - RENTS.ma`,
+    description: `استكشف أفضل خيارات تأجير ${category} في ${city} على RENTS.ma. اعثر على أفضل العروض من مزودين موثوقين لتلبية احتياجاتك في ${city}.`,
+    keywords: `${category} للإيجار في ${city}, ${city} ${category} للإيجار, أفضل ${category} للإيجار في ${city}, تأجير ${category} موثوق في ${city}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}/${type}`,
-      title: `استئجار ${type} في ${city} - RENTS.ma`,
-      description: `استكشف عروض تأجير ${type} موثوقة في ${city}. اعثر على أفضل العروض من مزودين موثوقين على RENTS.ma.`,
+      title: `استئجار ${category} في ${city} - RENTS.ma`,
+      description: `استكشف عروض تأجير ${category} موثوقة في ${city}. اعثر على أفضل العروض من مزودين موثوقين على RENTS.ma.`,
       images: [
         {
           url: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `استئجار ${type} في ${city} - RENTS.ma`,
+          alt: `استئجار ${category} في ${city} - RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `استئجار ${type} في ${city} - RENTS.ma`,
-      description: `اكتشف أفضل خيارات تأجير ${type} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، اعثر على أفضل العروض المتاحة في ${city}.`,
+      title: `استئجار ${category} في ${city} - RENTS.ma`,
+      description: `اكتشف أفضل خيارات تأجير ${category} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، اعثر على أفضل العروض المتاحة في ${city}.`,
       image: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
     },
     alternates: {
@@ -58,28 +58,28 @@ const HomeTypePage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `${type} للإيجار في ${city} | RENTS.ma`,
+            name: `${category} للإيجار في ${city} | RENTS.ma`,
             url: `https://rents.ma/ar/${city}/${category}/${type}`,
-            description: `استكشف أفضل عروض تأجير ${type} في ${city}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
+            description: `استكشف أفضل عروض تأجير ${category} في ${city}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
             mainEntity: {
               "@type": "ItemList",
               itemListElement: [
                 {
                   "@type": "ListItem",
                   position: 1,
-                  name: `${type} العرض 1`,
+                  name: `${category} العرض 1`,
                   url: `https://rents.ma/ar/${city}/${category}/${type}/listing1`,
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: `${type} العرض 2`,
+                  name: `${category} العرض 2`,
                   url: `https://rents.ma/ar/${city}/${category}/${type}/listing2`,
                 },
                 {
                   "@type": "ListItem",
                   position: 3,
-                  name: `${type} العرض 3`,
+                  name: `${category} العرض 3`,
                   url: `https://rents.ma/ar/${city}/${category}/${type}/listing3`,
                 },
               ],

@@ -1248,7 +1248,7 @@ export default function ServicesListView() {
     <Container
       maxWidth={false}
       sx={{
-        mt: { xs: 15, md: 17 },
+        mt: { xs: 10, md: 7 },
 
         paddingLeft: { lg: '50px' },
         paddingRight: { lg: '50px' },

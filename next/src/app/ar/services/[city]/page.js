@@ -50,7 +50,7 @@ const ServicesPageCity = ({ params }) => {
   const { city } = params;
 
   return (
-    <MainLayout headerOnDark headerColor="black" headerColorMobile="black">
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
