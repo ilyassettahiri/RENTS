@@ -18,7 +18,7 @@ import Iconify from 'src/components/iconify';
 
 
 
-export default function SearchCategories({ searchCategories, onChangeCategory, colorr,categories, placeholder, icon }) {
+export default function SearchCategories({ searchCategories, onChangeCategory,sx, colorr,categories, placeholder, icon }) {
 
   const { t } = useTranslation();
 
@@ -29,7 +29,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory, c
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {
-          color: colorr, // Change placeholder color to white
+          color: sx.placeholderColor,
           opacity: 1, // Ensure full visibility of the placeholder
         },
         },
@@ -91,6 +91,7 @@ SearchCategories.propTypes = {
   onChangeCategory: PropTypes.func,
   colorr: PropTypes.string,
   placeholder: PropTypes.string,
+  sx: PropTypes.object,
 
   categories: PropTypes.arrayOf(
     PropTypes.shape({

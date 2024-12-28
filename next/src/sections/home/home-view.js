@@ -292,7 +292,7 @@ export default function HomeView({ homeData }) {
                       color: { md: 'common.white' },
 
 
-
+                      placeholderColor: '#DFE3E8',
 
                       bgcolor: (theme) => ({
 

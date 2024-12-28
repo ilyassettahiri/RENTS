@@ -53,7 +53,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
 
 
           '&::placeholder': {
-              color: colorr, // Change placeholder color to white
+              color: sx.placeholderColor,
               opacity: 1, // Ensure full visibility of the placeholder
           },
 

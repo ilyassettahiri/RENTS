@@ -1308,7 +1308,7 @@ export default function JobsListViewCity({ params }) {
                       onSearch={handleSearch}
                       sx={{
                         color: { md: 'common.white' },
-
+                        placeholderColor: '#919EAB',
                         bgcolor: (theme) => ({
 
                           md: theme.palette.common.white, // Adjusted as `alpha` was not defined

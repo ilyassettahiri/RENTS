@@ -48,7 +48,7 @@ export default function ServicesPage() {
 
 
   return (
-    <MainLayout >
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"

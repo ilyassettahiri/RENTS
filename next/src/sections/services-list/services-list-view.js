@@ -1280,7 +1280,7 @@ export default function ServicesListView() {
                       sx={{
                         color: { md: 'common.white' },
 
-
+                        placeholderColor: '#919EAB',
 
                         bgcolor: (theme) => ({
 

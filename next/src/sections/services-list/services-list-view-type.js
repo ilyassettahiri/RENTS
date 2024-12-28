@@ -1304,7 +1304,7 @@ export default function ServicesListViewType({ params }) {
                       sx={{
                         color: { md: 'common.white' },
 
-
+                        placeholderColor: '#919EAB',
 
                         bgcolor: (theme) => ({
 

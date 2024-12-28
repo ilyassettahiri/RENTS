@@ -80,19 +80,25 @@ export default function ServiceSearch({ onSearch, colorr, categories, keywordCat
           keywordCategoryMap={keywordCategoryMap}
           mobileOpen={mobileOpen}
           placeholder={t('searchPlaceholder')}
-          onSearch={onSearch}/>
+          onSearch={onSearch}
+          sx={sx}
+          />
         </Grid>
         <Grid item xs={12} md={3}>
           <SearchCategories searchCategories={searchs.searchCategories}
           onChangeCategory={handleChangeCategory}
           categories={categories} colorr={mobileColorr} placeholder={t('categoryPlaceholder')}
-          icon="carbon:inventory-management"/>
+          icon="carbon:inventory-management"
+          sx={sx}
+          />
         </Grid>
         <Grid item xs={12} md={3}>
           <SearchCategories searchCategories={searchs.searchLocation}
           onChangeCategory={handleChangeLocation} categories={cities}
           colorr={mobileColorr} placeholder={t('cityPlaceholder')}
-          icon="carbon:location"/>
+          icon="carbon:location"
+          sx={sx}
+          />
         </Grid>
         {mdUp && (
           <Grid item xs={12} md={1}>

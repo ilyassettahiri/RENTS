@@ -1303,6 +1303,7 @@ export default function JobsListViewType({ params }) {
                       onSearch={handleSearch}
                       sx={{
                         color: { md: 'common.white' },
+                        placeholderColor: '#919EAB',
                         my: { xs: 4, md: 0 },
                         bgcolor: (theme) => ({
 
