@@ -1326,7 +1326,7 @@ export default function JobsListViewCity({ params }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router]);
+  }, [router, paths.job.root]);
 
 
 

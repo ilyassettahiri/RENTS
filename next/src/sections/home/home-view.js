@@ -237,7 +237,7 @@ export default function HomeView({ homeData }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router]);
+  }, [router, paths.home]);
 
 
 
