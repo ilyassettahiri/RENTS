@@ -6,6 +6,28 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Services in ${city.name}`,
+    url: `https://rents.ma/ar/services/${city.url}`,
+}));
+
+
 export const metadata = {
   title: 'الخدمات في المغرب - مقدمو الخدمات الموثوقون على RENTS.ma',
   description:
@@ -61,26 +83,8 @@ export default function ServicesPage() {
               'استكشف خدمات مهنية موثوقة في المغرب. تواصل مع مقدمي خدمات لصيانة المنزل، العناية الشخصية، والمزيد.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'خدمات صيانة المنزل',
-                  url: 'https://rents.ma/ar/services/home-maintenance',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'خدمات العناية الشخصية',
-                  url: 'https://rents.ma/ar/services/personal-care',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'خدمات التنظيف',
-                  url: 'https://rents.ma/ar/services/cleaning',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}

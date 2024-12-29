@@ -11,7 +11,9 @@ import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useTranslation } from 'react-i18next';
 
+import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, usePathname, useSearchParams} from 'src/routes/hooks';
 
@@ -36,6 +38,61 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 
 import ServiceList from '../components/services/list/services-list';
+
+
+
+const categories = [
+  { value: 'software-developer', label: 'Software Developer' },
+  { value: 'data-analyst', label: 'Data Analyst' },
+  { value: 'graphic-designer', label: 'Graphic Designer' },
+  { value: 'project-manager', label: 'Project Manager' },
+  { value: 'accountant', label: 'Accountant' },
+  { value: 'marketing-specialist', label: 'Marketing Specialist' },
+  { value: 'sales-representative', label: 'Sales Representative' },
+  { value: 'human-resources', label: 'Human Resources' },
+  { value: 'teacher', label: 'Teacher' },
+  { value: 'customer-service', label: 'Customer Service' },
+  { value: 'civil-engineer', label: 'Civil Engineer' },
+  { value: 'mechanical-engineer', label: 'Mechanical Engineer' },
+  { value: 'electrical-engineer', label: 'Electrical Engineer' },
+  { value: 'nurse', label: 'Nurse' },
+  { value: 'doctor', label: 'Doctor' },
+  { value: 'pharmacist', label: 'Pharmacist' },
+  { value: 'lawyer', label: 'Lawyer' },
+  { value: 'business-analyst', label: 'Business Analyst' },
+  { value: 'financial-analyst', label: 'Financial Analyst' },
+  { value: 'chef', label: 'Chef' },
+  { value: 'waiter', label: 'Waiter' },
+  { value: 'bartender', label: 'Bartender' },
+  { value: 'driver', label: 'Driver' },
+  { value: 'construction-worker', label: 'Construction Worker' },
+  { value: 'plumber', label: 'Plumber' },
+  { value: 'electrician', label: 'Electrician' },
+  { value: 'carpenter', label: 'Carpenter' },
+  { value: 'auto-mechanic', label: 'Auto Mechanic' },
+  { value: 'web-designer', label: 'Web Designer' },
+  { value: 'content-writer', label: 'Content Writer' },
+  { value: 'translator', label: 'Translator' },
+  { value: 'data-scientist', label: 'Data Scientist' },
+  { value: 'mobile-app-developer', label: 'Mobile App Developer' },
+  { value: 'seo-specialist', label: 'SEO Specialist' },
+  { value: 'digital-marketer', label: 'Digital Marketer' },
+  { value: 'social-media-manager', label: 'Social Media Manager' },
+  { value: 'receptionist', label: 'Receptionist' },
+  { value: 'security-guard', label: 'Security Guard' },
+  { value: 'event-planner', label: 'Event Planner' },
+  { value: 'real-estate-agent', label: 'Real Estate Agent' },
+  { value: 'photographer', label: 'Photographer' },
+  { value: 'videographer', label: 'Videographer' },
+  { value: 'fitness-trainer', label: 'Fitness Trainer' },
+  { value: 'massage-therapist', label: 'Massage Therapist' },
+  { value: 'scientist', label: 'Scientist' },
+  { value: 'architect', label: 'Architect' },
+  { value: 'pilot', label: 'Pilot' },
+  { value: 'journalist', label: 'Journalist' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'researcher', label: 'Researcher' }
+];
 
 const keywordCategoryMap = {
   'Digital Camera': 'Cameras',
@@ -1122,6 +1179,9 @@ export default function JobsListViewCity({ params }) {
 
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { i18n } = useTranslation();
+
+  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
 
 
   const { city } = params;
@@ -1256,7 +1316,7 @@ export default function JobsListViewCity({ params }) {
     const location = searchLocation || "all-cities";
 
     // Construct the base URL path
-    let newPath = `/jobs/${location}`;
+    let newPath = `${paths.job.root}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
@@ -1447,60 +1507,3 @@ function applyFilter({ inputData, filters, sortBy }) {
 
 
 
-
-const categories = [
-  { value: 'apartments', label: 'Apartments' },
-  { value: 'cars', label: 'Cars' },
-  { value: 'offices', label: 'Offices' },
-  { value: 'activities', label: 'Activities' },
-  { value: 'engins', label: 'Engins' },
-  { value: 'lands', label: 'Lands' },
-  { value: 'transportation', label: 'Transportation' },
-  { value: 'bicycles', label: 'Bicycles' },
-  { value: 'villas', label: 'Villas' },
-  { value: 'audio', label: 'Audio' },
-  { value: 'boats', label: 'Boats' },
-  { value: 'boxing', label: 'Boxing' },
-  { value: 'cameras', label: 'Cameras' },
-  { value: 'trucks', label: 'Trucks' },
-  { value: 'caravans', label: 'Caravans' },
-  { value: 'chargers', label: 'Chargers' },
-  { value: 'clothes', label: 'Clothes' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'drones', label: 'Drones' },
-  { value: 'eclairage', label: 'Eclairage' },
-  { value: 'electrical-tools', label: 'Electrical Tools' },
-  { value: 'football', label: 'Football' },
-  { value: 'furniture', label: 'Furniture' },
-  { value: 'gaming', label: 'Gaming' },
-  { value: 'golf', label: 'Golf' },
-  { value: 'home-appliances', label: 'Home Appliances' },
-  { value: 'hunting', label: 'Hunting' },
-  { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladders', label: 'Ladders' },
-  { value: 'laptops', label: 'Laptops' },
-  { value: 'lighting', label: 'Lighting' },
-  { value: 'books', label: 'Books' },
-  { value: 'shops', label: 'Shops' },
-  { value: 'houses', label: 'Houses' },
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
-  { value: 'mobilier', label: 'Mobilier' },
-  { value: 'motorcycles', label: 'Motorcycles' },
-  { value: 'gym', label: 'Gym' },
-  { value: 'musical', label: 'Musical' },
-  { value: 'photography', label: 'Photography' },
-  { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
-  { value: 'printers', label: 'Printers' },
-  { value: 'riads', label: 'Riads' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'scooters', label: 'Scooters' },
-  { value: 'services', label: 'Services' },
-  { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'surf', label: 'Surf' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'airport-taxis', label: 'Airport Taxis' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'tents', label: 'Tents' },
-  { value: 'billiard', label: 'Billiard' }
-];

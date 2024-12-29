@@ -7,6 +7,7 @@ import PropTypes from 'prop-types';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useSetState } from 'src/hooks/use-set-state';
 import { useTranslation } from 'react-i18next';
+import { paths as getPaths } from 'src/routes/paths';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { orderBy } from 'src/utils/helper';
@@ -146,8 +147,10 @@ export default function HomeViewCity({ params }) {
   const router = useRouter();
 
 
+  const { i18n } = useTranslation();
 
   const { t } = useTranslation();
+  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
 
   const { city } = params;
 
@@ -309,7 +312,7 @@ export default function HomeViewCity({ params }) {
     const location = searchLocation || "all-cities";
 
     // Construct the base URL path
-    let newPath = `/en/${location}`;
+    let newPath = `${paths.home}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }

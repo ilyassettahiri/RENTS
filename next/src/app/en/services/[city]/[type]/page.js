@@ -63,29 +63,7 @@ const ServicesPageType = ({ params }) => {
             name: `Professional ${type} in ${city} | RENTS.ma`,
             url: `https://rents.ma/en/services/${city}/${type}`,
             description: `Find reliable ${type} services in ${city} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${type} Service 1`,
-                  url: `https://rents.ma/en/services/${city}/${type}/service1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${type} Service 2`,
-                  url: `https://rents.ma/en/services/${city}/${type}/service2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${type} Service 3`,
-                  url: `https://rents.ma/en/services/${city}/${type}/service3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

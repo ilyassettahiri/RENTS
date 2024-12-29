@@ -62,29 +62,7 @@ const ServicesPageType = ({ params }) => {
             name: `خدمات ${type} في ${city} | RENTS.ma`,
             url: `https://rents.ma/ar/services/${city}/${type}`,
             description: `ابحث عن خدمات ${type} موثوقة في ${city} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: `${type} الخدمة 1`,
-                  url: `https://rents.ma/ar/services/${city}/${type}/service1`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: `${type} الخدمة 2`,
-                  url: `https://rents.ma/ar/services/${city}/${type}/service2`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: `${type} الخدمة 3`,
-                  url: `https://rents.ma/ar/services/${city}/${type}/service3`,
-                },
-              ],
-            },
+
           }),
         }}
       />

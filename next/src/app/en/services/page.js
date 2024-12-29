@@ -6,6 +6,29 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Services in ${city.name}`,
+    url: `https://rents.ma/en/services/${city.url}`,
+}));
+
+
 export const metadata = {
   title: 'Services in Morocco - Trusted Providers on RENTS.ma',
   description:
@@ -64,26 +87,8 @@ export default function ServicesPage() {
               'Explore trusted professional services in Morocco. Connect with providers for home maintenance, personal care, and more.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Home Maintenance Services',
-                  url: 'https://rents.ma/en/services/home-maintenance',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Personal Care Services',
-                  url: 'https://rents.ma/en/services/personal-care',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Cleaning Services',
-                  url: 'https://rents.ma/en/services/cleaning',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}

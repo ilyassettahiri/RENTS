@@ -6,6 +6,28 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+const topCitiesInMorocco = [
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Marrakech', url: 'marrakech' },
+  { name: 'Tangier', url: 'tangier' },
+  { name: 'Fes', url: 'fes' },
+  { name: 'Agadir', url: 'agadir' },
+  { name: 'Oujda', url: 'oujda' },
+  { name: 'Meknes', url: 'meknes' },
+  { name: 'Tetouan', url: 'tetouan' },
+  { name: 'Kenitra', url: 'kenitra' },
+];
+
+const generateCityJobsListItems = (cities) =>
+  cities.map((city, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Services in ${city.name}`,
+    url: `https://rents.ma/fr/services/${city.url}`,
+}));
+
+
 export const metadata = {
   title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
   description:
@@ -63,26 +85,8 @@ export default function ServicesPage() {
               'Découvrez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires pour l’entretien de la maison, les soins personnels, et plus encore.',
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Services d’Entretien de Maison',
-                  url: 'https://rents.ma/fr/services/entretien-maison',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Services de Soins Personnels',
-                  url: 'https://rents.ma/fr/services/soins-personnels',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Services de Nettoyage',
-                  url: 'https://rents.ma/fr/services/nettoyage',
-                },
-              ],
+              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+
             },
           }),
         }}

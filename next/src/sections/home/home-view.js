@@ -10,6 +10,8 @@ import { AuthContext } from 'src/context/AuthContextProvider';
 import { useRouter } from 'src/routes/hooks';
 import { useQuery } from '@tanstack/react-query';
 
+import { paths as getPaths } from 'src/routes/paths';
+
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
@@ -139,8 +141,10 @@ export default function HomeView({ homeData }) {
 
 
   const { t } = useTranslation();
+  const { i18n } = useTranslation();
 
 
+  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
 
 
 
@@ -223,7 +227,7 @@ export default function HomeView({ homeData }) {
     const location = searchLocation || "all-cities";
 
     // Construct the base URL path
-    let newPath = `/en/${location}`;
+    let newPath = `${paths.home}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
