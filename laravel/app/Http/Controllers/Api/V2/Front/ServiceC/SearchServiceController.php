@@ -323,6 +323,9 @@ class SearchServiceController extends JsonApiController
             $query = Service::query();
 
             if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
+
+                Log::info('Search Location:', ['location' => $request->input('searchLocation')]);
+
                 $query->where(function($q) use ($request) {
                     $q->where('title', 'like', '%' . $request->input('searchKeyword') . '%')
                       ->where('city', 'like', '%' . $request->input('searchLocation') . '%');
@@ -430,13 +433,146 @@ class SearchServiceController extends JsonApiController
             // Retrieve the searchKeyword from the request query parameters
             $searchKeyword = $request->query('searchKeyword');
 
-            // Log city, category, and searchKeyword
-            \Log::info('City:', ['city' => $city]);
 
-            \Log::info('Search Keyword:', ['searchKeyword' => $searchKeyword]);
 
-            // Return a simple response for testing
-            return response()->json(['message' => 'ok']);
+            $authuser = Auth::user();
+
+            $favoriteIds = [];
+
+
+
+
+            if ($authuser) {
+                $favorites = Favorite::where('user_id', $authuser->id)->get();
+
+                // Create an array of objects containing the category 'services' and the corresponding service IDs
+                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+                    return [
+                        'category' => 'services', // Hardcode 'services' as the category
+                        'id' => $serviceId,       // The ID of the service
+                    ];
+                })->values()->toArray(); // Use values() to reindex the array correctly
+            }
+
+
+
+
+            $query = Service::query();
+
+            if ($city === 'all-cities') {
+
+
+
+                $query->where(function ($q) use ($searchKeyword) {
+                    $q->where('title', 'like', '%' . $searchKeyword . '%')
+                      ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                });
+
+
+
+            } else {
+
+
+
+                if ($searchKeyword) {
+                    $query->where('city', $city)
+                        ->where(function ($q) use ($searchKeyword) {
+                            $q->where('title', 'like', '%' . $searchKeyword . '%')
+                              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                        });
+                } else {
+                    // Case when only city is specified, fetch all listings for that city
+                    $query->where('city', $city);
+                }
+
+            }
+
+            $query->orderBy('created_at', 'desc');
+
+
+            $services = $query->get();
+
+
+
+
+
+
+            $servicesData = $services->map(function ($service) {
+                $user = User::where('id', $service->user_id)->first();
+                $userStore = Onlinestore::where('user_id', $user->id)->first();
+
+
+                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
+                $totalReviews = $reviews->count();
+                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
+
+
+                return [
+                    'type' => 'services',
+                    'id' => $service->id,
+                    'attributes' => [
+                        'title' => $service->title,
+                        'price' => $service->price,
+                        'currency' => $service->currency,
+                        'per' => $service->typea,
+                        'city' => $service->city,
+                        'id' => $service->id,
+
+                        'phone' => $service->phone,
+                        'averageRating' => $averageRating, // Include average rating
+                        'jobtype' => $service->type_service,
+
+
+                        'category' => 'services',
+                        'url' => $service->url,
+                        'created_at' => $service->created_at,
+                        'picture' => $service->picture,
+
+                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                            return [
+
+                                'picturesmall' => $image->picturesmall,
+                                'alttext' => $image->alttext,
+                            ];
+                        }),
+
+                        'seller' => [
+                            'name' => $userStore ? $userStore->name : $user->name,
+                            'id' => $user->id,
+
+                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
+
+                            'created_at' => $user->created_at->toIso8601String(),
+
+                        ],
+
+
+
+                    ],
+                ];
+            });
+
+
+
+
+            // Ensure JSON:API compliance
+            $responseData = [
+                'data' => $servicesData,
+            ];
+
+            // Conditionally add 'favorites' key if user is authenticated
+            if (isset($favoriteIds)) {
+                $responseData['favorites'] = $favoriteIds;
+            }
+
+            return response()->json($responseData);
+
+
+
+
+
+
+
 
     }
 
@@ -455,13 +591,144 @@ class SearchServiceController extends JsonApiController
             // Retrieve the searchKeyword from the request query parameters
             $searchKeyword = $request->query('searchKeyword');
 
-            // Log city, category, and searchKeyword
-            \Log::info('City:', ['city' => $city]);
-            \Log::info('Category:', ['type' => $type]);
-            \Log::info('Search Keyword:', ['searchKeyword' => $searchKeyword]);
 
-            // Return a simple response for testing
-            return response()->json(['message' => 'ok']);
+
+            $authuser = Auth::user();
+
+            $favoriteIds = [];
+
+
+
+
+            if ($authuser) {
+                $favorites = Favorite::where('user_id', $authuser->id)->get();
+
+                // Create an array of objects containing the category 'services' and the corresponding service IDs
+                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+                    return [
+                        'category' => 'services', // Hardcode 'services' as the category
+                        'id' => $serviceId,       // The ID of the service
+                    ];
+                })->values()->toArray(); // Use values() to reindex the array correctly
+            }
+
+
+
+
+            $query = Service::query();
+
+            if ($city === 'all-cities') {
+
+
+
+                $query->where(function ($q) use ($searchKeyword) {
+                    $q->where('title', 'like', '%' . $searchKeyword . '%')
+                      ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                });
+
+
+
+            } else {
+
+
+
+                if ($searchKeyword) {
+                    $query->where('city', $city)
+                        ->where(function ($q) use ($searchKeyword) {
+                            $q->where('title', 'like', '%' . $searchKeyword . '%')
+                              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                        });
+                } else {
+                    // Case when only city is specified, fetch all listings for that city
+                    $query->where('city', $city);
+                }
+
+            }
+
+            $query->orderBy('created_at', 'desc');
+
+
+
+            $services = $query->get();
+
+
+
+
+
+
+            $servicesData = $services->map(function ($service) {
+                $user = User::where('id', $service->user_id)->first();
+                $userStore = Onlinestore::where('user_id', $user->id)->first();
+
+
+                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
+                $totalReviews = $reviews->count();
+                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
+
+
+                return [
+                    'type' => 'services',
+                    'id' => $service->id,
+                    'attributes' => [
+                        'title' => $service->title,
+                        'price' => $service->price,
+                        'currency' => $service->currency,
+                        'per' => $service->typea,
+                        'city' => $service->city,
+                        'id' => $service->id,
+
+                        'phone' => $service->phone,
+                        'averageRating' => $averageRating, // Include average rating
+                        'jobtype' => $service->type_service,
+
+
+                        'category' => 'services',
+                        'url' => $service->url,
+                        'created_at' => $service->created_at,
+                        'picture' => $service->picture,
+
+                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                            return [
+
+                                'picturesmall' => $image->picturesmall,
+                                'alttext' => $image->alttext,
+                            ];
+                        }),
+
+                        'seller' => [
+                            'name' => $userStore ? $userStore->name : $user->name,
+                            'id' => $user->id,
+
+                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
+
+                            'created_at' => $user->created_at->toIso8601String(),
+
+                        ],
+
+
+
+                    ],
+                ];
+            });
+
+
+
+
+            // Ensure JSON:API compliance
+            $responseData = [
+                'data' => $servicesData,
+            ];
+
+            // Conditionally add 'favorites' key if user is authenticated
+            if (isset($favoriteIds)) {
+                $responseData['favorites'] = $favoriteIds;
+            }
+
+            return response()->json($responseData);
+
+
+
+
 
     }
 
