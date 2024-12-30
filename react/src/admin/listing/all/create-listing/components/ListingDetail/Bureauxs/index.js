@@ -498,28 +498,7 @@ Bureauxs.propTypes = {
 };
 
 Bureauxs.defaultProps = {
-  initialState: {
-
-
-    propertyType: '',
-    security: [],
-    soilType: [],
-    parking: '',
-    bathrooms: '',
-    conferenceRoom: '',
-    buildingSize: '',
-    lighting: '',
-    capacity: '',
-    bailType: '',
-    securityDeposit: '',
-    officeTaxes: '',
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

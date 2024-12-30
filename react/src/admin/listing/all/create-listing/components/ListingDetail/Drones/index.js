@@ -472,24 +472,7 @@ Drones.propTypes = {
 };
 
 Drones.defaultProps = {
-  initialState: {
-
-
-    flightTime: '',
-    batteryLife: '',
-    condition: '',
-    videoResolution: '',
-    connectivity: [],
-    batteryCapacity: '',
-    memory: '',
-    imageResolution: '',
-    includedComponents: [],
-    remoteControl: '',
-    maxDistance: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

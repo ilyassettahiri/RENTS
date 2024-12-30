@@ -297,19 +297,7 @@ Mobiliers.propTypes = {
 };
 
 Mobiliers.defaultProps = {
-  initialState: {
-
-    material: [],
-    theme: '',
-    plantDecorations: [],
-    lightDecorations: [],
-    festiveDecorations: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-
-    
-  },
+ 
   isOpen: false,
 };
 

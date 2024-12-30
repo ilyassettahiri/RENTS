@@ -347,20 +347,7 @@ Clothes.propTypes = {
 };
 
 Clothes.defaultProps = {
-  initialState: {
-
-
-    numberOfPieces: '',
-    closureType: '',
-    strapType: [],
-    numberOfPockets: '',
-    heelHeight: '',
-    condition: '',
-    color: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

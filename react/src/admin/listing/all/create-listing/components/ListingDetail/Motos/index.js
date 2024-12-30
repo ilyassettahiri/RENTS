@@ -284,20 +284,7 @@ Motos.propTypes = {
 };
 
 Motos.defaultProps = {
-  initialState: {
-
-
-    condition: '',
-    gearbox: '',
-    insurance: '',
-    power: '',
-    speed: '',
-    toolkit: '',
-    intercom: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

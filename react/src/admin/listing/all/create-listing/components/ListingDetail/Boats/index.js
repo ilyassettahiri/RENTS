@@ -339,22 +339,7 @@ Boats.propTypes = {
 };
 
 Boats.defaultProps = {
-  initialState: {
-
-
-    boatsType: '',
-    cruiseCapacity: '',
-    numberOfCabins: '',
-    berthsInCabin: '',
-    dailyCruisingTime: '',
-    length: '',
-    security: [],
-    navigation: [],
-    kitchenEquipment: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

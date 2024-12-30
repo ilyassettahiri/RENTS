@@ -462,24 +462,7 @@ Laptops.propTypes = {
 };
 
 Laptops.defaultProps = {
-  initialState: {
-
-
-    ram: '',
-    graphicsCard: '',
-    operatingSystem: '',
-    numberPorts: [],
-    batteryLife: '',
-    storage: '',
-    resolution: '',
-    weight: '',
-    screenSize: '',
-    cpu: '',
-    condition: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

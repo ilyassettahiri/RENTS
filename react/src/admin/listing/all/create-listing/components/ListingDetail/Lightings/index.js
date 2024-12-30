@@ -221,18 +221,7 @@ Lightings.propTypes = {
 };
 
 Lightings.defaultProps = {
-  initialState: {
-
-
-    connectivity: [],
-    includedAccessories: [],
-    condition: '',
-    colorTemperature: [],
-    compatibility: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

@@ -128,15 +128,7 @@ Footballs.propTypes = {
 };
 
 Footballs.defaultProps = {
-  initialState: {
-
-    type: '',
-    equipment: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

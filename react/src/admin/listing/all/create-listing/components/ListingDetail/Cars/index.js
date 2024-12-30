@@ -200,19 +200,7 @@ Cars.propTypes = {
 };
 
 Cars.defaultProps = {
-  initialState: {
-
-    transmission: '',
-    fuelType: '',
-    numberOfDoors: '',
-    condition: '',
-    seats: '',
-    moreDetails: [],
-
-
-
-    
-  },
+  
   isOpen: false,
 };
 

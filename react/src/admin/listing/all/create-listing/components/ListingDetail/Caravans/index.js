@@ -231,19 +231,7 @@ Caravans.propTypes = {
 };
 
 Caravans.defaultProps = {
-  initialState: {
-
-
-    gearbox: '',
-    fuelType: '',
-    kitchenEquipment: [],
-    toilet: '',
-    furniture: [],
-    accessories: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

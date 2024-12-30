@@ -442,27 +442,7 @@ Magasins.propTypes = {
 };
 
 Magasins.defaultProps = {
-  initialState: {
-
-    propertyType: '',
-    surfaceArea: '',
-    capacity: '',
-    officeNumber: '',
-    individualOffices: '',
-    numberOfFloors: '',
-    garage: '',
-    approvedUses: [],
-    totalFacilitySize: [],
-    operatingDays: [],
-    lighting: '',
-    transports: [],
-    facilities: [],
-    amenities: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

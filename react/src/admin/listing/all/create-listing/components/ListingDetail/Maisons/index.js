@@ -285,21 +285,7 @@ Maisons.propTypes = {
 };
 
 Maisons.defaultProps = {
-  initialState: {
-
-
-    securitySystem: [],
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    floors: '',
-    amenities: [],
-    facilities: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

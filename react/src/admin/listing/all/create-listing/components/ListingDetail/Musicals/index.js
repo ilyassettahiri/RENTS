@@ -250,17 +250,7 @@ Musicals.propTypes = {
 };
 
 Musicals.defaultProps = {
-  initialState: {
-
-
-    musicType: '',
-    material: '',
-    style: '',
-    finishType: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

@@ -123,14 +123,7 @@ Scooters.propTypes = {
 };
 
 Scooters.defaultProps = {
-  initialState: {
-
-
-    condition: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

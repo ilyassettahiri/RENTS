@@ -233,18 +233,7 @@ Transportations.propTypes = {
 };
 
 Transportations.defaultProps = {
-  initialState: {
-
-
-    passengers: '',
-    luggage: '',
-    condition: '',
-    duration: [],
-    gearbox: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

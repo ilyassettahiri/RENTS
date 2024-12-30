@@ -314,22 +314,7 @@ Villas.propTypes = {
 };
 
 Villas.defaultProps = {
-  initialState: {
-
-
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    view: '',
-    securitySystem: [],
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

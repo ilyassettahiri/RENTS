@@ -280,20 +280,7 @@ Gamings.propTypes = {
 };
 
 Gamings.defaultProps = {
-  initialState: {
-
-    storage: '',
-    connectivity: [],
-    ports: [],
-    onlineServices: '',
-    condition: '',
-    games: [],
-    controller: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

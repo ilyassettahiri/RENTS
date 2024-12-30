@@ -369,23 +369,7 @@ Musculations.propTypes = {
 };
 
 Musculations.defaultProps = {
-  initialState: {
-
-
-
-    brand: [],
-    arms: [],
-    back: [],
-    shoulders: [],
-    glutes: [],
-    legs: [],
-    chest: [],
-    abs: [],
-    cardio: [],
-    other: [],
-    moreDetails: [],
-    
-  },
+  
   isOpen: false,
 };
 

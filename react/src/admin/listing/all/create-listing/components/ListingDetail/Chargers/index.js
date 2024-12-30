@@ -329,21 +329,7 @@ Chargers.propTypes = {
 };
 
 Chargers.defaultProps = {
-  initialState: {
-
-
-    compatibility: [],
-    numberOfPorts: '',
-    length: '',
-    inputVoltage: '',
-    wattage: '',
-    condition: '',
-    connectorType: '',
-    amperage: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

@@ -601,29 +601,7 @@ Terrains.propTypes = {
 };
 
 Terrains.defaultProps = {
-  initialState: {
-
-
-    propertyType: '',
-    propertySubtype: '',
-    totalLotSize: '',
-    landValuation: '',
-    totalRating: '',
-    roadAccess: '',
-    slopeDescription: '',
-    propertyUsage: '',
-    annualTaxes: '',
-    deededAcres: '',
-    leasedAcres: '',
-    elevation: '',
-    vegetation: '',
-    nearbyUsage: [],
-    topography: [],
-    zoning: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

@@ -374,22 +374,7 @@ Engins.propTypes = {
 };
 
 Engins.defaultProps = {
-  initialState: {
-
-
-    type: '',
-    mechanicalCondition: '',
-    transmissionType: '',
-    cabType: '',
-    cabCondition: '',
-    couplerType: '',
-    hydraulicsType: '',
-    seats: '',
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

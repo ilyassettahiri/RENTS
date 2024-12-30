@@ -379,21 +379,7 @@ Furnitures.propTypes = {
 };
 
 Furnitures.defaultProps = {
-  initialState: {
-
-
-    type: '',
-    material: '',
-    shape: '',
-    cushionThickness: '',
-    capacity: '',
-    fillMaterial: '',
-    condition: '',
-    color: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

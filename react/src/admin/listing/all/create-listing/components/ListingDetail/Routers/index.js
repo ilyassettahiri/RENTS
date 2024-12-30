@@ -331,21 +331,7 @@ Routers.propTypes = {
 };
 
 Routers.defaultProps = {
-  initialState: {
-
-
-    gbpsSpeed: '',
-    wireless: '',
-    frequency: '',
-    connectivity: [],
-    antennas: '',
-    condition: '',
-    compatible: [],
-    signalCoverage: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

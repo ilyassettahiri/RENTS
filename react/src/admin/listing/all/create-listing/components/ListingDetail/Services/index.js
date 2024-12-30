@@ -309,25 +309,7 @@ Services.propTypes = {
 };
 
 Services.defaultProps = {
-  initialState: {
-
-
-    languages: [],
-    experience: '',
-    responseTime: '',
-    package: '',
-    revisions: [],
-    level: '',
-    ordersQueue: '',
-    jobsCompleted: '',
-    repeatHireRate: '',
-    education: '',
-    onTime: [],
-    deliveryTime: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

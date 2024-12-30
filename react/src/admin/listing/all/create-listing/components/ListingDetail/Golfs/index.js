@@ -159,16 +159,7 @@ Golfs.propTypes = {
 };
 
 Golfs.defaultProps = {
-  initialState: {
-
-
-    clothing: [],
-    cars: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

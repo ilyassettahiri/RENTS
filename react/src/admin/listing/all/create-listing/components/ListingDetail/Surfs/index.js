@@ -233,18 +233,7 @@ Surfs.propTypes = {
 };
 
 Surfs.defaultProps = {
-  initialState: {
-
-
-    surfCategory: '',
-    surfTypes: '',
-    surfingSize: '',
-    surfWetsuits: [],
-    surfOther: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

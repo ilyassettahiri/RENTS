@@ -312,22 +312,7 @@ Riads.propTypes = {
 };
 
 Riads.defaultProps = {
-  initialState: {
-
-
-    securitySystem: [],
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    view: '',
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

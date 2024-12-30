@@ -553,27 +553,7 @@ Pressurewashers.propTypes = {
 };
 
 Pressurewashers.defaultProps = {
-  initialState: {
-
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    powerOutput: '',
-    enginePower: '',
-    hoseLength: '',
-    cordLength: '',
-    weight: '',
-    maximumFlowRate: [],
-    specificationMet: [],
-    inletConnectionType: [],
-    outletConnectionSize: '',
-    maxWorkingTemperature: '',
-    connectionType: '',
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

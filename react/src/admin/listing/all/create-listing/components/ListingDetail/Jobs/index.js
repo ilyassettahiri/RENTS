@@ -389,28 +389,7 @@ Jobs.propTypes = {
 };
 
 Jobs.defaultProps = {
-  initialState: {
-
-
-    languages: [],
-    experience: '',
-    employmentType: '',
-    
-    skills: [],
-    salary: '',
-    
-    
-    benefits: [],
-
-      
-    requirements: [],
-    
-    responsibilities: '',
-    
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

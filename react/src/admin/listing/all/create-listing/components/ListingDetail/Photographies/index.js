@@ -334,21 +334,7 @@ Photographies.propTypes = {
 };
 
 Photographies.defaultProps = {
-  initialState: {
-
-
-    brand: '',
-    size: '',
-    camera: [],
-    sensor: [],
-    wideAngle: [],
-    lcd: [],
-    battery: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

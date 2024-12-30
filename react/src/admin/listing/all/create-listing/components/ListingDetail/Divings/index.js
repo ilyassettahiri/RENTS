@@ -197,17 +197,7 @@ Divings.propTypes = {
 };
 
 Divings.defaultProps = {
-  initialState: {
-
-
-    brandName: '',
-    material: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

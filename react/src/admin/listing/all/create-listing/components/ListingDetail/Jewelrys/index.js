@@ -382,21 +382,7 @@ Jewelrys.propTypes = {
 };
 
 Jewelrys.defaultProps = {
-  initialState: {
-
-
-    type: '',
-    material: '',
-    occasion: '',
-    chainType: '',
-    gemType: '',
-    color: '',
-    closureType: [],
-    condition: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

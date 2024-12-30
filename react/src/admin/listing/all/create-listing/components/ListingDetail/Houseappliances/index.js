@@ -358,21 +358,7 @@ Houseappliances.propTypes = {
 };
 
 Houseappliances.defaultProps = {
-  initialState: {
-
-    accessLocation: '',
-    finishType: '',
-    cycleOptions: '',
-    inletWater: [],
-    installationMethod: '',
-    components: [],
-    controlType: '',
-    certification: '',
-    moreDetails: [],
-
-
-    
-  },
+ 
   isOpen: false,
 };
 

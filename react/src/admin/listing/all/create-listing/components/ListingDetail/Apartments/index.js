@@ -269,21 +269,7 @@ Apartments.propTypes = {
 };
 
 Apartments.defaultProps = {
-  initialState: {
-
-
-    facilities: [],
-    service: [],
-    kitchen: [],
-    securitySystem: [],
-    livingRooms: '',
-    bathrooms: '',
-    rooms: '',
-    bedrooms: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

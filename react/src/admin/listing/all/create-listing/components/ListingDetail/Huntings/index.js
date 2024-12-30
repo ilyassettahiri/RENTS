@@ -265,20 +265,7 @@ Huntings.propTypes = {
 };
 
 Huntings.defaultProps = {
-  initialState: {
-
-
-
-    bowArrow: '',
-    crossbow: '',
-    decoy: [],
-    gameCall: [],
-    binoculars: [],
-    clothing: [],
-    equipment: [],
-    moreDetails: [],
-    
-  },
+  
   isOpen: false,
 };
 

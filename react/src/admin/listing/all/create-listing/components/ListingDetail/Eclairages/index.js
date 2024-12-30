@@ -533,27 +533,7 @@ Eclairages.propTypes = {
 };
 
 Eclairages.defaultProps = {
-  initialState: {
-
-
-    brandName: '',
-    size: '',
-    voltage: '',
-    chandeliers: [],
-    lamps: [],
-    light: [],
-    projectors: [],
-    led: [],
-    power: '',
-    lightSourceType: '',
-    lightColor: [],
-    lightingMethod: [],
-    controller: '',
-    other: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 export default Eclairages;

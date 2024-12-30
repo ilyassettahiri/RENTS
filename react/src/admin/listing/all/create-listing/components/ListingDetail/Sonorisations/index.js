@@ -670,30 +670,7 @@ Sonorisations.propTypes = {
 };
 
 Sonorisations.defaultProps = {
-  initialState: {
-
-    brand: '',
-    size: '',
-    connectivityTechnology: '',
-    fastenerType: '',
-    powerSource: '',
-    outputPower: '',
-    numberOfChannels: '',
-    deviceCompatibility: '',
-    powerInWatts: '',
-    powerType: [],
-    battery: [],
-    weight: '',
-    microphone: [],
-    mixageTable: '',
-    amplifier: '',
-    cablesAndConnectors: [],
-    speaker: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 export default Sonorisations;

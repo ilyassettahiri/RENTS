@@ -280,19 +280,7 @@ Velos.propTypes = {
 };
 
 Velos.defaultProps = {
-  initialState: {
-
-
-    bikeType: '',
-    seatpost: '',
-    condition: [],
-    storage: [],
-    fork: [],
-    gear: [],
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

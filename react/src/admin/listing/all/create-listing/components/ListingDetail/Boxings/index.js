@@ -218,18 +218,7 @@ Boxings.propTypes = {
 };
 
 Boxings.defaultProps = {
-  initialState: {
-
-
-    ringDimensions: '',
-    padding: '',
-    clothing: [],
-    brand: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

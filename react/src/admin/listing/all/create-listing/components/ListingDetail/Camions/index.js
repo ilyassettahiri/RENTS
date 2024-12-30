@@ -261,19 +261,7 @@ Camions.propTypes = {
 };
 
 Camions.defaultProps = {
-  initialState: {
-
-
-    type: '',
-    fuelType: '',
-    condition: '',
-    transmission: '',
-    insurance: '',
-    navigation: '',
-    moreDetails: []
-
-    
-  },
+  
   isOpen: false,
 };
 

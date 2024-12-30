@@ -197,16 +197,7 @@ Tennis.propTypes = {
 };
 
 Tennis.defaultProps = {
-  initialState: {
-
-
-    tennisTerrain: '',
-    brandName: '',
-    clothing: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

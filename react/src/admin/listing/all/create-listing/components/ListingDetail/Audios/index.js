@@ -357,21 +357,7 @@ Audios.propTypes = {
 };
 
 Audios.defaultProps = {
-  initialState: {
-
-
-    audioType: '',
-    soundQuality: '',
-    connectivity: [],
-    maxWirelessRange: '',
-    batteryLife: '',
-    chargingTime: '',
-    condition: '',
-    compatibility: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

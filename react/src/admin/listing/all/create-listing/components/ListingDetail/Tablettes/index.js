@@ -305,20 +305,7 @@ Tablettes.propTypes = {
 };
 
 Tablettes.defaultProps = {
-  initialState: {
-
-
-    operatingSystem: '',
-    ram: '',
-    storage: '',
-    displaySize: '',
-    displayResolution: '',
-    connectivity: [],
-    condition: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

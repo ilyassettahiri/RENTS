@@ -378,21 +378,7 @@ Activities.propTypes = {
 };
 
 Activities.defaultProps = {
-  initialState: {
-
-    type: '',
-    equipment: [],
-    ageRequirement: '',
-    duration: '',
-    language: '',
-    cancellation: '',
-    safetyEquipment: [],
-    monitor: '',
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

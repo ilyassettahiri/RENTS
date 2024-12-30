@@ -236,17 +236,7 @@ Tentes.propTypes = {
 };
 
 Tentes.defaultProps = {
-  initialState: {
-
-
-    material: '',
-    style: '',
-    fabric: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

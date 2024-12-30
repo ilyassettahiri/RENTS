@@ -420,23 +420,7 @@ Cameras.propTypes = {
 };
 
 Cameras.defaultProps = {
-  initialState: {
-
-
-    photoSize: '',
-    sensorSize: '',
-    imageStabilization: '',
-    shutterSpeed: '',
-    exposureControl: '',
-    imageResolution: '',
-    condition: '',
-    connectivity: [],
-    memory: '',
-    lens: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

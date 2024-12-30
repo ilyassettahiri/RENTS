@@ -709,29 +709,7 @@ Electricaltools.propTypes = {
 };
 
 Electricaltools.defaultProps = {
-  initialState: {
-
-    toolType: '',
-    condition: '',
-    voltage: '',
-    amperage: [],
-    cordLength: [],
-    batteryLife: [],
-    display: '',
-    frequency: '',
-    temperature: [],
-    voltageSensingRanges: '',
-    detector: '',
-    operatingAltitude: '',
-    compatible: '',
-    bindingAngle: [],
-    accessories: '',
-    style: '',
-    moreDetails: [],
-
-
-    
-  },
+ 
   isOpen: false,
 };
 

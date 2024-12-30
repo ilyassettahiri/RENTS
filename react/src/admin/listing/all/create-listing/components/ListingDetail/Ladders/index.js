@@ -498,24 +498,7 @@ Ladders.propTypes = {
 };
 
 Ladders.defaultProps = {
-  initialState: {
-
-
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    material: '',
-    height: '',
-    weight: '',
-    numberOfSteps: '',
-    loadCapacity: '',
-    batteryLife: '',
-    style: [],
-    wheelSize: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

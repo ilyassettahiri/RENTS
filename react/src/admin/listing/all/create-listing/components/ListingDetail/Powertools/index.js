@@ -558,26 +558,7 @@ function Powertools({ onDataChange, initialState, isOpen }) {
   };
   
   Powertools.defaultProps = {
-    initialState: {
-  
-      toolType: '',
-      condition: '',
-      powerSource: '',
-      voltage: '',
-      batteryLife: '',
-      material: '',
-      noiseLevel: '',
-      gritNumber: '',
-      rotationalSpeed: '',
-      bladeMaterial: '',
-      surface: '',
-      style: '',
-      amperage: '',
-      moreDetails: [],
-  
-  
-      
-    },
+    
     isOpen: false,
   };
   

@@ -309,21 +309,7 @@ Printers.propTypes = {
 };
 
 Printers.defaultProps = {
-  initialState: {
-
-    printSpeed: '',
-    printResolution: [],
-    connectivity: [],
-    paperSize: [],
-    compatibleInk: [],
-    condition: '',
-    inputSheets: '',
-    printMedia: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

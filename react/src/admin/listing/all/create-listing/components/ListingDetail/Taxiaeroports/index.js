@@ -197,16 +197,7 @@ Taxiaeroports.propTypes = {
 };
 
 Taxiaeroports.defaultProps = {
-  initialState: {
-
-
-    passengers: '',
-    luggage: '',
-    storage: '',
-    moreDetails: [],
-
-    
-  },
+ 
   isOpen: false,
 };
 

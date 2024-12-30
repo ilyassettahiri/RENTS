@@ -449,23 +449,7 @@ Mechanicaltools.propTypes = {
 };
 
 Mechanicaltools.defaultProps = {
-  initialState: {
-
-
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    voltage: '',
-    batteryLife: '',
-    bladeDiameter: '',
-    material: '',
-    style: '',
-    cuttingWidth: '',
-    carburetorType: '',
-    moreDetails: [],
-
-    
-  },
+  
   isOpen: false,
 };
 

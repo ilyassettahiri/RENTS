@@ -244,18 +244,7 @@ Livres.propTypes = {
 };
 
 Livres.defaultProps = {
-  initialState: {
-
-    genre: '',
-    type: '',
-    language: [],
-    format: '',
-    duration: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 

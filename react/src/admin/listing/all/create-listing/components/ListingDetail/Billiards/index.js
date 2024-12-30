@@ -253,19 +253,7 @@ Billiards.propTypes = {
 };
 
 Billiards.defaultProps = {
-  initialState: {
-
-    tableDetails: '',
-    condition: '',
-    ballsDesign: [],
-    bridgeAndStick: [],
-    chalk: [],
-    otherInformation: [],
-    moreDetails: [],
-
-
-    
-  },
+  
   isOpen: false,
 };
 
