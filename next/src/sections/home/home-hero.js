@@ -10,7 +10,6 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { bgBlur, bgGradient } from 'src/theme/css';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
@@ -20,8 +19,8 @@ import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 
 const reorderTours = (tours, categoryy) => {
-  const matchedTour = tours.find((tour) => tour.categories.value === categoryy);
-  const otherTours = tours.filter((tour) => tour.categories.value !== categoryy);
+  const matchedTour = tours.find((tour) => tour.value === categoryy);
+  const otherTours = tours.filter((tour) => tour.value !== categoryy);
   return [matchedTour, ...otherTours].filter(Boolean);
 };
 
@@ -29,11 +28,11 @@ const reorderTours = (tours, categoryy) => {
 
 
 export default function HomeHero({ tours, categoryy }) {
-
   const { t } = useTranslation();
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);
+
 
 
   const reorderedTours = reorderTours(tours, categoryy);
@@ -42,9 +41,9 @@ export default function HomeHero({ tours, categoryy }) {
 
   const carouselThumb = useCarousel({
     horizontal: true,
-    slidesToShow: 6,
+    slidesToShow: 8,
     centerMode: false,
-    slidesToScroll: 6,
+    slidesToScroll: 8,
     swipeToSlide: true,
     draggable: true,
     focusOnSelect: true,
@@ -59,6 +58,7 @@ export default function HomeHero({ tours, categoryy }) {
 
 
   const handleThumbnailClick = (index, category) => {
+
     setSelectedIndex(index);
 
     handleCategoryClick(category);
@@ -82,7 +82,8 @@ export default function HomeHero({ tours, categoryy }) {
             height: '100%',
           }}
         >
-         <CarouselItem categoryy={reorderedTours[selectedIndex]?.categories.value}  />
+                 <CarouselItem categoryy={reorderedTours[selectedIndex]?.value} />
+
         </Box>
 
 
@@ -127,10 +128,10 @@ export default function HomeHero({ tours, categoryy }) {
                           <Carousel {...carouselThumb.carouselSettings} ref={carouselThumb.carouselRef}>
                             {reorderedTours.map((tour, index) => (
                               <ThumbnailItem
-                                key={tour.id}
+                                key={index}
                                 tour={tour}
                                 selected={selectedIndex === index}
-                                onClick={() => handleThumbnailClick(index,tour.categories.value)}
+                                onClick={() => handleThumbnailClick(index,tour.value)}
                               />
                             ))}
                           </Carousel>
@@ -149,7 +150,7 @@ export default function HomeHero({ tours, categoryy }) {
                   display: { xs: 'flex', md: 'none' }, // Show only on xs
                   overflowX: 'auto',
                   whiteSpace: 'nowrap',
-                  gap: 6,
+                  gap: 4,
                   padding: 1,
                   scrollbarWidth: 'none', // Firefox
                   '&::-webkit-scrollbar': {
@@ -164,7 +165,7 @@ export default function HomeHero({ tours, categoryy }) {
                       display: 'inline-block',
 
                     }}
-                    onClick={() => handleThumbnailClick(index, tour.categories.value)}
+                    onClick={() => handleThumbnailClick(index, tour.value)}
                   >
                     <ThumbnailItem
                       tour={tour}
@@ -188,7 +189,63 @@ HomeHero.propTypes = {
 
 };
 
-// ----------------------------------------------------------------------
+
+function ThumbnailItem({ tour, selected, onClick }) {
+  const theme = useTheme();
+
+
+  const { t } = useTranslation();
+
+
+  return (
+    <Stack
+      direction="column"
+
+      alignItems="center"
+      spacing={1}
+      onClick={onClick}
+      sx={{
+        px: { xs: 2, md: 1.5 },
+        py: { xs: 1, md: 1 },
+        cursor: 'pointer',
+        color: 'common.white',
+        ...(selected && {
+          borderBottom: `4px solid ${theme.palette.common.white}`,
+
+        }),
+      }}
+    >
+      <Avatar src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
+      sx={{ width: 45, height: 45 }}
+      alt={`${tour.label} icon`}
+      />
+
+
+        <Stack spacing={0.5}   >
+          <TextMaxLine variant="subtitle1" line={1}>
+
+
+
+          {t(tour.label)}
+          </TextMaxLine>
+
+        </Stack>
+
+    </Stack>
+  );
+}
+
+ThumbnailItem.propTypes = {
+  tour: PropTypes.object,
+  selected: PropTypes.bool,
+  onClick: PropTypes.func,
+};
+
+
+
+
+
+
 
 function CarouselItem({ categoryy }) {
   const theme = useTheme();
@@ -258,59 +315,4 @@ function CarouselItem({ categoryy }) {
 CarouselItem.propTypes = {
   categoryy: PropTypes.string.isRequired,
 
-};
-
-// ----------------------------------------------------------------------
-
-function ThumbnailItem({ tour, selected, onClick }) {
-  const theme = useTheme();
-  const mdUp = useResponsive('up', 'md');
-
-  const { t } = useTranslation();
-
-
-  return (
-    <Stack
-    direction={mdUp ? 'row' : 'column'}
-      alignItems="center"
-      spacing={1}
-      onClick={onClick}
-      sx={{
-        px: { xs: 0.5, md: 1.5 },
-        py: { xs: 0.5, md: 1.5 },
-        cursor: 'pointer',
-        color: 'common.white',
-        ...(selected && {
-          borderRadius: 2,
-          ...bgBlur({
-            opacity: 0.08,
-            color: theme.palette.common.white,
-          }),
-        }),
-      }}
-    >
-      <Avatar src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.categories.value}.svg`}
-      sx={{ width: 45, height: 45 }}
-      alt={`${tour.categories.label} icon`}
-      />
-
-
-        <Stack spacing={0.5}   >
-          <TextMaxLine variant="h6" line={1}>
-
-
-
-          {t(tour.categories.label)}
-          </TextMaxLine>
-
-        </Stack>
-
-    </Stack>
-  );
-}
-
-ThumbnailItem.propTypes = {
-  tour: PropTypes.object,
-  selected: PropTypes.bool,
-  onClick: PropTypes.func,
 };

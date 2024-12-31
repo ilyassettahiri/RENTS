@@ -336,7 +336,7 @@ export default function HomeViewType({ params }) {
 
 
 
-            <HomeHero tours={tours} categoryy={category}/>
+            <HomeHero tours={categories} categoryy={category}/>
 
 
 

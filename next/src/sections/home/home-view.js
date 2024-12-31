@@ -119,11 +119,6 @@ const categories = [
 
 
 
-const tours = categories.map((category, index) => ({
-  id: index,
-  categories: category,
-}));
-
 
 
 
@@ -247,7 +242,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={tours} categoryy="activities"/>
+            <HomeHero tours={categories} categoryy="activities"/>
 
 
 
