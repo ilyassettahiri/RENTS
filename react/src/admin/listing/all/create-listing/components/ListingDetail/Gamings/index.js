@@ -280,7 +280,7 @@ Gamings.propTypes = {
 };
 
 Gamings.defaultProps = {
-  
+ 
   isOpen: false,
 };
 

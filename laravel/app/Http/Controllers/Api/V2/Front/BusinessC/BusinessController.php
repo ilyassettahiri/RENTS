@@ -86,6 +86,7 @@ class BusinessController extends JsonApiController
                     'city' => $business->city,
                     'id' => $business->id,
                     'phone' => $business->phone,
+                    'category' => $business->type,
 
 
                     'totalReviews' => $totalReviews,

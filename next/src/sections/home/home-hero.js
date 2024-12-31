@@ -29,7 +29,7 @@ const reorderTours = (tours, categoryy) => {
 
 
 export default function HomeHero({ tours, categoryy }) {
-  const mdUp = useResponsive('up', 'md');
+
   const { t } = useTranslation();
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -39,27 +39,12 @@ export default function HomeHero({ tours, categoryy }) {
   const reorderedTours = reorderTours(tours, categoryy);
 
 
-  const carouselLarge = useCarousel({
-    speed: 0,
-    slidesToShow: 1,
-    centerMode: true,
-
-    slidesToScroll: mdUp ? 6 : 3,
-    draggable: false,
-    swipeToSlide: false,
-    centerPadding: '0px',
-
-    adaptiveHeight: true,
-    loop: false,
-    totalSlides: tours.length, // Pass the length of tours to useCarousel
-
-  });
 
   const carouselThumb = useCarousel({
     horizontal: true,
-    slidesToShow: mdUp ? 6 : 3,
+    slidesToShow: 6,
     centerMode: false,
-    slidesToScroll: mdUp ? 6 : 3,
+    slidesToScroll: 6,
     swipeToSlide: true,
     draggable: true,
     focusOnSelect: true,
@@ -71,26 +56,35 @@ export default function HomeHero({ tours, categoryy }) {
 
   });
 
-  useEffect(() => {
-    carouselLarge.onSetNav();
-    carouselThumb.onSetNav();
-  }, [carouselLarge, carouselThumb]);
+
 
   const handleThumbnailClick = (index, category) => {
     setSelectedIndex(index);
-    if (carouselLarge.carouselRef.current) {
-      carouselLarge.carouselRef.current.slickGoTo(index);
-    }
+
     handleCategoryClick(category);
   };
 
   return (
     <Box sx={{ minHeight: { md: '62vh' }, position: 'relative' }}>
-      {!!tours.length && (
-        <Carousel {...carouselLarge.carouselSettings} ref={carouselLarge.carouselRef}>
-         <CarouselItem categoryy={reorderedTours[selectedIndex]?.categories.value}  /> {/* Display only one image */}
-        </Carousel>
-      )}
+
+        <Box
+          sx={{
+            position: 'relative',
+            display: 'block',
+            overflow: 'hidden',
+            margin: 0,
+            padding: 0,
+            opacity: 1,
+            alignItems: 'center',
+            color: '#FFFFFF',
+            zIndex: 0,
+            width: '100%',
+            height: '100%',
+          }}
+        >
+         <CarouselItem categoryy={reorderedTours[selectedIndex]?.categories.value}  />
+        </Box>
+
 
 
 
@@ -116,28 +110,71 @@ export default function HomeHero({ tours, categoryy }) {
 
               </Typography>
 
-            <CarouselArrows filled  onNext={carouselThumb.onNext}
-              onPrev={carouselThumb.onPrev}
-              isPrevDisabled={carouselThumb.isPrevDisabled}
-              isNextDisabled={carouselThumb.isNextDisabled}
-            >
+              <Box
+                sx={{
+                  display: { xs: 'none', md: 'block' }, // Show only on md and up
+                }}
+              >
+
+                  <CarouselArrows filled  onNext={carouselThumb.onNext}
+                    onPrev={carouselThumb.onPrev}
+                    isPrevDisabled={carouselThumb.isPrevDisabled}
+                    isNextDisabled={carouselThumb.isNextDisabled}
+                  >
 
 
-                  {!!reorderedTours.length && (
-                    <Carousel {...carouselThumb.carouselSettings} ref={carouselThumb.carouselRef}>
-                      {reorderedTours.map((tour, index) => (
-                        <ThumbnailItem
-                          key={tour.id}
-                          tour={tour}
-                          selected={selectedIndex === index}
-                          onClick={() => handleThumbnailClick(index,tour.categories.value)}
-                        />
-                      ))}
-                    </Carousel>
-                  )}
+                        {!!reorderedTours.length && (
+                          <Carousel {...carouselThumb.carouselSettings} ref={carouselThumb.carouselRef}>
+                            {reorderedTours.map((tour, index) => (
+                              <ThumbnailItem
+                                key={tour.id}
+                                tour={tour}
+                                selected={selectedIndex === index}
+                                onClick={() => handleThumbnailClick(index,tour.categories.value)}
+                              />
+                            ))}
+                          </Carousel>
+                        )}
 
 
-            </CarouselArrows>
+                  </CarouselArrows>
+
+
+              </Box>
+
+
+              {/* For xs screens */}
+              <Box
+                sx={{
+                  display: { xs: 'flex', md: 'none' }, // Show only on xs
+                  overflowX: 'auto',
+                  whiteSpace: 'nowrap',
+                  gap: 6,
+                  padding: 1,
+                  scrollbarWidth: 'none', // Firefox
+                  '&::-webkit-scrollbar': {
+                    display: 'none', // Chrome, Safari
+                  },
+                }}
+              >
+                {reorderedTours.map((tour, index) => (
+                  <Box
+                    key={tour.id}
+                    sx={{
+                      display: 'inline-block',
+
+                    }}
+                    onClick={() => handleThumbnailClick(index, tour.categories.value)}
+                  >
+                    <ThumbnailItem
+                      tour={tour}
+                      selected={selectedIndex === index}
+                    />
+                  </Box>
+                ))}
+              </Box>
+
+
           </Stack>
 
 

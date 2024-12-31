@@ -709,7 +709,7 @@ Electricaltools.propTypes = {
 };
 
 Electricaltools.defaultProps = {
- 
+  
   isOpen: false,
 };
 

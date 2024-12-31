@@ -158,12 +158,7 @@ export default function HomeView({ homeData }) {
 
 
 
-  const [isLoading, setIsLoading] = useState(true); // Loading state
 
-  useEffect(() => {
-    // Directly set loading to false on component mount
-    setIsLoading(false);
-  }, []);
 
 
 
@@ -251,12 +246,10 @@ export default function HomeView({ homeData }) {
 
 
 
-          {isLoading ? (
-            <HomeHeroSkeleton />
-          ) : (
+
             <HomeHero tours={tours} categoryy="activities"/>
 
-          )}
+
 
 
 
@@ -296,7 +289,11 @@ export default function HomeView({ homeData }) {
                       color: { md: 'common.white' },
 
 
-                      placeholderColor: '#DFE3E8',
+
+                      placeholderColor: {
+                        xs: '#919EAB',
+                        md: '#F4F6F8',
+                      },
 
                       bgcolor: (theme) => ({
 
@@ -352,7 +349,7 @@ export default function HomeView({ homeData }) {
 
 
 
-        <ListingList tours={activities} favorites={favorites} loading={isLoading}  onFavoriteToggle={handleFavoriteToggle} />
+        <ListingList tours={activities} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
 
 
 

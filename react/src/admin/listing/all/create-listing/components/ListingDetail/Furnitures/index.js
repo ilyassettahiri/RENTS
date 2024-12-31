@@ -379,7 +379,7 @@ Furnitures.propTypes = {
 };
 
 Furnitures.defaultProps = {
-  
+ 
   isOpen: false,
 };
 

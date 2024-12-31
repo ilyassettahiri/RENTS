@@ -265,7 +265,7 @@ Huntings.propTypes = {
 };
 
 Huntings.defaultProps = {
-  
+ 
   isOpen: false,
 };
 

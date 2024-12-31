@@ -52,17 +52,17 @@ export const typography = {
   fontWeightBold: 700,
   h1: {
     fontWeight: 700,
-    lineHeight: 80 / 64,
-    fontSize: pxToRem(40),
+    lineHeight: 1.5,
+    fontSize: pxToRem(22),
     fontFamily: secondaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 52, md: 58, lg: 64 }),
+    ...responsiveFontSizes({ sm: 22, md: 25, lg: 26 }),
   },
   h2: {
     fontWeight: 700,
-    lineHeight: 64 / 48,
-    fontSize: pxToRem(32),
+    lineHeight: 1.5,
+    fontSize: pxToRem(22),
     fontFamily: secondaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 40, md: 44, lg: 48 }),
+    ...responsiveFontSizes({ sm: 22, md: 25, lg: 26}),
   },
   h3: {
     fontWeight: 700,

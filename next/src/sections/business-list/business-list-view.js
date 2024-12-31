@@ -226,7 +226,9 @@ export default function BusinessListView() {
   });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: business, filters: filters.state, sortBy });
+  const dataFiltered = useMemo(() =>
+    applyFilter({ inputData: business, filters: filters.state, sortBy, searchParams: searchParamsState })
+  , [business, filters.state, sortBy, searchParamsState]);
 
 
   const canReset =
@@ -244,6 +246,8 @@ export default function BusinessListView() {
   }, []);
 
   const handleSearch = useCallback((params) => {
+    console.log('Search Parameters:', params); // Log the search parameters
+
     setSearchParamsState(params);
   }, []);
 
@@ -402,8 +406,11 @@ export default function BusinessListView() {
 
 
 
-function applyFilter({ inputData, filters, sortBy }) {
+function applyFilter({ inputData, filters, sortBy, searchParams }) {
+
+
   const { gender, category, priceRange, rating } = filters;
+  const { searchLocation, searchCategories, searchKeyword } = searchParams;
 
   const min = priceRange.start;
   const max = priceRange.end;
@@ -426,14 +433,6 @@ function applyFilter({ inputData, filters, sortBy }) {
 
   if (sortBy === 'priceAsc') {
     inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
-  }
-  // filters
-  if (gender.length) {
-    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
-  }
-
-  if (category !== 'all') {
-    inputData = inputData.filter((product) => product.category === category);
   }
 
 
@@ -459,6 +458,29 @@ function applyFilter({ inputData, filters, sortBy }) {
     });
   }
 
+
+   // Filter by location
+   if (searchLocation) {
+    inputData = inputData.filter((product) =>
+      product.attributes.city.includes(searchLocation)
+    );
+  }
+
+  // Filter by category
+  if (searchCategories) {
+    inputData = inputData.filter((product) =>
+      product.attributes.category === searchCategories
+    );
+  }
+
+  // Filter by keyword (title or description)
+  if (searchKeyword) {
+    inputData = inputData.filter((product) => {
+      const name = product.attributes.name.toLowerCase();
+      const description = product.attributes.description.toLowerCase();
+      return name.includes(searchKeyword.toLowerCase()) || description.includes(searchKeyword.toLowerCase());
+    });
+  }
 
 
   return inputData;

@@ -472,7 +472,7 @@ Drones.propTypes = {
 };
 
 Drones.defaultProps = {
- 
+  
   isOpen: false,
 };
 

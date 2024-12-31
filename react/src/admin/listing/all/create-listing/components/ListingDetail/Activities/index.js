@@ -306,12 +306,16 @@ function Activities({ onDataChange, initialState, isOpen }) {
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
       >
-        <MultSelect
-          name="cancellation"
-          options={ActivityCancellation}
-          value={initiallistingsData.cancellation}
-          onChange={(options) => handleSelectChange("cancellation", options)}
-        />
+        
+
+                <OneSelect
+                  name="cancellation"
+                  options={ActivityCancellation}
+                  value={initiallistingsData.cancellation}
+                  onChange={(option) => handleSelectChange("cancellation", option.value)}
+                />
+
+
       </CollapseList>
       <CollapseList
         image={<img src={icon4} style={{ width: "40px" }} />}

@@ -197,7 +197,7 @@ Divings.propTypes = {
 };
 
 Divings.defaultProps = {
-  
+ 
   isOpen: false,
 };
 

@@ -389,7 +389,7 @@ Jobs.propTypes = {
 };
 
 Jobs.defaultProps = {
-  
+ 
   isOpen: false,
 };
 

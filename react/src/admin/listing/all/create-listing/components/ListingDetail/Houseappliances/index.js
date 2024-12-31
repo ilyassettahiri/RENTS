@@ -358,7 +358,7 @@ Houseappliances.propTypes = {
 };
 
 Houseappliances.defaultProps = {
- 
+  
   isOpen: false,
 };
 

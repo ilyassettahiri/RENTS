@@ -128,7 +128,7 @@ Footballs.propTypes = {
 };
 
 Footballs.defaultProps = {
-  
+ 
   isOpen: false,
 };
 
