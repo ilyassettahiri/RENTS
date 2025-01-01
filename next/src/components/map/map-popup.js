@@ -54,7 +54,7 @@ export default function MapPopup({ office, onClose, lat, lng }) {
         </IconButton>
       </Box>
 
-      {office.photo && <Image alt="photo" src={office.photo} ratio="4/3" />}
+      {office.photo && <Image alt="photo" src={office.photo} ratio={{ xs: '4/3', md: '4/3' }} />}
 
       <Stack
         spacing={1}

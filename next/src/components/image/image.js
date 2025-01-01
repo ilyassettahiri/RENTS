@@ -25,7 +25,11 @@ const Image = forwardRef(
           display: 'inline-block',
           ...(ratio && {
             width: 1,
-            paddingTop: getRatio(ratio), // Maintain aspect ratio
+
+            paddingTop: {
+              xs: getRatio(ratio.xs),
+              md: getRatio(ratio.md),
+            },
           }),
           ...sx,
         }}
@@ -54,7 +58,11 @@ const Image = forwardRef(
 Image.propTypes = {
   alt: PropTypes.string,
   overlay: PropTypes.string,
-  ratio: PropTypes.oneOf(['4/3', '3/4', '6/4', '4/6', '16/9', '9/16', '21/9', '9/21', '1/1']),
+
+  ratio: PropTypes.shape({
+    xs: PropTypes.string.isRequired,
+    md: PropTypes.string.isRequired,
+  }).isRequired,
   src: PropTypes.string.isRequired,
   sx: PropTypes.object,
 };

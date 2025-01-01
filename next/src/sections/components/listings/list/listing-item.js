@@ -489,7 +489,7 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
                   alt={`${title} - ${category} for rent on rents.ma`}
 
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-                  ratio="4/3"
+                  ratio={{ xs: '4/3', md: '4/3' }}
                 />
             </Link>
 

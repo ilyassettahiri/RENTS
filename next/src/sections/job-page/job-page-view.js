@@ -34,13 +34,6 @@ export default function JobPageView({ params, jobData }) {
 
 
 
-  const [isLoading, setIsLoading] = useState(true); // Loading state
-
-  useEffect(() => {
-    // Directly set loading to false on component mount
-    setIsLoading(false);
-  }, []);
-
 
 
   const memoizedJobData = useMemo(() => {
@@ -75,10 +68,6 @@ export default function JobPageView({ params, jobData }) {
     <>
 
 
-          {isLoading ? (
-            <ServicesDetailsHeroSkeleton aa = {3} bb = {450}/>
-          ) : (
-
 
             <ServicesDetailsHero
               job={jobData.data}
@@ -86,7 +75,7 @@ export default function JobPageView({ params, jobData }) {
               onFavoriteToggle={handleFavoriteToggle}
             />
 
-          )}
+
 
 
         <Container

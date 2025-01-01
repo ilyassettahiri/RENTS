@@ -49,7 +49,7 @@ CarouselImg.propTypes = {
 function CarouselItem({ item }) {
   const { coverUrl, title } = item;
 
-  return <Image alt={title} src={coverUrl} ratio="1/1" />;
+  return <Image alt={title} src={coverUrl} ratio={{ xs: '1/1', md: '1/1' }} />;
 }
 
 CarouselItem.propTypes = {

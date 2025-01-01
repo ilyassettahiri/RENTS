@@ -58,7 +58,7 @@ export default function MenuProducts({ products, displayProduct = 8, sx }) {
               <Image
                 alt={product.coverUrl}
                 src={product.coverUrl}
-                ratio="1/1"
+                ratio={{ xs: '1/1', md: '1/1' }}
                 disabledEffect
                 sx={{ borderRadius: 1, mb: 1 }}
               />

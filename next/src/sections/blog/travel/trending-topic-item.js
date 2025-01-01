@@ -47,7 +47,7 @@ export default function TrendingTopicItem({ topic }) {
             alt={topic.name}
 
             src={`${process.env.NEXT_PUBLIC_IMAGE_BLOGCATEGORY}${topic.thumb}`}
-            ratio="4/3"
+            ratio={{ xs: '4/3', md: '4/3' }}
             overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
               theme.palette.common.black
             } 75%)`}

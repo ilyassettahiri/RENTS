@@ -53,7 +53,7 @@ export default function AboutOurMission({ profilePicture, third, last }) {
             <Image
               alt="about introduce"
               src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/${profilePicture}`}
-              ratio="3/4"
+              ratio={{ xs: '3/4', md: '3/4' }}
               sx={{ borderRadius: 2 }}
             />
           </Grid>

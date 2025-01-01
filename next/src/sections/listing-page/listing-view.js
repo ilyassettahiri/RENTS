@@ -47,12 +47,7 @@ export default function ListingView({ params, listingData }) {
   const [favorites, setFavorites] = useState(listingData.favorites || []);
 
 
-  const [isLoading, setIsLoading] = useState(true); // Loading state
 
-  useEffect(() => {
-    // Directly set loading to false on component mount
-    setIsLoading(false);
-  }, []);
 
 
 
@@ -94,11 +89,8 @@ export default function ListingView({ params, listingData }) {
 
 
 
-          {isLoading ? (
-            <ListingImageSkeleton />
-          ) : (
               <ListingImage images={memoizedListingData.images || []}  params={params}/>
-          )}
+
 
 
         <Container

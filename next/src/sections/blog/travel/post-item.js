@@ -32,7 +32,7 @@ export default function PostItem({ post }) {
           <Image
             src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.thumb}`}
             alt={attributes.title}
-            ratio="1/1"
+            ratio={{ xs: '1/1', md: '1/1' }}
             sx={{ borderRadius: 2 }}
           />
 

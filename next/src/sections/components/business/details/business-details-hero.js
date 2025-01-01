@@ -105,7 +105,7 @@ export default function ElearningCourseDetailsHero({ course }) {
                 <Image
                   alt="hero"
                   src={coverUrl}
-                  ratio={mdUp ? '3/4' : '4/3'}
+                  ratio={{ xs: '3/4', md: '4/3' }}
                   overlay={`linear-gradient(to bottom, ${alpha(
                     theme.palette.common.black,
                     0

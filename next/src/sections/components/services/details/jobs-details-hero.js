@@ -198,7 +198,7 @@ function CarouselBasic3({ data , jobUrl }) {
                 <Image
                   alt={`${item.title} - Find Your Next Job Opportunity on rents.ma`}
                   src={item.coverUrl}
-                  ratio={isMdUp ? '4/3' : '1/1'}
+                  ratio={{ xs: '4/3', md: '1/1' }}
                   sx={{
                     width: '100%',
                     height: '100%',

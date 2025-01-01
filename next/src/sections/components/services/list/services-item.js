@@ -589,7 +589,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
                   key={index}
                   alt={title}
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-                  ratio="6/4"
+                  ratio={{ xs: '6/4', md: '6/4' }}
                 />
 
             </Link>

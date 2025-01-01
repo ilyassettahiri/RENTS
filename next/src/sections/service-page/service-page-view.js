@@ -40,12 +40,6 @@ export default function ServicePageView({ params, serviceData }) {
 
 
 
-  const [isLoading, setIsLoading] = useState(true); // Loading state
-
-  useEffect(() => {
-    // Directly set loading to false on component mount
-    setIsLoading(false);
-  }, []);
 
 
 
@@ -92,11 +86,8 @@ export default function ServicePageView({ params, serviceData }) {
 
 
 
-        {isLoading ? (
-          <ListingImageSkeleton />
-        ) : (
             <ListingImage images={memoizedserviceData.images || []}  params={params}/>
-        )}
+
 
 
 

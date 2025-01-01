@@ -119,7 +119,7 @@ function MapPopup({ offices, onClose }) {
         >
 
 
-        {offices && <Image alt="photo" src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${offices.attributes.picture}`}  ratio="4/3" />}
+        {offices && <Image alt="photo" src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${offices.attributes.picture}`}  ratio={{ xs: '4/3', md: '4/3' }} />}
 
         <Stack
           spacing={1}

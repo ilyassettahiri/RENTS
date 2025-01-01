@@ -82,7 +82,6 @@ export default function ListingImage({ images, params }) {
     }))
   );
 
-  const mdUp = useResponsive('up', 'md');
 
 
 
@@ -90,7 +89,6 @@ export default function ListingImage({ images, params }) {
 
   return (
     <>
-      {mdUp ? (
 
 
 
@@ -103,6 +101,7 @@ export default function ListingImage({ images, params }) {
           paddingLeft: { lg: '50px' },
           paddingRight: { lg: '50px' },
           mt: 10,
+          display: { xs: 'none', md: 'block' }
 
         }}
         >
@@ -189,9 +188,9 @@ export default function ListingImage({ images, params }) {
         </Container>
 
 
-      ) : (
-        <CarouselThumbnail data={slides}  params={params} />
-      )}
+        <Box sx={{  display: { xs: 'block', md: 'none' } ,  }}>
+          <CarouselThumbnail data={slides}  params={params} />
+        </Box>
 
 
     </>
@@ -217,7 +216,6 @@ ListingImage.propTypes = {
 function PhotoItem({ photo,  id , alttext, params }) {
 
 
-  const isMdUp = useResponsive('up', 'md');
 
 
   const lightbox = useLightbox([]);
@@ -301,7 +299,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
         alt={alttext}
 
         src={photo}
-        ratio={isMdUp ? '4/3' : '3/4'}
+        ratio={{ xs: '3/4', md: '4/3' }}
         onClick={handleImageClick}
         sx={{ borderRadius: { xs: 0, md: 2 }, cursor: 'pointer' }}
       />

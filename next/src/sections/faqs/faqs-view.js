@@ -30,17 +30,10 @@ export default function FaqsView({ faqData }) {
   const mobileOpen = useBoolean();
 
 
-  const [isLoading, setIsLoading] = useState(true); // Loading state
 
-  useEffect(() => {
-    // Directly set loading to false on component mount
-    setIsLoading(false);
-  }, []);
 
   const { faqSubjects, faqs, topics } = useMemo(() => {
-    if (isLoading) {
-      return { faqSubjects: [], faqs: [], topics: [] };
-    }
+
 
     const faqSubjectsData = faqData?.faqsubjects || [];
     const faqsData = faqData?.faqs || [];
@@ -59,7 +52,7 @@ export default function FaqsView({ faqData }) {
     }));
 
     return { faqSubjects: faqSubjectsData, faqs: faqsData, topics: topicsData };
-  }, [faqData, isLoading]);
+  }, [faqData]);
 
 
   // Set default topic after data is fetched
@@ -81,18 +74,11 @@ export default function FaqsView({ faqData }) {
 
   return (
     <>
-      {isLoading ? (
-        <>
-          <SupportHeroSkeleton />
-          <FaqGeneraleSkeleton />
-        </>
-      ) : (
-        <>
-          {/* Hero Section */}
+
+
           <SupportHero />
 
-          {/* Main Content */}
-          <>
+
             <Stack
               alignItems="flex-end"
               sx={{
@@ -127,9 +113,9 @@ export default function FaqsView({ faqData }) {
                 )}
               </Stack>
             </Container>
-          </>
-        </>
-      )}
+
+
+
     </>
   );
 }
