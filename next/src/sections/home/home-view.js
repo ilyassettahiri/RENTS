@@ -275,7 +275,7 @@ export default function HomeView({ homeData }) {
 
 
                   <ServiceSearch
-                    colorr="white"
+
                     onCategoryClick={handleCategoryClick}
                     onSearch={handleSearch}
                     categories={categories}
@@ -283,7 +283,7 @@ export default function HomeView({ homeData }) {
                     sx={{
                       color: { md: 'common.white' },
 
-
+                      colorr: "white",
 
                       placeholderColor: {
                         xs: '#919EAB',

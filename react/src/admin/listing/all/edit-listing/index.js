@@ -762,7 +762,7 @@ function EditListing() {
     insurance: '',
     power: '',
     speed: '',
-    toolkit: '',
+    toolkit: [],
     intercom: '',
     moreDetails: [],
 

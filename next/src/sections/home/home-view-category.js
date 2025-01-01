@@ -361,13 +361,14 @@ export default function HomeViewCategory({ params }) {
 
 
                   <ServiceSearch
-                    colorr="white"
+
                     onCategoryClick={handleCategoryClick}
                     onSearch={handleSearch}
                     categories={categories}
                     keywordCategoryMap={keywordCategoryMap}
                     sx={{
                       color: { md: 'common.white' },
+                      colorr: "white",
                       placeholderColor: {
                         xs: '#919EAB',
                         md: '#F4F6F8',

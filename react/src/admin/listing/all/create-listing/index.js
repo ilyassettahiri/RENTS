@@ -687,7 +687,7 @@ function CreateListing() {
       insurance: '',
       power: '',
       speed: '',
-      toolkit: '',
+      toolkit: [],
       intercom: '',
       moreDetails: [],
 

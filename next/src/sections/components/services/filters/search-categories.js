@@ -18,7 +18,7 @@ import Iconify from 'src/components/iconify';
 
 
 
-export default function SearchCategories({ searchCategories, onChangeCategory,sx, colorr,categories, placeholder, icon }) {
+export default function SearchCategories({ searchCategories, onChangeCategory,sx,categories, placeholder, icon }) {
 
   const { t } = useTranslation();
 
@@ -35,12 +35,12 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         },
 
         [`& .MuiAutocomplete-endAdornment`]: {
-          color: colorr, // Apply color to the end adornment buttons
+          color: { xs: 'black', md: sx.colorr },
           [`& .MuiIconButton-root`]: {
-            color: colorr, // Apply color to icons in the buttons
+            color: { xs: 'black', md: sx.colorr },
           },
           [`& .MuiSvgIcon-root`]: {
-            color: colorr, // Apply color to the SVG icons
+            color: { xs: 'black', md: sx.colorr },
           },
         },
      }}
@@ -65,12 +65,12 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
                   width={24}
                   icon={icon}
 
-                  sx={{ color: colorr, mr: 1 }}
+                  sx={{ color: { xs: 'black', md: sx.colorr }, mr: 1 }}
                 />
               </InputAdornment>
             ),
-            sx: { pb: 1, color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }), // Apply background color only if 'colorr' is white
+            sx: { pb: 1, color: { xs: 'black', md: sx.colorr },
+              ...(sx.colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }), // Apply background color only if 'colorr' is white
 
              },
           }}
@@ -89,7 +89,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
 SearchCategories.propTypes = {
   searchCategories: PropTypes.string,
   onChangeCategory: PropTypes.func,
-  colorr: PropTypes.string,
+
   placeholder: PropTypes.string,
   sx: PropTypes.object,
 

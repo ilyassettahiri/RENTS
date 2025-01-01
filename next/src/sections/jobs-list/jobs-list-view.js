@@ -218,17 +218,16 @@ export default function JobsListView() {
 
 
 
-                    {isLoading ? (
-                      <ServiceSearchSkeleton />
-                    ) : (
+
                       <ServiceSearch
-                      colorr="black"
+
                       categories={categories}
                       keywordCategoryMap={keywordCategoryMap}
 
                       onSearch={handleSearch}
                       sx={{
                         color: { md: 'common.white' },
+                        colorr: "black",
 
                         placeholderColor: '#919EAB',
                         bgcolor: (theme) => ({
@@ -237,7 +236,7 @@ export default function JobsListView() {
                         }),
                       }}
                     />
-                    )}
+
 
 
         <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>

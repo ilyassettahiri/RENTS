@@ -301,17 +301,16 @@ export default function JobsListViewType({ params }) {
 
 
 
-                    {isLoading ? (
-                      <ServiceSearchSkeleton />
-                    ) : (
-                      <ServiceSearch
-                      colorr="black"
+
+                    <ServiceSearch
+
                       categories={categories}
                       keywordCategoryMap={keywordCategoryMap}
 
                       onSearch={handleSearch}
                       sx={{
                         color: { md: 'common.white' },
+                        colorr: "black",
                         placeholderColor: '#919EAB',
                         my: { xs: 4, md: 0 },
                         bgcolor: (theme) => ({
@@ -320,7 +319,7 @@ export default function JobsListViewType({ params }) {
                         }),
                       }}
                     />
-                    )}
+
 
 
 

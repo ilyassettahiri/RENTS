@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
-export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colorr, keywordCategoryMap, onSearch, placeholder, mobileOpen }) {
+export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keywordCategoryMap, onSearch, placeholder, mobileOpen }) {
   const [inputValue, setInputValue] = useState('');
   const autocompleteRef = useRef(null);
   const [open, setOpen] = useState(false);
@@ -87,14 +87,14 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, colo
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <Iconify width={24} icon="carbon:search" sx={{ color: colorr, mr: 1 }} />
+                <Iconify width={24} icon="carbon:search" sx={{ color: { xs: 'black', md: sx.colorr } , mr: 1 }} />
               </InputAdornment>
             ),
             endAdornment: null,
             sx: {
               pb: 1,
-              color: colorr,
-              ...(colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }),
+              color: { xs: 'black', md: sx.colorr },
+              ...(sx.colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }),
             },
           }}
         />
@@ -133,7 +133,7 @@ SearchKeyword.propTypes = {
   searchKeyword: PropTypes.string,
   onChangeKeyword: PropTypes.func.isRequired,
   sx: PropTypes.object,
-  colorr: PropTypes.string,
+
   keywordCategoryMap: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
   mobileOpen: PropTypes.object.isRequired, // Add mobileOpen prop type

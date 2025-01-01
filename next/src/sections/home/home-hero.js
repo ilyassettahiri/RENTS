@@ -82,7 +82,7 @@ export default function HomeHero({ tours, categoryy }) {
             height: '100%',
           }}
         >
-                 <CarouselItem categoryy={reorderedTours[selectedIndex]?.value} />
+                 <CarouselItem categoryy={categoryy} />
 
         </Box>
 
@@ -150,7 +150,7 @@ export default function HomeHero({ tours, categoryy }) {
                   display: { xs: 'flex', md: 'none' }, // Show only on xs
                   overflowX: 'auto',
                   whiteSpace: 'nowrap',
-                  gap: 4,
+                  gap: 2,
                   padding: 1,
                   scrollbarWidth: 'none', // Firefox
                   '&::-webkit-scrollbar': {
@@ -216,7 +216,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
       }}
     >
       <Avatar src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
-      sx={{ width: 45, height: 45 }}
+      sx={{ width: 40, height: 40 }}
       alt={`${tour.label} icon`}
       />
 

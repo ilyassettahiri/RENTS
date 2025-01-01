@@ -26,12 +26,11 @@ const defaultValues = {
   searchLocation: '',
 };
 
-export default function ServiceSearch({ onSearch, colorr, categories, keywordCategoryMap,  sx }) {
+export default function ServiceSearch({ onSearch, categories, keywordCategoryMap,  sx }) {
   const mdUp = useResponsive('up', 'md');
   const mobileOpen = useBoolean();
   const [searchs, setSearchs] = useState(defaultValues);
 
-  const mobileColorr = useResponsive('down', 'sm') ? 'black' : colorr;
 
   const { t } = useTranslation();
 
@@ -76,7 +75,7 @@ export default function ServiceSearch({ onSearch, colorr, categories, keywordCat
       <Grid container spacing={2.5} alignItems="center" >
         <Grid item xs={12} md={5}>
           <SearchKeyword searchKeyword={searchs.searchKeyword}
-          onChangeKeyword={handleChangeKeyword} colorr={mobileColorr}
+          onChangeKeyword={handleChangeKeyword}
           keywordCategoryMap={keywordCategoryMap}
           mobileOpen={mobileOpen}
           placeholder={t('searchPlaceholder')}
@@ -87,7 +86,7 @@ export default function ServiceSearch({ onSearch, colorr, categories, keywordCat
         <Grid item xs={12} md={3}>
           <SearchCategories searchCategories={searchs.searchCategories}
           onChangeCategory={handleChangeCategory}
-          categories={categories} colorr={mobileColorr} placeholder={t('categoryPlaceholder')}
+          categories={categories}  placeholder={t('categoryPlaceholder')}
           icon="carbon:inventory-management"
           sx={sx}
           />
@@ -95,39 +94,38 @@ export default function ServiceSearch({ onSearch, colorr, categories, keywordCat
         <Grid item xs={12} md={3}>
           <SearchCategories searchCategories={searchs.searchLocation}
           onChangeCategory={handleChangeLocation} categories={cities}
-          colorr={mobileColorr} placeholder={t('cityPlaceholder')}
+           placeholder={t('cityPlaceholder')}
           icon="carbon:location"
           sx={sx}
           />
         </Grid>
-        {mdUp && (
-          <Grid item xs={12} md={1}>
+
+        <Grid item xs={12} md={1} sx={{ display: { xs: 'none', md: 'block' } }}>
             <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 },py: 4, px:4 }}>
               <Iconify icon="carbon:search" width={28} />
 
             </Button>
-          </Grid>
-        )}
+        </Grid>
+
       </Grid>
 
-      {!mdUp && (
-        <Button size="large" variant="contained" color="primary" startIcon={<Iconify icon="carbon:search" />} sx={{ mt: 2.5 }} onClick={onSubmit}>
+
+      <Button size="large" variant="contained" color="primary" startIcon={<Iconify icon="carbon:search" />} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
           Search
-        </Button>
-      )}
+      </Button>
+
     </>
   );
 
-  if (mdUp) {
-    return <Box>
-
-              {renderSearchs}
-
-          </Box>;
-  }
 
   return (
     <>
+
+      <Box sx={{  display: { xs: 'none', md: 'block' } ,  }}>
+
+        {renderSearchs}
+
+      </Box>
       <Box  sx={{  display: { xs: 'block', md: 'none' }}}>
         <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<Iconify icon="carbon:search" width={26} />} onClick={mobileOpen.onTrue}>
           Search
@@ -149,7 +147,7 @@ export default function ServiceSearch({ onSearch, colorr, categories, keywordCat
 }
 ServiceSearch.propTypes = {
   onSearch: PropTypes.func.isRequired,
-  colorr: PropTypes.string,
+
   categories: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.string.isRequired,
