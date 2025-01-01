@@ -3,32 +3,22 @@
 
 
 import { useState, useEffect, useCallback, useMemo  } from 'react';
-import CrudService from 'src/services/cruds-service';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
-import { useTranslation } from 'react-i18next';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
 
-import Review from 'src/sections/review/review';
-
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
 import JobForm from 'src/sections/job-page/job-form';
-import ListingsCarouselService from 'src/sections/home/lisings-carousel-service';
 import Map from 'src/components/map';
 
 
-import ListingHeaderSkeleton from 'src/sections/listing-page/listing-header-skeleton';
 import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
-import JobFormSkeleton from 'src/sections/job-page/job-form-skeleton';
 import JobList from 'src/sections/components/services/list/job-list';
 
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
@@ -36,15 +26,11 @@ import ServicesDetailsHero from '../components/services/details/jobs-details-her
 // ----------------------------------------------------------------------
 
 export default function JobPageView({ params, jobData }) {
-  const mdUp = useResponsive('up', 'md');
-  const { t } = useTranslation();
-
 
 
   const [favorites, setFavorites] = useState(jobData?.favorites || []);
 
 
-  const { url } = params;
 
 
 
@@ -128,11 +114,9 @@ export default function JobPageView({ params, jobData }) {
                     display: { xs: 'none', md: 'block' }, // Hide on extra-small screens, show on medium screens and up
                   }}
                   >
-                    {isLoading ? (
-                      <JobFormSkeleton />
-                    ) : (
+
                       <JobForm tour={jobData.data} action = 'Postuler'/>
-                    )}
+
                   </Grid>
 
 
@@ -141,15 +125,13 @@ export default function JobPageView({ params, jobData }) {
               <Grid xs={12} md={7} lg={8}>
 
 
-                {isLoading ? (
-                  <ListingHeaderSkeleton />
-                ) : (
+
                   <ListingSummary
                   specifications={memoizedJobData.specifications}
                   description={jobData?.data?.attributes?.description}
                   category="jobs"
                   />
-                )}
+
 
 
               </Grid>
@@ -162,7 +144,7 @@ export default function JobPageView({ params, jobData }) {
             <Stack spacing={3} sx={{ my: 6 }}>
 
 
-              {jobData && <Map offices={jobData.data} sx={{ borderRadius: 2 }} />}
+               <Map offices={jobData.data} sx={{ borderRadius: 2 }} />
             </Stack>
 
 
@@ -170,11 +152,9 @@ export default function JobPageView({ params, jobData }) {
 
 
               <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
-                {isLoading ? (
-                  <JobFormSkeleton />
-                ) : (
+
                   <JobForm tour={jobData.data} action = 'Postuler'/>
-                )}
+
               </Box>
 
 
@@ -190,7 +170,7 @@ export default function JobPageView({ params, jobData }) {
 
 
 
-            <JobList jobs={memoizedJobData.recentListings} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+            <JobList jobs={memoizedJobData.recentListings}  favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
 
 
         </Container>

@@ -1,17 +1,15 @@
 'use client';
 
 import React from 'react';
-import PropTypes from 'prop-types';
+
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
+
 import Skeleton from '@mui/material/Skeleton';
-import { useTheme } from '@mui/material/styles';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
 export default function ListingImageSkeleton() {
-  const theme = useTheme();
+
 
   return (
     <Box
