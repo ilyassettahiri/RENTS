@@ -6,33 +6,95 @@ import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 // ----------------------------------------------------------------------
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
+
+
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
+
 
 export async function generateMetadata({ params }) {
   const { city } = params;
+  const cityLabel = getCityLabel(city);
 
   return {
-    title: `توظيف خدمات مهنية في ${city} - مقدمو خدمات موثوقون على RENTS.ma`,
-    description: `ابحث عن محترفين مهرة للعمل في ${city} على RENTS.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${city} اليوم!`,
-    keywords: `الخدمات المهنية في ${city}, توظيف محترفين مهرة في ${city}, مقدمو الخدمات في ${city}, خدمات موثوقة في ${city}, خدمات في ${city} على RENTS.ma`,
+    title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+    description: `ابحث عن محترفين مهرة للعمل في ${cityLabel} على RENTS.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${cityLabel} اليوم!`,
+    keywords: `الخدمات المهنية في ${cityLabel}, توظيف محترفين مهرة في ${cityLabel}, مقدمو الخدمات في ${cityLabel}, خدمات موثوقة في ${cityLabel}, خدمات في ${cityLabel} على RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/services/${city}`,
-      title: `توظيف خدمات مهنية في ${city} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${city}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
           width: 1200,
           height: 630,
-          alt: `توظيف خدمات مهنية في ${city} - مقدمو خدمات موثوقون على RENTS.ma`,
+          alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `توظيف خدمات مهنية في ${city} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${city}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
     },
     alternates: {
@@ -48,6 +110,7 @@ export async function generateMetadata({ params }) {
 
 const ServicesPageCity = ({ params }) => {
   const { city } = params;
+  const cityLabel = getCityLabel(city);
 
   return (
     <MainLayout>
@@ -59,9 +122,9 @@ const ServicesPageCity = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `الخدمات المهنية في ${city} | RENTS.ma`,
+            name: `الخدمات المهنية في ${cityLabel} | RENTS.ma`,
             url: `https://rents.ma/ar/services/${city}`,
-            description: `استكشف خدمات مهنية موثوقة في ${city}. تواصل مع مقدمي الخدمات المهرة لتلبية احتياجاتك.`,
+            description: `استكشف خدمات مهنية موثوقة في ${cityLabel}. تواصل مع مقدمي الخدمات المهرة لتلبية احتياجاتك.`,
             mainEntity: {
               "@type": "ItemList",
               itemListElement: [

@@ -15,6 +15,62 @@ function stripHtmlTags(html) {
 }
 
 
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
+
+
 const categoryTranslationsAr = {
   activities: 'أنشطة',
   apartments: 'شقق',
@@ -72,19 +128,23 @@ const categoryTranslationsAr = {
 };
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
-
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
 
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
 
+  const cityLabel = getCityLabel(city);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -116,7 +176,7 @@ export async function generateMetadata({ params }) {
 
     title: `${listingTitle} | RENTS.ma`,
     description: listingDescription,
-    keywords: `${translatedCategory} للإيجار في ${city}, ${city} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${city}, مزودين موثوقين ${translatedCategory} في ${city}`,
+    keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}, مزودين موثوقين ${translatedCategory} في ${cityLabel}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
@@ -128,7 +188,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `أفضل ${category} للإيجار في ${city} - ${translatedCategory}`,
+          alt: `أفضل ${category} للإيجار في ${cityLabel} - ${translatedCategory}`,
         },
       ],
     },
@@ -155,6 +215,7 @@ export default async function ListingPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
+  const cityLabel = getCityLabel(city);
 
   const authToken = cookies().get('authToken')?.value;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -182,9 +243,9 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `${translatedCategory} للإيجار - ${translatedCategory} في ${city}`,
+              name: `${translatedCategory} للإيجار - ${translatedCategory} في ${cityLabel}`,
               url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-              description: `اكتشف هذا العرض الحصري لـ ${translatedCategory} (${translatedCategory}) للإيجار في ${city} عبر RENTS.ma.`,
+              description: `اكتشف هذا العرض الحصري لـ ${translatedCategory} (${translatedCategory}) للإيجار في ${cityLabel} عبر RENTS.ma.`,
               brand: {
                 "@type": "Brand",
                 name: "RENTS.ma",

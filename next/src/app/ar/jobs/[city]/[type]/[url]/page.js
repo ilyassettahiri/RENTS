@@ -11,15 +11,78 @@ function stripHtmlTags(html) {
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
 }
 
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
+
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
+
+
+
 export async function generateMetadata({ params }) {
   const { city, type } = params;
+  const cityLabel = getCityLabel(city);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${cityLabel} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${cityLabel} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -49,7 +112,7 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle} | RENTS.ma`,
     description: listingDescription,
 
-    keywords: `${type} وظيفة في ${city}, فرصة عمل ${type} في ${city}, وظائف ${type} في ${city}, تفاصيل وظيفة ${type} في ${city}`,
+    keywords: `${type} وظيفة في ${cityLabel}, فرصة عمل ${type} في ${cityLabel}, وظائف ${type} في ${cityLabel}, تفاصيل وظيفة ${type} في ${cityLabel}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
@@ -62,7 +125,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `${type} وظيفة في ${city} - قدم الآن على RENTS.ma`,
+          alt: `${type} وظيفة في ${cityLabel} - قدم الآن على RENTS.ma`,
         },
       ],
     },
@@ -88,6 +151,7 @@ export default async function JobPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const jobEndpoint = `${API_URL}/jobs/${params.url}`;
   const { city, type, url } = params;
+  const cityLabel = getCityLabel(city);
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -114,8 +178,8 @@ export default async function JobPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "JobPosting",
-              title: `${type} وظيفة في ${city}`,
-              description: jobData.description || `اكتشف فرصة العمل ${type} في ${city}.`,
+              title: `${type} وظيفة في ${cityLabel}`,
+              description: jobData.description || `اكتشف فرصة العمل ${type} في ${cityLabel}.`,
               employmentType: jobData.employmentType || 'دوام كامل',
               datePosted: jobData.datePosted || new Date().toISOString(),
               validThrough: jobData.validThrough || null,
@@ -128,7 +192,7 @@ export default async function JobPage({ params }) {
                 "@type": "Place",
                 address: {
                   "@type": "PostalAddress",
-                  addressLocality: city,
+                  addressLocality: cityLabel,
                   addressCountry: 'المغرب',
                 },
               },

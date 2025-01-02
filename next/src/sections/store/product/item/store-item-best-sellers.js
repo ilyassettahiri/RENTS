@@ -52,6 +52,9 @@ export default function StoreItemBestSellers({ product, ...other }) {
       >
         <Image
           src={`${BASE_URL}${product.picture}`}
+          alt={`${product.title} - ${product.category} for rent`}
+
+
           sx={{
             width: 80,
             height: 80,

@@ -4,7 +4,6 @@
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect, useMemo  } from 'react';
 import { format } from 'date-fns';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { useTranslation } from 'react-i18next';
 
 import dayjs from 'dayjs';
@@ -34,8 +33,7 @@ import Verified from 'src/sections/components/listings/list/verified';
 
 import Popover from '@mui/material/Popover';
 import Checkbox from '@mui/material/Checkbox';
-import MenuItem from '@mui/material/MenuItem';
-import IconButton from '@mui/material/IconButton';
+
 import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
@@ -78,7 +76,6 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
   const { t } = useTranslation();
 
-  const mdUp = useResponsive('up', 'md');
 
 
   const year = format(new Date(sellerCreated_at), 'yyyy');
@@ -193,8 +190,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-          {mdUp && (
-            <>
+            <Box sx={{ display: { xs: 'none', md: 'block' } }}>
               {category === 'jobs' ? (
                 <Stack spacing={0.5} direction="row" alignItems="center">
                   <Iconify icon="carbon:view" />
@@ -208,13 +204,13 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                   <Box sx={{ typography: 'h6' }}>
                     {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
                   </Box>
-                  <Link variant="body2" sx={{ color: 'text.secondary' }}>
+                  <Box variant="body2" sx={{ color: 'text.secondary' }}>
                     ({fShortenNumber(total_reviews)} {t('Reviews')})
-                  </Link>
+                  </Box>
                 </Stack>
               )}
-            </>
-          )}
+            </Box>
+
 
 
 

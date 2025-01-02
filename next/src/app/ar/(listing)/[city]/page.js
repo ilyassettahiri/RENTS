@@ -5,6 +5,60 @@ import HomeViewCity from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
 
 const categories = [
 
@@ -84,6 +138,11 @@ const categories = [
   { value: 'billiard', label: 'Billiard' }
 ];
 
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
+
 
 const generateListItems = (categoriess, city) =>
   categoriess.map((categoryy, index) => ({
@@ -92,32 +151,36 @@ const generateListItems = (categoriess, city) =>
     name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
     url: `https://rents.ma/ar/${city}/${categoryy.value}/${categoryy.value}-for-rent`, // Locale removed
 }));
+
+
+
 export async function generateMetadata({ params }) {
   const { city } = params;
+  const cityLabel = getCityLabel(city);
 
   return {
-    title: `استكشاف الإيجارات في ${city} - سيارات، معدات، وأكثر | RENTS.ma`,
-    description: `اكتشف أفضل خيارات الإيجار في ${city} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
-    keywords: `الإيجارات في ${city}, تأجير السيارات في ${city}, تأجير المعدات في ${city}, أدوات للإيجار في ${city}, تأجير الإلكترونيات في ${city}`,
+    title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
+    description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+    keywords: `الإيجارات في ${cityLabel}, تأجير السيارات في ${cityLabel}, تأجير المعدات في ${cityLabel}, أدوات للإيجار في ${cityLabel}, تأجير الإلكترونيات في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}`,
-      title: `استكشاف الإيجارات في ${city} - سيارات، معدات، وأكثر | RENTS.ma`,
-      description: `اكتشف أفضل خيارات الإيجار في ${city} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
+      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `استكشاف الإيجارات في ${city} - RENTS.ma`,
+          alt: `استكشاف الإيجارات في ${cityLabel} - RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `استكشاف الإيجارات في ${city} - سيارات، معدات، وأكثر | RENTS.ma`,
-      description: `اكتشف أفضل خيارات الإيجار في ${city} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
+      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
     },
     alternates: {
@@ -133,6 +196,7 @@ export async function generateMetadata({ params }) {
 
 const HomeCityPage = ({ params }) => {
   const { city } = params;
+  const cityLabel = getCityLabel(city);
 
   return (
     <MainLayout headerOnDark headerColor="white">
@@ -144,9 +208,9 @@ const HomeCityPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `الإيجارات في ${city} | RENTS.ma`,
+            name: `الإيجارات في ${cityLabel} | RENTS.ma`,
             url: `https://rents.ma/ar/${city}`,
-            description: `استئجار سيارات، أدوات، إلكترونيات، وأكثر في ${city}. موفرون موثوقون على RENTS.ma.`,
+            description: `استئجار سيارات، أدوات، إلكترونيات، وأكثر في ${cityLabel}. موفرون موثوقون على RENTS.ma.`,
             mainEntity: {
               "@type": "ItemList",
               itemListElement: generateListItems(categories, city),

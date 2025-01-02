@@ -3,33 +3,93 @@ import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 // ----------------------------------------------------------------------
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
+
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
+  const cityLabel = getCityLabel(city);
 
   return {
-    title: `${type} وظائف في ${city} - فرص العمل على RENTS.ma`,
-    description: `ابحث عن أفضل فرص العمل في مجال ${type} في ${city} على RENTS.ma. تصفح الوظائف التي تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين في ${city} لتطوير حياتك المهنية.`,
-    keywords: `${type} وظائف في ${city}, قوائم وظائف ${type} في ${city}, فرص العمل في ${type} ${city}, وظائف ${type} في ${city}`,
+    title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
+    description: `ابحث عن أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. تصفح الوظائف التي تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين في ${cityLabel} لتطوير حياتك المهنية.`,
+    keywords: `${type} وظائف في ${cityLabel}, قوائم وظائف ${type} في ${cityLabel}, فرص العمل في ${type} ${cityLabel}, وظائف ${type} في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}/${type}`,
-      title: `${type} وظائف في ${city} - فرص العمل على RENTS.ma`,
-      description: `اكتشف أحدث فرص العمل في مجال ${type} في ${city} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+      title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
+      description: `اكتشف أحدث فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `${type} وظائف في ${city} - فرص العمل على RENTS.ma`,
+          alt: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${type} وظائف في ${city} - فرص العمل على RENTS.ma`,
-      description: `اكتشف أفضل فرص العمل في مجال ${type} في ${city} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+      title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
+      description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {
@@ -45,6 +105,7 @@ export async function generateMetadata({ params }) {
 
 const JobsPageType = ({ params }) => {
   const { city, type } = params;
+  const cityLabel = getCityLabel(city);
 
   return (
     <>
@@ -56,9 +117,9 @@ const JobsPageType = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `${type} وظائف في ${city} - RENTS.ma`,
+            name: `${type} وظائف في ${cityLabel} - RENTS.ma`,
             url: `https://rents.ma/ar/jobs/${city}/${type}`,
-            description: `اكتشف أفضل فرص العمل في مجال ${type} في ${city} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+            description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
 
           }),
         }}

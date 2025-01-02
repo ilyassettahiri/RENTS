@@ -7,16 +7,13 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { paths as getPaths } from 'src/routes/paths';
 import CrudService from 'src/services/cruds-service';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import Image from 'src/components/image';
 import { varTranHover } from 'src/components/animate';
 import Lightbox, { useLightbox } from 'src/components/lightbox';
 import Typography from '@mui/material/Typography';
-import Avatar from '@mui/material/Avatar';
 import { alpha, styled } from '@mui/material/styles';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { bgGradient } from 'src/theme/css';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -124,7 +121,7 @@ export default function ListingImage({ images, params }) {
                   xs: 'repeat(1, 1fr)',
                   md: 'repeat(2, 1fr)',
                 },
-                mb: { xs: 5, md: 5 },
+
               }}
             >
               <PhotoItem photo={slides[0].src} alttext={slides[0].alttext}  params={params} id={0} />
@@ -337,32 +334,22 @@ function CarouselThumbnail({ data , params }) {
     adaptiveHeight: true,
   });
 
-  const carouselThumb = useCarousel({
-    rtl: false,
-    centerMode: true,
-    swipeToSlide: true,
-    focusOnSelect: true,
-    variableWidth: true,
-    centerPadding: '0px',
-    slidesToShow: data.length > 3 ? 3 : data.length,
-  });
 
   useEffect(() => {
     carouselLarge.onSetNav();
-    carouselThumb.onSetNav();
-  }, [carouselLarge, carouselThumb]);
+
+  }, [carouselLarge]);
 
   const renderLargeImg = (
     <Box
       sx={{
-        mb: 3,
         overflow: 'hidden',
         position: 'relative',
       }}
     >
       <Carousel
         {...carouselLarge.carouselSettings}
-        asNavFor={carouselThumb.nav}
+
         ref={carouselLarge.carouselRef}
       >
         {data.map((item, index) => (
@@ -380,42 +367,12 @@ function CarouselThumbnail({ data , params }) {
       <CarouselArrowIndex
         index={carouselLarge.currentIndex}
         total={data.length}
-        onNext={carouselThumb.onNext}
-        onPrev={carouselThumb.onPrev}
+
       />
     </Box>
   );
 
-  const renderThumbnails = (
-    <StyledThumbnailsContainer length={data.length}>
-      <Carousel
-        {...carouselThumb.carouselSettings}
-        asNavFor={carouselLarge.nav}
-        ref={carouselThumb.carouselRef}
-      >
-        {data.map((item, index) => (
-          <Box key={item.src} sx={{ px: 0.5 }}>
-            <Avatar
-              variant="rounded"
-              alt={item.alttext || ''} // Pass alttext to Avatar alt
 
-              src={item.src}
-              sx={{
-                width: THUMB_SIZE,
-                height: THUMB_SIZE,
-                opacity: 0.48,
-                cursor: 'pointer',
-                ...(carouselLarge.currentIndex === index && {
-                  opacity: 1,
-                  border: (theme) => `solid 2.5px ${theme.palette.primary.main}`,
-                }),
-              }}
-            />
-          </Box>
-        ))}
-      </Carousel>
-    </StyledThumbnailsContainer>
-  );
 
   return (
     <Box
@@ -426,7 +383,7 @@ function CarouselThumbnail({ data , params }) {
       }}
     >
       {renderLargeImg}
-      {renderThumbnails}
+
     </Box>
   );
 }

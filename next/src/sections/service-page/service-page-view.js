@@ -98,14 +98,14 @@ export default function ServicePageView({ params, serviceData }) {
             paddingLeft: { lg: '50px' },
             paddingRight: { lg: '50px' },
 
-            mb: 10,
+
 
           }}
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 0, md: 5 },  }}>
-              <Grid xs={12} md={5} lg={4}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 1, md:0 } }}>
+
 
 
 
@@ -124,7 +124,7 @@ export default function ServicePageView({ params, serviceData }) {
                   </Grid>
 
 
-              </Grid>
+
 
               <Grid xs={12} md={7} lg={8}>
 
@@ -144,7 +144,7 @@ export default function ServicePageView({ params, serviceData }) {
 
 
 
-              <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+                <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
 
 
 

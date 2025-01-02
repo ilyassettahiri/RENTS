@@ -5,6 +5,62 @@ import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
+
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+];
+
 const categoryTranslationsAr = {
   activities: 'أنشطة',
   apartments: 'شقق',
@@ -63,36 +119,40 @@ const categoryTranslationsAr = {
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
 
-
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
 
 export async function generateMetadata({ params }) {
   const { city, category } = params;
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const cityLabel = getCityLabel(city);
 
   return {
-    title: `استئجار ${translatedCategory} في ${city} - RENTS.ma`,
-    description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، استأجر الآن بسهولة في ${city}.`,
-    keywords: `تأجير ${translatedCategory} في ${city}, ${translatedCategory} للإيجار في ${city}, أفضل تأجير ${translatedCategory} في ${city}, تأجير ${translatedCategory} من مزودين موثوقين في ${city}`,
+    title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
+    description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، استأجر الآن بسهولة في ${cityLabel}.`,
+    keywords: `تأجير ${translatedCategory} في ${cityLabel}, ${translatedCategory} للإيجار في ${cityLabel}, أفضل تأجير ${translatedCategory} في ${cityLabel}, تأجير ${translatedCategory} من مزودين موثوقين في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}`,
-      title: `استئجار ${translatedCategory} في ${city} - RENTS.ma`,
-      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
+      title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
+      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
       images: [
         {
           url: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `استئجار ${translatedCategory} في ${city} - RENTS.ma`,
+          alt: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `استئجار ${translatedCategory} في ${city} - RENTS.ma`,
-      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، استأجر الآن بسهولة.`,
+      title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
+      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، استأجر الآن بسهولة.`,
       image: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
     },
     alternates: {
@@ -109,6 +169,7 @@ export async function generateMetadata({ params }) {
 const HomeCategoryPage = ({ params }) => {
   const { city, category } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const cityLabel = getCityLabel(city);
 
   return (
     <MainLayout headerOnDark headerColor="white">
@@ -120,9 +181,9 @@ const HomeCategoryPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `تأجير ${translatedCategory} في ${city} | RENTS.ma`,
+            name: `تأجير ${translatedCategory} في ${cityLabel} | RENTS.ma`,
             url: `https://rents.ma/ar/${city}/${category}`,
-            description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${city} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
+            description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
 
           }),
         }}
