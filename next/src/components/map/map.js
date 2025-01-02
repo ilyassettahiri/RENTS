@@ -43,7 +43,7 @@ export default function Map({ offices, sx, ...other }) {
 
     // Construct full address from offices attributes
     const fullAddress = `${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.zip}, ${offices.attributes.country}`;
-    console.log('Full Address:', fullAddress);
+
 
     getLatLng(fullAddress);
   }, [offices]);
@@ -57,7 +57,7 @@ export default function Map({ offices, sx, ...other }) {
   );
 
   return (
-    <Box sx={{ height: 600, overflow: 'hidden', ...sx }} {...other}>
+    <Box sx={{ height: 500, overflow: 'hidden', ...sx }} {...other}>
       <LoadScript googleMapsApiKey={GOOGLE_MAP_API}>
         <GoogleMap
           mapContainerStyle={{ height: '100%', width: '100%' }}

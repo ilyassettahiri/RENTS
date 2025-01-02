@@ -327,14 +327,14 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                         sx={{ typography: 'body2', color: 'text.secondary' }}
                       >
 
-                          <Link  variant="body2" sx={{ color: 'text.secondary' }}>
+
 
                             <Box sx={{ typography: 'body2' }}>
                             {t('Joined')}: {year}
 
                             </Box>
 
-                          </Link>
+
 
 
                       </Stack>

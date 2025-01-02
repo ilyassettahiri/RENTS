@@ -102,7 +102,7 @@ export default function ListingView({ params, listingData }) {
           }}
         >
 
-          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 1, md: 0 } }}>
+          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 1, md: 1 } }}>
 
 
 
@@ -111,7 +111,8 @@ export default function ListingView({ params, listingData }) {
                       md={5}
                       lg={4}
                       sx={{
-                        display: { xs: 'none', md: 'block' }, // Hide on extra-small screens, show on medium screens and up
+                        display: { xs: 'none', md: 'block' },
+                        mt: 1,
                       }}
                     >
 
