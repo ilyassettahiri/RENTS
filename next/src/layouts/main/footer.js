@@ -211,7 +211,7 @@ export default function Footer() {
           sx={{ py: 3, textAlign: 'center' }}
         >
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            © 2024 RENTS . {t('allRightsReserved')}
+            © 2025 RENTS . {t('allRightsReserved')}
           </Typography>
 
 

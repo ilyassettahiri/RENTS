@@ -25,18 +25,13 @@ export function responsiveFontSizes({ sm, md, lg }) {
 }
 
 export const primaryFont = Public_Sans({
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: ['500','700','900'],
   subsets: ['latin'],
   display: 'swap',
   fallback: ['Helvetica', 'Arial', 'sans-serif'],
 });
 
-export const secondaryFont = Barlow({
-  weight: ['400', '500', '600', '700', '800', '900'],
-  subsets: ['latin'],
-  display: 'swap',
-  fallback: ['Helvetica', 'Arial', 'sans-serif'],
-});
+
 
 // ----------------------------------------------------------------------
 
@@ -45,7 +40,7 @@ export const secondaryFont = Barlow({
 
 export const typography = {
   fontFamily: primaryFont.style.fontFamily,
-  fontSecondaryFamily: secondaryFont.style.fontFamily,
+  fontSecondaryFamily: primaryFont.style.fontFamily,
   fontWeightRegular: 400,
   fontWeightMedium: 500,
   fontWeightSemiBold: 600,
@@ -54,42 +49,42 @@ export const typography = {
     fontWeight: 700,
     lineHeight: 1.5,
     fontSize: pxToRem(22),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26 }),
   },
   h2: {
     fontWeight: 700,
     lineHeight: 1.5,
     fontSize: pxToRem(22),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26}),
   },
   h3: {
     fontWeight: 700,
     lineHeight: 1.5,
     fontSize: pxToRem(22),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26 }),
   },
   h4: {
     fontWeight: 700,
     lineHeight: 1.5,
     fontSize: pxToRem(22),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26 }),
   },
   h5: {
     fontWeight: 600,
     lineHeight: 1.5,
     fontSize: pxToRem(18),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 19, md: 20, lg: 20 }),
   },
   h6: {
     fontWeight: 600,
     lineHeight: 28 / 18,
     fontSize: pxToRem(17),
-    fontFamily: secondaryFont.style.fontFamily,
+    fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 18, md: 18, lg: 18 }),
   },
   subtitle1: {
