@@ -172,6 +172,16 @@ const HomeTypePage = ({ params }) => {
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);
 
+  const seoTitle = `اعثر على ${translatedCategory} للإيجار في ${cityLabel} - اكتشف مجموعة واسعة من خيارات الإيجار المتميزة على RENTS.ma`;
+
+  const seoDescription = `هل تبحث عن أفضل ${translatedCategory} للإيجار في ${cityLabel}؟
+  اكتشف مجموعة واسعة من خيارات تأجير ${translatedCategory} على RENTS.ma، المنصة الرائدة للإيجارات في المغرب.
+  سواء كنت بحاجة إلى إيجار قصير الأجل أو طويل الأجل، يربطك RENTS.ma بمقدمي خدمات موثوقين يقدمون عروضًا مميزة
+  في ${cityLabel}. قارن الأسعار، تحقق من التوافر، واستفد من العروض الحصرية من الملاك والوكالات المعتمدة.
+  تواصل مع مقدمي الخدمات مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز الإيجار بثقة.`;
+
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالنوع */}
@@ -190,7 +200,7 @@ const HomeTypePage = ({ params }) => {
         }}
       />
       {/* عرض محتوى خاص بالنوع */}
-      <HomeViewType params={params} />
+      <HomeViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

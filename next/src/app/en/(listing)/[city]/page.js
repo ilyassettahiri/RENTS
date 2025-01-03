@@ -135,6 +135,16 @@ export async function generateMetadata({ params }) {
 const HomeCityPage = ({ params }) => {
   const { city } = params;
 
+  const seoTitle = `Explore the Best Rentals in ${city} - Cars, Tools, Electronics & More | RENTS.ma`;
+
+  const seoDescription = `Looking for reliable rental options in ${city}?
+  Discover a wide range of premium rentals including cars, tools, electronics, and more on RENTS.ma.
+  Compare listings, check availability, and connect with trusted providers in ${city} for both short-term
+  and long-term rentals. Whether you need vehicles for travel, equipment for events, or professional tools,
+  RENTS.ma is your go-to marketplace for secure and quality rentals. Book directly or contact providers via phone
+  or secure chat for hassle-free transactions.`;
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -158,7 +168,7 @@ const HomeCityPage = ({ params }) => {
         }}
       />
       {/* Render City-Specific Content */}
-      <HomeViewCity params={params} />
+      <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

@@ -10,6 +10,8 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
+
+
   return {
     title: `Engagez des Services Professionnels ${type} à ${city} - Prestations Fiables sur RENTS.ma`,
     description: `Besoin de services ${type} fiables à ${city} ? RENTS.ma vous met en relation avec des professionnels de confiance prêts à répondre à vos besoins.`,
@@ -51,6 +53,15 @@ export async function generateMetadata({ params }) {
 const ServicesPageType = ({ params }) => {
   const { city, type } = params;
 
+  const seoTitle = `Engagez des services professionnels de ${type} à ${city} - Experts de confiance sur RENTS.ma`;
+
+  const seoDescription = `Vous recherchez des services de ${type} fiables à ${city} ?
+  RENTS.ma vous connecte avec des professionnels de confiance spécialisés dans ${type} pour répondre à vos besoins.
+  Que vous ayez besoin de services de maintenance, de planification d'événements, d'assistance technique ou d'autres services spécialisés,
+  trouvez les meilleurs prestataires à ${city}. Explorez des experts vérifiés, comparez les services et réservez facilement via RENTS.ma.
+  Contactez directement les prestataires par téléphone ou utilisez la fonction de chat sécurisé pour une réservation sans tracas.`;
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -69,7 +80,7 @@ const ServicesPageType = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
-      <ServicesListViewType params={params} />
+      <ServicesListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

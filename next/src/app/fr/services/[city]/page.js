@@ -10,6 +10,10 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city } = params;
 
+  const seoTitle= `Find `;
+
+  const seoDescription = `Looking `;
+
   return {
     title: `Trouvez des Services Professionnels à ${city} - Prestataires de Confiance sur RENTS.ma`,
     description: `Découvrez des professionnels qualifiés à ${city} sur RENTS.ma. Connectez-vous avec des prestataires fiables offrant une large gamme de services pour répondre à vos besoins. Explorez les meilleures options à ${city} dès aujourd’hui !`,
@@ -51,6 +55,16 @@ export async function generateMetadata({ params }) {
 const ServicesPageCity = ({ params }) => {
   const { city } = params;
 
+  const seoTitle = `Trouvez des services professionnels à ${city} - Prestataires de confiance sur RENTS.ma`;
+
+  const seoDescription = `Vous recherchez des services professionnels fiables à ${city} ?
+  Découvrez une large sélection de prestataires qualifiés sur RENTS.ma, la principale plateforme
+  de services de confiance au Maroc. Que vous ayez besoin de services de maintenance,
+  de réparation automobile, de traiteur ou d'autres services spécialisés, RENTS.ma vous connecte
+  avec les meilleurs prestataires à ${city}. Comparez les options, découvrez des experts vérifiés
+  et contactez-les directement par téléphone ou via le chat sécurisé pour une réservation facile et rapide.`;
+
+
   return (
     <MainLayout >
       {/* Page-Specific Structured Data */}
@@ -91,7 +105,7 @@ const ServicesPageCity = ({ params }) => {
         }}
       />
       {/* Render Services-Specific Content */}
-      <ServicesListViewCity params={params} />
+      <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

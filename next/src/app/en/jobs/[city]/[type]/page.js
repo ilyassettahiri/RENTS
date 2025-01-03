@@ -46,6 +46,17 @@ export async function generateMetadata({ params }) {
 const JobsPageType = ({ params }) => {
   const { city, type } = params;
 
+
+  const seoTitle = `Find the Best ${type} Jobs in ${city} - Advance Your Career with RENTS.ma`;
+
+  const seoDescription = `Looking for top ${type} job opportunities in ${city}?
+  Explore the latest career openings tailored to your skills on RENTS.ma, the leading job marketplace in Morocco.
+  Connect with reputable employers and discover full-time, part-time, and freelance ${type} positions in ${city}.
+  Whether you're seeking career advancement or a fresh start, RENTS.ma provides a seamless platform to find trusted job listings.
+  Apply directly or contact employers via secure chat for more details.`;
+
+
+
   return (
     <>
       {/* Page-Specific Structured Data */}
@@ -64,7 +75,7 @@ const JobsPageType = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Jobs Content */}
-      <JobsListViewType params={params} />
+      <JobsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

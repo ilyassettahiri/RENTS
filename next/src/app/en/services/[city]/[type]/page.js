@@ -10,6 +10,8 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
+
+
   return {
     title: `Hire Professional ${type} in ${city} - Trusted Services on RENTS.ma`,
     description: `Need reliable ${type} services in ${city}? RENTS.ma connects you with trusted professionals ready to meet your needs.`,
@@ -50,6 +52,16 @@ export async function generateMetadata({ params }) {
 const ServicesPageType = ({ params }) => {
   const { city, type } = params;
 
+
+  const seoTitle = `Hire Professional ${type} Services in ${city} - Trusted Experts on RENTS.ma`;
+
+  const seoDescription = `Looking for reliable ${type} services in ${city}?
+  RENTS.ma connects you with trusted professionals specializing in ${type} to meet your needs.
+  Whether you require home maintenance, event planning, technical support, or specialized professional services,
+  you can find top-rated providers in ${city}. Explore verified experts, compare services, and book easily through RENTS.ma.
+  Contact providers directly via phone or use the secure chat feature for a smooth booking experience.`;
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -68,7 +80,7 @@ const ServicesPageType = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
-      <ServicesListViewType params={params} />
+      <ServicesListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

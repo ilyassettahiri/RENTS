@@ -136,6 +136,19 @@ export async function generateMetadata({ params }) {
 const HomeCityPage = ({ params }) => {
   const { city } = params;
 
+
+  const seoTitle = `Explorez les meilleures locations à ${city} - Voitures, Outils, Électronique & Plus | RENTS.ma`;
+
+  const seoDescription = `Vous cherchez des options de location fiables à ${city} ?
+  Découvrez une large sélection de locations premium, notamment des voitures, outils,
+  électroniques et bien plus sur RENTS.ma. Comparez les annonces, vérifiez la disponibilité
+  et connectez-vous avec des prestataires de confiance à ${city} pour des locations à court et long terme.
+  Que vous ayez besoin de véhicules pour voyager, d'équipements pour des événements ou d'outils professionnels,
+  RENTS.ma est votre plateforme idéale pour des locations sécurisées et de qualité. Réservez directement ou contactez
+  les prestataires par téléphone ou via le chat sécurisé.`;
+
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -159,7 +172,7 @@ const HomeCityPage = ({ params }) => {
         }}
       />
       {/* Render City-Specific Content */}
-      <HomeViewCity params={params} />
+      <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

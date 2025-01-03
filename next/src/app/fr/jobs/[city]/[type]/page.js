@@ -47,6 +47,16 @@ export async function generateMetadata({ params }) {
 const JobsPageType = ({ params }) => {
   const { city, type } = params;
 
+  const seoTitle = `Trouvez les meilleures offres d'emploi de ${type} à ${city} - Avancez dans votre carrière avec RENTS.ma`;
+
+  const seoDescription = `Vous cherchez des opportunités d'emploi en tant que ${type} à ${city} ?
+  Explorez les dernières offres d'emploi adaptées à vos compétences sur RENTS.ma, la principale plateforme de recrutement au Maroc.
+  Connectez-vous avec des employeurs de confiance et découvrez des postes ${type} à temps plein, partiel et freelance à ${city}.
+  Que vous souhaitiez évoluer dans votre carrière ou démarrer un nouveau défi, RENTS.ma vous offre un accès direct aux meilleures annonces.
+  Postulez directement ou contactez les recruteurs via le chat sécurisé pour plus d'informations.`;
+
+
+
   return (
     <>
       {/* Page-Specific Structured Data */}
@@ -65,7 +75,7 @@ const JobsPageType = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Jobs Content */}
-      <JobsListViewType params={params} />
+      <JobsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

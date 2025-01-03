@@ -122,7 +122,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function JobsListViewCity({ params }) {
+export default function JobsListViewCity({ params, seoTitle , seoDescription }) {
 
 
 
@@ -295,14 +295,9 @@ export default function JobsListViewCity({ params }) {
     >
 
 
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-                Find Your Next Job Opportunity in Morocco
-                Explore a wide range of job openings across industries and locations. Discover full-time, part-time, and freelance opportunities on RENTS.ma and take the next step in your career.
+            <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+            <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
-
-
-
-              </Typography>
 
 
 
@@ -386,6 +381,10 @@ JobsListViewCity.propTypes = {
     city: PropTypes.string.isRequired,
 
   }).isRequired,
+
+    seoTitle: PropTypes.string.isRequired,
+
+    seoDescription: PropTypes.string.isRequired,
 };
 
 

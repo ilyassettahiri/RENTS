@@ -112,6 +112,15 @@ const ServicesPageCity = ({ params }) => {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
+  const seoTitle = `استأجر خدمات احترافية في ${cityLabel} - مزودو خدمات موثوقون على RENTS.ma`;
+
+  const seoDescription = `هل تبحث عن خدمات احترافية موثوقة في ${cityLabel}؟
+  اكتشف مجموعة واسعة من مقدمي الخدمات المهرة على RENTS.ma، المنصة الرائدة للإيجارات والخدمات الموثوقة في المغرب.
+  سواء كنت بحاجة إلى خدمات صيانة منزلية، إصلاح سيارات، أو خدمات تموين، يربطك RENTS.ma بأفضل مزودي الخدمات في ${cityLabel}.
+  استكشف خيارات متنوعة، قارن الأسعار، وتواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو ميزة الدردشة الآمنة لتجربة حجز خالية من المتاعب.`;
+
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -152,7 +161,7 @@ const ServicesPageCity = ({ params }) => {
         }}
       />
       {/* Render Services-Specific Content */}
-      <ServicesListViewCity params={params} />
+      <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

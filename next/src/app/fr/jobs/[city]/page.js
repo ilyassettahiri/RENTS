@@ -47,6 +47,16 @@ export async function generateMetadata({ params }) {
 const JobsPageCity = ({ params }) => {
   const { city } = params;
 
+  const seoTitle = `Découvrez les offres d'emploi à ${city} - Trouvez votre prochaine carrière sur RENTS.ma`;
+
+  const seoDescription = `Vous recherchez les meilleures opportunités d'emploi à ${city} ?
+  Explorez un large éventail d'options d'emploi sur RENTS.ma, y compris des postes à temps plein, à temps partiel et des missions freelance.
+  Trouvez des opportunités de carrière dans la technologie, l'hôtellerie, l'éducation et bien d'autres secteurs.
+  Connectez-vous avec des employeurs de confiance et des recruteurs renommés. Recherchez, comparez les offres et postulez directement sur RENTS.ma
+  pour une expérience de recherche d'emploi sécurisée et efficace.`;
+
+
+
   return (
     <>
       {/* Page-Specific Structured Data */}
@@ -65,7 +75,7 @@ const JobsPageCity = ({ params }) => {
         }}
       />
       {/* Render City-Specific Jobs Content */}
-      <JobsListViewCity params={params} />
+      <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

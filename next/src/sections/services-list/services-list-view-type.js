@@ -121,7 +121,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function ServicesListViewType({ params }) {
+export default function ServicesListViewType({ params, seoTitle , seoDescription }) {
 
 
 
@@ -290,13 +290,9 @@ export default function ServicesListViewType({ params }) {
 
 
 
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-                  Discover Trusted Services Across Morocco
-                  From cleaning and maintenance to event planning and personal care, find reliable services near you on RENTS.ma. Explore, compare, and connect with professionals for all your needs.
+            <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+            <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
-
-
-              </Typography>
 
 
 
@@ -382,6 +378,10 @@ ServicesListViewType.propTypes = {
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
   }).isRequired,
+
+    seoTitle: PropTypes.string.isRequired,
+
+    seoDescription: PropTypes.string.isRequired,
 };
 
 

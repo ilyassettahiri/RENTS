@@ -10,6 +10,8 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city } = params;
 
+
+
   return {
     title: `Hire Professional Services in ${city} - Trusted Providers on RENTS.ma`,
     description: `Find skilled professionals for hire in ${city} on RENTS.ma. Connect with trustworthy providers offering a wide range of services to meet your needs. Explore the best options in ${city} today!`,
@@ -51,6 +53,14 @@ export async function generateMetadata({ params }) {
 const ServicesPageCity = ({ params }) => {
   const { city } = params;
 
+  const seoTitle = `Hire Professional Services in ${city} - Trusted Providers on RENTS.ma`;
+
+  const seoDescription = `Looking for reliable professional services in ${city}?
+  Explore a wide range of skilled service providers on RENTS.ma, Morocco's leading platform for trusted service rentals.
+  Whether you need home maintenance, car repairs, catering, or specialized professional services, RENTS.ma connects you
+  with the best providers in ${city}. Discover verified experts, compare options, and contact service providers directly
+  via phone or secure chat for a hassle-free booking experience.`;
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -91,7 +101,7 @@ const ServicesPageCity = ({ params }) => {
         }}
       />
       {/* Render Services-Specific Content */}
-      <ServicesListViewCity params={params} />
+      <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

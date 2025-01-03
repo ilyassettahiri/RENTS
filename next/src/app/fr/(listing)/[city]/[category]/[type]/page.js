@@ -111,6 +111,17 @@ const HomeTypePage = ({ params }) => {
   const { city, category, type } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
 
+  const seoTitle = `Trouvez ${translatedCategory} à louer à ${city} - Découvrez une large sélection d'options de location premium sur RENTS.ma`;
+
+  const seoDescription = `Vous cherchez à louer le meilleur ${translatedCategory} à ${city} ?
+  Découvrez une large sélection d'options de location premium de ${translatedCategory} sur RENTS.ma,
+  la principale plateforme de location au Maroc. Que vous ayez besoin d'une location à court ou à long terme,
+  RENTS.ma vous connecte avec des prestataires de confiance offrant des annonces de qualité à ${city}.
+  Comparez les prix, vérifiez la disponibilité et profitez d'offres exclusives de propriétaires et d'agences vérifiés.
+  Contactez les prestataires directement par téléphone ou utilisez la fonctionnalité de chat sécurisé
+  pour réserver votre location en toute confiance.`;
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -129,7 +140,7 @@ const HomeTypePage = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
-      <HomeViewType params={params} />
+      <HomeViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

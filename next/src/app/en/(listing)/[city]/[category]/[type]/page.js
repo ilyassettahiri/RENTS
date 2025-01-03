@@ -51,6 +51,15 @@ export async function generateMetadata({ params }) {
 const HomeTypePage = ({ params }) => {
   const { city, category, type } = params;
 
+  const seoTitle= `Find ${category} for Rent in ${city} - Explore a wide selection of premium ${category} rental options on RENTS.m`;
+
+  const seoDescription = `Looking to find the best ${category} for rent in ${city}?
+  Explore a wide selection of premium ${category} rental options on RENTS.ma, the leading platform for rentals in Morocco.
+  Whether you need short-term or long-term rentals, RENTS.ma connects you with trusted providers offering quality listings
+  in ${city}. Compare prices, check availability, and discover exclusive offers from verified owners and agencies.
+  Contact providers directly via phone or use the secure chat feature to book your rental with confidence.`;
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -69,7 +78,7 @@ const HomeTypePage = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
-      <HomeViewType params={params} />
+      <HomeViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

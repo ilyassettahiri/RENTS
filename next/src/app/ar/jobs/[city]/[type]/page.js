@@ -107,6 +107,15 @@ const JobsPageType = ({ params }) => {
   const { city, type } = params;
   const cityLabel = getCityLabel(city);
 
+  const seoTitle = `اكتشف أفضل وظائف ${type} في ${cityLabel} - طور مسيرتك المهنية مع RENTS.ma`;
+
+  const seoDescription = `تبحث عن وظائف ${type} في ${cityLabel}؟
+  تصفح أحدث الفرص المهنية المصممة لمهاراتك على RENTS.ma، المنصة الرائدة للتوظيف في المغرب.
+  تواصل مع أصحاب العمل الموثوقين واكتشف وظائف ${cityLabel} بدوام كامل، جزئي، وفرص العمل الحر في ${cityLabel}.
+  سواء كنت تبحث عن تطوير مهني أو بداية جديدة، يوفر لك RENTS.ma وصولاً مباشرًا لأحدث الإعلانات الوظيفية.
+  قدم طلبك مباشرة أو تواصل مع أصحاب العمل عبر ميزة الدردشة الآمنة لمزيد من التفاصيل.`;
+
+
   return (
     <>
       {/* بيانات منظمة خاصة بالوظائف */}
@@ -125,7 +134,7 @@ const JobsPageType = ({ params }) => {
         }}
       />
       {/* عرض محتوى الوظائف حسب النوع */}
-      <JobsListViewType params={params} />
+      <JobsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

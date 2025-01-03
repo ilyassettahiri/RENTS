@@ -198,6 +198,16 @@ const HomeCityPage = ({ params }) => {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
+
+  const seoTitle = `استكشف أفضل الإيجارات في ${cityLabel} - سيارات، أدوات، إلكترونيات والمزيد | RENTS.ma`;
+
+  const seoDescription = `تبحث عن خيارات تأجير موثوقة في ${cityLabel}؟
+  اكتشف مجموعة واسعة من خيارات التأجير المتميزة مثل السيارات، الأدوات، والإلكترونيات على RENTS.ma.
+  قارن بين الإعلانات، تحقق من التوفر، وتواصل مع مزودي الخدمات الموثوقين في ${cityLabel} لتأجير قصير أو طويل الأجل.
+  سواء كنت بحاجة إلى مركبات للسفر، معدات للفعاليات، أو أدوات مهنية، فإن RENTS.ma هو سوقك الأمثل للإيجارات
+  الآمنة وعالية الجودة. احجز مباشرة أو اتصل بالمزودين عبر الهاتف أو من خلال الدردشة الآمنة لإتمام معاملتك بكل سهولة.`;
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالمدينة */}
@@ -220,7 +230,7 @@ const HomeCityPage = ({ params }) => {
         }}
       />
       {/* عرض المحتوى الخاص بالمدينة */}
-      <HomeViewCity params={params} />
+      <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };

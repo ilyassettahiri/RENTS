@@ -108,6 +108,16 @@ const JobsPageCity = ({ params }) => {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
+
+  const seoTitle = `استكشف فرص العمل في ${cityLabel} - ابحث عن وظيفتك التالية على RENTS.ma`;
+
+  const seoDescription = `تبحث عن أفضل فرص العمل في ${cityLabel}؟
+  اكتشف مجموعة متنوعة من فرص العمل على RENTS.ma، بما في ذلك الوظائف بدوام كامل، ودوام جزئي، وأعمال حرة في مختلف القطاعات.
+  استكشف فرص العمل في مجالات مثل التكنولوجيا، الضيافة، التعليم، والمزيد.
+  تواصل مع أفضل أصحاب العمل والموظفين الموثوقين.
+  ابحث عن الوظائف، قارن العروض، وتقدم مباشرة من خلال RENTS.ma لتجربة بحث آمنة وسهلة.`;
+
+
   return (
     <>
       {/* بيانات منظمة خاصة بالوظائف */}
@@ -126,7 +136,7 @@ const JobsPageCity = ({ params }) => {
         }}
       />
       {/* عرض محتوى الوظائف في المدينة */}
-      <JobsListViewCity params={params} />
+      <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
 import PropTypes from 'prop-types';
+import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useSetState } from 'src/hooks/use-set-state';
@@ -138,7 +139,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function HomeViewCity({ params }) {
+export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 
@@ -337,6 +338,8 @@ export default function HomeViewCity({ params }) {
 
             <HomeHero tours={categories} categoryy="apartments"/>
 
+            <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+            <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 
@@ -485,6 +488,10 @@ HomeViewCity.propTypes = {
     city: PropTypes.string.isRequired,
 
   }).isRequired,
+
+    seoTitle: PropTypes.string.isRequired,
+
+    seoDescription: PropTypes.string.isRequired,
 };
 
 

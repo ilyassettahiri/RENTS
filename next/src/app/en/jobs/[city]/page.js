@@ -47,6 +47,14 @@ export async function generateMetadata({ params }) {
 const JobsPageCity = ({ params }) => {
   const { city } = params;
 
+  const seoTitle = `Explore Job Opportunities in ${city} - Find Your Next Career on RENTS.ma`;
+
+  const seoDescription = `Looking for the best job opportunities in ${city}?
+  Discover a wide range of employment options on RENTS.ma, including full-time, part-time, and freelance positions across various industries.
+  Explore career opportunities in technology, hospitality, education, and more while connecting with top employers and trusted recruiters.
+  Easily search job listings, compare positions, and apply directly through RENTS.ma for a secure and seamless job search experience.`;
+
+
   return (
     <>
       {/* Page-Specific Structured Data */}
@@ -65,7 +73,7 @@ const JobsPageCity = ({ params }) => {
         }}
       />
       {/* Render City-Specific Jobs Content */}
-      <JobsListViewCity params={params} />
+      <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>
   );
 };

@@ -113,6 +113,17 @@ const ServicesPageType = ({ params }) => {
   const { city, type } = params;
   const cityLabel = getCityLabel(city);
 
+
+  const seoTitle = `استأجر خدمات ${type} الاحترافية في ${cityLabel} - خبراء موثوقون على RENTS.ma`;
+
+  const seoDescription = `تبحث عن خدمات ${type} موثوقة في ${cityLabel}؟
+  يقدم لك RENTS.ma قائمة بأفضل المهنيين المتخصصين في ${type} لتلبية احتياجاتك.
+  سواء كنت بحاجة إلى خدمات صيانة منزلية، تخطيط فعاليات، دعم فني أو خدمات مهنية متخصصة،
+  ستجد مقدمي خدمات موثوقين في ${cityLabel}. اكتشف الخبراء المعتمدين، قارن الخدمات، واحجز بسهولة عبر RENTS.ma.
+  تواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز سلس وآمن.`;
+
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -131,7 +142,7 @@ const ServicesPageType = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
-      <ServicesListViewType params={params} />
+      <ServicesListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );
 };
