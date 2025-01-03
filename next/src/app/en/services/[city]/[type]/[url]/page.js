@@ -125,6 +125,13 @@ export default async function ServicePage({ params }) {
     });
 
     const serviceData = response.data;
+    const listingTitle = serviceData?.data?.attributes?.title;
+    const seoDescription = `Looking to hire the best ${type} services in ${city}?
+    Explore professional and trusted service listings like "${listingTitle}" exclusively on RENTS.ma,
+    the leading platform for reliable services in Morocco. Find top-rated professionals offering ${type} services,
+    compare options, and choose the most suitable provider for your needs. Whether you're seeking personal assistance,
+    home improvement services, or professional expertise, RENTS.ma connects you with verified service providers in ${city}.
+    Contact the service provider directly via phone or use the secure chat feature for inquiries and bookings.`;
 
 
     return (
@@ -152,7 +159,7 @@ export default async function ServicePage({ params }) {
             }),
           }}
         />
-        <ServicePageView params={enhancedParams} serviceData={serviceData} />
+        <ServicePageView params={enhancedParams} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );
 

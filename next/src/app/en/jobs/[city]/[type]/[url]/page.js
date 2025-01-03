@@ -114,6 +114,16 @@ export default async function JobPage({ params }) {
 
     const jobData = response.data;
 
+    const listingTitle = jobData?.data?.attributes?.title;
+
+    const seoDescription = `Looking for the best job opportunities in ${city}?
+    Explore top ${type} job listings like "${listingTitle}" exclusively on RENTS.ma,
+    the leading platform for reliable job postings in Morocco. Discover exciting career
+    options, compare salaries, and apply directly to trusted employers. Whether you're
+    seeking full-time positions, part-time roles, or freelance gigs, RENTS.ma connects you
+    with verified companies hiring in ${city}. Contact the employer directly or use the secure
+    chat feature for more details and to apply with ease.`;
+
     return (
       <>
         {/* Page-Specific Structured Data */}
@@ -146,7 +156,7 @@ export default async function JobPage({ params }) {
             }),
           }}
         />
-        <JobPageView params={params} jobData={jobData} />
+        <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
       </>
     );
 

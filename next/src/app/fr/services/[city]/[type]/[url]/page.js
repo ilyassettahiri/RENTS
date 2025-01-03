@@ -117,6 +117,14 @@ export default async function ServicePage({ params }) {
     });
 
     const serviceData = response.data;
+    const listingTitle = serviceData?.data?.attributes?.title;
+    const seoDescription = `Vous cherchez à engager les meilleurs services de ${type} à ${city} ?
+    Découvrez des services professionnels et de confiance comme "${listingTitle}" uniquement sur RENTS.ma,
+    la principale plateforme de services fiables au Maroc. Trouvez des prestataires qualifiés offrant des services de ${type},
+    comparez les options et choisissez celui qui convient le mieux à vos besoins. Que vous recherchiez une assistance personnelle,
+    des services d'amélioration de la maison ou une expertise professionnelle, RENTS.ma vous met en relation avec des prestataires
+    de services vérifiés à ${city}. Contactez directement le prestataire par téléphone ou utilisez la fonction de chat sécurisé pour
+    toute question et réservation.`;
 
 
     return (
@@ -144,7 +152,7 @@ export default async function ServicePage({ params }) {
             }),
           }}
         />
-        <ServicePageView params={params} serviceData={serviceData} />
+        <ServicePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );
 

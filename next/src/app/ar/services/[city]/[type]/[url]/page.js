@@ -126,7 +126,7 @@ export async function generateMetadata({ params }) {
       url: `https://rents.ma/ar/services/${city}/${type}/${url}`,
 
       title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
-      description: `${type} في ${cicityLabelty}, ${listingDescription}`,
+      description: `${type} في ${cityLabel}, ${listingDescription}`,
 
       images: [
         {
@@ -174,6 +174,13 @@ export default async function ServicePage({ params }) {
     });
 
     const serviceData = response.data;
+    const listingTitle = serviceData?.data?.attributes?.title;
+    const seoDescription = `هل تبحث عن أفضل خدمات ${type} في ${cityLabel}؟
+    اكتشف أفضل مقدمي الخدمات المحترفين مثل "${listingTitle}" حصريًا على RENTS.ma،
+    المنصة الرائدة للخدمات الموثوقة في المغرب. ابحث عن مقدمي خدمات ${type} المميزين،
+    قارن الخيارات، واختر الأنسب لاحتياجاتك. سواء كنت تبحث عن خدمات شخصية، تحسين المنزل،
+    أو خبرة مهنية، فإن RENTS.ma يوصلك مع مقدمي الخدمات الموثوقين في ${cityLabel}.
+    تواصل مع مقدم الخدمة مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة للاستفسار والحجز بسهولة.`;
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -200,7 +207,7 @@ export default async function ServicePage({ params }) {
             }),
           }}
         />
-        <ServicePageView params={params} serviceData={serviceData} />
+        <ServicePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );
 

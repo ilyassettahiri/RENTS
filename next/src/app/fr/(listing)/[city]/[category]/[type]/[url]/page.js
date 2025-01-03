@@ -176,6 +176,16 @@ export default async function ListingPage({ params }) {
 
     const listingData = response.data;
 
+    const listingTitle = listingData?.data?.attributes?.title;
+
+    const seoDescription =`Vous recherchez le ${translatedCategory} parfait à louer à ${city} ?
+    Découvrez des options premium comme "${listingTitle}" disponibles exclusivement sur RENTS.ma,
+    la meilleure plateforme pour louer un ${translatedCategory} à ${city}. Que vous recherchiez la qualité,
+    l'accessibilité ou la fiabilité, RENTS.ma propose une large gamme d'annonces de confiance pour la location de ${translatedCategory}.
+    Comparez les prix, explorez des offres uniques et trouvez la location idéale pour répondre à vos besoins.
+    Contactez directement le vendeur par téléphone pour une assistance immédiate ou utilisez la fonction de chat sécurisé
+    pour vous renseigner sur la disponibilité et réserver votre location en toute simplicité.`;
+
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -205,7 +215,7 @@ export default async function ListingPage({ params }) {
           }}
         />
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData} />
+        <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
       </MainLayout>
     );
 

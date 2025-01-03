@@ -110,7 +110,7 @@ export default function RootLayout({ children }) {
         />
 
 
-        <Script
+        {/* <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-ZYRNGEDF1C"
         />
@@ -125,7 +125,7 @@ export default function RootLayout({ children }) {
         </Script>
 
 
-        <ClientAnalytics />
+        <ClientAnalytics /> */}
 
         <AuthContextProvider initialAuthState={initialAuthState}>
 

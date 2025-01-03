@@ -171,6 +171,16 @@ export default async function JobPage({ params }) {
 
     const jobData = response.data;
 
+    const listingTitle = jobData?.data?.attributes?.title;
+
+    const seoDescription = `هل تبحث عن أفضل فرص العمل في ${cityLabel}؟
+    تصفح أفضل وظائف ${type} مثل "${listingTitle}" حصريًا على RENTS.ma،
+    المنصة الرائدة لنشر الوظائف الموثوقة في المغرب. اكتشف خيارات مهنية مثيرة،
+    قارن الرواتب، وتقدم مباشرة إلى أصحاب العمل الموثوقين. سواء كنت تبحث عن وظيفة بدوام كامل،
+    جزئي، أو عمل حر، يربطك RENTS.ma بشركات موثوقة في ${cityLabel}.
+    تواصل مع صاحب العمل مباشرة أو استخدم ميزة الدردشة الآمنة لمزيد من التفاصيل والتقديم بسهولة.`;
+
+
     return (
       <>
         {/* Page-Specific Structured Data */}
@@ -203,7 +213,7 @@ export default async function JobPage({ params }) {
             }),
           }}
         />
-        <JobPageView params={params} jobData={jobData} />
+        <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
       </>
     );
 

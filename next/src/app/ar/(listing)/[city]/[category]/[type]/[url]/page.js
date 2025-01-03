@@ -236,6 +236,17 @@ export default async function ListingPage({ params }) {
 
     const listingData = response.data;
 
+
+    const listingTitle = listingData?.data?.attributes?.title;
+
+    const seoDescription =`هل تبحث عن ${translatedCategory} المثالي للإيجار في ${cityLabel}؟
+    اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على RENTS.ma،
+    أفضل منصة لاستئجار ${translatedCategory} في ${cityLabel}. سواء كنت تبحث عن الجودة أو الأسعار المناسبة أو الموثوقية،
+    يوفر RENTS.ma مجموعة واسعة من الإعلانات الموثوقة لاستئجار ${cityLabel}.
+    قارن الأسعار، واستكشف العروض الحصرية، وابحث عن الإيجار المثالي الذي يناسب احتياجاتك.
+    تواصل مباشرة مع البائع عبر الهاتف للمساعدة الفورية أو استخدم ميزة الدردشة الآمنة
+    للاستفسار عن التوافر وحجز الإيجار بكل سهولة.`;
+
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         {/* بيانات منظمة خاصة بالقائمة */}
@@ -264,7 +275,7 @@ export default async function ListingPage({ params }) {
           }}
         />
         {/* عرض محتوى القائمة */}
-        <ListingView params={params} listingData={listingData} />
+        <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
       </MainLayout>
     );
 

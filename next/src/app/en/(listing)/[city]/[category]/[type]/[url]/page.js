@@ -106,7 +106,15 @@ export default async function ListingPage({ params }) {
     });
 
     const listingData = response.data;
+    const listingTitle = listingData?.data?.attributes?.title;
 
+    const seoDescription = `Looking for the perfect ${category} for rent in ${city}?
+    Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,
+    the best platform to rent ${category} in ${city}. Whether you're seeking quality,
+    affordability, or reliability, RENTS.ma offers a wide range of trusted listings for ${category} rentals.
+    Compare prices, explore unique deals, and find the ideal rental to match your needs.
+    Contact the seller directly via phone for immediate assistance or use the secure chat feature
+    to inquire about availability and reserve your rental with ease.`;
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -136,7 +144,7 @@ export default async function ListingPage({ params }) {
           }}
         />
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData} />
+        <ListingView params={params} listingData={listingData}  seoDescription={seoDescription}/>
       </MainLayout>
     );
 

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 import Divider from '@mui/material/Divider';
 
@@ -36,7 +37,7 @@ import ListingImage from './listing-image';
 import ListingForm from './listing-form';
 
 
-export default function ListingView({ params, listingData }) {
+export default function ListingView({ params, listingData, seoDescription }) {
 
   const { category, url } = params;
 
@@ -135,7 +136,7 @@ export default function ListingView({ params, listingData }) {
                   onFavoriteToggle={handleFavoriteToggle}
                 />
 
-
+                <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 
@@ -244,5 +245,5 @@ ListingView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   listingData: PropTypes.object,
-
+  seoDescription: PropTypes.string.isRequired,
 };

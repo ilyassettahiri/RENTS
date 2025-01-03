@@ -25,7 +25,7 @@ import ServicesDetailsHero from '../components/services/details/jobs-details-her
 
 // ----------------------------------------------------------------------
 
-export default function JobPageView({ params, jobData }) {
+export default function JobPageView({ params, jobData, seoDescription }) {
 
 
   const [favorites, setFavorites] = useState(jobData?.favorites || []);
@@ -95,6 +95,7 @@ export default function JobPageView({ params, jobData }) {
 
 
 
+                  <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
                   <Grid xs={12} md={5} lg={4}
@@ -174,4 +175,6 @@ JobPageView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   jobData: PropTypes.object, // Expect job data or null
+  seoDescription: PropTypes.string.isRequired,
+
 };
