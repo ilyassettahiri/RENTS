@@ -6,30 +6,31 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   return {
-    title: `${type} Jobs in ${city} - Opportunities on RENTS.ma`,
-    description: `Find top ${type} job openings in ${city} on RENTS.ma. Browse positions tailored to your skills and connect with reputable employers in ${city} to advance your career.`,
-    keywords: `${type} jobs in ${city}, ${city} ${type} job listings, Careers in ${type} ${city}, ${type} employment opportunities in ${city}`,
+    title: `${type} Jobs in ${displayCity} - Opportunities on RENTS.ma`,
+    description: `Find top ${type} job openings in ${displayCity} on RENTS.ma. Browse positions tailored to your skills and connect with reputable employers in ${displayCity} to advance your career.`,
+    keywords: `${type} jobs in ${displayCity}, ${displayCity} ${type} job listings, Careers in ${type} ${displayCity}, ${type} employment opportunities in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/jobs/${city}/${type}`,
-      title: `${type} Jobs in ${city} - Opportunities on RENTS.ma`,
-      description: `Explore the latest ${type} job opportunities in ${city} on RENTS.ma. Find positions tailored to your skills and connect with top employers.`,
+      title: `${type} Jobs in ${displayCity} - Opportunities on RENTS.ma`,
+      description: `Explore the latest ${type} job opportunities in ${displayCity} on RENTS.ma. Find positions tailored to your skills and connect with top employers.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${type} Jobs in ${city} - Opportunities on RENTS.ma`,
+          alt: `${type} Jobs in ${displayCity} - Opportunities on RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${type} Jobs in ${city} - Opportunities on RENTS.ma`,
-      description: `Find the best ${type} job opportunities in ${city}. Discover positions suited to your expertise and connect with trusted employers.`,
+      title: `${type} Jobs in ${displayCity} - Opportunities on RENTS.ma`,
+      description: `Find the best ${type} job opportunities in ${displayCity}. Discover positions suited to your expertise and connect with trusted employers.`,
       image: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
     },
     alternates: {
@@ -46,12 +47,13 @@ export async function generateMetadata({ params }) {
 const JobsPageType = ({ params }) => {
   const { city, type } = params;
 
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-  const seoTitle = `Find the Best ${type} Jobs in ${city} - Advance Your Career with RENTS.ma`;
+  const seoTitle = `Find the Best ${type} Jobs in ${displayCity} - Advance Your Career with RENTS.ma`;
 
-  const seoDescription = `Looking for top ${type} job opportunities in ${city}?
+  const seoDescription = `Looking for top ${type} job opportunities in ${displayCity}?
   Explore the latest career openings tailored to your skills on RENTS.ma, the leading job marketplace in Morocco.
-  Connect with reputable employers and discover full-time, part-time, and freelance ${type} positions in ${city}.
+  Connect with reputable employers and discover full-time, part-time, and freelance ${type} positions in ${displayCity}.
   Whether you're seeking career advancement or a fresh start, RENTS.ma provides a seamless platform to find trusted job listings.
   Apply directly or contact employers via secure chat for more details.`;
 
@@ -67,9 +69,9 @@ const JobsPageType = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `${type} Jobs in ${city} - RENTS.ma`,
+            name: `${type} Jobs in ${displayCity} - RENTS.ma`,
             url: `https://rents.ma/en/jobs/${city}/${type}`,
-            description: `Discover top ${type} job openings in ${city}. Find positions tailored to your skills and connect with trusted employers.`,
+            description: `Discover top ${type} job openings in ${displayCity}. Find positions tailored to your skills and connect with trusted employers.`,
 
           }),
         }}

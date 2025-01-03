@@ -13,14 +13,15 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${displayCity} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
 
   try {
@@ -47,33 +48,33 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | ${type} Job in ${city}`,
-    description: `${type} Job in ${city}, listingDescription`,
+    title: `${listingTitle} | ${type} Job in ${displayCity}`,
+    description: `${type} Job in ${displayCity}, listingDescription`,
 
 
-    keywords: `${type} job in ${city}, ${city} ${type} job opportunity, ${type} careers in ${city}, ${type} job details ${city}`,
+    keywords: `${type} job in ${displayCity}, ${displayCity} ${type} job opportunity, ${type} careers in ${displayCity}, ${type} job details ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | ${type} Job in ${city}`,
-      description: `${type} Job in ${city}, listingDescription`,
+      title: `${listingTitle} | ${type} Job in ${displayCity}`,
+      description: `${type} Job in ${displayCity}, listingDescription`,
 
       images: [
         {
           url: listingPicture, // Replace with a job-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${type} Job in ${city} - Apply on RENTS.ma`,
+          alt: `${type} Job in ${displayCity} - Apply on RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | ${type} Job in ${city}`,
-      description: `${type} Job in ${city}, listingDescription`,
+      title: `${listingTitle} | ${type} Job in ${displayCity}`,
+      description: `${type} Job in ${displayCity}, listingDescription`,
 
       image: listingPicture, // Replace with a job-specific or generic image
     },
@@ -98,6 +99,7 @@ export default async function JobPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const jobEndpoint = `${API_URL}/jobs/${params.url}`;
   const { city, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -116,12 +118,12 @@ export default async function JobPage({ params }) {
 
     const listingTitle = jobData?.data?.attributes?.title;
 
-    const seoDescription = `Looking for the best job opportunities in ${city}?
+    const seoDescription = `Looking for the best job opportunities in ${displayCity}?
     Explore top ${type} job listings like "${listingTitle}" exclusively on RENTS.ma,
     the leading platform for reliable job postings in Morocco. Discover exciting career
     options, compare salaries, and apply directly to trusted employers. Whether you're
     seeking full-time positions, part-time roles, or freelance gigs, RENTS.ma connects you
-    with verified companies hiring in ${city}. Contact the employer directly or use the secure
+    with verified companies hiring in ${displayCity}. Contact the employer directly or use the secure
     chat feature for more details and to apply with ease.`;
 
     return (
@@ -134,8 +136,8 @@ export default async function JobPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "JobPosting",
-              title: `${type} Job in ${city}`,
-              description: jobData.description || `Discover this ${type} job opportunity in ${city}.`,
+              title: `${type} Job in ${displayCity}`,
+              description: jobData.description || `Discover this ${type} job opportunity in ${displayCity}.`,
               employmentType: jobData.employmentType || 'Full-time',
               datePosted: jobData.datePosted || new Date().toISOString(),
               validThrough: jobData.validThrough || null,

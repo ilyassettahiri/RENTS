@@ -95,30 +95,31 @@ const generateListItems = (categoriess, city) =>
 
 export async function generateMetadata({ params }) {
   const { city } = params;
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Explorez les locations à ${city} - Voitures, équipements et plus | RENTS.ma`,
-    description: `Découvrez les meilleures options de location à ${city} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
-    keywords: `Locations à ${city}, Locations de voitures à ${city}, Locations d’équipements à ${city}, Outils à louer à ${city}, Électroniques à louer à ${city}`,
+    title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | RENTS.ma`,
+    description: `Découvrez les meilleures options de location à ${displayCity} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+    keywords: `Locations à ${displayCity}, Locations de voitures à ${displayCity}, Locations d’équipements à ${displayCity}, Outils à louer à ${displayCity}, Électroniques à louer à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}`,
-      title: `Explorez les locations à ${city} - Voitures, équipements et plus | RENTS.ma`,
-      description: `Découvrez les meilleures options de location à ${city} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+      title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | RENTS.ma`,
+      description: `Découvrez les meilleures options de location à ${displayCity} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Explorez les locations à ${city} - RENTS.ma`,
+          alt: `Explorez les locations à ${displayCity} - RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Explorez les locations à ${city} - Voitures, équipements et plus | RENTS.ma`,
-      description: `Découvrez les meilleures options de location à ${city} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+      title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | RENTS.ma`,
+      description: `Découvrez les meilleures options de location à ${displayCity} avec RENTS.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
       image: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
     },
     alternates: {
@@ -135,14 +136,15 @@ export async function generateMetadata({ params }) {
 
 const HomeCityPage = ({ params }) => {
   const { city } = params;
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
 
-  const seoTitle = `Explorez les meilleures locations à ${city} - Voitures, Outils, Électronique & Plus | RENTS.ma`;
+  const seoTitle = `Explorez les meilleures locations à ${displayCity} - Voitures, Outils, Électronique & Plus | RENTS.ma`;
 
-  const seoDescription = `Vous cherchez des options de location fiables à ${city} ?
+  const seoDescription = `Vous cherchez des options de location fiables à ${displayCity} ?
   Découvrez une large sélection de locations premium, notamment des voitures, outils,
   électroniques et bien plus sur RENTS.ma. Comparez les annonces, vérifiez la disponibilité
-  et connectez-vous avec des prestataires de confiance à ${city} pour des locations à court et long terme.
+  et connectez-vous avec des prestataires de confiance à ${displayCity} pour des locations à court et long terme.
   Que vous ayez besoin de véhicules pour voyager, d'équipements pour des événements ou d'outils professionnels,
   RENTS.ma est votre plateforme idéale pour des locations sécurisées et de qualité. Réservez directement ou contactez
   les prestataires par téléphone ou via le chat sécurisé.`;
@@ -159,9 +161,9 @@ const HomeCityPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `Locations à ${city} | RENTS.ma`,
+            name: `Locations à ${displayCity} | RENTS.ma`,
             url: `https://rents.ma/fr/${city}`,
-            description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${city}. Fournisseurs de confiance sur RENTS.ma.`,
+            description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${displayCity}. Fournisseurs de confiance sur RENTS.ma.`,
             mainEntity: {
               "@type": "ItemList",
 

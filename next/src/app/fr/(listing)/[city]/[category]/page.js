@@ -71,30 +71,31 @@ export async function generateMetadata({ params }) {
   const { city, category } = params;
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Trouvez ${translatedCategory} à louer à ${city} - RENTS.ma`,
-    description: `Découvrez les meilleures options de location de ${translatedCategory} à ${city} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${city}.`,
-    keywords: `Locations de ${translatedCategory} à ${city}, ${translatedCategory} à louer à ${city}, Meilleures locations de ${translatedCategory} à ${city}, Locations de confiance de ${translatedCategory} à ${city}`,
+    title: `Trouvez ${translatedCategory} à louer à ${displayCity} - RENTS.ma`,
+    description: `Découvrez les meilleures options de location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
+    keywords: `Locations de ${translatedCategory} à ${displayCity}, ${translatedCategory} à louer à ${displayCity}, Meilleures locations de ${translatedCategory} à ${displayCity}, Locations de confiance de ${translatedCategory} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}`,
-      title: `Trouvez ${translatedCategory} à louer à ${city} - RENTS.ma`,
-      description: `Explorez les meilleures options de location de ${translatedCategory} à ${city} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent.`,
+      title: `Trouvez ${translatedCategory} à louer à ${displayCity} - RENTS.ma`,
+      description: `Explorez les meilleures options de location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent.`,
       images: [
         {
           url: categoryImage, // Replace with a category-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Trouvez ${translatedCategory} à louer à ${city} - RENTS.ma`,
+          alt: `Trouvez ${translatedCategory} à louer à ${displayCity} - RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Trouvez ${translatedCategory} à louer à ${city} - RENTS.ma`,
-      description: `Découvrez les meilleures options de location de ${translatedCategory} à ${city} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent.`,
+      title: `Trouvez ${translatedCategory} à louer à ${displayCity} - RENTS.ma`,
+      description: `Découvrez les meilleures options de location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent.`,
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
@@ -111,13 +112,14 @@ export async function generateMetadata({ params }) {
 const HomeCategoryPage = ({ params }) => {
   const { city, category } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Trouvez ${translatedCategory} à louer à ${city} - Découvrez une large sélection d'options de location premium sur RENTS.ma`;
+  const seoTitle = `Trouvez ${translatedCategory} à louer à ${displayCity} - Découvrez une large sélection d'options de location premium sur RENTS.ma`;
 
-  const seoDescription = `Vous cherchez à louer le meilleur ${translatedCategory} à ${city} ?
+  const seoDescription = `Vous cherchez à louer le meilleur ${translatedCategory} à ${displayCity} ?
   Découvrez une large sélection d'options de location premium de ${translatedCategory} sur RENTS.ma,
   la principale plateforme de location au Maroc. Que vous ayez besoin d'une location à court ou à long terme,
-  RENTS.ma vous connecte avec des prestataires de confiance offrant des annonces de qualité à ${city}.
+  RENTS.ma vous connecte avec des prestataires de confiance offrant des annonces de qualité à ${displayCity}.
   Comparez les prix, vérifiez la disponibilité et profitez d'offres exclusives de propriétaires et d'agences vérifiés.
   Contactez les prestataires directement par téléphone ou utilisez la fonctionnalité de chat sécurisé
   pour réserver votre location en toute confiance.`;
@@ -133,9 +135,9 @@ const HomeCategoryPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `Locations de ${translatedCategory} à ${city} | RENTS.ma`,
+            name: `Locations de ${translatedCategory} à ${displayCity} | RENTS.ma`,
             url: `https://rents.ma/fr/${city}/${category}`,
-            description: `Explorez les meilleures locations de ${translatedCategory} à ${city}. Découvrez des annonces fiables et des fournisseurs sur RENTS.ma.`,
+            description: `Explorez les meilleures locations de ${translatedCategory} à ${displayCity}. Découvrez des annonces fiables et des fournisseurs sur RENTS.ma.`,
 
           }),
         }}

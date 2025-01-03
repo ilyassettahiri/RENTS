@@ -14,7 +14,6 @@ function stripHtmlTags(html) {
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
 }
 
-
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
   { value: 'marrakech', label: 'مراكش' },
@@ -68,6 +67,7 @@ const cities = [
   { value: 'guercif', label: 'جرسيف' },
   { value: 'dakhla', label: 'الداخلة' },
   { value: 'hoceima', label: 'الحسيمة' },
+  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
 ];
 
 

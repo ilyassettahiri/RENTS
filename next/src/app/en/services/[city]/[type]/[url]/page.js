@@ -17,6 +17,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }) {
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
 
-  let listingTitle = `Hire ${type} in ${city} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${city}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
 
 
   try {
@@ -55,32 +56,32 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Hire ${type} in ${city}`,
-    description: `${type} in ${city}, listingDescription`,
+    title: `${listingTitle} | Hire ${type} in ${displayCity}`,
+    description: `${type} in ${displayCity}, listingDescription`,
 
-    keywords: `${type} in ${city}, Hire ${type} in ${city}, Reliable ${type} services ${city}, ${type} professionals ${city}, ${type} on RENTS.ma`,
+    keywords: `${type} in ${displayCity}, Hire ${type} in ${displayCity}, Reliable ${type} services ${displayCity}, ${type} professionals ${displayCity}, ${type} on RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/services/${city}/${type}/${url}`,
 
-      title: `${listingTitle} | Hire ${type} in ${city}`,
-      description: `${type} in ${city}, listingDescription`,
+      title: `${listingTitle} | Hire ${type} in ${displayCity}`,
+      description: `${type} in ${displayCity}, listingDescription`,
 
       images: [
         {
           url: listingPicture, // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Hire ${type} in ${city} - Trusted Services on RENTS.ma`,
+          alt: `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | Hire ${type} in ${city}`,
-      description: `${type} in ${city}, listingDescription`,
+      title: `${listingTitle} | Hire ${type} in ${displayCity}`,
+      description: `${type} in ${displayCity}, listingDescription`,
 
       image: listingPicture, // Replace with a type-specific or generic image
     },
@@ -113,6 +114,7 @@ export default async function ServicePage({ params }) {
   };
 
   const { city, type, url, category } = enhancedParams;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   try {
     // Fetch job data server-side
@@ -126,11 +128,11 @@ export default async function ServicePage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Looking to hire the best ${type} services in ${city}?
+    const seoDescription = `Looking to hire the best ${type} services in ${displayCity}?
     Explore professional and trusted service listings like "${listingTitle}" exclusively on RENTS.ma,
     the leading platform for reliable services in Morocco. Find top-rated professionals offering ${type} services,
     compare options, and choose the most suitable provider for your needs. Whether you're seeking personal assistance,
-    home improvement services, or professional expertise, RENTS.ma connects you with verified service providers in ${city}.
+    home improvement services, or professional expertise, RENTS.ma connects you with verified service providers in ${displayCity}.
     Contact the service provider directly via phone or use the secure chat feature for inquiries and bookings.`;
 
 
@@ -144,8 +146,8 @@ export default async function ServicePage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              name: `${type} in ${city}`,
-              description: `Details about ${type} services in ${city}. Connect with trusted providers on RENTS.ma.`,
+              name: `${type} in ${displayCity}`,
+              description: `Details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

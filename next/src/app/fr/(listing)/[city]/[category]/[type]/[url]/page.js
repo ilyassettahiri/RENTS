@@ -79,13 +79,14 @@ export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
 
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingTitle = `Best ${translatedCategory} for Rent in ${displayCity} - ${translatedCategory} Available`; // Default title
+  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -111,31 +112,31 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Location de ${translatedCategory} à ${city}`,
-    description: `Location de ${translatedCategory} à ${city}, ${listingDescription}`,
+    title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
+    description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
 
-    keywords: `${translatedCategory} à louer à ${city}, ${city} ${translatedCategory} en location, Meilleur ${translatedCategory} à ${city}, Fournisseurs fiables de ${translatedCategory} à ${city}`,
+    keywords: `${translatedCategory} à louer à ${displayCity}, ${displayCity} ${translatedCategory} en location, Meilleur ${translatedCategory} à ${displayCity}, Fournisseurs fiables de ${translatedCategory} à ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}/${type}/${url}`,
 
-      title: `${listingTitle} | Location de ${translatedCategory} à ${city}`,
-      description: `Location de ${translatedCategory} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
+      description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Meilleur ${translatedCategory} à louer à ${city} - ${translatedCategory}`,
+          alt: `Meilleur ${translatedCategory} à louer à ${displayCity} - ${translatedCategory}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | Location de ${translatedCategory} à ${city}`,
-      description: `Location de ${translatedCategory} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
+      description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
 
       image: listingPicture, // Replace with listing-specific or generic image
     },
@@ -160,6 +161,7 @@ export default async function ListingPage({ params }) {
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -178,9 +180,9 @@ export default async function ListingPage({ params }) {
 
     const listingTitle = listingData?.data?.attributes?.title;
 
-    const seoDescription =`Vous recherchez le ${translatedCategory} parfait à louer à ${city} ?
+    const seoDescription =`Vous recherchez le ${translatedCategory} parfait à louer à ${displayCity} ?
     Découvrez des options premium comme "${listingTitle}" disponibles exclusivement sur RENTS.ma,
-    la meilleure plateforme pour louer un ${translatedCategory} à ${city}. Que vous recherchiez la qualité,
+    la meilleure plateforme pour louer un ${translatedCategory} à ${displayCity}. Que vous recherchiez la qualité,
     l'accessibilité ou la fiabilité, RENTS.ma propose une large gamme d'annonces de confiance pour la location de ${translatedCategory}.
     Comparez les prix, explorez des offres uniques et trouvez la location idéale pour répondre à vos besoins.
     Contactez directement le vendeur par téléphone pour une assistance immédiate ou utilisez la fonction de chat sécurisé
@@ -197,9 +199,9 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `${translatedCategory} à louer - ${translatedCategory} à ${city}`,
+              name: `${translatedCategory} à louer - ${translatedCategory} à ${displayCity}`,
               url: `https://rents.ma/fr/${city}/${category}/${type}/${url}`,
-              description: `Découvrez ce ${translatedCategory} exclusif (${translatedCategory}) en location à ${city} sur RENTS.ma.`,
+              description: `Découvrez ce ${translatedCategory} exclusif (${translatedCategory}) en location à ${displayCity} sur RENTS.ma.`,
               brand: {
                 "@type": "Brand",
                 name: "RENTS.ma",

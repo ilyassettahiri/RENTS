@@ -56,6 +56,7 @@ const cities = [
   { value: 'guercif', label: 'جرسيف' },
   { value: 'dakhla', label: 'الداخلة' },
   { value: 'hoceima', label: 'الحسيمة' },
+  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
 ];
 
 const getCityLabel = (city) => {

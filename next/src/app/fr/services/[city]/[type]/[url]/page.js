@@ -17,6 +17,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
 
 
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/services/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Hire ${type} in ${city} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${city}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
 
   try {
     // Fetch the listing data
@@ -53,32 +54,32 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Louer ${type} à ${city}`,
-    description: `${type} à ${city}, ${listingDescription}`,
+    title: `${listingTitle} | Louer ${type} à ${displayCity}`,
+    description: `${type} à ${displayCity}, ${listingDescription}`,
 
-    keywords: `${type} à ${city}, Engagez ${type} à ${city}, Services ${type} fiables ${city}, Professionnels ${type} ${city}, ${type} sur RENTS.ma`,
+    keywords: `${type} à ${displayCity}, Engagez ${type} à ${displayCity}, Services ${type} fiables ${displayCity}, Professionnels ${type} ${displayCity}, ${type} sur RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/services/${city}/${type}/${url}`,
 
-      title: `${listingTitle} | Louer ${type} à ${city}`,
-      description: `${type} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Louer ${type} à ${displayCity}`,
+      description: `${type} à ${displayCity}, ${listingDescription}`,
 
       images: [
         {
           url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Engagez ${type} à ${city} - Services Fiables sur RENTS.ma`,
+          alt: `Engagez ${type} à ${displayCity} - Services Fiables sur RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | Louer ${type} à ${city}`,
-      description: `${type} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Louer ${type} à ${displayCity}`,
+      description: `${type} à ${displayCity}, ${listingDescription}`,
 
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },
@@ -105,6 +106,7 @@ export default async function ServicePage({ params }) {
   const serviceEndpoint = `${API_URL}/services/${params.url}`;
   const { city, type, url } = params;
   const authToken = cookies().get('authToken')?.value;
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   try {
     // Fetch job data server-side
@@ -118,12 +120,12 @@ export default async function ServicePage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Vous cherchez à engager les meilleurs services de ${type} à ${city} ?
+    const seoDescription = `Vous cherchez à engager les meilleurs services de ${type} à ${displayCity} ?
     Découvrez des services professionnels et de confiance comme "${listingTitle}" uniquement sur RENTS.ma,
     la principale plateforme de services fiables au Maroc. Trouvez des prestataires qualifiés offrant des services de ${type},
     comparez les options et choisissez celui qui convient le mieux à vos besoins. Que vous recherchiez une assistance personnelle,
     des services d'amélioration de la maison ou une expertise professionnelle, RENTS.ma vous met en relation avec des prestataires
-    de services vérifiés à ${city}. Contactez directement le prestataire par téléphone ou utilisez la fonction de chat sécurisé pour
+    de services vérifiés à ${displayCity}. Contactez directement le prestataire par téléphone ou utilisez la fonction de chat sécurisé pour
     toute question et réservation.`;
 
 
@@ -137,8 +139,8 @@ export default async function ServicePage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              name: `${type} à ${city}`,
-              description: `Détails sur les services ${type} à ${city}. Connectez-vous avec des prestataires de confiance sur RENTS.ma.`,
+              name: `${type} à ${displayCity}`,
+              description: `Détails sur les services ${type} à ${displayCity}. Connectez-vous avec des prestataires de confiance sur RENTS.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

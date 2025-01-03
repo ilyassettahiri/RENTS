@@ -14,13 +14,14 @@ function stripHtmlTags(html) {
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${city} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${city} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${displayCity} - Apply on RENTS.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -47,32 +48,32 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
-    description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+    title: `${listingTitle} | Offre d'emploi de ${type} à ${displayCity}`,
+    description: `Offre d'emploi de ${type} à ${displayCity}, ${listingDescription}`,
 
-    keywords: `Emploi ${type} à ${city}, Opportunité d'emploi ${type} ${city}, Carrières ${type} ${city}, Détails d'emploi ${type} à ${city}`,
+    keywords: `Emploi ${type} à ${displayCity}, Opportunité d'emploi ${type} ${displayCity}, Carrières ${type} ${displayCity}, Détails d'emploi ${type} à ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
-      description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Offre d'emploi de ${type} à ${displayCity}`,
+      description: `Offre d'emploi de ${type} à ${displayCity}, ${listingDescription}`,
 
       images: [
         {
           url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Emploi ${type} à ${city} - Postulez sur RENTS.ma`,
+          alt: `Emploi ${type} à ${displayCity} - Postulez sur RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
-      description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+      title: `${listingTitle} | Offre d'emploi de ${type} à ${displayCity}`,
+      description: `Offre d'emploi de ${type} à ${displayCity}, ${listingDescription}`,
 
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },
@@ -96,6 +97,7 @@ export default async function JobPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const jobEndpoint = `${API_URL}/jobs/${params.url}`;
   const { city, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -113,12 +115,12 @@ export default async function JobPage({ params }) {
     const jobData = response.data;
     const listingTitle = jobData?.data?.attributes?.title;
 
-    const seoDescription = `Vous recherchez les meilleures opportunités d'emploi à ${city} ?
+    const seoDescription = `Vous recherchez les meilleures opportunités d'emploi à ${displayCity} ?
     Explorez les offres d'emploi en tant que ${type} telles que "${listingTitle}" uniquement sur RENTS.ma,
     la plateforme leader des offres d'emploi fiables au Maroc. Découvrez des carrières passionnantes,
     comparez les salaires et postulez directement auprès d'employeurs de confiance. Que vous recherchiez
     un poste à temps plein, à temps partiel ou en freelance, RENTS.ma vous connecte avec des entreprises
-    vérifiées à ${city}. Contactez l'employeur directement ou utilisez la fonctionnalité de chat sécurisé
+    vérifiées à ${displayCity}. Contactez l'employeur directement ou utilisez la fonctionnalité de chat sécurisé
     pour plus d'informations et postulez facilement.`;
 
 
@@ -132,8 +134,8 @@ export default async function JobPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "JobPosting",
-              title: `Emploi ${type} à ${city}`,
-              description: jobData.description || `Découvrez cette opportunité d'emploi ${type} à ${city}.`,
+              title: `Emploi ${type} à ${displayCity}`,
+              description: jobData.description || `Découvrez cette opportunité d'emploi ${type} à ${displayCity}.`,
               employmentType: jobData.employmentType || 'Temps plein',
               datePosted: jobData.datePosted || new Date().toISOString(),
               validThrough: jobData.validThrough || null,

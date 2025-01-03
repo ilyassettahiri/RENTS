@@ -16,13 +16,14 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Best ${category} for Rent in ${city} - ${category} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${category} (${category}) for rent in ${city}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingTitle = `Best ${category} for Rent in ${displayCity} - ${category} Available`; // Default title
+  let listingDescription = `Discover this exclusive ${category} (${category}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -47,29 +48,29 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | ${category} rental in ${city}`,
-    description: `${category} for rent in ${city}, ${listingDescription}`,
+    title: `${listingTitle} | ${category} rental in ${displayCity}`,
+    description: `${category} for rent in ${displayCity}, ${listingDescription}`,
 
-    keywords: `${category} rentals in ${city}, ${city} ${category} for rent, Best ${category} in ${city}, Trusted ${category} providers in ${city}`,
+    keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} in ${displayCity}, Trusted ${category} providers in ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | ${category} rental in ${city}`,
-      description: `${category} for rent in ${city}, ${listingDescription}`,
+      title: `${listingTitle} | ${category} rental in ${displayCity}`,
+      description: `${category} for rent in ${displayCity}, ${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Best ${category} for Rent in ${city} - ${category}`,
+          alt: `Best ${category} for Rent in ${displayCity} - ${category}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | ${category} rental in ${city}`,
-      description: `${category} for rent in ${city}, ${listingDescription}`,
+      title: `${listingTitle} | ${category} rental in ${displayCity}`,
+      description: `${category} for rent in ${displayCity}, ${listingDescription}`,
       image: listingPicture, // Replace with listing-specific or generic image
     },
     alternates: {
@@ -91,6 +92,7 @@ export default async function ListingPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -108,9 +110,9 @@ export default async function ListingPage({ params }) {
     const listingData = response.data;
     const listingTitle = listingData?.data?.attributes?.title;
 
-    const seoDescription = `Looking for the perfect ${category} for rent in ${city}?
+    const seoDescription = `Looking for the perfect ${category} for rent in ${displayCity}?
     Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,
-    the best platform to rent ${category} in ${city}. Whether you're seeking quality,
+    the best platform to rent ${category} in ${displayCity}. Whether you're seeking quality,
     affordability, or reliability, RENTS.ma offers a wide range of trusted listings for ${category} rentals.
     Compare prices, explore unique deals, and find the ideal rental to match your needs.
     Contact the seller directly via phone for immediate assistance or use the secure chat feature
@@ -126,9 +128,9 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `${category} for Rent - ${category} in ${city}`,
+              name: `${category} for Rent - ${category} in ${displayCity}`,
               url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-              description: `Discover this exclusive ${category} (${type}) rental in ${city} on RENTS.ma.`,
+              description: `Discover this exclusive ${category} (${type}) rental in ${displayCity} on RENTS.ma.`,
               brand: {
                 "@type": "Brand",
                 name: "RENTS.ma",

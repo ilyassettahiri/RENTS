@@ -5,7 +5,6 @@ import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
   { value: 'marrakech', label: 'مراكش' },
@@ -59,6 +58,7 @@ const cities = [
   { value: 'guercif', label: 'جرسيف' },
   { value: 'dakhla', label: 'الداخلة' },
   { value: 'hoceima', label: 'الحسيمة' },
+  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
 ];
 
 const categoryTranslationsAr = {
