@@ -174,15 +174,17 @@ export async function generateMetadata({ params }) {
   return {
 
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | تأجير ${category} في ${city}`,
+    description: `تأجير ${category} في ${city} ${listingDescription}`,
+
     keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}, مزودين موثوقين ${translatedCategory} في ${cityLabel}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | تأجير ${category} في ${city}`,
+      description: `تأجير ${category} في ${city} ${listingDescription}`,
+
       images: [
         {
           url: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
@@ -195,8 +197,9 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | تأجير ${category} في ${city}`,
+      description: `تأجير ${category} في ${city} ${listingDescription}`,
+
 
       image: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
     },

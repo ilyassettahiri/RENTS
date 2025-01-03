@@ -47,16 +47,16 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | ${category} rental in ${city}`,
+    description: `${category} for rent in ${city}, ${listingDescription}`,
 
     keywords: `${category} rentals in ${city}, ${city} ${category} for rent, Best ${category} in ${city}, Trusted ${category} providers in ${city}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | ${category} rental in ${city}`,
+      description: `${category} for rent in ${city}, ${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
@@ -68,8 +68,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | ${category} rental in ${city}`,
+      description: `${category} for rent in ${city}, ${listingDescription}`,
       image: listingPicture, // Replace with listing-specific or generic image
     },
     alternates: {
