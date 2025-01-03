@@ -109,8 +109,9 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+    description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
+
 
     keywords: `${type} وظيفة في ${cityLabel}, فرصة عمل ${type} في ${cityLabel}, وظائف ${type} في ${cityLabel}, تفاصيل وظيفة ${type} في ${cityLabel}`,
     openGraph: {
@@ -118,8 +119,9 @@ export async function generateMetadata({ params }) {
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+      description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
+
       images: [
         {
           url: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
@@ -132,8 +134,9 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+      description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
+
       image: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {

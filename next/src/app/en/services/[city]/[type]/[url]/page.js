@@ -55,8 +55,8 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | Hire ${type} in ${city}`,
+    description: `${type} in ${city}, listingDescription`,
 
     keywords: `${type} in ${city}, Hire ${type} in ${city}, Reliable ${type} services ${city}, ${type} professionals ${city}, ${type} on RENTS.ma`,
     openGraph: {
@@ -64,8 +64,8 @@ export async function generateMetadata({ params }) {
       locale: 'en_US',
       url: `https://rents.ma/en/services/${city}/${type}/${url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | Hire ${type} in ${city}`,
+      description: `${type} in ${city}, listingDescription`,
 
       images: [
         {
@@ -79,8 +79,8 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | Hire ${type} in ${city}`,
+      description: `${type} in ${city}, listingDescription`,
 
       image: listingPicture, // Replace with a type-specific or generic image
     },

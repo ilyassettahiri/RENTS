@@ -47,16 +47,18 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
+    description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+
     keywords: `Emploi ${type} à ${city}, Opportunité d'emploi ${type} ${city}, Carrières ${type} ${city}, Détails d'emploi ${type} à ${city}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
+      description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+
       images: [
         {
           url: listingPicture, // Remplacez par une image spécifique ou générique
@@ -69,8 +71,9 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | Offre d'emploi de ${type} à ${city}`,
+      description: `Offre d'emploi de ${type} à ${city}, ${listingDescription}`,
+
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },
     alternates: {

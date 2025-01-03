@@ -47,8 +47,8 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
-    description: listingDescription,
+    title: `${listingTitle} | ${type} Job in ${city}`,
+    description: `${type} Job in ${city}, listingDescription`,
 
 
     keywords: `${type} job in ${city}, ${city} ${type} job opportunity, ${type} careers in ${city}, ${type} job details ${city}`,
@@ -57,8 +57,8 @@ export async function generateMetadata({ params }) {
       locale: 'en_US',
       url: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | ${type} Job in ${city}`,
+      description: `${type} Job in ${city}, listingDescription`,
 
       images: [
         {
@@ -72,8 +72,8 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
-      description: listingDescription,
+      title: `${listingTitle} | ${type} Job in ${city}`,
+      description: `${type} Job in ${city}, listingDescription`,
 
       image: listingPicture, // Replace with a job-specific or generic image
     },

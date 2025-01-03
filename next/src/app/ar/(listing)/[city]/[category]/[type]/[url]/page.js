@@ -174,31 +174,31 @@ export async function generateMetadata({ params }) {
   return {
 
 
-    title: `${listingTitle} | تأجير ${category} في ${city}`,
-    description: `تأجير ${category} في ${city} ${listingDescription}`,
+    title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
+    description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
 
     keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}, مزودين موثوقين ${translatedCategory} في ${cityLabel}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | تأجير ${category} في ${city}`,
-      description: `تأجير ${category} في ${city} ${listingDescription}`,
+      title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
+      description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
 
       images: [
         {
           url: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `أفضل ${category} للإيجار في ${cityLabel} - ${translatedCategory}`,
+          alt: `أفضل ${translatedCategory} للإيجار في ${cityLabel} - ${translatedCategory}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | تأجير ${category} في ${city}`,
-      description: `تأجير ${category} في ${city} ${listingDescription}`,
+      title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
+      description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
 
 
       image: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
