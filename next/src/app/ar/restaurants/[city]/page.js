@@ -1,0 +1,175 @@
+import MainLayout from 'src/layouts/main';
+
+
+import RestaurantsListViewCity from 'src/sections/restaurants-list/restaurants-list-view-city';
+import PropTypes from 'prop-types';
+import Script from 'next/script';
+
+// ----------------------------------------------------------------------
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
+];
+
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
+
+
+export async function generateMetadata({ params }) {
+  const { city } = params;
+  const cityLabel = getCityLabel(city);
+
+  return {
+    title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+    description: `ابحث عن محترفين مهرة للعمل في ${cityLabel} على RENTS.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${cityLabel} اليوم!`,
+    keywords: `الخدمات المهنية في ${cityLabel}, توظيف محترفين مهرة في ${cityLabel}, مقدمو الخدمات في ${cityLabel}, خدمات موثوقة في ${cityLabel}, خدمات في ${cityLabel} على RENTS.ma`,
+    openGraph: {
+      type: 'website',
+      locale: 'ar_MA',
+      url: `https://rents.ma/ar/services/${city}`,
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      images: [
+        {
+          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+          width: 1200,
+          height: 630,
+          alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+    },
+    alternates: {
+      canonical: `https://rents.ma/ar/services/${city}`,
+      languages: {
+        en: `https://rents.ma/en/services/${city}`,
+        ar: `https://rents.ma/ar/services/${city}`,
+        fr: `https://rents.ma/fr/services/${city}`,
+      },
+    },
+  };
+}
+
+const RestaurantsPageCity = ({ params }) => {
+  const { city } = params;
+  const cityLabel = getCityLabel(city);
+
+  const seoTitle = `استأجر خدمات احترافية في ${cityLabel} - مزودو خدمات موثوقون على RENTS.ma`;
+
+  const seoDescription = `هل تبحث عن خدمات احترافية موثوقة في ${cityLabel}؟
+  اكتشف مجموعة واسعة من مقدمي الخدمات المهرة على RENTS.ma، المنصة الرائدة للإيجارات والخدمات الموثوقة في المغرب.
+  سواء كنت بحاجة إلى خدمات صيانة منزلية، إصلاح سيارات، أو خدمات تموين، يربطك RENTS.ma بأفضل مزودي الخدمات في ${cityLabel}.
+  استكشف خيارات متنوعة، قارن الأسعار، وتواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو ميزة الدردشة الآمنة لتجربة حجز خالية من المتاعب.`;
+
+
+
+  return (
+    <MainLayout>
+      {/* Page-Specific Structured Data */}
+      <Script
+        type="application/ld+json"
+        id="services-city-page-structured-data"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: `الخدمات المهنية في ${cityLabel} | RENTS.ma`,
+            url: `https://rents.ma/ar/services/${city}`,
+            description: `استكشف خدمات مهنية موثوقة في ${cityLabel}. تواصل مع مقدمي الخدمات المهرة لتلبية احتياجاتك.`,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: 'خدمات صيانة المنزل',
+                  url: `https://rents.ma/ar/services/${city}/nettoyage`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: 'خدمات العناية الشخصية',
+                  url: `https://rents.ma/ar/services/${city}/car-repair`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: 'خدمات traiteur',
+                  url: `https://rents.ma/ar/services/${city}/traiteur`,
+                },
+              ],
+            },
+          }),
+        }}
+      />
+      {/* Render Services-Specific Content */}
+      <RestaurantsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+    </MainLayout>
+  );
+};
+
+RestaurantsPageCity.propTypes = {
+  params: PropTypes.shape({
+    city: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
+export default RestaurantsPageCity;

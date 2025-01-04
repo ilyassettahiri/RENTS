@@ -32,7 +32,7 @@ import HomeHero from './home-hero';
 import BlogHomeLatestPosts from '../blog/travel/home-posts';
 
 
-import ListingList from '../components/listings/list/listings-list';
+import ListingList from 'src/sections/components/listings/list/listings-list';
 
 
 

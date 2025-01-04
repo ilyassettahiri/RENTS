@@ -125,8 +125,10 @@ export const navConfig = (lang = 'en') => {
   }));
 
   return [
-    { title: 'Home', path: langPaths.home },
+
     { title: 'Services', path: langPaths.career.jobs },
+    { title: 'Restaurants', path: langPaths.restaurant.restaurants },
+
     { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Business', path: langPaths.eLearning.courses },
     {

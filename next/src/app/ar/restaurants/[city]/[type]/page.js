@@ -1,0 +1,159 @@
+
+import MainLayout from 'src/layouts/main';
+
+import RestaurantsListViewType from 'src/sections/restaurants-list/restaurants-list-view-type';
+import PropTypes from 'prop-types';
+import Script from 'next/script';
+
+// ----------------------------------------------------------------------
+const cities = [
+  { value: 'casablanca', label: 'الدار البيضاء' },
+  { value: 'marrakech', label: 'مراكش' },
+  { value: 'fes', label: 'فاس' },
+  { value: 'sale', label: 'سلا' },
+  { value: 'tangier', label: 'طنجة' },
+  { value: 'rabat', label: 'الرباط' },
+  { value: 'meknes', label: 'مكناس' },
+  { value: 'oujda', label: 'وجدة' },
+  { value: 'kenitra', label: 'القنيطرة' },
+  { value: 'agadir', label: 'أكادير' },
+  { value: 'tetouan', label: 'تطوان' },
+  { value: 'safi', label: 'آسفي' },
+  { value: 'temara', label: 'تمارة' },
+  { value: 'inzegan', label: 'إنزكان' },
+  { value: 'mohammedia', label: 'المحمدية' },
+  { value: 'laayoune', label: 'العيون' },
+  { value: 'khouribga', label: 'خريبكة' },
+  { value: 'beni-mellal', label: 'بني ملال' },
+  { value: 'el-jadida', label: 'الجديدة' },
+  { value: 'taza', label: 'تازة' },
+  { value: 'ait-melloul', label: 'آيت ملول' },
+  { value: 'nador', label: 'الناظور' },
+  { value: 'settat', label: 'سطات' },
+  { value: 'ksar-el-kbir', label: 'القصر الكبير' },
+  { value: 'larache', label: 'العرائش' },
+  { value: 'khemisset', label: 'الخميسات' },
+  { value: 'guelmim', label: 'كلميم' },
+  { value: 'berrechid', label: 'برشيد' },
+  { value: 'wad-zam', label: 'وادي زم' },
+  { value: 'fikih-ben-saleh', label: 'الفقيه بن صالح' },
+  { value: 'taourirt', label: 'تاوريرت' },
+  { value: 'berkane', label: 'بركان' },
+  { value: 'sidi-slimane', label: 'سيدي سليمان' },
+  { value: 'errachidia', label: 'الرشيدية' },
+  { value: 'sidi-kacem', label: 'سيدي قاسم' },
+  { value: 'khenifra', label: 'خنيفرة' },
+  { value: 'tifelt', label: 'تيفلت' },
+  { value: 'ouarzazate', label: 'ورزازات' },
+  { value: 'zagora', label: 'زاكورة' },
+  { value: 'taghazout', label: 'تغازوت' },
+  { value: 'essaouira', label: 'الصويرة' },
+  { value: 'taroudant', label: 'تارودانت' },
+  { value: 'el-kelaa-des-sraghna', label: 'قلعة السراغنة' },
+  { value: 'oulad-teima', label: 'أولاد تايمة' },
+  { value: 'youssoufia', label: 'اليوسفية' },
+  { value: 'sefrou', label: 'صفرو' },
+  { value: 'ben-guerir', label: 'بن جرير' },
+  { value: 'tan-tan', label: 'طانطان' },
+  { value: 'ouazzane', label: 'وزان' },
+  { value: 'guercif', label: 'جرسيف' },
+  { value: 'dakhla', label: 'الداخلة' },
+  { value: 'hoceima', label: 'الحسيمة' },
+  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
+];
+
+
+const getCityLabel = (city) => {
+  const cityObj = cities.find((c) => c.value === city);
+  return cityObj ? cityObj.label : city;
+};
+
+
+
+export async function generateMetadata({ params }) {
+  const { city, type } = params;
+  const cityLabel = getCityLabel(city);
+
+  return {
+    title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+    description: `هل تحتاج إلى خدمات ${type} موثوقة في ${cityLabel}؟ يربطك RENTS.ma مع محترفين موثوقين جاهزين لتلبية احتياجاتك.`,
+    keywords: `خدمات ${type} مهنية في ${cityLabel}, خدمات ${type} ${cityLabel}, مقدمو خدمات ${type} موثوقون ${cityLabel}, توظيف ${type} في ${cityLabel}, ${type} على RENTS.ma`,
+    openGraph: {
+      type: 'website',
+      locale: 'ar_MA',
+      url: `https://rents.ma/ar/services/${city}/${type}`,
+      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+      images: [
+        {
+          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
+          width: 1200,
+          height: 630,
+          alt: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
+    },
+    alternates: {
+      canonical: `https://rents.ma/ar/services/${city}/${type}`,
+      languages: {
+        en: `https://rents.ma/en/services/${city}/${type}`,
+        ar: `https://rents.ma/ar/services/${city}/${type}`,
+        fr: `https://rents.ma/fr/services/${city}/${type}`,
+      },
+    },
+  };
+}
+
+const RestaurantsPageType = ({ params }) => {
+  const { city, type } = params;
+  const cityLabel = getCityLabel(city);
+
+
+  const seoTitle = `استأجر خدمات ${type} الاحترافية في ${cityLabel} - خبراء موثوقون على RENTS.ma`;
+
+  const seoDescription = `تبحث عن خدمات ${type} موثوقة في ${cityLabel}؟
+  يقدم لك RENTS.ma قائمة بأفضل المهنيين المتخصصين في ${type} لتلبية احتياجاتك.
+  سواء كنت بحاجة إلى خدمات صيانة منزلية، تخطيط فعاليات، دعم فني أو خدمات مهنية متخصصة،
+  ستجد مقدمي خدمات موثوقين في ${cityLabel}. اكتشف الخبراء المعتمدين، قارن الخدمات، واحجز بسهولة عبر RENTS.ma.
+  تواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز سلس وآمن.`;
+
+
+
+  return (
+    <MainLayout>
+      {/* Page-Specific Structured Data */}
+      <Script
+        type="application/ld+json"
+        id="services-type-page-structured-data"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: `خدمات ${type} في ${cityLabel} | RENTS.ma`,
+            url: `https://rents.ma/ar/services/${city}/${type}`,
+            description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+
+          }),
+        }}
+      />
+      {/* Render Type-Specific Content */}
+      <RestaurantsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+    </MainLayout>
+  );
+};
+
+RestaurantsPageType.propTypes = {
+  params: PropTypes.shape({
+    // Add the necessary params validation
+    city: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
+export default RestaurantsPageType;

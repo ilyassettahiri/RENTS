@@ -30,6 +30,12 @@ export const paths = (lang = 'en') => ({
 
   },
 
+  restaurant: {
+    root: `/${lang}/restaurants`,
+    restaurantt: `/${lang}/restaurant`,
+    restaurants: `/${lang}/restaurants`,
+  },
+
   job: {
     root: `/${lang}/jobs`,
     jobbs: `/${lang}/jobs`,
