@@ -55,7 +55,7 @@ const categories = [
   { value: 'shops', label: 'Shops' },
   { value: 'houses', label: 'Houses' },
   { value: 'mechanical-tools', label: 'Mechanical Tools' },
-  { value: 'mobilier', label: 'Mobilier' },
+  { value: 'restaurants', label: 'Restaurants' },
 
 
 

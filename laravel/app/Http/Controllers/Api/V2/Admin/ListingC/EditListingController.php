@@ -1428,7 +1428,7 @@ class EditListingController extends Controller
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
 

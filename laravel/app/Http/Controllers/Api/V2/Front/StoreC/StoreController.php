@@ -240,7 +240,7 @@ class StoreController extends JsonApiController
                     'routers' => array_filter($favorites->pluck('router_id')->toArray()),
                     'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
                     'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
-                    'mobilier' => array_filter($favorites->pluck('mobilier_id')->toArray()),
+                    'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
                     'photography' => array_filter($favorites->pluck('photographie_id')->toArray()),
                     'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
                     'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
@@ -554,7 +554,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'mobilier':
+                                        case 'restaurants':
                                             $mobilier = Mobilier::where('url', $listing->url)->first();
                                             if ($mobilier) {
                                                 $listing->mobilier_id = $mobilier->id;

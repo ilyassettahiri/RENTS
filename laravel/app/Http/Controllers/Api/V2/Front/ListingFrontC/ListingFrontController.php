@@ -360,7 +360,7 @@ class ListingFrontController extends JsonApiController
                 }
                 break;
 
-            case 'mobilier':
+            case 'restaurants':
                 $mobilier = Mobilier::where('url', $listing->url)->first();
                 if ($mobilier) {
                     $listing->mobilier_id = $mobilier->id;
@@ -12032,7 +12032,7 @@ class ListingFrontController extends JsonApiController
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
 
@@ -12272,7 +12272,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                             'city' => $recentlisting->city,
                                             'id' => $recentlisting->id,
-                                            'category' => 'mobilier',
+                                            'category' => 'restaurants',
                                             'url' => $recentlisting->url,
                                             'created_at' => $recentlisting->created_at->toIso8601String(),
                                                                                                                                             'picture' => $recentlisting->picture,
@@ -12313,7 +12313,7 @@ class ListingFrontController extends JsonApiController
                                                 'averageRating' => $averageRating,
                                                 'totalReviews' => $totalReviews,
 
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12336,7 +12336,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12361,7 +12361,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12389,7 +12389,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12414,7 +12414,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12438,7 +12438,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12462,7 +12462,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12486,7 +12486,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12515,7 +12515,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -12539,7 +12539,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'mobilier',
+                                                'category' => 'restaurants',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,

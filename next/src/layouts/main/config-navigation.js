@@ -79,7 +79,7 @@ export const pageLinks = [
     subheader: 'EquipementpourEvenements',
     items: [
       { value: 'eclairage', title: 'Eclairage',  },
-      { value: 'mobilier', title: 'Mobilier',  },
+      { value: 'restaurants', title: 'Restaurants',  },
       { value: 'photography', title: 'Photography',  },
       { value: 'sound-systems', title: 'Sound Systems',  },
       { value: 'tents', title: 'Tents',  },

@@ -407,7 +407,7 @@ class DiscountController extends JsonApiController
                                 $mechanicalTool->save();
                                 break;
 
-                            case 'mobilier':
+                            case 'restaurants':
                                 $mobilier = Mobilier::where('url', $url)->first();
                                 $mobilier->discount_id = $discountID;
                                 $mobilier->save();
@@ -760,7 +760,7 @@ class DiscountController extends JsonApiController
                             $mechanicalTool->save();
                             break;
 
-                        case 'mobilier':
+                        case 'restaurants':
                             $mobilier = Mobilier::where('url', $url)->first();
                             $mobilier->discount_id = $discountID;
                             $mobilier->save();

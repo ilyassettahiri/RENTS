@@ -455,7 +455,7 @@ class DetailListingFrontController extends JsonApiController
                 });
                 break;
 
-            case 'mobilier':
+            case 'restaurants':
                 $listingCategory = Mobilier::where('url', $url)->first();
                 $images = $listingCategory->servicesimg->map(function ($image) {
 
@@ -1941,7 +1941,7 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-                        case 'mobilier':
+                        case 'restaurants':
 
 
 

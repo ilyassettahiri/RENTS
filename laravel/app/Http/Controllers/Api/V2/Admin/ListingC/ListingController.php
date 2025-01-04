@@ -2033,7 +2033,7 @@ class ListingController extends JsonApiController
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
                 $mobiliersData = $request->input('data.attributes.mobiliers');
@@ -6333,7 +6333,7 @@ class ListingController extends JsonApiController
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
                 $mobiliersData = $request->input('attributes.mobiliers');
@@ -9092,7 +9092,7 @@ class ListingController extends JsonApiController
                 case 'eclairage':
                     $listingcategory = Eclairage::where('url', $url)->first();
                     break;
-                case 'mobilier':
+                case 'restaurants':
                     $listingcategory = Mobilier::where('url', $url)->first();
                     break;
                 case 'photography':

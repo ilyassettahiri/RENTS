@@ -1690,7 +1690,7 @@ function EditListing() {
 
             break;
           }
-          case 'mobilier': {
+          case 'restaurants': {
             
 
             setMobiliersData({
@@ -2752,7 +2752,7 @@ function EditListing() {
         return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={true}/>;
       case 'eclairage':
         return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
-      case 'mobilier':
+      case 'restaurants':
         return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={true}/>;
       case 'photography':
         return <Photographies onDataChange={updatePhotographiesData} initialState={photographiesData} isOpen={true}/>;
@@ -3112,7 +3112,7 @@ function EditListing() {
             ...(selectedCategory.value === 'routers' && { routers: routersData }),
             ...(selectedCategory.value === 'tablets' && { tablettes: tablettesData }),
             ...(selectedCategory.value === 'eclairage' && { eclairages: eclairagesData }),
-            ...(selectedCategory.value === 'mobilier' && { mobiliers: mobiliersData }),
+            ...(selectedCategory.value === 'restaurants' && { mobiliers: mobiliersData }),
             ...(selectedCategory.value === 'photography' && { photographies: photographiesData }),
             ...(selectedCategory.value === 'sound-systems' && { sonorisations: sonorisationsData }),
             ...(selectedCategory.value === 'tents' && { tentes: tentesData }),
@@ -3345,7 +3345,7 @@ function EditListing() {
                                         { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
                                         { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                                         { value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
-                                        { value: "mobilier", label: t("Mobilier"), icon: MobiliersIcon },
+                                        { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
                                         { value: "photography", label: t("Photography"), icon: PhotographiesIcon },
                                         { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                                         { value: "tents", label: t("Tents"), icon: TentesIcon }

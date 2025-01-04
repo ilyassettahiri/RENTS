@@ -849,7 +849,7 @@ function DetailStore() {
                                         { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
                                         { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                                         { value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
-                                        { value: "mobilier", label: t("Mobilier"), icon: MobiliersIcon },
+                                        { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
                                         { value: "photography", label: t("Photography"), icon: PhotographiesIcon },
                                         { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                                         { value: "tents", label: t("Tents"), icon: TentesIcon }

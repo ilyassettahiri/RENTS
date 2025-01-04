@@ -389,7 +389,7 @@ function renderSpecificationsByCategory(category, specifications) {
         />
       ));
 
-    case 'mobilier':
+    case 'restaurants':
       return validSpecifications.map(([key, value]) => (
         <OverviewItem
           key={key}

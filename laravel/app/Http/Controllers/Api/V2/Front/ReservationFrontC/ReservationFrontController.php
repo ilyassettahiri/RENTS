@@ -1208,7 +1208,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
 
@@ -4669,7 +4669,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                    case 'mobilier':
+                    case 'restaurants':
 
 
                         $this->listingcategory = Mobilier::where('url', $url)->first();

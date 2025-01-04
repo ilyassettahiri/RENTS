@@ -1408,7 +1408,7 @@ class DetailListingController extends Controller
 
 
 
-            case 'mobilier':
+            case 'restaurants':
 
 
                 $this->listingcategory = Mobilier::where('url', $url)->first();

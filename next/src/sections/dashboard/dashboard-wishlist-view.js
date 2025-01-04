@@ -56,7 +56,7 @@ const categories = [
   'Shops',
   'Houses',
   'Mechanical-Tools',
-  'Mobilier',
+  'Restaurants',
   'Motorcycles',
   'Gym',
   'Musical',

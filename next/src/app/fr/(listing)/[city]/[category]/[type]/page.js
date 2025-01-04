@@ -41,7 +41,7 @@ const categoryTranslationsAr = {
   shops: 'Boutiques',
   houses: 'Maisons',
   'mechanical-tools': 'Outils mécaniques',
-  mobilier: 'Mobilier',
+  restaurants: 'Restaurants',
   boxing: 'Boxe',
   cameras: 'Appareils photo',
   tents: 'Tentes',
