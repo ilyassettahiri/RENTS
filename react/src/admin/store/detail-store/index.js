@@ -353,32 +353,35 @@ function DetailStore() {
   
 
 
-
-  const handleAddressChange = (e) => {
-    const { name, value } = e.target;
-    const urlPattern = /(https?:\/\/[^\s]+)/g; // Regex pattern to detect URLs
+ 
+  
+  const handleAddressChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+  
+   
   
     setAddress((prevAddress) => ({
       ...prevAddress,
       [name]: {
         ...prevAddress[name],
         value: value,
-        error:
-          value.trim().length === 0 ||
-          value.length > 255 ||
-          urlPattern.test(value), // Checks if value contains a URL
+        error: value.trim().length === 0 || value.length > 255 || urlPattern.test(value),
         textError:
           value.trim().length === 0
-            ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
-            : value.length > 255
-            ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
-            : urlPattern.test(value)
-            ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain URLs.`
-            : "",
+          ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
+          : value.length > 255
+          ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
+          : urlPattern.test(value)
+          ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`
+          : "",
       },
     }));
+
+    
   };
   
+
   
 
   const handleProfileImageChange = (event) => {
@@ -547,29 +550,7 @@ function DetailStore() {
         return;
       }
 
-      // Check for City
-      if (
-        address.city.value.trim().length < 1 ||
-        address.city.value.length > 255 ||
-        urlPattern.test(address.city.value)
-      ) {
-        setIsSubmitting(false);
-        setAddress((prevAddress) => ({
-          ...prevAddress,
-          city: {
-            ...prevAddress.city,
-            error: true,
-            textError:
-              address.city.value.trim().length < 1
-                ? "City is required."
-                : address.city.value.length > 255
-                ? "City cannot exceed 255 characters."
-                : "City cannot contain URLs.",
-          },
-        }));
-        return;
-      }
-
+      
       // Check for ZIP code
       if (
         address.zip.value.trim().length < 1 ||

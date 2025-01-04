@@ -1213,9 +1213,13 @@ function EditListing() {
   };
   
 
+
   
-  const handleAddressChange = (e) => {
-    const { name, value } = e.target;
+  const handleAddressChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+  
+   
   
     setAddress((prevAddress) => ({
       ...prevAddress,
@@ -1233,7 +1237,11 @@ function EditListing() {
           : "",
       },
     }));
+
+    
   };
+  
+
   
  
   const handleCategoryChange = (selectedOption) => {
@@ -1250,9 +1258,7 @@ function EditListing() {
     // Extract old (existingFiles as strings) and new files (updatedSelectedFiles as File objects)
     const { existingFiles, updatedSelectedFiles } = files; 
   
-    console.log('Existing Files:', existingFiles);
-    console.log('Updated Selected Files:', updatedSelectedFiles);
-  
+   
     
     // Set the old files (which are paths/URLs)
     setOldFiles(existingFiles); 
@@ -2939,28 +2945,7 @@ function EditListing() {
         return;
       }
 
-      // Check for City
-      if (
-        address.city.value.trim().length < 1 ||
-        address.city.value.length > 255 ||
-        urlPattern.test(address.city.value)
-      ) {
-        setIsSubmitting(false);
-        setAddress((prevAddress) => ({
-          ...prevAddress,
-          city: {
-            ...prevAddress.city,
-            error: true,
-            textError:
-              address.city.value.trim().length < 1
-                ? "City is required."
-                : address.city.value.length > 255
-                ? "City cannot exceed 255 characters."
-                : "City cannot contain URLs.",
-          },
-        }));
-        return;
-      }
+      
 
       // Check for ZIP code
       if (
