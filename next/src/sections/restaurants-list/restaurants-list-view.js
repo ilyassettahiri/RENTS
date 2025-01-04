@@ -116,10 +116,10 @@ export default function RestaurantsListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services'],
-    queryFn: () => CrudService.getSerice(),
+    queryKey: ['restaurants'],
+    queryFn: () => CrudService.getRestaurant(),
     onError: (error) => {
-      console.error('Failed to fetch initial services:', error);
+      console.error('Failed to fetch initial restaurants:', error);
     },
   });
 
@@ -176,7 +176,7 @@ export default function RestaurantsListView() {
     const location = searchLocation || "all-cities";
 
     // Construct the base URL path
-    let newPath = `${paths.career.root}/${location}`;
+    let newPath = `${paths.restaurant.restaurants}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
@@ -186,7 +186,7 @@ export default function RestaurantsListView() {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.career.root]);
+  }, [router, paths.restaurant.restaurants]);
 
 
 

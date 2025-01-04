@@ -145,6 +145,14 @@ use App\Http\Controllers\Api\V2\Front\JobPageC\DetailJobPageController;
 use App\Http\Controllers\Api\V2\Front\JobPageC\JobPageController;
 
 
+use App\Http\Controllers\Api\V2\Front\RestaurantC\DetailRestaurantController;
+use App\Http\Controllers\Api\V2\Front\RestaurantC\SearchRestaurantController;
+use App\Http\Controllers\Api\V2\Front\RestaurantC\RestaurantController;
+use App\Http\Controllers\Api\V2\Front\RestaurantPageC\DetailRestaurantPageController;
+use App\Http\Controllers\Api\V2\Front\RestaurantPageC\RestaurantPageController;
+
+
+
 use App\Http\Controllers\Api\V2\Front\StoreC\DetailStoreController;
 use App\Http\Controllers\Api\V2\Front\StoreC\StoreController;
 use App\Http\Controllers\Api\V2\Front\TermConditionC\DetailTermConditionController;
@@ -302,6 +310,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     $server->resource('jobs', JobController::class);
 
+    $server->resource('restaurants', RestaurantController::class);
 
     $server->resource('servicepages', ServicePageController::class);
 
@@ -395,6 +404,8 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('job/search', [SearchJobController::class, 'getSearchJobListings']);
 
+    Route::get('restaurant/search', [SearchRestaurantController::class, 'getSearchRestaurantListings']);
+
 
     Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
 
@@ -402,6 +413,8 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('service', [ServiceController::class, 'index']);
 
     Route::get('job', [JobController::class, 'index']);
+
+    Route::get('restaurant', [RestaurantController::class, 'index']);
 
 
     Route::get('business', [BusinessController::class, 'index']);
@@ -417,6 +430,10 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('searchjob/{city}', [SearchJobController::class, 'getSearchJobCity']);
     Route::get('searchjob/{city}/{type}', [SearchJobController::class, 'getSearchJobType']);
+
+
+    Route::get('searchrestaurant/{city}', [SearchRestaurantController::class, 'getSearchRestaurantCity']);
+    Route::get('searchrestaurant/{city}/{type}', [SearchRestaurantController::class, 'getSearchRestaurantType']);
 
 
 
@@ -480,6 +497,12 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('services/{url}', [ServicepageController::class, 'getService']);
 
     Route::get('servicepic/{url}', [ServicepageController::class, 'getServicepic']);
+
+
+    Route::get('restaurants/{url}', [RestaurantpageController::class, 'getRestaurant']);
+
+    Route::get('restaurantpic/{url}', [RestaurantpageController::class, 'getRestaurantpic']);
+
 
     // Job page
     Route::get('jobs/{url}', [JobpageController::class, 'getJob']);

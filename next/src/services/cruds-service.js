@@ -198,6 +198,26 @@ class CrudService {
     return HttpService.get(url);
   };
 
+
+
+
+  getSearchRestaurantCity = async (city, searchKeyword = '') => {
+    const searchjobcityEndpoint = `searchrestaurant/${city}`;
+    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+  getSearchRestaurantType = async (city, type, searchKeyword = '') => {
+    const searchjobcityEndpoint = `searchrestaurant/${city}/${type}`;
+    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
   getSearchServiceCity = async (city, searchKeyword = '') => {
     const searchcityserviceEndpoint = `searchservice/${city}`;
     const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
@@ -219,6 +239,24 @@ class CrudService {
     // Search Service
     getSearchServiceListings = async (search) => {
       const searchservicelistingsEndpoint = "service/search";
+      const queryString = new URLSearchParams(search).toString();
+      const url = `${searchservicelistingsEndpoint}?${queryString}`;
+
+      return HttpService.get(url);
+    };
+
+
+    getSearchJobListings = async (search) => {
+      const searchservicelistingsEndpoint = "job/search";
+      const queryString = new URLSearchParams(search).toString();
+      const url = `${searchservicelistingsEndpoint}?${queryString}`;
+
+      return HttpService.get(url);
+    };
+
+
+    getSearchRestaurantListings = async (search) => {
+      const searchservicelistingsEndpoint = "restaurant/search";
       const queryString = new URLSearchParams(search).toString();
       const url = `${searchservicelistingsEndpoint}?${queryString}`;
 
@@ -253,6 +291,10 @@ class CrudService {
           return HttpService.get(serviceEndpoint);
         };
 
+        getRestaurant = async () => {
+          const serviceEndpoint = "restaurant";
+          return HttpService.get(serviceEndpoint);
+        };
 
 
     // Business requests

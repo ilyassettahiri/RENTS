@@ -83,6 +83,9 @@ use App\JsonApi\V2\Scooters\ScooterSchema;
 use App\JsonApi\V2\Services\ServiceSchema;
 use App\JsonApi\V2\Jobs\JobSchema;
 
+use App\JsonApi\V2\Restaurants\RestaurantSchema;
+
+
 use App\JsonApi\V2\Sonorisations\SonorisationSchema;
 use App\JsonApi\V2\Surfs\SurfSchema;
 use App\JsonApi\V2\Tablettes\TabletteSchema;
@@ -308,7 +311,7 @@ class Server extends BaseServer
             ScooterSchema::class,
             ServiceSchema::class,
             JobSchema::class,
-
+            RestaurantSchema::class,
             SonorisationSchema::class,
             SurfSchema::class,
             TabletteSchema::class,

@@ -147,8 +147,8 @@ export default function RestaurantsListViewCity({ params, seoTitle , seoDescript
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services', city, getsearchKeyword],
-    queryFn: () => CrudService.getSearchServiceCity(city, getsearchKeyword),
+    queryKey: ['restaurants', city, getsearchKeyword],
+    queryFn: () => CrudService.getSearchRestaurantCity(city, getsearchKeyword),
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
     },
@@ -264,7 +264,7 @@ export default function RestaurantsListViewCity({ params, seoTitle , seoDescript
     const location = searchLocation || "all-cities";
 
     // Construct the base URL path
-    let newPath = `${paths.career.root}/${location}`;
+    let newPath = `${paths.restaurant.restaurants}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
@@ -274,7 +274,7 @@ export default function RestaurantsListViewCity({ params, seoTitle , seoDescript
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.career.root]);
+  }, [router, paths.restaurant.restaurants]);
 
 
 
