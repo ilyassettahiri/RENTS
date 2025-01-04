@@ -77,22 +77,21 @@ const getCityLabel = (city) => {
 };
 
 
+
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
 
   const cityLabel = getCityLabel(city);
 
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-  const listingEndpoint = `${API_URL}/services/${params.url}`;
+  const listingEndpoint = `${API_URL}/restaurants/${params.url}`;
 
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Hire ${type} in ${cityLabel} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${cityLabel}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingPicture = '/favicon/android-chrome-512x512.png';
+  let listingTitle = `أفضل المطاعم ${type} في ${cityLabel} - اكتشف النكهات على RENTS.ma`;
+  let listingDescription = `استكشف أفضل المطاعم ${type} في ${cityLabel}. احجز طاولة واستمتع بأطباق شهية وخدمة مميزة عبر RENTS.ma.`;
 
   try {
-    // Fetch the listing data
     const response = await axios.get(listingEndpoint, {
       headers: {
         'Content-Type': 'application/json',
@@ -104,67 +103,58 @@ export async function generateMetadata({ params }) {
 
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
-    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
-
+    const plainDescription = stripHtmlTags(rawDescription);
+    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription;
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
 
-
   return {
-
-    title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
-    description: `${type} في ${cityLabel}, ${listingDescription}`,
-
-    keywords: `${type} في ${cityLabel}, توظيف ${type} في ${cityLabel}, خدمات ${type} موثوقة ${cityLabel}, محترفو ${type} ${cityLabel}, ${type} على RENTS.ma`,
+    title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+    description: `${listingDescription}`,
+    keywords: `أفضل المطاعم ${type} في ${cityLabel}, مطاعم ${type} الموثوقة ${cityLabel}, تجربة طعام ${cityLabel}, ${type} على RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
-      url: `https://rents.ma/ar/services/${city}/${type}/${url}`,
-
-      title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
-      description: `${type} في ${cityLabel}, ${listingDescription}`,
-
+      url: `https://rents.ma/ar/restaurants/${city}/${type}/${url}`,
+      title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+      description: `${listingDescription}`,
       images: [
         {
-          url: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
+          url: listingPicture,
           width: 1200,
           height: 630,
-          alt: `توظيف ${type} في ${cityLabel} - خدمات موثوقة على RENTS.ma`,
+          alt: `أفضل المطاعم ${type} في ${cityLabel}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-
-      title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
-      description: `${type} في ${cityLabel}, ${listingDescription}`,
-
-      image: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
+      title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+      description: `${listingDescription}`,
+      image: listingPicture,
     },
     alternates: {
-      canonical: `https://rents.ma/ar/services/${city}/${type}/${url}`,
+      canonical: `https://rents.ma/ar/restaurants/${city}/${type}/${url}`,
       languages: {
-        en: `https://rents.ma/en/services/${city}/${type}/${url}`,
-        ar: `https://rents.ma/ar/services/${city}/${type}/${url}`,
-        fr: `https://rents.ma/fr/services/${city}/${type}/${url}`,
-      },
-    },
+        en: `https://rents.ma/en/restaurants/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/restaurants/${city}/${type}/${url}`,
+        ar: `https://rents.ma/ar/restaurants/${city}/${type}/${url}`
+      }
+    }
   };
 }
 
 export default async function RestaurantPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/services/${params.url}`;
+  const serviceEndpoint = `${API_URL}/restaurants/${params.url}`;
   const { city, type, url } = params;
   const authToken = cookies().get('authToken')?.value;
   const cityLabel = getCityLabel(city);
 
   try {
-    // Fetch service data server-side
     const response = await axios.get(serviceEndpoint, {
       headers: {
         'Content-Type': 'application/json',
@@ -175,25 +165,19 @@ export default async function RestaurantPage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `هل تبحث عن أفضل خدمات ${type} في ${cityLabel}؟
-    اكتشف أفضل مقدمي الخدمات المحترفين مثل "${listingTitle}" حصريًا على RENTS.ma،
-    المنصة الرائدة للخدمات الموثوقة في المغرب. ابحث عن مقدمي خدمات ${type} المميزين،
-    قارن الخيارات، واختر الأنسب لاحتياجاتك. سواء كنت تبحث عن خدمات شخصية، تحسين المنزل،
-    أو خبرة مهنية، فإن RENTS.ma يوصلك مع مقدمي الخدمات الموثوقين في ${cityLabel}.
-    تواصل مع مقدم الخدمة مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة للاستفسار والحجز بسهولة.`;
+    const seoDescription = `اكتشف مطاعم ${type} في ${cityLabel} عبر RENTS.ma. استمتع بتجربة طعام فريدة مع أطباق لذيذة وخدمة مميزة.`;
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
-        {/* Page-Specific Structured Data */}
         <Script
           type="application/ld+json"
-          id="service-page-structured-data"
+          id="restaurant-page-structured-data"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Service",
+              "@type": "Restaurant",
               name: `${type} في ${cityLabel}`,
-              description: `تفاصيل عن خدمات ${type} في ${cityLabel}. تواصل مع مقدمي الخدمات الموثوقين على RENTS.ma.`,
+              description: seoDescription,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",
@@ -202,19 +186,17 @@ export default async function RestaurantPage({ params }) {
               areaServed: city,
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": `https://rents.ma/ar/services/${city}/${type}/${url}`,
+                "@id": `https://rents.ma/ar/restaurants/${city}/${type}/${url}`,
               },
             }),
           }}
         />
-        <RestaurantPageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
+        <RestaurantPageView params={params} serviceData={serviceData} seoDescription={seoDescription} />
       </MainLayout>
     );
-
   } catch (error) {
     console.error('Error fetching service data:', error);
 
-    // Pass null to ServicePageView in case of an error
     return <RestaurantPageView params={params} serviceData={null} />;
   }
 }

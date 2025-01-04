@@ -1,6 +1,5 @@
 import MainLayout from 'src/layouts/main';
 
-
 import RestaurantsListViewType from 'src/sections/restaurants-list/restaurants-list-view-type';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -12,84 +11,72 @@ export async function generateMetadata({ params }) {
 
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-
   return {
-    title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-    description: `Need reliable ${type} services in ${displayCity}? RENTS.ma connects you with trusted professionals ready to meet your needs.`,
-    keywords: `Professional ${type} in ${displayCity}, ${type} services ${displayCity}, Reliable ${type} providers ${displayCity}, Hire ${type} in ${displayCity}, ${type} on RENTS.ma`,
+    title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
+    description: `Discover the best ${type} restaurants in ${displayCity} on RENTS.ma. Explore top-rated dining experiences and book your next meal with trusted listings today!`,
+    keywords: `Best ${type} restaurants in ${displayCity}, Fine dining ${type} in ${displayCity}, Local ${type} eateries ${displayCity}, Top-rated ${type} restaurants ${displayCity}, Trusted ${type} restaurants on RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/en/services/${city}/${type}`,
-      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-      description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+      url: `https://rents.ma/en/restaurants/${city}/${type}`,
+      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
+      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+          url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
+          alt: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-      description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
+      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on RENTS.ma.`,
+      image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
-      canonical: `https://rents.ma/en/services/${city}/${type}`,
+      canonical: `https://rents.ma/en/restaurants/${city}/${type}`,
       languages: {
-        en: `https://rents.ma/en/services/${city}/${type}`,
-        ar: `https://rents.ma/ar/services/${city}/${type}`,
-        fr: `https://rents.ma/fr/services/${city}/${type}`,
+        en: `https://rents.ma/en/restaurants/${city}/${type}`,
+        ar: `https://rents.ma/ar/restaurants/${city}/${type}`,
+        fr: `https://rents.ma/fr/restaurants/${city}/${type}`,
       },
     },
   };
 }
 
-
 const RestaurantsPageType = ({ params }) => {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
+  const seoTitle = `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`;
 
-  const seoTitle = `Hire Professional ${type} Services in ${displayCity} - Trusted Experts on RENTS.ma`;
-
-  const seoDescription = `Looking for reliable ${type} services in ${displayCity}?
-  RENTS.ma connects you with trusted professionals specializing in ${type} to meet your needs.
-  Whether you require home maintenance, event planning, technical support, or specialized professional services,
-  you can find top-rated providers in ${displayCity}. Explore verified experts, compare services, and book easily through RENTS.ma.
-  Contact providers directly via phone or use the secure chat feature for a smooth booking experience.`;
-
+  const seoDescription = `Looking for the best ${type} restaurants in ${displayCity}? Discover top-rated dining experiences on RENTS.ma. From local favorites to fine dining, explore the best culinary spots and book your next meal with trusted listings.`;
 
   return (
     <MainLayout>
-      {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
-        id="services-type-page-structured-data"
+        id="restaurants-type-page-structured-data"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `Professional ${type} in ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/en/services/${city}/${type}`,
-            description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
-
+            name: `Best ${type} Restaurants in ${displayCity} | RENTS.ma`,
+            url: `https://rents.ma/en/restaurants/${city}/${type}`,
+            description: `Explore the best ${type} restaurants in ${displayCity} on RENTS.ma. Find top-rated dining experiences and book your next meal with trusted listings.`,
           }),
         }}
       />
-      {/* Render Type-Specific Content */}
-      <RestaurantsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+      <RestaurantsListViewType params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
     </MainLayout>
   );
 };
 
 RestaurantsPageType.propTypes = {
   params: PropTypes.shape({
-    // Add the necessary params validation
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
   }).isRequired,

@@ -1,11 +1,9 @@
 import MainLayout from 'src/layouts/main';
 
-
 import RestaurantsView from 'src/sections/restaurants-list/restaurants-list-view';
 import Script from 'next/script';
 
 // ----------------------------------------------------------------------
-
 
 const topCitiesInMorocco = [
   { name: 'Casablanca', url: 'casablanca' },
@@ -24,71 +22,66 @@ const generateCityJobsListItems = (cities) =>
   cities.map((city, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `Services in ${city.name}`,
-    url: `https://rents.ma/en/services/${city.url}`,
+    name: `Restaurants in ${city.name}`,
+    url: `https://rents.ma/en/restaurants/${city.url}`,
 }));
 
-
 export const metadata = {
-  title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+  title: 'Best Restaurants in Morocco - Trusted Dining on RENTS.ma',
   description:
-    'Discover a wide range of professional services across Morocco on RENTS.ma. From home maintenance to personal care, connect with reliable providers to meet your needs nationwide.',
-  keywords: 'Professional services in Morocco, Home maintenance services, Personal care services, Trusted service providers in Morocco, Services on RENTS.ma',
+    'Discover the best restaurants in Morocco on RENTS.ma. From fine dining to local favorites, explore top culinary destinations and book your next meal with trusted listings.',
+  keywords: 'Best restaurants in Morocco, Moroccan cuisine, Fine dining Morocco, Local restaurants in Morocco, Trusted restaurants on RENTS.ma',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://rents.ma/en/services',
-    title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+    url: 'https://rents.ma/en/restaurants',
+    title: 'Best Restaurants in Morocco - Trusted Dining on RENTS.ma',
     description:
-      'Explore reliable professional services in Morocco. Connect with trusted providers for home maintenance, personal care, and more.',
+      'Explore the finest restaurants in Morocco. Find and book trusted dining experiences, from traditional Moroccan dishes to modern cuisine.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
+        url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Services in Morocco - Trusted Providers on RENTS.ma',
+        alt: 'Best Restaurants in Morocco - Trusted Dining on RENTS.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+    title: 'Best Restaurants in Morocco - Trusted Dining on RENTS.ma',
     description:
-      'Discover professional services across Morocco. Connect with reliable providers for home maintenance, personal care, and more.',
-    image: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
+      'Discover top-rated restaurants across Morocco. Find local favorites and international cuisines for your next meal.',
+    image: '/favicon/android-chrome-512x512.png',
   },
   alternates: {
-    canonical: 'https://rents.ma/en/services',
+    canonical: 'https://rents.ma/en/restaurants',
     languages: {
-      en: 'https://rents.ma/en/services',
-      ar: 'https://rents.ma/ar/services',
-      fr: 'https://rents.ma/fr/services',
+      en: 'https://rents.ma/en/restaurants',
+      ar: 'https://rents.ma/ar/restaurants',
+      fr: 'https://rents.ma/fr/restaurants',
     },
   },
 };
 
-
 export default function RestaurantsPage() {
-
-
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
-        id="services-page-structured-data"
+        id="restaurants-page-structured-data"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'Services in Morocco | RENTS.ma',
-            url: 'https://rents.ma/en/services',
+            name: 'Best Restaurants in Morocco | RENTS.ma',
+            url: 'https://rents.ma/en/restaurants',
             description:
-              'Explore trusted professional services in Morocco. Connect with providers for home maintenance, personal care, and more.',
+              'Explore the best restaurants in Morocco. Discover top-rated dining experiences and book your next meal with trusted listings.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: generateCityJobsListItems(topCitiesInMorocco),
-
             },
           }),
         }}
@@ -97,6 +90,4 @@ export default function RestaurantsPage() {
       <RestaurantsView />
     </MainLayout>
   );
-
-
 }

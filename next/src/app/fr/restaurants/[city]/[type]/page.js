@@ -1,7 +1,6 @@
 import MainLayout from 'src/layouts/main';
 
-
-import ServicesListViewType from 'src/sections/restaurants-list/restaurants-list-view-type';
+import RestaurantsListViewType from 'src/sections/restaurants-list/restaurants-list-view-type';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
@@ -12,85 +11,74 @@ export async function generateMetadata({ params }) {
 
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-
   return {
-    title: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur RENTS.ma`,
-    description: `Besoin de services ${type} fiables à ${displayCity} ? RENTS.ma vous met en relation avec des professionnels de confiance prêts à répondre à vos besoins.`,
-    keywords: `Services professionnels ${type} à ${displayCity}, Prestations ${type} à ${displayCity}, Fournisseurs ${type} fiables ${displayCity}, Engagez ${type} à ${displayCity}, ${type} sur RENTS.ma`,
+    title: `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
+    description: `Découvrez les meilleurs restaurants ${type} à ${displayCity} sur RENTS.ma. Profitez d'une expérience culinaire unique avec des établissements de confiance.`,
+    keywords: `Restaurants ${type} à ${displayCity}, Cuisine ${type} à ${displayCity}, Meilleurs restaurants au Maroc, Cuisine locale ${type} à ${displayCity}, Établissements culinaires ${type} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/services/${city}/${type}`,
-      title: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur RENTS.ma`,
-      description: `Découvrez des services ${type} fiables à ${displayCity} sur RENTS.ma. Connectez-vous avec des professionnels qualifiés pour répondre à vos besoins.`,
+      url: `https://rents.ma/fr/restaurants/${city}/${type}`,
+      title: `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
+      description: `Découvrez les meilleurs restaurants ${type} à ${displayCity}. Réservez et explorez des expériences culinaires exceptionnelles avec RENTS.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur RENTS.ma`,
+          alt: `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur RENTS.ma`,
-      description: `Découvrez des services ${type} fiables à ${displayCity} sur RENTS.ma. Connectez-vous avec des professionnels qualifiés pour répondre à vos besoins.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      title: `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
+      description: `Découvrez les meilleurs restaurants ${type} à ${displayCity} sur RENTS.ma. Réservez et explorez des établissements gastronomiques de confiance.`,
+      image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
-      canonical: `https://rents.ma/fr/services/${city}/${type}`,
+      canonical: `https://rents.ma/fr/restaurants/${city}/${type}`,
       languages: {
-        en: `https://rents.ma/en/services/${city}/${type}`,
-        ar: `https://rents.ma/ar/services/${city}/${type}`,
-        fr: `https://rents.ma/fr/services/${city}/${type}`,
+        en: `https://rents.ma/en/restaurants/${city}/${type}`,
+        ar: `https://rents.ma/ar/restaurants/${city}/${type}`,
+        fr: `https://rents.ma/fr/restaurants/${city}/${type}`,
       },
     },
   };
 }
 
-
-
 const RestaurantsPageType = ({ params }) => {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Engagez des services professionnels de ${type} à ${displayCity} - Experts de confiance sur RENTS.ma`;
+  const seoTitle = `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`;
 
-  const seoDescription = `Vous recherchez des services de ${type} fiables à ${displayCity} ?
-  RENTS.ma vous connecte avec des professionnels de confiance spécialisés dans ${type} pour répondre à vos besoins.
-  Que vous ayez besoin de services de maintenance, de planification d'événements, d'assistance technique ou d'autres services spécialisés,
-  trouvez les meilleurs prestataires à ${displayCity}. Explorez des experts vérifiés, comparez les services et réservez facilement via RENTS.ma.
-  Contactez directement les prestataires par téléphone ou utilisez la fonction de chat sécurisé pour une réservation sans tracas.`;
-
+  const seoDescription = `Découvrez les meilleurs restaurants ${type} à ${displayCity} sur RENTS.ma. Explorez des établissements de confiance offrant des expériences culinaires exceptionnelles.`;
 
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
-        id="services-type-page-structured-data"
+        id="restaurants-type-page-structured-data"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `Services Professionnels ${type} à ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/fr/services/${city}/${type}`,
-            description: `Trouvez des services ${type} fiables à ${displayCity} sur RENTS.ma. Connectez-vous avec des professionnels qualifiés pour répondre à vos besoins.`,
-
+            name: `Meilleurs Restaurants ${type} à ${displayCity} | RENTS.ma`,
+            url: `https://rents.ma/fr/restaurants/${city}/${type}`,
+            description: `Découvrez les meilleurs restaurants ${type} à ${displayCity}. Profitez d'une expérience culinaire exceptionnelle avec RENTS.ma.`,
           }),
         }}
       />
       {/* Render Type-Specific Content */}
-      <RestaurantsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+      <RestaurantsListViewType params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
     </MainLayout>
   );
 };
 
-
 RestaurantsPageType.propTypes = {
   params: PropTypes.shape({
-    // Add the necessary params validation
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
   }).isRequired,

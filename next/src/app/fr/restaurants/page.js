@@ -1,6 +1,5 @@
 import MainLayout from 'src/layouts/main';
 
-
 import RestaurantsView from 'src/sections/restaurants-list/restaurants-list-view';
 import Script from 'next/script';
 
@@ -23,78 +22,72 @@ const generateCityJobsListItems = (cities) =>
   cities.map((city, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `Services in ${city.name}`,
-    url: `https://rents.ma/fr/services/${city.url}`,
+    name: `Restaurants in ${city.name}`,
+    url: `https://rents.ma/fr/restaurants/${city.url}`,
 }));
 
-
 export const metadata = {
-  title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+  title: 'Restaurants au Maroc - Meilleurs Établissements sur RENTS.ma',
   description:
-    'Découvrez une large gamme de services professionnels au Maroc sur RENTS.ma. De l’entretien de la maison aux soins personnels, connectez-vous avec des prestataires fiables pour répondre à vos besoins.',
-  keywords: 'Services professionnels au Maroc, Services d’entretien de maison, Services de soins personnels, Prestataires de confiance au Maroc, Services sur RENTS.ma',
+    'Découvrez les meilleurs restaurants au Maroc sur RENTS.ma. Explorez une sélection variée de restaurants de confiance offrant des expériences culinaires exceptionnelles.',
+  keywords: 'Restaurants au Maroc, Meilleurs restaurants au Maroc, Restaurants de confiance au Maroc, Cuisine marocaine, Établissements culinaires Maroc',
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://rents.ma/fr/services',
-    title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+    url: 'https://rents.ma/fr/restaurants',
+    title: 'Restaurants au Maroc - Meilleurs Établissements sur RENTS.ma',
     description:
-      'Explorez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires de confiance pour l’entretien de la maison, les soins personnels, et plus encore.',
+      'Explorez des restaurants fiables au Maroc. Connectez-vous avec des établissements de confiance pour découvrir la cuisine marocaine et internationale.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
+        url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+        alt: 'Restaurants au Maroc - Meilleurs Établissements sur RENTS.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+    title: 'Restaurants au Maroc - Meilleurs Établissements sur RENTS.ma',
     description:
-      'Découvrez des services professionnels au Maroc. Connectez-vous avec des prestataires fiables pour l’entretien de la maison, les soins personnels, et plus encore.',
-    image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
+      'Découvrez les meilleurs restaurants au Maroc sur RENTS.ma. Explorez une variété d établissements de confiance pour une expérience culinaire exceptionnelle.',
+    image: '/favicon/android-chrome-512x512.png',
   },
   alternates: {
-    canonical: 'https://rents.ma/fr/services',
+    canonical: 'https://rents.ma/fr/restaurants',
     languages: {
-      en: 'https://rents.ma/en/services',
-      ar: 'https://rents.ma/ar/services',
-      fr: 'https://rents.ma/fr/services',
+      en: 'https://rents.ma/en/restaurants',
+      ar: 'https://rents.ma/ar/restaurants',
+      fr: 'https://rents.ma/fr/restaurants',
     },
   },
 };
 
 export default function RestaurantsPage() {
-
-
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
-        id="services-page-structured-data"
+        id="restaurants-page-structured-data"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'Services au Maroc | RENTS.ma',
-            url: 'https://rents.ma/fr/services',
+            name: 'Restaurants au Maroc | RENTS.ma',
+            url: 'https://rents.ma/fr/restaurants',
             description:
-              'Découvrez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires pour l’entretien de la maison, les soins personnels, et plus encore.',
+              'Découvrez les meilleurs restaurants au Maroc sur RENTS.ma. Explorez des établissements de confiance offrant des expériences culinaires exceptionnelles.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: generateCityJobsListItems(topCitiesInMorocco),
-
             },
           }),
         }}
       />
-      {/* Render Services Content */}
+      {/* Render Restaurants Content */}
       <RestaurantsView />
     </MainLayout>
   );
-
-
 }

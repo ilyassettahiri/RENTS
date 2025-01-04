@@ -23,6 +23,7 @@ import ServiceSearch from 'src/sections/components/services/filters/services-sea
 
 
 import ListingsCarousel from 'src/sections/home/listings-carousel';
+import ListingList from 'src/sections/components/listings/list/listings-list';
 
 
 import HomeHeroSkeleton from './home-hero-skeleton';
@@ -32,7 +33,6 @@ import HomeHero from './home-hero';
 import BlogHomeLatestPosts from '../blog/travel/home-posts';
 
 
-import ListingList from 'src/sections/components/listings/list/listings-list';
 
 
 

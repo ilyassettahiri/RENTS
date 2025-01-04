@@ -67,42 +67,41 @@ const getCityLabel = (city) => {
   return cityObj ? cityObj.label : city;
 };
 
-
 export async function generateMetadata({ params }) {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-    description: `ابحث عن محترفين مهرة للعمل في ${cityLabel} على RENTS.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${cityLabel} اليوم!`,
-    keywords: `الخدمات المهنية في ${cityLabel}, توظيف محترفين مهرة في ${cityLabel}, مقدمو الخدمات في ${cityLabel}, خدمات موثوقة في ${cityLabel}, خدمات في ${cityLabel} على RENTS.ma`,
+    title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+    description: `اكتشف أفضل المطاعم في ${cityLabel} على RENTS.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقًا لذيذة ومميزة.`,
+    keywords: `مطاعم في ${cityLabel}, أفضل المطاعم في ${cityLabel}, مطاعم موثوقة في ${cityLabel}, تجربة طعام في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
-      url: `https://rents.ma/ar/services/${city}`,
-      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      url: `https://rents.ma/ar/restaurants/${city}`,
+      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+      description: `اكتشف أفضل المطاعم في ${cityLabel}. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباقًا متنوعة.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+          url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+          alt: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+      description: `اكتشف أفضل المطاعم في ${cityLabel}. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباقًا متنوعة.`,
+      image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
-      canonical: `https://rents.ma/ar/services/${city}`,
+      canonical: `https://rents.ma/ar/restaurants/${city}`,
       languages: {
-        en: `https://rents.ma/en/services/${city}`,
-        ar: `https://rents.ma/ar/services/${city}`,
-        fr: `https://rents.ma/fr/services/${city}`,
+        en: `https://rents.ma/en/restaurants/${city}`,
+        ar: `https://rents.ma/ar/restaurants/${city}`,
+        fr: `https://rents.ma/fr/restaurants/${city}`,
       },
     },
   };
@@ -112,56 +111,25 @@ const RestaurantsPageCity = ({ params }) => {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `استأجر خدمات احترافية في ${cityLabel} - مزودو خدمات موثوقون على RENTS.ma`;
-
-  const seoDescription = `هل تبحث عن خدمات احترافية موثوقة في ${cityLabel}؟
-  اكتشف مجموعة واسعة من مقدمي الخدمات المهرة على RENTS.ma، المنصة الرائدة للإيجارات والخدمات الموثوقة في المغرب.
-  سواء كنت بحاجة إلى خدمات صيانة منزلية، إصلاح سيارات، أو خدمات تموين، يربطك RENTS.ma بأفضل مزودي الخدمات في ${cityLabel}.
-  استكشف خيارات متنوعة، قارن الأسعار، وتواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو ميزة الدردشة الآمنة لتجربة حجز خالية من المتاعب.`;
-
-
+  const seoTitle = `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`;
+  const seoDescription = `اكتشف أفضل المطاعم في ${cityLabel} على RENTS.ma. استمتع بتجربة طعام فريدة ومميزة مع مطاعم موثوقة.`;
 
   return (
     <MainLayout>
-      {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
-        id="services-city-page-structured-data"
+        id="restaurants-city-page-structured-data"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `الخدمات المهنية في ${cityLabel} | RENTS.ma`,
-            url: `https://rents.ma/ar/services/${city}`,
-            description: `استكشف خدمات مهنية موثوقة في ${cityLabel}. تواصل مع مقدمي الخدمات المهرة لتلبية احتياجاتك.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'خدمات صيانة المنزل',
-                  url: `https://rents.ma/ar/services/${city}/nettoyage`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'خدمات العناية الشخصية',
-                  url: `https://rents.ma/ar/services/${city}/car-repair`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'خدمات traiteur',
-                  url: `https://rents.ma/ar/services/${city}/traiteur`,
-                },
-              ],
-            },
+            name: `أفضل المطاعم في ${cityLabel} | RENTS.ma`,
+            url: `https://rents.ma/ar/restaurants/${city}`,
+            description: `اكتشف أفضل المطاعم في ${cityLabel} واستمتع بتجربة طعام مميزة مع مطاعم موثوقة.`,
           }),
         }}
       />
-      {/* Render Services-Specific Content */}
-      <RestaurantsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+      <RestaurantsListViewCity params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
     </MainLayout>
   );
 };

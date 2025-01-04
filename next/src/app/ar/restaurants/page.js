@@ -1,6 +1,5 @@
 import MainLayout from 'src/layouts/main';
 
-
 import RestaurantsView from 'src/sections/restaurants-list/restaurants-list-view';
 import Script from 'next/script';
 
@@ -23,45 +22,44 @@ const generateCityJobsListItems = (cities) =>
   cities.map((city, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `Services in ${city.name}`,
-    url: `https://rents.ma/ar/services/${city.url}`,
+    name: `مطاعم في ${city.name}`,
+    url: `https://rents.ma/ar/restaurants/${city.url}`,
 }));
 
-
 export const metadata = {
-  title: 'الخدمات في المغرب - مقدمو الخدمات الموثوقون على RENTS.ma',
+  title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
   description:
-    'اكتشف مجموعة واسعة من الخدمات المهنية عبر المغرب على RENTS.ma. من صيانة المنزل إلى العناية الشخصية، تواصل مع مقدمي الخدمات الموثوقين لتلبية احتياجاتك في جميع أنحاء البلاد.',
-  keywords: 'الخدمات المهنية في المغرب، خدمات صيانة المنزل، خدمات العناية الشخصية، مقدمو خدمات موثوقون في المغرب، الخدمات على RENTS.ma',
+    'اكتشف أفضل المطاعم في المغرب على RENTS.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقاً متنوعة ولذيذة.',
+  keywords: 'مطاعم في المغرب، أفضل المطاعم في المغرب، مطاعم موثوقة، تجربة طعام مميزة، مطاعم على RENTS.ma',
   openGraph: {
     type: 'website',
     locale: 'ar_MA',
-    url: 'https://rents.ma/ar/services',
-    title: 'الخدمات في المغرب - مقدمو الخدمات الموثوقون على RENTS.ma',
+    url: 'https://rents.ma/ar/restaurants',
+    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
     description:
-      'استكشف خدمات مهنية موثوقة في المغرب. تواصل مع مقدمي خدمات موثوقين لصيانة المنزل، العناية الشخصية، والمزيد.',
+      'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالخدمات أو صورة عامة
+        url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'الخدمات في المغرب - مقدمو الخدمات الموثوقون على RENTS.ma',
+        alt: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'الخدمات في المغرب - مقدمو الخدمات الموثوقون على RENTS.ma',
+    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
     description:
-      'اكتشف خدمات مهنية عبر المغرب. تواصل مع مقدمي خدمات موثوقين لصيانة المنزل، العناية الشخصية، والمزيد.',
-    image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالخدمات أو صورة عامة
+      'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
+    image: '/favicon/android-chrome-512x512.png',
   },
   alternates: {
-    canonical: 'https://rents.ma/ar/services',
+    canonical: 'https://rents.ma/ar/restaurants',
     languages: {
-      en: 'https://rents.ma/en/services',
-      ar: 'https://rents.ma/ar/services',
-      fr: 'https://rents.ma/fr/services',
+      en: 'https://rents.ma/en/restaurants',
+      ar: 'https://rents.ma/ar/restaurants',
+      fr: 'https://rents.ma/fr/restaurants',
     },
   },
 };
@@ -77,19 +75,18 @@ export default function RestaurantsPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'الخدمات في المغرب | RENTS.ma',
-            url: 'https://rents.ma/ar/services',
+            name: 'أفضل المطاعم في المغرب | RENTS.ma',
+            url: 'https://rents.ma/ar/restaurants',
             description:
-              'استكشف خدمات مهنية موثوقة في المغرب. تواصل مع مقدمي خدمات لصيانة المنزل، العناية الشخصية، والمزيد.',
+              'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: generateCityJobsListItems(topCitiesInMorocco),
-
             },
           }),
         }}
       />
-      {/* Render Services Content */}
+      {/* Render Restaurants Content */}
       <RestaurantsView />
     </MainLayout>
   );

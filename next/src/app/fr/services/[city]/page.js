@@ -11,9 +11,7 @@ export async function generateMetadata({ params }) {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle= `Find `;
 
-  const seoDescription = `Looking `;
 
   return {
     title: `Trouvez des Services Professionnels à ${displayCity} - Prestataires de Confiance sur RENTS.ma`,
