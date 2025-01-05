@@ -266,7 +266,7 @@ class SearchRestaurantController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->theme,
 
 
                         'category' => 'restaurants',
@@ -364,7 +364,7 @@ class SearchRestaurantController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->theme,
 
 
                         'category' => 'restaurants',
@@ -520,7 +520,7 @@ class SearchRestaurantController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->theme,
 
 
                         'category' => 'restaurants',
@@ -679,7 +679,7 @@ class SearchRestaurantController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->theme,
 
 
                         'category' => 'restaurants',

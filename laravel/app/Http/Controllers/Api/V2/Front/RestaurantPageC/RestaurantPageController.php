@@ -378,7 +378,7 @@ class RestaurantPageController extends JsonApiController
 
                     'category' => "restaurants",
 
-                    'jobtype' => $service->type_service,
+                    'jobtype' => $service->theme,
 
 
 
@@ -506,7 +506,7 @@ class RestaurantPageController extends JsonApiController
                                 'price' => $listing->price,
                                 'url' => $listing->url,
 
-                                'jobtype' => $listing->type_service,
+                                'jobtype' => $listing->theme,
 
 
                                 'created_at' => $listing->created_at,
@@ -572,7 +572,7 @@ class RestaurantPageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->type_service,
+                            'jobtype' => $recentlisting->theme,
 
 
                             'images' => $recentlisting->servicesimg->map(function ($image) {

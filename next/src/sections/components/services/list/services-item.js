@@ -111,8 +111,8 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
       return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
     }
 
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    if (category === 'restaurants') {
+      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;  // Correct URL for jobs category
     }
     return ''; // Default return value if no conditions are met
 

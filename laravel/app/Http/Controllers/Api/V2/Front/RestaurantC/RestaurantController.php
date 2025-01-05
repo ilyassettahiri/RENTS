@@ -99,7 +99,7 @@ class RestaurantController extends JsonApiController
 
                     'averageRating' => $averageRating, // Include average rating
 
-                    'jobtype' => $service->type_service,
+                    'jobtype' => $service->theme,
 
                     'category' => 'restaurants',
                     'url' => $service->url,

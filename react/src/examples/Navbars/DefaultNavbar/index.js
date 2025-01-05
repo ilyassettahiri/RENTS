@@ -125,15 +125,7 @@ function DefaultNavbar({ routes, transparent, light, action }) {
               color={light ? "white" : "dark"}
               sx={{ cursor: "pointer", userSelect: "none" }}
             >
-              <SoftTypography
-                variant="button"
-                fontWeight="regular"
-                textTransform="capitalize"
-                color="inherit"
-                sx={{ fontWeight: "100%" }}
-              >
-                Home
-              </SoftTypography>
+              
 
               <SoftTypography
                 variant="button"
@@ -144,6 +136,28 @@ function DefaultNavbar({ routes, transparent, light, action }) {
               >
                 Services
               </SoftTypography>
+
+              <SoftTypography
+                variant="button"
+                fontWeight="regular"
+                textTransform="capitalize"
+                color="inherit"
+                sx={{ fontWeight: "100%" }}
+              >
+                Restaurants
+              </SoftTypography>
+
+
+              <SoftTypography
+                variant="button"
+                fontWeight="regular"
+                textTransform="capitalize"
+                color="inherit"
+                sx={{ fontWeight: "100%" }}
+              >
+                Jobs
+              </SoftTypography>
+
 
               <SoftTypography
                 variant="button"
@@ -189,20 +203,7 @@ function DefaultNavbar({ routes, transparent, light, action }) {
 
 
                     <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
-                      <Badge badgeContent={2} color="info">
-
-                        <IconButton
-                         
-
-
-                          size="small"
-                          color="inherit"
-                          sx={{ p: 0 }}
-                        >
-                          <Iconify icon="carbon:favorite" width={24} />
-                        </IconButton>
                       
-                      </Badge>
 
                       <IconButton
                         
