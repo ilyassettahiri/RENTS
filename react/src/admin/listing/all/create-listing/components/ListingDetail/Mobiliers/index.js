@@ -33,6 +33,11 @@ const icon10 = `${imagePath}/categoryicons/mobiliers/size.svg`;
 const icon11 = `${imagePath}/categoryicons/mobiliers/theme.svg`;
 const icon12 = `${imagePath}/categoryicons/mobiliers/weight.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon14 = `${imagePath}/categoryicons/furnitures/cruise_capacity.svg`;
+const icon15 = `${imagePath}/categoryicons/apartments/service.svg`;
+const icon16 = `${imagePath}/categoryicons/apartments/kitchen.svg`;
+const icon17 = `${imagePath}/categoryicons/riads/view.svg`;
+
 
 export {
   icon1,
@@ -47,106 +52,55 @@ export {
   icon10,
   icon11,
   icon12,
-  icon30
+  icon30,
+  icon14,
+  icon15,
+  icon16,
+  icon17
 };
 
 
 const MoreDetails = [
-  { value: 'Adjustable Height', label: 'Adjustable Height' },
-  { value: 'Foldable', label: 'Foldable' },
-  { value: 'Water-resistant', label: 'Water-resistant' },
-  { value: 'Fire-retardant', label: 'Fire-retardant' },
-  { value: 'Eco-friendly', label: 'Eco-friendly' },
-  { value: 'Multi-functional', label: 'Multi-functional' },
-  { value: 'UV-resistant', label: 'UV-resistant' },
-  { value: 'Scratch-resistant', label: 'Scratch-resistant' },
-  { value: 'Easy to Clean', label: 'Easy to Clean' },
-  { value: 'Stackable', label: 'Stackable' },
-  { value: 'Customizable', label: 'Customizable' },
   { value: 'Pet-friendly', label: 'Pet-friendly' },
-  { value: 'Ergonomic Design', label: 'Ergonomic Design' }
+  { value: 'Family-friendly', label: 'Family-friendly' },
+  { value: 'Live Music', label: 'Live Music' },
+  { value: 'Outdoor Seating', label: 'Outdoor Seating' },
+  { value: 'Kids Play Area', label: 'Kids Play Area' },
+  { value: 'Smoking Area', label: 'Smoking Area' },
 ];
 
 
 
 const MobilierMaterial = [
-  { value: 'Wood', label: 'Wood' },
-  { value: 'Metal', label: 'Metal' },
-  { value: 'Glass', label: 'Glass' },
-  { value: 'Plastic', label: 'Plastic' },
-  { value: 'Fabric', label: 'Fabric' },
-  { value: 'Leather', label: 'Leather' },
-  { value: 'Stone', label: 'Stone' },
-  { value: 'Ceramic', label: 'Ceramic' },
-  { value: 'Wicker/Rattan', label: 'Wicker/Rattan' },
-  { value: 'Bamboo', label: 'Bamboo' },
-  { value: 'Concrete', label: 'Concrete' },
-  { value: 'Marble', label: 'Marble' },
-  { value: 'Resin', label: 'Resin' },
-  { value: 'Acrylic', label: 'Acrylic' }
+  { value: 'Indoor', label: 'Indoor' },
+  { value: 'Outdoor', label: 'Outdoor' },
+  { value: 'Private Dining', label: 'Private Dining' },
+  { value: 'Rooftop', label: 'Rooftop' },
+  { value: 'Garden', label: 'Garden' },
 ];
-const MobilierTheme = [
-  { value: 'Modern', label: 'Modern' },
-  { value: 'Minimalist', label: 'Minimalist' },
-  { value: 'Scandinavian', label: 'Scandinavian' },
-  { value: 'Industrial', label: 'Industrial' },
-  { value: 'Rustic', label: 'Rustic' },
-  { value: 'Vintage', label: 'Vintage' },
-  { value: 'Bohemian', label: 'Bohemian' },
-  { value: 'Coastal', label: 'Coastal' },
-  { value: 'Mid-Century Modern', label: 'Mid-Century Modern' },
-  { value: 'Farmhouse', label: 'Farmhouse' },
-  { value: 'Mediterranean', label: 'Mediterranean' },
-  { value: 'Art Deco', label: 'Art Deco' },
-  { value: 'Tropical', label: 'Tropical' },
-  { value: 'Eclectic', label: 'Eclectic' },
-  { value: 'Contemporary', label: 'Contemporary' },
-  { value: 'Traditional', label: 'Traditional' }
-];
+
 const MobilierPlant = [
-  { value: 'Potted Plants', label: 'Potted Plants' },
-  { value: 'Hanging Plants', label: 'Hanging Plants' },
-  { value: 'Terrariums', label: 'Terrariums' },
-  { value: 'Plant Stands', label: 'Plant Stands' },
-  { value: 'Wall-mounted Planters', label: 'Wall-mounted Planters' },
-  { value: 'Vertical Gardens', label: 'Vertical Gardens' },
-  { value: 'Succulent Arrangements', label: 'Succulent Arrangements' },
-  { value: 'Bonsai Trees', label: 'Bonsai Trees' },
-  { value: 'Air Plants', label: 'Air Plants' },
-  { value: 'Floral Arrangements', label: 'Floral Arrangements' }
+  { value: 'Cozy', label: 'Cozy' },
+  { value: 'Modern', label: 'Modern' },
+  { value: 'Elegant', label: 'Elegant' },
+  { value: 'Minimalist', label: 'Minimalist' },
+  { value: 'Rustic', label: 'Rustic' }
+
 ];
 const MobilierLight = [
-  { value: 'String Lights', label: 'String Lights' },
-  { value: 'Fairy Lights', label: 'Fairy Lights' },
-  { value: 'LED Rope Lights', label: 'LED Rope Lights' },
-  { value: 'Lanterns', label: 'Lanterns' },
-  { value: 'Chandeliers', label: 'Chandeliers' },
-  { value: 'Pendant Lights', label: 'Pendant Lights' },
-  { value: 'Wall Sconces', label: 'Wall Sconces' },
-  { value: 'Table Lamps', label: 'Table Lamps' },
-  { value: 'Floor Lamps', label: 'Floor Lamps' },
-  { value: 'Candle Holders', label: 'Candle Holders' },
-  { value: 'Neon Signs', label: 'Neon Signs' },
-  { value: 'Light Projectors', label: 'Light Projectors' },
-  { value: 'Fiber Optic Lights', label: 'Fiber Optic Lights' },
-  { value: 'LED Candles', label: 'LED Candles' }
+  { value: 'Delivery', label: 'Delivery' },
+  { value: 'Takeaway', label: 'Takeaway' },
+  { value: 'Catering', label: 'Catering' },
+  { value: 'Dine-in', label: 'Dine-in' },
+  { value: 'Buffet', label: 'Buffet' }
 ];
-const MobilierFestive = [
-  { value: 'Christmas', label: 'Christmas' },
-  { value: 'Easter', label: 'Easter' },
-  { value: 'Halloween', label: 'Halloween' },
-  { value: 'Thanksgiving', label: 'Thanksgiving' },
-  { value: 'Valentines Day', label: 'Valentines Day' }
-];
+
 const MobilierOther = [
-  { value: 'table', label: 'table' },
-  { value: 'chairs', label: 'chairs' },
-  { value: 'sofa', label: 'sofa' },
-  { value: 'rug', label: 'rug' },
-  { value: 'curtains', label: 'curtains' },
-  { value: 'cushions', label: 'cushions' },
-  { value: 'bench', label: 'bench' },
-  { value: 'table decorations', label: 'table decorations' }
+  { value: 'Parking', label: 'Parking' },
+  { value: 'WiFi', label: 'WiFi' },
+  { value: 'Wheelchair Accessible', label: 'Wheelchair Accessible' },
+  { value: 'Pet Allowed', label: 'Pet Allowed' },
+  { value: 'Reservation Required', label: 'Reservation Required' }
 ];
 
 function Mobiliers({ onDataChange, initialState, isOpen }) {
@@ -174,9 +128,34 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Material"
+        image={<img src={icon16} style={{ width: '40px' }} />}
+        title="Cuisine Type"
+        open={collapse2}
+        onClick={() => setCollapse2(!collapse2)}
+      >
+       
+
+          <FormField
+            
+            type="text"
+            name="theme"
+            placeholder="Ex: Italian - Japanese - Moroccan  - Indian"
+            value={initiallistingsData.theme}
+            onChange={(e) => handleSelectChange("theme", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+      <CollapseList
+        image={<img src={icon17} style={{ width: '40px' }} />}
+        title="Dining Options"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -187,30 +166,10 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("material", options)}
         />
       </CollapseList>
+
       <CollapseList
-        image={<img src={icon11} style={{ width: '40px' }} />}
-        title="Theme"
-        open={collapse2}
-        onClick={() => setCollapse2(!collapse2)}
-      >
-       
-
-          <FormField
-            
-            type="text"
-            name="theme"
-            placeholder="Enter theme"
-            value={initiallistingsData.theme}
-            onChange={(e) => handleSelectChange("theme", e.target.value)}
-          />
-
-
-
-
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon8} style={{ width: '40px' }} />}
-        title="Plant Decorations"
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Ambiance"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
@@ -222,8 +181,8 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
         />
       </CollapseList>
       <CollapseList
-        image={<img src={icon4} style={{ width: '40px' }} />}
-        title="Light Decorations"
+        image={<img src={icon15} style={{ width: '40px' }} />}
+        title="Services"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
@@ -234,9 +193,10 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("lightDecorations", options)}
         />
       </CollapseList>
+
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Festive decorations"
+        image={<img src={icon14} style={{ width: '40px' }} />}
+        title="Table Capacity"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
@@ -250,7 +210,7 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="festiveDecorations"
-            placeholder="Enter Festive Decorations"
+            placeholder="Enter Table Capacity (Number of People)"
             value={initiallistingsData.festiveDecorations}
             onChange={(e) => handleSelectChange("festiveDecorations", e.target.value)}
           />
@@ -260,7 +220,7 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Other Equipment"
+        title="Facilities"
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
       >

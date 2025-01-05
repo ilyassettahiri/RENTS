@@ -154,9 +154,10 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
                   <ListingSummary
                     specifications={memoizedserviceData.specifications}
                     description={memoizedserviceData.description}
-                    category="services"
+                    category="restaurants"
                   />
 
+                  <Map offices={serviceData.data} sx={{ borderRadius: 2 }} />
 
 
               </Grid>
@@ -165,12 +166,6 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
 
 
-
-            <Stack spacing={3} sx={{ my: 6 }}>
-
-
-               <Map offices={serviceData.data} sx={{ borderRadius: 2 }} />
-            </Stack>
 
 
 
@@ -189,7 +184,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
 
               <Review
-                category="services"
+                category="restaurants"
                 url={url}
                 reviews={memoizedserviceData.reviewsListings}
                 seller={memoizedserviceData.seller}
@@ -202,7 +197,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
             <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />
 
-            <Typography variant="h4" sx={{ my: 6 }}> Similar Services  </Typography>
+            <Typography variant="h4" sx={{ my: 6 }}> Similar Restaurants  </Typography>
 
 
 

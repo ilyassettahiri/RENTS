@@ -130,6 +130,43 @@ const config = {
 
 
 
+
+
+
+
+              {
+                loc: `/${lang}/restaurants/${listing.attributes.city}`,
+                changefreq: 'daily',
+                priority: 0.8,
+                lastmod: listing.attributes.updated_at || new Date().toISOString(),
+              },
+              {
+                loc: `/${lang}/restaurants/${listing.attributes.city}/${listing.attributes.type}`,
+                changefreq: 'daily',
+                priority: 0.7,
+                lastmod: listing.attributes.updated_at || new Date().toISOString(),
+              },
+
+
+
+              {
+                loc: `/${lang}/restaurants/all-cities`,
+                changefreq: 'daily',
+                priority: 0.8,
+                lastmod: listing.attributes.updated_at || new Date().toISOString(),
+              },
+
+              {
+                loc: `/${lang}/restaurants/all-cities/${listing.attributes.type}`,
+                changefreq: 'daily',
+                priority: 0.8,
+                lastmod: listing.attributes.updated_at || new Date().toISOString(),
+              },
+
+
+
+
+
               {
                 loc: `/${lang}/services/${listing.attributes.city}`,
                 changefreq: 'daily',
@@ -180,6 +217,13 @@ const config = {
                 changefreq: 'daily',
                 priority: 0.7,
                 lastmod: listing.attributes.updated_at || new Date().toISOString(),
+              });
+            } else if (listing.attributes.category === 'restaurants') {
+              paths.push({
+                  loc: `/${lang}/restaurants/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  changefreq: 'daily',
+                  priority: 0.7,
+                  lastmod: listing.attributes.updated_at || new Date().toISOString(),
               });
             } else {
               paths.push({

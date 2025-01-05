@@ -122,6 +122,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
                   category="jobs"
                   />
 
+                  <Map offices={jobData.data} sx={{ borderRadius: 2 }} />
 
 
               </Grid>
@@ -130,12 +131,6 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-
-            <Stack spacing={3} sx={{ my: 6 }}>
-
-
-               <Map offices={jobData.data} sx={{ borderRadius: 2 }} />
-            </Stack>
 
 
 

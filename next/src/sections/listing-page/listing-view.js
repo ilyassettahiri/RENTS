@@ -151,6 +151,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
                   />
 
 
+                  <Map offices={listingData.data} sx={{ borderRadius: 2 }} />
 
 
 
@@ -160,11 +161,6 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
 
 
-          <Stack spacing={3} sx={{ my: 6 }}>
-
-
-            <Map offices={listingData.data} sx={{ borderRadius: 2 }} />
-          </Stack>
 
 
 

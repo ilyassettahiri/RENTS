@@ -559,8 +559,8 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
       return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
     }
 
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    if (category === 'restaurants') {
+      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;  // Correct URL for jobs category
     }
 
     return ''; // Default return value if no conditions are met
@@ -589,7 +589,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
                   key={index}
                   alt={title}
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-                  ratio={{ xs: '6/4', md: '6/4' }}
+                  ratio={{ xs: '4/3', md: '4/3' }}
                 />
 
             </Link>

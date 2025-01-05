@@ -90,6 +90,7 @@ function Pricing({ pricing, onPricingChange }) {
                 { value: "Week", label: t("Week") },
                 { value: "Month", label: t("Month") },
                 { value: "Year", label: t("Year") },
+                { value: "Meal", label: t("Meal") },
               ]}
               onChange={(option) => onPricingChange(null, "per", option.value)}
             />

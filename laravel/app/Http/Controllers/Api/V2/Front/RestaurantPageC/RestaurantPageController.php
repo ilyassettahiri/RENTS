@@ -392,15 +392,16 @@ class RestaurantPageController extends JsonApiController
 
                     'specifications' => [
 
-                        'type_service' => $service->type_service,
+                        'dining_options' => $service->material,
 
-                        'languages' => $service->languages,
-                        'experience' => $service->experience,
+                        'cuisine_type' => $service->theme,
+                        'ambiance' => $service->plant_decorations,
 
 
-                        'education' => $service->education,
+                        'services' => $service->light_decorations,
 
-                        'delivery_time' => $service->delivery_time,
+                        'table_capacity' => $service->festive_decorations,
+                        'facilities' => $service->others,
                         'more_details' => $service->more_details,
 
                     ],
