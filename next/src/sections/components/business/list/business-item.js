@@ -151,7 +151,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
               component={RouterLink}
             >
                       <Image
-                        alt={name}
+                        alt={`${name} - ${name} store on RENTS.ma`}
                         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${picture}`}
 
 
@@ -288,7 +288,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   <Stack spacing={1} direction="row" alignItems="center">
                     <Avatar
                       variant="rounded"
-                      alt={name}
+                      alt={`${name} - ${name} store on RENTS.ma`}
                       src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile}`}
                       sx={{ width: 40, height: 40 }}
                     />

@@ -67,7 +67,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
   };
 
 
-  const type = category === 'services' || category === 'jobs'
+  const type = category === 'services' || category === 'jobs' || category === 'restaurants'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
@@ -78,6 +78,11 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
     if (category === 'jobs') {
       return `${paths.job.root}/${city}/${type}/${url}`;
     }
+
+    if (category === 'restaurants') {
+      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
+    }
+
     return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
   };
 

@@ -99,7 +99,7 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
 
   const [notifications, setNotifications] = useState([]); // Store notifications
 
-  const isDashboard = location.pathname === "/dashboard";
+  const isDashboard = location.pathname === "/dashboard" || location.pathname === "/";
 
   const shouldShowButton = isDashboard; // Show button only on /dashboard
 

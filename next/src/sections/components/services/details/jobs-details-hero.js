@@ -196,7 +196,7 @@ function CarouselBasic3({ data , jobUrl }) {
             {data.map((item) => (
               <Box key={item.id} onClick={() => handleImageClick(item)} sx={{ cursor: 'pointer' }}>
                 <Image
-                  alt={`${item.title} - Find Your Next Job Opportunity on rents.ma`}
+                  alt={`${item.title} - Find Your Next Job Opportunity in ${item.city} - RENTS.ma`}
                   src={item.coverUrl}
                   ratio={{ xs: '4/3', md: '1/1' }}
                   sx={{

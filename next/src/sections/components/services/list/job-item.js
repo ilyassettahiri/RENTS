@@ -181,7 +181,8 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                                     <Image
 
-                                      alt={title}
+                                      alt={`${title} - find a job in ${city}`}
+
                                       src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
 
                                       sx={{ width: 48, height: 48, borderRadius: 1 }}
@@ -269,7 +270,8 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                     <Stack spacing={1} direction="row" alignItems="center">
                       <Avatar
                         variant="rounded"
-                        alt={title}
+                        alt={`${title} - find a job in ${city}`}
+
                         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
                         sx={{ width: 40, height: 40 }}
                       />

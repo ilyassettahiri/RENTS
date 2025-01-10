@@ -296,7 +296,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 <Stack spacing={1} direction="row" alignItems="center">
                   <Avatar
                     variant="rounded"
-                    alt={title}
+                    alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
 
 
                     src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
@@ -486,7 +486,7 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
                 <Image
                   key={index}
 
-                  alt={`${title} - ${category} for rent on rents.ma`}
+                  alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
 
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
                   ratio={{ xs: '4/3', md: '4/3' }}

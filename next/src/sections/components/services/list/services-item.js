@@ -568,6 +568,18 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
   };
 
+  const getAltText = () => {
+    if (category === 'services') {
+      return `${title} - hire a professional in ${city} - RENTS.ma`;
+    }
+
+    if (category === 'restaurants') {
+      return `${title} - book restaurant in ${city} - RENTS.ma`;
+    }
+
+    return title;
+  };
+
 
   return (
     <>
@@ -587,7 +599,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
                 <Image
                   key={index}
-                  alt={title}
+                  alt={getAltText()}
                   src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
                   ratio={{ xs: '4/3', md: '4/3' }}
                 />
