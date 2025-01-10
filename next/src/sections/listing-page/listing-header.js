@@ -60,7 +60,7 @@ const StyledButton = styled((props) => (
 
 export default function ListingHeader({ tour, seller, favorites = [], onFavoriteToggle }) {
   const { attributes } = tour;
-  const { title, city,phone, created_at, average_rating, total_reviews,category,url, id } = attributes;
+  const { title, city,phone, created_at, average_rating, total_reviews,category,url, id, jobtype } = attributes;
   const { name, profile_image, id: sellerId, url: sellerUrl, created_at : sellerCreated_at  } = seller;
 
   const { i18n } = useTranslation();
@@ -131,6 +131,37 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   }, [requireAuth, sellerId, router, paths.eCommerce.chat]);
 
 
+
+
+  const formatJobType = (jobtypee) => {
+    if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
+    return jobtypee
+    .toLowerCase()
+    .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
+    .trim()
+    .replace(/\s+/g, "-") // Replace spaces with hyphens
+    .replace(/-+/g, "-");
+  };
+
+
+  const type = category === 'services' || category === 'jobs' || category === 'restaurants'
+    ? formatJobType(jobtype)
+    : `${category}-for-rent`;
+
+  const getHref = () => {
+    if (category === 'services') {
+      return `${paths.career.root}/${city}/${type}/${url}`;
+    }
+    if (category === 'jobs') {
+      return `${paths.job.root}/${city}/${type}/${url}`;
+    }
+
+    if (category === 'restaurants') {
+      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
+    }
+
+    return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
+  };
 
 
 
@@ -357,7 +388,10 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           onClick={() => {
             const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-            window.open(`https://wa.me/${formattedPhone}`, '_blank');
+            const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - ${window.location.origin}${getHref()}`);
+
+            window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
           }}
 
 

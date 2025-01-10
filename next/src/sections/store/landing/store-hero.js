@@ -308,7 +308,11 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                         onClick={() => {
                           const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                          window.open(`https://wa.me/${formattedPhone}`, '_blank');
+
+                          const message = encodeURIComponent(`Hello, I'm contacting you about your store on RENTS.ma : "${name}" - ${window.location.origin}${paths.eCommerce.stores}/${url}`);
+
+                          window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
                         }}
 
                         />

@@ -359,7 +359,10 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                     onClick={() => {
                       const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                      window.open(`https://wa.me/${formattedPhone}`, '_blank');
+                      const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - ${window.location.origin}${paths.travel.tour}/${city}/${category}/${type}/${url}`);
+
+                      window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
                     }}
 
                   />

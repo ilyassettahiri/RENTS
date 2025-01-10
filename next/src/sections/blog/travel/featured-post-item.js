@@ -31,7 +31,7 @@ export default function FeaturedPostItem({ post, largePost }) {
       <Image
         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.thumb}`}
         alt={attributes.title}
-        ratio={{ xs: '1/1', md: '1/1' }}
+        ratio={{ xs: '4/3', md: '4/3' }}
         overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
           theme.palette.common.black
         } 75%)`}

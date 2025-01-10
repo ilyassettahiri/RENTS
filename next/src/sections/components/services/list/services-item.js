@@ -127,7 +127,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
       try {
         const response = await CrudService.createFavorite(category, url, id);
 
-        console.log('Response Favorite:', response.favorite);
+
 
         setFavorite(response.favorite);
         onFavoriteToggle(id, response.favorite);
@@ -345,7 +345,10 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                       onClick={() => {
                         const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                        window.open(`https://wa.me/${formattedPhone}`, '_blank');
+                        const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - ${window.location.origin}${getHref()}`);
+
+                        window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
                       }}
 
                       />
