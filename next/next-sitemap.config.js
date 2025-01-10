@@ -3,22 +3,9 @@ const axios = require('axios');
 /** @type {import('next-sitemap').IConfig} */
 const config = {
   siteUrl: 'https://www.rents.ma', // Your domain
-  generateRobotsTxt: true, // Generate robots.txt alongside the sitemap
+  generateRobotsTxt: false, // Generate robots.txt alongside the sitemap
   sitemapSize: 7000, // Split sitemap if it exceeds this number of entries
-  exclude: [
-    '/en/dashboard/*',
-    '/fr/dashboard/*',
-    '/ar/dashboard/*',
-    '/en/auth/*',
-    '/fr/auth/*',
-    '/ar/auth/*',
-    '/en/checkout/*',
-    '/fr/checkout/*',
-    '/ar/checkout/*',
-    '/en/thank-you/*',
-    '/fr/thank-you/*',
-    '/ar/thank-you/*',
-  ],
+
   alternateRefs: [
     { hrefLang: 'en', href: 'https://www.rents.ma/en' },
     { hrefLang: 'fr', href: 'https://www.rents.ma/fr' },

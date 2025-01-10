@@ -157,7 +157,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
                     category="restaurants"
                   />
 
-                  <Map offices={serviceData.data} sx={{ borderRadius: 2 }} />
+                  <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 3 }} />
 
 
               </Grid>

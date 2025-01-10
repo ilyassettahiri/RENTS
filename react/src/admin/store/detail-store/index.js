@@ -207,6 +207,8 @@ function DetailStore() {
  
    const [profileImage, setProfileImage] = useState(null);
    const [backgroundImage, setBackgroundImage] = useState(null);
+   const urlPattern = /(https?:\/\/[^\s]+)/g;
+   const imgPattern = /<img\b[^>]*>/i;
  
   
 

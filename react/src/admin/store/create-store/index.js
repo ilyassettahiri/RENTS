@@ -197,7 +197,9 @@ function CreateStore() {
   const [profileImage, setProfileImage] = useState(null);
   const [backgroundImage, setBackgroundImage] = useState(null);
 
- 
+  const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const imgPattern = /<img\b[^>]*>/i;
+  
 
   const changeNameHandler = (e) => {
     const newValue = e.target.value;

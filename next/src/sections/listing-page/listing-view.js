@@ -151,7 +151,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
                   />
 
 
-                  <Map offices={listingData.data} sx={{ borderRadius: 2 }} />
+                  <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 3 }} />
 
 
 

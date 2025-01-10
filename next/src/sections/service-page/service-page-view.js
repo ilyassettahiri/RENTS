@@ -156,7 +156,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
                     description={memoizedserviceData.description}
                     category="services"
                   />
-                  <Map offices={serviceData.data} sx={{ borderRadius: 2 }} />
+                  <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 3 }} />
 
 
 

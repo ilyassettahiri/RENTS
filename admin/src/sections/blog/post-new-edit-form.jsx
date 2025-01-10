@@ -28,15 +28,14 @@ import { PostDetailsPreview } from './post-details-preview';
 
 export const NewPostSchema = zod.object({
   title: zod.string().min(1, { message: 'Title is required!' }),
-  description: zod.string().min(1, { message: 'Description is required!' }),
+
   content: schemaHelper.editor().min(100, { message: 'Content must be at least 100 characters' }),
   thumb: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
   tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
-  metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
-  metaTitle: zod.string(),
+
   blogcategory: zod.string().min(1, { message: 'Must have at least 1 item!' }),
   author: zod.string().min(1, { message: 'Must have at least 1 item!' }),
-  metaDescription: zod.string(),
+
 });
 
 export function PostNewEditForm({ currentPost }) {
@@ -47,15 +46,14 @@ export function PostNewEditForm({ currentPost }) {
   const defaultValues = useMemo(
     () => ({
       title: currentPost?.title || '',
-      description: currentPost?.description || '',
+
       content: currentPost?.content || '',
       thumb: currentPost?.thumb || null,
       tags: currentPost?.tags || [],
-      metaKeywords: currentPost?.metaKeywords || [],
-      metaTitle: currentPost?.metaTitle || '',
+
+
       author: currentPost?.author || '',
       blogcategory: currentPost?.blogcategory || '',
-      metaDescription: currentPost?.metaDescription || '',
     }),
     [currentPost]
   );
@@ -122,14 +120,11 @@ export function PostNewEditForm({ currentPost }) {
 
   const renderDetails = (
     <Card>
-      <CardHeader title="Details" subheader="Title, short description, image..." sx={{ mb: 3 }} />
 
-      <Divider />
 
       <Stack spacing={3} sx={{ p: 3 }}>
         <Field.Text name="title" label="Post title" />
 
-        <Field.Text name="description" label="Description" multiline rows={3} />
 
         <Stack spacing={1.5}>
           <Typography variant="subtitle2">Content</Typography>
@@ -146,13 +141,7 @@ export function PostNewEditForm({ currentPost }) {
 
   const renderProperties = (
     <Card>
-      <CardHeader
-        title="Properties"
-        subheader="Additional functions and attributes..."
-        sx={{ mb: 3 }}
-      />
 
-      <Divider />
 
       <Stack spacing={3} sx={{ p: 3 }}>
         <Field.Autocomplete
@@ -240,43 +229,9 @@ export function PostNewEditForm({ currentPost }) {
           }
         />
 
-        <Field.Text name="metaTitle" label="Meta title" />
 
-        <Field.Text name="metaDescription" label="Meta description" fullWidth multiline rows={3} />
 
-        <Field.Autocomplete
-          name="metaKeywords"
-          label="Meta keywords"
-          placeholder="+ Keywords"
-          multiple
-          freeSolo
-          disableCloseOnSelect
-          options={postData.tags.map((option) => option.attributes.name)}
-          getOptionLabel={(option) => option}
-          isOptionEqualToValue={(option, value) => option === value}
-          renderOption={(props, option) => (
-            <li {...props} key={option}>
-              {option}
-            </li>
-          )}
-          renderTags={(selected, getTagProps) =>
-            selected.map((option, index) => (
-              <Chip
-                {...getTagProps({ index })}
-                key={option}
-                label={option}
-                size="small"
-                color="info"
-                variant="soft"
-              />
-            ))
-          }
-        />
 
-        <FormControlLabel
-          control={<Switch defaultChecked inputProps={{ id: 'comments-switch' }} />}
-          label="Enable comments"
-        />
       </Stack>
     </Card>
   );

@@ -44,6 +44,8 @@ export const endpoints = {
 
   post: {
     list: 'blogs',
+    data: 'blogsdata',
+
     details: (id) => `blogs/${id}`,
     delete: (id) => `blogs/${id}`,
     editstatus: (id) => `blogs/status/${id}`,

@@ -93,6 +93,159 @@ export default function Footer() {
 
 
 
+            <Stack sx={{ display: 'none' }}>
+                {[
+                    'activities',
+                    'apartments',
+                    'cars',
+                    'motorcycles',
+                    'surf',
+                    'transportation',
+                    'offices',
+                    'engins',
+                    'bicycles',
+                    'villas',
+                    'boats',
+                    'airport-taxis',
+                    'riads',
+                    'scooters',
+                    'diving',
+                    'trucks',
+                    'caravans',
+                    'clothes',
+                    'drones',
+                    'eclairage',
+                    'electrical-tools',
+                    'football',
+                    'tennis',
+                    'furniture',
+                    'gaming',
+                    'golf',
+                    'home-appliances',
+                    'jewelry',
+                    'ladders',
+                    'lighting',
+                    'books',
+                    'shops',
+                    'houses',
+                    'mechanical-tools',
+                    'boxing',
+                    'cameras',
+                    'tents',
+                    'lands',
+                    'audio',
+                    'tablets',
+                    'laptops',
+                    'sound-systems',
+                    'routers',
+                    'chargers',
+                    'gym',
+                    'musical',
+                    'photography',
+                    'power-tools',
+                    'pressure-washers',
+                    'printers',
+                    'hunting',
+                    'billiard'
+                ].map((category) => (
+                    <>
+                        {/* Default city link */}
+                        <a
+                            href={`https://rents.ma/en/all-cities/${category}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {`https://rents.ma/en/all-cities/${category}`}
+                        </a>
+
+                        {/* Default city with category-for-rent */}
+                        <a
+                            href={`https://rents.ma/en/all-cities/${category}/${category}-for-rent`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {`https://rents.ma/en/all-cities/${category}/${category}-for-rent`}
+                        </a>
+
+                        {/* Loop for all cities */}
+                        {[
+                            'casablanca',
+                            'marrakech',
+                            'fes',
+                            'sale',
+                            'tangier',
+                            'rabat',
+                            'meknes',
+                            'oujda',
+                            'kenitra',
+                            'agadir',
+                            'tetouan',
+                            'safi',
+                            'temara',
+                            'inzegan',
+                            'mohammedia',
+                            'laayoune',
+                            'khouribga',
+                            'beni-mellal',
+                            'el-jadida',
+                            'taza',
+                            'ait-melloul',
+                            'nador',
+                            'settat',
+                            'ksar-el-kbir',
+                            'larache',
+                            'khemisset',
+                            'guelmim',
+                            'berrechid',
+                            'wad-zam',
+                            'fikih-ben-saleh',
+                            'taourirt',
+                            'berkane',
+                            'sidi-slimane',
+                            'errachidia',
+                            'sidi-kacem',
+                            'khenifra',
+                            'tifelt',
+                            'ouarzazate',
+                            'zagora',
+                            'taghazout',
+                            'essaouira',
+                            'taroudant',
+                            'el-kelaa-des-sraghna',
+                            'oulad-teima',
+                            'youssoufia',
+                            'sefrou',
+                            'ben-guerir',
+                            'tan-tan',
+                            'ouazzane',
+                            'guercif',
+                            'dakhla',
+                            'hoceima'
+                        ].map((city) => (
+                            <>
+                                {/* City with category */}
+                                <a
+                                    href={`https://rents.ma/en/${city}/${category}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {`https://rents.ma/en/${city}/${category}`}
+                                </a>
+
+                                {/* City with category-for-rent */}
+                                <a
+                                    href={`https://rents.ma/en/${city}/${category}/${category}-for-rent`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {`https://rents.ma/en/${city}/${category}/${category}-for-rent`}
+                                </a>
+                            </>
+                        ))}
+                    </>
+                ))}
+            </Stack>
+
 
 
 
