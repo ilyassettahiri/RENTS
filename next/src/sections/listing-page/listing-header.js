@@ -388,7 +388,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           onClick={() => {
             const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-            const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - ${window.location.origin}${getHref()}`);
+            const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
 
             window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 
@@ -476,6 +476,8 @@ ListingHeader.propTypes = {
       url: PropTypes.string.isRequired,
       id: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
+      jobtype: PropTypes.string.isRequired,
+
       created_at: PropTypes.string.isRequired,
       average_rating: PropTypes.number.isRequired,
       total_reviews: PropTypes.number.isRequired,

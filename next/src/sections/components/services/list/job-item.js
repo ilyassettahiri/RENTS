@@ -341,7 +341,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                       onClick={() => {
                         const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                        const message = encodeURIComponent(`Hello, I'm contacting you about this job on RENTS.ma : "${title}" - ${window.location.origin}${paths.job.root}/${city}/${type}/${url}`);
+                        const message = encodeURIComponent(`Hello, I'm contacting you about this job on RENTS.ma : "${title}" - https://rents.ma${paths.job.root}/${city}/${type}/${url}`);
 
                         window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 

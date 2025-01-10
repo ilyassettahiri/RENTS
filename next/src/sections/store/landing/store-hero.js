@@ -309,7 +309,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
                         onClick={() => {
                           const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
 
-                          const message = encodeURIComponent(`Hello, I'm contacting you about your store on RENTS.ma : "${name}" - ${window.location.origin}${paths.eCommerce.stores}/${url}`);
+                          const message = encodeURIComponent(`Hello, I'm contacting you about your store on RENTS.ma : "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`);
 
                           window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 
