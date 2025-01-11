@@ -41,7 +41,7 @@ export default function LoginDialog({ open, onClose,  }) {
 
   const authContext = useContext(AuthContext);
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
   const passwordShow = useBoolean();
 
   const LoginSchema = Yup.object().shape({

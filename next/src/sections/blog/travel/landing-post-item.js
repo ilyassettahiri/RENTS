@@ -31,7 +31,7 @@ const getFirstParagraph = (content) => {
 export default function LandingPostItem({ post }) {
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   return (
     <div>

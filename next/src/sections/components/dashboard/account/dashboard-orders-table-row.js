@@ -32,7 +32,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
 
   const router = useRouter();
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const handleOpen = useCallback((event) => {
     setOpen(event.currentTarget);

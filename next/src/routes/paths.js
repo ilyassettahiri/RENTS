@@ -1,72 +1,83 @@
-export const paths = (lang = 'en') => ({
-  // Marketing
-  home: `/${lang}`,
+import i18next from 'i18next';
 
-  // Auth
-  login: `/${lang}/auth/login`,
-  register: `/${lang}/auth/register`,
-  forgotPassword: `/${lang}/auth/forgot-password`,
-  verify: `/${lang}/auth/verify`,
 
-  // Travel
-  travel: {
-    root: `/info-page`,
-    tour: `/${lang}`,
-    checkout: `/${lang}/checkout`,
-    orderCompleted: `/${lang}/thank-you`,
-    posts: `/blog`,
-    post: `/post`,
-    about: `/about`,
-    privacy: `/privacy-policy`,
-    termcondition: `/terms-of-service`,
-    contact: `/contact-us`,
-  },
 
-  // Career
-  career: {
-    root: `/${lang}/services`,
-    jobs: `/${lang}/services`,
-    job: `/${lang}/service`,
+export const paths = () => {
 
-  },
 
-  restaurant: {
-    root: `/${lang}/restaurants`,
-    restaurantt: `/${lang}/restaurant`,
-    restaurants: `/${lang}/restaurants`,
-  },
+  const lang = i18next.language || 'en';
+  return {
 
-  job: {
-    root: `/${lang}/jobs`,
-    jobbs: `/${lang}/jobs`,
-    jobb: `/${lang}/job`,
-  },
+      home: `/${lang}`,
 
-  // E-learning
-  eLearning: {
-    root: `/${lang}/business`,
-    courses: `/${lang}/stores`,
-  },
+      // Auth
+      login: `/${lang}/auth/login`,
+      register: `/${lang}/auth/register`,
+      forgotPassword: `/${lang}/auth/forgot-password`,
+      verify: `/${lang}/auth/verify`,
 
-  // Dashboard
-  eCommerce: {
-    root: `/${lang}/dashboard`,
-    stores: `/${lang}/store`,
-    personal: `/${lang}/dashboard/personal`,
-    wishlist: `/${lang}/dashboard/wishlist`,
+      // Travel
+      travel: {
+        root: `/info-page`,
+        tour: `/${lang}`,
+        checkout: `/${lang}/checkout`,
+        orderCompleted: `/${lang}/thank-you`,
+        posts: `/blog`,
+        post: `/post`,
+        about: `/about`,
+        privacy: `/privacy-policy`,
+        termcondition: `/terms-of-service`,
+        contact: `/contact-us`,
+      },
 
-    chat: `/${lang}/dashboard/chat`,
-    orders: `/${lang}/dashboard/orders`,
-    payment: `/${lang}/dashboard/payment`,
-    reservation: `/${lang}/dashboard/reservation-detail`,
-  },
+      // Career
+      career: {
+        root: `/${lang}/services`,
+        jobs: `/${lang}/services`,
+        job: `/${lang}/service`,
 
-  verification: `/verification`,
-  // Common
-  maintenance: `/maintenance`,
-  comingsoon: `/coming-soon`,
-  support: `/faqs`,
-  page404: `/error/404`,
-  page500: `/error/500`,
-  pages: `/pages`,
-});
+      },
+
+      restaurant: {
+        root: `/${lang}/restaurants`,
+        restaurantt: `/${lang}/restaurant`,
+        restaurants: `/${lang}/restaurants`,
+      },
+
+      job: {
+        root: `/${lang}/jobs`,
+        jobbs: `/${lang}/jobs`,
+        jobb: `/${lang}/job`,
+      },
+
+      // E-learning
+      eLearning: {
+        root: `/${lang}/business`,
+        courses: `/${lang}/stores`,
+      },
+
+      // Dashboard
+      eCommerce: {
+        root: `/${lang}/dashboard`,
+        stores: `/${lang}/store`,
+        personal: `/${lang}/dashboard/personal`,
+        wishlist: `/${lang}/dashboard/wishlist`,
+
+        chat: `/${lang}/dashboard/chat`,
+        orders: `/${lang}/dashboard/orders`,
+        payment: `/${lang}/dashboard/payment`,
+        reservation: `/${lang}/dashboard/reservation-detail`,
+      },
+
+      verification: `/verification`,
+      // Common
+      maintenance: `/maintenance`,
+      comingsoon: `/coming-soon`,
+      support: `/faqs`,
+      page404: `/error/404`,
+      page500: `/error/500`,
+      pages: `/pages`,
+
+
+  };
+};

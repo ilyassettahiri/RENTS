@@ -3,12 +3,10 @@ import PropTypes from 'prop-types';
 
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-import { SettingsProvider } from 'src/components/settings';
 import { AuthContextProvider } from 'src/context/AuthContextProvider';
 
 import ClientLayout from './client-layout';
 
-import ClientAnalytics from './client-analytics';
 
 export const metadata = {
 
@@ -28,7 +26,7 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/',
-    title: 'RENTS.ma - Morocco’s Best Rental Marketplace',
+    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     images: [
       {
@@ -41,7 +39,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Morocco’s Best Rental Marketplace',
+    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     image: '/favicon/android-chrome-512x512.png', // A Twitter-specific image
   },
@@ -87,7 +85,7 @@ export default function RootLayout({ children }) {
     name: "RENTS.ma",
     url: "https://rents.ma",
     logo: "https://rents.ma/favicon/android-chrome-192x192.png",
-    description: "Morocco's top marketplace for rentals including cars, properties, and more.",
+    description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",
       "https://instagram.com/rents.ma1",
@@ -110,34 +108,13 @@ export default function RootLayout({ children }) {
         />
 
 
-        {/* <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-ZYRNGEDF1C"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
 
-            gtag('config', 'G-ZYRNGEDF1C');
-          `}
-        </Script>
-
-
-        <ClientAnalytics /> */}
 
         <AuthContextProvider initialAuthState={initialAuthState}>
 
-              <SettingsProvider
-                defaultSettings={{
-                  themeMode: 'light',
-                  themeDirection: lang === 'ar' ? 'rtl' : 'ltr',
-                  themeColorPresets: 'default',
-                }}
-              >
+
                 <ClientLayout lang={lang}>{children}</ClientLayout>
-              </SettingsProvider>
+
 
 
         </AuthContextProvider>

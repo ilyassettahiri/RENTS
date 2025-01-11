@@ -150,7 +150,7 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
   const { i18n } = useTranslation();
 
   const { t } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const { city, category, type } = params;
 

@@ -28,7 +28,7 @@ export default function StoreItemBestSellers({ product, ...other }) {
   const type = `${product.category}-for-rent`;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   return (
     <Link

@@ -21,7 +21,7 @@ export default function PostItem({ post }) {
   const { attributes } = post;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   return (
     <Stack spacing={2.5}>

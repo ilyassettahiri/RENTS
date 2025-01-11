@@ -11,6 +11,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
+import i18next from 'i18next';
 
 import PropTypes from 'prop-types';
 import Fab from '@mui/material/Fab';
@@ -45,10 +46,10 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
 
-  dayjs.locale(i18n.language);
+  dayjs.locale(i18next.language);
 
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();

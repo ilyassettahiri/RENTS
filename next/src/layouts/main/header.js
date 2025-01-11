@@ -58,7 +58,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const navigationData = navConfig(i18n.language);
 

@@ -38,7 +38,7 @@ export default function Nav({ open, onClose }) {
   const authContext = useContext(AuthContext);
   const router = useRouter();
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
   const settings = useSettingsContext(); // Use settings context
   const { t } = useTranslation();
 

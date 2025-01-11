@@ -5,34 +5,21 @@ import { useMemo } from 'react';
 import PropTypes from 'prop-types'; // Import PropTypes for type checking
 
 import resourcesToBackend from 'i18next-resources-to-backend';
-import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next, I18nextProvider as Provider } from 'react-i18next';
 
-import { localStorageGetItem } from 'src/utils/storage-available';
 
-import { CONFIG } from 'src/config-global';
 
 import { i18nOptions, fallbackLng } from './config-locales';
 
 // ----------------------------------------------------------------------
 
-let lng;
 
-/**
- * [1] localStorage
- * Auto detection:
- * const lng = localStorageGetItem('i18nextLng')
- */
-if (CONFIG.isStaticExport) {
-  lng = localStorageGetItem('i18nextLng', fallbackLng);
-}
 
-const init = CONFIG.isStaticExport
-  ? { ...i18nOptions(lng), detection: { caches: ['localStorage'] } }
-  : { ...i18nOptions(), detection: { caches: ['cookie'] } };
+
+const init = { ...i18nOptions(), detection: { caches: ['cookie'] } };
 
 i18next
-  .use(LanguageDetector)
+
   .use(initReactI18next)
   .use(resourcesToBackend((lang, ns) => import(`./langs/${lang}/${ns}.json`)))
   .init(init);

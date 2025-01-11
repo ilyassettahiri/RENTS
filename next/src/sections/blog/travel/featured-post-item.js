@@ -24,7 +24,7 @@ export default function FeaturedPostItem({ post, largePost }) {
   const { attributes } = post;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   return (
     <Box sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>

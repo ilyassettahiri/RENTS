@@ -28,7 +28,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
   const { isAuthenticated } = useContext(AuthContext);
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const handleOpenNav = () => {
     if (isAuthenticated) {

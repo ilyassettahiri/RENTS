@@ -33,7 +33,7 @@ export default function ArticleView({ params, articleData }) {
   const { url } = params;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
 
 

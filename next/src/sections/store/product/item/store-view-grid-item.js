@@ -10,6 +10,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
+import i18next from 'i18next';
 
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
@@ -41,10 +42,10 @@ dayjs.extend(relativeTime);
 export default function StoreViewGridItem({ product, sx, favorites = [], onFavoriteToggle, ...other }) {
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
 
-  dayjs.locale(i18n.language);
+  dayjs.locale(i18next.language);
 
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();

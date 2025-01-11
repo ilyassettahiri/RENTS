@@ -18,7 +18,7 @@ import PostTimeBlock from './post-time-block';
 export default function PostItemMobile({ post, onSiderbar }) {
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const { attributes } = post;
   return (

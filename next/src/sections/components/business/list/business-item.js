@@ -62,7 +62,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
   const { t } = useTranslation();
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
   const { attributes } = business;
   const { name,description,profile,id,totalReviews,averageRating, city,phone,picture, created_at, category, url, } = attributes;
 

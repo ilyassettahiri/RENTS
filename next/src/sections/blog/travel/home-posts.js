@@ -25,7 +25,7 @@ export default function HomePosts({ posts }) {
   const mdUp = useResponsive('up', 'md');
   const { t } = useTranslation();
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
   const carousel = useCarousel({
     slidesToShow: 1,
     slidesToScroll: 1,

@@ -12,6 +12,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
+import i18next from 'i18next';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -61,7 +62,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const { i18n } = useTranslation();
 
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const { attributes } = job;
 
@@ -87,7 +88,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-  dayjs.locale(i18n.language);
+  dayjs.locale(i18next.language);
 
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();

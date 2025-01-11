@@ -11,6 +11,7 @@ import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { useTranslation } from 'react-i18next';
+import i18next from 'i18next';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -60,11 +61,11 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
   const { title, city,phone,per, price,seller,averageRating, created_at, category, url, id, images } = attributes;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
 
 
-  dayjs.locale(i18n.language);
+  dayjs.locale(i18next.language);
 
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();

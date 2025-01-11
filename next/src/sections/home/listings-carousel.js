@@ -43,7 +43,7 @@ export default function ListingsCarousel({ tours, title }) {
   const mdUp = useResponsive('up', 'md');
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
   const carousel = useCarousel({
     containScroll: true,
 

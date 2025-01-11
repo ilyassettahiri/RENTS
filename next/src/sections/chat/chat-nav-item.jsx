@@ -29,7 +29,7 @@ export function ChatNavItem({ selected, collapse, conversation, onCloseMobile, o
   const mdUp = useResponsive('up', 'md');
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const { receiver, sender, unreadCount } = conversation;
 

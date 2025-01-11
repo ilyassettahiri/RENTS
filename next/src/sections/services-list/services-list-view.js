@@ -108,7 +108,7 @@ export default function ServicesListView() {
 
   const { i18n } = useTranslation();
 
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   const [favorites, setFavorites] = useState([]);
 

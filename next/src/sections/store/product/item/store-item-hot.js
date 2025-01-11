@@ -24,7 +24,7 @@ export default function StoreItemHot({ product, hotProduct = false, sx }) {
   const { title, price, picture } = attributes;
 
   const { i18n } = useTranslation();
-  const paths = useMemo(() => getPaths(i18n.language), [i18n.language]);
+  const paths = getPaths();
 
   return (
     <Link component={RouterLink} href={paths.eCommerce.product} color="inherit" underline="none">
