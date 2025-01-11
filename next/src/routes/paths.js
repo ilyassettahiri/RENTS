@@ -5,7 +5,7 @@ import i18next from 'i18next';
 export const paths = () => {
 
 
-  const lang = i18next.language || 'en';
+  const lang = i18next.language;
   return {
 
       home: `/${lang}`,

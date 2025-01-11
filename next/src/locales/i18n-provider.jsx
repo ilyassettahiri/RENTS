@@ -27,6 +27,8 @@ i18next
 // ----------------------------------------------------------------------
 
 export function I18nProvider({ lang, children }) {
+
+
   useMemo(() => {
     if (lang) {
       i18next.changeLanguage(lang);

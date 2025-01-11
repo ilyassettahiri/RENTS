@@ -22,7 +22,6 @@ export default function ClientLayout({ children, lang  }) {
 
 
 
-
   return (
 
 

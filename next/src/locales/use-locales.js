@@ -6,10 +6,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useRouter } from 'src/routes/hooks';
 
-import { toast } from 'src/components/snackbar';
 
 import { allLangs } from './all-langs';
-import { fallbackLng, changeLangMessages as messages } from './config-locales';
+import { fallbackLng } from './config-locales';
 
 // ----------------------------------------------------------------------
 
@@ -27,19 +26,14 @@ export function useTranslate(ns) {
       try {
         const langChangePromise = i18n.changeLanguage(newLang);
 
-        const currentMessages = messages[newLang] || messages.en;
 
-        toast.promise(langChangePromise, {
-          loading: currentMessages.loading,
-          success: () => currentMessages.success,
-          error: currentMessages.error,
-        });
 
         if (currentLang) {
           dayjs.locale(currentLang.adapterLocale);
         }
 
-        router.refresh();
+        window.location.href = `/${newLang}${window.location.pathname.slice(3)}`;
+
       } catch (error) {
         console.error(error);
       }
