@@ -10,16 +10,16 @@ export const paths = (lang = 'en') => ({
 
   // Travel
   travel: {
-    root: `/${lang}/info-page`,
-    tour: `/${lang}/`,
+    root: `/info-page`,
+    tour: `/${lang}`,
     checkout: `/${lang}/checkout`,
     orderCompleted: `/${lang}/thank-you`,
-    posts: `/${lang}/blog`,
-    post: `/${lang}/post`,
-    about: `/${lang}/about`,
-    privacy: `/${lang}/privacy-policy`,
-    termcondition: `/${lang}/terms-of-service`,
-    contact: `/${lang}/contact-us`,
+    posts: `/blog`,
+    post: `/post`,
+    about: `/about`,
+    privacy: `/privacy-policy`,
+    termcondition: `/terms-of-service`,
+    contact: `/contact-us`,
   },
 
   // Career
@@ -61,12 +61,12 @@ export const paths = (lang = 'en') => ({
     reservation: `/${lang}/dashboard/reservation-detail`,
   },
 
-  verification: `/${lang}/verification`,
+  verification: `/verification`,
   // Common
-  maintenance: `/${lang}/maintenance`,
-  comingsoon: `/${lang}/coming-soon`,
-  support: `/${lang}/faqs`,
-  page404: `/${lang}/error/404`,
-  page500: `/${lang}/error/500`,
-  pages: `/${lang}/pages`,
+  maintenance: `/maintenance`,
+  comingsoon: `/coming-soon`,
+  support: `/faqs`,
+  page404: `/error/404`,
+  page500: `/error/500`,
+  pages: `/pages`,
 });

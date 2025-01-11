@@ -34,8 +34,9 @@ export default function Newsletter({ sx, ...other }) {
           >
 
 
+
             <Stack spacing={1}>
-              <Typography variant="h4">{t('signUpForNewsletter')}</Typography>
+              <Typography variant="h6">{t('signUpForNewsletter')}</Typography>
 
 
             </Stack>

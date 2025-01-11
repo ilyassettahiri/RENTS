@@ -49,14 +49,25 @@ export function PostNewEditForm({ currentPost }) {
 
       content: currentPost?.content || '',
       thumb: currentPost?.thumb || null,
-      tags: currentPost?.tags || [],
+
+      tags: postData.tags.length >= 2
+      ? postData.tags.slice(0, 2).map(tag => tag.attributes.name)
+      : currentPost?.tags || [],
 
 
-      author: currentPost?.author || '',
-      blogcategory: currentPost?.blogcategory || '',
+      blogcategory: postData.blogCategories.length > 0
+        ? postData.blogCategories[0].attributes.name
+        : currentPost?.blogcategory || '',
+      author: postData.authors.length > 0
+        ? postData.authors[0].attributes.name
+        : currentPost?.author || '',
+
+
     }),
-    [currentPost]
+    [currentPost, postData.tags, postData.blogCategories, postData.authors]
   );
+
+
 
   const methods = useForm({
     mode: 'all',
@@ -85,13 +96,26 @@ export function PostNewEditForm({ currentPost }) {
       try {
         const data = await getPostData();
         setPostData(data.data);
-        console.log('Fetched Data:', data.data);
+
+
+        if (data.data.tags.length >= 2) {
+          methods.setValue('tags', data.data.tags.slice(0, 2).map(tag => tag.attributes.name));
+        }
+
+        if (data.data.blogCategories.length > 0) {
+          methods.setValue('blogcategory', data.data.blogCategories[0].attributes.name);
+        }
+        if (data.data.authors.length > 0) {
+            methods.setValue('author', data.data.authors[0].attributes.name);
+        }
+
+
       } catch (error) {
         console.error('Error fetching post data:', error);
       }
     }
     fetchData();
-  }, []);
+  }, [methods]);
 
   const onSubmit = handleSubmit(async (data) => {
     try {

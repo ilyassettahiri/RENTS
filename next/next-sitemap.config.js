@@ -237,7 +237,7 @@ const config = {
         // Articles
         ...articles.flatMap((article) =>
           languages.map((lang) => ({
-            loc: `/${lang}/post/${article.attributes.url}`,
+            loc: `/post/${article.attributes.url}`,
             changefreq: 'daily',
             priority: 0.7,
             lastmod: article.attributes.updated_at || new Date().toISOString(),
@@ -247,33 +247,23 @@ const config = {
 
       const staticPaths = [
         // English static paths
-        { loc: '/en/about', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/en/blog', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/en/contact-us', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/en/faqs', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/en/privacy-policy', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/about', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/blog', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/contact-us', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/faqs', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/privacy-policy', changefreq: 'weekly', priority: 0.6 },
         { loc: '/en/stores', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/en/terms-of-service', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/terms-of-service', changefreq: 'weekly', priority: 0.6 },
         { loc: '/en', changefreq: 'weekly', priority: 0.6 },
 
-        // French static paths
-        { loc: '/fr/about', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/blog', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/contact-us', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/faqs', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/privacy-policy', changefreq: 'weekly', priority: 0.6 },
+
         { loc: '/fr/stores', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/terms-of-service', changefreq: 'weekly', priority: 0.6 },
+
         { loc: '/fr', changefreq: 'weekly', priority: 0.6 },
 
-        // Arabic static paths
-        { loc: '/ar/about', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/ar/blog', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/ar/contact-us', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/ar/faqs', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/ar/privacy-policy', changefreq: 'weekly', priority: 0.6 },
+
         { loc: '/ar/stores', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/ar/terms-of-service', changefreq: 'weekly', priority: 0.6 },
+
         { loc: '/ar', changefreq: 'weekly', priority: 0.6 },
 
         // Homepage (default)
