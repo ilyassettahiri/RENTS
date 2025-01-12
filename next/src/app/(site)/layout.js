@@ -3,9 +3,8 @@ import PropTypes from 'prop-types';
 
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-import { AuthContextProvider } from 'src/context/AuthContextProvider';
 
-import ClientLayout from './client-layout';
+import ClientLayout from 'src/app/client-layout';
 
 
 export const metadata = {
@@ -67,15 +66,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
 
-  const allCookies = Array.from(cookies());
 
   const authToken = cookies().get("authToken")?.value;
   const initialAuthState = !!authToken; // Convert to boolean
-
-  const langCookie = allCookies.find(cookie => cookie[0] === 'i18next');
-
-
-  const lang = langCookie ? langCookie[1].value : 'en';
 
 
 
@@ -96,7 +89,7 @@ export default function RootLayout({ children }) {
 
 
   return (
-    <html lang={lang}>
+    <html lang="en">
 
       <body>
 
@@ -110,14 +103,16 @@ export default function RootLayout({ children }) {
 
 
 
-        <AuthContextProvider initialAuthState={initialAuthState}>
-
-
-                <ClientLayout lang={lang}>{children}</ClientLayout>
 
 
 
-        </AuthContextProvider>
+                <ClientLayout lang="en" initialAuthState={initialAuthState} >
+                  {children}
+                </ClientLayout>
+
+
+
+
       </body>
     </html>
   );

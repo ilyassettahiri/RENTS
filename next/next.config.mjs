@@ -1,11 +1,8 @@
-const isStaticExport = 'false';
 
 const nextConfig = {
   trailingSlash: false,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
-  env: {
-    BUILD_STATIC_EXPORT: isStaticExport,
-  },
+
   modularizeImports: {
     '@mui/icons-material': {
       transform: '@mui/icons-material/{{member}}',
@@ -25,9 +22,7 @@ const nextConfig = {
 
     return config;
   },
-  ...(isStaticExport === 'true' && {
-    output: 'export',
-  }),
+
 
 
 

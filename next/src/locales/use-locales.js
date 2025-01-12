@@ -13,7 +13,6 @@ import { fallbackLng } from './config-locales';
 // ----------------------------------------------------------------------
 
 export function useTranslate(ns) {
-  const router = useRouter();
 
   const { t, i18n } = useTranslation(ns);
 
@@ -38,7 +37,7 @@ export function useTranslate(ns) {
         console.error(error);
       }
     },
-    [currentLang, i18n, router]
+    [currentLang, i18n]
   );
 
   return {

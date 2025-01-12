@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { SettingsProvider } from 'src/components/settings';
+import { AuthContextProvider } from 'src/context/AuthContextProvider';
 
 import { MotionLazy } from 'src/components/animate/motion-lazy';
 import ProgressBar from 'src/components/progress-bar';
@@ -18,44 +19,48 @@ import { I18nProvider } from 'src/locales/i18n-provider';
 
 
 
-export default function ClientLayout({ children, lang  }) {
+export default function ClientLayout({ children, lang, initialAuthState  }) {
 
 
 
   return (
 
 
-        <I18nProvider lang={lang}>
-          <LocalizationProvider>
+    <AuthContextProvider initialAuthState={initialAuthState}>
 
-              <SettingsProvider
-                defaultSettings={{
-                  themeMode: 'light',
-                  themeDirection: lang === 'ar' ? 'rtl' : 'ltr',
-                  themeColorPresets: 'default',
-                }}
-              >
+          <I18nProvider lang={lang}>
+            <LocalizationProvider>
 
-
-                  <ThemeProvider>
-                    <MotionLazy>
+                <SettingsProvider
+                  defaultSettings={{
+                    themeMode: 'light',
+                    themeDirection: lang === 'ar' ? 'rtl' : 'ltr',
+                    themeColorPresets: 'default',
+                  }}
+                >
 
 
-                      {/* <ProgressBar /> */}
-                      {/* <SettingsDrawer /> */}
-                      {children}
-                    </MotionLazy>
-                  </ThemeProvider>
-
-              </SettingsProvider>
-          </LocalizationProvider>
-        </I18nProvider>
+                    <ThemeProvider>
+                      <MotionLazy>
 
 
+                        {/* <ProgressBar /> */}
+                        {/* <SettingsDrawer /> */}
+                        {children}
+                      </MotionLazy>
+                    </ThemeProvider>
+
+                </SettingsProvider>
+            </LocalizationProvider>
+          </I18nProvider>
+
+    </AuthContextProvider>
   );
 }
 
 ClientLayout.propTypes = {
   children: PropTypes.node,
   lang: PropTypes.string.isRequired,
+  initialAuthState: PropTypes.bool.isRequired,
+
 };

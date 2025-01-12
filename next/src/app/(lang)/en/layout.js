@@ -1,0 +1,123 @@
+
+import PropTypes from 'prop-types';
+
+import Script from 'next/script';
+import { cookies } from 'next/headers';
+
+import ClientLayout from 'src/app/client-layout';
+
+
+export const metadata = {
+
+  metadataBase: new URL('https://rents.ma'),
+  title: 'RENTS.ma: Discover Morocco’s Leading Marketplace for Rentals - Cars, Bikes, Properties & More',
+  description: 'Explore RENTS.ma, Morocco’s top rental marketplace offering a wide range of rental options including cars, bikes, properties, and equipment. Find trusted rentals with flexible terms across Morocco’s popular cities like Marrakech, Casablanca, and beyond.',
+  keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
+
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon/favicon-32x32.png',
+    apple: '/favicon/apple-touch-icon.png',
+  },
+  manifest: '/manifest.json',
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://rents.ma/en',
+    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
+    description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
+    images: [
+      {
+        url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
+        width: 512,
+        height: 512,
+        alt: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
+    description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
+    image: '/favicon/android-chrome-512x512.png', // A Twitter-specific image
+  },
+
+  alternates: {
+    canonical: 'https://rents.ma/en',
+    languages: {
+      en: 'https://rents.ma/en',
+      ar: 'https://rents.ma/ar',
+      fr: 'https://rents.ma/fr',
+    },
+  },
+
+};
+
+export const viewport = {
+
+  width: 'device-width',
+
+  themeColor: '#17c1e8',
+  initialScale: 1.0,
+  maximumScale: 1.0,
+  userScalable: false, // Prevent user scaling
+};
+
+export default function RootLayout({ children }) {
+
+
+  const authToken = cookies().get("authToken")?.value;
+  const initialAuthState = !!authToken; // Convert to boolean
+
+
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "RENTS.ma",
+    url: "https://rents.ma/en",
+    logo: "https://rents.ma/favicon/android-chrome-192x192.png",
+    description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
+    sameAs: [
+      "https://facebook.com/profile.php?id=61556972157814",
+      "https://instagram.com/rents.ma1",
+      "https://twitter.com/rents_ma",
+    ],
+  };
+
+
+
+  return (
+    <html lang="en">
+
+      <body>
+
+
+        <Script
+          type="application/ld+json"
+          id="structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+
+
+
+
+
+
+
+                <ClientLayout lang="en" initialAuthState={initialAuthState} >
+                  {children}
+                </ClientLayout>
+
+
+
+
+      </body>
+    </html>
+  );
+}
+
+RootLayout.propTypes = {
+  children: PropTypes.node.isRequired,
+};
