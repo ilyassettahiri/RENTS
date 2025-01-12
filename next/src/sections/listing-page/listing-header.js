@@ -4,8 +4,7 @@
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect, useMemo  } from 'react';
 import { format } from 'date-fns';
-import { useTranslation } from 'react-i18next';
-import i18next from 'i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -64,18 +63,20 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   const { title, city,phone, created_at, average_rating, total_reviews,category,url, id, jobtype } = attributes;
   const { name, profile_image, id: sellerId, url: sellerUrl, created_at : sellerCreated_at  } = seller;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
 
 
-  dayjs.locale(i18next.language);
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
+
+
+  dayjs.locale(currentLang.value);
 
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();
 
 
 
-  const { t } = useTranslation();
 
 
 

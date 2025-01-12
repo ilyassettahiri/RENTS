@@ -30,7 +30,7 @@ const languageCurrencyMap = {
 
 export default function ProductPriceSample({ price, priceSale = 0, fromCurrency = 'MAD', sx, ...other }) {
 
-  const { i18n } = useTranslation();
+
   const { t } = useTranslation();
 
 

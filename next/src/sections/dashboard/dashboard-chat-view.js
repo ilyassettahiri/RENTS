@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { initializeEcho } from 'src/utils/echo';
 
@@ -30,13 +30,15 @@ import { ChatHeaderDetail } from 'src/sections/chat/chat-header-detail';
 export default function DashboardChatPage() {
 
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
-  const { t } = useTranslation();
 
   const [recipients, setRecipients] = useState([]);
   const [participants, setParticipants] = useState([]);

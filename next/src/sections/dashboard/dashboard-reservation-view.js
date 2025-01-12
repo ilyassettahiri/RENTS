@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback,useMemo   } from 'react';
 import CrudService from "src/services/cruds-service";
 import { useQuery } from '@tanstack/react-query';
 import PropTypes from 'prop-types';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Box from '@mui/material/Box';
 import { paths as getPaths } from 'src/routes/paths';
@@ -28,8 +28,11 @@ export default function DashboardReservationPage({ params }) {
 
   const { id } = params;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { data: orderData, isLoading: isOrderLoading, error: orderError } = useQuery({
     queryKey: ['order', id], // Including id in queryKey for caching

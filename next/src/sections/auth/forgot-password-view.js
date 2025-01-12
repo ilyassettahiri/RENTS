@@ -10,7 +10,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -26,8 +26,11 @@ export default function ForgotPasswordView() {
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
   });
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const defaultValues = {
     email: '',

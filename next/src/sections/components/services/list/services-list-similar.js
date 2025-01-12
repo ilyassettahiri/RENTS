@@ -11,7 +11,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -28,8 +28,11 @@ export default function CareerJobListSimilar({ jobs }) {
   const mdUp = useResponsive('up', 'md');
 
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const viewAllBtn = (
     <Button

@@ -7,7 +7,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -27,8 +27,11 @@ export default function StoreItemBestSellers({ product, ...other }) {
 
   const type = `${product.category}-for-rent`;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   return (
     <Link

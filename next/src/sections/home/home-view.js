@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 import PropTypes from 'prop-types';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 
@@ -134,11 +134,11 @@ export default function HomeView({ homeData }) {
   const router = useRouter();
 
 
-  const { t } = useTranslation();
-  const { i18n } = useTranslation();
+
+  const {t, currentLang } = useTranslate();
 
 
-  const paths = getPaths();
+  const paths = getPaths(currentLang.value);
 
 
 

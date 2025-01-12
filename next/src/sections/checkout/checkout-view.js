@@ -43,7 +43,7 @@ export default function CheckoutView({ params }) {
 
   const { category, url } = params;
 
-  const { i18n } = useTranslation();
+
   const paths = getPaths(i18n.language);
   const sameBilling = useBoolean();
 

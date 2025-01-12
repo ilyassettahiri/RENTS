@@ -2,7 +2,7 @@
 
 
 import {useState, useEffect, useCallback, useMemo, useContext} from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
@@ -52,15 +52,18 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
   const theme = useTheme();
   const offset = useOffSetTop();
   const mdUp = useResponsive('up', 'md');
-  const { t } = useTranslation();
+
 
   const router = useRouter();
 
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
 
-  const navigationData = navConfig(i18n.language);
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
+
+  const navigationData = navConfig(currentLang.value);
 
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();

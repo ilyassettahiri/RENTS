@@ -6,13 +6,12 @@ import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
-import i18next from 'i18next';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -60,9 +59,12 @@ const StyledButton = styled((props) => (
 
 export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
-  const { i18n } = useTranslation();
 
-  const paths = getPaths();
+
+    const { currentLang } = useTranslate();
+
+
+  const paths = getPaths(currentLang.value);
 
   const { attributes } = job;
 
@@ -88,7 +90,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-  dayjs.locale(i18next.language);
+  dayjs.locale(currentLang.value);
 
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();

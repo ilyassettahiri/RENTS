@@ -7,7 +7,7 @@ import Container from '@mui/material/Container';
 import { alpha } from '@mui/material/styles';
 import Link from '@mui/material/Link';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Divider from '@mui/material/Divider';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -35,14 +35,16 @@ import Nav from 'src/layouts/account/nav';
 export default function AccountLayout({ children }) {
   const mdUp = useResponsive('up', 'md');
   const menuOpen = useBoolean();
-  const { t } = useTranslation();
 
   const authContext = useContext(AuthContext);
 
   const router = useRouter();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { getCurrentUser } = useContext(AuthContext);
   const queryClient = useQueryClient();
@@ -414,7 +416,7 @@ AccountLayout.propTypes = {
 
 function NavItem({ item, onClose  }) {
   const active = useActiveLink(item.path);
-  const { t } = useTranslation();  // useTranslation hook for translations
+  const { t } = useTranslate();  // useTranslation hook for translations
 
   return (
     <Link

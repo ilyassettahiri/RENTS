@@ -16,7 +16,10 @@ import { i18nOptions, fallbackLng } from './config-locales';
 
 
 
-const init = { ...i18nOptions(), detection: { caches: ['cookie'] } };
+const init = {
+  ...i18nOptions(),
+
+};
 
 i18next
 

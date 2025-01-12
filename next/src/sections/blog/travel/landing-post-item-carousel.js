@@ -10,7 +10,7 @@ import { useContext, useState, useMemo } from "react";
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import { paths as getPaths } from 'src/routes/paths';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { RouterLink } from 'src/routes/components';
 import { fDate } from 'src/utils/format-time';
@@ -32,8 +32,11 @@ const getFirstParagraph = (content) => {
 export default function LandingPostItemCarousel({ post }) {
   const theme = useTheme();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   return (
     <Stack sx={{ position: 'relative' }}>

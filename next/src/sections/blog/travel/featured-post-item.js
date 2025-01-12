@@ -11,7 +11,7 @@ import { useContext, useState, useMemo } from "react";
 import Markdown from 'src/components/markdown';
 import { alpha, useTheme } from '@mui/material/styles';
 import { paths as getPaths } from 'src/routes/paths';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { RouterLink } from 'src/routes/components';
 import { fDate } from 'src/utils/format-time';
@@ -23,8 +23,11 @@ export default function FeaturedPostItem({ post, largePost }) {
   const theme = useTheme();
   const { attributes } = post;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   return (
     <Box sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>

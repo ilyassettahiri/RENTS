@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 
 import {
@@ -42,8 +42,11 @@ export default function ListingsCarousel({ tours, title }) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
   const carousel = useCarousel({
     containScroll: true,
 

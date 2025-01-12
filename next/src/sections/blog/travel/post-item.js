@@ -9,7 +9,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import { paths as getPaths } from 'src/routes/paths';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { RouterLink } from 'src/routes/components';
 import { fDate } from 'src/utils/format-time';
@@ -20,8 +20,11 @@ import PostTimeBlock from '../common/post-time-block';
 export default function PostItem({ post }) {
   const { attributes } = post;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   return (
     <Stack spacing={2.5}>

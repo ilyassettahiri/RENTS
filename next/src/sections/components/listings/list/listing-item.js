@@ -10,8 +10,7 @@ import Checkbox from '@mui/material/Checkbox';
 import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { useTranslation } from 'react-i18next';
-import i18next from 'i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -60,12 +59,16 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
   const { attributes } = tour;
   const { title, city,phone,per, price,seller,averageRating, created_at, category, url, id, images } = attributes;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+  const { currentLang } = useTranslate();
 
 
 
-  dayjs.locale(i18next.language);
+  const paths = getPaths(currentLang.value);
+
+
+
+  dayjs.locale(currentLang.value);
 
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();

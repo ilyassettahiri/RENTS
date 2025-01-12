@@ -12,7 +12,7 @@ import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -47,10 +47,13 @@ export function ChatNav({
   const theme = useTheme();
   const router = useRouter();
   const mdUp = useResponsive('up', 'md');
-  const { t } = useTranslation();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const {
     openMobile,

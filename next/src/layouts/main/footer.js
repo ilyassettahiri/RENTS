@@ -3,7 +3,7 @@
 
 import PropTypes from 'prop-types';
 import { useContext, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import Box from '@mui/material/Box';
@@ -54,10 +54,13 @@ const StyledAppStoreButton = styled(Button)(({ theme }) => ({
 export default function Footer() {
   const mdUp = useResponsive('up', 'md');
   const { handleCategoryClick } = useContext(AuthContext);
-  const { t } = useTranslation();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const pathname = usePathname();
 
@@ -225,7 +228,7 @@ export default function Footer() {
 // ----------------------------------------------------------------------
 export function ListDesktop({ list }) {
   const { handleCategoryClick } = useContext(AuthContext);
-  const { t } = useTranslation();
+  const { t } = useTranslate();
 
   const handleClick = (category) => {
     handleCategoryClick(category);
@@ -276,7 +279,7 @@ ListDesktop.propTypes = {
 
 export function ListMobile({ list }) {
   const pathname = usePathname();
-  const { t } = useTranslation();
+  const { t } = useTranslate();
 
   const listExpand = useBoolean();
 

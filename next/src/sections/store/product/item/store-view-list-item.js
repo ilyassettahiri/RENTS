@@ -4,14 +4,13 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 
 
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
-import i18next from 'i18next';
 
 import PropTypes from 'prop-types';
 import Fab from '@mui/material/Fab';
@@ -45,11 +44,13 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
 
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
 
-  dayjs.locale(i18next.language);
+  dayjs.locale(currentLang.value);
 
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();

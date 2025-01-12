@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { useContext, useState, useMemo } from "react";
@@ -23,9 +23,12 @@ import LandingPostItemCarousel from './landing-post-item-carousel';
 
 export default function HomePosts({ posts }) {
   const mdUp = useResponsive('up', 'md');
-  const { t } = useTranslation();
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
   const carousel = useCarousel({
     slidesToShow: 1,
     slidesToScroll: 1,

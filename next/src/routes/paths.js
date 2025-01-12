@@ -1,11 +1,9 @@
-import i18next from 'i18next';
 
 
 
-export const paths = () => {
+export const paths = (lang) => {
 
 
-  const lang = i18next.language;
   return {
 
       home: `/${lang}`,

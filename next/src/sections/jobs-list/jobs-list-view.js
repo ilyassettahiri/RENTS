@@ -6,7 +6,7 @@ import { useDebounce } from 'src/hooks/use-debounce';
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 import { useRouter, usePathname, useSearchParams} from 'src/routes/hooks';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 
@@ -111,9 +111,10 @@ export default function JobsListView() {
 
   const [favorites, setFavorites] = useState([]);
 
-  const { i18n } = useTranslation();
 
-  const paths = getPaths();
+  const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
 
   // Query for initial services

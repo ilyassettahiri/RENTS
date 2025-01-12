@@ -7,7 +7,7 @@ import PropTypes from 'prop-types';
 import { useState, useCallback, useMemo } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
@@ -31,8 +31,11 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
   const [open, setOpen] = useState(null);
 
   const router = useRouter();
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const handleOpen = useCallback((event) => {
     setOpen(event.currentTarget);

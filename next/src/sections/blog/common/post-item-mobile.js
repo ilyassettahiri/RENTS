@@ -10,15 +10,16 @@ import { useContext, useState, useMemo } from "react";
 
 import TextMaxLine from 'src/components/text-max-line';
 import { RouterLink } from 'src/routes/components';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import PostTimeBlock from './post-time-block';
 
 export default function PostItemMobile({ post, onSiderbar }) {
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { attributes } = post;
   return (

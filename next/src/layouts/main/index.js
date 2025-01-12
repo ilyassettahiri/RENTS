@@ -6,7 +6,7 @@ import { useContext, useMemo } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
 import { paths as getPaths } from 'src/routes/paths';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 
 import PropTypes from 'prop-types';
@@ -27,8 +27,11 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
   const navOpen = useBoolean();
   const { isAuthenticated } = useContext(AuthContext);
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const handleOpenNav = () => {
     if (isAuthenticated) {

@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -62,9 +62,11 @@ const StyledButton = styled((props) => (
 
 
 export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle }) {
-  const { t } = useTranslation();
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { attributes } = StoreData;
   const { name,seller,id, city,phone,zip, average_rating ,address,picture, created_at, category, url, total_reviews, profile } = attributes;

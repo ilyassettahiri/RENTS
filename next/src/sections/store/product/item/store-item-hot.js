@@ -9,7 +9,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -23,8 +23,10 @@ export default function StoreItemHot({ product, hotProduct = false, sx }) {
   const attributes = product.attributes || {};
   const { title, price, picture } = attributes;
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   return (
     <Link component={RouterLink} href={paths.eCommerce.product} color="inherit" underline="none">

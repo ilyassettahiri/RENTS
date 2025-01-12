@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useSetState } from 'src/hooks/use-set-state';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
@@ -148,10 +148,12 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
   const router = useRouter();
 
 
-  const { i18n } = useTranslation();
 
-  const { t } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { city } = params;
 

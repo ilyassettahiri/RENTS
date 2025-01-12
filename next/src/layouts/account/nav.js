@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
@@ -37,10 +37,13 @@ import BaseOptions from 'src/components/settings/drawer/base-options'; // Import
 export default function Nav({ open, onClose }) {
   const authContext = useContext(AuthContext);
   const router = useRouter();
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
   const settings = useSettingsContext(); // Use settings context
-  const { t } = useTranslation();
+
 
   const navigations = [
     { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <Iconify icon="carbon:user" /> },
@@ -278,7 +281,7 @@ Nav.propTypes = {
 
 function NavItem({ item, onClose }) {
   const active = useActiveLink(item.path);
-  const { t } = useTranslation();
+  const { t } = useTranslate();
 
   return (
     <Link

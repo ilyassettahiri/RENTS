@@ -22,7 +22,7 @@ import Markdown from 'src/components/markdown';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import CrudService from 'src/services/cruds-service';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -59,10 +59,13 @@ const StyledButton = styled((props) => (
 
 export default function BusinessItem({ business, vertical, favorites = [], onFavoriteToggle }) {
 
-  const { t } = useTranslation();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
   const { attributes } = business;
   const { name,description,profile,id,totalReviews,averageRating, city,phone,picture, created_at, category, url, } = attributes;
 

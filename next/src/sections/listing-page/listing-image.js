@@ -7,7 +7,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { paths as getPaths } from 'src/routes/paths';
 import CrudService from 'src/services/cruds-service';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Image from 'src/components/image';
 import { varTranHover } from 'src/components/animate';
@@ -68,8 +68,11 @@ const StyledThumbnailsContainer = styled('div')(({ length, theme }) => ({
 
 export default function ListingImage({ images, params }) {
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const [slides, setSlides] = useState(
     images.map((slide) => ({

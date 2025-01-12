@@ -11,7 +11,7 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import PropTypes from 'prop-types'; // Import PropTypes
 import { paths as getPaths } from 'src/routes/paths';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Verified from 'src/sections/components/listings/list/verified';
 
@@ -28,8 +28,10 @@ export function ChatNavItem({ selected, collapse, conversation, onCloseMobile, o
   const router = useRouter();
   const mdUp = useResponsive('up', 'md');
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { receiver, sender, unreadCount } = conversation;
 

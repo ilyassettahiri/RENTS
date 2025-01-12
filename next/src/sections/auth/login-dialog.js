@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -40,8 +40,11 @@ import DialogContent from '@mui/material/DialogContent';
 export default function LoginDialog({ open, onClose,  }) {
 
   const authContext = useContext(AuthContext);
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const { currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
   const passwordShow = useBoolean();
 
   const LoginSchema = Yup.object().shape({

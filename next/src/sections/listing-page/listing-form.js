@@ -2,7 +2,7 @@
 
 import { useState, useCallback , useMemo} from 'react';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -26,10 +26,12 @@ import FilterGuests from 'src/sections/components/listings/filters/filter-guests
 export default function ListingForm({ tour, action = 'Reserve' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const { t } = useTranslation();
 
-  const { i18n } = useTranslation();
-  const paths = getPaths();
+
+
+    const {t, currentLang } = useTranslate();
+
+  const paths = getPaths(currentLang.value);
 
   const { attributes } = tour;
   const { price,per, category, url, startdate, enddate, reservations } = attributes;

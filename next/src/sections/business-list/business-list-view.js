@@ -11,7 +11,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useDebounce } from 'src/hooks/use-debounce';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 
 import { useQuery } from '@tanstack/react-query';
@@ -136,10 +136,11 @@ export default function BusinessListView() {
   const mobileOpen = useBoolean();
 
 
-  const { i18n } = useTranslation();
+
+  const { currentLang } = useTranslate();
 
 
-  const paths = getPaths();
+  const paths = getPaths(currentLang.value);
 
 
   const [favorites, setFavorites] = useState([]);

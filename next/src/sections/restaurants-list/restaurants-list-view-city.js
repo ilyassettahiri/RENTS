@@ -11,7 +11,7 @@ import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
@@ -130,9 +130,11 @@ export default function RestaurantsListViewCity({ params, seoTitle , seoDescript
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const { i18n } = useTranslation();
 
-  const paths = getPaths();
+    const { currentLang } = useTranslate();
+
+
+  const paths = getPaths(currentLang.value);
 
   const { city } = params;
 
