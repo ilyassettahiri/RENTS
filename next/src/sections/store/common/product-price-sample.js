@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { fCurrency } from 'src/utils/format-number';
 
@@ -31,10 +31,10 @@ const languageCurrencyMap = {
 export default function ProductPriceSample({ price, priceSale = 0, fromCurrency = 'MAD', sx, ...other }) {
 
 
-  const { t } = useTranslation();
+  const {t, currentLang } = useTranslate();
 
 
-  const toCurrency = languageCurrencyMap[i18n.language] || 'MAD';
+  const toCurrency = languageCurrencyMap[currentLang.value] || 'MAD';
 
 
 

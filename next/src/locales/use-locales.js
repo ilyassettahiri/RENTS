@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useRouter } from 'src/routes/hooks';
 
 
 import { allLangs } from './all-langs';
@@ -18,6 +19,7 @@ export function useTranslate(ns) {
   const fallback = allLangs.filter((lang) => lang.value === fallbackLng)[0];
 
   const currentLang = allLangs.find((lang) => lang.value === i18n.resolvedLanguage);
+  const router = useRouter();
 
   const onChangeLang = useCallback(
     async (newLang) => {
@@ -30,13 +32,13 @@ export function useTranslate(ns) {
           dayjs.locale(currentLang.adapterLocale);
         }
 
-        window.location.href = `/${newLang}${window.location.pathname.slice(3)}`;
+        router.push(`/${newLang}${window.location.pathname.slice(3)}`);
 
       } catch (error) {
         console.error(error);
       }
     },
-    [currentLang, i18n]
+    [currentLang, i18n, router]
   );
 
   return {

@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import PropTypes from 'prop-types';
+import { useTranslate } from 'src/locales/use-locales';
+import { paths as getPaths } from 'src/routes/paths';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -13,6 +15,12 @@ function Logo({ sx }) {
   const theme = useTheme();
 
   const PRIMARY_MAIN = theme.palette.primary.main;
+
+  const { currentLang } = useTranslate();
+
+
+
+  const paths = getPaths(currentLang.value);
 
 
 
@@ -50,7 +58,7 @@ function Logo({ sx }) {
   return (
     <Link
       component={RouterLink}
-      href="/"
+      href={`${paths.home}`}
       color="inherit"
       aria-label="go to homepage"
       sx={{ lineHeight: 0 }}

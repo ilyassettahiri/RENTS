@@ -15,7 +15,7 @@ import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -43,8 +43,13 @@ export default function CheckoutView({ params }) {
 
   const { category, url } = params;
 
+  const { currentLang } = useTranslate();
 
-  const paths = getPaths(i18n.language);
+
+
+  const paths = getPaths(currentLang.value);
+
+
   const sameBilling = useBoolean();
 
   const today = new Date(); // Get today's date

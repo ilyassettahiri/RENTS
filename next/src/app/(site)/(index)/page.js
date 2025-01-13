@@ -1,3 +1,4 @@
+import MainLayout from 'src/layouts/main';
 
 import axios from 'axios';
 import Script from 'next/script';
@@ -81,7 +82,7 @@ export default async function HomePage() {
 
 
     return (
-      <>
+      <MainLayout headerOnDark>
 
 
 
@@ -102,13 +103,12 @@ export default async function HomePage() {
 
 
         <HomeView homeData={homeData} />
-      </>
+      </MainLayout>
     );
 
 
 
   } catch (error) {
-    console.error('Error fetching homeData:', error);
 
 
     return (
