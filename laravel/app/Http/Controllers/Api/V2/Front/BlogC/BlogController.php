@@ -41,6 +41,34 @@ class BlogController extends JsonApiController
 {
 
 
+
+
+    private function generateUrl($title)
+    {
+        // Convert to lowercase and preserve accented characters
+        $title = mb_strtolower($title, 'UTF-8');
+
+        // Replace special characters with hyphens, keep accented characters
+        $title = preg_replace('/[^a-z0-9\p{L}\s-]/u', '-', $title);
+
+        // Replace spaces with hyphens
+        $title = preg_replace('/\s+/', '-', $title);
+
+        // Replace multiple hyphens with a single hyphen
+        $title = preg_replace('/-+/', '-', $title);
+
+        // Trim leading or trailing hyphens
+        $url = trim($title, '-');
+
+        // Append a unique number to ensure uniqueness
+        $uniqueNumber = rand(1000, 9999);
+        $url .= '-' . $uniqueNumber;
+
+        return $url;
+    }
+
+
+
     public function index(JsonApiRoute $route, Store $store)
     {
         $blog = Blog::find(1);
@@ -125,9 +153,9 @@ class BlogController extends JsonApiController
 
 
 
-         //$filePath = Storage::disk('spaces')->put('storage/blog', $file, 'public');
+         $filePath = Storage::disk('spaces')->put('storage/blog', $file, 'public');
 
-        $filePath = Storage::disk('public')->put('storage/images', $file, 'public');
+        //$filePath = Storage::disk('public')->put('storage/images', $file, 'public');
 
 
         $relativePath = str_replace('storage/', '', $filePath);
@@ -149,12 +177,7 @@ class BlogController extends JsonApiController
         $tags = Blogtag::whereIn('name', $tagNames)->get();
         $author = Author::where('name', $authorName)->firstOrFail();
 
-        Log::info('Title:', ['title' => $title]);
-
-        // Generate URL from title
-        $url = preg_replace('/[^A-Za-z0-9\- ]/', '', $validated['title']); // Remove special characters
-        $url = str_replace(' ', '-', $url); // Replace spaces with hyphens
-        $url = strtolower($url); // Convert to lowercase
+        $url = $this->generateUrl($title);
 
         // Create the article
         $article = Article::create([

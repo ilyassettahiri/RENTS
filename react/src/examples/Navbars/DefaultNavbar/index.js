@@ -107,7 +107,7 @@ function DefaultNavbar({ routes, transparent, light, action }) {
         <SoftBox component={Link} to="/" py={transparent ? 1.5 : 0.75} lineHeight={1}>
           
           <SoftBox component={NavLink} to="/home" display="flex" alignItems="center">
-          {brand && <SoftBox component="img" src={brand} alt="Rents" width="4rem" />}
+          {brand && <SoftBox component="img" src={brand} alt="Rents" width="5.5rem" />}
           
           </SoftBox> 
         </SoftBox>
@@ -176,12 +176,7 @@ function DefaultNavbar({ routes, transparent, light, action }) {
 
 
 
-          <DefaultNavbarLink
-            name="Categories"
-            openHandler={openPagesMenu}
-            closeHandler={closePagesMenu}
-            light={light}
-          />
+          
          
         </SoftBox>
         {action &&

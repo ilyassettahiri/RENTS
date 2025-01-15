@@ -182,7 +182,7 @@ function Login() {
 
             <SoftBox mb={3} textAlign="center">
 
-              <SoftTypography  variant="h3" color="dark" fontWeight="bold">
+              <SoftTypography  variant="h4" color="dark" fontWeight="bold">
                   Login
                 
               </SoftTypography>
@@ -244,7 +244,7 @@ function Login() {
 
               {(role === "seller" || role === null) && (
                 <SoftBox mt={4} mb={1}>
-                  <SoftButton  sx={{  py: 1.8 }} variant="gradient" color="info" fullWidth type="submit"
+                  <SoftButton  sx={{  py: 2 }} variant="gradient" color="info" fullWidth type="submit"
                   
                   disabled={isSubmitting}
 
@@ -302,7 +302,7 @@ function Login() {
           </SoftBox>
 
           <Separator />
-          <SoftBox p={3}  display="flex" justifyContent="center" alignItems="center">
+          <SoftBox py={2}  display="flex" justifyContent="center" alignItems="center">
            
           
 

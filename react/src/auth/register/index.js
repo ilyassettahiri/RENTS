@@ -267,9 +267,9 @@ function Register() {
           
 
           
-        <SoftBox my={1.5} textAlign="center">
+        <SoftBox my={3} textAlign="center">
 
-            <SoftTypography  variant="h3" color="dark" fontWeight="bold">
+            <SoftTypography  variant="h4" color="dark" fontWeight="bold">
                 Sign up
               
             </SoftTypography>
@@ -590,7 +590,7 @@ function Register() {
                   <Grid item xs={12} sm={12}>
 
                       <SoftBox mt={3} >
-                        <SoftButton sx={{  py: 1.8 }} variant="gradient" color="info" fullWidth type="submit"
+                        <SoftButton sx={{  py: 2 }} variant="gradient" color="info" fullWidth type="submit"
                         
                         disabled={isSubmitting}
 
