@@ -99,7 +99,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 150).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
 
 
 

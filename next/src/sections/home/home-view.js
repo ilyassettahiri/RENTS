@@ -245,6 +245,8 @@ export default function HomeView({ homeData }) {
 
 
 
+            <Typography variant="h2" sx={{ display: 'none'}}> Discover Morocco’s Leading Marketplace for Rentals</Typography>
+            <Typography variant="h3" sx={{ display: 'none'}}> Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals</Typography>
 
 
 

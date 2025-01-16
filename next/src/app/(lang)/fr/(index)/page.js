@@ -12,8 +12,8 @@ import HomeView from 'src/sections/home/home-view';
 
 
 export const metadata = {
-  title: 'RENTS.ma : Découvrez le principal marché de location au Maroc - Voitures, vélos, propriétés et plus encore',
-  description: 'Explorez RENTS.ma, le principal marché de location au Maroc offrant une large gamme d’options de location, notamment des voitures, des vélos, des propriétés et des équipements. Trouvez des locations fiables avec des conditions flexibles dans des villes populaires du Maroc comme Marrakech, Casablanca et au-delà.',
+  title: 'RENTS.ma - Découvrez le principal marché de location au Maroc ',
+  description: 'Explorez RENTS.ma, le principal marché de location au Maroc offrant une large gamme d’options de location, notamment des voitures, des vélos, des propriétés et des équipements.',
 
   keywords: 'Locations au Maroc, Locations de voitures, Locations de propriétés, Locations de vélos, Locations d’équipements, Locations Marrakech, Locations Casablanca',
   openGraph: {
