@@ -292,8 +292,8 @@ export default function RestaurantsListViewType({ params, seoTitle , seoDescript
 
 
 
-            <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
-            <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
+            <Typography component="h1" variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+            <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 

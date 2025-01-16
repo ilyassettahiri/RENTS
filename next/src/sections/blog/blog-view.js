@@ -42,7 +42,7 @@ export default function BlogView() {
 
       <FeaturedPosts posts={articles.slice(-5)} Loading={isLoading} />
 
-      <TrendingTopics blogcategories={blogCategories} />
+      {/* <TrendingTopics blogcategories={blogCategories} /> */}
 
       <Container maxWidth={false}
         sx={{

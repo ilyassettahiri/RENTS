@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.article?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.article?.attributes?.content || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 300).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 150).trim() || listingDescription; // First 300 characters
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {

@@ -142,7 +142,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
                 />
 
 
-                <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
+                <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 

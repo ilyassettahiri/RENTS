@@ -99,13 +99,11 @@ class OnlinestoreController extends JsonApiController
 
 
 
+
     function generateUniqueFileName($extension = 'webp')
     {
-
-        $randomString = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
-        $shuffledString = str_shuffle($randomString); // Shuffle the string for added randomness
-        return $shuffledString . '.' . $extension;
-
+        $uniqueId = uniqid();
+        return 'rents_ma-morocco-rental-marketplace_' . $uniqueId . '.' . $extension;
     }
 
 

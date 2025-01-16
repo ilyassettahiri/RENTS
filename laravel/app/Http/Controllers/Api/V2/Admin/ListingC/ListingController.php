@@ -275,15 +275,16 @@ class ListingController extends JsonApiController
 
 
 
-
-    function generateUniqueFileName($extension = 'webp')
+    function generateUniqueFileName($category, $extension = 'webp')
     {
 
-        $randomString = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
-        $shuffledString = str_shuffle($randomString); // Shuffle the string for added randomness
-        return $shuffledString . '.' . $extension;
+        $uniqueId = uniqid();
+
+        return $category . '-for-rent_' . $uniqueId . '.' . $extension;
+
 
     }
+
 
 
 
@@ -318,7 +319,7 @@ class ListingController extends JsonApiController
 
             $category = $request->input('data.attributes.category');
 
-            /*$manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -348,7 +349,7 @@ class ListingController extends JsonApiController
 
 
 
-                        $fileNamelarge = $this->generateUniqueFileName('webp');
+                        $fileNamelarge = $this->generateUniqueFileName($category,'webp');
 
                         $fileNamesmall = str_replace('.webp', 'small.webp', $fileNamelarge);
 
@@ -404,76 +405,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }*/
+            }
 
 
 
-            /*$category = strtolower($request->input('data.attributes.category'));
-
-            $manager = new ImageManager(new Driver());
-
-            if ($request->hasFile('data.attributes.images')) {
-                $files = $request->file('data.attributes.images');
-
-                foreach ($files as $index => $file) {
-                    try {
-                        // Check if the category folder exists in the main storage path and create it if necessary
-                        $disk = Storage::disk('spaces');
-
-                        $categoryPath = 'storage/' . $category;
-
-                        if (!$disk->exists($categoryPath)) {
-                            $disk->makeDirectory($categoryPath, 0755, true, 'public');
-                        }
-
-                        // Image processing and scaling
-                        $imagelarge = $manager->read($file->getRealPath());
-                        $imagexlarge = $manager->read($file->getRealPath());
-                        $imagesmall = $manager->read($file->getRealPath());
-
-                        $imagelarge->scaleDown(height: 500);
-                        $imagexlarge->scaleDown(width: 1000);
-                        $imagesmall->scaleDown(width: 400);
-
-                        // Generate unique filenames
-                        $fileNamelarge = $this->generateUniqueFileName('webp');
-                        $fileNamesmall = str_replace('.webp', 'small.webp', $fileNamelarge);
-                        $fileNamexlarge = str_replace('.webp', 'xl.webp', $fileNamelarge);
-
-                        // Encode the images with quality 90
-                        $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 90));
-                        $encodedImagexlarge = $imagelarge->encode(new WebpEncoder(quality: 90));
-                        $encodedImagesmall = $imagesmall->encode(new WebpEncoder(quality: 90));
-
-                        // Save encoded images to local filesystem
-                        $encodedImagelarge->save($fileNamelarge);
-                        $encodedImagexlarge->save($fileNamexlarge);
-                        $encodedImagesmall->save($fileNamesmall);
-
-                        // Upload images to DigitalOcean Spaces in the correct subfolders
-                        $filePathlarge = $disk->put('storage/listinglarge/' . $category . '/' . $fileNamelarge, file_get_contents($fileNamelarge), 'public');
-                        $filePathxlarge = $disk->put('storage/listingxlarge/' . $category . '/' . $fileNamexlarge, file_get_contents($fileNamexlarge), 'public');
-                        $filePathsmall = $disk->put('storage/listingsmall/' . $category . '/' . $fileNamesmall, file_get_contents($fileNamesmall), 'public');
-
-                        // Store image paths
-                        $imagePathslarge[] = $category . '/' . $fileNamelarge;
-                        $imagePathsxlarge[] = $category . '/' . $fileNamexlarge;
-                        $relativePathsmall = $category . '/' . $fileNamesmall;
-                        $imagePathssmall[] = $relativePathsmall;
-
-                        // Set the first image as the thumbnail
-                        if ($index === 0) {
-                            $thumb = $relativePathsmall;
-                        }
-
-                    } catch (\Exception $e) {
-                        Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
-                    }
-                }
-            }*/
 
 
-            if ($request->hasFile('data.attributes.images')) {
+
+            /*if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -488,7 +427,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }
+            }*/
 
 
 

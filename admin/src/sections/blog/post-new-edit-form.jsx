@@ -129,7 +129,7 @@ export function PostNewEditForm({ currentPost }) {
       }
       reset();
       preview.onFalse();
-      router.push('/dashboard/');
+      router.push('/dashboard/post/');
 
       console.info('DATA', data);
     } catch (error) {

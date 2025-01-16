@@ -15,6 +15,12 @@ use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
 use Illuminate\Support\Facades\DB;
 
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+
+use Intervention\Image\Encoders\AutoEncoder;
+use Intervention\Image\Encoders\WebpEncoder;
+use Intervention\Image\Encoders\GifEncoder;
 
 
 use App\Models\Blog;
@@ -40,6 +46,13 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 class BlogController extends JsonApiController
 {
 
+
+
+    function generateUniqueFileName($extension = 'webp')
+    {
+        $uniqueId = uniqid();
+        return 'rents_ma-morocco-rental-marketplace_' . $uniqueId . '.' . $extension;
+    }
 
 
 
@@ -149,17 +162,69 @@ class BlogController extends JsonApiController
             'author' => 'required|string',
         ]);
 
+        $picturerelativePath = null;
+
+        $manager = new ImageManager(new Driver());
+
+
         $file = $request->file('thumb');
 
 
 
-         $filePath = Storage::disk('spaces')->put('storage/blog', $file, 'public');
+
+
+
+
+        $imagelarge = $manager->read($file->getRealPath());
+
+
+
+        $imagelarge->scaleDown(width: 800);
+
+
+
+
+        $fileNamelarge = $this->generateUniqueFileName('webp');
+
+
+
+        $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 80));
+
+
+
+
+        $encodedImagelarge->save($fileNamelarge);
+
+
+
+
+
+
+        $filePathlarge = Storage::disk('spaces')->put('storage/blog/' . $fileNamelarge, file_get_contents($fileNamelarge), 'public');
+
+
+
+
+
+        $picturerelativePath = '/blog/' . $fileNamelarge;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         //$filePath = Storage::disk('public')->put('storage/images', $file, 'public');
 
 
-        $relativePath = str_replace('storage/', '', $filePath);
-        $relativePath = '/' . $relativePath;
 
 
 
@@ -167,7 +232,7 @@ class BlogController extends JsonApiController
         // Extract data from the request
         $title = $request->input('title');
         $content = $request->input('content');
-        $thumb =  $relativePath;
+        $thumb =  $picturerelativePath;
         $blogcategoryName = $request->input('blogcategory');
         $tagNames = $request->input('tags');
         $authorName = $request->input('author');

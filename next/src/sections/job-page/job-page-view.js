@@ -95,7 +95,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-                  <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
+                  <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
                   <Grid xs={12} md={5} lg={4}
