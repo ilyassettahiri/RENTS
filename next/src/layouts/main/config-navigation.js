@@ -3,8 +3,65 @@ import { paths } from 'src/routes/paths';
 // ----------------------------------------------------------------------
 
 export const pageLinks = [
+
   {
     order: '1',
+    subheader: 'Immobilier',
+    items: [
+      { value: 'apartments', title: 'Apartments',  },
+      { value: 'offices', title: 'Offices',  },
+      { value: 'shops', title: 'Shops',  },
+      { value: 'houses', title: 'Houses',  },
+      { value: 'riads', title: 'Riads',  },
+      { value: 'lands', title: 'Lands',  },
+      { value: 'villas', title: 'Villas',  },
+    ],
+  },
+
+  {
+    order: '2',
+    subheader: 'MaterielProfessionnel',
+    items: [
+      { value: 'electrical-tools', title: 'Electrical Tools',  },
+      { value: 'ladders', title: 'Ladders',  },
+      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
+      { value: 'power-tools', title: 'Power Tools',  },
+      { value: 'pressure-washers', title: 'Pressure Washers',  },
+    ],
+  },
+
+  {
+    order: '3',
+    subheader: 'EquipementpourEvenements',
+    items: [
+      { value: 'eclairage', title: 'Eclairage',  },
+
+      { value: 'photography', title: 'Photography',  },
+      { value: 'sound-systems', title: 'Sound Systems',  },
+      { value: 'tents', title: 'Tents',  },
+    ],
+  },
+
+
+
+  {
+    order: '4',
+    subheader: 'BienetreSport',
+    items: [
+      { value: 'billiard', title: 'Billiard',  },
+      { value: 'boxing', title: 'Boxing',  },
+      { value: 'diving', title: 'Diving',  },
+      { value: 'football', title: 'Football',  },
+      { value: 'golf', title: 'Golf',  },
+      { value: 'hunting', title: 'Hunting',  },
+      { value: 'gym', title: 'Gym',  },
+      { value: 'surf', title: 'Surf',  },
+      { value: 'tennis', title: 'Tennis',  },
+    ],
+  },
+
+  {
+    order: '5',
     subheader: 'Vehicule',
     items: [
       { value: 'boats', title: 'Boats',  },
@@ -19,21 +76,10 @@ export const pageLinks = [
       { value: 'bicycles', title: 'Bicycles',  },
     ],
   },
+
+
   {
-    order: '2',
-    subheader: 'Immobilier',
-    items: [
-      { value: 'apartments', title: 'Apartments',  },
-      { value: 'offices', title: 'Offices',  },
-      { value: 'shops', title: 'Shops',  },
-      { value: 'houses', title: 'Houses',  },
-      { value: 'riads', title: 'Riads',  },
-      { value: 'lands', title: 'Lands',  },
-      { value: 'villas', title: 'Villas',  },
-    ],
-  },
-  {
-    order: '3',
+    order: '6',
     subheader: 'Electronic',
     items: [
       { value: 'audio', title: 'Audio',  },
@@ -48,43 +94,9 @@ export const pageLinks = [
       { value: 'tablets', title: 'Tablets',  },
     ],
   },
-  {
-    order: '4',
-    subheader: 'MaterielProfessionnel',
-    items: [
-      { value: 'electrical-tools', title: 'Electrical Tools',  },
-      { value: 'ladders', title: 'Ladders',  },
-      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
-      { value: 'power-tools', title: 'Power Tools',  },
-      { value: 'pressure-washers', title: 'Pressure Washers',  },
-    ],
-  },
-  {
-    order: '5',
-    subheader: 'BienetreSport',
-    items: [
-      { value: 'billiard', title: 'Billiard',  },
-      { value: 'boxing', title: 'Boxing',  },
-      { value: 'diving', title: 'Diving',  },
-      { value: 'football', title: 'Football',  },
-      { value: 'golf', title: 'Golf',  },
-      { value: 'hunting', title: 'Hunting',  },
-      { value: 'gym', title: 'Gym',  },
-      { value: 'surf', title: 'Surf',  },
-      { value: 'tennis', title: 'Tennis',  },
-    ],
-  },
-  {
-    order: '6',
-    subheader: 'EquipementpourEvenements',
-    items: [
-      { value: 'eclairage', title: 'Eclairage',  },
 
-      { value: 'photography', title: 'Photography',  },
-      { value: 'sound-systems', title: 'Sound Systems',  },
-      { value: 'tents', title: 'Tents',  },
-    ],
-  },
+
+
   {
     order: '7',
     subheader: 'LoisirsetDivertissements',
@@ -110,6 +122,9 @@ export const pageLinks = [
       { value: 'home-appliances', title: 'Home Appliances',  },
     ],
   },
+
+
+
 ];
 
 export const navConfig = (lang = 'en') => {

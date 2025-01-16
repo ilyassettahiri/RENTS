@@ -39,7 +39,6 @@ import { ProductSort } from 'src/sections/home/product-sort';
 import { ProductFilters } from 'src/sections/home/product-filters';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
-import HomeHeroSkeleton from './home-hero-skeleton';
 
 import HomeHero from './home-hero';
 
@@ -112,11 +111,6 @@ const keywordCategoryMap = {
 };
 
 
-const tours = categories.map((category, index) => ({
-  id: index,
-  categories: category,
-}));
-
 const PRODUCT_SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
   { value: 'featured', label: 'Featured' },
@@ -166,7 +160,6 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 
-  const mdUp = useResponsive('up', 'md');
 
   const { selectedCategory, handleCategoryClick } = useContext(AuthContext);
 

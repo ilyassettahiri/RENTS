@@ -70,7 +70,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
             {children}
           </Box>
 
-          <Newsletter />
+          {/* <Newsletter /> */}
           <Footer />
         </Box>
 

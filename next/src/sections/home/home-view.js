@@ -1,21 +1,20 @@
 'use client';
 
-import { useState, useEffect, useCallback, useContext, useMemo } from "react";
+import { useState, useCallback, useContext, useMemo } from "react";
 import PropTypes from 'prop-types';
 
 import { useTranslate } from 'src/locales/use-locales';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
+import Typography from '@mui/material/Typography';
 
 import { useRouter } from 'src/routes/hooks';
-import { useQuery } from '@tanstack/react-query';
 
 import { paths as getPaths } from 'src/routes/paths';
 
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import CrudService from "src/services/cruds-service";
 import Stack from '@mui/material/Stack';
 
 
@@ -26,11 +25,9 @@ import ListingsCarousel from 'src/sections/home/listings-carousel';
 import ListingList from 'src/sections/components/listings/list/listings-list';
 
 
-import HomeHeroSkeleton from './home-hero-skeleton';
 
 import HomeHero from './home-hero';
 
-import BlogHomeLatestPosts from '../blog/travel/home-posts';
 
 
 

@@ -6,7 +6,6 @@ import { useContext, useMemo } from 'react';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
-import Box from '@mui/material/Box';
 
 import Link from '@mui/material/Link';
 import Masonry from '@mui/lab/Masonry';
@@ -15,11 +14,12 @@ import Divider from '@mui/material/Divider';
 import Collapse from '@mui/material/Collapse';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Unstable_Grid2';
+import Box from '@mui/material/Box';
+
 import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
-import InputAdornment from '@mui/material/InputAdornment';
 import Button, { buttonClasses } from '@mui/material/Button';
 import { paths as getPaths } from 'src/routes/paths';
 
@@ -31,10 +31,9 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 
-import Logo from 'src/components/logo/logo';
 import Iconify from 'src/components/iconify';
 
-import { pageLinks, navConfig } from './config-navigation';
+import { navConfig } from './config-navigation';
 
 // ----------------------------------------------------------------------
 
@@ -51,8 +50,130 @@ const StyledAppStoreButton = styled(Button)(({ theme }) => ({
 
 // ----------------------------------------------------------------------
 
+const pageLinks = [
+
+  {
+    order: '1',
+    subheader: 'Immobilier',
+    items: [
+      { value: 'apartments', title: 'Apartments',  },
+      { value: 'offices', title: 'Offices',  },
+      { value: 'shops', title: 'Shops',  },
+      { value: 'houses', title: 'Houses',  },
+      { value: 'riads', title: 'Riads',  },
+      { value: 'lands', title: 'Lands',  },
+      { value: 'villas', title: 'Villas',  },
+
+    ],
+  },
+
+  {
+    order: '2',
+    subheader: 'MaterielProfessionnel',
+    items: [
+      { value: 'electrical-tools', title: 'Electrical Tools',  },
+      { value: 'ladders', title: 'Ladders',  },
+      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
+      { value: 'power-tools', title: 'Power Tools',  },
+      { value: 'pressure-washers', title: 'Pressure Washers',  },
+      { value: 'caravans', title: 'Caravans',  },
+      { value: 'airport-taxis', title: 'Airport Taxis',  },
+    ],
+  },
+
+  {
+    order: '3',
+    subheader: 'EquipementpourEvenements',
+    items: [
+      { value: 'eclairage', title: 'Eclairage',  },
+
+      { value: 'photography', title: 'Photography',  },
+
+      { value: 'tents', title: 'Tents',  },
+      { value: 'clothes', title: 'Clothes',  },
+      { value: 'jewelry', title: 'Jewelry',  },
+      { value: 'furniture', title: 'Furniture',  },
+      { value: 'home-appliances', title: 'Home Appliances',  },
+
+    ],
+  },
+
+
+
+  {
+    order: '4',
+    subheader: 'BienetreSport',
+    items: [
+
+      { value: 'boxing', title: 'Boxing',  },
+      { value: 'diving', title: 'Diving',  },
+      { value: 'football', title: 'Football',  },
+      { value: 'golf', title: 'Golf',  },
+
+      { value: 'gym', title: 'Gym',  },
+      { value: 'surf', title: 'Surf',  },
+      { value: 'tennis', title: 'Tennis',  },
+    ],
+  },
+
+  {
+    order: '5',
+    subheader: 'Vehicule',
+    items: [
+      { value: 'boats', title: 'Boats',  },
+      { value: 'trucks', title: 'Trucks',  },
+
+      { value: 'cars', title: 'Cars',  },
+      { value: 'engins', title: 'Engins',  },
+      { value: 'motorcycles', title: 'Motorcycles',  },
+      { value: 'scooters', title: 'Scooters',  },
+
+      { value: 'transportation', title: 'Transportation',  },
+      { value: 'bicycles', title: 'Bicycles',  },
+    ],
+  },
+
+
+  {
+    order: '6',
+    subheader: 'Electronic',
+    items: [
+      { value: 'audio', title: 'Audio',  },
+      { value: 'cameras', title: 'Cameras',  },
+      { value: 'chargers', title: 'Chargers',  },
+      { value: 'drones', title: 'Drones',  },
+
+      { value: 'laptops', title: 'Laptops',  },
+      { value: 'lighting', title: 'Lighting',  },
+      { value: 'printers', title: 'Printers',  },
+      { value: 'sound-systems', title: 'Sound Systems',  },
+
+    ],
+  },
+
+
+
+  {
+    order: '7',
+    subheader: 'LoisirsetDivertissements',
+    items: [
+      { value: 'activities', title: 'Activities',  },
+      { value: 'books', title: 'Books',  },
+      { value: 'musical', title: 'Musical',  },
+      { value: 'routers', title: 'Routers',  },
+      { value: 'tablets', title: 'Tablets',  },
+      { value: 'gaming', title: 'Gaming',  },
+      { value: 'hunting', title: 'Hunting',  },
+    ],
+  },
+
+
+
+
+
+];
+
 export default function Footer() {
-  const mdUp = useResponsive('up', 'md');
   const { handleCategoryClick } = useContext(AuthContext);
 
 
@@ -65,9 +186,8 @@ export default function Footer() {
   const pathname = usePathname();
 
 
-  const desktopList = pageLinks.sort((listA, listB) => Number(listA.order) - Number(listB.order));
 
-  const renderLists = desktopList ;
+  const renderLists = pageLinks ;
 
 
 
@@ -184,18 +304,22 @@ export default function Footer() {
             </Stack>
           </Grid>
 
-          <Grid xs={12} md={9}>
-            {mdUp ? (
-              <Masonry columns={6} spacing={2} defaultColumns={6} defaultSpacing={2}>
-                {renderLists.map((list) => (
-                  <ListDesktop key={list.subheader} list={list} />
-                ))}
-              </Masonry>
-            ) : (
-              <Stack spacing={1.5}/>
 
-            )}
+          <Grid xs={12} md={9} sx={{ display: { xs: 'none', md: 'block' } }}>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(7, 1fr)', // Adjust number of columns
+                gap: 1, // Spacing between items
+              }}
+            >
+              {renderLists.map((list) => (
+                <ListDesktop key={list.subheader} list={list} />
+              ))}
+            </Box>
           </Grid>
+
+
         </Grid>
       </Container>
 

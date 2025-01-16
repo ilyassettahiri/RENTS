@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo  } from "react";
+import { useState, useCallback, useMemo  } from "react";
 import PropTypes from 'prop-types';
 
 
@@ -8,7 +8,6 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import Divider from '@mui/material/Divider';
@@ -24,7 +23,6 @@ import ListingsCarousel from 'src/sections/home/listings-carousel';
 import Map from 'src/components/map';
 
 
-import ListingImageSkeleton from 'src/sections/listing-page/listing-image-skeleton';
 
 
 import ListingHeader from './listing-header';
@@ -211,7 +209,6 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
 
 
-                  <Divider sx={{ my: 7 }} />
 
 
 

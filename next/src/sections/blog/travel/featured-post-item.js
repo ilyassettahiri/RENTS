@@ -38,6 +38,11 @@ export default function FeaturedPostItem({ post, largePost }) {
         overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
           theme.palette.common.black
         } 75%)`}
+
+        sx={{
+          borderRadius: 2
+
+        }}
       />
       <Stack
         spacing={1}

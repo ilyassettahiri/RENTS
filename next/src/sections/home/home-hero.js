@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useContext } from 'react';
+import {useState, useContext } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { useTranslation } from 'react-i18next';
 
@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
-import { bgBlur, bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/css';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
@@ -28,7 +28,6 @@ const reorderTours = (tours, categoryy) => {
 
 
 export default function HomeHero({ tours, categoryy }) {
-  const { t } = useTranslation();
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);

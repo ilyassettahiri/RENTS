@@ -87,13 +87,12 @@ export default function StorePopularProducts({
     <Box
       sx={{
         pb: { xs: 10, md: 8 },
+        mt: 5,
       }}
     >
       <Typography
         variant="h4"
-        sx={{
-          textAlign: { xs: 'center', md: 'unset' },
-        }}
+
       >
         {t('PopularCities')}
       </Typography>

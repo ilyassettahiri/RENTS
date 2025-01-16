@@ -18,7 +18,7 @@ export default function Newsletter({ sx, ...other }) {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ mt: 5, py: 4, bgcolor: 'background.neutral', ...sx }} {...other}>
+    <Box sx={{ mt: 5, py: 3, bgcolor: 'background.neutral', ...sx }} {...other}>
       <Container>
         <Stack
           spacing={3}
