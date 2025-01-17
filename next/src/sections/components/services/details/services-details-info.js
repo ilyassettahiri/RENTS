@@ -61,7 +61,7 @@ export default function CareerJobDetailsInfo({ job }) {
         </Stack>
 
         <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:user" width={24} />
+          <UserIcon width={24} />
           <Stack>
             <Typography variant="subtitle2"> Level </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>

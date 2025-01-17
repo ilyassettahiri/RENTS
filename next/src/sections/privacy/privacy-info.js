@@ -10,6 +10,8 @@ import Typography from '@mui/material/Typography';
 import ContactMap from 'src/components/map';
 import Iconify from 'src/components/iconify';
 
+import LocationIcon from 'src/assets/icons/LocationIcon';
+
 // ----------------------------------------------------------------------
 
 
@@ -66,7 +68,7 @@ export default function ContactInfo() {
 
             <Stack spacing={1}>
               <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-                <Iconify icon="carbon:location" width={24} sx={{ mr: 1 }} /> Address
+                <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 1 }} /> Address
               </Stack>
 
               <Typography variant="body2">

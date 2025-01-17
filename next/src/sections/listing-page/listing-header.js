@@ -39,6 +39,14 @@ import Typography from '@mui/material/Typography';
 import { fShortenNumber } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
 import LoginDialog from 'src/sections/auth/login-dialog';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 
 dayjs.extend(relativeTime);
@@ -193,8 +201,8 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
             color="error"
             checked={favorite}
             onChange={handleChangeFavorite}
-            icon={<Iconify icon="carbon:favorite" />}
-            checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+            icon={<FavoriteIcon color="white"/>}
+            checkedIcon={<FavoriteFilledIcon />}
           />
         </Stack>
       </Stack>
@@ -204,7 +212,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <Iconify icon="carbon:location" sx={{ mr: 0.4 }} />
+          <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.4 }} />
 
 
 
@@ -216,7 +224,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <Iconify icon="carbon:time" sx={{ mr: 0.4 }} /> {formattedDuration}
+          <TimeIcon color="white" sx={{ mr: 0.4 }} /> {formattedDuration}
 
         </Stack>
 
@@ -398,19 +406,19 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
           >
-            <Iconify icon="mdi:whatsapp" width={26} />
+            <WhatsappIcon width={26} />
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Whatsapp')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleChatClick}>
-            <Iconify icon="carbon:chat" width={26} />
+            <ChatIcon width={26} />
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}>
-            <Iconify icon="carbon:phone" width={26} />
+            <PhoneIcon width={26} />
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Call')}</Typography>
 
           </StyledButton>

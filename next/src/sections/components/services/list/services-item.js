@@ -40,6 +40,14 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
 import LoginDialog from 'src/sections/auth/login-dialog';
 
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 // ----------------------------------------------------------------------
 dayjs.extend(relativeTime);
@@ -202,8 +210,8 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
-                icon={<Iconify icon="carbon:favorite" />}
-                checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+                icon={<FavoriteIcon color="white"/>}
+                checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
               />
             </Stack>
@@ -235,7 +243,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                   color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
                 }}
               >
-                <Iconify icon="carbon:time" sx={{ mr: 0.2, mt: 0.4 }} width={14} />
+                <TimeIcon color="white" sx={{ mr: 0.2, mt: 0.4 }} width={14} />
 
 
                 {formattedDuration}
@@ -305,7 +313,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                               alignItems="center"
                               sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                                <Iconify icon="carbon:location" width={13} sx={{ mr: 0.3 }} />
+                                <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.3 }} />
 
 
                                   <Box sx={{ typography: 'caption' }}>
@@ -336,13 +344,13 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                     <StyledButton>
 
-                      <Iconify icon="carbon:phone" width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                      <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                     </StyledButton>
 
 
                     <StyledButton>
 
-                      <Iconify icon="mdi:whatsapp" width={21}
+                      <WhatsappIcon width={21}
 
 
 
@@ -361,7 +369,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                     <StyledButton>
 
-                      <Iconify icon="carbon:chat" width={21} onClick={handleChatClick}/>
+                      <ChatIcon width={21} onClick={handleChatClick}/>
 
                     </StyledButton>
 
@@ -456,7 +464,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
           <Grid container   sx={{ p: 1, pb: 2, typography: 'body2', color: 'text.secondary', textTransform: 'capitalize' }}>
             <Grid xs={12}>
               <Stack direction="row" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:user" sx={{ mr: 1 }} />
+                <UserIcon sx={{ mr: 1 }} />
 
 
 
@@ -493,7 +501,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
               <StyledButton>
 
-                <Iconify icon="carbon:phone" width={24} />
+                <PhoneIcon width={24} />
                 <Typography variant="subtitle2">
 
                   <Box component="span" sx={{ color: 'primary.main' }}>

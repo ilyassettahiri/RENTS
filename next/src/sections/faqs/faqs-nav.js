@@ -14,6 +14,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+
 
 // ----------------------------------------------------------------------
 
@@ -94,7 +96,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
           </StyledButton>
 
           <StyledButton>
-            <Iconify icon="carbon:chat" width={24} />
+            <ChatIcon width={24} />
             <Typography variant="subtitle2">Chat Now</Typography>
           </StyledButton>
 

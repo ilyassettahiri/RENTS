@@ -8,10 +8,12 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import axios from 'axios'; // Moved axios import before './styles'
 import Paper from '@mui/material/Paper';
-import IconButton from '@mui/material/IconButton';
-import Iconify from 'src/components/iconify';
-import Typography from '@mui/material/Typography';
+
 import Image from 'src/components/image';
+
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+
 
 import { GOOGLE_MAP_API } from 'src/config-global';
 import ListingItem from 'src/sections/components/listings/list/listing-item';
@@ -137,7 +139,7 @@ function MapPopup({ offices, onClose }) {
 
           {offices.attributes.address && (
             <Stack direction="row" alignItems="flex-start" sx={{ typography: 'caption' }}>
-              <Iconify icon="carbon:location" width={22} sx={{ mr: 0.5 }} />
+              <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 0.5 }} />
               {offices.attributes.address} {offices.attributes.city} {offices.attributes.country} {offices.attributes.zip}
 
 
@@ -146,7 +148,7 @@ function MapPopup({ offices, onClose }) {
 
           {offices.attributes.phone && (
             <Stack direction="row" alignItems="flex-start" sx={{ typography: 'caption' }}>
-              <Iconify icon="carbon:phone" width={18} sx={{ mr: 0.5 }} />
+              <PhoneIcon width={18} sx={{ mr: 0.5 }} />
               {offices.attributes.phone}
             </Stack>
           )}

@@ -35,6 +35,14 @@ import Verified from 'src/sections/components/listings/list/verified';
 import { fShortenNumber } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
 import LoginDialog from 'src/sections/auth/login-dialog';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 // ----------------------------------------------------------------------
 
@@ -298,13 +306,13 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                       <StyledButton>
 
-                        <Iconify icon="carbon:phone" width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                        <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                       </StyledButton>
 
 
                       <StyledButton>
 
-                        <Iconify icon="mdi:whatsapp" width={22}
+                        <WhatsappIcon width={22}
 
 
 
@@ -324,7 +332,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                       <StyledButton>
 
-                        <Iconify icon="carbon:chat" width={22} onClick={handleChatClick}/>
+                        <ChatIcon width={22} onClick={handleChatClick}/>
 
                       </StyledButton>
 
@@ -345,8 +353,8 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
                         color="error"
                         checked={favorite}
                         onChange={handleChangeFavorite}
-                        icon={<Iconify icon="carbon:favorite" />}
-                        checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+                        icon={<FavoriteIcon color="white"/>}
+                        checkedIcon={<FavoriteFilledIcon />}
                       />
 
 
@@ -391,7 +399,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                 <StyledButton>
 
-                  <Iconify icon="carbon:phone" width={24} />
+                  <PhoneIcon width={24} />
                   <Typography variant="subtitle2">
 
                     <Box component="span" sx={{ color: 'primary.main' }}>

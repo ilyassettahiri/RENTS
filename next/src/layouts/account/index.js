@@ -17,6 +17,8 @@ import Avatar from '@mui/material/Avatar';
 import { useContext, useEffect, useState, useMemo } from 'react';
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import Skeleton from '@mui/material/Skeleton';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -51,9 +53,9 @@ export default function AccountLayout({ children }) {
   const [isImageSelected, setIsImageSelected] = useState(false);
 
   const navigations = [
-    { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <Iconify icon="carbon:user" /> },
+    { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <Iconify icon="carbon:favorite" /> },
-    { title: 'Messages', path: paths.eCommerce.chat, icon: <Iconify icon="carbon:chat" /> },
+    { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon /> },
     { title: 'Reservations', path: paths.eCommerce.orders, icon: <Iconify icon="carbon:document" /> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" /> },
   ];

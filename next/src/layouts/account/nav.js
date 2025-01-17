@@ -18,6 +18,8 @@ import { useRouter, useActiveLink } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import Typography from '@mui/material/Typography';
 import Verified from 'src/sections/components/listings/list/verified';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import Iconify from 'src/components/iconify';
@@ -46,9 +48,9 @@ export default function Nav({ open, onClose }) {
 
 
   const navigations = [
-    { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <Iconify icon="carbon:user" /> },
+    { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <Iconify icon="carbon:favorite" /> },
-    { title: 'Messages', path: paths.eCommerce.chat, icon: <Iconify icon="carbon:chat" /> },
+    { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon /> },
     { title: 'Reservations', path: paths.eCommerce.orders, icon: <Iconify icon="carbon:document" /> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" /> },
   ];

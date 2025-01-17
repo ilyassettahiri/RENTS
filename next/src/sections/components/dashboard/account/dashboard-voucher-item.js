@@ -9,6 +9,9 @@ import { fDate } from 'src/utils/format-time';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 
+import TimeIcon from 'src/assets/icons/TimeIcon';
+
+
 // ----------------------------------------------------------------------
 
 export default function EcommerceAccountVoucherItem({ voucher }) {
@@ -58,7 +61,7 @@ export default function EcommerceAccountVoucherItem({ voucher }) {
             }),
           }}
         >
-          <Iconify icon="carbon:time" width={16} sx={{ mr: 1 }} />
+          <TimeIcon color="white" width={16} sx={{ mr: 1 }} />
 
           {dayLeft <= 1 ? `${dayLeft} day left` : `Valid Till: ${fDate(voucher.dueOn)}`}
         </Stack>

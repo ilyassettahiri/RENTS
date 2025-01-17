@@ -13,6 +13,9 @@ import Typography from '@mui/material/Typography';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+
 // ----------------------------------------------------------------------
 
 export default function MapPopup({ office, onClose, lat, lng }) {
@@ -84,7 +87,7 @@ export default function MapPopup({ office, onClose, lat, lng }) {
 
         {office.phoneNumber && (
           <Stack direction="row" alignItems="flex-start" sx={{ typography: 'caption' }}>
-            <Iconify icon="carbon:phone" width={18} sx={{ mr: 0.5 }} />
+            <PhoneIcon width={18} sx={{ mr: 0.5 }} />
             {office.phoneNumber}
           </Stack>
         )}

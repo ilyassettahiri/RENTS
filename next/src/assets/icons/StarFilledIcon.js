@@ -1,7 +1,7 @@
 
 import PropTypes from 'prop-types';
 
-const StarFilledIcon = ({ width = 24, height = 24, ...props }) => (
+const StarFilledIcon = ({ width = 18, height = 18, ...props }) => (
   <svg
     width={width}
     height={height}

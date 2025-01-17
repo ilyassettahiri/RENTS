@@ -178,7 +178,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
-                icon={<FavoriteIcon />}
+                icon={<FavoriteIcon color="white"/>}
                 checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
               />
@@ -214,7 +214,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 }}
               >
 
-                <TimeIcon sx={{ mr: 0.2, mt: 0.5 }} width={14} />
+                <TimeIcon color="white" sx={{ mr: 0.2, mt: 0.5 }} width={14} />
 
                  {formattedDuration}
             </Stack>
@@ -341,10 +341,10 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <LocationIcon width={17} height={15} sx={{ mr: 0.3 }} />
+                        <LocationIcon width={17} height={15} color="#919EAB"  />
 
 
-                          <Box sx={{ typography: 'caption' }}>
+                          <Box sx={{ typography: 'caption', ml: 0.3 }} >
                            <TextMaxLine variant="caption" line={1}>
 
                             {capitalizeFirstLetter(city)}

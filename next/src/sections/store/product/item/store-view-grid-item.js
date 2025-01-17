@@ -33,6 +33,14 @@ import LoginDialog from 'src/sections/auth/login-dialog';
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
 import ProductRating from '../../common/product-rating';
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 
 dayjs.extend(relativeTime);
@@ -144,8 +152,8 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
                     color="error"
                     checked={favorite}
                     onChange={handleChangeFavorite}
-                    icon={<Iconify icon="carbon:favorite" />}
-                    checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+                    icon={<FavoriteIcon color="white"/>}
+                    checkedIcon={<FavoriteFilledIcon />}
                     sx={{ color: 'common.white', position: 'absolute', m: 1, top: 0, right: 0, zIndex: 9  }}
                   />
 
@@ -165,7 +173,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <Iconify icon="carbon:time" width={13} sx={{ mr: 0.5 }} />
+                        <TimeIcon color="white" width={13} sx={{ mr: 0.5 }} />
 
 
                           <Box sx={{ typography: 'body2' }}>

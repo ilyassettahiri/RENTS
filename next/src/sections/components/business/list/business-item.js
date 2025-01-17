@@ -37,7 +37,15 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import LoginDialog from 'src/sections/auth/login-dialog';
-import { height } from '@mui/system';
+
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 // ----------------------------------------------------------------------
 
@@ -185,8 +193,8 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
-                icon={<Iconify icon="carbon:favorite" />}
-                checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+                icon={<FavoriteIcon color="white"/>}
+                checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white',
                   top: 12,
                   left: 12,
@@ -320,7 +328,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                         alignItems="center"
                         sx={{ typography: 'body2', color: 'text.secondary' }}
                       >
-                          <Iconify icon="carbon:location" width={13} sx={{ mr: 0.3 }} />
+                          <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.3 }} />
 
 
                             <Box sx={{ typography: 'caption' }}>
@@ -342,13 +350,13 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                   <StyledButton>
 
-                    <Iconify icon="carbon:phone" width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                    <PhoneIcon width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                   </StyledButton>
 
 
                   <StyledButton>
 
-                    <Iconify icon="mdi:whatsapp" width={24}
+                    <WhatsappIcon width={24}
 
 
 
@@ -366,7 +374,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                   <StyledButton>
 
-                    <Iconify icon="carbon:chat" width={24} onClick={handleChatClick}/>
+                    <ChatIcon width={24} onClick={handleChatClick}/>
 
                   </StyledButton>
 
@@ -409,7 +417,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
             >
               <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
 
-                <Iconify icon="carbon:location"  sx={{ mr: 0.4 }}/> {capitalizeFirstLetter(city)}
+                <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 0.4 }}/> {capitalizeFirstLetter(city)}
 
               </Stack>
 
@@ -445,7 +453,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
               <StyledButton>
 
-                <Iconify icon="carbon:phone" width={24} />
+                <PhoneIcon width={24} />
                 <Typography variant="subtitle2">
 
                   <Box component="span" sx={{ color: 'primary.main' }}>

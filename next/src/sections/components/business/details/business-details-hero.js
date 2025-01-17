@@ -16,6 +16,9 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import { useTranslate } from 'src/locales/use-locales';
 
+import TimeIcon from 'src/assets/icons/TimeIcon';
+
+
 import { paths as getPaths } from 'src/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -189,7 +192,7 @@ export default function ElearningCourseDetailsHero({ course }) {
                     }}
                   >
                     <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                      <Iconify icon="carbon:time" sx={{ mr: 1 }} /> {`${totalHours} hours`}
+                      <TimeIcon color="white" sx={{ mr: 1 }} /> {`${totalHours} hours`}
                     </Stack>
 
                     <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>

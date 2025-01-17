@@ -17,6 +17,9 @@ import SearchKeyword from './search-keyword';
 import SearchLocation from './search-location';
 import SearchCategories from './search-categories';
 
+import CategoryIcon from 'src/assets/icons/CategoryIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import SearchIcon from 'src/assets/icons/SearchIcon';
 
 // ----------------------------------------------------------------------
 
@@ -102,7 +105,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
         <Grid item xs={12} md={1} sx={{ display: { xs: 'none', md: 'block' } }}>
             <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 },py: 4, px:4 }}>
-              <Iconify icon="carbon:search" width={28} />
+              <SearchIcon width={32} height={32} color='white'/>
 
             </Button>
         </Grid>
@@ -110,7 +113,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
       </Grid>
 
 
-      <Button size="large" variant="contained" color="primary" startIcon={<Iconify icon="carbon:search" />} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
+      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={28} height={28} color='white'/>} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
           Search
       </Button>
 
@@ -127,7 +130,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
       </Box>
       <Box  sx={{  display: { xs: 'block', md: 'none' }}}>
-        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<Iconify icon="carbon:search" width={26} />} onClick={mobileOpen.onTrue}>
+        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color='white' />} onClick={mobileOpen.onTrue}>
           Search
         </Button>
 
