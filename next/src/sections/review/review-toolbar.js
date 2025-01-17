@@ -15,6 +15,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import useAuthDialog from 'src/hooks/use-authdialog';
+import ChevronDownIcon from 'src/assets/icons/ChevronDownIcon';
 
 import FormControl from '@mui/material/FormControl';
 import Select, { selectClasses } from '@mui/material/Select';
@@ -84,7 +85,7 @@ export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChan
                 size="large"
                 variant="contained"
                 onClick={handleSummaryOpen}
-                endIcon={<Iconify icon="carbon:chevron-down" />}
+                endIcon={<ChevronDownIcon />}
               >
                 {t('Summary')}
               </Button>

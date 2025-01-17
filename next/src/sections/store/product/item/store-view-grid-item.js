@@ -173,10 +173,10 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <TimeIcon color="white" width={13} sx={{ mr: 0.5 }} />
+                        <TimeIcon color="#919EAB" width={13} />
 
 
-                          <Box sx={{ typography: 'body2' }}>
+                          <Box sx={{ml: 0.5, typography: 'body2' }}>
                           {formattedDuration}
                           </Box>
 

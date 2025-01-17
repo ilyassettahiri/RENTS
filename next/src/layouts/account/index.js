@@ -19,6 +19,7 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import Skeleton from '@mui/material/Skeleton';
 import ChatIcon from 'src/assets/icons/ChatIcon';
 
+import UserIcon from 'src/assets/icons/UserIcon';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';

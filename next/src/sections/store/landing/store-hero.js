@@ -36,7 +36,7 @@ import { fShortenNumber } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
 import LoginDialog from 'src/sections/auth/login-dialog';
 import ChatIcon from 'src/assets/icons/ChatIcon';
-import TimeIcon from 'src/assets/icons/TimeIcon';
+import ShareIcon from 'src/assets/icons/ShareIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
@@ -275,12 +275,12 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
 
-                                <Box sx={{ typography: 'body2' }}>
+                                <Box sx={{ typography: 'body2', mr:1, }}>
                                 {t('Membersince')} {year}
 
                                 </Box>
 
-                                <Iconify icon="carbon:star-filled" sx={{ ml:1, color: 'warning.main' }} />
+                                <StarFilledIcon color= '#FFAB00'  />
                                 <Box sx={{ typography: 'h6' }}>
                                   {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
                                 </Box>
@@ -339,21 +339,21 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                       <StyledButton>
 
-                        <Iconify icon="carbon:map" width={22} onClick={handleOpenMap} color={openmap ? 'primary' : 'default'}/>
+                        <LocationIcon width={24} onClick={handleOpenMap} color={openmap ? 'primary' : 'default'}/>
 
                       </StyledButton>
 
 
 
                       <StyledButton onClick={handleOpen} color={open ? 'primary' : 'default'}>
-                        <Iconify icon="carbon:share" width={22}/>
+                        <ShareIcon width={22}/>
                       </StyledButton>
 
                       <Checkbox
                         color="error"
                         checked={favorite}
                         onChange={handleChangeFavorite}
-                        icon={<FavoriteIcon color="white"/>}
+                        icon={<FavoriteIcon color="black"/>}
                         checkedIcon={<FavoriteFilledIcon />}
                       />
 

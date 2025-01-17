@@ -235,7 +235,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
               }}
             >
               <Stack
-                spacing={0.5}
+                spacing={0.6}
                 direction="row"
                 sx={{
                   px: 1,
@@ -245,7 +245,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                   color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
                 }}
               >
-                <TimeIcon color="white" sx={{ mr: 0.2, mt: 0.4 }} width={14} />
+                <TimeIcon color="white"  width={14} />
 
 
                 {formattedDuration}
@@ -315,10 +315,10 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                               alignItems="center"
                               sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                                <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.3 }} />
+                                <LocationIcon width={17} height={15} color="#919EAB"   />
 
 
-                                  <Box sx={{ typography: 'caption' }}>
+                                  <Box sx={{ml: 0.3, typography: 'caption' }}>
 
 
                                     <TextMaxLine variant="caption" line={1}>
@@ -466,11 +466,11 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
           <Grid container   sx={{ p: 1, pb: 2, typography: 'body2', color: 'text.secondary', textTransform: 'capitalize' }}>
             <Grid xs={12}>
               <Stack direction="row" sx={{ typography: 'body2' }}>
-                <UserIcon sx={{ mr: 1 }} />
+                <UserIcon width={22} height={22}/>
 
 
 
-                      <TextMaxLine variant="body2" line={1}>
+                      <TextMaxLine variant="body2" line={1} sx={{ ml: 1 }}>
 
                           {capitalizeFirstLetter(jobtype)}
                       </TextMaxLine>

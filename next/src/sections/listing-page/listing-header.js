@@ -40,6 +40,9 @@ import { fShortenNumber } from 'src/utils/format-number';
 import Iconify from 'src/components/iconify';
 import LoginDialog from 'src/sections/auth/login-dialog';
 import ChatIcon from 'src/assets/icons/ChatIcon';
+import StoreIcon from 'src/assets/icons/StoreIcon';
+import ViewIcon from 'src/assets/icons/ViewIcon';
+
 import TimeIcon from 'src/assets/icons/TimeIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
@@ -212,11 +215,11 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.4 }} />
+          <LocationIcon width={17} height={15} color="black"   />
 
 
 
-                          <TextMaxLine variant="body2" line={1}>
+                          <TextMaxLine variant="body2" line={1} sx={{ ml: 0.4 }}>
                             {capitalizeFirstLetter(city)}
                           </TextMaxLine>
 
@@ -224,7 +227,12 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <TimeIcon color="white" sx={{ mr: 0.4 }} /> {formattedDuration}
+          <TimeIcon color="black" width={13} height={13}  />
+
+
+                        <TextMaxLine variant="body2"  sx={{ ml: 0.4 }}>
+                            {formattedDuration}
+                          </TextMaxLine>
 
         </Stack>
 
@@ -234,14 +242,14 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
             <Box sx={{ display: { xs: 'none', md: 'block' } }}>
               {category === 'jobs' ? (
                 <Stack spacing={0.5} direction="row" alignItems="center">
-                  <Iconify icon="carbon:view" />
+                  <ViewIcon />
                   <Box sx={{ typography: 'body2' }}>
                     4600 {t('views')}
                   </Box>
                 </Stack>
               ) : (
                 <Stack spacing={0.5} direction="row" alignItems="center">
-                  <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
+                  <StarFilledIcon color= '#FFAB00'  />
                   <Box sx={{ typography: 'h6' }}>
                     {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
                   </Box>
@@ -340,11 +348,11 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                             alignItems="center"
                             sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                              <Iconify icon="carbon:store"  sx={{ mr: 0.3 }}/>
+                              <StoreIcon  color="#919EAB"/>
                               <Link component={RouterLink}
 
                               href={`${paths.eCommerce.stores}/${sellerUrl}`}
-                              variant="body2" sx={{ color: 'text.secondary' }}>
+                              variant="body2" sx={{ ml: 0.6, color: 'text.secondary' }}>
 
                                 <Box sx={{ typography: 'body2' }}>
 
@@ -412,7 +420,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           </StyledButton>
 
           <StyledButton onClick={handleChatClick}>
-            <ChatIcon width={26} />
+            <ChatIcon width={24} height={24}/>
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
 
           </StyledButton>
@@ -457,7 +465,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
           <StyledButton>
-            <Iconify icon="carbon:mobile" width={24} />
+            <PhoneIcon width={26} />
             <Typography variant="subtitle2">
 
               <Box component="span" sx={{ color: 'primary.main' }}>

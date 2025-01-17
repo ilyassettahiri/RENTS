@@ -275,128 +275,6 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 0 }}>
-
-
-
-
-                <Box
-                  sx={{
-                    flexGrow:  1,
-                    gap: 1,
-                    display: 'grid',
-                    gridTemplateColumns: {
-                      xs: 'repeat(1, 1fr)',
-                      sm: 'repeat(1, 1fr)',
-                      md: 'repeat(1, 1fr)',
-                      lg: 'repeat(1, 1fr)',
-                    },
-                  }}
-                >
-
-
-
-                  <Stack spacing={1} direction="row" alignItems="center">
-                    <Avatar
-                      variant="rounded"
-                      alt={`${name} - ${name} store on RENTS.ma`}
-                      src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile}`}
-                      sx={{ width: 40, height: 40 }}
-                    />
-
-                    <Stack spacing={0}>
-                        <Link variant="subtitle2" color="inherit"
-
-                        href={`${paths.eCommerce.stores}/${url}`}
-                        >
-
-
-
-
-
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                          <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {capitalizeFirstLetter(name)}
-                          </TextMaxLine>
-                          <Verified />
-                        </Box>
-
-
-                        </Link>
-                      <Stack
-                        direction="row"
-                        alignItems="center"
-                        sx={{ typography: 'body2', color: 'text.secondary' }}
-                      >
-                          <LocationIcon width={17} height={15} color="#919EAB"  sx={{ mr: 0.3 }} />
-
-
-                            <Box sx={{ typography: 'caption' }}>
-                            {capitalizeFirstLetter(city)}
-                            </Box>
-
-
-
-                      </Stack>
-
-                    </Stack>
-
-                  </Stack>
-
-                </Box>
-
-
-                <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
-
-                  <StyledButton>
-
-                    <PhoneIcon width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
-                  </StyledButton>
-
-
-                  <StyledButton>
-
-                    <WhatsappIcon width={24}
-
-
-
-                    onClick={() => {
-                      const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                      const message = encodeURIComponent(`Hello, I'm contacting you about your store on RENTS.ma : "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`);
-
-                      window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
-                    }}
-
-                    />
-                  </StyledButton>
-
-
-
-                  <StyledButton>
-
-                    <ChatIcon width={24} onClick={handleChatClick}/>
-
-                  </StyledButton>
-
-
-
-
-
-
-
-
-
-                </Stack>
-
-
-
-
-
-
-
-            </Stack>
-
-
 
 
             <Divider
@@ -413,21 +291,139 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
               direction="row"
               flexWrap="wrap"
               alignItems="center"
-              sx={{ color: 'text.disabled', '& > *:not(:last-child)': { mr: 2.5 } }}
+              sx={{  '& > *:not(:last-child)': { mr: 2.5 } }}
             >
-              <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
 
-                <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 0.4 }}/> {capitalizeFirstLetter(city)}
 
-              </Stack>
 
-              <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:skill-level-advanced"
 
-                  sx={{ mr: 1 }}
-                />
-                Beginner
-              </Stack>
+
+
+                <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 0 }}>
+
+
+
+
+                  <Box
+                    sx={{
+                      flexGrow:  1,
+                      gap: 1,
+                      display: 'grid',
+                      gridTemplateColumns: {
+                        xs: 'repeat(1, 1fr)',
+                        sm: 'repeat(1, 1fr)',
+                        md: 'repeat(1, 1fr)',
+                        lg: 'repeat(1, 1fr)',
+                      },
+                    }}
+                  >
+
+
+
+                    <Stack spacing={1} direction="row" alignItems="center">
+                      <Avatar
+                        variant="rounded"
+                        alt={`${name} - ${name} store on RENTS.ma`}
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile}`}
+                        sx={{ width: 40, height: 40 }}
+                      />
+
+                      <Stack spacing={0}>
+                          <Link variant="subtitle2" color="inherit"
+
+                          href={`${paths.eCommerce.stores}/${url}`}
+                          >
+
+
+
+
+
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                            <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {capitalizeFirstLetter(name)}
+                            </TextMaxLine>
+
+                          </Box>
+
+
+                          </Link>
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          sx={{ typography: 'body2', color: 'text.secondary' }}
+                        >
+                            <LocationIcon width={17} height={15} color="#919EAB" />
+
+
+                              <Box sx={{ml: 0.3, typography: 'caption' }}>
+                              {capitalizeFirstLetter(city)}
+                              </Box>
+
+
+
+                        </Stack>
+
+                      </Stack>
+
+                    </Stack>
+
+                  </Box>
+
+
+                  <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
+
+                    <StyledButton>
+
+                      <PhoneIcon width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                    </StyledButton>
+
+
+                    <StyledButton>
+
+                      <WhatsappIcon width={24}
+
+
+
+                      onClick={() => {
+                        const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+                        const message = encodeURIComponent(`Hello, I'm contacting you about your store on RENTS.ma : "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`);
+
+                        window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+                      }}
+
+                      />
+                    </StyledButton>
+
+
+
+                    <StyledButton>
+
+                      <ChatIcon width={24} onClick={handleChatClick} color="black"/>
+
+                    </StyledButton>
+
+
+
+
+
+
+
+
+
+                  </Stack>
+
+
+
+
+
+
+
+                </Stack>
+
+
+
+
+
             </Stack>
           </Stack>
 

@@ -1,12 +1,12 @@
 
 import PropTypes from 'prop-types';
 
-const StarFilledIcon = ({ width = 18, height = 18, ...props }) => (
+const StarFilledIcon = ({ width = 20, height = 20, color = 'black', ...props }) => (
   <svg
     width={width}
     height={height}
     viewBox="0 0 32 32"
-    fill="black"
+    fill={color}
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >
@@ -18,6 +18,7 @@ const StarFilledIcon = ({ width = 18, height = 18, ...props }) => (
 StarFilledIcon.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
+  color: PropTypes.string,
 };
 
 export default StarFilledIcon;

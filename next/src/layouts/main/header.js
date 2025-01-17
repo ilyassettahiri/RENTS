@@ -194,7 +194,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
             <Badge badgeContent={unreadCount} color="error">
               <IconButton onClick={handleChatClick} size="small" color="inherit">
-                <ChatIcon width={26} height={26}/>
+                <ChatIcon width={24} height={24}/>
               </IconButton>
             </Badge>
 

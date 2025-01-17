@@ -304,10 +304,10 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                               alignItems="center"
                               sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                                <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 0.3 }} />
+                                <LocationIcon width={17} height={15} color="#919EAB"   />
 
 
-                                  <Box sx={{ typography: 'caption' }}>
+                                  <Box sx={{ ml: 0.3, typography: 'caption' }}>
 
 
                                     <TextMaxLine variant="caption" line={1}>
