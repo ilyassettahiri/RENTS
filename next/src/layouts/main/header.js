@@ -39,7 +39,8 @@ import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
 import LoginDialog from 'src/sections/auth/login-dialog';
 
-
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import UserIcon from 'src/assets/icons/UserIcon';
 import NavMobile from './nav/mobile';
 import NavDesktop from './nav/desktop';
 import { HEADER } from '../config-layout';
@@ -193,7 +194,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
             <Badge badgeContent={unreadCount} color="error">
               <IconButton onClick={handleChatClick} size="small" color="inherit">
-                <Iconify icon="carbon:chat" width={24} />
+                <ChatIcon width={26} height={26}/>
               </IconButton>
             </Badge>
 
@@ -204,7 +205,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
                   color="inherit"
                   sx={{ p: 0 }}
                 >
-                  <Iconify icon="carbon:user" width={24} />
+                  <UserIcon width={26} height={26}/>
                 </IconButton>
 
             </Badge>

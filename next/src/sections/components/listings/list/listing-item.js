@@ -26,6 +26,15 @@ import Link from '@mui/material/Link';
 import { styled } from '@mui/material/styles';
 import CardActionArea from '@mui/material/CardActionArea';
 
+import ChatIcon from 'src/assets/icons/ChatIcon';
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
+
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { fCurrency } from 'src/utils/format-number';
@@ -169,8 +178,8 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
-                icon={<Iconify icon="carbon:favorite" />}
-                checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+                icon={<FavoriteIcon />}
+                checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
               />
             </Stack>
@@ -204,7 +213,10 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                 }}
               >
-                <Iconify icon="carbon:time" sx={{ mr: 0.2, mt: 0.5 }} width={14} /> {formattedDuration}
+
+                <TimeIcon sx={{ mr: 0.2, mt: 0.5 }} width={14} />
+
+                 {formattedDuration}
             </Stack>
 
             </Stack>
@@ -245,7 +257,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                     <Stack direction="row" alignItems="center" justifyContent="space-between" >
 
                         <Stack spacing={0.5} direction="row" alignItems="center">
-                          <Iconify width={14} icon="carbon:star-filled" sx={{ color: 'black' }} />
+                          <StarFilledIcon sx={{ color: 'black' }} />
 
                           <Box sx={{ typography: 'subtitle2' }}>
                           {averageRating ? `${parseFloat(averageRating).toFixed(1)}` : '5.0'}
@@ -329,7 +341,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <Iconify icon="carbon:location" width={13} sx={{ mr: 0.3 }} />
+                        <LocationIcon width={17} height={15} sx={{ mr: 0.3 }} />
 
 
                           <Box sx={{ typography: 'caption' }}>
@@ -353,13 +365,13 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                 <StyledButton>
 
-                  <Iconify icon="carbon:phone" width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                  <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                 </StyledButton>
 
 
                 <StyledButton>
 
-                  <Iconify icon="mdi:whatsapp" width={22}
+                  <WhatsappIcon width={22}
 
                     onClick={() => {
                       const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
@@ -376,7 +388,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                 <StyledButton>
 
-                  <Iconify icon="carbon:chat" width={22} onClick={handleChatClick}/>
+                  <ChatIcon width={22} onClick={handleChatClick}/>
 
                 </StyledButton>
 
@@ -421,7 +433,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
               <StyledButton>
 
-                <Iconify icon="carbon:phone" width={24} />
+                <PhoneIcon width={24} />
                 <Typography variant="subtitle2">
 
                   <Box component="span" sx={{ color: 'primary.main' }}>

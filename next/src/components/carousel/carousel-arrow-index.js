@@ -7,8 +7,9 @@ import { styled, useTheme } from '@mui/material/styles';
 
 import { bgBlur } from 'src/theme/css';
 
-import { LeftIcon, RightIcon } from './arrow-icons';
 
+import LeftIcon from 'src/assets/icons/LeftIcon';
+import RightIcon from 'src/assets/icons/RightIcon';
 // ----------------------------------------------------------------------
 
 const StyledRoot = styled(Box)(({ theme }) => ({
@@ -45,7 +46,7 @@ export default function CarouselArrowIndex({ index, total, onNext, onPrev, icon,
   return (
     <StyledRoot sx={sx} {...other}>
       <StyledIconButton color="inherit" onClick={onPrev}>
-        <LeftIcon icon={icon} isRTL={isRTL} />
+        <LeftIcon width={24} height={24} isRTL={isRTL} />
       </StyledIconButton>
 
       <Typography variant="subtitle2" component="span" sx={{ mx: 0.25 }}>
@@ -53,7 +54,7 @@ export default function CarouselArrowIndex({ index, total, onNext, onPrev, icon,
       </Typography>
 
       <StyledIconButton color="inherit" onClick={onNext}>
-        <RightIcon icon={icon} isRTL={isRTL} />
+        <RightIcon width={24} height={24} isRTL={isRTL} />
       </StyledIconButton>
     </StyledRoot>
   );

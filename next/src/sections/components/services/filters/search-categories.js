@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 
 
 import Iconify from 'src/components/iconify';
+import CategoryIcon from 'src/assets/icons/CategoryIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
 
 // ----------------------------------------------------------------------
 

@@ -3,8 +3,10 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
-import { LeftIcon, RightIcon } from './arrow-icons';
 
+
+import LeftIcon from 'src/assets/icons/LeftIcon';
+import RightIcon from 'src/assets/icons/RightIcon';
 // ----------------------------------------------------------------------
 
 const StyledIconButton = styled(IconButton, {
@@ -75,7 +77,7 @@ export default function CarouselArrows({
               ...(isPrevDisabled && { display: 'none' }),  // Hide the button if disabled
             }}
           >
-            <LeftIcon icon={icon} isRTL={isRTL} />
+            <LeftIcon width={24} height={24} isRTL={isRTL} />
           </StyledIconButton>
         )}
 
@@ -94,7 +96,7 @@ export default function CarouselArrows({
               ...(isNextDisabled && { display: 'none' }),  // Hide the button if disabled
             }}
           >
-            <RightIcon icon={icon} isRTL={isRTL} />
+            <RightIcon width={24} height={24} isRTL={isRTL} />
           </StyledIconButton>
         )}
       </Stack>

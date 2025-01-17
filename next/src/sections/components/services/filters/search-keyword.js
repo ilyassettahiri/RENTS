@@ -11,6 +11,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Iconify from 'src/components/iconify';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import SearchIcon from 'src/assets/icons/SearchIcon';
 
 // ----------------------------------------------------------------------
 
@@ -87,7 +88,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <Iconify width={24} icon="carbon:search" sx={{ color: { xs: 'black', md: sx.colorr } , mr: 1 }} />
+                <SearchIcon width={25} height={25} sx={{ color: { xs: 'black', md: sx.colorr } , mr: 1 }} />
               </InputAdornment>
             ),
             endAdornment: null,
