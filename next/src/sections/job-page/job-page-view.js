@@ -136,7 +136,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-              <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
+              <Box sx={{ my: 7, display: { xs: 'block', md: 'none' }, }}>
 
                   <JobForm tour={jobData.data} action = 'Postuler'/>
 
@@ -145,7 +145,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
 

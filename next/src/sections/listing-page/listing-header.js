@@ -301,7 +301,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                 sx={{ width: 55, height: 55 }}
               />
 
-              <Stack spacing={0.2}>
+              <Stack spacing={0.7}>
 
 
 

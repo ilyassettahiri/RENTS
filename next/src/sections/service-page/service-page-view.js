@@ -171,7 +171,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-              <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
+              <Box sx={{ my: 7, display: { xs: 'block', md: 'none' }, }}>
 
                   <ListingForm tour={serviceData.data} />
 
@@ -180,7 +180,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
               <Review
@@ -192,7 +192,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
             <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />

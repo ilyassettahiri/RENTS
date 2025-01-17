@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import { RouterLink } from 'src/routes/components';
 import { useTranslation } from 'react-i18next';
+import MenuIcon from 'src/assets/icons/MenuIcon';
 
 import List from '@mui/material/List';
 import Stack from '@mui/material/Stack';
@@ -44,7 +45,7 @@ export default function NavMobile({ data }) {
   return (
     <>
       <IconButton onClick={mobileOpen.onTrue} sx={{  color: 'inherit' }}>
-        <Iconify icon="carbon:menu" />
+        <MenuIcon width={24} height={24}/>
       </IconButton>
 
       <Drawer
