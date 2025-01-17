@@ -5,6 +5,9 @@ import { useState, useCallback } from 'react';
 import Box from '@mui/material/Box';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import CategoryIcon from 'src/assets/icons/CategoryIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
+import SearchIcon from 'src/assets/icons/SearchIcon';
 
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
@@ -17,9 +20,6 @@ import SearchKeyword from './search-keyword';
 import SearchLocation from './search-location';
 import SearchCategories from './search-categories';
 
-import CategoryIcon from 'src/assets/icons/CategoryIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
-import SearchIcon from 'src/assets/icons/SearchIcon';
 
 // ----------------------------------------------------------------------
 

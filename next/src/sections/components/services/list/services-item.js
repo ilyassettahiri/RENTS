@@ -41,6 +41,8 @@ import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carous
 import LoginDialog from 'src/sections/auth/login-dialog';
 
 import ChatIcon from 'src/assets/icons/ChatIcon';
+import UserIcon from 'src/assets/icons/UserIcon';
+
 import TimeIcon from 'src/assets/icons/TimeIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';

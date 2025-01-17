@@ -16,6 +16,8 @@ import ListItemButton from '@mui/material/ListItemButton';
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter, useActiveLink } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+import UserIcon from 'src/assets/icons/UserIcon';
+
 import Typography from '@mui/material/Typography';
 import Verified from 'src/sections/components/listings/list/verified';
 import ChatIcon from 'src/assets/icons/ChatIcon';

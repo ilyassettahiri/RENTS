@@ -29,10 +29,6 @@ import Iconify from 'src/components/iconify';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import LoginDialog from 'src/sections/auth/login-dialog';
-
-import TextMaxLine from 'src/components/text-max-line';
-import ProductPrice from 'src/sections/store/common/product-price';
-import ProductRating from '../../common/product-rating';
 import ChatIcon from 'src/assets/icons/ChatIcon';
 import TimeIcon from 'src/assets/icons/TimeIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
@@ -41,6 +37,10 @@ import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
+
+import TextMaxLine from 'src/components/text-max-line';
+import ProductPrice from 'src/sections/store/common/product-price';
+import ProductRating from '../../common/product-rating';
 
 
 dayjs.extend(relativeTime);
