@@ -230,7 +230,12 @@ export default function JobsListView() {
                         color: { md: 'common.white' },
                         colorr: "black",
 
-                        placeholderColor: '#919EAB',
+                        placeholderColor: {
+                          xs: '#919EAB',
+                          md: '#919EAB',
+                        },
+
+
                         bgcolor: (theme) => ({
 
                           md: theme.palette.common.white, // Adjusted as `alpha` was not defined

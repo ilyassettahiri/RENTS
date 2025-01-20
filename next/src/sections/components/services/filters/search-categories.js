@@ -9,19 +9,25 @@ import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 import { useTranslation } from 'react-i18next';
 
+import CategoryIcon from 'src/assets/icons/CategoryIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
 
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-
+const ICON_MAP = {
+  location: LocationIcon,
+  category: CategoryIcon,
+  // Add more mappings as needed
+};
 
 
 
 export default function SearchCategories({ searchCategories, onChangeCategory,sx,categories, placeholder, icon }) {
 
   const { t } = useTranslation();
-
+  const SelectedIcon = ICON_MAP[icon]
   return (
     <Autocomplete
       sx={{ width: 1,
@@ -61,11 +67,11 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <Iconify
+                <SelectedIcon
                   width={24}
                   icon={icon}
 
-                  sx={{ color: { xs: 'black', md: sx.colorr }, mr: 1 }}
+                  sx={{ color: { xs: sx.placeholderColor.xs, md: sx.placeholderColor.md }, mr: 1 }}
                 />
               </InputAdornment>
             ),

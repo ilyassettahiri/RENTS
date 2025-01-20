@@ -52,7 +52,6 @@ import HeaderShadow from './header-shadow';
 export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white'}) {
   const theme = useTheme();
   const offset = useOffSetTop();
-  const mdUp = useResponsive('up', 'md');
 
 
   const router = useRouter();
@@ -124,8 +123,18 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
   const renderContent = (
     <>
+      <Box
+          sx={{
+            display: {
+              xs: 'block', // Hide on extra-small screens
+              md: 'none', // Show on medium and larger screens
+            },
+          }}
+      >
 
-      {!mdUp && <NavMobile data={navigationData} />}
+        <NavMobile data={navigationData}/>
+      </Box>
+
 
       <Box sx={{ lineHeight: 0, position: 'relative' }}>
 

@@ -204,7 +204,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
             color="error"
             checked={favorite}
             onChange={handleChangeFavorite}
-            icon={<FavoriteIcon color="white"/>}
+            icon={<FavoriteIcon color="black"/>}
             checkedIcon={<FavoriteFilledIcon />}
           />
         </Stack>

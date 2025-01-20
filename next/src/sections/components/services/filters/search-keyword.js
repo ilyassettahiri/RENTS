@@ -88,7 +88,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon width={28} height={28} sx={{ color: { xs: 'black', md: sx.colorr } , mr: 1 }} />
+                <SearchIcon width={28} height={28} sx={{ color: { xs: sx.placeholderColor.xs, md: sx.placeholderColor.md } , mr: 1 }} />
               </InputAdornment>
             ),
             endAdornment: null,

@@ -5,8 +5,6 @@ import { useState, useCallback } from 'react';
 import Box from '@mui/material/Box';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import CategoryIcon from 'src/assets/icons/CategoryIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 
 import Stack from '@mui/material/Stack';
@@ -90,7 +88,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
           <SearchCategories searchCategories={searchs.searchCategories}
           onChangeCategory={handleChangeCategory}
           categories={categories}  placeholder={t('categoryPlaceholder')}
-          icon="carbon:inventory-management"
+          icon="category"
           sx={sx}
           />
         </Grid>
@@ -98,14 +96,14 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
           <SearchCategories searchCategories={searchs.searchLocation}
           onChangeCategory={handleChangeLocation} categories={cities}
            placeholder={t('cityPlaceholder')}
-          icon="carbon:location"
+          icon="location"
           sx={sx}
           />
         </Grid>
 
         <Grid item xs={12} md={1} sx={{ display: { xs: 'none', md: 'block' } }}>
             <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 },py: 4, px:4 }}>
-              <SearchIcon width={32} height={32} color='white'/>
+              <SearchIcon width={32} height={32} sx={{ color: { xs: 'white', md: 'white'} }}/>
 
             </Button>
         </Grid>
@@ -113,7 +111,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
       </Grid>
 
 
-      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={28} height={28} color='white'/>} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
+      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={28} height={28} sx={{ color: { xs: 'white', md: 'white' }}} />} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
           Search
       </Button>
 
@@ -130,7 +128,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
       </Box>
       <Box  sx={{  display: { xs: 'block', md: 'none' }}}>
-        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color='white' />} onClick={mobileOpen.onTrue}>
+        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} sx={{ color: { xs: 'white', md: 'white' }}}  />} onClick={mobileOpen.onTrue}>
           Search
         </Button>
 

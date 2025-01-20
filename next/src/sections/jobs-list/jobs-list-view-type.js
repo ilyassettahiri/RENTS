@@ -308,7 +308,10 @@ export default function JobsListViewType({ params, seoTitle , seoDescription }) 
                       sx={{
                         color: { md: 'common.white' },
                         colorr: "black",
-                        placeholderColor: '#919EAB',
+                        placeholderColor: {
+                          xs: '#919EAB',
+                          md: '#919EAB',
+                        },
                         my: { xs: 4, md: 0 },
                         bgcolor: (theme) => ({
 
