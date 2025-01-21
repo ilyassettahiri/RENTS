@@ -21,7 +21,6 @@ import Typography from '@mui/material/Typography';
 
 import CrudService from 'src/services/cruds-service';
 
-import ServiceSearchSkeleton from 'src/sections/components/services/filters/services-search-skeleton';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
@@ -313,7 +312,10 @@ export default function RestaurantsListViewCity({ params, seoTitle , seoDescript
                         color: { md: 'common.white' },
                         colorr: "black",
 
-                        placeholderColor: '#919EAB',
+                        placeholderColor: {
+                          xs: '#919EAB',
+                          md: '#919EAB',
+                        },
                         bgcolor: (theme) => ({
 
                           md: theme.palette.common.white, // Adjusted as `alpha` was not defined

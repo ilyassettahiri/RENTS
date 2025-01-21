@@ -1,13 +1,13 @@
 import PropTypes from 'prop-types';
 
-const TimeIcon = ({ width = 24, height = 24, color = '#000000', ...props }) => (
+const TimeIcon = ({ width = 24, height = 24, color = '#000000', }) => (
   <svg
     fill={color}
     width={width}
     height={height}
     viewBox="0 0 489 489"
     xmlns="http://www.w3.org/2000/svg"
-    {...props}
+
   >
     <g>
       <g>

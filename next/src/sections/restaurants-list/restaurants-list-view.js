@@ -2,34 +2,21 @@
 
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
-import { useDebounce } from 'src/hooks/use-debounce';
-import { useSetState } from 'src/hooks/use-set-state';
-import { orderBy } from 'src/utils/helper';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
 
-import { useRouter, usePathname, useSearchParams} from 'src/routes/hooks';
+import { useRouter} from 'src/routes/hooks';
 
 import CrudService from 'src/services/cruds-service';
 
-import ServiceSearchSkeleton from 'src/sections/components/services/filters/services-search-skeleton';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
 
-import { EmptyContent } from 'src/components/empty-content';
-
-import { ProductSort } from 'src/sections/home/product-sort';
-import { ProductSearch } from 'src/sections/home/product-search';
-
-import { ProductFilters } from 'src/sections/home/product-filters';
-
-import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 
 
@@ -228,7 +215,10 @@ export default function RestaurantsListView() {
                       sx={{
                         color: { md: 'common.white' },
                         colorr: "black",
-                        placeholderColor: '#919EAB',
+                        placeholderColor: {
+                          xs: '#919EAB',
+                          md: '#919EAB',
+                        },
 
                         bgcolor: (theme) => ({
 

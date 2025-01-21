@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-const LocationIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
+const LocationIcon = ({ width = 24, height = 24, sx= {}, }) => {
 
   const color = window.innerWidth < 600 ? sx?.color?.xs : sx?.color?.md;
 
@@ -11,7 +11,7 @@ const LocationIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
         height={height} // Dynamic height
         viewBox="0 0 477 477" // Maintain aspect ratio
         xmlns="http://www.w3.org/2000/svg"
-        {...props}
+
       >
         <g>
           <g>

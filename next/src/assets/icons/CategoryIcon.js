@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-const CategoryIcon = ({ width = 24, height = 24, sx = {}, ...props }) => {
+const CategoryIcon = ({ width = 24, height = 24, sx = {}}) => {
 
 
 
@@ -14,7 +14,7 @@ const CategoryIcon = ({ width = 24, height = 24, sx = {}, ...props }) => {
       viewBox="0 0 24 24"
       fill={color}
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
+
     >
       {/* Category (Grid) Icon Path */}
       <path

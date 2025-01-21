@@ -1,7 +1,7 @@
 // src/components/icons/SearchIcon.jsx
 import PropTypes from 'prop-types';
 
-const SearchIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
+const SearchIcon = ({ width = 24, height = 24, sx= {},  }) => {
 
   const color = window.innerWidth < 600 ? sx?.color?.xs : sx?.color?.md;
 
@@ -12,7 +12,7 @@ const SearchIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
         viewBox="0 0 24 24"
         fill={color}
         xmlns="http://www.w3.org/2000/svg"
-        {...props}
+
       >
         {/* Search (Magnifying Glass) Icon Path */}
         <path

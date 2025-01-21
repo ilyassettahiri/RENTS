@@ -6,14 +6,12 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
-import { useRouter } from 'src/routes/hooks';
 
 import { initializeEcho } from 'src/utils/echo';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import Alert from "@mui/material/Alert";
 
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import AppBar from '@mui/material/AppBar';
@@ -23,7 +21,6 @@ import { alpha, useTheme } from '@mui/material/styles';
 import Badge from '@mui/material/Badge';
 import IconButton from '@mui/material/IconButton';
 import { RouterLink } from 'src/routes/components';
-import Iconify from 'src/components/iconify';
 import { paths as getPaths } from 'src/routes/paths';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { AnimateBorder } from 'src/components/animate/animate-border';
@@ -34,7 +31,6 @@ import { LanguagePopover } from 'src/layouts/main/language-popover';
 import { allLangs } from 'src/locales';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
 import LoginDialog from 'src/sections/auth/login-dialog';
@@ -54,7 +50,6 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
   const offset = useOffSetTop();
 
 
-  const router = useRouter();
 
 
 
@@ -83,13 +78,11 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
   useEffect(() => {
     if (!isAuthenticated || !userId) {
-      console.log('User is not authenticated. Notifications will not be set up.');
       return undefined; // Explicitly return undefined for consistency
     }
 
     const echo = initializeEcho(); // Initialize Echo if authToken exists
     if (!echo) {
-      console.log('Echo not initialized due to missing auth token.');
       return undefined; // Explicitly return undefined for consistency
     }
 
@@ -107,7 +100,6 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
     // Cleanup on component unmount
     return () => {
       channel.stopListening('.notification.sent');
-      console.log(`Stopped listening for notifications on: notifications.${userId}`);
     };
   }, [userId, isAuthenticated]);
 

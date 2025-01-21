@@ -5,7 +5,6 @@ import { useState, useEffect, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 
 import Container from '@mui/material/Container';
-import { useDebounce } from 'src/hooks/use-debounce';
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 
@@ -20,7 +19,6 @@ import Typography from '@mui/material/Typography';
 
 import CrudService from 'src/services/cruds-service';
 
-import ServiceSearchSkeleton from 'src/sections/components/services/filters/services-search-skeleton';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
@@ -308,7 +306,10 @@ export default function RestaurantsListViewType({ params, seoTitle , seoDescript
                       sx={{
                         color: { md: 'common.white' },
                         colorr: "black",
-                        placeholderColor: '#919EAB',
+                        placeholderColor: {
+                          xs: '#919EAB',
+                          md: '#919EAB',
+                        },
 
                         bgcolor: (theme) => ({
 

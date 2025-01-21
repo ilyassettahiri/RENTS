@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-const StoreIcon = ({ width = 20, height = 20, color = '#000000', ...props }) => (
+const StoreIcon = ({ width = 20, height = 20, color = '#000000',  }) => (
   <svg
     fill={color}
     version="1.1"
@@ -11,7 +11,7 @@ const StoreIcon = ({ width = 20, height = 20, color = '#000000', ...props }) => 
     height={height}
     viewBox="0 0 971.67 971.67"
     xmlSpace="preserve"
-    {...props}
+
   >
     <g>
       <g>
