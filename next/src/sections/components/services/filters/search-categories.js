@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import CategoryIcon from 'src/assets/icons/CategoryIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 
-import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -35,7 +34,10 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {
-          color: sx.placeholderColor.xs,
+          color: {
+            xs: sx.placeholderColor.xs, // Mobile placeholder color
+            md: sx.placeholderColor.md, // Desktop placeholder color
+          },
           opacity: 1, // Ensure full visibility of the placeholder
         },
         },

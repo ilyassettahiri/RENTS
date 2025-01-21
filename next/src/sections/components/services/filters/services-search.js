@@ -7,15 +7,11 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 
-import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
-import Iconify from 'src/components/iconify';
 import SearchKeyword from './search-keyword';
-import SearchLocation from './search-location';
 import SearchCategories from './search-categories';
 
 
@@ -28,7 +24,6 @@ const defaultValues = {
 };
 
 export default function ServiceSearch({ onSearch, categories, keywordCategoryMap,  sx }) {
-  const mdUp = useResponsive('up', 'md');
   const mobileOpen = useBoolean();
   const [searchs, setSearchs] = useState(defaultValues);
 

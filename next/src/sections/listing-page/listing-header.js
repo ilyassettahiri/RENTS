@@ -58,12 +58,12 @@ dayjs.extend(relativeTime);
 
 
 const StyledButton = styled((props) => (
-  <CardActionArea sx={{ borderRadius: 0.8, mr: 1.5 }}>
+  <CardActionArea sx={{ borderRadius: 0.5, mr: 1 }}>
     <Stack direction="row" alignItems="center" spacing={2} {...props} />
   </CardActionArea>
 ))(({ theme }) => ({
   ...theme.typography.subtitle2,
-  padding: `${theme.spacing(1)} ${theme.spacing(1)}`,
+  padding: `${theme.spacing(0.9)} ${theme.spacing(1.5)}`,
   borderRadius: theme.shape.borderRadius,
   border: `solid 1px ${theme.palette.divider}`,
 }));

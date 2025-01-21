@@ -54,7 +54,10 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
 
 
           '&::placeholder': {
-              color: sx.placeholderColor.xs ,
+            color: {
+              xs: sx.placeholderColor.xs, // Mobile placeholder color
+              md: sx.placeholderColor.md, // Desktop placeholder color
+            },
               opacity: 1, // Ensure full visibility of the placeholder
           },
 
