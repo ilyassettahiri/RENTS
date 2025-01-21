@@ -1,13 +1,13 @@
 import PropTypes from 'prop-types';
 
-const ChatIcon = ({ width = 30, height = 30, color = 'currentColor',  }) => (
+const ChatIcon = ({ width = 30, height = 30, color = 'currentColor', ...props }) => (
   <svg
     fill={color}
     width={width}
     height={height}
     viewBox="0 0 473 473"
     xmlns="http://www.w3.org/2000/svg"
-
+    {...props}
   >
     <g>
       <g>

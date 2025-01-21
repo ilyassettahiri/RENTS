@@ -1,13 +1,13 @@
 import PropTypes from 'prop-types';
 
-const MenuIcon = ({ width = 24, height = 24, color = 'currentColor', }) => (
+const MenuIcon = ({ width = 24, height = 24, color = 'currentColor', ...props }) => (
   <svg
     width={width}
     height={height}
     viewBox="0 0 20 20"
     xmlns="http://www.w3.org/2000/svg"
     fill={color}
-
+    {...props}
   >
     <path
       fillRule="evenodd"
