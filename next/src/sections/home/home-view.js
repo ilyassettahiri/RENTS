@@ -284,7 +284,7 @@ export default function HomeView({ homeData }) {
                       colorr: "white",
 
                       placeholderColor: {
-                        xs: '#919EAB',
+                        xs: '#F4F6F8',
                         md: '#F4F6F8',
                       },
 

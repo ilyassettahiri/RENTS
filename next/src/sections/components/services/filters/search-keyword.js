@@ -54,7 +54,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
 
 
           '&::placeholder': {
-              color: sx.placeholderColor,
+              color: sx.placeholderColor.xs ,
               opacity: 1, // Ensure full visibility of the placeholder
           },
 
@@ -88,7 +88,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon width={28} height={28} sx={{ color: { xs: sx.placeholderColor.xs, md: sx.placeholderColor.md } , mr: 1 }} />
+                <SearchIcon width={28} height={28} color={sx.placeholderColor.xs} />
               </InputAdornment>
             ),
             endAdornment: null,

@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 
-const LocationIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
+const LocationIcon = ({ width = 24, height = 24, color = 'black', sx= {}, ...props }) => (
 
 
-  return (
+
       <svg
-        fill="black" // Dynamic fill color
+        fill={color}// Dynamic fill color
         width={width} // Dynamic width
         height={height} // Dynamic height
         viewBox="0 0 477 477" // Maintain aspect ratio
@@ -20,13 +20,15 @@ const LocationIcon = ({ width = 24, height = 24, sx= {}, ...props }) => {
         </g>
       </svg>
 
-  );
+);
 
-};
+
 
 LocationIcon.propTypes = {
   width: PropTypes.number, // Width of the icon
   height: PropTypes.number, // Height of the icon
+    color: PropTypes.string,
+
   sx: PropTypes.shape({
       xs: PropTypes.string,    // Color for extra small screens
       md: PropTypes.string,    // Color for medium or larger screens

@@ -35,7 +35,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {
-          color: sx.placeholderColor,
+          color: sx.placeholderColor.xs,
           opacity: 1, // Ensure full visibility of the placeholder
         },
         },
@@ -70,8 +70,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
                 <SelectedIcon
                   width={24}
                   icon={icon}
-
-                  sx={{ color: { xs: sx.placeholderColor.xs, md: sx.placeholderColor.md }, mr: 1 }}
+                  color={sx.placeholderColor.xs}
                 />
               </InputAdornment>
             ),
