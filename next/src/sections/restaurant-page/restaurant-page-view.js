@@ -197,7 +197,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
             <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />
 
-            <Typography variant="h4" sx={{ my: 6 }}> Similar Restaurants  </Typography>
+            <Typography variant="h4" sx={{ mt:9, mb: 6  }}> Similar Restaurants  </Typography>
 
 
 

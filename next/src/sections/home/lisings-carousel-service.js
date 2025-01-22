@@ -1,69 +1,49 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
-import { useResponsive } from 'src/hooks/use-responsive';
 import Typography from '@mui/material/Typography';
-
-
-import {
-  Carousel,
-  useCarousel,
-  CarouselDotButtons,
-  CarouselArrowBasicButtons,
-} from 'src/components/carousell';
-
+import Container from '@mui/material/Container';
 
 import ServiceItem from 'src/sections/components/services/list/services-item';
 import JobItem from 'src/sections/components/services/list/job-item';
 
-
 export default function ListingsCarouselService({ tours, title, category = 'services' }) {
-  const theme = useTheme();
-  const mdUp = useResponsive('up', 'md');
-
-  const carousel = useCarousel({
-    containScroll: true,
-
-    slideSpacing: '20px',
-
-    slidesToShow: { xs: 1.1, md: 3.8 },
-    slidesToScroll: { xs: 1, md: 3 },
-
-
-
-
-  });
-
   const ItemComponent = category === 'services' ? ServiceItem : JobItem;
-
-
-
 
   return (
     <>
+      <Typography variant="h4" sx={{ my: 3 }}>
+        {title}
+      </Typography>
 
-
-      <Typography variant="h4" sx={{ my: 3 }}>{title}</Typography>
-
-
-      <Carousel carousel={carousel}>
+      <Box
+        sx={{
+          display: { xs: 'flex', md: 'flex' }, // Flex display for both mobile and desktop
+          overflowX: 'auto',
+          whiteSpace: 'nowrap',
+          gap: 3,
+          padding: 1,
+          scrollbarWidth: 'none', // Hide scrollbar in Firefox
+          '&::-webkit-scrollbar': {
+            display: 'none', // Hide scrollbar in Chrome, Safari
+          },
+        }}
+      >
         {tours.map((tour) => (
-          <ItemComponent job={tour} key={tour.id} />
+          <Box
+          key={tour.id}
+          sx={{
+            flex: '0 0 auto', // Prevent items from shrinking or growing
+            width: { xs: '100%', md: '30%' }, // Set width based on viewport size
+            maxWidth: '350px', // Constrain the maximum width
+            minWidth: '200px', // Set a minimum width for consistency
+          }}
+          >
+            <ItemComponent job={tour} />
+          </Box>
         ))}
-      </Carousel>
-
-      <Box display="flex" alignItems="center" justifyContent="space-between" sx={{ mt: 3 }}>
-
-        <Box/>
-        <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
-
       </Box>
-
-
     </>
   );
 }

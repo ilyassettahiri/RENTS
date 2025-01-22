@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 
 import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
 
 import Divider from '@mui/material/Divider';
 
@@ -200,6 +201,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
                 <ListingsCarousel tours={memoizedListingData.sellerListings} title={t('Other listings from this store')} />
 
+                <Stack sx={{ my: 4 }} />
 
 
 
@@ -209,6 +211,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
 
 
+                  <Stack sx={{ my: 3 }} />
 
 
 

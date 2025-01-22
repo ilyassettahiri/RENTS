@@ -347,20 +347,20 @@ export default function HomeView({ homeData }) {
 
 
 
-        <Stack sx={{ my: 5 }} >
+        <Stack sx={{ my: 8 }} >
            <ListingsCarousel tours={billiards} title={t('newCarsListings')} />
 
         </Stack>
 
 
-        <Stack sx={{ my: 5 }} >
+        <Stack sx={{ my: 8 }} >
         <ListingsCarousel tours={velos} title={t('New Motorcycles Listings')} />
 
         </Stack>
 
 
 
-        <Stack sx={{ my: 5 }} >
+        <Stack sx={{ my: 8 }} >
         <ListingsCarousel tours={apartments} title={t('newApartmentListings')} />
 
         </Stack>

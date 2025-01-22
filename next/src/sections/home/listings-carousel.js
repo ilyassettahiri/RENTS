@@ -1,92 +1,51 @@
 'use client';
 
-
-import { useState, useCallback, useEffect, useMemo } from 'react';
-
 import PropTypes from 'prop-types';
-
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import { useTranslate } from 'src/locales/use-locales';
-
-
-import {
-  Carousel,
-  useCarousel,
-  CarouselDotButtons,
-  CarouselArrowBasicButtons,
-} from 'src/components/carousell';
-
-
-import { paths as getPaths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
+import Container from '@mui/material/Container';
 
 import ListingItem from 'src/sections/components/listings/list/listing-item';
 
-// ----------------------------------------------------------------------
-
-
-
-
-
-
 export default function ListingsCarousel({ tours, title }) {
-
-  const theme = useTheme();
-
-  const mdUp = useResponsive('up', 'md');
-
-
-
-    const { currentLang } = useTranslate();
-
-  const paths = getPaths(currentLang.value);
-  const carousel = useCarousel({
-    containScroll: true,
-
-    slideSpacing: '20px',
-
-    slidesToShow: { xs: 1.1, md: 3.8 },
-    slidesToScroll: { xs: 1, md: 3 },
-
-
-
-
-  });
-
   return (
     <>
+      <Typography variant="h4" sx={{ my: 3 }}>
+        {title}
+      </Typography>
 
-      <Typography variant="h4" sx={{ my: 3 }}>{title}</Typography>
-
-
-
-      <Carousel carousel={carousel}>
+      <Box
+        sx={{
+          display: 'flex', // Use flexbox for the scrolling layout
+          overflowX: 'auto', // Enable horizontal scrolling
+          whiteSpace: 'nowrap', // Prevent items from wrapping
+          gap: 3, // Add spacing between items
+          padding: 1, // Add padding around the container
+          scrollbarWidth: 'none', // Hide scrollbar in Firefox
+          '&::-webkit-scrollbar': {
+            display: 'none', // Hide scrollbar in Chrome and Safari
+          },
+        }}
+      >
         {tours.map((tour) => (
-          <ListingItem tour={tour} />
+          <Box
+          key={tour.id}
+          sx={{
+            flex: '0 0 auto', // Prevent items from shrinking or growing
+            width: { xs: '100%', md: '30%' }, // Set width based on viewport size
+            maxWidth: '350px', // Constrain the maximum width
+            minWidth: '200px', // Set a minimum width for consistency
+          }}
+          >
+            <ListingItem tour={tour} />
+          </Box>
         ))}
-      </Carousel>
-
-      <Box display="flex" alignItems="center" justifyContent="space-between" sx={{ mt: 3 }}>
-
-        <Box/>
-        <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
-
       </Box>
     </>
   );
 }
 
-
-
 ListingsCarousel.propTypes = {
   tours: PropTypes.array,
   title: PropTypes.string,
-
 };
