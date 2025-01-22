@@ -23,7 +23,7 @@ import AuthService from "src/services/auth-service";
 import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
 import { AuthContext } from 'src/context/AuthContextProvider';
 import CrudService from 'src/services/cruds-service';
-import { format } from 'date-fns';
+import dayjs from 'dayjs';
 
 const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 
@@ -165,7 +165,7 @@ export default function DashboardPersonalView() {
   const onSubmitPersonalInfo = personalInfoMethods.handleSubmit(async (data) => {
     try {
       if (data.birthday) {
-        data.birthday = format(data.birthday, 'yyyy-MM-dd');
+        data.birthday = dayjs(data.birthday).format('YYYY-MM-DD');
       }
       await CrudService.updateUser(data, userData.id);
       const response = await AuthService.getProfile();

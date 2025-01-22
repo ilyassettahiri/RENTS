@@ -13,7 +13,7 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
-import { format } from 'date-fns';
+import dayjs from 'dayjs';
 import Checkbox from '@mui/material/Checkbox';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { useRouter } from 'src/routes/hooks';
@@ -89,7 +89,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-  const year = format(new Date(created_at), 'yyyy');
+  const year = dayjs(created_at).format('YYYY');
 
 
 

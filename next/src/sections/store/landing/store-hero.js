@@ -8,7 +8,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { alpha, useTheme, styled } from '@mui/material/styles';
 import Card from "@mui/material/Card";
-import { format } from 'date-fns';
+import dayjs from 'dayjs';
 import Popover from '@mui/material/Popover';
 import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
@@ -79,7 +79,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
   const { attributes } = StoreData;
   const { name,seller,id, city,phone,zip, average_rating ,address,picture, created_at, category, url, total_reviews, profile } = attributes;
 
-  const year = format(new Date(created_at), 'yyyy');
+  const year = dayjs(created_at).format('YYYY');
 
   const router = useRouter();
 

@@ -163,15 +163,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
                   }}
                 >
-                  <AnimateBorder
-                    animate={{
-                      duration: 12,
-                      distance: 40,
-                      color: ['#fff', '#D32F2F'],
-                      outline: `135deg, ${alpha('#fff', 0.04)}, ${alpha('#D32F2F', 0.04)}`, // Use alpha from MUI
-                    }}
-                    sx={{ width: 1, height: 1, minHeight: 'auto', position: 'absolute' }}
-                  />
+
 
                   <Button
                     variant="text"
@@ -179,7 +171,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
                     target="_blank"
                     href="https://accounts.rents.ma/dashboard"
-                    sx={{ px: 3, py:1 }}
+                    sx={{ px: 3, py:1.2 }}
                   >
                     {t('createListing')}
                   </Button>
@@ -190,7 +182,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
           <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
 
-          <LanguagePopover data-slot="localization" data={allLangs} />
+          <LanguagePopover data-slot="localization"  currentLangValue={currentLang.value} data={allLangs} />
 
 
             <Badge badgeContent={unreadCount} color="error">

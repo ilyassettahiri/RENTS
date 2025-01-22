@@ -14,7 +14,8 @@ import { useRouter, useSearchParams } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { EmptyContent } from 'src/components/empty-content';
 import { useCollapseNav } from 'src/sections/chat/hooks/use-collapse-nav';
-import { formatISO } from 'date-fns';
+import dayjs from 'dayjs';
+
 import { uuidv4 } from 'src/utils/uuidv4';
 
 import { Layout } from 'src/sections/chat/layout';
@@ -217,7 +218,7 @@ export default function DashboardChatPage() {
         attachments: [],
         body: message,
         contentType: 'text',
-        createdAt: formatISO(new Date()), // Current time
+        createdAt: dayjs().toISOString(),
         sender_id: authuser.id,
       };
 

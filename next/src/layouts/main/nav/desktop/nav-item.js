@@ -4,6 +4,7 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import IconButton from '@mui/material/IconButton';
 
 import Link from '@mui/material/Link';
 import { styled } from '@mui/material/styles';
@@ -11,7 +12,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { RouterLink } from 'src/routes/components';
 
-import Iconify from 'src/components/iconify';
+import ChevronDownIcon from 'src/assets/icons/ChevronDownIcon';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +37,14 @@ const NavItem = forwardRef(
       >
         {t(title)}
 
-        {hasChild && <Iconify width={16} icon="carbon:chevron-down" sx={{ ml: 0.75 }} />}
+        {hasChild && <IconButton
+
+                  size="small"
+                  color="inherit"
+                  sx={{ml: 0.5 }}
+                >
+                  <ChevronDownIcon width={15} height={15}/>
+                </IconButton>}
       </StyledNavItem>
     );
 

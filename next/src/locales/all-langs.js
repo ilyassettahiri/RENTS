@@ -13,12 +13,6 @@ import {
 
 } from '@mui/x-date-pickers/locales';
 // data grid (MUI)
-import {
-  enUS as enUSDataGrid,
-  frFR as frFRDataGrid,
-
-  arSD as arSDDataGrid,
-} from '@mui/x-data-grid/locales';
 
 // ----------------------------------------------------------------------
 
@@ -30,7 +24,7 @@ export const allLangs = [
     adapterLocale: 'en',
     numberFormat: { code: 'en-US', currency: 'USD' },
     systemValue: {
-      components: { ...enUSDate.components, ...enUSDataGrid.components },
+      components: { ...enUSDate.components, },
     },
   },
   {
@@ -40,7 +34,7 @@ export const allLangs = [
     adapterLocale: 'fr',
     numberFormat: { code: 'fr-Fr', currency: 'EUR' },
     systemValue: {
-      components: { ...frFRCore.components, ...frFRDate.components, ...frFRDataGrid.components },
+      components: { ...frFRCore.components, ...frFRDate.components,  },
     },
   },
 
@@ -51,7 +45,7 @@ export const allLangs = [
     adapterLocale: 'ar-sa',
     numberFormat: { code: 'ar-MA', currency: 'MAD' },
     systemValue: {
-      components: { ...arSACore.components, ...arSDDataGrid.components },
+      components: { ...arSACore.components,  },
     },
   },
 ];

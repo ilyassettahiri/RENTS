@@ -1,12 +1,11 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
-import { GoogleMap, LoadScript, Marker, InfoWindow } from '@react-google-maps/api';
+import { GoogleMap, useLoadScript, Marker, InfoWindow } from '@react-google-maps/api';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import axios from 'axios'; // Moved axios import before './styles'
+import axios from 'axios';
 import Paper from '@mui/material/Paper';
 
 import Image from 'src/components/image';
@@ -14,84 +13,93 @@ import Image from 'src/components/image';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 
-
 import { GOOGLE_MAP_API } from 'src/config-global';
-import ListingItem from 'src/sections/components/listings/list/listing-item';
 import { mapStyle } from './styles';
+
+// Define libraries outside the component to prevent re-creation on each render
+const libraries = ['places'];
 
 // ----------------------------------------------------------------------
 
 export default function Map({ offices, sx, ...other }) {
+  const { isLoaded, loadError } = useLoadScript({
+    googleMapsApiKey: GOOGLE_MAP_API,
+    libraries, // Use the constant here
+  });
+
   const [tooltip, setTooltip] = useState(null);
-  const [centerMap, setCenterMap] = useState({ lat: 0, lng: 0 }); // Initial state with default values
+  const [centerMap, setCenterMap] = useState({ lat: 0, lng: 0 });
 
   useEffect(() => {
+    if (!isLoaded) return;
+
     // Function to get lat/lng from address using Google Maps Geocoding API
     const getLatLng = async (address) => {
-      const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
-        params: {
-          address,
-          key: GOOGLE_MAP_API,
-        },
-      });
+      try {
+        const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
+          params: {
+            address,
+            key: GOOGLE_MAP_API,
+          },
+        });
 
-      if (response.data.status === 'OK') {
-        const { lat, lng } = response.data.results[0].geometry.location;
-        setCenterMap({ lat, lng });
-      } else {
-        console.error('Geocoding failed:', response.data.status);
+        if (response.data.status === 'OK') {
+          const { lat, lng } = response.data.results[0].geometry.location;
+          setCenterMap({ lat, lng });
+        } else {
+          console.error('Geocoding failed:', response.data.status);
+        }
+      } catch (error) {
+        console.error('Error fetching geocoding data:', error);
       }
     };
 
     // Construct full address from offices attributes
     const fullAddress = `${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.zip}, ${offices.attributes.country}`;
 
-
     getLatLng(fullAddress);
-  }, [offices]);
+  }, [offices, isLoaded]);
 
-  const handleOpen = useCallback(
-    (lat, lng, office) => {
-      setCenterMap({ lat, lng });
-      setTooltip(office);
-    },
-    []
-  );
+  const handleOpen = useCallback((lat, lng, office) => {
+    setCenterMap({ lat, lng });
+    setTooltip(office);
+  }, []);
+
+  if (loadError) return <div>Error loading maps</div>;
+  if (!isLoaded) return <div>Loading Maps...</div>;
 
   return (
     <Box sx={{ height: 500, overflow: 'hidden', ...sx }} {...other}>
-      <LoadScript googleMapsApiKey={GOOGLE_MAP_API}>
-        <GoogleMap
-          mapContainerStyle={{ height: '100%', width: '100%' }}
-          center={centerMap}
-          zoom={12}
-          options={{
-            styles: mapStyle,
-            zoomControl: true, // Enable zoom controls
-            disableDefaultUI: false, // Enable default UI controls (includes zoom control)
-          }}
-        >
-          <Marker
-            position={centerMap}
-            onClick={() => handleOpen(centerMap.lat, centerMap.lng, offices)}
-          />
+      <GoogleMap
+        mapContainerStyle={{ height: '100%', width: '100%' }}
+        center={centerMap}
+        zoom={12}
+        options={{
+          styles: mapStyle,
+          zoomControl: true,
+          disableDefaultUI: false,
+        }}
+      >
+        <Marker
+          position={centerMap}
+          onClick={() => handleOpen(centerMap.lat, centerMap.lng, offices)}
+        />
 
-          {tooltip && (
-            <InfoWindow
-              position={centerMap}
-              onCloseClick={() => setTooltip(null)}
-            >
-              <MapPopup offices={tooltip} />
-            </InfoWindow>
-          )}
-        </GoogleMap>
-      </LoadScript>
+        {tooltip && (
+          <InfoWindow
+            position={centerMap}
+            onCloseClick={() => setTooltip(null)}
+          >
+            <MapPopup offices={tooltip} onClose={() => setTooltip(null)} />
+          </InfoWindow>
+        )}
+      </GoogleMap>
     </Box>
   );
 }
 
 Map.propTypes = {
-  offices: PropTypes.object.isRequired, // Assuming offices is now a single object
+  offices: PropTypes.object.isRequired,
   sx: PropTypes.object,
 };
 
@@ -105,57 +113,44 @@ function MapPopup({ offices, onClose }) {
   );
 
   return (
+    <Paper
+      sx={{
+        width: 220,
+        overflow: 'hidden',
+        borderRadius: 1.5,
+        position: 'relative',
+      }}
+    >
+      {offices && (
+        <Image
+          alt="Office Photo"
+          src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${offices.attributes.picture}`}
+          ratio={{ xs: '4/3', md: '4/3' }}
+        />
+      )}
 
-
-
-
-
-        <Paper
+      <Stack
+        spacing={1}
         sx={{
-          width: 220,
-          overflow: 'hidden',
-          borderRadius: 1.5,
-
-          position: 'relative',
+          pt: 1,
+          wordBreak: 'break-all',
         }}
-        >
+      >
+        {offices.attributes.address && (
+          <Stack direction="row" gap={0.9} alignItems="flex-start" sx={{ typography: 'caption' }}>
+            <LocationIcon width={24} height={24} color="black"  />
+            {`${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.country} ${offices.attributes.zip}`}
+          </Stack>
+        )}
 
-
-        {offices && <Image alt="photo" src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${offices.attributes.picture}`}  ratio={{ xs: '4/3', md: '4/3' }} />}
-
-        <Stack
-          spacing={1}
-          sx={{
-            pt: 1,
-            wordBreak: 'break-all',
-            ...(!offices.attributes.picture && {
-
-
-            }),
-          }}
-        >
-
-
-
-          {offices.attributes.address && (
-            <Stack direction="row" alignItems="flex-start" sx={{ typography: 'caption' }}>
-              <LocationIcon width={17} height={15} color="#919EAB"   sx={{ mr: 0.5 }} />
-              {offices.attributes.address} {offices.attributes.city} {offices.attributes.country} {offices.attributes.zip}
-
-
-            </Stack>
-          )}
-
-          {offices.attributes.phone && (
-            <Stack direction="row" alignItems="flex-start" sx={{ typography: 'caption' }}>
-              <PhoneIcon width={18} sx={{ mr: 0.5 }} />
-              {offices.attributes.phone}
-            </Stack>
-          )}
-        </Stack>
-        </Paper>
-
-
+        {offices.attributes.phone && (
+          <Stack direction="row" gap={0.9} alignItems="flex-start" sx={{ typography: 'caption' }}>
+            <PhoneIcon width={18} />
+            {offices.attributes.phone}
+          </Stack>
+        )}
+      </Stack>
+    </Paper>
   );
 }
 

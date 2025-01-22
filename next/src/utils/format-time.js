@@ -1,55 +1,47 @@
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { format as dateFnsFormat, getTime, formatDistanceToNow } from 'date-fns';
+import isBetweenPlugin from 'dayjs/plugin/isBetween';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+
+dayjs.extend(duration);
+dayjs.extend(relativeTime);
+dayjs.extend(isBetweenPlugin);
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isSameOrBefore);
 
 // ----------------------------------------------------------------------
 
 export function fDate(date, newFormat) {
-  const formatStr = newFormat || 'dd MMM yyyy';
-
-  return date ? dateFnsFormat(new Date(date), formatStr) : '';
+  const formatStr = newFormat || 'DD MMM YYYY';
+  return date ? dayjs(date).format(formatStr) : '';
 }
 
 export function fTime(date, newFormat) {
-  const formatStr = newFormat || 'p';
-
-  return date ? dateFnsFormat(new Date(date), formatStr) : '';
+  const formatStr = newFormat || 'h:mm A';
+  return date ? dayjs(date).format(formatStr) : '';
 }
 
 export function fDateTime(date, newFormat) {
-  const formatStr = newFormat || 'dd MMM yyyy p';
-
-  return date ? dateFnsFormat(new Date(date), formatStr) : '';
+  const formatStr = newFormat || 'DD MMM YYYY h:mm A';
+  return date ? dayjs(date).format(formatStr) : '';
 }
 
 export function fTimestamp(date) {
-  return date ? getTime(new Date(date)) : '';
+  return date ? dayjs(date).valueOf() : '';
 }
 
 export function fToNow(date) {
-  return date
-    ? formatDistanceToNow(new Date(date), {
-        addSuffix: true,
-      })
-    : '';
+  return date ? dayjs(date).fromNow() : '';
 }
 
 export function isBetween(inputDate, startDate, endDate) {
-  const date = new Date(inputDate);
-
-  const results =
-    new Date(date.toDateString()) >= new Date(startDate.toDateString()) &&
-    new Date(date.toDateString()) <= new Date(endDate.toDateString());
-
-  return results;
+  return dayjs(inputDate).isBetween(startDate, endDate, null, '[]');
 }
 
-export function isAfterDate(startDate, endDate) {  // Renamed to avoid shadowing
-  const results =
-    startDate && endDate ? new Date(startDate).getTime() > new Date(endDate).getTime() : false;
-
-  return results;
+export function isAfterDate(startDate, endDate) {
+  return dayjs(startDate).isAfter(endDate);
 }
 
 export function capitalizeFirstLetter(string) {
@@ -57,96 +49,45 @@ export function capitalizeFirstLetter(string) {
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
-dayjs.extend(duration);
-dayjs.extend(relativeTime);
+// ----------------------------------------------------------------------
 
 /**
- * Docs: https://day.js.org/docs/en/display/format
+ * Date format strings
  */
 export const formatStr = {
-  dateTime: 'DD MMM YYYY h:mm a', // 17 Apr 2022 12:00 am
+  dateTime: 'DD MMM YYYY h:mm A', // 17 Apr 2022 12:00 AM
   date: 'DD MMM YYYY', // 17 Apr 2022
-  time: 'h:mm a', // 12:00 am
+  time: 'h:mm A', // 12:00 AM
   split: {
-    dateTime: 'DD/MM/YYYY h:mm a', // 17/04/2022 12:00 am
+    dateTime: 'DD/MM/YYYY h:mm A', // 17/04/2022 12:00 AM
     date: 'DD/MM/YYYY', // 17/04/2022
   },
   paramCase: {
-    dateTime: 'DD-MM-YYYY h:mm a', // 17-04-2022 12:00 am
+    dateTime: 'DD-MM-YYYY h:mm A', // 17-04-2022 12:00 AM
     date: 'DD-MM-YYYY', // 17-04-2022
   },
 };
 
 export function today(format) {
-  return dayjs(new Date()).startOf('day').format(format);
+  return dayjs().startOf('day').format(format);
 }
 
 // ----------------------------------------------------------------------
 
-/** output: 17 Apr 2022 12:00 am
- */
-
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-
-/** output: boolean
- */
 export function fIsBetween(inputDate, startDate, endDate) {
-  if (!inputDate || !startDate || !endDate) {
-    return false;
-  }
-
-  const formattedInputDate = fTimestamp(inputDate);
-  const formattedStartDate = fTimestamp(startDate);
-  const formattedEndDate = fTimestamp(endDate);
-
-  if (formattedInputDate && formattedStartDate && formattedEndDate) {
-    return formattedInputDate >= formattedStartDate && formattedInputDate <= formattedEndDate;
-  }
-
-  return false;
+  return dayjs(inputDate).isBetween(startDate, endDate, null, '[]');
 }
 
-// ----------------------------------------------------------------------
-
-/** output: boolean
- */
 export function fIsAfter(startDate, endDate) {
   return dayjs(startDate).isAfter(endDate);
 }
 
-// ----------------------------------------------------------------------
-
-/** output: boolean
- */
-export function fIsSame(startDate, endDate, units) {
-  if (!startDate || !endDate) {
-    return false;
-  }
-
-  const isValid = dayjs(startDate).isValid() && dayjs(endDate).isValid();
-
-  if (!isValid) {
-    return 'Invalid time value';
-  }
-
-  return dayjs(startDate).isSame(endDate, units ?? 'year');
+export function fIsSame(startDate, endDate, units = 'year') {
+  return dayjs(startDate).isSame(endDate, units);
 }
 
-// ----------------------------------------------------------------------
-
-/** output:
- * Same day: 26 Apr 2024
- * Same month: 25 - 26 Apr 2024
- * Same month: 25 - 26 Apr 2024
- * Same year: 25 Apr - 26 May 2024
- */
 export function fDateRangeShortLabel(startDate, endDate, initial) {
   const isValid = dayjs(startDate).isValid() && dayjs(endDate).isValid();
-
   const isAfter = fIsAfter(startDate, endDate);
 
   if (!isValid || isAfter) {
@@ -174,8 +115,6 @@ export function fDateRangeShortLabel(startDate, endDate, initial) {
   return label;
 }
 
-/** output: '2024-05-28T05:55:31+00:00'
- */
 export function fAdd({
   years = 0,
   months = 0,
@@ -185,7 +124,7 @@ export function fAdd({
   seconds = 0,
   milliseconds = 0,
 }) {
-  const result = dayjs()
+  return dayjs()
     .add(
       dayjs.duration({
         years,
@@ -197,13 +136,9 @@ export function fAdd({
         milliseconds,
       })
     )
-    .format();
-
-  return result;
+    .toISOString();
 }
 
-/** output: '2024-05-28T05:55:31+00:00'
- */
 export function fSub({
   years = 0,
   months = 0,
@@ -213,7 +148,7 @@ export function fSub({
   seconds = 0,
   milliseconds = 0,
 }) {
-  const result = dayjs()
+  return dayjs()
     .subtract(
       dayjs.duration({
         years,
@@ -225,7 +160,5 @@ export function fSub({
         milliseconds,
       })
     )
-    .format();
-
-  return result;
+    .toISOString();
 }

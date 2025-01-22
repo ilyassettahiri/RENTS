@@ -3,7 +3,6 @@
 
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect, useMemo  } from 'react';
-import { format } from 'date-fns';
 import { useTranslate } from 'src/locales/use-locales';
 
 import dayjs from 'dayjs';
@@ -91,7 +90,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-  const year = format(new Date(sellerCreated_at), 'yyyy');
+  const year = dayjs(sellerCreated_at).format('YYYY');
 
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();

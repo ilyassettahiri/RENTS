@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { differenceInCalendarDays } from 'date-fns';
+import dayjs from 'dayjs';
 
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -15,7 +15,7 @@ import TimeIcon from 'src/assets/icons/TimeIcon';
 // ----------------------------------------------------------------------
 
 export default function EcommerceAccountVoucherItem({ voucher }) {
-  const dayLeft = differenceInCalendarDays(voucher.dueOn, new Date());
+  const dayLeft = dayjs(voucher.dueOn).startOf('day').diff(dayjs().startOf('day'), 'day');
 
   return (
     <Stack
