@@ -180,7 +180,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
               <Review
@@ -192,7 +192,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
 
 
 
-            <Divider sx={{ my: 10 }} />
+            <Divider sx={{ my: 8 }} />
 
 
             <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />

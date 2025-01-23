@@ -5,7 +5,7 @@ import { useTheme } from '@mui/material/styles';
 import ButtonBase, { buttonBaseClasses } from '@mui/material/ButtonBase';
 import PropTypes from 'prop-types';
 
-import { varAlpha, stylesMode } from 'src/theme/styles';
+import { alpha, stylesMode } from 'src/theme/styles';
 import { carouselClasses } from '../classes';
 
 // ----------------------------------------------------------------------
@@ -30,7 +30,7 @@ export function CarouselArrowBasicButtons({
       className={carouselClasses.arrows}
       sx={{
         gap: 0.5,
-        zIndex: 9,
+        zIndex: 999,
         color: 'action.active',
         ...sx,
       }}
@@ -110,7 +110,7 @@ export function CarouselArrowNumberButtons({
         zIndex: 9,
         borderRadius: 1.25,
         color: 'common.white',
-        bgcolor: varAlpha(theme.vars.palette.grey['900Channel'], 0.48),
+        bgcolor: 'rgba(33, 33, 33, 0.48)',
         ...sx,
       }}
       {...other}

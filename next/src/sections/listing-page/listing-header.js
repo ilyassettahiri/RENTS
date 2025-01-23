@@ -214,7 +214,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <LocationIcon width={17} height={15} color="black"   />
+          <LocationIcon width={20} height={20} color="black"   />
 
 
 
@@ -226,7 +226,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <TimeIcon color="black" width={13} height={13}  />
+          <TimeIcon color="black" width={18} height={18}  />
 
 
                         <TextMaxLine variant="body2"  sx={{ ml: 0.4 }}>

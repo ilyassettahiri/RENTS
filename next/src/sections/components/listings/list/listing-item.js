@@ -37,16 +37,16 @@ import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import { fCurrency } from 'src/utils/format-number';
 import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
 import ProductPrice from 'src/sections/store/common/product-price';
 
 import Verified from 'src/sections/components/listings/list/verified';
 
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
+
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+
 import LoginDialog from 'src/sections/auth/login-dialog';
 
 dayjs.extend(relativeTime);
@@ -518,14 +518,14 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
 
       </Carousel>
 
-      <Box sx={{ position: 'relative', zIndex: 999 }}>  {/* Added z-index 999 here */}
+
         <CarouselArrowIndex
           index={carousel.currentIndex}
           total={data.length}
           onNext={carousel.onNext}
           onPrev={carousel.onPrev}
         />
-      </Box>
+
     </>
   );
 }

@@ -201,7 +201,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
                 <ListingsCarousel tours={memoizedListingData.sellerListings} title={t('Other listings from this store')} />
 
-                <Stack sx={{ my: 4 }} />
+                <Stack sx={{ my: {xs: 7 , md: 5} }} />
 
 
 

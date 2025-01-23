@@ -19,7 +19,7 @@ export default function ListingsCarousel({ tours, title }) {
           display: 'flex', // Use flexbox for the scrolling layout
           overflowX: 'auto', // Enable horizontal scrolling
           whiteSpace: 'nowrap', // Prevent items from wrapping
-          gap: 3, // Add spacing between items
+          gap: { xs: 2, md: 3 },
           padding: 1, // Add padding around the container
           scrollbarWidth: 'none', // Hide scrollbar in Firefox
           '&::-webkit-scrollbar': {
@@ -32,7 +32,7 @@ export default function ListingsCarousel({ tours, title }) {
           key={tour.id}
           sx={{
             flex: '0 0 auto', // Prevent items from shrinking or growing
-            width: { xs: '100%', md: '30%' }, // Set width based on viewport size
+            width: { xs: '98%', md: '30%' }, // Set width based on viewport size
             maxWidth: '350px', // Constrain the maximum width
             minWidth: '200px', // Set a minimum width for consistency
           }}
