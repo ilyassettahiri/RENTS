@@ -13,7 +13,7 @@ import 'dayjs/locale/fr';
 import 'dayjs/locale/ar';
 
 import PropTypes from 'prop-types';
-import Fab from '@mui/material/Fab';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
@@ -26,16 +26,18 @@ import Image from 'src/components/image';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import CrudService from 'src/services/cruds-service';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
+
+
 import LoginDialog from 'src/sections/auth/login-dialog';
-import ChatIcon from 'src/assets/icons/ChatIcon';
+
 import TimeIcon from 'src/assets/icons/TimeIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
-import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
@@ -280,7 +282,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
   return (
     <>
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
         {data.map((item, index) => (
 
 
@@ -303,14 +305,17 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
         ))}
       </Carousel>
 
-      <Box sx={{ position: 'relative', zIndex: 999 }}>  {/* Added z-index 999 here */}
-        <CarouselArrowIndex
-          index={carousel.currentIndex}
-          total={data.length}
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
-        />
-      </Box>
+      <CarouselArrowNumberButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          totalSlides={carousel.dots.dotCount}
+          selectedIndex={carousel.dots.selectedIndex + 1}
+          sx={{
+            position: 'absolute',
+            bottom: 16,
+            right: 16,
+          }}
+      />
     </>
   );
 }

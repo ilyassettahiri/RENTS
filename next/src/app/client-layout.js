@@ -2,8 +2,7 @@
 
 import 'src/global.css';
 
-// ----------------------------------------------------------------------
-import { useEffect } from 'react';
+
 
 import PropTypes from 'prop-types';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -11,7 +10,6 @@ import { SettingsProvider } from 'src/components/settings';
 import { AuthContextProvider } from 'src/context/AuthContextProvider';
 
 import { MotionLazy } from 'src/components/animate/motion-lazy';
-import ProgressBar from 'src/components/progress-bar';
 import ThemeProvider from 'src/theme';
 
 import { I18nProvider } from 'src/locales/i18n-provider';

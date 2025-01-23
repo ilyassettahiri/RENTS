@@ -5,7 +5,7 @@ import { useTheme } from '@mui/material/styles';
 import ButtonBase, { buttonBaseClasses } from '@mui/material/ButtonBase';
 import PropTypes from 'prop-types';
 
-import { alpha, stylesMode } from 'src/theme/styles';
+import { stylesMode } from 'src/theme/styles';
 import { carouselClasses } from '../classes';
 
 // ----------------------------------------------------------------------
@@ -179,9 +179,9 @@ export function CarouselArrowFloatButtons({
   disableNext,
 }) {
   const baseStyles = {
-    zIndex: 9,
+    zIndex: 999,
     top: '50%',
-    borderRadius: 1.5,
+    borderRadius: 50,
     position: 'absolute',
     color: 'common.white',
     bgcolor: 'text.primary',
@@ -199,7 +199,12 @@ export function CarouselArrowFloatButtons({
         onClick={onClickPrev}
         svgIcon={slotProps?.prevBtn?.svgIcon}
         svgSize={slotProps?.prevBtn?.svgSize}
-        sx={{ left: -16, ...baseStyles, ...slotProps?.prevBtn?.sx }}
+        sx={{ left: -16, ...baseStyles, ...slotProps?.prevBtn?.sx,
+
+          [`&.${buttonBaseClasses.disabled}`]: {
+            display: 'none',
+          },
+        }}
       />
       <ArrowButton
         variant="next"
@@ -208,7 +213,12 @@ export function CarouselArrowFloatButtons({
         onClick={onClickNext}
         svgIcon={slotProps?.nextBtn?.svgIcon}
         svgSize={slotProps?.nextBtn?.svgSize}
-        sx={{ right: -16, ...baseStyles, ...slotProps?.nextBtn?.sx }}
+        sx={{ right: -16, ...baseStyles, ...slotProps?.nextBtn?.sx,
+
+          [`&.${buttonBaseClasses.disabled}`]: {
+            display: 'none',
+          },
+         }}
       />
     </>
   );

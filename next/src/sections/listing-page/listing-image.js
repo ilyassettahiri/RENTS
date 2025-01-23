@@ -15,7 +15,16 @@ import Lightbox, { useLightbox } from 'src/components/lightbox';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 import { bgGradient } from 'src/theme/css';
-import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
+
+
+
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
@@ -332,16 +341,10 @@ PhotoItem.propTypes = {
 
 function CarouselThumbnail({ data , params }) {
   const carouselLarge = useCarousel({
-    rtl: false,
-    draggable: false,
-    adaptiveHeight: true,
+
   });
 
 
-  useEffect(() => {
-    carouselLarge.onSetNav();
-
-  }, [carouselLarge]);
 
   const renderLargeImg = (
     <Box
@@ -350,11 +353,7 @@ function CarouselThumbnail({ data , params }) {
         position: 'relative',
       }}
     >
-      <Carousel
-        {...carouselLarge.carouselSettings}
-
-        ref={carouselLarge.carouselRef}
-      >
+      <Carousel carousel={carouselLarge}>
         {data.map((item, index) => (
           <PhotoItem
             key={item.src}
@@ -367,27 +366,29 @@ function CarouselThumbnail({ data , params }) {
           ))}
       </Carousel>
 
-      <CarouselArrowIndex
-        index={carouselLarge.currentIndex}
-        total={data.length}
 
-      />
+
+        <CarouselArrowNumberButtons
+          {...carouselLarge.arrows}
+          options={carouselLarge.options}
+          totalSlides={carouselLarge.dots.dotCount}
+          selectedIndex={carouselLarge.dots.selectedIndex + 1}
+          sx={{
+            position: 'absolute',
+            bottom: 16,
+            right: 16,
+          }}
+        />
     </Box>
   );
 
 
 
   return (
-    <Box
-      sx={{
-        '& .slick-slide': {
-          float: (theme) => (theme.direction === 'rtl' ? 'right' : 'left'),
-        },
-      }}
-    >
+    <>
       {renderLargeImg}
 
-    </Box>
+    </>
   );
 }
 

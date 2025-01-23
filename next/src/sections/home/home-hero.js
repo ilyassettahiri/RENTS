@@ -13,7 +13,12 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { bgGradient } from 'src/theme/css';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowFloatButtons,
+} from 'src/components/carousell';
 
 
 
@@ -49,7 +54,7 @@ export default function HomeHero({ tours, categoryy }) {
     centerPadding: '0px',
     horizontalSwiping: true,
     loop: false,
-    totalSlides: tours.length, // Pass the length of tours to useCarousel
+    totalSlides: tours.length,
 
 
   });
@@ -109,19 +114,16 @@ export default function HomeHero({ tours, categoryy }) {
 
               <Box
                 sx={{
-                  display: { xs: 'none', md: 'block' }, // Show only on md and up
+                  display: { xs: 'none', md: 'block' },
+                  position: 'relative'
                 }}
               >
 
-                  <CarouselArrows filled  onNext={carouselThumb.onNext}
-                    onPrev={carouselThumb.onPrev}
-                    isPrevDisabled={carouselThumb.isPrevDisabled}
-                    isNextDisabled={carouselThumb.isNextDisabled}
-                  >
+
 
 
                         {!!reorderedTours.length && (
-                          <Carousel {...carouselThumb.carouselSettings} ref={carouselThumb.carouselRef}>
+                          <Carousel carousel={carouselThumb}>
                             {reorderedTours.map((tour, index) => (
                               <ThumbnailItem
                                 key={index}
@@ -134,7 +136,8 @@ export default function HomeHero({ tours, categoryy }) {
                         )}
 
 
-                  </CarouselArrows>
+                      <CarouselArrowFloatButtons {...carouselThumb.arrows} options={carouselThumb.options} />
+
 
 
               </Box>
