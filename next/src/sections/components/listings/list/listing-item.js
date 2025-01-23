@@ -45,7 +45,13 @@ import Verified from 'src/sections/components/listings/list/verified';
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
 
-import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
+
 
 import LoginDialog from 'src/sections/auth/login-dialog';
 
@@ -485,14 +491,16 @@ ListingsItem.defaultProps = {
 
 function CarouselBasic1({ data, category,title, url, city, type, paths }) {
   const carousel = useCarousel({
-    autoplay: false,
+    axis: 'x',
+
+
   });
 
 
   return (
     <>
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
 
+      <Carousel carousel={carousel}>
 
         {data.map((item, index) => (
 
@@ -500,6 +508,7 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
               key={index}
               href={`${paths.travel.tour}/${city}/${category}/${type}/${url}`}
               component={RouterLink}
+
             >
 
                 <Image
@@ -519,11 +528,18 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
       </Carousel>
 
 
-        <CarouselArrowIndex
-          index={carousel.currentIndex}
-          total={data.length}
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
+
+
+        <CarouselArrowNumberButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          totalSlides={carousel.dots.dotCount}
+          selectedIndex={carousel.dots.selectedIndex + 1}
+          sx={{
+            position: 'absolute',
+            bottom: 16,
+            right: 16,
+          }}
         />
 
     </>

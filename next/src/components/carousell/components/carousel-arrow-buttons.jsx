@@ -105,10 +105,10 @@ export function CarouselArrowNumberButtons({
       display="inline-flex"
       className={carouselClasses.arrows}
       sx={{
-        p: 0.5,
+        p: 0.2,
         gap: 0.25,
-        zIndex: 9,
-        borderRadius: 1.25,
+        zIndex: 999,
+        borderRadius: 1,
         color: 'common.white',
         bgcolor: 'rgba(33, 33, 33, 0.48)',
         ...sx,

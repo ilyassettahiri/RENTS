@@ -25,16 +25,17 @@ import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import Label from 'src/components/label';
 import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import LoginDialog from 'src/sections/auth/login-dialog';
-import ChatIcon from 'src/assets/icons/ChatIcon';
 import TimeIcon from 'src/assets/icons/TimeIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
-import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
@@ -262,7 +263,8 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
   return (
     <>
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
+
         {data.map((item, index) => (
 
 
@@ -287,14 +289,17 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
         ))}
       </Carousel>
 
-      <Box sx={{ position: 'relative', zIndex: 999 }}>  {/* Added z-index 999 here */}
-        <CarouselArrowIndex
-          index={carousel.currentIndex}
-          total={data.length}
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
+      <CarouselArrowNumberButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          totalSlides={carousel.dots.dotCount}
+          selectedIndex={carousel.dots.selectedIndex + 1}
+          sx={{
+            position: 'absolute',
+            bottom: 16,
+            right: 16,
+          }}
         />
-      </Box>
     </>
   );
 }

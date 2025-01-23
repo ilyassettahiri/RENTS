@@ -66,7 +66,7 @@ export function Carousel({ carousel, children, sx, slotProps }) {
   return (
     <StyledRoot sx={sx} axis={axis} ref={mainRef} dir={direction} className={carouselClasses.root}>
       <StyledContainer
-        component="ul"
+
         axis={axis}
         slideSpacing={slideSpacing}
         className={carouselClasses.container}
