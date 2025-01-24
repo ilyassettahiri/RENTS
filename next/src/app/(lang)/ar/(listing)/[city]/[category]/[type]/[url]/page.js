@@ -175,7 +175,7 @@ export async function generateMetadata({ params }) {
 
 
     title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
-    description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
+    description: `تأجير ${translatedCategory} في ${cityLabel}, ${listingDescription}`,
 
     keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}, مزودين موثوقين ${translatedCategory} في ${cityLabel}`,
     openGraph: {

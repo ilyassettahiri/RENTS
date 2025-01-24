@@ -18,7 +18,6 @@ import JobForm from 'src/sections/job-page/job-form';
 import Map from 'src/components/map';
 
 
-import ServicesDetailsHeroSkeleton from 'src/sections/components/services/details/services-details-hero-skeleton';
 import JobList from 'src/sections/components/services/list/job-list';
 
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';

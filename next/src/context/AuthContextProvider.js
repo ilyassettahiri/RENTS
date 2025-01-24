@@ -5,7 +5,6 @@ import { createContext, useEffect, useState, useMemo, useCallback } from "react"
 import PropTypes from "prop-types";
 import Cookies from 'js-cookie';
 import { useRouter } from 'src/routes/hooks';
-import NProgress from 'nprogress';
 
 import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";

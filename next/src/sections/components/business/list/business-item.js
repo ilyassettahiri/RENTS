@@ -109,7 +109,6 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
       try {
         const response = await CrudService.createFavoriteStore( url, id);
 
-        console.log('Response Favorite:', response.favorite);
 
         setFavorite(response.favorite);
         onFavoriteToggle(id, response.favorite);
@@ -168,7 +167,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                         sx={{
                           objectFit: 'cover',
-                          width: { xs: '100%', sm: 320 },
+                          width: { xs: '100%', sm: 340 },
                           height: {  sm: 1 },
                           ...(vertical
                             ? {

@@ -53,7 +53,7 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle, co
         onChange={handleChangePage}
         color="primary"
         sx={{
-          my: 10,
+          mt: 10,
           [`& .${paginationClasses.ul}`]: {
             justifyContent: 'center',
           },

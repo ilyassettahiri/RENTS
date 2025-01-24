@@ -12,7 +12,6 @@ import PostSidebar from './common/post-sidebar';
 import Posts from './travel/posts';
 import PostSearchMobile from './common/post-search-mobile';
 import FeaturedPosts from './travel/featured-posts';
-import TrendingTopics from './travel/trending-topics';
 
 export default function BlogView() {
 

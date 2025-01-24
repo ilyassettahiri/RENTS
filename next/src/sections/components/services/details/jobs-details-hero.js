@@ -7,22 +7,24 @@ import Container from "@mui/material/Container";
 import Card from "@mui/material/Card";
 import { useTheme } from "@mui/material/styles";
 import Image from "src/components/image";
-import { useQuery } from '@tanstack/react-query';
 import Divider from '@mui/material/Divider';
 
 import CrudService from "src/services/cruds-service";
 import ListingHeader from "src/sections/listing-page/listing-header";
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from "src/components/carousel";
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowFloatButtons,
+} from 'src/components/carousell';
 import Lightbox, { useLightbox } from 'src/components/lightbox';
-import { useResponsive } from "src/hooks/use-responsive";
 
 
 
 export default function ServicesDetailsHero({ job, favorites, onFavoriteToggle }) {
-  const theme = useTheme();
+
+
   const [favorite, setFavorite] = useState(job.favorited);
-
-
 
   const handleChangeFavorite = useCallback((event) => {
     setFavorite(event.target.checked);
@@ -95,9 +97,6 @@ ServicesDetailsHero.propTypes = {
 function CarouselBasic3({ data , jobUrl }) {
 
 
-  const theme = useTheme();
-  const isMdUp = useResponsive('up', 'md');
-
 
   const [slides, setSlides] = useState(
     data.map((slide) => ({
@@ -113,11 +112,7 @@ function CarouselBasic3({ data , jobUrl }) {
 
 
   const carousel = useCarousel({
-    autoplay: false,
-    ...CarouselDots({
-      rounded: true,
-      sx: { mt: -3 },
-    }),
+
   });
 
 
@@ -183,18 +178,18 @@ function CarouselBasic3({ data , jobUrl }) {
 
   return (
     <>
-      <Card
+      <Box
         sx={{
           position: 'relative',
           border: 'none',
-          borderRadius: { xs: 0, md: 2 },
+
           ml: { md: 5 },
         }}
       >
-        <CarouselArrows filled  onNext={carousel.onNext} onPrev={carousel.onPrev}>
-          <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+
+          <Carousel carousel={carousel}>
             {data.map((item) => (
-              <Box key={item.id} onClick={() => handleImageClick(item)} sx={{ cursor: 'pointer' }}>
+              <Box key={item.id} onClick={() => handleImageClick(item)} sx={{ cursor: 'pointer', }}>
                 <Image
                   alt={`${item.title} - Find Your Next Job Opportunity in ${item.city} - RENTS.ma`}
                   src={item.coverUrl}
@@ -203,13 +198,16 @@ function CarouselBasic3({ data , jobUrl }) {
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
+                    borderRadius: { xs: 0, md: 2 },
                   }}
                 />
               </Box>
             ))}
           </Carousel>
-        </CarouselArrows>
-      </Card>
+
+          <CarouselArrowFloatButtons {...carousel.arrows} options={carousel.options} />
+
+      </Box>
 
       {/* Lightbox Component */}
       <Lightbox

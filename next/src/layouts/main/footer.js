@@ -63,6 +63,7 @@ const pageLinks = [
       { value: 'riads', title: 'Riads',  },
       { value: 'lands', title: 'Lands',  },
       { value: 'villas', title: 'Villas',  },
+      { value: 'tents', title: 'Tents',  },
 
     ],
   },
@@ -274,35 +275,11 @@ export default function Footer() {
 
 
 
-              <Stack spacing={2} alignItems={{ xs: 'center', md: 'flex-start' }}>
-                  <Stack direction="row" alignItems="center">
-                    <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary">
-                        <Iconify icon="mdi:facebook" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary">
-                        <Iconify icon="mdi:instagram" />
-                      </IconButton>
-                    </a>
-                    <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary">
-                        <Iconify icon="mdi:twitter" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary">
-                        <Iconify icon="mdi:linkedin" />
-                      </IconButton>
-                    </a>
-                  </Stack>
-                </Stack>
-
 
 
             </Stack>
           </Grid>
+
 
 
           <Grid xs={12} md={9} sx={{ display: { xs: 'none', md: 'block' } }}>
@@ -320,10 +297,44 @@ export default function Footer() {
           </Grid>
 
 
+
+
         </Grid>
+
+              <Stack spacing={2} alignItems={{ xs: 'center', md: 'center' }} sx={{ mt:3 }}>
+                  <Stack direction="row" alignItems="center">
+                    <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary">
+                        <Iconify icon="mdi:facebook" />
+                      </IconButton>
+                    </a>
+                    <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary">
+                        <Iconify icon="mdi:instagram" />
+                      </IconButton>
+                    </a>
+
+                    <a href="https://www.pinterest.com/rents025/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary">
+                        <Iconify icon="mdi:pinterest" />
+                      </IconButton>
+                    </a>
+                    <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary">
+                        <Iconify icon="mdi:twitter" />
+                      </IconButton>
+                    </a>
+                    <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary">
+                        <Iconify icon="mdi:linkedin" />
+                      </IconButton>
+                    </a>
+                  </Stack>
+              </Stack>
+
       </Container>
 
-      <Divider />
+
 
       <Container maxWidth={false} sx={{
         paddingLeft: { lg: '50px' },
@@ -331,10 +342,11 @@ export default function Footer() {
         bgcolor: 'black',
         color: 'white',
         }}>
+          <Divider />
         <Stack
 
           justifyContent="center"
-          sx={{ py: 3, textAlign: 'center' }}
+          sx={{ py: 2, textAlign: 'center' }}
         >
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             © 2025 RENTS . {t('allRightsReserved')}

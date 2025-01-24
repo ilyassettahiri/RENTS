@@ -18,7 +18,7 @@ export default function ListingsCarousel({ tours, title }) {
         sx={{
           display: 'flex', // Use flexbox for the scrolling layout
           overflowX: 'auto', // Enable horizontal scrolling
-          whiteSpace: 'nowrap', // Prevent items from wrapping
+
           gap: { xs: 2, md: 3 },
           padding: 1, // Add padding around the container
           scrollbarWidth: 'none', // Hide scrollbar in Firefox

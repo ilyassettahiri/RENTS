@@ -21,7 +21,7 @@ export default function ListingsCarouselService({ tours, title, category = 'serv
         sx={{
           display: { xs: 'flex', md: 'flex' }, // Flex display for both mobile and desktop
           overflowX: 'auto',
-          whiteSpace: 'nowrap',
+
           gap: { xs: 2, md: 3 },
           padding: 1,
           scrollbarWidth: 'none', // Hide scrollbar in Firefox
