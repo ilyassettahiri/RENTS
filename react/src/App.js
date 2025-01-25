@@ -60,13 +60,10 @@ const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 // Define the dynamic paths for each image
 const brand = `${imagePath}/logo-ct.png`;
-const brandWhite = `${imagePath}/logo-ct.png`;
-const brandDark = `${imagePath}/logo-ct-dark.png`;
 
 export {
   brand,
-  brandWhite,
-  brandDark
+  
 };
 
 
@@ -169,63 +166,61 @@ export default function App({ ability }) {
   }, [authContext.isAuthenticated]);
 
 
+    const [isLoadingListings, setIsLoadingListings] = useState(true); // Loading state for listings
+    const [isLoadingReservations, setIsLoadingReservations] = useState(true); // Loading state for reservations
+  
 
   useEffect(() => {
-    (async () => {
+    const fetchListings = async () => {
       try {
         const response = await CrudService.getListings();
-        const listings = response.data; // Assuming response.data is an array of listings
-
-        // Set total count for each status
-        const allistingCount = listings.length; // Total count of all listings
+        const listings = response.data;
+  
+        const allistingCount = listings.length;
         const completedCount = listings.filter((listing) => listing.attributes.status === 'completed').length;
         const draftCount = listings.filter((listing) => listing.attributes.status === 'inactive').length;
         const boostedCount = listings.filter((listing) => listing.attributes.status === 'boosted').length;
   
-       
-
-        // Update state with the counts
         setListingAll(allistingCount);
         setListingCompleted(completedCount);
         setListingDraft(draftCount);
         setListingBoosted(boostedCount);
-  
       } catch (error) {
         console.error('Error fetching listings:', error);
+      } finally {
+        setIsLoadingListings(false);
       }
-    })();
+    };
+  
+    fetchListings();
   }, []);
+  
 
 
-
-
-useEffect(() => {
-  (async () => {
-    try {
-      const response = await CrudService.getReservations();
-      const reservations = response.data; // Assuming response.data is an array of reservations
-      console.log(' fetched reservations app:', reservations);
-
-      // Set total count for each status
-      const upcomingCount = reservations.filter((res) => res.attributes.status === 'pending').length;
-      const currentlyCount = reservations.filter((res) => res.attributes.status === 'active').length;
-      const checkoutCount = reservations.filter((res) => res.attributes.status === 'completed').length;
-      const allreservationCount = reservations.length; // Total count of all reservations
-
-      
-      // Update state with the counts
-      setReservationUpcoming(upcomingCount);
-      setReservationCurrently(currentlyCount);
-      setReservationCheckout(checkoutCount);
-      setReservationAll(allreservationCount);
-      
-    } catch (error) {
-      console.error('Error fetching reservations:', error);
-    }
-  })();
-}, []);
-
-
+  useEffect(() => {
+    const fetchReservations = async () => {
+      try {
+        const response = await CrudService.getReservations();
+        const reservations = response.data;
+  
+        const upcomingCount = reservations.filter((res) => res.attributes.status === 'pending').length;
+        const currentlyCount = reservations.filter((res) => res.attributes.status === 'active').length;
+        const checkoutCount = reservations.filter((res) => res.attributes.status === 'completed').length;
+        const allreservationCount = reservations.length;
+  
+        setReservationUpcoming(upcomingCount);
+        setReservationCurrently(currentlyCount);
+        setReservationCheckout(checkoutCount);
+        setReservationAll(allreservationCount);
+      } catch (error) {
+        console.error('Error fetching reservations:', error);
+      } finally {
+        setIsLoadingReservations(false);
+      }
+    };
+  
+    fetchReservations();
+  }, []);
 
 
  
@@ -324,13 +319,15 @@ useEffect(() => {
 
                     <DashboardNavbar userDetails={userDetails}/>
 
+                   
+                    {!isLoadingListings && !isLoadingReservations ? (
                     <Sidenav
                       color="info"
                       brand={brand}
                       brandName="Rents.ma"
                       routes={routes}
-                      hasStore={hasStore}  
-                        // Listing counts
+                      hasStore={hasStore}
+                      // Listing counts
                       listingAll={listingAll}
                       listingCompleted={listingCompleted}
                       listingDraft={listingDraft}
@@ -340,22 +337,16 @@ useEffect(() => {
                       reservationCheckout={reservationCheckout}
                       reservationCurrently={reservationCurrently}
                       reservationAll={reservationAll}
-
                     />
-                    
+                  ) : (
+                    <></>
+                  )}
                     
                     
                   </>
                 )}
 
-                  {layout === "page" && (
-                    <>
-                      
-                      
-                      
-                      
-                    </>
-                  )}
+                  
                 
                 <Routes>
                         <Route path="/auth/login" element={<Login />} />

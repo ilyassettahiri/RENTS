@@ -16,9 +16,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import Iconify from 'src/components/iconify';
 
-import FaqGeneraleSkeleton from 'src/sections/faqs/faq-generale-skeleton';
-import SupportHeroSkeleton from 'src/sections/faqs/faqs-hero-skeleton';
-
 import SupportNav from './faqs-nav';
 import SupportHero from './faqs-hero';
 import SupportContent from './faqs-content';

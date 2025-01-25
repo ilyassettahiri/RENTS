@@ -85,11 +85,11 @@ function DetailListing() {
   };
 
   if (isLoading) {
-    return <div>{t("Loading...")}</div>;
+    return <></>;
   }
 
   if (error) {
-    return <div>{t("Error loading data")}</div>;
+    return <></>;
   }
 
   const category = data?.category;
