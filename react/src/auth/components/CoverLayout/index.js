@@ -26,10 +26,10 @@ function CoverLayout({ image, color, header, title, description, illustration, w
 
 
 
-        <Grid item xs={11} sm={10} md={8} lg={8} xl={width} sx={{ mx: "auto" }}>
+        <Grid item xs={11} sm={10} md={8} lg={8} xl={width} sx={{ m: 3, mx: "auto" }}>
           
             
-            <SoftBox sx={{py: {xs: 11, md:13 }}}>{children}</SoftBox>
+            <SoftBox >{children}</SoftBox>
           
         </Grid>
 

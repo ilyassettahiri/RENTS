@@ -9,13 +9,10 @@ import PropTypes from "prop-types";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 
 // Soft UI Dashboard PRO React context
 import { useSoftUIController, setLayout } from "context";
-import Footer from "examples/Footer/front";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
-import pageRoutes from "page.routes";
 
 
 
@@ -33,19 +30,10 @@ function PageLayout({ background, children }) {
       width="100%"
       height="100%"
       
-      bgColor={background}
-      sx={{ overflowX: "hidden" }}
+      
+     
     >
-      <DefaultNavbar
-        routes={pageRoutes}
-        transparent
-        action={{
-          type: "external",
-          route: "",
-          label: "buy now",
-          color: "dark",
-        }}
-      />
+      <DefaultNavbar/>
 
       {children}
 
@@ -56,7 +44,7 @@ function PageLayout({ background, children }) {
 
 // settings default values for the props for PageLayout
 PageLayout.defaultProps = {
-  background: "default",
+  background: "white",
 };
 
 // Typechecking props for the PageLayout

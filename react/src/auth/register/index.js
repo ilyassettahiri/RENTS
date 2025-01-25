@@ -51,7 +51,7 @@ function Register() {
     email: "",
     password: "",
     confirmPass: "",
-    agree: false,
+    agree: true,
     
     firstName: "",
     lastName: "",
@@ -549,7 +549,7 @@ function Register() {
 
 
 
-                  <Grid item xs={12} sm={12}>
+                  {/* <Grid item xs={12} sm={12}>
 
 
                       <SoftBox display="flex" alignItems="center">
@@ -585,7 +585,7 @@ function Register() {
                         <SoftTypography variant="caption" color="error" fontWeight="light">
                           The email address has already been taken
                         </SoftTypography>
-                      )}
+                      )} */}
 
                   <Grid item xs={12} sm={12}>
 
