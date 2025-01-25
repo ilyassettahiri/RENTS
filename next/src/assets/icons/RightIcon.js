@@ -1,4 +1,7 @@
 // src/components/icons/RightIcon.jsx
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const RightIcon = ({ width = 24, height = 24, isRTL = false, ...props }) => {
@@ -27,4 +30,4 @@ RightIcon.propTypes = {
   isRTL: PropTypes.bool,
 };
 
-export default RightIcon;
+export default memo(RightIcon);

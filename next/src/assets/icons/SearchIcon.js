@@ -1,4 +1,7 @@
 // src/components/icons/SearchIcon.jsx
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const SearchIcon = ({ width = 24, height = 24,color = 'black', sx= {}, ...props }) => (
@@ -36,4 +39,4 @@ SearchIcon.propTypes = {
     }),
 };
 
-export default SearchIcon;
+export default memo(SearchIcon);

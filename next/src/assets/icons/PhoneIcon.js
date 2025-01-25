@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const PhoneIcon = ({ width = 24, height = 24, color = 'black', ...props }) => (
@@ -25,4 +28,4 @@ PhoneIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default PhoneIcon;
+export default memo(PhoneIcon);

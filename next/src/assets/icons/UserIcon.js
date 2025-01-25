@@ -1,4 +1,7 @@
 // src/components/icons/UserIcon.jsx
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const UserIcon = ({ width = 24, height = 24, color = 'currentColor', ...props }) => (
@@ -23,4 +26,4 @@ UserIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default UserIcon;
+export default memo(UserIcon);

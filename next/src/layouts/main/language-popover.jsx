@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 
 
 import { m } from 'framer-motion';
-import { useCallback } from 'react';
+import { memo, useCallback } from 'react';
 
 import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
@@ -20,17 +20,13 @@ import { useSettingsContext } from 'src/components/settings/context';
 
 // ----------------------------------------------------------------------
 
-export function LanguagePopover({ data = [], sx, ...other }) {
+const LanguagePopover = memo(({ data = [], currentLang, onChangeLang, sx, ...other }) => {
   const popover = usePopover();
   const settings = useSettingsContext();
-  const { onChangeLang, currentLang } = useTranslate();
-
-
 
   const handleChangeLang = useCallback(
     (newLang) => {
       onChangeLang(newLang); // Update i18next language
-
 
       // Update theme direction if needed
       settings.onUpdate('themeDirection', newLang === 'ar' ? 'rtl' : 'ltr');
@@ -75,15 +71,23 @@ export function LanguagePopover({ data = [], sx, ...other }) {
       </CustomPopover>
     </>
   );
-}
-
+});
 
 // PropTypes validation
 LanguagePopover.propTypes = {
-  data: PropTypes.arrayOf(PropTypes.shape({
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      countryCode: PropTypes.string.isRequired,
+    })
+  ).isRequired, // Language data array
+  currentLang: PropTypes.shape({
     value: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
     countryCode: PropTypes.string.isRequired,
-  })), // 'data' should be an array of objects with specific properties
-  sx: PropTypes.object,    // 'sx' should be an object
+  }).isRequired, // Current language object
+  onChangeLang: PropTypes.func.isRequired, // Language change handler
+  sx: PropTypes.object, // Additional styles
 };
+
+export default LanguagePopover;

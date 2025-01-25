@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const ShareIcon = ({ width = 24, height = 24, color = '#000000', ...props }) => (
@@ -25,4 +28,4 @@ ShareIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default ShareIcon;
+export default memo(ShareIcon);

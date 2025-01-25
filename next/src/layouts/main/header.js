@@ -26,7 +26,7 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 import { AnimateBorder } from 'src/components/animate/animate-border';
 
 
-import { LanguagePopover } from 'src/layouts/main/language-popover';
+import  LanguagePopover  from 'src/layouts/main/language-popover';
 
 import { allLangs } from 'src/locales';
 
@@ -54,7 +54,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
 
 
-    const {t, currentLang } = useTranslate();
+  const { t, currentLang, onChangeLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -182,7 +182,11 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
           <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
 
-          <LanguagePopover data-slot="localization"  currentLangValue={currentLang.value} data={allLangs} />
+          <LanguagePopover data-slot="localization"  currentLangValue={currentLang.value} data={allLangs}
+
+          currentLang={currentLang} // Pass the current language
+          onChangeLang={onChangeLang} // Pass the onChangeLang handler
+          />
 
 
             <Badge badgeContent={unreadCount} color="error">

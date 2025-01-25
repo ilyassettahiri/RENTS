@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const ViewIcon = ({ width = 20, height = 20, color = '#000000', ...props }) => (
@@ -19,4 +22,4 @@ ViewIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default ViewIcon;
+export default memo(ViewIcon);

@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const ChatIcon = ({ width = 30, height = 30, color = 'currentColor', ...props }) => (
@@ -26,4 +29,4 @@ ChatIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default ChatIcon;
+export default memo(ChatIcon);

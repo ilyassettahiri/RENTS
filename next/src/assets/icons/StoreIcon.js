@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const StoreIcon = ({ width = 20, height = 20, color = '#000000', ...props }) => (
@@ -27,4 +30,4 @@ StoreIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default StoreIcon;
+export default memo(StoreIcon);

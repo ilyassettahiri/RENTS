@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const TimeIcon = ({ width = 24, height = 24, color = '#000000', ...props }) => (
@@ -24,4 +27,4 @@ TimeIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default TimeIcon;
+export default memo(TimeIcon);

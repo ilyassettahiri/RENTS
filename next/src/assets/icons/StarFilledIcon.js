@@ -1,3 +1,4 @@
+import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -21,4 +22,4 @@ StarFilledIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default StarFilledIcon;
+export default memo(StarFilledIcon);

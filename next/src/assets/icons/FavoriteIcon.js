@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const FavoriteIcon = ({ width = 24, height = 24, color = 'black', ...props }) => (
@@ -23,4 +26,4 @@ FavoriteIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default FavoriteIcon;
+export default memo(FavoriteIcon);

@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const ChevronDownIcon = ({ width = 20, height = 20, color = 'currentColor', ...props }) => (
@@ -19,4 +22,4 @@ ChevronDownIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default ChevronDownIcon;
+export default memo(ChevronDownIcon);

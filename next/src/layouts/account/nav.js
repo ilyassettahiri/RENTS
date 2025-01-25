@@ -21,6 +21,7 @@ import UserIcon from 'src/assets/icons/UserIcon';
 import Typography from '@mui/material/Typography';
 import Verified from 'src/sections/components/listings/list/verified';
 import ChatIcon from 'src/assets/icons/ChatIcon';
+import  FavoriteIcon  from 'src/assets/icons/FavoriteIcon';
 
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -51,10 +52,10 @@ export default function Nav({ open, onClose }) {
 
   const navigations = [
     { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
-    { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <Iconify icon="carbon:favorite" /> },
-    { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon /> },
-    { title: 'Reservations', path: paths.eCommerce.orders, icon: <Iconify icon="carbon:document" /> },
-    { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" /> },
+    { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
+    { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon width="24"/> },
+    { title: 'Reservations', path: paths.eCommerce.orders, icon: <Iconify icon="carbon:document" width={25}/> },
+    { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={25}/> },
   ];
 
 

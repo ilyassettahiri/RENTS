@@ -1,4 +1,7 @@
 // src/components/icons/LeftIcon.jsx
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const LeftIcon = ({ width = 24, height = 24, isRTL = false, ...props }) => {
@@ -27,4 +30,4 @@ LeftIcon.propTypes = {
   isRTL: PropTypes.bool,
 };
 
-export default LeftIcon;
+export default memo(LeftIcon);

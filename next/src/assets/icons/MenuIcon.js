@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const MenuIcon = ({ width = 24, height = 24, color = 'currentColor', ...props }) => (
@@ -22,4 +25,4 @@ MenuIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default MenuIcon;
+export default memo(MenuIcon);

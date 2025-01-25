@@ -15,6 +15,8 @@ import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import ChatIcon from 'src/assets/icons/ChatIcon';
+import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import  EmailIcon  from 'src/assets/icons/EmailIcon';
 
 
 // ----------------------------------------------------------------------
@@ -91,7 +93,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
 
         <Stack spacing={2}>
           <StyledButton>
-            <Iconify icon="carbon:email" width={24} />
+          <EmailIcon width={24} />
             <Typography variant="subtitle2">Email</Typography>
           </StyledButton>
 
@@ -101,11 +103,11 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
           </StyledButton>
 
           <StyledButton>
-            <Iconify icon="carbon:mobile" width={24} />
+            <PhoneIcon width={24} />
             <Typography variant="subtitle2">
               {`Call `}
               <Box component="span" sx={{ color: 'primary.main' }}>
-                552-917-1454
+                0623228392
               </Box>
             </Typography>
           </StyledButton>

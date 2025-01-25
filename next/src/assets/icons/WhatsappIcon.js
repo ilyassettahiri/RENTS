@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const WhatsappIcon = ({ width = 24, height = 24, color = '#000000', ...props }) => (
@@ -21,4 +24,4 @@ WhatsappIcon.propTypes = {
   color: PropTypes.string,
 };
 
-export default WhatsappIcon;
+export default memo(WhatsappIcon);

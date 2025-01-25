@@ -1,3 +1,6 @@
+import { memo } from 'react';
+
+
 import PropTypes from 'prop-types';
 
 const LocationIcon = ({ width = 24, height = 24, color = 'black', sx= {}, ...props }) => (
@@ -35,4 +38,4 @@ LocationIcon.propTypes = {
     }),
 };
 
-export default LocationIcon;
+export default memo(LocationIcon);
