@@ -204,7 +204,7 @@ const CreateTeam = () => {
   };
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox mt={5} mb={9}>
         <Grid container justifyContent="center">
@@ -397,7 +397,7 @@ const CreateTeam = () => {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 };
 

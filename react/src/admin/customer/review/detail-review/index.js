@@ -111,7 +111,7 @@ function DetailReview() {
 
 
   return (
-    <DashboardLayout>
+    <>
      
       
       <SoftBox my={3}>
@@ -233,7 +233,7 @@ function DetailReview() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

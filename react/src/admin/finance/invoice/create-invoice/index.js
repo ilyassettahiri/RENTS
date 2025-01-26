@@ -313,7 +313,7 @@ const CreateInvoice = () => {
   };
 
   return (
-    <DashboardLayout>
+    <>
       
       <MDBox mt={5} mb={9}>
         <Grid container justifyContent="center">
@@ -579,7 +579,7 @@ const CreateInvoice = () => {
         </Grid>
       </MDBox>
       <Footer />
-    </DashboardLayout>
+    </>
   );
 };
 

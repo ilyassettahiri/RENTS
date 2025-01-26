@@ -199,7 +199,7 @@ const DetailTeam = () => {
   };
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox mt={3} mb={9}>
 
@@ -389,7 +389,7 @@ const DetailTeam = () => {
 
       </SoftBox>
      
-    </DashboardLayout>
+    </>
   );
 };
 

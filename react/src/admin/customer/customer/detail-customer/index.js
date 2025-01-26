@@ -130,7 +130,7 @@ function DetailCustomer() {
 
 
   return (
-    <DashboardLayout>
+    <>
      
       
       <SoftBox my={3}>
@@ -326,7 +326,7 @@ function DetailCustomer() {
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
 
       
-    </DashboardLayout>
+    </>
   );
 }
 

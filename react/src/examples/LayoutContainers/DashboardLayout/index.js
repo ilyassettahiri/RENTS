@@ -8,6 +8,7 @@ import routes from "routes";
 import PropTypes from "prop-types";
 import AuthService from "services/auth-service";
 import { getPermissions } from "config/Permissions";
+import { Outlet } from 'react-router-dom';
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -23,7 +24,7 @@ import { useSoftUIController, AuthContext } from "context";
 function DashboardLayout({ children }) {
   const [controller] = useSoftUIController();
   const { miniSidenav } = controller;
-  
+
   const [userDetails, setUserDetails] = useState({ name: "",email:"", image: "", emailVerified: true , userId: null, });
 
 
@@ -178,7 +179,7 @@ function DashboardLayout({ children }) {
 
 
       
-                        {children}
+                          <Outlet />
                         <Footer />
 
 

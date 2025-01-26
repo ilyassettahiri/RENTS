@@ -19,7 +19,7 @@ function Basic() {
   const { t } = useTranslation();
 
   return (
-    <PageLayout background="light">
+    <>
       
       <Grid container spacing={3} justifyContent="center" sx={{ minHeight: "75vh" }}>
         <Grid item xs={10} md={6} lg={4}>
@@ -49,7 +49,7 @@ function Basic() {
           </SoftBox>
         </Grid>
       </Grid>
-    </PageLayout>
+    </>
   );
 }
 

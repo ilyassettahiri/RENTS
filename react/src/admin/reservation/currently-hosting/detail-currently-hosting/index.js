@@ -123,7 +123,7 @@ function DetailCurrentlyHosting() {
 
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
         
 
@@ -289,7 +289,7 @@ function DetailCurrentlyHosting() {
       </SoftBox>
 
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
-    </DashboardLayout>
+    </>
   );
 }
 

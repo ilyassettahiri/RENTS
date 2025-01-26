@@ -3233,7 +3233,7 @@ function EditListing() {
 
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3} mb={10} c>
 
 
@@ -3588,7 +3588,7 @@ function EditListing() {
 
 
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

@@ -731,7 +731,7 @@ function DetailStore() {
 
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={1} mb={8} component="form" method="POST" onSubmit={submitHandler}>
 
 
@@ -1053,7 +1053,7 @@ function DetailStore() {
 
 
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

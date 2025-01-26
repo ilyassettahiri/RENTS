@@ -61,10 +61,10 @@ function Plan() {
 
 
   return (
-    <DashboardLayout>
+    <>
       
       
-    </DashboardLayout>
+    </>
   );
 }
 

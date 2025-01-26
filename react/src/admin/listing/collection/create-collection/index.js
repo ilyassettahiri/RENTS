@@ -229,7 +229,7 @@ const CreateCollection = () => {
   };
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={5} mb={9}>
 
 
@@ -393,7 +393,7 @@ const CreateCollection = () => {
           </Grid>
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 };
 

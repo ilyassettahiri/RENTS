@@ -104,7 +104,7 @@ function DetailUpcoming() {
  
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
         
 
@@ -267,7 +267,7 @@ function DetailUpcoming() {
       </SoftBox>
 
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
-    </DashboardLayout>
+    </>
   );
 }
 

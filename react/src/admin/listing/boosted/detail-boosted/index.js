@@ -108,7 +108,7 @@ function DetailBoosted() {
 
 
   return (
-    <DashboardLayout>
+    <>
      
       
       <SoftBox mb={3}>
@@ -184,7 +184,7 @@ function DetailBoosted() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

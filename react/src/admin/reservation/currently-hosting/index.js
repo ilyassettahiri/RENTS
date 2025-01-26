@@ -418,7 +418,7 @@ function ListCurrentlyHosting() {
 
 
   return (
-    <DashboardLayout>
+    <>
       {notification.value && (
         <SoftAlert color="info" my="20px">
           <SoftTypography variant="body2" color="white">
@@ -473,7 +473,7 @@ function ListCurrentlyHosting() {
 
           
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

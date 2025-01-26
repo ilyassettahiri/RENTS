@@ -73,7 +73,7 @@ function Analytics() {
 
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox my={3}>
         
@@ -146,7 +146,7 @@ function Analytics() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

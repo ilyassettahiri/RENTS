@@ -87,7 +87,7 @@ const CreateCustomer = () => {
   };
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox mt={5} mb={9}>
         <Grid container justifyContent="center">
@@ -166,7 +166,7 @@ const CreateCustomer = () => {
         </Grid>
       </SoftBox>
      
-    </DashboardLayout>
+    </>
   );
 };
 

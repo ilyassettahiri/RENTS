@@ -127,7 +127,7 @@ function DetailCheckingOut() {
  
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
         
 
@@ -291,7 +291,7 @@ function DetailCheckingOut() {
       </SoftBox>
 
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
-    </DashboardLayout>
+    </>
   );
 }
 

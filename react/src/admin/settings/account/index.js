@@ -82,7 +82,7 @@ function Account() {
 
   
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={4}>
         <Grid container spacing={3}>
           <Grid item xs={12} lg={3}>
@@ -113,7 +113,7 @@ function Account() {
           </Grid>
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

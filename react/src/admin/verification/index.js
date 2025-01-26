@@ -72,7 +72,7 @@ function Verification() {
  
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={1} mb={8} >
 
    
@@ -97,7 +97,7 @@ function Verification() {
 
 
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

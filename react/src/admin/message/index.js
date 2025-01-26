@@ -17,11 +17,11 @@ function Message() {
   const { t } = useTranslation();
 
   return (
-    <DashboardLayout>
+    <>
       
       
       
-    </DashboardLayout>
+    </>
   );
 }
 

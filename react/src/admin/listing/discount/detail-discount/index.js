@@ -570,7 +570,7 @@ const DetailDiscount = () => {
 
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox my={3}>
 
@@ -929,7 +929,7 @@ const DetailDiscount = () => {
 
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 };
 

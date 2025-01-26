@@ -2280,7 +2280,7 @@ function CreateListing() {
   };
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={1} mb={10} component="form" method="POST" onSubmit={submitHandler}>
         <Grid container justifyContent="center">
           <Grid item xs={12} lg={20}>
@@ -2531,7 +2531,7 @@ function CreateListing() {
           </SoftBox>
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

@@ -256,11 +256,7 @@ function Loginseller() {
 
 
   return (
-    <CoverLayout
-      title="Welcome!"
-      description="Use these awesome forms to login or create new account in your project for free."
-      image={curved6}
-    >
+    <>
       <Card sx={{ boxShadow: 3 }}>
 
 
@@ -559,7 +555,7 @@ function Loginseller() {
 
 
       </Card>
-    </CoverLayout>
+    </>
   );
 }
 

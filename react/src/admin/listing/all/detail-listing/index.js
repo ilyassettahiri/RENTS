@@ -98,7 +98,7 @@ function DetailListing() {
 
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
 
           
@@ -153,7 +153,7 @@ function DetailListing() {
           </Grid>
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

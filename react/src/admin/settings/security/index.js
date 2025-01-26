@@ -65,7 +65,7 @@ function Security() {
 
 
   return (
-    <DashboardLayout stickyNavbar>
+    <>
       <SoftBox mt={5}>
         
 
@@ -96,7 +96,7 @@ function Security() {
         </SoftBox>
 
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

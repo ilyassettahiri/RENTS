@@ -8,6 +8,7 @@ import Grid from "@mui/material/Grid";
 
 // @mui material components
 import Container from "@mui/material/Container";
+import { Outlet } from 'react-router-dom';
 
 // prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
@@ -87,7 +88,7 @@ function PageLayout({width=6, children }) {
           <Grid item xs={11} sm={10} md={8} lg={8} xl={width} sx={{ m: 3, mx: "auto" }}>
             
               
-              {children}
+            <Outlet /> 
             
           </Grid>
 

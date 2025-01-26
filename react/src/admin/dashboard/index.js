@@ -143,7 +143,7 @@ function Dashboard() {
 
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox py={3}>
         <Grid container>
@@ -260,7 +260,7 @@ function Dashboard() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

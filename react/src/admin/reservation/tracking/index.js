@@ -31,7 +31,7 @@ function Tracking() {
   const { t } = useTranslation();
 
   return (
-    <DashboardLayout>
+    <>
       
 
       <SoftBox my={3}>
@@ -90,7 +90,7 @@ function Tracking() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

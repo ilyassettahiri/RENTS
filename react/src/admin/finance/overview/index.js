@@ -160,7 +160,7 @@ function Overview() {
   );
 
   return (
-    <DashboardLayout>
+    <>
       
       <SoftBox py={3}>
         <SoftBox mb={3}>
@@ -279,7 +279,7 @@ function Overview() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 

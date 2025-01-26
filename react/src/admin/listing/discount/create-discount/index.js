@@ -417,7 +417,7 @@ const CreateDiscount = () => {
   
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox mt={5} mb={10} component="form" method="POST" onSubmit={submitHandler}>
         <Grid container justifyContent="center">
           <Grid item xs={12} lg={12}>
@@ -656,7 +656,7 @@ const CreateDiscount = () => {
           </Grid>
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 };
 

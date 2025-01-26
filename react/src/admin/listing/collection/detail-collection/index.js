@@ -408,7 +408,7 @@ const DetailCollection = () => {
 
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
 
 
@@ -623,7 +623,7 @@ const DetailCollection = () => {
 
         </Grid>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 };
 

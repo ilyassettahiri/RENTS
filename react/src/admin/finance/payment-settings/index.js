@@ -64,7 +64,7 @@ function Paymentsettings() {
 
 
   return (
-    <DashboardLayout stickyNavbar>
+    <>
       <SoftBox mt={4}>
         <SoftBox mb={3}>
           <Grid container spacing={3}>
@@ -95,7 +95,7 @@ function Paymentsettings() {
           </Grid>
         </SoftBox>
       </SoftBox>
-    </DashboardLayout>
+    </>
   );
 }
 

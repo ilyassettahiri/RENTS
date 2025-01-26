@@ -24,9 +24,11 @@ import rtlPlugin from "stylis-plugin-rtl";
 import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 
-// Soft UI Dashboard PRO React routes
-import routes from "routes";
+import listroutes from "routes";
 
+import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
+
+import PageLayout from "examples/LayoutContainers/PageLayout";
 
 
 import { AuthContext } from "context";
@@ -97,79 +99,86 @@ export default function App({ ability }) {
 
 
 
- 
 
-    const getRoutes = (allRoutes) =>
-      allRoutes.map((route) => {
-      if (route.collapse) {
-        return getRoutes(route.collapse);
-      }
+  const getRoutes = (allRoutes) =>
+    allRoutes.map((route) => {
+    if (route.collapse) {
+      return getRoutes(route.collapse);
+    }
 
-      if (route.route) {
-        return (
-          <Route
-            exact
-            path={route.route}
-            element={
-              <ProtectedRoute isAuthenticated={authContext.isAuthenticated}>
-                {route.component}
-              </ProtectedRoute>
-            }
-            key={route.key}
-          />
-        );
-      }
+    if (route.route) {
+      return (
+        <Route
+          exact
+          path={route.route}
+          element={
+            <ProtectedRoute isAuthenticated={authContext.isAuthenticated}>
+              {route.component}
+            </ProtectedRoute>
+          }
+          key={route.key}
+        />
+      );
+    }
 
-      return null;
-    });
-
-
- 
+    return null;
+  });
 
 
+
+
+
+  const renderAppRoutes = () => (
+    <Routes>
+      {/* Authentication Routes */}
+      <Route path="/auth" element={<PageLayout width={4} />}>
+        <Route index element={<Navigate to="login" />} />
+        <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="*" element={<Navigate to="login" />} />
+      </Route>
+
+      {/* Protected Dashboard Routes */}
+      <Route 
+        path="/" 
+        element={
+          <ProtectedRoute isAuthenticated={authContext.isAuthenticated}>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      >
+        {getRoutes(listroutes)}
+        {/* Fallback - if someone goes to / without a sub-route, redirect to /dashboard */}
+        <Route index element={<Navigate to="/dashboard" />} />
+        <Route path="*" element={<Navigate to="/dashboard" />} />
+      </Route>
+
+      {/* Catch-All Route */}
+      <Route path="*" element={<Navigate to="/dashboard" />} />
+    </Routes>
+  );
 
 
   
-
-  return (
-        <QueryClientProvider client={queryClient}> 
-
-        
-            {textDirection === "rtl" ? (
-              <CacheProvider value={rtlCache}>
-                <ThemeProvider theme={themeRTL}>
-                  <CssBaseline />
-                  
-                  
-                  
-                    <Routes>
-                          <Route path="/auth/login" element={<Login />} />
-                          {getRoutes(routes)}
-                          <Route path="*" element={<Navigate to="/dashboard" />} />
-                    </Routes>
-                </ThemeProvider>
-              </CacheProvider>
-            ) : (
-              <ThemeProvider theme={theme}>
-                <CssBaseline />
-                
-
-                  
-                
-                  <Routes>
-                        <Route path="/auth/login" element={<Login />} />
-                        <Route path="/auth/register" element={<Register />} />
-                        <Route path="/auth/forgot-password" element={<ForgotPassword />} />
-                        <Route path="/auth/reset-password" element={<ResetPassword />} />
-                        {getRoutes(routes)}
-                      
-                        <Route path="*" element={<Navigate to="/dashboard" />} />
-                  </Routes>
-              </ThemeProvider>
-            )}
-
-        </QueryClientProvider>
-
-      );
+    // Render either LTR or RTL
+    return (
+      <QueryClientProvider client={queryClient}>
+        {textDirection === "rtl" && rtlCache ? (
+          <CacheProvider value={rtlCache}>
+            <ThemeProvider theme={themeRTL}>
+              <CssBaseline />
+              {renderAppRoutes()}
+            </ThemeProvider>
+          </CacheProvider>
+        ) : (
+          <ThemeProvider theme={theme}>
+            <CssBaseline />
+            {renderAppRoutes()}
+          </ThemeProvider>
+        )}
+      </QueryClientProvider>
+    );
 
 }

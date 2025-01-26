@@ -54,11 +54,11 @@ function CreateReservation() {
   );
 
   return (
-    <DashboardLayout>
+    <>
       
     
       
-    </DashboardLayout>
+    </>
   );
 }
 

@@ -167,10 +167,7 @@ function Login() {
 
 
   return (
-    <PageLayout
-      
-      width={4}
-    >
+    <>
 
 
         <Card sx={{ boxShadow: 3 }}>
@@ -316,7 +313,7 @@ function Login() {
 
       
 
-    </PageLayout>
+    </>
   );
 }
 

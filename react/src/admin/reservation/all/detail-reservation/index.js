@@ -137,7 +137,7 @@ function DetailReservation() {
   };
 
   return (
-    <DashboardLayout>
+    <>
       <SoftBox my={3}>
 
 
@@ -242,7 +242,7 @@ function DetailReservation() {
       </SoftBox>
 
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
-    </DashboardLayout>
+    </>
   );
 }
 

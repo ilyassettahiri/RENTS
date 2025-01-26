@@ -102,7 +102,7 @@ function EditBoosted() {
   );
 
   return (
-    <DashboardLayout>
+    <>
      
       
       <SoftBox mb={3}>
@@ -178,7 +178,7 @@ function EditBoosted() {
         </Grid>
       </SoftBox>
       
-    </DashboardLayout>
+    </>
   );
 }
 
