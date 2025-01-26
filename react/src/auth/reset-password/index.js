@@ -17,7 +17,7 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 
 // Authentication layout components
-import CoverLayout from "auth/components/CoverLayout";
+import CoverLayout from "examples/LayoutContainers/PageLayout";
 import Socials from "auth/components/Socials";
 
 // Images

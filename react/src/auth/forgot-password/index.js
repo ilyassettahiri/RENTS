@@ -11,27 +11,16 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 
 // Soft UI Dashboard PRO React example components
-import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import PageLayout from "examples/LayoutContainers/PageLayout";
 
-// Authentication layout components
 
-// Soft UI Dashboard PRO React page layout routes
-import pageRoutes from "page.routes";
 
 function Basic() {
   const { t } = useTranslation();
 
   return (
     <PageLayout background="light">
-      <DefaultNavbar
-        routes={pageRoutes}
-        action={{
-          type: "external",
-          route: "https://creative-tim.com/product/soft-ui-dashboard-pro-react",
-          label: "buy now",
-        }}
-      />
+      
       <Grid container spacing={3} justifyContent="center" sx={{ minHeight: "75vh" }}>
         <Grid item xs={10} md={6} lg={4}>
           <SoftBox mt={32} mb={3} px={{ xs: 0, lg: 2 }}>

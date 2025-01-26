@@ -2,7 +2,6 @@
 
 // react-router-dom components
 import { useContext, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 
 // @mui material components
 import Card from "@mui/material/Card";
@@ -21,13 +20,11 @@ import SoftButton from "components/SoftButton";
 import CrudService from "services/cruds-service";
 
 // Authentication layout components
-import CoverLayout from "auth/components/CoverLayout";
-import Socials from "auth/components/Socials";
-import Separator from "auth/components/Separator";
+import CoverLayout from "examples/LayoutContainers/PageLayout";
+
 
 import { AuthContext } from "context";
-import AuthService from "services/auth-service";
-import { InputLabel } from "@mui/material";
+
 
 // Images
 

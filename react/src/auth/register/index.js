@@ -19,13 +19,12 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 
 // Authentication layout components
-import CoverLayout from "auth/components/CoverLayout";
+import CoverLayout from "examples/LayoutContainers/PageLayout";
 import Socials from "auth/components/Socials";
 import Separator from "auth/components/Separator";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
-import { InputLabel } from "@mui/material";
 
 // Images
 

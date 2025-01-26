@@ -23,8 +23,8 @@ import { AuthContext } from "context";
 
 
 
-// Authentication layout components
-import CoverLayout from "auth/components/CoverLayout";
+import PageLayout from "examples/LayoutContainers/PageLayout";
+
 import Socials from "auth/components/Socials";
 import Separator from "auth/components/Separator";
 
@@ -167,8 +167,8 @@ function Login() {
 
 
   return (
-    <CoverLayout
-      image={curved9}
+    <PageLayout
+      
       width={4}
     >
 
@@ -316,7 +316,7 @@ function Login() {
 
       
 
-    </CoverLayout>
+    </PageLayout>
   );
 }
 

@@ -15,10 +15,8 @@ import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import CrudService from "services/cruds-service";
 
-import SoftBox from "components/SoftBox";
 import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 
-import Icon from "@mui/material/Icon";
 
 // Soft UI Dashboard PRO React example components
 import Sidenav from "examples/Sidenav";
@@ -37,7 +35,7 @@ import routes from "routes";
 
 
 // Soft UI Dashboard PRO React contexts
-import { useSoftUIController,setMiniSidenav, AuthContext } from "context";
+import { useSoftUIController, AuthContext } from "context";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; // Import QueryClient and QueryClientProvider
 
 
@@ -70,7 +68,7 @@ export {
 
 export default function App({ ability }) {
   const [controller, dispatch] = useSoftUIController();
-  const { miniSidenav, direction, layout } = controller;
+  const { layout } = controller;
   
   const [rtlCache, setRtlCache] = useState(false);
   const { pathname } = useLocation();
@@ -269,40 +267,35 @@ export default function App({ ability }) {
                     <>
 
                       <DashboardNavbar userDetails={userDetails}/>
+                        {!isLoadingListings && !isLoadingReservations ? (
+                          <Sidenav
+                            color="info"
+                            brand={brand}
+                            brandName="Rents.ma"
+                            routes={routes}
+                            hasStore={hasStore}  
 
-                      <Sidenav
-                        color="info"
-                        brand={brand}
-                        brandName="Rents.ma"
-                        routes={routes}
-                        hasStore={hasStore}  
-
-                          // Listing counts
-                        listingAll={listingAll}
-                        listingCompleted={listingCompleted}
-                        listingDraft={listingDraft}
-                        listingBoosted={listingBoosted}
-                        // Reservation counts
-                        reservationUpcoming={reservationUpcoming}
-                        reservationCheckout={reservationCheckout}
-                        reservationCurrently={reservationCurrently}
-                        reservationAll={reservationAll}
-                      
-                      />
-                      
-                      
+                              // Listing counts
+                            listingAll={listingAll}
+                            listingCompleted={listingCompleted}
+                            listingDraft={listingDraft}
+                            listingBoosted={listingBoosted}
+                            // Reservation counts
+                            reservationUpcoming={reservationUpcoming}
+                            reservationCheckout={reservationCheckout}
+                            reservationCurrently={reservationCurrently}
+                            reservationAll={reservationAll}
+                          
+                          />
+                          
+                        ) : (
+                          <></>
+                        )}
                       
                     </>
                   )}
 
-                  {layout === "page" && (
-                    <>
-                      
-                      
-                      
-                      
-                    </>
-                  )}
+                  
                   
                   <Routes>
                           <Route path="/auth/login" element={<Login />} />
