@@ -4,13 +4,12 @@ import { useEffect, useState, useContext } from "react";
 import { useTranslation } from 'react-i18next';  // Import useTranslation for language change
 
 // react-router components
-import { useLocation, Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
 import SoftButton from "components/SoftButton";
 import Alert from "@mui/material/Alert";
-import Button from '@mui/material/Button';
 // @mui core components
 import Badge from "@mui/material/Badge";
 
@@ -19,7 +18,6 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
 import Icon from "@mui/material/Icon";
-import SoftAvatar from "components/SoftAvatar";
 import Nav from 'examples/Navbars/DashboardNavbar/nav';
 
 import { initializeEcho } from 'utils/echo';
@@ -29,11 +27,7 @@ import  Image  from 'components/image';
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
 
-import SoftTypography from "components/SoftTypography";
-import SoftInput from "components/SoftInput";
 
-// Soft UI Dashboard PRO React example components
-import Breadcrumbs from "examples/Breadcrumbs";
 import NotificationItem from "examples/Items/NotificationItem";
 
 import DefaultItem from "examples/Items/DefaultItem";
@@ -53,11 +47,10 @@ export {
 
 // Custom styles for DashboardNavbar
 import {
-  navbar,
+ 
   navbarContainer,
   navbarRow,
   navbarIconButton,
-  navbarDesktopMenu,
   navbarMobileMenu,
 } from "examples/Navbars/DashboardNavbar/styles";
 
@@ -66,7 +59,7 @@ import {
   setMiniSidenav,
   AuthContext,
   useSoftUIController,
-  setTransparentNavbar,
+  
 
 } from "context";
 
@@ -75,13 +68,13 @@ import {
  
  
 
-function DashboardNavbar({ absolute, light, isMini, userDetails }) {
+function DashboardNavbar({  userDetails }) {
   
   const authContext = useContext(AuthContext);
   const { t, i18n } = useTranslation(); 
-  const [navbarType, setNavbarType] = useState();
+ 
   const [controller, dispatch] = useSoftUIController();
-  const { miniSidenav, transparentNavbar, fixedNavbar,   } = controller;
+  const { miniSidenav, } = controller;
   const [openMenu, setOpenMenu] = useState(false);
 
   const [navOpen, setNavOpen] = useState(false); 
@@ -91,7 +84,6 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
 
   const navigate = useNavigate();
 
-  const route = useLocation().pathname.split("/").slice(1);
 
   // Access text direction context
   const { state: textDirectionState, dispatch: textDirectionDispatch } = useTextDirection();
@@ -151,55 +143,9 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
 
 
 
-  useEffect(() => {
-    if (fixedNavbar) {
-      setNavbarType("sticky");
-    } else {
-      setNavbarType("static");
-    }
-
-    function handleTransparentNavbar() {
-
-      setTransparentNavbar(dispatch, (fixedNavbar && window.scrollY === 0) || !fixedNavbar);
-    }
-
-    window.addEventListener("scroll", handleTransparentNavbar);
-    handleTransparentNavbar();
-
-    return () => window.removeEventListener("scroll", handleTransparentNavbar);
-  }, [dispatch, fixedNavbar]);
+  
 
 
-
-
-
-
-  useEffect(() => {
-    // settings the navbar type
-    if (fixedNavbar) {
-      setNavbarType("sticky");
-    } else {
-      setNavbarType("static");
-    }
-
-    // A function that sets the transparent state of the navbar.
-    function handleTransparentNavbar() {
-
-      setTransparentNavbar(dispatch, (fixedNavbar && window.scrollY === 0) || !fixedNavbar);
-    }
-
-    /** 
-     The event listener that's calling the handleTransparentNavbar function when 
-     scrolling the window.
-    */
-    window.addEventListener("scroll", handleTransparentNavbar);
-
-    // Call the handleTransparentNavbar function to set the state with the initial value.
-    handleTransparentNavbar();
-
-    // Remove event listener on cleanup
-    return () => window.removeEventListener("scroll", handleTransparentNavbar);
-  }, [dispatch, fixedNavbar]);
 
 
   const clickAddHandler = () => {
@@ -322,21 +268,21 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
           )}
 
           <AppBar
-            position={absolute ? "absolute" : navbarType}
+            position="static"
             color="inherit"
-            sx={(theme) => navbar(theme, { transparentNavbar, absolute, light })}
+            sx={{ my:3 }}
           >
             <Toolbar sx={(theme) => navbarContainer(theme)}>
 
 
                 <SoftBox/>
                 
-              {isMini ? null : (
-                <SoftBox sx={(theme) => navbarRow(theme, { isMini })} >
+              
+                <SoftBox sx={(theme) => navbarRow(theme,  'false' )} >
                   <SoftBox pr={1}/>
                     
                   
-                  <SoftBox color={light ? "white" : "inherit"} display="flex" gap={1} >
+                  <SoftBox display="flex" gap={1} >
                     
                       
                       {shouldShowButton && (
@@ -361,7 +307,7 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
                       sx={navbarMobileMenu}
                       onClick={handleMiniSidenav}
                     >
-                      <Icon className={light ? "text-white" : "text-dark"}>
+                      <Icon >
                         {miniSidenav ? "menu_open" : "menu"}
                       </Icon>
                     </IconButton>
@@ -377,7 +323,7 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
                       variant="contained"
                       onClick={handleOpenLanguage}
                     >
-                      <Icon className={light ? "text-white" : "text-dark"}>language</Icon>
+                      <Icon >language</Icon>
                     </IconButton>
 
 
@@ -406,7 +352,7 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
                           variant="contained"
                           onClick={handleOpenMenu}
                         >
-                          <Icon className={light ? "text-white" : "text-dark"}>notifications</Icon>
+                          <Icon >notifications</Icon>
                         </IconButton>
 
 
@@ -439,7 +385,7 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
                     {renderMenu()}
                   </SoftBox>
                 </SoftBox>
-              )}
+              
             </Toolbar>
 
             
@@ -451,18 +397,12 @@ function DashboardNavbar({ absolute, light, isMini, userDetails }) {
   );
 }
 
-// settings default values for the props of DashboardNavbar
-DashboardNavbar.defaultProps = {
-  absolute: false,
-  light: false,
-  isMini: false,
-};
+
 
 // Typechecking props for the DashboardNavbar
 DashboardNavbar.propTypes = {
-  absolute: PropTypes.bool,
-  light: PropTypes.bool,
-  isMini: PropTypes.bool,
+  
+  
   userDetails: PropTypes.shape({
     name: PropTypes.string,
     email: PropTypes.string,

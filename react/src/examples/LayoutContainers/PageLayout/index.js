@@ -1,8 +1,6 @@
 
-import { useEffect } from "react";
 
 // react-router-dom components
-import { useLocation } from "react-router-dom";
 import {  NavLink } from "react-router-dom";
 
 
@@ -17,8 +15,6 @@ import PropTypes from "prop-types";
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
 
-// Soft UI Dashboard PRO React context
-import { useSoftUIController, setLayout } from "context";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
@@ -32,12 +28,9 @@ export {
 
 
 function PageLayout({width=6, children }) {
-  const [, dispatch] = useSoftUIController();
-  const { pathname } = useLocation();
 
-  useEffect(() => {
-    setLayout(dispatch, "page");
-  }, [pathname]);
+
+  
 
   return (
     <SoftBox

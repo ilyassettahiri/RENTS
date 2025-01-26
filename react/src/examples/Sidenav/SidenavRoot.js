@@ -6,7 +6,7 @@ import { styled } from "@mui/material/styles";
 
 export default styled(Drawer)(({ theme, ownerState }) => {
   const { palette, boxShadows, transitions, breakpoints, functions } = theme;
-  const { transparentSidenav, miniSidenav } = ownerState;
+  const { miniSidenav } = ownerState;
 
   const sidebarWidth = 280;
   const { white, transparent } = palette;
@@ -22,9 +22,9 @@ export default styled(Drawer)(({ theme, ownerState }) => {
     }),
 
     [breakpoints.up("xl")]: {
-      backgroundColor: transparentSidenav ? transparent.main : white.main,
-      boxShadow: transparentSidenav ? "none" : xxl,
-      marginBottom: transparentSidenav ? 0 : "inherit",
+      backgroundColor:  white.main,
+      boxShadow: "none" ,
+      marginBottom: 0 ,
       left: "0",
       width: sidebarWidth,
       transform: "translateX(0)",
@@ -44,9 +44,9 @@ export default styled(Drawer)(({ theme, ownerState }) => {
     }),
 
     [breakpoints.up("xl")]: {
-      backgroundColor: transparentSidenav ? transparent.main : white.main,
-      boxShadow: transparentSidenav ? "none" : xxl,
-      marginBottom: transparentSidenav ? 0 : "inherit",
+      backgroundColor: white.main,
+      boxShadow: "none" ,
+      marginBottom: 0 ,
       left: "0",
       width: pxToRem(96),
       overflowX: "hidden",

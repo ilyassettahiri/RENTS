@@ -157,7 +157,7 @@ function Dashboard() {
                   position="absolute"
                   top="0%"
                   right={0}
-                  mt={{ xs: -12, lg: 1 }}
+                  mt={{ xs: 10, lg: 10 }}
                   mr={{ xs: 0, lg: 0 }}
                   canvasStyle={{  }}
                 />

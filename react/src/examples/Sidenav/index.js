@@ -12,7 +12,6 @@ import PropTypes from "prop-types";
 import List from "@mui/material/List";
 import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
-import Icon from "@mui/material/Icon";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -26,12 +25,19 @@ import SidenavItem from "examples/Sidenav/SidenavItem";
 
 // Custom styles for the Sidenav
 import SidenavRoot from "examples/Sidenav/SidenavRoot";
-import sidenavLogoLabel from "examples/Sidenav/styles/sidenav";
 
 // Soft UI Dashboard PRO React context
 import { useSoftUIController,setMiniSidenav } from "context";
+const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
-function Sidenav({ color, brand, brandName, routes, hasStore,
+const brand = `${imagePath}/logo-ct.png`;
+
+export {
+  brand,
+  
+};
+
+function Sidenav({  routes, hasStore,
   
   listingAll, 
   listingCompleted, 
@@ -50,7 +56,7 @@ function Sidenav({ color, brand, brandName, routes, hasStore,
   const [openCollapse, setOpenCollapse] = useState(false);
   const [openNestedCollapse, setOpenNestedCollapse] = useState(false);
   const [controller, dispatch] = useSoftUIController();
-  const { miniSidenav, transparentSidenav } = controller;
+  const { miniSidenav} = controller;
   const location = useLocation();
   const { pathname } = location;
   const collapseName = pathname.split("/").slice(1)[0];
@@ -272,14 +278,14 @@ function Sidenav({ color, brand, brandName, routes, hasStore,
 
   
   return (
-    <SidenavRoot {...rest} variant="permanent" ownerState={{ transparentSidenav, miniSidenav }}>
-      <SoftBox pt={3} pb={1} px={4} textAlign="center" >
+    <SidenavRoot {...rest} variant="permanent" ownerState={{  miniSidenav }}>
+      
         
-        <SoftBox component={NavLink} to="https://rents.ma/" display="flex" alignItems="center">
-          {brand && <SoftBox component="img" src={brand} alt="Rents.ma" width="5rem" />}
+        <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="https://rents.ma/" display="flex" alignItems="center">
+          <SoftBox component="img" src={brand} alt="Rents.ma" width="5rem" />
           
         </SoftBox>
-      </SoftBox>
+      
       <Divider />
       <List>{renderRoutes}</List>
 
@@ -288,17 +294,12 @@ function Sidenav({ color, brand, brandName, routes, hasStore,
   );
 }
 
-// settings default values for the props of Sidenav
-Sidenav.defaultProps = {
-  color: "info",
-  brand: "",
-};
+
 
 // Typechecking props for the Sidenav
 Sidenav.propTypes = {
-  color: PropTypes.oneOf(["primary", "secondary", "info", "success", "warning", "error", "dark"]),
-  brand: PropTypes.string,
-  brandName: PropTypes.string.isRequired,
+ 
+  
   routes: PropTypes.arrayOf(PropTypes.object).isRequired,
   hasStore: PropTypes.bool.isRequired, 
 

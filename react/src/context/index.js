@@ -116,16 +116,12 @@ function reducer(state, action) {
     case "MINI_SIDENAV": {
       return { ...state, miniSidenav: action.value };
     }
-    case "TRANSPARENT_NAVBAR": {
-      return { ...state, transparentNavbar: action.value };
-    }
+    
     
     case "DIRECTION": {
       return { ...state, direction: action.value };
     }
-    case "LAYOUT": {
-      return { ...state, layout: action.value };
-    }
+   
     default: {
       throw new Error(`Unhandled action type: ${action.type}`);
     }
@@ -137,11 +133,11 @@ function SoftUIControllerProvider({ children }) {
   const initialState = {
     miniSidenav: false,
     transparentSidenav: true,
-    transparentNavbar: true,
+    
     direction: "ltr",
     
 
-    layout: "pages",
+    
   };
 
   const [controller, dispatch] = useReducer(reducer, initialState);
@@ -170,18 +166,16 @@ SoftUIControllerProvider.propTypes = {
 
 // Context module functions
 const setMiniSidenav = (dispatch, value) => dispatch({ type: "MINI_SIDENAV", value });
-const setTransparentNavbar = (dispatch, value) => dispatch({ type: "TRANSPARENT_NAVBAR", value });
 const setDirection = (dispatch, value) => dispatch({ type: "DIRECTION", value });
 
-const setLayout = (dispatch, value) => dispatch({ type: "LAYOUT", value });
 
 export {
   AuthContextProvider,
   SoftUIControllerProvider,
   useSoftUIController,
   setMiniSidenav,
-  setTransparentNavbar,
+  
 
   setDirection,
-  setLayout,
+  
 };

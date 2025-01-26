@@ -13,13 +13,7 @@ import { setupAxiosInterceptors } from "services/interceptor";
 // @mui material components
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import CrudService from "services/cruds-service";
 
-import DashboardNavbar from "examples/Navbars/DashboardNavbar";
-
-
-// Soft UI Dashboard PRO React example components
-import Sidenav from "examples/Sidenav";
 
 // Soft UI Dashboard PRO React themes
 import theme from "assets/theme";
@@ -34,8 +28,8 @@ import createCache from "@emotion/cache";
 import routes from "routes";
 
 
-// Soft UI Dashboard PRO React contexts
-import { useSoftUIController, AuthContext } from "context";
+
+import { AuthContext } from "context";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; // Import QueryClient and QueryClientProvider
 
 
@@ -43,7 +37,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; // Imp
 import { TextDirectionProvider, useTextDirection, setTextDirection } from "context/useTextDirection";
 
 
-import { getPermissions } from "config/Permissions";
 
 
 import ProtectedRoute from "examples/ProtectedRoute";
@@ -51,24 +44,11 @@ import Login from "auth/login";
 import Register from "auth/register";
 import ForgotPassword from "auth/forgot-password";
 import ResetPassword from "auth/reset-password";
-import AuthService from "services/auth-service";
 
-
-const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
-
-// Define the dynamic paths for each image
-const brand = `${imagePath}/logo-ct.png`;
-
-export {
-  brand,
-  
-};
 
 
 
 export default function App({ ability }) {
-  const [controller, dispatch] = useSoftUIController();
-  const { layout } = controller;
   
   const [rtlCache, setRtlCache] = useState(false);
   const { pathname } = useLocation();
@@ -78,26 +58,6 @@ export default function App({ ability }) {
   
 
   const authContext = useContext(AuthContext);
-  const [userDetails, setUserDetails] = useState({ name: "",email:"", image: "", emailVerified: true , userId: null, });
-
-
-  const [listingAll, setListingAll] = useState(0);
-  const [listingCompleted, setListingCompleted] = useState(0);
-  const [listingDraft, setListingDraft] = useState(0);
-  const [listingBoosted, setListingBoosted] = useState(0);
-
-
-  const [reservationUpcoming, setReservationUpcoming] = useState(0);
-  const [reservationCheckout, setReservationCheckout] = useState(0);
-  const [reservationCurrently, setReservationCurrently] = useState(0);
-  const [reservationAll, setReservationAll] = useState(0);
-
-
-
-
-
-
-  const [hasStore, setHasStore] = useState(undefined); // Initialize hasStore state
 
 
   const navigate = useNavigate();
@@ -137,94 +97,10 @@ export default function App({ ability }) {
 
 
 
-  useEffect(() => {
-    if (!authContext.isAuthenticated) return;
-    (async () => {
-      const id = await authContext.getCurrentUser();
-      const response = await AuthService.getProfile();
-      setUserDetails({
-        name: response.data.attributes.name,
-        email: response.data.attributes.email,
-        emailVerified: response.data.attributes.email_verified_at,
-        userId: response.data.attributes.id,
-
-        image: response.data.attributes.profile_image,
-      });
-
-      // Set hasStore state based on user profile
-      const userHasStore = response.data.attributes.has_store;
-      setHasStore(userHasStore);
-
-      
-
-
-      const rules = await getPermissions(id);
-      ability.update(rules);
-    })();
-  }, [authContext.isAuthenticated]);
-
-
-    const [isLoadingListings, setIsLoadingListings] = useState(true); // Loading state for listings
-    const [isLoadingReservations, setIsLoadingReservations] = useState(true); // Loading state for reservations
-  
-
-  useEffect(() => {
-    const fetchListings = async () => {
-      try {
-        const response = await CrudService.getListings();
-        const listings = response.data;
-  
-        const allistingCount = listings.length;
-        const completedCount = listings.filter((listing) => listing.attributes.status === 'completed').length;
-        const draftCount = listings.filter((listing) => listing.attributes.status === 'inactive').length;
-        const boostedCount = listings.filter((listing) => listing.attributes.status === 'boosted').length;
-  
-        setListingAll(allistingCount);
-        setListingCompleted(completedCount);
-        setListingDraft(draftCount);
-        setListingBoosted(boostedCount);
-      } catch (error) {
-        console.error('Error fetching listings:', error);
-      } finally {
-        setIsLoadingListings(false);
-      }
-    };
-  
-    fetchListings();
-  }, []);
-  
-
-
-  useEffect(() => {
-    const fetchReservations = async () => {
-      try {
-        const response = await CrudService.getReservations();
-        const reservations = response.data;
-  
-        const upcomingCount = reservations.filter((res) => res.attributes.status === 'pending').length;
-        const currentlyCount = reservations.filter((res) => res.attributes.status === 'active').length;
-        const checkoutCount = reservations.filter((res) => res.attributes.status === 'completed').length;
-        const allreservationCount = reservations.length;
-  
-        setReservationUpcoming(upcomingCount);
-        setReservationCurrently(currentlyCount);
-        setReservationCheckout(checkoutCount);
-        setReservationAll(allreservationCount);
-      } catch (error) {
-        console.error('Error fetching reservations:', error);
-      } finally {
-        setIsLoadingReservations(false);
-      }
-    };
-  
-    fetchReservations();
-  }, []);
-
-
  
 
-  const getRoutes = (allRoutes) =>
-    allRoutes.map((route) => {
+    const getRoutes = (allRoutes) =>
+      allRoutes.map((route) => {
       if (route.collapse) {
         return getRoutes(route.collapse);
       }
@@ -263,41 +139,10 @@ export default function App({ ability }) {
               <CacheProvider value={rtlCache}>
                 <ThemeProvider theme={themeRTL}>
                   <CssBaseline />
-                  {layout === "dashboard" && (
-                    <>
-
-                      <DashboardNavbar userDetails={userDetails}/>
-                        {!isLoadingListings && !isLoadingReservations ? (
-                          <Sidenav
-                            color="info"
-                            brand={brand}
-                            brandName="Rents.ma"
-                            routes={routes}
-                            hasStore={hasStore}  
-
-                              // Listing counts
-                            listingAll={listingAll}
-                            listingCompleted={listingCompleted}
-                            listingDraft={listingDraft}
-                            listingBoosted={listingBoosted}
-                            // Reservation counts
-                            reservationUpcoming={reservationUpcoming}
-                            reservationCheckout={reservationCheckout}
-                            reservationCurrently={reservationCurrently}
-                            reservationAll={reservationAll}
-                          
-                          />
-                          
-                        ) : (
-                          <></>
-                        )}
-                      
-                    </>
-                  )}
-
                   
                   
-                  <Routes>
+                  
+                    <Routes>
                           <Route path="/auth/login" element={<Login />} />
                           {getRoutes(routes)}
                           <Route path="*" element={<Navigate to="/dashboard" />} />
@@ -307,41 +152,11 @@ export default function App({ ability }) {
             ) : (
               <ThemeProvider theme={theme}>
                 <CssBaseline />
-                {layout === "dashboard" && (
-                  <>
-
-                    <DashboardNavbar userDetails={userDetails}/>
-
-                   
-                    {!isLoadingListings && !isLoadingReservations ? (
-                    <Sidenav
-                      color="info"
-                      brand={brand}
-                      brandName="Rents.ma"
-                      routes={routes}
-                      hasStore={hasStore}
-                      // Listing counts
-                      listingAll={listingAll}
-                      listingCompleted={listingCompleted}
-                      listingDraft={listingDraft}
-                      listingBoosted={listingBoosted}
-                      // Reservation counts
-                      reservationUpcoming={reservationUpcoming}
-                      reservationCheckout={reservationCheckout}
-                      reservationCurrently={reservationCurrently}
-                      reservationAll={reservationAll}
-                    />
-                  ) : (
-                    <></>
-                  )}
-                    
-                    
-                  </>
-                )}
+                
 
                   
                 
-                <Routes>
+                  <Routes>
                         <Route path="/auth/login" element={<Login />} />
                         <Route path="/auth/register" element={<Register />} />
                         <Route path="/auth/forgot-password" element={<ForgotPassword />} />
