@@ -1,11 +1,14 @@
 
 
 import React from "react";
-import ReactDOM from "react-dom/client";
-import { createRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client"; 
 
 import { BrowserRouter } from "react-router-dom";
 import { createMongoAbility } from "@casl/ability";
+
+import ScrollToTop from "components/scrolltop";
+
+import TextDirectionHandler from "components/TextDirectionHandler"; 
 
 
 import App from "App";
@@ -18,7 +21,7 @@ const rootElement = document.getElementById("root");
 const ability = new createMongoAbility();
 import { TextDirectionProvider } from "context/useTextDirection";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const root = createRoot(rootElement);
 
 root.render(
 
@@ -30,7 +33,8 @@ root.render(
           <SoftUIControllerProvider>
             
             <TextDirectionProvider> 
-
+              <TextDirectionHandler />
+              <ScrollToTop />
               <App ability={ability} />
             </TextDirectionProvider>
 

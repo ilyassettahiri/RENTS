@@ -118,9 +118,7 @@ function reducer(state, action) {
     }
     
     
-    case "DIRECTION": {
-      return { ...state, direction: action.value };
-    }
+   
    
     default: {
       throw new Error(`Unhandled action type: ${action.type}`);
@@ -134,7 +132,7 @@ function SoftUIControllerProvider({ children }) {
     miniSidenav: false,
     transparentSidenav: true,
     
-    direction: "ltr",
+    
     
 
     
@@ -166,7 +164,6 @@ SoftUIControllerProvider.propTypes = {
 
 // Context module functions
 const setMiniSidenav = (dispatch, value) => dispatch({ type: "MINI_SIDENAV", value });
-const setDirection = (dispatch, value) => dispatch({ type: "DIRECTION", value });
 
 
 export {
@@ -176,6 +173,6 @@ export {
   setMiniSidenav,
   
 
-  setDirection,
+  
   
 };

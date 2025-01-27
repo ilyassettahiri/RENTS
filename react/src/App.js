@@ -36,7 +36,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; // Imp
 
 
 
-import { TextDirectionProvider, useTextDirection, setTextDirection } from "context/useTextDirection";
+import { useTextDirection } from "context/useTextDirection";
 
 
 
@@ -52,50 +52,39 @@ import ResetPassword from "auth/reset-password";
 
 export default function App({ ability }) {
   
-  const [rtlCache, setRtlCache] = useState(false);
-  const { pathname } = useLocation();
-
-  const { state: textDirectionState, dispatch: textDirectionDispatch } = useTextDirection(); // Use the new context
-  const { textDirection } = textDirectionState; // Get textDirection from the new context
+  const [rtlCache, setRtlCache] = useState(null);
   
+
+  const { state: textDirectionState} = useTextDirection(); // Use the new context
+  const { textDirection } = textDirectionState; // Get textDirection from the new context
+  const navigate = useNavigate();
+
 
   const authContext = useContext(AuthContext);
 
 
-  const navigate = useNavigate();
-  setupAxiosInterceptors(() => {
-    authContext.logout();
-    navigate("/auth/login");
-  });
+  useEffect(() => {
+    setupAxiosInterceptors(() => {
+      authContext.logout();
+      navigate("/auth/login");
+    });
+  }, [authContext, navigate]);
 
 
     // Create a QueryClient instance
     const queryClient = useMemo(() => new QueryClient(), []);
 
 
-  // Cache for the rtl
-  useMemo(() => {
-    const cacheRtl = createCache({
-      key: "rtl",
-      stylisPlugins: [rtlPlugin],
-    });
-
-    setRtlCache(cacheRtl);
-  }, []);
-
+    useEffect(() => {
+      const cacheRtl = createCache({
+        key: "rtl",
+        stylisPlugins: [rtlPlugin],
+      });
+    
+      setRtlCache(cacheRtl);
+    }, []);
   
   
-
-  // settings the dir attribute for the body element
-  useEffect(() => {
-    document.body.setAttribute("dir", textDirection);
-  }, [textDirection]);
-
-  // settings page scroll to 0 when changing the route
-  useEffect(() => {
-    document.documentElement.scrollTop = 0;
-    document.scrollingElement.scrollTop = 0;
-  }, [pathname]);
 
 
 
@@ -109,7 +98,7 @@ export default function App({ ability }) {
     if (route.route) {
       return (
         <Route
-          exact
+         
           path={route.route}
           element={
             <ProtectedRoute isAuthenticated={authContext.isAuthenticated}>
