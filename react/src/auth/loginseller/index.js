@@ -256,7 +256,7 @@ function Loginseller() {
 
 
   return (
-    <>
+    <Grid item xs={11} sm={10} md={8} lg={8} xl={6} sx={{ m: 3, mx: "auto" }}>
       <Card sx={{ boxShadow: 3 }}>
 
 
@@ -555,7 +555,7 @@ function Loginseller() {
 
 
       </Card>
-    </>
+    </Grid>
   );
 }
 

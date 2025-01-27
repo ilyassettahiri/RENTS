@@ -6,6 +6,7 @@ import { useContext, useState } from "react";
 // react-router-dom components
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import Grid from "@mui/material/Grid";
 
 // @mui material components
 import Card from "@mui/material/Card";
@@ -167,7 +168,8 @@ function Login() {
 
 
   return (
-    <>
+    <Grid item xs={11} sm={10} md={8} lg={8} xl={4} sx={{ m: 3, mx: "auto" }}>
+
 
 
         <Card sx={{ boxShadow: 3 }}>
@@ -313,7 +315,7 @@ function Login() {
 
       
 
-    </>
+    </Grid>
   );
 }
 

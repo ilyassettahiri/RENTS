@@ -28,7 +28,7 @@ export {
 
 
 
-function PageLayout({width=6, children }) {
+function PageLayout() {
 
 
   
@@ -48,8 +48,8 @@ function PageLayout({width=6, children }) {
         <Container>
             <SoftBox
             
-              mt={5}
-              mb={2}
+              mt={3}
+              mb={4}
             
               display="flex"
               justifyContent="center"
@@ -85,12 +85,12 @@ function PageLayout({width=6, children }) {
 
 
 
-          <Grid item xs={11} sm={10} md={8} lg={8} xl={width} sx={{ m: 3, mx: "auto" }}>
+          
             
               
             <Outlet /> 
             
-          </Grid>
+          
 
 
 
@@ -107,7 +107,7 @@ function PageLayout({width=6, children }) {
 PageLayout.propTypes = {
     width: PropTypes.number,
   
-  children: PropTypes.node.isRequired,
+  
 };
 
 export default PageLayout;
