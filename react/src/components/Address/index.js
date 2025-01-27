@@ -37,7 +37,7 @@ function Address({ address, onAddressChange }) {
             )}
           </Grid>
 
-          <Grid item xs={12} md={5}>
+          <Grid item xs={12} md={6}>
 
 
        
@@ -117,7 +117,7 @@ function Address({ address, onAddressChange }) {
 
           </Grid>
 
-          <Grid item xs={12} md={5}>
+          {/* <Grid item xs={12} md={5}>
             <FormField
               type="text"
               label={t("Country")}
@@ -133,9 +133,9 @@ function Address({ address, onAddressChange }) {
                 {address.country.textError || "Country is required"}
               </SoftTypography>
             )}
-          </Grid>
+          </Grid> */}
 
-          <Grid item xs={12} md={2}>
+          <Grid item xs={12} md={6}>
             <FormField
               type="text"
               label={t("Zip")}

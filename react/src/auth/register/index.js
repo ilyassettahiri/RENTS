@@ -69,8 +69,7 @@ function Register() {
     agreeError: false,
     emailTaken: false,
     
-    firstNameError: false,
-    lastNameError: false,
+    
     streetAddressError: false,
     phoneNumberError: false,
     cityError: false,
@@ -97,7 +96,11 @@ function Register() {
     const mailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const urlPattern = /(https?:\/\/[^\s]+)/;
 
-    
+    if (inputs.name.trim().length === 0 || inputs.name.length > 255) {
+      setIsSubmitting(false);
+      setErrors((prevErrors) => ({ ...prevErrors, nameError: true }));
+      return;
+    }
 
     if (inputs.email.trim().length === 0 || !inputs.email.trim().match(mailFormat)) {
       setIsSubmitting(false);
@@ -128,17 +131,7 @@ function Register() {
     }
 
 
-    if (inputs.firstName.trim().length === 0 || inputs.firstName.length > 255) {
-      setIsSubmitting(false);
-      setErrors({ ...errors, firstNameError: true });
-      return;
-    }
     
-    if (inputs.lastName.trim().length === 0 || inputs.lastName.length > 255) {
-      setIsSubmitting(false);
-      setErrors({ ...errors, lastNameError: true });
-      return;
-    }
     
     if (inputs.streetAddress.trim().length === 0 || inputs.streetAddress.length > 255) {
       setIsSubmitting(false);
@@ -170,16 +163,20 @@ function Register() {
       return;
     }
 
-    const fullName = `${inputs.firstName.trim()} ${inputs.lastName.trim()}`;
+    const nameParts = inputs.name.trim().split(' ');
+
+    
+    const FirstName = nameParts.shift() || ''; 
+    const LastName = nameParts.join(' ') || ''; 
 
     
     // here will be the post action to add a user to the db
     const newUser = {
-      name: fullName,
+      name: inputs.name,
       email: inputs.email,
       password: inputs.password,
-      firstName: inputs.firstName,
-      lastName: inputs.lastName,
+      firstName: FirstName,
+      lastName: LastName,
       streetAddress: inputs.streetAddress,
       phoneNumber: inputs.phoneNumber,
       city: inputs.city,
@@ -232,8 +229,7 @@ function Register() {
       confirmPassError: false,
       agreeError: false,
       emailTaken: false,
-      firstNameError: false,
-      lastNameError: false,
+      
       streetAddressError: false,
       phoneNumberError: false,
       cityError: false,
@@ -308,39 +304,42 @@ function Register() {
                   <Grid item xs={12} sm={6}>
                     <FormField
                       
-                      placeholder={t("First Name")}
-                      name="firstName"
-                      value={inputs.firstName}
+                      placeholder={t("Full Name")}
+                      name="name"
+                      value={inputs.name}
                       onChange={changeHandler}
-                      error={errors.firstNameError}
+                      error={errors.nameError}
                     />
 
-                      {errors.firstNameError && (
+                      {errors.nameError && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {t("First name is required and should not exceed 255 characters.")}
+                          {t("full name is required and should not exceed 255 characters.")}
                         </SoftTypography>
                       )}
 
 
                   </Grid>
                   <Grid item xs={12} sm={6}>
+                    
                     <FormField
-                      
-                      placeholder={t("Last Name")}
-                      inputProps={{ type: "lastName" }}
-                      name="lastName"
-                      value={inputs.lastName}
-                      onChange={changeHandler}
-                      error={errors.lastNameError}
-                    />
+                        
+                        placeholder="Phone Number"
+                        inputProps={{ type: "tel" }}
+                        name="phoneNumber"
+                        value={inputs.phoneNumber}
+                        onChange={changeHandler}
+                        error={errors.phoneNumberError}
+                      />
 
 
 
-                      {errors.firstNameError && (
-                        <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {t("Last name is required and should not exceed 255 characters.")}
-                        </SoftTypography>
-                      )}
+                        {errors.phoneNumberError && (
+                          <SoftTypography variant="caption" color="error" fontWeight="light">
+                            {t("Phone number is required and should not exceed 15 number.")}
+                          </SoftTypography>
+                        )}
+
+
                   </Grid>
 
 
@@ -428,7 +427,7 @@ function Register() {
 
 
 
-                  <Grid item xs={12} sm={8}>
+                  <Grid item xs={12} sm={6}>
                     <FormField
                       
                       placeholder={t("Address")}
@@ -448,28 +447,9 @@ function Register() {
 
 
                   </Grid>
-                  <Grid item xs={12} sm={4}>
-                    <FormField
-                      
-                      placeholder="Phone Number"
-                      inputProps={{ type: "tel" }}
-                      name="phoneNumber"
-                      value={inputs.phoneNumber}
-                      onChange={changeHandler}
-                      error={errors.phoneNumberError}
-                    />
+                  
 
-
-
-                        {errors.phoneNumberError && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {t("Phone number is required and should not exceed 15 number.")}
-                          </SoftTypography>
-                        )}
-
-                  </Grid>
-
-                  <Grid item xs={12} sm={5}>
+                  <Grid item xs={12} sm={3}>
                     <FormField
                       
                       placeholder="City"
@@ -509,7 +489,7 @@ function Register() {
                   </Grid>
                   
 
-                  <Grid item xs={12} sm={4}>
+                  {/* <Grid item xs={12} sm={4}>
                     
                     <SoftSelect
                       label={t("Country")}
@@ -534,7 +514,7 @@ function Register() {
                         {t("Please select a valid country.")}
                       </SoftTypography>
                     )}
-                  </Grid>
+                  </Grid> */}
 
 
 
