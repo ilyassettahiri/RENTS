@@ -8,7 +8,7 @@ const { dark } = colors;
 
 const baseProperties = {
   fontFamily: '"Public Sans", sans-serif',
-  fontWeightLight: 500,
+  
   fontWeightRegular: 500,
   fontWeightMedium: 600,
   fontWeightBold: 700,
@@ -29,13 +29,13 @@ const baseHeadingProperties = {
 const baseDisplayProperties = {
   fontFamily: baseProperties.fontFamily,
   color: dark.main,
-  fontWeight: baseProperties.fontWeightLight,
+  fontWeight: baseProperties.fontWeightRegular,
   lineHeight: 1.2,
 };
 
 const typography = {
   fontFamily: baseProperties.fontFamily,
-  fontWeightLight: baseProperties.fontWeightLight,
+  
   fontWeightRegular: baseProperties.fontWeightRegular,
   fontWeightMedium: baseProperties.fontWeightMedium,
   fontWeightBold: baseProperties.fontWeightBold,

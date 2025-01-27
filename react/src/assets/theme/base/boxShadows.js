@@ -7,8 +7,8 @@ import boxShadow from "assets/theme/functions/boxShadow";
 const { black, white, info, inputColors, tabs } = colors;
 
 const boxShadows = {
-  xs: boxShadow([0, 4], [6, -1], black.main, 0.15),
-  sm: boxShadow([0, 4], [6, -1], black.main, 0.12),
+  xs: boxShadow([0, 2], [4, 1], black.main, 0.08),
+  sm: boxShadow([0, 2], [4, 1], black.main, 0.08),
   md: `${boxShadow([0, 4], [6, -1], black.light, 0.12)}, ${boxShadow(
     [0, 4], [6, -1],
     black.light,
@@ -19,8 +19,8 @@ const boxShadows = {
     black.light,
     0.06
   )}`,
-  xl: boxShadow([0, 4], [6, -1], black.light, 0.25),
-  xxl: boxShadow([0, 4], [6, -1], black.main, 0.05),
+  xl: boxShadow([0, 2], [4, 1], black.main, 0.08),
+  xxl: boxShadow([0, 2], [4, 1], black.main, 0.08),
   inset: boxShadow([0, 4], [6, -1], black.main, 0.075, "inset"),
   navbarBoxShadow: `${boxShadow([0, 4], [6, -1], white.main, 0.9, "inset")}, ${boxShadow(
     [0, 20],

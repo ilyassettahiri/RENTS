@@ -59,7 +59,7 @@ function DefaultPricingCard({ color, badge, price, specifications, action, shado
   ));
 
   return (
-    <Card sx={{ boxShadow: ({ boxShadowsf: { lg } }) => (shadow ? lg : "none") }}>
+    <Card sx={{ boxShadow: ({ boxShadows: { lg } }) => (shadow ? lg : "none") }}>
       <MKBox
         bgColor={color}
         variant={color === "white" ? "contained" : "gradient"}

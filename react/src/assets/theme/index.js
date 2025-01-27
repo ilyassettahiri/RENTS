@@ -8,7 +8,7 @@ import colors from "assets/theme/base/colors";
 import breakpoints from "assets/theme/base/breakpoints";
 import typography from "assets/theme/base/typography";
 import boxShadows from "assets/theme/base/boxShadows";
-import boxShadowsf from "assets/theme/base/boxShadowsf";
+
 import borders from "assets/theme/base/borders";
 import globals from "assets/theme/base/globals";
 
@@ -76,7 +76,7 @@ export default createTheme({
   palette: { ...colors },
   typography: { ...typography },
   boxShadows: { ...boxShadows },
-  boxShadowsf: { ...boxShadowsf },
+
   borders: { ...borders },
   functions: {
     boxShadow,

@@ -52,8 +52,7 @@ function Register() {
     confirmPass: "",
     agree: true,
     
-    firstName: "",
-    lastName: "",
+ 
     streetAddress: "",
     phoneNumber: "",
     city: "",
@@ -98,7 +97,7 @@ function Register() {
 
     if (inputs.name.trim().length === 0 || inputs.name.length > 255) {
       setIsSubmitting(false);
-      setErrors((prevErrors) => ({ ...prevErrors, nameError: true }));
+      setErrors({ ...errors, nameError: true });
       return;
     }
 
@@ -157,17 +156,9 @@ function Register() {
       return;
     }
     
-    if (inputs.country.trim().length === 0) {
-      setIsSubmitting(false);
-      setErrors({ ...errors, countryError: true });
-      return;
-    }
-
-    const nameParts = inputs.name.trim().split(' ');
+  
 
     
-    const FirstName = nameParts.shift() || ''; 
-    const LastName = nameParts.join(' ') || ''; 
 
     
     // here will be the post action to add a user to the db
@@ -175,8 +166,7 @@ function Register() {
       name: inputs.name,
       email: inputs.email,
       password: inputs.password,
-      firstName: FirstName,
-      lastName: LastName,
+     
       streetAddress: inputs.streetAddress,
       phoneNumber: inputs.phoneNumber,
       city: inputs.city,
@@ -213,8 +203,7 @@ function Register() {
       password: "",
       confirmPass: "",
       agree: false,
-      firstName: "",
-      lastName: "",
+      
       streetAddress: "",
       phoneNumber: "",
       city: "",

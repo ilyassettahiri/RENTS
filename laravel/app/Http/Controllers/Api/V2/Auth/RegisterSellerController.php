@@ -24,8 +24,7 @@ class RegisterSellerController extends Controller
     {
         $user = User::create([
             'name'           => $request->name,
-            'first_name'     => $request->firstName,
-            'last_name'      => $request->lastName,
+
             'address' => $request->streetAddress,
             'phone_number'   => $request->phoneNumber,
             'city'           => $request->city,
