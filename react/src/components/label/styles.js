@@ -3,7 +3,7 @@
 import Box from '@mui/material/Box';
 import { styled } from '@mui/material/styles';
 
-import { varAlpha, stylesMode } from 'theme/styles';
+import { varAlpha} from 'theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ export const StyledLabel = styled(Box)(({ theme, ownerState: { color, variant } 
       ...(variant === 'filled' && {
         color: theme.palette.common.white,
         backgroundColor: theme.palette.text.primary,
-        [stylesMode.dark]: { color: theme.palette.grey[800] },
+        
       }),
       /**
        * @variant outlined
@@ -66,7 +66,7 @@ export const StyledLabel = styled(Box)(({ theme, ownerState: { color, variant } 
       ...(variant === 'soft' && {
         color: theme.palette[color].dark,
         backgroundColor: varAlpha(theme.palette[color].mainChannel, 0.16),
-        [stylesMode.dark]: { color: theme.palette[color].light },
+        
       }),
       /**
        * @variant inverted

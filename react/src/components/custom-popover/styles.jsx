@@ -1,6 +1,6 @@
 import { styled } from '@mui/material/styles';
 
-import { varAlpha, stylesMode } from 'theme/styles';
+import { varAlpha } from 'theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -39,9 +39,7 @@ export const StyledArrow = styled('span', {
     clipPath: 'polygon(0% 0%, 100% 100%, 0% 100%)',
     backgroundColor: theme.vars.palette.background.paper,
     border: `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.12)}`,
-    [stylesMode.dark]: {
-      border: `solid 1px ${varAlpha(theme.vars.palette.common.blackChannel, 0.12)}`,
-    },
+    
     /**
      * Top
      */
