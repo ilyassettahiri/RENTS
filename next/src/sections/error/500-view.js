@@ -12,7 +12,6 @@ import { RouterLink } from 'src/routes/components';
 import MainLayout from 'src/layouts/main';
 
 import Image from 'src/components/image';
-import {  MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

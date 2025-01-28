@@ -9,7 +9,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { SettingsProvider } from 'src/components/settings';
 import { AuthContextProvider } from 'src/context/AuthContextProvider';
 
-import { MotionLazy } from 'src/components/animate/motion-lazy';
+
 import ThemeProvider from 'src/theme';
 
 import { I18nProvider } from 'src/locales/i18n-provider';
@@ -39,13 +39,12 @@ export default function ClientLayout({ children, lang, initialAuthState  }) {
 
 
                     <ThemeProvider>
-                      <MotionLazy>
 
 
-                        {/* <ProgressBar /> */}
-                        {/* <SettingsDrawer /> */}
+
+
                         {children}
-                      </MotionLazy>
+
                     </ThemeProvider>
 
                 </SettingsProvider>

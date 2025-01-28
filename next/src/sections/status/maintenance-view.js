@@ -12,7 +12,6 @@ import Typography from '@mui/material/Typography';
 import { RouterLink } from 'src/routes/components';
 
 import Image from 'src/components/image';
-import {  MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -52,12 +51,12 @@ export default function MaintenanceView() {
 
 
   return (
-    <MotionContainer>
+    <>
 
 
       <Button component={RouterLink} href="/" size="large" color="primary" variant="contained">
         Go to Home
       </Button>
-    </MotionContainer>
+    </>
   );
 }
