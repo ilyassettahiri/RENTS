@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { varContainer } from './variants';
+
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ export default function MotionViewport({ children, disableAnimatedMobile = true,
       initial="initial"
       whileInView="animate"
       viewport={{ once: true, amount: 0.3 }}
-      variants={varContainer()}
+
       {...other}
     >
       {children}

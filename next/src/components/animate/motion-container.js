@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 
-import { varContainer } from './variants';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +13,7 @@ export default function MotionContainer({ animate, action = false, children, ...
         component={m.div}
         initial={false}
         animate={animate ? 'animate' : 'exit'}
-        variants={varContainer()}
+
         {...other}
       >
         {children}
@@ -28,7 +27,7 @@ export default function MotionContainer({ animate, action = false, children, ...
       initial="initial"
       animate="animate"
       exit="exit"
-      variants={varContainer()}
+
       {...other}
     >
       {children}
