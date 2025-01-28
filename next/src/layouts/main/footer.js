@@ -199,7 +199,7 @@ export default function Footer() {
       <Container maxWidth={false}
         sx={{
           overflow: 'hidden',
-          py: { xs: 4, md: 4 },
+          py: 2 ,
           paddingLeft: { lg: '50px' },
           paddingRight: { lg: '50px' },
           bgcolor: 'black',
@@ -301,7 +301,20 @@ export default function Footer() {
 
         </Grid>
 
-              <Stack spacing={2} alignItems={{ xs: 'center', md: 'center' }} sx={{ mt:3 }}>
+
+
+      </Container>
+
+
+
+      <Container maxWidth={false} sx={{
+        paddingLeft: { lg: '50px' },
+        paddingRight: { lg: '50px' },
+        bgcolor: 'black',
+
+        }}>
+
+              <Stack spacing={2} alignItems={{ xs: 'center', md: 'center' }} >
                   <Stack direction="row" alignItems="center">
                     <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
                       <IconButton color="primary">
@@ -332,16 +345,6 @@ export default function Footer() {
                   </Stack>
               </Stack>
 
-      </Container>
-
-
-
-      <Container maxWidth={false} sx={{
-        paddingLeft: { lg: '50px' },
-        paddingRight: { lg: '50px' },
-        bgcolor: 'black',
-        color: 'white',
-        }}>
           <Divider />
         <Stack
 

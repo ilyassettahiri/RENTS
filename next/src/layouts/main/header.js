@@ -23,7 +23,6 @@ import IconButton from '@mui/material/IconButton';
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { AnimateBorder } from 'src/components/animate/animate-border';
 
 
 import { LanguagePopover } from 'src/layouts/main/language-popover';

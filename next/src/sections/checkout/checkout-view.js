@@ -28,7 +28,7 @@ import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-ske
 
 
 import FormProvider from 'src/components/hook-form';
-import CheckOutUploadForm from 'src/sections/checkout/check-out-upload-form';
+//import CheckOutUploadForm from 'src/sections/checkout/check-out-upload-form';
 
 import CheckOutSummary from './check-out-summary';
 
@@ -180,11 +180,11 @@ export default function CheckoutView({ params }) {
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 
       <StepLabel title="Upload your CV" step="2" />
-      <CheckOutUploadForm
+      {/* <CheckOutUploadForm
 
 
         onFilesChange={setFiles}
-      />
+      /> */}
 
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 

@@ -6,7 +6,6 @@ import PropTypes from 'prop-types';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-import { Upload } from 'src/components/upload';
 
 // ----------------------------------------------------------------------
 
@@ -40,7 +39,7 @@ export default function CheckOutUploadForm({onFilesChange }) {
     <Stack spacing={3}>
 
 
-      <Upload multiple value={files} onDrop={handleDrop} onRemove={handleRemoveFile} />
+      {/* <Upload multiple value={files} onDrop={handleDrop} onRemove={handleRemoveFile} /> */}
 
       <Stack direction="row" spacing={2}>
         {!!files.length && (
