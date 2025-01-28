@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
@@ -14,7 +13,7 @@ export default function TrendingTopicItem({ topic }) {
 
   return (
     <Box
-      component={m.div}
+
       whileHover="hover"
       variants={varHover(1)}
       transition={varTranHover()}
@@ -33,16 +32,16 @@ export default function TrendingTopicItem({ topic }) {
             color: 'common.white',
           }}
         >
-          <m.div variants={varHover(1.05)} transition={varTranHover()}>
+          <div variants={varHover(1.05)} transition={varTranHover()}>
             <Typography variant="h6">{topic.name}</Typography>
-          </m.div>
+          </div>
 
           <Typography variant="body2" sx={{ opacity: 0.72 }}>
             {topic.article_count} posts
           </Typography>
         </Stack>
 
-        <m.div variants={varHover(1.25)} transition={varTranHover()}>
+        <div variants={varHover(1.25)} transition={varTranHover()}>
           <Image
             alt={topic.name}
 
@@ -52,7 +51,7 @@ export default function TrendingTopicItem({ topic }) {
               theme.palette.common.black
             } 75%)`}
           />
-        </m.div>
+        </div>
       </Box>
     </Box>
   );

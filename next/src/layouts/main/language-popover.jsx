@@ -4,7 +4,6 @@
 import PropTypes from 'prop-types';
 
 
-import { m } from 'framer-motion';
 import { useCallback } from 'react';
 
 import MenuList from '@mui/material/MenuList';
@@ -42,7 +41,7 @@ export function LanguagePopover({ data = [], sx, ...other }) {
   return (
     <>
       <IconButton
-        component={m.button}
+
         whileTap="tap"
         whileHover="hover"
         variants={varHover(1.05)}

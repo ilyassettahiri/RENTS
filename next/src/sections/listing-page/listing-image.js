@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo  } from "react";
-import { m } from 'framer-motion';
+
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -296,7 +296,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
 
 
   return (
-    <m.div
+    <div
       whileHover="hover"
       variants={{
         hover: { opacity: 0.8 },
@@ -319,7 +319,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
         open={lightbox.open}
         close={handleLightboxClose}
       />
-    </m.div>
+    </div>
   );
 }
 

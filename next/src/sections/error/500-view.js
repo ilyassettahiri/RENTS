@@ -1,6 +1,5 @@
 'use client';
 
-import { m } from 'framer-motion';
 import { useState, useEffect, useCallback } from "react";
 import CrudService from "src/services/cruds-service";
 

@@ -1,29 +1,23 @@
 'use client';
 
-
-import { useScroll } from 'framer-motion';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 // ----------------------------------------------------------------------
 
-export function useOffSetTop(top = 0, options) {
-  const { scrollY } = useScroll(options);
-
+export function useOffSetTop(top = 0) {
   const [value, setValue] = useState(false);
 
-  const onOffSetTop = useCallback(() => {
-    scrollY.on('change', (scrollHeight) => {
-      if (scrollHeight > top) {
-        setValue(true);
-      } else {
-        setValue(false);
-      }
-    });
-  }, [scrollY, top]);
+  const handleScroll = useCallback(() => {
+    const scrollHeight = window.scrollY || document.documentElement.scrollTop;
+    setValue(scrollHeight > top);
+  }, [top]);
 
   useEffect(() => {
-    onOffSetTop();
-  }, [onOffSetTop]);
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [handleScroll]);
 
   const memoizedValue = useMemo(() => value, [value]);
 
@@ -32,8 +26,3 @@ export function useOffSetTop(top = 0, options) {
 
 // Usage
 // const offset = useOffSetTop(100);
-
-// Or
-// const offset = useOffSetTop(100, {
-//   container: ref,
-// });
