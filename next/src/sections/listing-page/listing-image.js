@@ -297,11 +297,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
 
   return (
     <div
-      whileHover="hover"
-      variants={{
-        hover: { opacity: 0.8 },
-      }}
-      transition={varTranHover()}
+
     >
       <Image
 

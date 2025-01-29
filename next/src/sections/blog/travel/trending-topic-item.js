@@ -14,9 +14,7 @@ export default function TrendingTopicItem({ topic }) {
   return (
     <Box
 
-      whileHover="hover"
-      variants={varHover(1)}
-      transition={varTranHover()}
+
       sx={{ px: 1.5, cursor: 'pointer' }}
     >
       <Box sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
@@ -32,7 +30,7 @@ export default function TrendingTopicItem({ topic }) {
             color: 'common.white',
           }}
         >
-          <div variants={varHover(1.05)} transition={varTranHover()}>
+          <div >
             <Typography variant="h6">{topic.name}</Typography>
           </div>
 
@@ -41,7 +39,7 @@ export default function TrendingTopicItem({ topic }) {
           </Typography>
         </Stack>
 
-        <div variants={varHover(1.25)} transition={varTranHover()}>
+        <div >
           <Image
             alt={topic.name}
 

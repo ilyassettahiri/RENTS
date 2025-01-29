@@ -12,7 +12,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 import { bgGradient } from 'src/theme/css';
 
 import Image from 'src/components/image';
-import CountUp from 'src/components/count-up';
 
 const StyledSection = styled('div')(({ theme }) => ({
   overflow: 'hidden',
@@ -202,16 +201,7 @@ Section.propTypes = {
 function StatItem({ name, number }) {
   return (
     <Stack spacing={1}>
-      <Typography variant="h2" sx={{ color: 'primary.main' }}>
-        <CountUp
-          start={number / 5}
-          end={number}
-          formattingFn={(newValue) => fShortenNumber(newValue)}
-        />
-        <Typography variant="h3" component="span" sx={{ verticalAlign: 'top', ml: 0.5 }}>
-          +
-        </Typography>
-      </Typography>
+
       <Typography variant="body2" sx={{ color: 'grey.500' }}>
         {name}
       </Typography>
