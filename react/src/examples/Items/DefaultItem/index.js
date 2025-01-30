@@ -1,6 +1,5 @@
 import { forwardRef } from "react";
 import PropTypes from "prop-types";
-import ReactCountryFlag from "react-country-flag";
 
 // @mui material components
 import SoftBox from "components/SoftBox";
@@ -25,17 +24,7 @@ const DefaultItem = forwardRef(({ color, countryCode, title, ...rest }, ref) => 
       p: 0  // Optional: Add padding for spacing
     }}
   >
-    <SoftBox sx={(theme) => defaultItemIconBox(theme, { color })}>
-      <ReactCountryFlag 
-        countryCode={countryCode}
-        svg
-        style={{
-          width: '2em',
-          height: '2em',
-          borderRadius: '10px',
-        }}
-      />
-    </SoftBox>
+    
     <SoftBox  > {/* Add margin-left for spacing */}
       <SoftTypography display="block" variant="button" fontWeight="medium">
         {title}

@@ -45,7 +45,7 @@ import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 import CrudService from "services/cruds-service";
 import { AbilityContext } from "Can";
 import { useAbility } from "@casl/react";
-import HTMLReactParser from "html-react-parser";
+
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 

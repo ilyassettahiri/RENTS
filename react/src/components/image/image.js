@@ -23,14 +23,8 @@ const Image = forwardRef(
           overflow: 'hidden',
           position: 'relative',
           display: 'inline-block',
-          ...(ratio && {
-            width: 1,
-
-            paddingTop: {
-              xs: getRatio(ratio.xs),
-              md: getRatio(ratio.md),
-            },
-          }),
+          paddingTop: getRatio(1 / 1),
+          width: 1,
           ...sx,
         }}
         {...other}

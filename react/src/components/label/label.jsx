@@ -4,7 +4,6 @@ import { forwardRef } from 'react';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import clsx from 'clsx';
 
 // ----------------------------------------------------------------------
 

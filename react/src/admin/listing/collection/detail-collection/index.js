@@ -44,7 +44,6 @@ import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 
 
-import HTMLReactParser from "html-react-parser";
 
 import IdCell from "admin/components/IdCell";
 import DefaultCell from "admin/components/DefaultCell";

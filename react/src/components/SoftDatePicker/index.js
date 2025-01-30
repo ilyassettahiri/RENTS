@@ -1,33 +1,31 @@
-import PropTypes from "prop-types";
+/* eslint-disable react/prop-types */
 
-// react-flatpickr components
-import Flatpickr from "react-flatpickr";
 
-// react-flatpickr styles
+import { useRef, useEffect } from "react";
+// 1. Import flatpickr directly
+import Flatpickr from "flatpickr";
 import "flatpickr/dist/flatpickr.css";
 
-// Soft UI Dashboard PRO React components
+// 2. Import your custom input component
 import SoftInput from "components/SoftInput";
 
-function SoftDatePicker({ input, ...rest }) {
-  return (
-    <Flatpickr
-      {...rest}
-      render={({ defaultValue }, ref) => (
-        <SoftInput {...input} defaultValue={defaultValue} inputRef={ref} />
-      )}
-    />
-  );
+function SoftDatePicker({ input = {}, ...rest }) {
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    // 3. Create a new flatpickr instance on the referenced DOM element
+    const fpInstance = Flatpickr(inputRef.current, {
+      ...rest,
+    });
+
+    // 4. Clean up the instance on component unmount
+    return () => {
+      fpInstance.destroy();
+    };
+  }, [rest]);
+
+  // 5. Use your SoftInput, passing it a ref so Flatpickr can attach
+  return <SoftInput {...input} inputRef={inputRef} />;
 }
-
-// settings default values for the props of SoftDatePicker
-SoftDatePicker.defaultProps = {
-  input: {},
-};
-
-// Typechecking props for the SoftDatePicker
-SoftDatePicker.propTypes = {
-  input: PropTypes.objectOf(PropTypes.any),
-};
 
 export default SoftDatePicker;

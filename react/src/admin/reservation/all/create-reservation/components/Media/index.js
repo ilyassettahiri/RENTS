@@ -17,7 +17,6 @@ Coded by www.creative-tim.com
 import SoftBox from "components/SoftBox";
 import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
-import SoftDropzone from "components/SoftDropzone";
 
 function Media() {
   const { t } = useTranslation();
@@ -31,7 +30,7 @@ function Media() {
             Product Image
           </SoftTypography>
         </SoftBox>
-        <SoftDropzone options={{ addRemoveLinks: true }} />
+        
       </SoftBox>
     </SoftBox>
   );
