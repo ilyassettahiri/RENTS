@@ -302,7 +302,7 @@ export default function HomeViewCategory({ params, seoTitle , seoDescription }) 
     // Construct the base URL path
     let newPath = `/en/${location}`;
     if (searchCategories) {
-      newPath += `/${searchCategories}`;
+      newPath += `/${searchCategories}-for-rent`;
     }
 
     // Only add the searchKeyword if it's provided

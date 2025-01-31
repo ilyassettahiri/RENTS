@@ -91,7 +91,7 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
 
     try {
       const city = "all-cities"; // Default city value
-      await router.push(`/en/${city}/${category}`);
+      await router.push(`/en/${city}/${category}-for-rent`);
     } catch (error) {
       console.error('Router push error:', error);
     }

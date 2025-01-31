@@ -1,4 +1,3 @@
-import axios from 'axios';
 
 
 import { useContext, useState } from "react";
@@ -13,7 +12,7 @@ import Card from "@mui/material/Card";
 import Switch from "@mui/material/Switch";
 
 // Soft UI Dashboard PRO React components
-import SoftBox from "components/SoftBox";
+import Box from "@mui/material/Box";
 import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
@@ -24,7 +23,6 @@ import { AuthContext } from "context";
 
 
 
-import PageLayout from "examples/LayoutContainers/PageLayout";
 
 import Socials from "auth/components/Socials";
 import Separator from "auth/components/Separator";
@@ -176,10 +174,10 @@ function Login() {
           
 
 
-          <SoftBox p={2.6}>
+          <Box p={2.6}>
 
 
-            <SoftBox mb={3} textAlign="center">
+            <Box mb={3} textAlign="center">
 
               <SoftTypography  variant="h4" color="dark" fontWeight="bold">
                   Login
@@ -199,10 +197,10 @@ function Login() {
                   Get started
                 </SoftTypography>
               </SoftTypography>
-            </SoftBox>
+            </Box>
 
-            <SoftBox component="form"  role="form" method="POST" onSubmit={submitHandler}>
-              <SoftBox mb={3}>
+            <Box component="form"  role="form" method="POST" onSubmit={submitHandler}>
+              <Box mb={3}>
                 <SoftInput type="email"
                   label="Email"
                   fullWidth
@@ -210,8 +208,8 @@ function Login() {
                   placeholder="Email Address"
                   onChange={changeHandler}
                   error={errors.emailError} />
-              </SoftBox>
-              <SoftBox mb={3}>
+              </Box>
+              <Box mb={3}>
                 <SoftInput 
                 type="password"
                 label="Password"
@@ -221,8 +219,8 @@ function Login() {
                 onChange={changeHandler}
                 error={errors.passwordError}
                  />
-              </SoftBox>
-              <SoftBox display="flex" alignItems="center">
+              </Box>
+              <Box display="flex" alignItems="center">
                 <Switch checked={rememberMe} onChange={handleSetRememberMe} />
                 <SoftTypography
                   variant="button"
@@ -233,7 +231,7 @@ function Login() {
                 >
                   &nbsp;&nbsp;  Remember me
                 </SoftTypography>
-              </SoftBox>
+              </Box>
 
               {errors.credentialsErros && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -242,7 +240,7 @@ function Login() {
               )}
 
               {(role === "seller" || role === null) && (
-                <SoftBox mt={4} mb={1}>
+                <Box mt={4} mb={1}>
                   <SoftButton  sx={{  py: 2 }} variant="gradient" color="info" fullWidth type="submit"
                   
                   disabled={isSubmitting}
@@ -253,12 +251,12 @@ function Login() {
 
                     {isSubmitting ? "Sign in..." : "Sign in"}
                   </SoftButton>
-                </SoftBox>
+                </Box>
 
               )}
 
               {role && role !== "seller" && (
-                <SoftBox mt={2}>
+                <Box mt={2}>
                   <SoftTypography
                     variant="body2"
                     color="error"
@@ -290,24 +288,24 @@ function Login() {
                   >
                     Become a seller
                   </SoftButton>
-                </SoftBox>
+                </Box>
               )}
 
              
 
               
               
-            </SoftBox>
-          </SoftBox>
+            </Box>
+          </Box>
 
           <Separator />
-          <SoftBox py={2}  display="flex" justifyContent="center" alignItems="center">
+          <Box py={2}  display="flex" justifyContent="center" alignItems="center">
            
           
 
            <Socials />
          
-          </SoftBox>
+          </Box>
 
           
 

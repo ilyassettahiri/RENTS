@@ -215,7 +215,7 @@ export default function HomeView({ homeData }) {
     // Construct the base URL path
     let newPath = `${paths.home}/${location}`;
     if (searchCategories) {
-      newPath += `/${searchCategories}`;
+      newPath += `/${searchCategories}-for-rent`;
     }
 
     // Only add the searchKeyword if it's provided

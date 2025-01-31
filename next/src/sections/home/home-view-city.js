@@ -375,12 +375,13 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
                     sx={{
                       color: { md: 'common.white' },
                       colorr: "white",
+                      placeholderColor: {
+                        xs: '#919EAB',
+                        md: '#F4F6F8',
+                      },
+
                       bgcolor: (theme) => ({
 
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#F4F6F8',
-                        },
                         md: alpha(theme.palette.common.white, 0.08),
                       }),
                       }}

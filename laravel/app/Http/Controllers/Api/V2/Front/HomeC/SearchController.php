@@ -91,7 +91,6 @@ use App\Models\Pressurewasher  ;
 
 
 
-use App\Models\Service  ;
 
 
 
@@ -163,7 +162,6 @@ use App\Models\Mechanicaltoolsimg;
 use App\Models\Powertoolsimg;
 use App\Models\Pressurewashersimg;
 
-use App\Models\Servicesimg;
 
 use App\Models\Boatsimg;
 use App\Models\Camionsimg;
@@ -209,7 +207,7 @@ class SearchController extends JsonApiController
                 'routers' => Routersimg::class,
                 'tablets' => Tablettesimg::class,
                 'eclairage' => Eclairagesimg::class,
-                'restaurants' => Mobiliersimg::class,
+
                 'photography' => Photographiesimg::class,
                 'sound-systems' => Sonorisationsimg::class,
                 'tents' => Tentesimg::class,
@@ -232,7 +230,7 @@ class SearchController extends JsonApiController
                 'mechanical-tools' => Mechanicaltoolsimg::class,
                 'power-tools' => Powertoolsimg::class,
                 'pressure-washers' => Pressurewashersimg::class,
-                'services' => Servicesimg::class,
+
                 'boats' => Boatsimg::class,
                 'trucks' => Camionsimg::class,
                 'caravans' => Caravansimg::class,
@@ -282,7 +280,6 @@ class SearchController extends JsonApiController
                     'routers' => array_filter($favorites->pluck('router_id')->toArray()),
                     'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
                     'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
-                    'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
                     'photography' => array_filter($favorites->pluck('photographie_id')->toArray()),
                     'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
                     'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
@@ -305,7 +302,6 @@ class SearchController extends JsonApiController
                     'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'power-tools' => array_filter($favorites->pluck('powertool_id')->toArray()),
                     'pressure-washers' => array_filter($favorites->pluck('pressurewasher_id')->toArray()),
-                    'services' => array_filter($favorites->pluck('service_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                     'camtrucksion' => array_filter($favorites->pluck('camion_id')->toArray()),
                     'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
@@ -341,7 +337,7 @@ class SearchController extends JsonApiController
 
                 $category = strtolower($request->input('searchCategories'));
 
-
+                $category = str_replace('-for-rent', '', $category);
 
 
                 $query = match($category) {
@@ -365,7 +361,6 @@ class SearchController extends JsonApiController
                     'routers' => Router::query(),
                     'tablets' => Tablette::query(),
                     'eclairage' => Eclairage::query(),
-                    'restaurants' => Mobilier::query(),
                     'photography' => Photographie::query(),
                     'sound-systems' => Sonorisation::query(),
                     'tents' => Tente::query(),
@@ -388,7 +383,7 @@ class SearchController extends JsonApiController
                     'mechanical-tools' => Mechanicaltool::query(),
                     'power-tools' => Powertool::query(),
                     'pressure-washers' => Pressurewasher::query(),
-                    'services' => Service::query(),
+
                     'boats' => Boat::query(),
                     'trucks' => Camion::query(),
                     'caravans' => Caravan::query(),
@@ -449,7 +444,7 @@ class SearchController extends JsonApiController
                         'routers' => 'router_id',
                         'tablets' => 'tablette_id',
                         'eclairage' => 'eclairage_id',
-                        'restaurants' => 'mobilier_id',
+
                         'photography' => 'photographie_id',
                         'sound-systems' => 'sonorisation_id',
                         'tents' => 'tente_id',
@@ -472,7 +467,7 @@ class SearchController extends JsonApiController
                         'mechanical-tools' => 'mechanicaltool_id',
                         'power-tools' => 'powertool_id',
                         'pressure-washers' => 'pressurewasher_id',
-                        'services' => 'service_id',
+
                         'boats' => 'boat_id',
                         'trucks' => 'camion_id',
                         'caravans' => 'caravan_id',
@@ -567,6 +562,8 @@ class SearchController extends JsonApiController
                 } else {
                     $query->where('title', 'like', '%' . $request->input('searchKeyword') . '%');
                 }
+
+
 
                 $query->orderBy('created_at', 'desc');
 
@@ -690,7 +687,6 @@ class SearchController extends JsonApiController
                             'routers' => array_filter($favorites->pluck('router_id')->toArray()),
                             'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
                             'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
-                            'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
                             'photography' => array_filter($favorites->pluck('photographie_id')->toArray()),
                             'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
                             'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
@@ -713,7 +709,6 @@ class SearchController extends JsonApiController
                             'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                             'power-tools' => array_filter($favorites->pluck('powertool_id')->toArray()),
                             'pressure-washers' => array_filter($favorites->pluck('pressurewasher_id')->toArray()),
-                            'services' => array_filter($favorites->pluck('service_id')->toArray()),
                             'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                             'camtrucksion' => array_filter($favorites->pluck('camion_id')->toArray()),
                             'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
@@ -771,6 +766,9 @@ class SearchController extends JsonApiController
                         }
 
                     }
+
+                    $query->whereNotIn('category', ['services', 'jobs', 'restaurants']);
+
 
                     $query->orderBy('created_at', 'desc');
 
@@ -865,6 +863,7 @@ class SearchController extends JsonApiController
         {
 
 
+                $category = str_replace('-for-rent', '', $category);
 
 
 
@@ -896,7 +895,6 @@ class SearchController extends JsonApiController
                         'routers' => array_filter($favorites->pluck('router_id')->toArray()),
                         'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
                         'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
-                        'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
                         'photography' => array_filter($favorites->pluck('photographie_id')->toArray()),
                         'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
                         'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
@@ -919,7 +917,6 @@ class SearchController extends JsonApiController
                         'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                         'power-tools' => array_filter($favorites->pluck('powertool_id')->toArray()),
                         'pressure-washers' => array_filter($favorites->pluck('pressurewasher_id')->toArray()),
-                        'services' => array_filter($favorites->pluck('service_id')->toArray()),
                         'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                         'camtrucksion' => array_filter($favorites->pluck('camion_id')->toArray()),
                         'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
@@ -977,7 +974,7 @@ class SearchController extends JsonApiController
                     'routers' => Router::query(),
                     'tablets' => Tablette::query(),
                     'eclairage' => Eclairage::query(),
-                    'restaurants' => Mobilier::query(),
+
                     'photography' => Photographie::query(),
                     'sound-systems' => Sonorisation::query(),
                     'tents' => Tente::query(),
@@ -1000,7 +997,7 @@ class SearchController extends JsonApiController
                     'mechanical-tools' => Mechanicaltool::query(),
                     'power-tools' => Powertool::query(),
                     'pressure-washers' => Pressurewasher::query(),
-                    'services' => Service::query(),
+
                     'boats' => Boat::query(),
                     'trucks' => Camion::query(),
                     'caravans' => Caravan::query(),
@@ -1061,7 +1058,7 @@ class SearchController extends JsonApiController
                         'routers' => 'router_id',
                         'tablets' => 'tablette_id',
                         'eclairage' => 'eclairage_id',
-                        'restaurants' => 'mobilier_id',
+
                         'photography' => 'photographie_id',
                         'sound-systems' => 'sonorisation_id',
                         'tents' => 'tente_id',
@@ -1084,7 +1081,7 @@ class SearchController extends JsonApiController
                         'mechanical-tools' => 'mechanicaltool_id',
                         'power-tools' => 'powertool_id',
                         'pressure-washers' => 'pressurewasher_id',
-                        'services' => 'service_id',
+
                         'boats' => 'boat_id',
                         'trucks' => 'camion_id',
                         'caravans' => 'caravan_id',

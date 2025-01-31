@@ -5,6 +5,7 @@ import {  NavLink } from "react-router-dom";
 
 
 import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
 
 // @mui material components
 import Container from "@mui/material/Container";
@@ -12,9 +13,6 @@ import { Outlet } from 'react-router-dom';
 
 // prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
-
-// Soft UI Dashboard PRO React components
-import SoftBox from "components/SoftBox";
 
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
@@ -34,7 +32,7 @@ function PageLayout() {
   
 
   return (
-    <SoftBox
+    <Box
       width="100%"
       height="100%"
       
@@ -46,7 +44,7 @@ function PageLayout() {
 
 
         <Container>
-            <SoftBox
+            <Box
             
               mt={4}
               mb={4}
@@ -61,13 +59,13 @@ function PageLayout() {
               
                 
                 
-                <SoftBox component="img" src={brand} alt="Rents" width="6rem" />
+                <Box component="img" src={brand} alt="Rents" width="6rem" />
                 
                 
             
             
             
-            </SoftBox>
+            </Box>
 
 
 
@@ -98,7 +96,7 @@ function PageLayout() {
         </Grid>
 
       
-    </SoftBox>
+    </Box>
   );
 }
 

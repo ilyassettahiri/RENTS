@@ -50,7 +50,7 @@ import ResetPassword from "auth/reset-password";
 
 
 
-export default function App({ ability }) {
+export default function App() {
   
   const [rtlCache, setRtlCache] = useState(null);
   
