@@ -68,7 +68,9 @@ const translateCategoryToAr = (category) => categoryTranslationsAr[category] || 
 
 
 export async function generateMetadata({ params }) {
-  const { city, category } = params;
+  const { city } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;

@@ -143,7 +143,8 @@ export default function HomeViewCategory({ params, seoTitle , seoDescription }) 
 
   const { t } = useTranslation();
 
-  const {city, category } = params;
+  const {city } = params;
+  const category = params.category.replace('-for-rent', '');
 
   const getsearchKeyword = searchParams.get('searchKeyword');
 

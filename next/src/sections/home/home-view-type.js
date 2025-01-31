@@ -150,7 +150,10 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
 
   const paths = getPaths(currentLang.value);
 
-  const { city, category, type } = params;
+  const { city, type } = params;
+
+  const category = params.category.replace('-for-rent', '');
+
 
   const getsearchKeyword = searchParams.get('searchKeyword');
 

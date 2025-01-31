@@ -125,7 +125,9 @@ const getCityLabel = (city) => {
 };
 
 export async function generateMetadata({ params }) {
-  const { city, category } = params;
+  const { city } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);

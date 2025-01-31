@@ -8,7 +8,9 @@ import PropTypes from 'prop-types';
 
 
 export async function generateMetadata({ params }) {
-  const { city, category, type } = params;
+  const { city, type } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
