@@ -29,7 +29,7 @@ export const metadata = {
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
+        url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
         alt: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
@@ -40,7 +40,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
-    image: '/favicon/android-chrome-512x512.png', // A Twitter-specific image
+    image: '/favicon.png', // A Twitter-specific image
   },
 
   alternates: {
@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
     "@type": "Organization",
     name: "RENTS.ma",
     url: "https://rents.ma/en",
-    logo: "https://rents.ma/favicon/android-chrome-192x192.png",
+    logo: "https://rents.ma/favicon.png",
     description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",

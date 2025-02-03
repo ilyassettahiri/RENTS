@@ -2,14 +2,12 @@
 
 
 import PropTypes from 'prop-types';
-import InputAdornment from '@mui/material/InputAdornment';
 import { inputBaseClasses } from '@mui/material/InputBase';
 import { useTranslation } from 'react-i18next';
 
 import { DateRangePicker } from '@mui/x-date-pickers-pro';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

@@ -9,7 +9,6 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
-import InputAdornment from '@mui/material/InputAdornment';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
@@ -43,16 +42,15 @@ export default function FilterGuests({
         fullWidth
         value={totalGuests > 0 ? `${totalGuests} Guests` : ''}
         placeholder={t('Guest')}
-        startAdornment={
-          <InputAdornment position="start">
-            <Iconify width={24} icon="carbon:events" sx={{ mr: 1, color: 'text.disabled' }} />
-          </InputAdornment>
-        }
+
         onClick={handleOpen}
         sx={{
           height: 52,
           [`& .${inputBaseClasses.input}`]: {
             typography: 'subtitle1',
+            willChange: 'transform, opacity',
+            // If needed, override transition to use transform/opacity only
+            transition: 'transform 0.3s ease, opacity 0.3s ease',
           },
           ...sx,
         }}

@@ -29,7 +29,7 @@ export const metadata = {
     description: 'Trouvez des options de location fiables pour voitures, motos, propriétés et plus au Maroc.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
+        url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
         alt: 'RENTS.ma - Découvrez le plus grand marché de location au Maroc',
@@ -40,7 +40,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'RENTS.ma - Le plus grand marché de location au Maroc',
     description: 'Trouvez des locations fiables pour voitures, motos, propriétés et plus au Maroc.',
-    image: '/favicon/android-chrome-512x512.png', // A Twitter-specific image
+    image: '/favicon.png', // A Twitter-specific image
   },
 
   alternates: {
@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
     "@type": "Organization",
     name: "RENTS.ma",
     url: "https://rents.ma/fr",
-    logo: "https://rents.ma/favicon/android-chrome-192x192.png",
+    logo: "https://rents.ma/favicon.png",
     description: 'Le plus grand marché de location au Maroc : voitures, motos, propriétés, et plus.',
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",

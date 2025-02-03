@@ -29,7 +29,7 @@ export const metadata = {
     description: 'اكتشف خيارات موثوقة للإيجار من سيارات ودراجات وعقارات وأكثر في المغرب.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
+        url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
         alt: 'RENTS.ma - اكتشف أكبر سوق للإيجارات في المغرب',
@@ -40,7 +40,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'RENTS.ma - أكبر سوق للإيجارات في المغرب',
     description: 'اعثر على خيارات تأجير موثوقة للسيارات والدراجات والعقارات وغير ذلك في المغرب.',
-    image: '/favicon/android-chrome-512x512.png', // A Twitter-specific image
+    image: '/favicon.png', // A Twitter-specific image
   },
 
   alternates: {
@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
     "@type": "Organization",
     name: "RENTS.ma",
     url: "https://rents.ma/ar",
-    logo: "https://rents.ma/favicon/android-chrome-192x192.png",
+    logo: "https://rents.ma/favicon.png",
     description: 'أكبر سوق للإيجارات في المغرب، يضم سيارات وعقارات وغيرها.',
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",
