@@ -4,8 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import PropTypes from "prop-types";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Card from "@mui/material/Card";
-import { useTheme } from "@mui/material/styles";
+
 import Image from "src/components/image";
 import Divider from '@mui/material/Divider';
 
@@ -193,6 +192,7 @@ function CarouselBasic3({ data , jobUrl }) {
                 <Image
                   alt={`${item.title} - Find Your Next Job Opportunity in ${item.city} - RENTS.ma`}
                   src={item.coverUrl}
+                  priority
                   ratio={{ xs: '4/3', md: '1/1' }}
                   sx={{
                     width: '100%',

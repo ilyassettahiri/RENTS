@@ -54,7 +54,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
       images: attributes.images || [],
       specifications: attributes.specifications || [],
       recentListings: attributes.recentlistings || [],
-      sellerListings: attributes.sellerlistings || [],
+
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
       seller: attributes.seller || {},
@@ -195,7 +195,6 @@ export default function ServicePageView({ params, serviceData, seoDescription })
             <Divider sx={{ my: 8 }} />
 
 
-            <ListingsCarouselService tours={memoizedserviceData.sellerListings} title={t('Other listings from this store')} />
 
             <Typography variant="h4" sx={{ mt:9, mb: 6 }}> Similar Services  </Typography>
 

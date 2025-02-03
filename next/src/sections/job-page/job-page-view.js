@@ -6,7 +6,6 @@ import { useState, useEffect, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 
-import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';

@@ -299,7 +299,7 @@ function CarouselItem({ categoryy }) {
         {renderOverlay}
         <Image
           alt={`Hero image for ${categoryy} category`}
-
+          priority
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,

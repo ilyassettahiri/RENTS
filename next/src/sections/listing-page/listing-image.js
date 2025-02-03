@@ -296,13 +296,11 @@ function PhotoItem({ photo,  id , alttext, params }) {
 
 
   return (
-    <div
-
-    >
+    <>
       <Image
 
         alt={alttext}
-
+        priority
         src={photo}
         ratio={{ xs: '3/4', md: '4/3' }}
         onClick={handleImageClick}
@@ -315,7 +313,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
         open={lightbox.open}
         close={handleLightboxClose}
       />
-    </div>
+    </>
   );
 }
 

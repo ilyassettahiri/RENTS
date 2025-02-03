@@ -60,7 +60,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
       recentListings: attributes.recentlistings || [],
-      sellerListings: attributes.sellerlistings || [],
+
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
       seller: attributes.seller || {},
@@ -199,9 +199,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
 
 
-                <ListingsCarousel tours={memoizedListingData.sellerListings} title={t('Other listings from this store')} />
 
-                <Stack sx={{ my: {xs: 7 , md: 5} }} />
 
 
 

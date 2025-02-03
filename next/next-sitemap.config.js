@@ -200,18 +200,13 @@ const config = {
 
 
                 {
-                  loc: `/${lang}/${city.value}/${category.value}`,
+                  loc: `/${lang}/${city.value}/${categoryForRent}`,
 
 
 
                 },
 
-                {
-                  loc: `/${lang}/${city.value}/${category.value}/${categoryForRent}`,
 
-
-
-                },
 
 
 
@@ -248,12 +243,6 @@ const config = {
 
           },
 
-          {
-                  loc: `/${lang}/${city.value}`,
-
-
-
-          },
 
 
         ])
