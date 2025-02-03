@@ -1,11 +1,10 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo  } from 'react';
+import { useState, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 
-import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -13,12 +12,10 @@ import Typography from '@mui/material/Typography';
 
 import Review from 'src/sections/review/review';
 
-import ListingImageSkeleton from 'src/sections/listing-page/listing-image-skeleton';
 import ListingImage from 'src/sections/listing-page/listing-image';
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
 import ListingForm from 'src/sections/listing-page/listing-form';
-import ListingsCarouselService from 'src/sections/home/lisings-carousel-service';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
 

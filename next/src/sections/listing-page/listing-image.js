@@ -10,7 +10,6 @@ import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 
 import Image from 'src/components/image';
-import { varTranHover } from 'src/components/animate';
 import Lightbox, { useLightbox } from 'src/components/lightbox';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
@@ -27,53 +26,8 @@ import {
 
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-// ----------------------------------------------------------------------
 
-const THUMB_SIZE = 64;
 
-const StyledThumbnailsContainer = styled('div')(({ length, theme }) => ({
-  position: 'relative',
-  margin: theme.spacing(0, 'auto'),
-  '& .slick-slide': {
-    lineHeight: 0,
-  },
-
-  ...(length === 1 && {
-    maxWidth: THUMB_SIZE * 1 + 16,
-  }),
-
-  ...(length === 2 && {
-    maxWidth: THUMB_SIZE * 2 + 32,
-  }),
-
-  ...((length === 3 || length === 4) && {
-    maxWidth: THUMB_SIZE * 3 + 48,
-  }),
-
-  ...(length >= 5 && {
-    maxWidth: THUMB_SIZE * 6,
-  }),
-
-  ...(length > 3 && {
-    '&:before, &:after': {
-      ...bgGradient({
-        direction: 'to left',
-        startColor: `${alpha(theme.palette.background.default, 0)} 0%`,
-        endColor: `${theme.palette.background.default} 100%`,
-      }),
-      top: 0,
-      zIndex: 9,
-      content: "''",
-      height: '100%',
-      position: 'absolute',
-      width: (THUMB_SIZE * 2) / 3,
-    },
-    '&:after': {
-      right: 0,
-      transform: 'scaleX(-1)',
-    },
-  }),
-}));
 
 export default function ListingImage({ images, params }) {
 

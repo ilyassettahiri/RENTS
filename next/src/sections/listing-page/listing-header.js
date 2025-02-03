@@ -36,7 +36,6 @@ import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
-import Iconify from 'src/components/iconify';
 import LoginDialog from 'src/sections/auth/login-dialog';
 import ChatIcon from 'src/assets/icons/ChatIcon';
 import StoreIcon from 'src/assets/icons/StoreIcon';
@@ -100,21 +99,16 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   const router = useRouter();
 
 
-  const [open, setOpen] = useState(null);
+
   const [opencall, setOpencall] = useState(null);
 
 
-  const handleOpen = useCallback((event) => {
-    setOpen(event.currentTarget);
-  }, []);
 
   const handleOpenCall = useCallback((event) => {
     setOpencall(event.currentTarget);
   }, []);
 
-  const handleClose = useCallback(() => {
-    setOpen(null);
-  }, []);
+
 
   const handleCloseCall = useCallback(() => {
     setOpencall(null);

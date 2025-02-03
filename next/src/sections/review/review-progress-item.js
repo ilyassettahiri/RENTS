@@ -5,14 +5,13 @@ import Stack from '@mui/material/Stack';
 import Radio from '@mui/material/Radio';
 import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
 import LinearProgress from '@mui/material/LinearProgress';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+
 
 // ----------------------------------------------------------------------
 
@@ -34,7 +33,7 @@ export default function ReviewProgressItem({ rating, totals, index }) {
             >
               {5 - index}
             </Box>
-            <StarFilledIcon width={16} />
+
           </Stack>
 
           <LinearProgress

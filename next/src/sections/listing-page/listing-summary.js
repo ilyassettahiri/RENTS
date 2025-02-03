@@ -9,7 +9,6 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import Markdown from 'src/components/markdown';
-import Iconify from 'src/components/iconify';
 
 
 
