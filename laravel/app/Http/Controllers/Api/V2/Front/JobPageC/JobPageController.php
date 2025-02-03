@@ -340,12 +340,6 @@ class JobPageController extends JsonApiController
         $reviewslistings = $service->review()->orderBy('created_at')->get();
         $user = User::where('id', $service->user_id)->first();
 
-        $sellerlistings = $user->jobs()
-
-
-        ->orderBy('created_at', 'desc')  // Order by newest
-        ->take(20)                       // Limit to 20 results
-        ->get();
 
 
         $userStore = Onlinestore::where('user_id', $user->id)->first();
@@ -472,77 +466,6 @@ class JobPageController extends JsonApiController
 
 
 
-                    'sellerlistings' => $sellerlistings->map(function ($listing) {
-
-
-                        $images = $listing->servicesimg->map(function ($image) {
-                            return [
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        });
-
-                            $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                            $totalReviews = $reviews->count();
-                            $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-                            $user = User::where('id', $listing->user_id)->first();
-
-                            $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-
-
-                        return [
-
-                            'type' => 'listings',
-
-                            'id' => $listing->id, // Ensure id is included
-
-                            'attributes' => [
-                                'category' => 'jobs',
-
-                                'title' => $listing->title,
-                                'price' => $listing->price,
-                                'url' => $listing->url,
-
-                                'created_at' => $listing->created_at,
-                                'city' => $listing->city,
-
-                                'per' => $listing->typea,
-                                'currency' => $listing->currency,
-
-                                'id' => $listing->id,
-                                'phone' => $listing->phone,
-
-
-                                'jobtype' => $listing->responsibilities,
-
-                                'images' => $images,
-
-                                'status' => $listing->status,
-                                'picture' => $listing->picture,
-                                'user_id' => $listing->user_id,
-
-                                'averageRating' => $averageRating,
-                                'totalReviews' => $totalReviews,
-
-                                'seller' => [
-                                    'name' => $userStore ? $userStore->name : $user->name,
-                                    'id' => $user->id,
-
-                                    'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                    'created_at' => $user->created_at->toIso8601String(),
-                                    'url' => $userStore ? $userStore->url : null,  // Add the store URL here
-
-                                ],
-
-                            ],
-
-
-                        ];
-                    }),
 
 
 

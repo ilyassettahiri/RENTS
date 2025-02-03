@@ -235,9 +235,33 @@ export default async function ListingPage({ params }) {
     });
 
     const listingData = response.data;
+    const attributes = listingData?.data?.attributes || {};
 
+    // Extract the necessary fields from the API response
+    const listingTitle = attributes.title || '';
+    const price = attributes.price || '';
+    const description = attributes.description || '';
+    const picture = attributes.picture || '/favicon/android-chrome-512x512.png';
+    // Use the listing's end date (if available) as the price validity date
+    const priceValidUntil = attributes.enddate || '2025-12-31';
+    const aggregateRatingValue = attributes.average_rating || '0';
+    const reviewCount = attributes.total_reviews || '0';
+    // Ensure reviews are available; default to an empty array if not provided
+    const reviewsArray = attributes.reviewslistings || [];
 
-    const listingTitle = listingData?.data?.attributes?.title;
+    // Map each review from the API to a JSON-LD compliant review object
+    const reviewObjects = reviewsArray.map((review) => ({
+      "@type": "Review",
+      "author": review.name,
+      "datePublished": review.created_at,
+      "reviewBody": review.message,
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": review.rating,
+        "bestRating": "5",
+        "worstRating": "1",
+      },
+    }));
 
     const seoDescription =`هل تبحث عن ${translatedCategory} المثالي للإيجار في ${cityLabel}؟
     اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على RENTS.ma،
@@ -257,20 +281,28 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `${translatedCategory} للإيجار - ${translatedCategory} في ${cityLabel}`,
-              url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-              description: `اكتشف هذا العرض الحصري لـ ${translatedCategory} (${translatedCategory}) للإيجار في ${cityLabel} عبر RENTS.ma.`,
-              brand: {
+              "name": listingTitle,
+              "image": [`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`],
+              "description": stripHtmlTags(description),
+              "sku": listingData.data.id, // Use your product's ID here
+              "brand": {
                 "@type": "Brand",
-                name: "RENTS.ma",
+                "name": "RENTS.ma",
               },
-              offers: {
+              "offers": {
                 "@type": "Offer",
-                url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-                priceCurrency: "MAD", // استبدل بالعملة الفعلية إذا لزم الأمر
-                price: listingData.data?.attributes?.price || "اتصل للسعر",
-                availability: "http://schema.org/InStock",
+                "url": `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
+                "priceCurrency": "MAD",
+                "price": price,
+                "priceValidUntil": priceValidUntil,
+                "availability": "http://schema.org/InStock",
               },
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": aggregateRatingValue,
+                "reviewCount": reviewCount,
+              },
+              "review": reviewObjects,
             }),
           }}
         />

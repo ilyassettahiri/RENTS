@@ -115,8 +115,28 @@ export default async function JobPage({ params }) {
     });
 
     const jobData = response.data;
+    const attributes = jobData?.data?.attributes || {};
+    const listingTitle = attributes.title;
 
-    const listingTitle = jobData?.data?.attributes?.title;
+    // Use attributes.enddate or fallback to 30 days from now
+    const validThrough = attributes.enddate || new Date(new Date().setDate(new Date().getDate() + 30)).toISOString();
+
+    // Construct the baseSalary using either specifications.salary or attributes.price
+    const salaryValue = attributes.specifications?.salary || attributes.price;
+    const baseSalary = salaryValue
+      ? {
+          "@type": "MonetaryAmount",
+          "currency": attributes.currency || "MAD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": salaryValue,
+            "unitText": "MONTH"
+          }
+        }
+      : undefined;
+
+    // Use seller info from attributes.seller (if provided in your API)
+    const seller = attributes.seller || {};
 
     const seoDescription = `Looking for the best job opportunities in ${displayCity}?
     Explore top ${type} job listings like "${listingTitle}" exclusively on RENTS.ma,
@@ -136,26 +156,29 @@ export default async function JobPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "JobPosting",
-              title: `${type} Job in ${displayCity}`,
-              description: jobData.description || `Discover this ${type} job opportunity in ${displayCity}.`,
-              employmentType: jobData.employmentType || 'Full-time',
-              datePosted: jobData.datePosted || new Date().toISOString(),
-              validThrough: jobData.validThrough || null,
-              hiringOrganization: {
+              "title": attributes.title || `${type} Job in ${displayCity}`,
+              "description": stripHtmlTags(attributes.description || `Discover this ${type} job opportunity in ${displayCity}.`),
+              "employmentType": attributes.specifications?.employment_type || "Full-time",
+              "datePosted": attributes.created_at || new Date().toISOString(),
+              "validThrough": validThrough,
+              "hiringOrganization": {
                 "@type": "Organization",
-                name: jobData.companyName || 'Unknown Company',
-                sameAs: jobData.companyWebsite || null,
+                "name": seller.name || "Unknown Company",
+                "sameAs": "rents.ma"
               },
-              jobLocation: {
+              "jobLocation": {
                 "@type": "Place",
-                address: {
+                "address": {
                   "@type": "PostalAddress",
-                  addressLocality: city,
-                  addressCountry: 'Morocco',
-                },
+                  "streetAddress": attributes.address || "",
+                  "addressLocality": attributes.city || city,
+                  "addressRegion": attributes.city || "",
+                  "postalCode": attributes.zip || "",
+                  "addressCountry": attributes.country || "Morocco"
+                }
               },
-              baseSalary: jobData.salary || 'Not specified',
-            }),
+              ...(baseSalary ? { "baseSalary": baseSalary } : {})
+            })
           }}
         />
         <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
