@@ -212,8 +212,8 @@ export default async function JobPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "JobPosting",
-              "title": attributes.title || `${type} Job in ${displayCity}`,
-              "description": stripHtmlTags(attributes.description || `Discover this ${type} job opportunity in ${displayCity}.`),
+              "title": attributes.title ,
+              "description": stripHtmlTags(attributes.description),
               "employmentType": attributes.specifications?.employment_type || "Full-time",
               "datePosted": attributes.created_at || new Date().toISOString(),
               "validThrough": validThrough,
