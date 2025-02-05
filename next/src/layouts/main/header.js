@@ -27,7 +27,6 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 
 import { LanguagePopover } from 'src/layouts/main/language-popover';
 
-import { allLangs } from 'src/locales';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
@@ -181,7 +180,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
           <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
 
-          <LanguagePopover data-slot="localization"  currentLangValue={currentLang.value} data={allLangs} />
+          <LanguagePopover data-slot="localization" />
 
 
             <Badge badgeContent={unreadCount} color="error">

@@ -6,7 +6,6 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import Image from 'src/components/image';
-import { varHover, varTranHover } from 'src/components/animate';
 
 export default function TrendingTopicItem({ topic }) {
   const theme = useTheme();

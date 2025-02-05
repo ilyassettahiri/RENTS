@@ -34,7 +34,6 @@ import AuthService from 'src/services/auth-service';
 import { Box } from '@mui/system';
 
 import { useSettingsContext } from 'src/components/settings/context'; // Import useSettingsContext
-import BaseOptions from 'src/components/settings/drawer/base-options'; // Import BaseOptions
 
 
 

@@ -10,16 +10,16 @@ import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 
-import { useTranslate } from 'src/locales';
+import { useTranslate,allLangs } from 'src/locales';
 
-import { varHover } from 'src/components/animate';
+
 import { FlagIcon } from 'src/components/iconifyy';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { useSettingsContext } from 'src/components/settings/context';
 
 // ----------------------------------------------------------------------
 
-export function LanguagePopover({ data = [], sx, ...other }) {
+export function LanguagePopover({  sx, ...other }) {
   const popover = usePopover();
   const settings = useSettingsContext();
   const { onChangeLang, currentLang } = useTranslate();
@@ -42,15 +42,14 @@ export function LanguagePopover({ data = [], sx, ...other }) {
     <>
       <IconButton
 
-        whileTap="tap"
-        whileHover="hover"
-        variants={varHover(1.05)}
+
+
         onClick={popover.onOpen}
         sx={{
           p: 0,
           width: 40,
           height: 40,
-          ...(popover.open && { bgcolor: 'action.selected' }),
+
           ...sx,
         }}
         {...other}
@@ -60,7 +59,7 @@ export function LanguagePopover({ data = [], sx, ...other }) {
 
       <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
         <MenuList sx={{ width: 160, minHeight: 72 }}>
-          {data?.map((option) => (
+          {allLangs?.map((option) => (
             <MenuItem
               key={option.value}
               selected={option.value === currentLang.value}
@@ -79,10 +78,6 @@ export function LanguagePopover({ data = [], sx, ...other }) {
 
 // PropTypes validation
 LanguagePopover.propTypes = {
-  data: PropTypes.arrayOf(PropTypes.shape({
-    value: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
-    countryCode: PropTypes.string.isRequired,
-  })), // 'data' should be an array of objects with specific properties
+
   sx: PropTypes.object,    // 'sx' should be an object
 };
