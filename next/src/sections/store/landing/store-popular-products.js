@@ -91,7 +91,7 @@ export default function StorePopularProducts({
       }}
     >
       <Typography
-        variant="h4"
+        variant="h6"
 
       >
         {t('PopularCities')}

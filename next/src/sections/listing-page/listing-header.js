@@ -243,7 +243,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
               ) : (
                 <Stack spacing={0.5} direction="row" alignItems="center">
                   <StarFilledIcon color= '#FFAB00'  />
-                  <Box sx={{ typography: 'h6' }}>
+                  <Box >
                     {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
                   </Box>
                   <Box variant="body2" sx={{ color: 'text.secondary' }}>
@@ -303,13 +303,13 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                     <Link
                       component={RouterLink}
                       href={`${paths.eCommerce.stores}/${sellerUrl}`}  // Conditionally set href
-                      variant="subtitle2"
+
                       color="inherit"
                     >
 
 
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                            <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <TextMaxLine variant="subtitle0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {capitalizeFirstLetter(name)}
                             </TextMaxLine>
                             <Verified />
@@ -321,7 +321,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <TextMaxLine variant="subtitle0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                 {capitalizeFirstLetter(name)}
                               </TextMaxLine>
                               <Verified />
@@ -395,7 +395,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           <StyledButton
 
-
+          aria-label="faon"
 
           onClick={() => {
             const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
@@ -412,13 +412,13 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           </StyledButton>
 
-          <StyledButton onClick={handleChatClick}>
+          <StyledButton onClick={handleChatClick} aria-label="facen">
             <ChatIcon width={24} height={24}/>
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
 
           </StyledButton>
 
-          <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}>
+          <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'} aria-label="fk icon">
             <PhoneIcon width={26} />
             <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Call')}</Typography>
 
@@ -457,7 +457,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
 
-          <StyledButton>
+          <StyledButton aria-label="faook icon">
             <PhoneIcon width={26} />
             <Typography variant="subtitle2">
 

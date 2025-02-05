@@ -222,7 +222,7 @@ export default function Footer() {
 
               <Stack spacing={2} alignItems={{ xs: 'center', md: 'flex-start' }}>
 
-                <Typography variant="h6">{t('importantLinks')}</Typography>
+                <Typography variant="bodyh6">{t('importantLinks')}</Typography>
 
 
                 <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
@@ -376,7 +376,7 @@ export function ListDesktop({ list }) {
 
   return (
     <Stack spacing={1.5} alignItems="flex-start">
-      <Typography variant="h6"> {t(list.subheader)}</Typography>
+      <Typography variant="bodyh6"> {t(list.subheader)}</Typography>
       {list.items?.map((link) => (
         <Typography
           key={link.title}
@@ -489,7 +489,7 @@ function AppStoreButton({ ...other }) {
             Download on the
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="bodyh6" sx={{ mt: -0.5 }}>
             Apple Store
           </Typography>
         </Stack>
@@ -501,7 +501,7 @@ function AppStoreButton({ ...other }) {
             Download from
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="bodyh6" sx={{ mt: -0.5 }}>
             Google Play
           </Typography>
         </Stack>

@@ -10,7 +10,7 @@ import ListingItem from 'src/sections/components/listings/list/listing-item';
 export default function ListingsCarousel({ tours, title }) {
   return (
     <>
-      <Typography variant="h4" sx={{ my: 3 }}>
+      <Typography variant="h6" sx={{ my: 3 }}>
         {title}
       </Typography>
 

@@ -333,7 +333,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                    <TextMaxLine variant="subtitle2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <TextMaxLine variant="body0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {capitalizeFirstLetter(seller.name)}
                     </TextMaxLine>
                     <Verified />
@@ -369,13 +369,13 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
               <Stack spacing={1.8} direction="row" alignItems="center" flexShrink={0}>
 
-                <StyledButton>
+                <StyledButton aria-label="facon">
 
                   <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                 </StyledButton>
 
 
-                <StyledButton>
+                <StyledButton aria-label="faok icon">
 
                   <WhatsappIcon width={22}
 
@@ -392,7 +392,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
 
-                <StyledButton>
+                <StyledButton aria-label="faceboon">
 
                   <ChatIcon width={22} onClick={handleChatClick}/>
 
@@ -437,7 +437,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
               <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-              <StyledButton>
+              <StyledButton aria-label="facebookon">
 
                 <PhoneIcon width={24} />
                 <Typography variant="subtitle2">
