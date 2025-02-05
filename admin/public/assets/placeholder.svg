@@ -2,7 +2,7 @@
   xmlns:xlink="http://www.w3.org/1999/xlink">
   <radialGradient id="a" cx="50%" cy="46.801102%" r="95.497112%">
     <stop offset="0" stop-color="#fff" stop-opacity="0" />
-    <stop offset="1" stop-color="#919eab" stop-opacity=".48" />
+    <stop offset="1" stop-color="#637381" stop-opacity=".48" />
   </radialGradient>
   <path d="m88 86h512v512h-512z" fill="url(#a)" fill-rule="evenodd" transform="translate(-88 -86)" />
 </svg>

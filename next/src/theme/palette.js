@@ -107,7 +107,7 @@ export function palette(mode) {
     mode: 'light',
     text: {
       primary: grey[800],
-      secondary: grey[500],
+      secondary: grey[600],
       disabled: grey[500],
     },
     background: {
@@ -126,7 +126,7 @@ export function palette(mode) {
     mode: 'dark',
     text: {
       primary: '#FFFFFF',
-      secondary: grey[500],
+      secondary: grey[700],
       disabled: grey[600],
     },
     background: {

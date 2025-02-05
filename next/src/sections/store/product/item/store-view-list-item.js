@@ -188,7 +188,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
 
               color="inherit">
-                <TextMaxLine variant="h6" line={1}>
+                <TextMaxLine variant="h4" line={1}>
 
                   {capitalizeFirstLetter(product.attributes.title)}
                 </TextMaxLine>
@@ -202,7 +202,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <TimeIcon color="#919EAB" width={13} />
+                        <TimeIcon color="#637381" width={13} />
 
 
 

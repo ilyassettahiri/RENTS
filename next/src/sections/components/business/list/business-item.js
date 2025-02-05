@@ -232,7 +232,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 </Link>
 
 
-                <TextMaxLine variant="h6" line={1}>
+                <TextMaxLine line={1}>
 
 
                 <Markdown content={description}  />
@@ -351,7 +351,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                           alignItems="center"
                           sx={{ typography: 'body2', color: 'text.secondary' }}
                         >
-                            <LocationIcon width={17} height={15} color="#919EAB" />
+                            <LocationIcon width={17} height={15} color="#637381" />
 
 
                               <Box sx={{ml: 0.3, typography: 'caption' }}>

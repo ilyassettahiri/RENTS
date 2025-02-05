@@ -341,7 +341,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                             alignItems="center"
                             sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                              <StoreIcon  color="#919EAB"/>
+                              <StoreIcon  color="#637381"/>
                               <Link component={RouterLink}
 
                               href={`${paths.eCommerce.stores}/${sellerUrl}`}

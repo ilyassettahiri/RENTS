@@ -60,8 +60,7 @@ export const viewport = {
 
   themeColor: '#17c1e8',
   initialScale: 1.0,
-  maximumScale: 1.0,
-  userScalable: false, // Prevent user scaling
+
 };
 
 export default function RootLayout({ children }) {

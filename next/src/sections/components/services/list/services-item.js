@@ -322,7 +322,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                               alignItems="center"
                               sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                                <LocationIcon width={17} height={15} color="#919EAB"   />
+                                <LocationIcon width={17} height={15} color="#637381"   />
 
 
                                   <Box sx={{ml: 0.3, typography: 'caption' }}>
@@ -430,7 +430,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                     color="inherit"
                   >
-                    <TextMaxLine variant="h6" line={1}>
+                    <TextMaxLine variant="h4" line={1}>
 
                       {capitalizeFirstLetter(title)}
                     </TextMaxLine>

@@ -25,6 +25,11 @@ export const StyledContainer = styled(Box, {
 })(({ axis, slideSpacing }) => ({
   display: 'flex',
   backfaceVisibility: 'hidden',
+
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+
   ...(axis === 'x' && {
     touchAction: 'pan-y pinch-zoom',
     marginLeft: `calc(${slideSpacing} * -1)`,
@@ -66,7 +71,7 @@ export function Carousel({ carousel, children, sx, slotProps }) {
   return (
     <StyledRoot sx={sx} axis={axis} ref={mainRef} dir={direction} className={carouselClasses.root}>
       <StyledContainer
-
+        component="ul"
         axis={axis}
         slideSpacing={slideSpacing}
         className={carouselClasses.container}

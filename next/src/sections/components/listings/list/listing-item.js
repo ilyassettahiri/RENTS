@@ -247,7 +247,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                     href={`${paths.travel.tour}/${city}/${category}/${type}/${url}`}
                     color="inherit"
                   >
-                    <TextMaxLine variant="h6" line={1}>
+                    <TextMaxLine variant="h4" line={1}>
 
                       {capitalizeFirstLetter(title)}
                     </TextMaxLine>
@@ -347,7 +347,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                       alignItems="center"
                       sx={{ typography: 'body2', color: 'text.secondary' }}
                     >
-                        <LocationIcon width={17} height={15} color="#919EAB"  />
+                        <LocationIcon width={17} height={15} color="#637381"  />
 
 
                           <Box sx={{ typography: 'caption', ml: 0.3 }} >
