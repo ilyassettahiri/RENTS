@@ -85,7 +85,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
         <TableCell onClick={handleRowClick}>{fDate(row.created_at)}</TableCell>
 
         <TableCell align="right" padding="none">
-          <IconButton onClick={handleOpen}>
+          <IconButton onClick={handleOpen} aria-label="Open overflow-menu-vertical">
             <Iconify icon="carbon:overflow-menu-vertical" />
           </IconButton>
         </TableCell>

@@ -131,7 +131,7 @@ export default function ElearningCourseDetailsLessonsDialog({
         },
       }}
     >
-      <IconButton onClick={onClose} sx={{ top: 8, left: 8, zIndex: 9, position: 'absolute' }}>
+      <IconButton aria-label="Open closeicone" onClick={onClose} sx={{ top: 8, left: 8, zIndex: 9, position: 'absolute' }}>
         <Iconify icon="carbon:close" />
       </IconButton>
 

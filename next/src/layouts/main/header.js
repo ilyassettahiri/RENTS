@@ -184,7 +184,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
 
             <Badge badgeContent={unreadCount} color="error">
-              <IconButton onClick={handleChatClick} size="small" color="inherit">
+              <IconButton onClick={handleChatClick} size="small" color="inherit" aria-label="Open chat">
                 <ChatIcon width={24} height={24}/>
               </IconButton>
             </Badge>
@@ -195,6 +195,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
                   size="small"
                   color="inherit"
                   sx={{ p: 0 }}
+                  aria-label="user info"
                 >
                   <UserIcon width={26} height={26}/>
                 </IconButton>

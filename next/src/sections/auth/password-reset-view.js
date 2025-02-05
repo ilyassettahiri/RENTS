@@ -94,7 +94,7 @@ export default function PasswordResetView({ searchParams }) {
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton edge="end">
+                  <IconButton edge="end" aria-label="view password icon">
                     <Iconify icon="carbon:view-off" />
                   </IconButton>
                 </InputAdornment>
@@ -108,7 +108,7 @@ export default function PasswordResetView({ searchParams }) {
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton edge="end">
+                  <IconButton edge="end" aria-label="hide password icon">
                     <Iconify icon="carbon:view-off" />
                   </IconButton>
                 </InputAdornment>

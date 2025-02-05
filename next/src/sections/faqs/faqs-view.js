@@ -85,7 +85,7 @@ export default function FaqsView({ faqData }) {
                 borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
               }}
             >
-              <IconButton onClick={mobileOpen.onTrue}>
+              <IconButton onClick={mobileOpen.onTrue} aria-label="Oen chat">
                 <Iconify icon="carbon:menu" />
               </IconButton>
             </Stack>

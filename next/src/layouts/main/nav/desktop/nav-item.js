@@ -38,7 +38,7 @@ const NavItem = forwardRef(
         {t(title)}
 
         {hasChild && <IconButton
-
+                  aria-label="Open menu"
                   size="small"
                   color="inherit"
                   sx={{ml: 0.5 }}

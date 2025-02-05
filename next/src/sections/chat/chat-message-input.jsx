@@ -59,22 +59,22 @@ export function ChatMessageInput({
         placeholder={t('Type a message')}
         disabled={disabled}
         startAdornment={
-          <IconButton>
+          <IconButton aria-label="Open smilling face">
             <Iconify icon="eva:smiling-face-fill" />
           </IconButton>
         }
         endAdornment={
           <Stack direction="row" sx={{ flexShrink: 0 }}>
-            <IconButton onClick={handleSendMessage}>
+            <IconButton onClick={handleSendMessage} aria-label="Open paper plane">
               <Iconify icon="eva:paper-plane-fill" />
             </IconButton>
-            <IconButton onClick={handleAttach}>
+            <IconButton onClick={handleAttach} aria-label="Open gallery">
               <Iconify icon="solar:gallery-add-bold" />
             </IconButton>
-            <IconButton onClick={handleAttach}>
+            <IconButton onClick={handleAttach} aria-label="Open attach">
               <Iconify icon="eva:attach-2-fill" />
             </IconButton>
-            <IconButton>
+            <IconButton aria-label="Open microphone">
               <Iconify icon="solar:microphone-bold" />
             </IconButton>
           </Stack>

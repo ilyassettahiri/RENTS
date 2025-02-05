@@ -42,7 +42,7 @@ export default function FaqGeneraleSkeleton() {
         }}
       >
         <Skeleton variant="circular">
-          <IconButton>
+          <IconButton aria-label="Open cat">
             <Skeleton variant="circular" width={24} height={24} />
           </IconButton>
         </Skeleton>

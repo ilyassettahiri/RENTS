@@ -68,7 +68,7 @@ export default function EcommerceAccountPaymentCard({ card }) {
             width={24}
           />
 
-          <IconButton onClick={handleOpen}>
+          <IconButton onClick={handleOpen} aria-label="Open overflow-menu-vertical">
             <Iconify icon="carbon:overflow-menu-vertical" />
           </IconButton>
         </Stack>
@@ -77,7 +77,7 @@ export default function EcommerceAccountPaymentCard({ card }) {
           <Typography variant="h6">
             {numberShow.value ? cardNumber : `**** **** **** ${cardNumber.slice(-4)}`}
           </Typography>
-          <IconButton onClick={numberShow.onToggle}>
+          <IconButton onClick={numberShow.onToggle} aria-label="Open view-off">
             <Iconify icon={numberShow.value ? 'carbon:view' : 'carbon:view-off'} />
           </IconButton>
         </Stack>

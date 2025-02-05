@@ -173,7 +173,7 @@ export default function RegisterView() {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end">
+                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="register user icon">
                   <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                 </IconButton>
               </InputAdornment>
@@ -188,7 +188,7 @@ export default function RegisterView() {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end">
+                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="view icon">
                   <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                 </IconButton>
               </InputAdornment>

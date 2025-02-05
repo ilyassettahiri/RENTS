@@ -249,7 +249,7 @@ export default function Nav({ open, onClose }) {
           <Typography variant="subtitle2">
             {settings.themeMode === 'dark' ? t('LightMode') : t('DarkMode')}
           </Typography>
-          <IconButton>
+          <IconButton aria-label="theme dark mode">
             <Iconify icon={settings.themeMode === 'dark' ? 'carbon:asleep-filled' : 'carbon:asleep'} />
           </IconButton>
         </ListItemButton>

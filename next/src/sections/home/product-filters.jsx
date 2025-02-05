@@ -95,14 +95,14 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         </Typography>
 
         <Tooltip title="Reset">
-          <IconButton onClick={filters.onResetState}>
+          <IconButton onClick={filters.onResetState} aria-label="On chat">
             <Badge color="error" variant="dot" invisible={!canReset}>
               <Iconify icon="solar:restart-bold" />
             </Badge>
           </IconButton>
         </Tooltip>
 
-        <IconButton onClick={onClose}>
+        <IconButton onClick={onClose} aria-label="Ohat">
           <Iconify icon="mingcute:close-line" />
         </IconButton>
       </Box>

@@ -287,7 +287,7 @@ export default function DashboardPersonalView() {
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end">
+                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Opt">
                       <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                     </IconButton>
                   </InputAdornment>
@@ -302,7 +302,7 @@ export default function DashboardPersonalView() {
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end">
+                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Opchat">
                       <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                     </IconButton>
                   </InputAdornment>
@@ -317,7 +317,7 @@ export default function DashboardPersonalView() {
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end">
+                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Open cha">
                       <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                     </IconButton>
                   </InputAdornment>

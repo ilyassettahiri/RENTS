@@ -110,21 +110,34 @@ export default function ComingSoonView() {
         sx={{ my: 5 }}
       />
 
-      <Stack direction="row" justifyContent="center">
-                  <IconButton color="primary">
-                    <Iconify icon="mdi:facebook" />
-                  </IconButton>
-                  <IconButton color="primary">
-                    <Iconify icon="mdi:instagram" />
-                  </IconButton>
+                  <Stack direction="row" alignItems="center">
+                    <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary" aria-label="facebook icon">
+                        <Iconify icon="mdi:facebook" />
+                      </IconButton>
+                    </a>
+                    <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary" aria-label="instagram icon">
+                        <Iconify icon="mdi:instagram" />
+                      </IconButton>
+                    </a>
 
-                  <IconButton color="primary">
-                    <Iconify icon="mdi:twitter" />
-                  </IconButton>
-                  <IconButton color="primary">
-                    <Iconify icon="mdi:linkedin" />
-                  </IconButton>
-      </Stack>
+                    <a href="https://www.pinterest.com/rents025/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary" aria-label="pinterest icon">
+                        <Iconify icon="mdi:pinterest" />
+                      </IconButton>
+                    </a>
+                    <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary" aria-label="twitter icon">
+                        <Iconify icon="mdi:twitter" />
+                      </IconButton>
+                    </a>
+                    <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
+                      <IconButton color="primary" aria-label="linkedin icon">
+                        <Iconify icon="mdi:linkedin" />
+                      </IconButton>
+                    </a>
+                  </Stack>
     </>
   );
 }

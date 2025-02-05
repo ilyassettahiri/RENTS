@@ -49,6 +49,7 @@ export function RemoveButton({ sx, ...other }) {
   return (
     <IconButton
       size="small"
+      aria-label="remove uploaded file"
       sx={{
         p: 0.35,
         top: 4,

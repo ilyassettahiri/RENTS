@@ -152,7 +152,7 @@ export default function LoginView() {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end">
+                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Open login icon">
                   <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                 </IconButton>
               </InputAdornment>

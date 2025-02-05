@@ -41,7 +41,7 @@ export function LanguagePopover({  sx, ...other }) {
   return (
     <>
       <IconButton
-
+        aria-label="Open lang"
 
 
         onClick={popover.onOpen}

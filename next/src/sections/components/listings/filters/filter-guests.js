@@ -122,6 +122,7 @@ function Input({ title, caption, total, onDecrease, onIncrement }) {
         <IconButton
           disabled={total < 1}
           onClick={onDecrease}
+          aria-label="Open subtract-alt"
           sx={{
             p: 0,
             [`&.${iconButtonClasses.disabled}`]: {
@@ -134,7 +135,7 @@ function Input({ title, caption, total, onDecrease, onIncrement }) {
 
         {total}
 
-        <IconButton onClick={onIncrement} sx={{ p: 0 }}>
+        <IconButton onClick={onIncrement} sx={{ p: 0 }} aria-label="Open add-alt">
           <Iconify icon="carbon:add-alt" />
         </IconButton>
       </Stack>

@@ -63,12 +63,12 @@ export default function EcommerceCartItem({ product, wishlist }) {
 
       <Stack sx={{ width: 120, typography: 'subtitle2' }}> {fCurrency(product.price)} </Stack>
 
-      <IconButton>
+      <IconButton aria-label="trash icon ">
         <Iconify icon="carbon:trash-can" />
       </IconButton>
 
       {wishlist && (
-        <IconButton>
+        <IconButton aria-label="Open shopping-cart">
           <Iconify icon="carbon:shopping-cart-plus" />
         </IconButton>
       )}

@@ -25,6 +25,7 @@ export default function PlayerDialog({ videoPath, open, onClose, ...other }) {
     >
       <IconButton
         size="large"
+        aria-label="play button"
         onClick={onClose}
         sx={{
           top: 24,

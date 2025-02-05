@@ -65,7 +65,7 @@ export function ChatNavAccount({ sender }) {
           />
 
           <Tooltip title="Log out">
-            <IconButton color="error">
+            <IconButton color="error" aria-label="view error">
               <Iconify icon="ic:round-power-settings-new" />
             </IconButton>
           </Tooltip>

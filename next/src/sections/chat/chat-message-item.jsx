@@ -98,15 +98,15 @@ export function ChatMessageItem({authuser, message, participants, sender, onOpen
         ...(isMessageFromCurrentUser && { right: 0, left: 'unset' }),
       }}
     >
-      <IconButton size="small">
+      <IconButton size="small" aria-label="send reply">
         <Iconify icon="solar:reply-bold" width={16} />
       </IconButton>
 
-      <IconButton size="small">
+      <IconButton size="small" aria-label="Open smiling">
         <Iconify icon="eva:smiling-face-fill" width={16} />
       </IconButton>
 
-      <IconButton size="small">
+      <IconButton size="small" aria-label="Open trash">
         <Iconify icon="solar:trash-bin-trash-bold" width={16} />
       </IconButton>
     </Stack>

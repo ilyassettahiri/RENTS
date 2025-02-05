@@ -19,7 +19,7 @@ export default function ReviewProgressItem({ rating, totals, index }) {
   return (
     <FormControlLabel
       value={rating.value}
-      control={<Radio sx={{ display: 'none' }} />}
+      control={<Radio sx={{ display: 'none' }} inputProps={{ 'aria-label': `Rating ${5 - index}` }} />}
       label={
         <Stack alignItems="center" direction="row">
           <Stack direction="row" alignItems="center">

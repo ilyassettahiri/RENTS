@@ -90,19 +90,19 @@ export function ChatHeaderDetail({ collapseNav, participants, loading }) {
       {group ? renderGroup : renderSingle}
 
       <Stack direction="row" flexGrow={1} justifyContent="flex-end">
-        <IconButton>
+        <IconButton aria-label="Open phone">
           <Iconify icon="solar:phone-bold" />
         </IconButton>
 
-        <IconButton>
+        <IconButton aria-label="Open video camera">
           <Iconify icon="solar:videocamera-record-bold" />
         </IconButton>
 
-        <IconButton onClick={handleToggleNav}>
+        <IconButton onClick={handleToggleNav} aria-label="Open collapse">
           <Iconify icon={!collapseDesktop ? 'ri:sidebar-unfold-fill' : 'ri:sidebar-fold-fill'} />
         </IconButton>
 
-        <IconButton onClick={popover.onOpen}>
+        <IconButton onClick={popover.onOpen} aria-label="Open more icon">
           <Iconify icon="eva:more-vertical-fill" />
         </IconButton>
       </Stack>

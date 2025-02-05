@@ -18,7 +18,7 @@ import Verified from 'src/sections/components/listings/list/verified';
 export function ChatRoomParticipantDialog({ participant, open, onClose }) {
   return (
     <Dialog fullWidth maxWidth="xs" open={open} onClose={onClose}>
-      <IconButton onClick={onClose} sx={{ position: 'absolute', right: 8, top: 8 }}>
+      <IconButton onClick={onClose} sx={{ position: 'absolute', right: 8, top: 8 }} aria-label="Open close line">
         <Iconify icon="mingcute:close-line" />
       </IconButton>
 
@@ -58,6 +58,7 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
             <IconButton
               size="small"
               color="error"
+              aria-label="Open phone icon"
               sx={{
                 borderRadius: 1,
                 bgcolor: (theme) => varAlpha(theme.vars.palette.error.mainChannel, 0.08),
@@ -72,6 +73,7 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
             <IconButton
               size="small"
               color="info"
+              aria-label="Open chat-round-dots-bold"
               sx={{
                 borderRadius: 1,
                 bgcolor: (theme) => varAlpha(theme.vars.palette.info.mainChannel, 0.08),
@@ -86,6 +88,7 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
             <IconButton
               size="small"
               color="primary"
+              aria-label="Open mail-24-filled"
               sx={{
                 borderRadius: 1,
                 bgcolor: (theme) => varAlpha(theme.vars.palette.primary.mainChannel, 0.08),
@@ -100,6 +103,7 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
             <IconButton
               size="small"
               color="secondary"
+              aria-label="Open videocamera"
               sx={{
                 borderRadius: 1,
                 bgcolor: (theme) => varAlpha(theme.vars.palette.secondary.mainChannel, 0.08),

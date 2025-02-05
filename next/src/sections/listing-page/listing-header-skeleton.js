@@ -28,7 +28,7 @@ export default function ListingHeaderSkeleton() {
       <Stack spacing={3} direction="row" sx={{ mb: 2 }}>
         <Skeleton variant="text" width="60%" height={40} />
         <Stack direction="row" alignItems="center" flexShrink={0}>
-          <IconButton disabled>
+          <IconButton disabled aria-label="Open czat">
             <Skeleton variant="circular" width={40} height={40} />
           </IconButton>
           <Checkbox disabled icon={<Skeleton variant="circular" width={40} height={40} />} />

@@ -87,14 +87,14 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
         </Typography>
 
         <Tooltip title="Reset">
-          <IconButton onClick={filters.onResetState}>
+          <IconButton onClick={filters.onResetState} aria-label="Open cheet">
             <Badge color="error" variant="dot" invisible={!canReset}>
               <Iconify icon="solar:restart-bold" />
             </Badge>
           </IconButton>
         </Tooltip>
 
-        <IconButton onClick={onClose}>
+        <IconButton onClick={onClose} aria-label="Open chsst">
           <Iconify icon="mingcute:close-line" />
         </IconButton>
       </Box>

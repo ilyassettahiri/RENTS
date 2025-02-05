@@ -44,7 +44,7 @@ export default function NavMobile({ data }) {
 
   return (
     <>
-      <IconButton onClick={mobileOpen.onTrue} sx={{  color: 'inherit' }}>
+      <IconButton onClick={mobileOpen.onTrue} sx={{  color: 'inherit' }} aria-label="Open menu icon">
         <MenuIcon width={24} height={24}/>
       </IconButton>
 

@@ -51,7 +51,7 @@ export default function EcommerceAccountOrdersTableToolbar({
       </Typography>
 
       <Tooltip title="Delete">
-        <IconButton color="inherit">
+        <IconButton color="inherit" aria-label="Open trash">
           <Iconify icon="carbon:trash-can" />
         </IconButton>
       </Tooltip>

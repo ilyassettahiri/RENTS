@@ -178,14 +178,14 @@ export function ChatNav({
           </>
         )}
 
-        <IconButton onClick={handleToggleNav}>
+        <IconButton onClick={handleToggleNav} aria-label="Open arrow-ios-forward-fill">
           <Iconify
             icon={collapseDesktop ? 'eva:arrow-ios-forward-fill' : 'eva:arrow-ios-back-fill'}
           />
         </IconButton>
 
         {!collapseDesktop && (
-          <IconButton onClick={handleClickCompose}>
+          <IconButton onClick={handleClickCompose} aria-label="Open user plus">
             <Iconify width={24} icon="solar:user-plus-bold" />
           </IconButton>
         )}
