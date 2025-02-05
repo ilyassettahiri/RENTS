@@ -61,7 +61,8 @@ export default function FilterTime({
               [`& .${inputBaseClasses.input}`]: {
                 py: 0.5,
                 height: 52,
-                typography: 'subtitle1',
+                typography: 'body0',
+                color: '#454F5B',
               },
               [`& .MuiOutlinedInput-notchedOutline`]: {
                 border: 'none', // Removes the border
@@ -76,7 +77,8 @@ export default function FilterTime({
 
         sx={{
           [`& .MuiInputLabel-root`]: { // Target the input labels for start and end dates
-            typography: 'subtitle1',
+            typography: 'body0',
+            color: '#454F5B',
           },
         }}
       />

@@ -225,7 +225,7 @@ export default function Footer() {
                 <Typography variant="bodyh6">{t('importantLinks')}</Typography>
 
 
-                <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
 
                 href={paths.travel.contact}
                 >
@@ -233,7 +233,7 @@ export default function Footer() {
                 </Link>
 
 
-                  <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
 
                   href={paths.support}
                   >
@@ -241,7 +241,7 @@ export default function Footer() {
                   </Link>
 
 
-                  <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
 
                   href={paths.travel.posts}
                   >
@@ -249,19 +249,19 @@ export default function Footer() {
                   </Link>
 
 
-                  <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
                   href={paths.travel.privacy}
                   >
                   {t('privacyPolicy')}
                   </Link>
 
-                  <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
                   href={paths.travel.termcondition}
                   >
                   {t('termsOfService')}
                   </Link>
 
-                  <Link variant="subtitle2" sx={{ color: 'text.secondary' }}
+                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
 
                   href={paths.travel.about}
                   >
@@ -351,7 +351,7 @@ export default function Footer() {
           justifyContent="center"
           sx={{ py: 2, textAlign: 'center' }}
         >
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          <Typography variant="caption" sx={{ color: '#C4CDD5' }}>
             © 2025 RENTS . {t('allRightsReserved')}
           </Typography>
 
@@ -383,10 +383,10 @@ export function ListDesktop({ list }) {
           variant="caption"
           onClick={() => handleClick(link.value)}
           sx={{
-            color: 'text.secondary',
+            color: '#C4CDD5',
             cursor: 'pointer',
             '&:hover': {
-              color: 'text.primary',
+              color: '#FFFFFF',
             },
           }}
         >
@@ -452,7 +452,7 @@ export function ListMobile({ list }) {
               href={link.path}
               variant="caption"
               sx={{
-                color: 'text.secondary',
+                color: '#C4CDD5',
                 '&:hover': {
                   color: 'text.primary',
                 },

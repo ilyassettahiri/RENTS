@@ -46,11 +46,17 @@ export default function FilterGuests({
         onClick={handleOpen}
         sx={{
           height: 52,
+
           [`& .${inputBaseClasses.input}`]: {
-            typography: 'subtitle1',
+            typography: 'body0',
             willChange: 'transform, opacity',
+
             // If needed, override transition to use transform/opacity only
             transition: 'transform 0.3s ease, opacity 0.3s ease',
+
+            '&::placeholder': {
+                color: '#454F5B',
+              },
           },
           ...sx,
         }}
@@ -107,7 +113,7 @@ function Input({ title, caption, total, onDecrease, onIncrement }) {
   return (
     <Stack direction="row">
       <Stack spacing={0.5} sx={{ flexGrow: 1 }}>
-        <Typography variant="subtitle1">{title}</Typography>
+        <Typography variant="subtitle0">{title}</Typography>
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           {caption}
         </Typography>
@@ -117,7 +123,7 @@ function Input({ title, caption, total, onDecrease, onIncrement }) {
         direction="row"
         alignItems="center"
         justifyContent="space-between"
-        sx={{ width: 100, typography: 'subtitle1' }}
+        sx={{ width: 100, typography: 'subtitle0' }}
       >
         <IconButton
           disabled={total < 1}

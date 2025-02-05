@@ -93,11 +93,11 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
 
 
             <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography sx={{ typography: 'h5' }}>Price</Typography>
+              <Typography sx={{ typography: 'bodyh6' }}>Price</Typography>
               <ProductPrice
                 price={price}
                 per={per}
-                sx={{ typography: 'h5' }}
+                sx={{ typography: 'bodyh6' }}
               />
             </Stack>
 
@@ -156,7 +156,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
             {startDate && endDate && (
               <>
                 <Box display="flex">
-                  <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+                  <Typography component="span" variant="subtitle0" sx={{ flexGrow: 1 }}>
 
                     {t('TotalDays')}
                   </Typography>
@@ -164,7 +164,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                   <Box sx={{ textAlign: 'right' }}>
                     <Typography
                       component="span"
-                      variant="subtitle1"
+                      variant="subtitle0"
                       sx={{ display: 'block', color: 'error.main' }}
                     >
                       {totalDays} {t('Day')}
@@ -173,7 +173,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                 </Box>
 
                 <Box display="flex">
-                  <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+                  <Typography component="span" variant="subtitle0" sx={{ flexGrow: 1 }}>
 
                     {t('Total')}
                   </Typography>
@@ -181,7 +181,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                   <Box sx={{ textAlign: 'right' }}>
                     <Typography
                       component="span"
-                      variant="subtitle1"
+                      variant="subtitle0"
                       sx={{ display: 'block', color: 'error.main' }}
                     >
 
@@ -193,7 +193,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                         price={totalPrice}
 
 
-                        sx={{ typography: 'subtitle1' }}
+                        sx={{ typography: 'subtitle0' }}
 
                       />
 
@@ -216,7 +216,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                 sessionStorage.setItem('startDate', startDate);
                 sessionStorage.setItem('endDate', endDate);
               }}
-              sx={{ typography: 'subtitle1', mt: 2 }}
+              sx={{ typography: 'subtitle0', mt: 2 }}
             >
 
               {t(action)} ( <ProductPrice
@@ -224,7 +224,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                     price={price}
 
                     per={per}
-                    sx={{ typography: 'subtitle1' }}
+                    sx={{ typography: 'subtitle0' }}
 
                     /> )
             </Button>

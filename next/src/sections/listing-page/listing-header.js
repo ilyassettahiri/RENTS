@@ -60,7 +60,7 @@ const StyledButton = styled((props) => (
     <Stack direction="row" alignItems="center" spacing={2} {...props} />
   </CardActionArea>
 ))(({ theme }) => ({
-  ...theme.typography.subtitle2,
+  ...theme.typography.body0,
   padding: `${theme.spacing(0.9)} ${theme.spacing(1.5)}`,
   borderRadius: theme.shape.borderRadius,
   border: `solid 1px ${theme.palette.divider}`,
@@ -408,19 +408,19 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           >
             <WhatsappIcon width={26} />
-            <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Whatsapp')}</Typography>
+            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Whatsapp')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleChatClick} aria-label="facen">
             <ChatIcon width={24} height={24}/>
-            <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
+            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'} aria-label="fk icon">
             <PhoneIcon width={26} />
-            <Typography variant="subtitle2" sx={{ ml:-1.3 }}> {t('Call')}</Typography>
+            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Call')}</Typography>
 
           </StyledButton>
 
@@ -449,7 +449,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           },
         }}
       >
-            <Typography variant="subtitle2" >
+            <Typography variant="body0" >
 
               {t('reference')}
             </Typography>
@@ -459,7 +459,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           <StyledButton aria-label="faook icon">
             <PhoneIcon width={26} />
-            <Typography variant="subtitle2">
+            <Typography variant="body0">
 
               <Box component="span" sx={{ color: 'primary.main' }}>
 
