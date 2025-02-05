@@ -187,6 +187,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 icon={<FavoriteIcon color="white"/>}
                 checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
+                label="Favorite"
               />
             </Stack>
 

@@ -69,23 +69,23 @@ export const typography = {
   h4: {
     fontWeight: 600,
     lineHeight: 28 / 18,
-    fontSize: pxToRem(22),
+    fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h5: {
     fontWeight: 600,
     lineHeight: 28 / 18,
-    fontSize: pxToRem(22),
+    fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h6: {
     fontWeight: 600,
     lineHeight: 28 / 18,
-    fontSize: pxToRem(22),
+    fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
 
   subtitle0: {
@@ -99,9 +99,9 @@ export const typography = {
   body0: {
     fontWeight: 500,
     lineHeight: 28 / 18,
-    fontSize: pxToRem(16),
+    fontSize: pxToRem(15),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
+    ...responsiveFontSizes({ sm: 15, md: 15, lg: 15 }),
   },
 
   bodyh6: {
@@ -110,6 +110,14 @@ export const typography = {
     fontSize: pxToRem(17),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 18, md: 18, lg: 18 }),
+  },
+
+  bodyh5: {
+    fontWeight: 600,
+    lineHeight: 28 / 18,
+    fontSize: pxToRem(22),
+    fontFamily: primaryFont.style.fontFamily,
+    ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
   },
 
   subtitle1: {

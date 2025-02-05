@@ -200,6 +200,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   position: 'absolute',
                   textTransform: 'lowerpercase',
                 }}
+                label="Favorite"
               />
 
 

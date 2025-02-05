@@ -193,7 +193,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-            <Typography variant="h6" sx={{ mt:9, mb: 6 }}> Similar Services  </Typography>
+            <Typography  sx={{ typography: 'bodyh5', mt:9, mb: 6 }}> Similar Services  </Typography>
 
 
 

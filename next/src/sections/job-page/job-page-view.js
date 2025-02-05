@@ -148,7 +148,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-            <Typography variant="h6" sx={{ mb: 6 }}> Similar jobs  </Typography>
+            <Typography  sx={{typography: 'bodyh5', mb: 6 }}> Similar jobs  </Typography>
 
 
 

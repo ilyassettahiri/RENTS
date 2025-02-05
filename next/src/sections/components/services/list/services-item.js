@@ -220,6 +220,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
+                label="Favorite"
                 checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
               />

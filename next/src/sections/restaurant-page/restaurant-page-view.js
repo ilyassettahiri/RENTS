@@ -192,7 +192,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
             <Divider sx={{ my: 8 }} />
 
 
-            <Typography variant="h6" sx={{ mt:9, mb: 6  }}> Similar Restaurants  </Typography>
+            <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> Similar Restaurants  </Typography>
 
 
 

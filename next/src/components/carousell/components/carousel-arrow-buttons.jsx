@@ -110,7 +110,7 @@ export function CarouselArrowNumberButtons({
         zIndex: 999,
         borderRadius: 1,
         color: 'common.white',
-        bgcolor: 'rgba(33, 33, 33, 0.48)',
+        bgcolor: 'rgba(16, 16, 16, 0.7)',
         ...sx,
       }}
       {...other}

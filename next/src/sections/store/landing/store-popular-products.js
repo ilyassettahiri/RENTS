@@ -91,8 +91,8 @@ export default function StorePopularProducts({
       }}
     >
       <Typography
-        variant="h6"
 
+        sx={{typography: 'bodyh5' }}
       >
         {t('PopularCities')}
       </Typography>

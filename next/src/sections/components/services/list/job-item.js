@@ -173,6 +173,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                           icon={<FavoriteIcon color="white"/>}
                           checkedIcon={<FavoriteFilledIcon />}
 
+                          label="Favorite"
                           sx={{ position: 'absolute', right: 16, top: 16 }}
                         />
 
