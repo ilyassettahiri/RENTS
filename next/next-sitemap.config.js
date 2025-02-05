@@ -2,7 +2,7 @@ const axios = require('axios');
 
 /** @type {import('next-sitemap').IConfig} */
 const config = {
-  siteUrl: 'https://www.rents.ma', // Your domain
+  siteUrl: 'https://rents.ma', // Your domain
   generateRobotsTxt: false, // Generate robots.txt alongside the sitemap
   sitemapSize: 30000, // Split sitemap if it exceeds this number of entries
 

@@ -155,7 +155,7 @@ export default async function ListingPage({ params }) {
               "@context": "https://schema.org",
               "@type": "Product",
               "name": listingTitle,
-              "image": [`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`],
+              "image": `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`,
               "description": stripHtmlTags(description),
               "sku": listingData.data.id, // Use your product's ID here
               "brand": {
