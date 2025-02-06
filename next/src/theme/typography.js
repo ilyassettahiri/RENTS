@@ -60,11 +60,11 @@ export const typography = {
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26}),
   },
   h3: {
-    fontWeight: 700,
-    lineHeight: 1.5,
-    fontSize: pxToRem(22),
+    fontWeight: 600,
+    lineHeight: 28 / 18,
+    fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 25, lg: 26 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h4: {
     fontWeight: 600,

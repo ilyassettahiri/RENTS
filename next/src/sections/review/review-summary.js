@@ -33,13 +33,11 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
       <Stack spacing={3}>
         <Stack spacing={3} direction="row" alignItems="center">
-          <Typography variant="bodyh6">{ratingNumber.toFixed(1)}</Typography>
+          <Typography variant="bodyh5">{ratingNumber.toFixed(1)}</Typography>
 
           <Stack spacing={0.5}>
             <Rating value={ratingNumber} readOnly precision={0.1} />
-            <Typography variant="bodyh6" sx={{ color: 'text.secondary' }}>
-              {fShortenNumber(reviewNumber)} {t('Reviews')}
-            </Typography>
+
           </Stack>
         </Stack>
 

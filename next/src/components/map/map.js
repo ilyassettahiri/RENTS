@@ -83,7 +83,6 @@ export default function Map({ offices, sx, ...other }) {
         <Marker
           position={centerMap}
           onClick={() => handleOpen(centerMap.lat, centerMap.lng, offices)}
-          aria-label="position"
         />
 
         {tooltip && (

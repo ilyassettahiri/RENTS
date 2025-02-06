@@ -12,8 +12,7 @@ import { useTranslate } from 'src/locales/use-locales';
 import Image from 'src/components/image';
 import Lightbox, { useLightbox } from 'src/components/lightbox';
 import Typography from '@mui/material/Typography';
-import { alpha, styled } from '@mui/material/styles';
-import { bgGradient } from 'src/theme/css';
+
 
 import {
   Carousel,
@@ -254,7 +253,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
       <Image
 
         alt={alttext}
-        priority
+        priority={id === 0}
         src={photo}
         ratio={{ xs: '3/4', md: '4/3' }}
         onClick={handleImageClick}

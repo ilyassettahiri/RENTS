@@ -1,63 +1,68 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
-
-
-import { useCallback } from 'react';
-
+import { useCallback, useState } from 'react';
+import IconButton from '@mui/material/IconButton';
+import Popover from '@mui/material/Popover';
 import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
-import IconButton from '@mui/material/IconButton';
-
-import { useTranslate,allLangs } from 'src/locales';
-
-
-import { FlagIcon } from 'src/components/iconifyy';
-import { usePopover, CustomPopover } from 'src/components/custom-popover';
+import { useTranslate, allLangs } from 'src/locales';
 import { useSettingsContext } from 'src/components/settings/context';
+import Image from 'src/components/image';
 
-// ----------------------------------------------------------------------
-
-export function LanguagePopover({  sx, ...other }) {
-  const popover = usePopover();
-  const settings = useSettingsContext();
+export default function LanguagePopover({ sx, ...other }) {
   const { onChangeLang, currentLang } = useTranslate();
+  const settings = useSettingsContext();
 
+  const [anchorEl, setAnchorEl] = useState(null);
 
+  const handleOpen = useCallback((event) => {
+    setAnchorEl(event.currentTarget);
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setAnchorEl(null);
+  }, []);
 
   const handleChangeLang = useCallback(
     (newLang) => {
-      onChangeLang(newLang); // Update i18next language
-
-
-      // Update theme direction if needed
+      onChangeLang(newLang);
+      // Update theme direction based on the new language
       settings.onUpdate('themeDirection', newLang === 'ar' ? 'rtl' : 'ltr');
-      popover.onClose();
+      handleClose();
     },
-    [onChangeLang, settings, popover]
+    [onChangeLang, settings, handleClose]
   );
 
   return (
     <>
       <IconButton
-        aria-label="Open lang"
-
-
-        onClick={popover.onOpen}
+        aria-label="Open language"
+        onClick={handleOpen}
         sx={{
           p: 0,
-          width: 40,
-          height: 40,
-
+          ml: 2,
+          width: 35,
+          height: 35,
           ...sx,
         }}
         {...other}
       >
-        <FlagIcon code={currentLang.countryCode} />
+        <Image
+          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/icons/flags/${currentLang.countryCode}.webp`}
+          ratio={{ xs: '6/4', md: '6/4' }}
+          sx={{ borderRadius: 0.7 }}
+          alt={`${currentLang.value} language`}
+        />
       </IconButton>
 
-      <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+      >
         <MenuList sx={{ width: 160, minHeight: 72 }}>
           {allLangs?.map((option) => (
             <MenuItem
@@ -65,19 +70,16 @@ export function LanguagePopover({  sx, ...other }) {
               selected={option.value === currentLang.value}
               onClick={() => handleChangeLang(option.value)}
             >
-              <FlagIcon code={option.countryCode} />
+
               {option.label}
             </MenuItem>
           ))}
         </MenuList>
-      </CustomPopover>
+      </Popover>
     </>
   );
 }
 
-
-// PropTypes validation
 LanguagePopover.propTypes = {
-
-  sx: PropTypes.object,    // 'sx' should be an object
+  sx: PropTypes.object,
 };

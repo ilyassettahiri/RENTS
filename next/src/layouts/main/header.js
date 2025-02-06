@@ -23,9 +23,9 @@ import IconButton from '@mui/material/IconButton';
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 import useAuthDialog from 'src/hooks/use-authdialog';
+import dynamic from 'next/dynamic';
 
 
-import { LanguagePopover } from 'src/layouts/main/language-popover';
 
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
@@ -42,6 +42,10 @@ import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
 
 
+const LanguagePopover = dynamic(
+  () => import('src/layouts/main/language-popover'),
+  { ssr: false, loading: () => <span style={{ width: 40, height: 40 }} /> }
+);
 
 export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white'}) {
   const theme = useTheme();
