@@ -200,7 +200,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   position: 'absolute',
                   textTransform: 'lowerpercase',
                 }}
-                label="Favorite"
+                inputProps={{ 'aria-label': 'Mark as favorite' }}
               />
 
 

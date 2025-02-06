@@ -154,6 +154,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
                     checked={favorite}
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="white"/>}
+                    inputProps={{ 'aria-label': 'Mark as favorite' }}
                     checkedIcon={<FavoriteFilledIcon />}
                     sx={{ color: 'common.white', position: 'absolute', m: 1, top: 0, right: 0, zIndex: 9  }}
                   />

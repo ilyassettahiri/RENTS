@@ -220,7 +220,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
-                label="Favorite"
+                inputProps={{ 'aria-label': 'Mark as favorite' }}
                 checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
               />
@@ -431,7 +431,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                     color="inherit"
                   >
-                    <TextMaxLine variant="h4" line={1}>
+                    <TextMaxLine sx={{ typography: 'bodyh6' }} line={1}>
 
                       {capitalizeFirstLetter(title)}
                     </TextMaxLine>

@@ -97,7 +97,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
         </Grid>
 
         <Grid item xs={12} md={1} sx={{ display: { xs: 'none', md: 'block' } }}>
-            <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 },py: 4, px:4 }}>
+            <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 },py: 4, px:4 }} aria-label="Search">
               <SearchIcon width={32} height={32} color="white"/>
 
             </Button>
@@ -106,7 +106,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
       </Grid>
 
 
-      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={28} height={28} color="white"  />} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit}>
+      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={28} height={28} color="white"  />} sx={{ mt: 2.5, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
           Search
       </Button>
 
@@ -123,7 +123,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
       </Box>
       <Box  sx={{  display: { xs: 'block', md: 'none' }}}>
-        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color="white"  />} onClick={mobileOpen.onTrue}>
+        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
           Search
         </Button>
 

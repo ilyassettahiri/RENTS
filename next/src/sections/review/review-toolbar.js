@@ -67,7 +67,7 @@ export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChan
 
 
             <Typography
-              variant="bodyh6"
+              variant="bodyh5"
               sx={{
                 display: { xs: 'block', md: 'block' }, // Only visible on larger screens
                 width: 1,

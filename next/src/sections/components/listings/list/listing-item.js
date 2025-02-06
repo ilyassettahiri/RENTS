@@ -187,7 +187,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 icon={<FavoriteIcon color="white"/>}
                 checkedIcon={<FavoriteFilledIcon />}
                 sx={{ color: 'common.white' }}
-                label="Favorite"
+                inputProps={{ 'aria-label': 'Mark as favorite' }}
               />
             </Stack>
 
@@ -248,7 +248,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                     href={`${paths.travel.tour}/${city}/${category}/${type}/${url}`}
                     color="inherit"
                   >
-                    <TextMaxLine variant="h4" line={1}>
+                    <TextMaxLine sx={{ typography: 'bodyh6' }}  line={1}>
 
                       {capitalizeFirstLetter(title)}
                     </TextMaxLine>

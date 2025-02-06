@@ -457,7 +457,7 @@ export default function CheckOutSummary({
 
 
 
-                          <TextMaxLine variant="subtitle2" line={1}>
+                          <TextMaxLine sx={{ typography: 'bodyh6' }} line={1}>
 
                             {capitalizeFirstLetter(title)}
                           </TextMaxLine>

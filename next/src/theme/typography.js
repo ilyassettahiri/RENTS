@@ -107,9 +107,9 @@ export const typography = {
   bodyh6: {
     fontWeight: 600,
     lineHeight: 28 / 18,
-    fontSize: pxToRem(17),
+    fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 18, md: 18, lg: 18 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
 
   bodyh5: {

@@ -93,11 +93,11 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
 
 
             <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography sx={{ typography: 'bodyh6' }}>Price</Typography>
+              <Typography sx={{ typography: 'bodyh5' }}>Price</Typography>
               <ProductPrice
                 price={price}
                 per={per}
-                sx={{ typography: 'bodyh6' }}
+                sx={{ typography: 'bodyh5' }}
               />
             </Stack>
 
