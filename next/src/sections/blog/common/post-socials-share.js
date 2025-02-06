@@ -18,7 +18,7 @@ export default function PostSocialsShare() {
 
   return (
     <Stack direction="row" sx={{ mt: 5 }}>
-      <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
+      <Typography variant="bodyh6" sx={{ mt: 0.75, mr: 1.5 }}>
         Share:
       </Typography>
 

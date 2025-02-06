@@ -26,7 +26,7 @@ export default function PostAuthor({ author }) {
           justifyContent={{ md: 'space-between' }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h5">{name}</Typography>
+            <Typography variant="bodyh6">{name}</Typography>
           </Stack>
 
         </Stack>

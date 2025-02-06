@@ -42,8 +42,8 @@ export default function LanguagePopover({ sx, ...other }) {
         sx={{
           p: 0,
           ml: 2,
-          width: 35,
-          height: 35,
+          width: 33,
+          height: 33,
           ...sx,
         }}
         {...other}

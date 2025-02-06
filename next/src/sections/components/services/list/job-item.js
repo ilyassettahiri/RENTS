@@ -334,13 +334,13 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                   <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok icon">
 
                       <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                     </StyledButton>
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok iconz">
 
                       <WhatsappIcon width={21}
 
@@ -359,7 +359,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok iconh">
 
                       <ChatIcon width={21} onClick={handleChatClick}/>
 
@@ -416,7 +416,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
               <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-              <StyledButton>
+              <StyledButton aria-label="faok iconr">
 
                 <PhoneIcon width={24} />
                 <Typography variant="subtitle2">

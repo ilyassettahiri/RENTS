@@ -352,13 +352,13 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                   <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok icone">
 
                       <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                     </StyledButton>
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok icon">
 
                       <WhatsappIcon width={21}
 
@@ -377,7 +377,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok ircon">
 
                       <ChatIcon width={21} onClick={handleChatClick}/>
 
@@ -509,7 +509,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
               <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-              <StyledButton>
+              <StyledButton aria-label="faok eicon">
 
                 <PhoneIcon width={24} />
                 <Typography variant="subtitle2">

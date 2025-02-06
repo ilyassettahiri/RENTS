@@ -372,13 +372,13 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                   <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
 
-                    <StyledButton>
+                    <StyledButton aria-label="faok icon">
 
                       <PhoneIcon width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                     </StyledButton>
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="farok icon">
 
                       <WhatsappIcon width={24}
 
@@ -396,7 +396,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                    <StyledButton>
+                    <StyledButton aria-label="feaok icon">
 
                       <ChatIcon width={24} onClick={handleChatClick} color="black"/>
 
@@ -447,7 +447,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
               <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-              <StyledButton>
+              <StyledButton aria-label="faok iconz">
 
                 <PhoneIcon width={24} />
                 <Typography variant="subtitle2">

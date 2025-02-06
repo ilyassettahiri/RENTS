@@ -317,28 +317,28 @@ export default function Footer() {
               <Stack spacing={2} alignItems={{ xs: 'center', md: 'center' }} >
                   <Stack direction="row" alignItems="center">
                     <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="facebook icon">
+                      <IconButton color="primary.dark" aria-label="facebook icon">
                         <Iconify icon="mdi:facebook" />
                       </IconButton>
                     </a>
                     <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="instagram icon">
+                      <IconButton color="primary.dark" aria-label="instagram icon">
                         <Iconify icon="mdi:instagram" />
                       </IconButton>
                     </a>
 
                     <a href="https://www.pinterest.com/rents025/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="pinterest icon">
+                      <IconButton color="primary.dark" aria-label="pinterest icon">
                         <Iconify icon="mdi:pinterest" />
                       </IconButton>
                     </a>
                     <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="twitter icon">
+                      <IconButton color="primary.dark" aria-label="twitter icon">
                         <Iconify icon="mdi:twitter" />
                       </IconButton>
                     </a>
                     <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="linkedin icon">
+                      <IconButton color="primary.dark" aria-label="linkedin icon">
                         <Iconify icon="mdi:linkedin" />
                       </IconButton>
                     </a>

@@ -33,8 +33,8 @@ export default function PostItemMobile({ post, onSiderbar }) {
         alt={attributes.title}
         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.thumb}`}
         sx={{
-          width: 80,
-          height: 80,
+          width: 100,
+          height: 100,
           flexShrink: 0,
           borderRadius: 1.5,
         }}
@@ -45,7 +45,7 @@ export default function PostItemMobile({ post, onSiderbar }) {
           component={RouterLink}
           href={`${paths.travel.post}/${attributes.url}`}
         >
-          <TextMaxLine variant={onSiderbar ? 'subtitle2' : 'h6'}>
+          <TextMaxLine variant='bodyh6'>
             {attributes.title}
           </TextMaxLine>
         </Link>

@@ -304,13 +304,13 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                     <Stack spacing={3} direction="row" alignItems="center" flexShrink={0}>
 
-                      <StyledButton>
+                      <StyledButton aria-label="faok icon">
 
                         <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                       </StyledButton>
 
 
-                      <StyledButton>
+                      <StyledButton aria-label="faok icon">
 
                         <WhatsappIcon width={22}
 
@@ -330,14 +330,14 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
 
-                      <StyledButton>
+                      <StyledButton aria-label="faaok icon">
 
                         <ChatIcon width={22} onClick={handleChatClick}/>
 
                       </StyledButton>
 
 
-                      <StyledButton>
+                      <StyledButton aria-label="aok icon">
 
                         <LocationIcon width={24} onClick={handleOpenMap} color={openmap ? 'primary' : 'default'}/>
 
@@ -397,7 +397,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                 <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-                <StyledButton>
+                <StyledButton aria-label="faok con">
 
                   <PhoneIcon width={24} />
                   <Typography variant="subtitle2">

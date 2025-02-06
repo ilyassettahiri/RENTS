@@ -44,7 +44,7 @@ import HeaderShadow from './header-shadow';
 
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),
-  { ssr: false, loading: () => <span style={{ width: 40, height: 40 }} /> }
+  { ssr: false, loading: () => <span style={{ width: 33, height: 33, marginLeft: '16px' }} /> }
 );
 
 export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white'}) {

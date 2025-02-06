@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 export default function PostTags({ tags }) {
   return (
     <Stack direction="row" alignItems="center" flexWrap="wrap" sx={{ mt: 5 }}>
-      <Typography variant="subtitle2" sx={{ mr: 1 }}>
+      <Typography variant="bodyh6" sx={{ mr: 1 }}>
         Tags:
       </Typography>
 
