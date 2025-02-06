@@ -45,27 +45,17 @@ export default function ArticleView({ params, articleData }) {
   return (
     <>
 
-     <PostHero post={article} />
+          <PostHero post={article} />
 
 
 
 
-        <>
-          <Container>
-            <CustomBreadcrumbs
-              sx={{ my: 3 }}
-              links={[
-                { name: 'Home', href: '/' },
-                { name: 'Blog', href: paths.travel.posts },
-                { name: article.attributes.title },
-              ]}
-            />
-          </Container>
 
-          <Divider sx={{ mb: { xs: 6, md: 5 } }} />
 
-          <Container>
-            <Grid container spacing={{ md: 8 }}>
+
+
+          <Container sx={{ my: { xs: 5, md: 7 } }}>
+            <Grid container spacing={{ md: 12 }}>
               <Grid xs={12} md={8}>
                 <Markdown content={article.attributes.content}  />
                 <PostTags tags={article.attributes.tag} />
@@ -99,16 +89,9 @@ export default function ArticleView({ params, articleData }) {
 
           </Container>
 
-            <Container>
-              <Typography variant="h3" sx={{ my: 3 }}>  Recommended for you              </Typography>
-
-            </Container>
-
-            <FeaturedPosts posts={recentArticles}  />
 
 
 
-        </>
 
     </>
   );

@@ -120,6 +120,16 @@ export const typography = {
     ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
   },
 
+
+  articleH1: {
+    fontWeight: 700,
+    lineHeight: 1.5,
+    fontSize: pxToRem(40),
+    fontFamily: primaryFont.style.fontFamily,
+    ...responsiveFontSizes({ sm: 40, md: 40, lg: 40 }),
+  },
+
+
   subtitle1: {
     fontWeight: 600,
     lineHeight: 1.5,

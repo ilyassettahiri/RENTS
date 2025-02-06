@@ -36,7 +36,7 @@ export default function PostHero({ post }) {
     >
       <Container>
         <Grid container spacing={3}>
-          <Grid xs={12} md={6}>
+          <Grid xs={12} md={12}>
             <Stack
               spacing={3}
               alignItems={{
@@ -51,46 +51,17 @@ export default function PostHero({ post }) {
                 },
               }}
             >
-              <Typography variant="body2" sx={{ opacity: 0.72 }}>
-                {post.attributes.actor}
-              </Typography>
 
-              <Typography variant="h2" component="h1">
+
+              <Typography variant="articleH1" component="h1">
                 {post.attributes.title}
               </Typography>
 
               <Typography variant="caption" sx={{ opacity: 0.72 }}>
-                {fDate(post.attributes.created_at, 'dd/MM/yyyy p')}
+                {fDate(post.attributes.created_at)}
               </Typography>
 
-                  <Stack direction="row" alignItems="center">
-                    <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="facebook icon">
-                        <Iconify icon="mdi:facebook" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="instagram icon">
-                        <Iconify icon="mdi:instagram" />
-                      </IconButton>
-                    </a>
 
-                    <a href="https://www.pinterest.com/rents025/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="pinterest icon">
-                        <Iconify icon="mdi:pinterest" />
-                      </IconButton>
-                    </a>
-                    <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="twitter icon">
-                        <Iconify icon="mdi:twitter" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="linkedin icon">
-                        <Iconify icon="mdi:linkedin" />
-                      </IconButton>
-                    </a>
-                  </Stack>
             </Stack>
           </Grid>
         </Grid>
