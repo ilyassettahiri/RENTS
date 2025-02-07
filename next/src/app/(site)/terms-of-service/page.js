@@ -15,7 +15,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/terms-of-service',
+      url: 'https://rents.ma/terms-of-service',
       title: 'Terms of Service - RENTS.ma | Rental Platform Policies',
       description: 'Understand the terms and policies that govern the use of RENTS.ma, Morocco’s leading rental marketplace.',
       images: [
@@ -33,14 +33,7 @@ export async function generateMetadata() {
       description: 'Learn about the rules and guidelines for using RENTS.ma. Explore our terms of service for a seamless experience.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a terms-of-service-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/terms-of-service',
-      languages: {
-        en: 'https://rents.ma/en/terms-of-service',
-        ar: 'https://rents.ma/ar/terms-of-service',
-        fr: 'https://rents.ma/fr/terms-of-service',
-      },
-    },
+
   };
 }
 
@@ -80,7 +73,7 @@ export default async function TermconditionPage() {
               "@context": "https://schema.org",
               "@type": "WebPage",
               name: 'Terms of Service - RENTS.ma',
-              url: 'https://rents.ma/en/terms-of-service',
+              url: 'https://rents.ma/terms-of-service',
               description: 'Understand the terms and policies for using RENTS.ma, Morocco’s leading rental marketplace.',
             }),
           }}

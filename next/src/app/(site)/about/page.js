@@ -15,7 +15,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/about',
+      url: 'https://rents.ma/about',
       title: 'About Us - RENTS.ma | Discover Morocco’s Leading Rental Marketplace',
       description: 'Discover the story behind RENTS.ma, the leading marketplace for rentals in Morocco.',
       images: [
@@ -33,14 +33,7 @@ export async function generateMetadata() {
       description: 'Learn more about RENTS.ma, Morocco’s trusted platform for connecting users with rental services.',
       image: '/favicon/android-chrome-512x512.png', // Replace with an About-specific image if available
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/about',
-      languages: {
-        en: 'https://rents.ma/en/about',
-        ar: 'https://rents.ma/ar/about',
-        fr: 'https://rents.ma/fr/about',
-      },
-    },
+
   };
 }
 
@@ -78,7 +71,7 @@ export default async function AboutPage() {
               "@context": "https://schema.org",
               "@type": "AboutPage",
               name: 'About RENTS.ma',
-              url: 'https://rents.ma/en/about',
+              url: 'https://rents.ma/about',
               description: 'Learn more about RENTS.ma, Morocco’s trusted platform for rentals.',
               mainEntity: {
                 "@type": "Organization",

@@ -14,7 +14,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/privacy-policy',
+      url: 'https://rents.ma/privacy-policy',
       title: 'Privacy Policy - RENTS.ma | Your Data, Our Responsibility',
       description: 'Understand how RENTS.ma protects your data and your rights. Transparency and care are at the heart of our practices.',
       images: [
@@ -32,14 +32,7 @@ export async function generateMetadata() {
       description: 'Discover how RENTS.ma handles your personal information with care and transparency.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/privacy-policy',
-      languages: {
-        en: 'https://rents.ma/en/privacy-policy',
-        ar: 'https://rents.ma/ar/privacy-policy',
-        fr: 'https://rents.ma/fr/privacy-policy',
-      },
-    },
+
   };
 }
 
@@ -76,7 +69,7 @@ export default async function PrivacyPage() {
               "@context": "https://schema.org",
               "@type": "WebPage",
               name: 'Privacy Policy - RENTS.ma',
-              url: 'https://rents.ma/en/privacy-policy',
+              url: 'https://rents.ma/privacy-policy',
               description: 'Learn how RENTS.ma handles your personal information with transparency and care.',
             }),
           }}

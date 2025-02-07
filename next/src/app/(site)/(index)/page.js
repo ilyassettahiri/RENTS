@@ -37,14 +37,7 @@ export const metadata = {
     description: 'Discover RENTS.ma, your one-stop destination for trusted rental services in Morocco.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },
-  alternates: {
-    canonical: 'https://rents.ma/',
-    languages: {
-      en: 'https://rents.ma/en',
-      ar: 'https://rents.ma/ar',
-      fr: 'https://rents.ma/fr',
-    },
-  },
+
 
 };
 

@@ -11,7 +11,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/contact-us',
+      url: 'https://rents.ma/contact-us',
       title: 'Contact Us - RENTS.ma | Get in Touch with Us',
       description: 'Reach out to RENTS.ma for any rental-related questions, listing assistance, or support inquiries.',
       images: [
@@ -29,14 +29,7 @@ export async function generateMetadata() {
       description: 'Connect with RENTS.ma for any inquiries or support. We’re here to help!',
       image: '/favicon/android-chrome-512x512.png', // Replace with a contact-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/contact-us',
-      languages: {
-        en: 'https://rents.ma/en/contact-us',
-        ar: 'https://rents.ma/ar/contact-us',
-        fr: 'https://rents.ma/fr/contact-us',
-      },
-    },
+
   };
 }
 
@@ -56,7 +49,7 @@ export default function ContactPage() {
             "@context": "https://schema.org",
             "@type": "ContactPage",
             name: 'Contact Us - RENTS.ma',
-            url: 'https://rents.ma/en/contact-us',
+            url: 'https://rents.ma/contact-us',
             description: 'Have questions or need assistance? Contact RENTS.ma for inquiries about rentals, listings, or support.',
             contactPoint: {
               "@type": "ContactPoint",

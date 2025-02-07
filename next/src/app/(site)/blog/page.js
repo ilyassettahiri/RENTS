@@ -11,7 +11,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/blog',
+      url: 'https://rents.ma/blog',
       title: 'Blog - RENTS.ma | Discover Tips and Insights on Rentals in Morocco',
       description: 'Stay informed with the RENTS.ma blog. Discover helpful guides, rental tips, and the latest updates on Morocco’s rental market.',
       images: [
@@ -29,14 +29,7 @@ export async function generateMetadata() {
       description: 'Explore helpful guides and insights on renting in Morocco with the RENTS.ma blog.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a blog-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/blog',
-      languages: {
-        en: 'https://rents.ma/en/blog',
-        ar: 'https://rents.ma/ar/blog',
-        fr: 'https://rents.ma/fr/blog',
-      },
-    },
+
   };
 }
 
@@ -55,7 +48,7 @@ export default function BlogPage() {
             "@context": "https://schema.org",
             "@type": "Blog",
             name: 'RENTS.ma Blog',
-            url: 'https://rents.ma/en/blog',
+            url: 'https://rents.ma/blog',
             description: 'Discover insights, tips, and the latest updates on renting cars, properties, and more in Morocco with the RENTS.ma blog.',
             blogPost: {
               "@type": "BlogPosting",
@@ -75,7 +68,7 @@ export default function BlogPage() {
               },
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": 'https://rents.ma/en/blog',
+                "@id": 'https://rents.ma/blog',
               },
             },
           }),

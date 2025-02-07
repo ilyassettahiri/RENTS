@@ -27,14 +27,7 @@ export async function generateMetadata() {
       description: 'We’re currently working on improvements. Please check back shortly!',
       image: '/favicon/android-chrome-512x512.png', // Replace with a maintenance-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/maintenance',
-      languages: {
-        en: 'https://rents.ma/en/maintenance',
-        ar: 'https://rents.ma/ar/maintenance',
-        fr: 'https://rents.ma/fr/maintenance',
-      },
-    },
+
   };
 }
 
@@ -50,7 +43,7 @@ export default function MaintenancePage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: 'Under Maintenance - RENTS.ma',
-            url: 'https://rents.ma/en/maintenance',
+            url: 'https://rents.ma/maintenance',
             description: 'RENTS.ma is currently undergoing maintenance. We’ll be back shortly with improved features and services.',
           }),
         }}

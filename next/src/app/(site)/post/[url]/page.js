@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'article',
       locale: 'en_US',
-      url: `https://rents.ma/en/post/${url}`,
+      url: `https://rents.ma/post/${url}`,
 
       title: `${listingTitle} | RENTS.ma`,
       description: listingDescription,
@@ -75,14 +75,7 @@ export async function generateMetadata({ params }) {
 
       image: listingPicture, // Replace with a blog-specific or generic image
     },
-    alternates: {
-      canonical: `https://rents.ma/en/post/${url}`,
-      languages: {
-        en: `https://rents.ma/en/post/${url}`,
-        ar: `https://rents.ma/ar/post/${url}`,
-        fr: `https://rents.ma/fr/post/${url}`,
-      },
-    },
+
   };
 }
 
@@ -125,7 +118,7 @@ export default async function ArticlePage({ params }) {
                 name: articleData.author || 'RENTS.ma',
               },
               datePublished: articleData.publishedAt || new Date().toISOString(),
-              url: `https://rents.ma/en/post/${url}`,
+              url: `https://rents.ma/post/${url}`,
               description: articleData.description || `Read the blog post "${url}" on RENTS.ma.`,
             }),
           }}

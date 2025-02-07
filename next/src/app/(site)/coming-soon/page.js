@@ -11,7 +11,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/coming-soon',
+      url: 'https://rents.ma/coming-soon',
       title: 'Coming Soon - RENTS.ma | Exciting Updates Await',
       description: 'Discover the latest features and updates coming to RENTS.ma. Stay tuned for more!',
       images: [
@@ -29,14 +29,7 @@ export async function generateMetadata() {
       description: 'Stay updated on what’s coming next at RENTS.ma. New features and services are on the way!',
       image: '/favicon/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/coming-soon',
-      languages: {
-        en: 'https://rents.ma/en/coming-soon',
-        ar: 'https://rents.ma/ar/coming-soon',
-        fr: 'https://rents.ma/fr/coming-soon',
-      },
-    },
+
   };
 }
 
@@ -55,13 +48,13 @@ export default function ComingSoonPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: 'Coming Soon - RENTS.ma',
-            url: 'https://rents.ma/en/coming-soon',
+            url: 'https://rents.ma/coming-soon',
             description: 'Stay tuned for the latest updates and features coming to RENTS.ma.',
             potentialAction: {
               "@type": "InformAction",
               target: {
                 "@type": "EntryPoint",
-                urlTemplate: 'https://rents.ma/en/coming-soon',
+                urlTemplate: 'https://rents.ma/coming-soon',
                 actionPlatform: [
                   "http://schema.org/DesktopWebPlatform",
                   "http://schema.org/MobileWebPlatform",

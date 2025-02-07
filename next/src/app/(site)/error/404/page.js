@@ -11,7 +11,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/404',
+      url: 'https://rents.ma/404',
       title: '404 Page Not Found - RENTS.ma',
       description: 'Sorry, we couldn’t find the page you’re looking for. Head back to RENTS.ma and explore our rental services.',
       images: [
@@ -29,14 +29,7 @@ export async function generateMetadata() {
       description: 'The page you’re looking for isn’t available. Return to RENTS.ma and explore our services.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a 404-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/404',
-      languages: {
-        en: 'https://rents.ma/en/404',
-        ar: 'https://rents.ma/ar/404',
-        fr: 'https://rents.ma/fr/404',
-      },
-    },
+
   };
 }
 
@@ -52,7 +45,7 @@ export default function NotFoundPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: '404 Page Not Found - RENTS.ma',
-            url: 'https://rents.ma/en/404',
+            url: 'https://rents.ma/404',
             description: 'The requested page is not found on RENTS.ma. Return to the homepage or explore our services.',
           }),
         }}

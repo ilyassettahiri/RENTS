@@ -11,7 +11,7 @@ export async function generateMetadata() {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/en/500',
+      url: 'https://rents.ma/500',
       title: '500 Internal Server Error - RENTS.ma',
       description: 'We encountered a problem on our server. Please refresh the page or visit the homepage to continue exploring RENTS.ma.',
       images: [
@@ -29,14 +29,7 @@ export async function generateMetadata() {
       description: 'An error occurred on our server. Please try again later or head back to the homepage.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a 500-specific or generic image
     },
-    alternates: {
-      canonical: 'https://rents.ma/en/500',
-      languages: {
-        en: 'https://rents.ma/en/500',
-        ar: 'https://rents.ma/ar/500',
-        fr: 'https://rents.ma/fr/500',
-      },
-    },
+
   };
 }
 
@@ -52,7 +45,7 @@ export default function Page500() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: '500 Internal Server Error - RENTS.ma',
-            url: 'https://rents.ma/en/500',
+            url: 'https://rents.ma/500',
             description: 'A server error occurred on RENTS.ma. Please try refreshing the page or visit the homepage to continue exploring.',
           }),
         }}
