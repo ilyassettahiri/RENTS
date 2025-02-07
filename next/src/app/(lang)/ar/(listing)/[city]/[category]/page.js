@@ -139,7 +139,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
-      url: `https://rents.ma/ar/${city}/${category}`,
+      url: `https://rents.ma/ar/${city}/${category}-for-rent`,
       title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
       description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
       images: [
@@ -158,18 +158,20 @@ export async function generateMetadata({ params }) {
       image: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
     },
     alternates: {
-      canonical: `https://rents.ma/ar/${city}/${category}`,
+      canonical: `https://rents.ma/ar/${city}/${category}-for-rent`,
       languages: {
-        en: `https://rents.ma/en/${city}/${category}`,
-        ar: `https://rents.ma/ar/${city}/${category}`,
-        fr: `https://rents.ma/fr/${city}/${category}`,
+        en: `https://rents.ma/en/${city}/${category}-for-rent`,
+        ar: `https://rents.ma/ar/${city}/${category}-for-rent`,
+        fr: `https://rents.ma/fr/${city}/${category}-for-rent`,
       },
     },
   };
 }
 
 const HomeCategoryPage = ({ params }) => {
-  const { city, category } = params;
+  const { city } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);
 
@@ -193,7 +195,7 @@ const HomeCategoryPage = ({ params }) => {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: `تأجير ${translatedCategory} في ${cityLabel} | RENTS.ma`,
-            url: `https://rents.ma/ar/${city}/${category}`,
+            url: `https://rents.ma/ar/${city}/${category}-for-rent`,
             description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
 
           }),

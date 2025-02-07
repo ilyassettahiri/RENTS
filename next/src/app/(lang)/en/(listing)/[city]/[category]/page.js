@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/en/${city}/${category}`,
+      url: `https://rents.ma/en/${city}/${category}-for-rent`,
       title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
       description: `Explore trusted ${category} rental options in ${displayCity} on RENTS.ma. Find the best listings from trusted providers.`,
       images: [
@@ -39,18 +39,20 @@ export async function generateMetadata({ params }) {
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
-      canonical: `https://rents.ma/en/${city}/${category}`,
+      canonical: `https://rents.ma/en/${city}/${category}-for-rent`,
       languages: {
-        en: `https://rents.ma/en/${city}/${category}`,
-        ar: `https://rents.ma/ar/${city}/${category}`,
-        fr: `https://rents.ma/fr/${city}/${category}`,
+        en: `https://rents.ma/en/${city}/${category}-for-rent`,
+        ar: `https://rents.ma/ar/${city}/${category}-for-rent`,
+        fr: `https://rents.ma/fr/${city}/${category}-for-rent`,
       },
     },
   };
 }
 
 const HomeCategoryPage = ({ params }) => {
-  const { city, category } = params;
+  const { city } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   const seoTitle= `Find ${category} for Rent in ${displayCity} - Explore a wide selection of premium ${category} rental options on RENTS.m`;
@@ -73,7 +75,7 @@ const HomeCategoryPage = ({ params }) => {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: `${category} Rentals in ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/en/${city}/${category}`,
+            url: `https://rents.ma/en/${city}/${category}-for-rent`,
             description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
 
           }),

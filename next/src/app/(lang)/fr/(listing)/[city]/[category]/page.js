@@ -82,7 +82,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/${city}/${category}`,
+      url: `https://rents.ma/fr/${city}/${category}-for-rent`,
       title: `Trouvez ${translatedCategory} à louer à ${displayCity} - RENTS.ma`,
       description: `Explorez les meilleures options de location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent.`,
       images: [
@@ -101,18 +101,20 @@ export async function generateMetadata({ params }) {
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
-      canonical: `https://rents.ma/fr/${city}/${category}`,
+      canonical: `https://rents.ma/fr/${city}/${category}-for-rent`,
       languages: {
-        en: `https://rents.ma/en/${city}/${category}`,
-        ar: `https://rents.ma/ar/${city}/${category}`,
-        fr: `https://rents.ma/fr/${city}/${category}`,
+        en: `https://rents.ma/en/${city}/${category}-for-rent`,
+        ar: `https://rents.ma/ar/${city}/${category}-for-rent`,
+        fr: `https://rents.ma/fr/${city}/${category}-for-rent`,
       },
     },
   };
 }
 
 const HomeCategoryPage = ({ params }) => {
-  const { city, category } = params;
+  const { city } = params;
+  const category = params.category.replace('-for-rent', '');
+
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
@@ -138,7 +140,7 @@ const HomeCategoryPage = ({ params }) => {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: `Locations de ${translatedCategory} à ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/fr/${city}/${category}`,
+            url: `https://rents.ma/fr/${city}/${category}-for-rent`,
             description: `Explorez les meilleures locations de ${translatedCategory} à ${displayCity}. Découvrez des annonces fiables et des fournisseurs sur RENTS.ma.`,
 
           }),
