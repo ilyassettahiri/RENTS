@@ -1,29 +1,23 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import { useTranslation } from 'react-i18next';
-
-import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
-import { fShortenNumber } from 'src/utils/format-number';
 import ReviewProgress from 'src/sections/review/review-progress';
-
-// ----------------------------------------------------------------------
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
 export default function ReviewSummary({ reviewNumber, reviews }) {
-
   const { t } = useTranslation();
 
-  // Calculate the average rating
+  // Calculate the average rating (assumed to be on a 0-5 scale)
   const ratingNumber = reviews.length
     ? reviews.reduce((sum, review) => sum + parseFloat(review.rating), 0) / reviews.length
     : 0;
 
-  // Calculate the number of reviews for each star level (1 to 5)
+  // Calculate the number of reviews for each star level (from 5 to 1)
   const reviewDistribution = [5, 4, 3, 2, 1].map((star) => ({
     value: `${star}star`,
     number: reviews.filter((review) => Math.round(review.rating) === star).length,
@@ -33,11 +27,18 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
       <Stack spacing={3}>
         <Stack spacing={3} direction="row" alignItems="center">
+          {/* Display the average rating number */}
           <Typography variant="bodyh5">{ratingNumber.toFixed(1)}</Typography>
 
-          <Stack spacing={0.5}>
-            <Rating value={ratingNumber} readOnly precision={0.1} />
-
+          {/* Replace <Rating> with a row of 5 StarFilledIcon components */}
+          <Stack direction="row" spacing={0.5}>
+            {Array.from({ length: 5 }).map((_, index) => {
+              // If the rating is greater than the star index, display the filled color.
+              // For example, if ratingNumber is 3.6, then stars 0, 1, 2 get the filled color.
+              // For a more advanced implementation, you could decide to render a half-filled star.
+              const starColor = ratingNumber > index ? '#FFAB00' : '#ccc';
+              return <StarFilledIcon key={index} width={20} color={starColor} />;
+            })}
           </Stack>
         </Stack>
 
@@ -50,6 +51,6 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
 }
 
 ReviewSummary.propTypes = {
-  reviews: PropTypes.array.isRequired, // Updated to require reviews array
+  reviews: PropTypes.array.isRequired, // Expect an array of review objects
   reviewNumber: PropTypes.number.isRequired,
 };

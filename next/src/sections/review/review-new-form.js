@@ -1,6 +1,5 @@
 'use client';
 
-
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm, Controller } from 'react-hook-form';
@@ -11,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
-import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -22,11 +20,44 @@ import FormHelperText from '@mui/material/FormHelperText';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import CrudService from 'src/services/cruds-service';
 
+import { useState } from 'react';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+
+// ----------------------------------------------------------------------
+// Custom interactive rating input component
+function CustomRatingInput({ value, onChange }) {
+  const [hover, setHover] = useState(0);
+
+  return (
+    <Stack direction="row" spacing={0.5}>
+      {Array.from({ length: 5 }).map((_, index) => {
+        const ratingValue = index + 1;
+        // Use hover value if available, otherwise use the saved value
+        const fillColor = ratingValue <= (hover || value) ? '#FFAB00' : '#ccc';
+        return (
+          <div
+            key={index}
+            onMouseEnter={() => setHover(ratingValue)}
+            onMouseLeave={() => setHover(0)}
+            onClick={() => onChange(ratingValue)}
+            style={{ cursor: 'pointer' }}
+          >
+            <StarFilledIcon width={20} color={fillColor} />
+          </div>
+        );
+      })}
+    </Stack>
+  );
+}
+
+CustomRatingInput.propTypes = {
+  value: PropTypes.number.isRequired,
+  onChange: PropTypes.func.isRequired,
+};
+// ----------------------------------------------------------------------
+
 export default function ReviewNewForm({ onClose, category, url, ...other }) {
-
   const { t } = useTranslation();
-
-
   const router = useRouter();
 
   const defaultValues = {
@@ -36,7 +67,8 @@ export default function ReviewNewForm({ onClose, category, url, ...other }) {
     email: '',
   };
 
-  const urlPattern = /(https?:\/\/[^\s]+)/; // Regular expression to check for URLs
+  // Regular expression to check for URLs
+  const urlPattern = /(https?:\/\/[^\s]+)/;
 
   const NewReviewSchema = Yup.object().shape({
     name: Yup.string()
@@ -46,7 +78,7 @@ export default function ReviewNewForm({ onClose, category, url, ...other }) {
     rating: Yup.number()
       .required('Rating is required')
       .min(1, 'Rating must be greater than or equal to 1')
-      .max(5, 'Rating must be less than or equal to 5'), // Assuming rating is out of 5
+      .max(5, 'Rating must be less than or equal to 5'),
     review: Yup.string()
       .required('Review is required')
       .max(255, 'Review cannot exceed 255 characters')
@@ -56,7 +88,6 @@ export default function ReviewNewForm({ onClose, category, url, ...other }) {
       .email('That is not a valid email')
       .max(255, 'Email cannot exceed 255 characters'),
   });
-
 
   const methods = useForm({
     resolver: yupResolver(NewReviewSchema),
@@ -91,46 +122,34 @@ export default function ReviewNewForm({ onClose, category, url, ...other }) {
     <Dialog fullWidth maxWidth="sm" onClose={onClose} {...other}>
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <DialogTitle sx={{ typography: 'h3', pb: 3 }}>Review</DialogTitle>
-
         <DialogContent sx={{ py: 0 }}>
           <Stack spacing={2.5}>
             <div>
               <Typography variant="subtitle2" gutterBottom>
-              {t('Yourrating')} :
+                {t('Yourrating')} :
               </Typography>
-
               <Controller
                 name="rating"
                 control={control}
                 render={({ field }) => (
-                  <Rating
-                    {...field}
-                    value={Number(field.value)}
-                    onChange={(event, newValue) => {
-                      field.onChange(newValue);
-                    }}
-                  />
+                  <CustomRatingInput value={Number(field.value)} onChange={field.onChange} />
                 )}
               />
-
-              {!!errors.rating && <FormHelperText error> {errors.rating?.message}</FormHelperText>}
+              {!!errors.rating && (
+                <FormHelperText error>{errors.rating?.message}</FormHelperText>
+              )}
             </div>
-
             <RHFTextField multiline rows={3} name="review" label={t('Review')} />
-
             <RHFTextField name="name" label={t('Name')} />
-
             <RHFTextField name="email" label={t('Emailaddress')} />
           </Stack>
         </DialogContent>
-
         <DialogActions>
           <Button variant="outlined" onClick={onClose} color="inherit">
-          {t('Cancel')}
+            {t('Cancel')}
           </Button>
-
           <LoadingButton color="inherit" type="submit" variant="contained" loading={isSubmitting}>
-          {t('PostReview')}
+            {t('PostReview')}
           </LoadingButton>
         </DialogActions>
       </FormProvider>

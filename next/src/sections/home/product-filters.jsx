@@ -1,18 +1,14 @@
 'use client';
 
-
-
 import { useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
 import Drawer from '@mui/material/Drawer';
-import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import { useTranslation } from 'react-i18next';
-
 import Slider from '@mui/material/Slider';
 import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
@@ -24,19 +20,15 @@ import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 import PropTypes from 'prop-types';
 import FilterPrice from 'src/sections/store/product/filters/filter-price';
 import { useBoolean } from 'src/hooks/use-boolean';
-
 import { varAlpha } from 'src/theme/styles';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-
-// ----------------------------------------------------------------------
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
 export function ProductFilters({ open, onOpen, onClose, canReset, filters, options }) {
   const marksLabel = [...Array(21)].map((_, index) => {
     const value = index * 10;
-
     const firstValue = index === 0 ? `$${value}` : `${value}`;
-
     return { value, label: index % 4 ? '' : firstValue };
   });
 
@@ -45,7 +37,6 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
       const checked = filters.state.gender.includes(newValue)
         ? filters.state.gender.filter((value) => value !== newValue)
         : [...filters.state.gender, newValue];
-
       filters.setState({ gender: checked });
     },
     [filters]
@@ -60,13 +51,10 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
 
   const { t } = useTranslation();
 
-
-
-
   const handleFilterStartPrice = useCallback(
     (event) => {
       const newStartPrice = Number(event.target.value);
-      filters.setState({ priceRange: { start: newStartPrice, end: filters.state.priceRange.end } }); // Fix update
+      filters.setState({ priceRange: { start: newStartPrice, end: filters.state.priceRange.end } });
     },
     [filters]
   );
@@ -74,11 +62,10 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
   const handleFilterEndPrice = useCallback(
     (event) => {
       const newEndPrice = Number(event.target.value);
-      filters.setState({ priceRange: { start: filters.state.priceRange.start, end: newEndPrice } }); // Fix update
+      filters.setState({ priceRange: { start: filters.state.priceRange.start, end: newEndPrice } });
     },
     [filters]
   );
-
 
   const handleFilterRating = useCallback(
     (newValue) => {
@@ -93,133 +80,110 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         <Typography variant="h6" sx={{ flexGrow: 1 }}>
           Filters
         </Typography>
-
         <Tooltip title="Reset">
-          <IconButton onClick={filters.onResetState} aria-label="On chat">
+          <IconButton onClick={filters.onResetState} aria-label="Reset">
             <Badge color="error" variant="dot" invisible={!canReset}>
               <Iconify icon="solar:restart-bold" />
             </Badge>
           </IconButton>
         </Tooltip>
-
-        <IconButton onClick={onClose} aria-label="Ohat">
+        <IconButton onClick={onClose} aria-label="Close">
           <Iconify icon="mingcute:close-line" />
         </IconButton>
       </Box>
-
       <Divider sx={{ borderStyle: 'dashed' }} />
     </>
   );
 
   const renderGender = (
-
-
     <Block title="Gender">
-
-          <Box display="flex" flexDirection="column">
-
-            {options.genders.map((option) => (
-              <FormControlLabel
-                key={option.value}
-                control={
-                  <Checkbox
-                    checked={filters.state.gender.includes(option.label)}
-                    onClick={() => handleFilterGender(option.label)}
-                  />
-                }
-                label={option.label}
+      <Box display="flex" flexDirection="column">
+        {options.genders.map((option) => (
+          <FormControlLabel
+            key={option.value}
+            control={
+              <Checkbox
+                checked={filters.state.gender.includes(option.label)}
+                onClick={() => handleFilterGender(option.label)}
               />
-            ))}
-          </Box>
-
+            }
+            label={option.label}
+          />
+        ))}
+      </Box>
     </Block>
-
   );
 
   const renderCategory = (
-
-
     <Block title="Category">
-
-        <Box display="flex" flexDirection="column">
-
-          {options.categories.map((option) => (
-            <FormControlLabel
-              key={option}
-              control={
-                <Radio
-                  checked={option === filters.state.category}
-                  onClick={() => handleFilterCategory(option)}
-                />
-              }
-              label={option}
-              sx={{ ...(option === 'all' && { textTransform: 'capitalize' }) }}
-            />
-          ))}
-        </Box>
-
+      <Box display="flex" flexDirection="column">
+        {options.categories.map((option) => (
+          <FormControlLabel
+            key={option}
+            control={
+              <Radio
+                checked={option === filters.state.category}
+                onClick={() => handleFilterCategory(option)}
+              />
+            }
+            label={option}
+            sx={{ ...(option === 'all' && { textTransform: 'capitalize' }) }}
+          />
+        ))}
+      </Box>
     </Block>
-
-
   );
 
   const renderPrice = (
-
     <Block title="Price">
-
-
-        <Box display="flex" flexDirection="column">
-
-          <FilterPrice
-            filterPrice={{ start: filters.state.priceRange[0], end: filters.state.priceRange[1] }}
-            onChangeStartPrice={handleFilterStartPrice}
-            onChangeEndPrice={handleFilterEndPrice}
-            sx={{ my: 2, alignSelf: 'center', width: '100%' }}
-          />
-        </Box>
-
+      <Box display="flex" flexDirection="column">
+        <FilterPrice
+          filterPrice={{ start: filters.state.priceRange[0], end: filters.state.priceRange[1] }}
+          onChangeStartPrice={handleFilterStartPrice}
+          onChangeEndPrice={handleFilterEndPrice}
+          sx={{ my: 2, alignSelf: 'center', width: '100%' }}
+        />
+      </Box>
     </Block>
-
-
   );
 
   const renderRating = (
-
-
     <Block title="Rating">
-
-
-          <Box display="flex" flexDirection="column">
-
-
-            {options.ratings.map((item, index) => (
-              <Box
-                key={item}
-                onClick={() => handleFilterRating(item)}
-                sx={{
-                  mb: 1,
-                  gap: 1,
-                  ml: -1,
-                  p: 0.5,
-                  display: 'flex',
-                  borderRadius: 1,
-                  cursor: 'pointer',
-                  typography: 'body2',
-                  alignItems: 'center',
-                  '&:hover': { opacity: 0.48 },
-                  ...(filters.state.rating === item && {
-                    bgcolor: 'action.selected',
-                  }),
-                }}
-              >
-                <Rating readOnly value={4 - index} /> & Up
-              </Box>
-            ))}
+      <Box display="flex" flexDirection="column">
+        {options.ratings.map((item, index) => (
+          <Box
+            key={item}
+            onClick={() => handleFilterRating(item)}
+            sx={{
+              mb: 1,
+              gap: 1,
+              ml: -1,
+              p: 0.5,
+              display: 'flex',
+              borderRadius: 1,
+              cursor: 'pointer',
+              typography: 'body2',
+              alignItems: 'center',
+              '&:hover': { opacity: 0.48 },
+              ...(filters.state.rating === item && {
+                bgcolor: 'action.selected',
+              }),
+            }}
+          >
+            {/* Custom star display replacing the MUI Rating component */}
+            <Stack direction="row" spacing={0.5} sx={{ mr: 1 }}>
+              {Array.from({ length: 5 }).map((_, idx) => {
+                // Compute number of filled stars from (4 - index)
+                const filledStars = 4 - index;
+                const starColor = idx < filledStars ? '#FFAB00' : '#ccc';
+                return <StarFilledIcon key={idx} width={16} color={starColor} />;
+              })}
+            </Stack>
+            & Up
           </Box>
-
+        ))}
+      </Box>
     </Block>
-
-
   );
 
   return (
@@ -237,7 +201,6 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
       >
         {t('filters')}
       </Button>
-
       <Drawer
         anchor="right"
         open={open}
@@ -246,7 +209,6 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         PaperProps={{ sx: { width: 320 } }}
       >
         {renderHead}
-
         <Scrollbar sx={{ px: 2.5, py: 3 }}>
           <Stack spacing={3}>
             {renderGender}
@@ -287,10 +249,8 @@ ProductFilters.propTypes = {
   }).isRequired,
 };
 
-
 function Block({ title, children, ...other }) {
   const contentOpen = useBoolean(true);
-
   return (
     <Stack alignItems="flex-start" sx={{ width: 1 }} {...other}>
       <Stack
@@ -301,13 +261,11 @@ function Block({ title, children, ...other }) {
         sx={{ width: 1, cursor: 'pointer' }}
       >
         <Typography variant="h6">{title}</Typography>
-
         <Iconify
           icon={contentOpen.value ? 'carbon:subtract' : 'carbon:add'}
           sx={{ color: 'text.secondary' }}
         />
       </Stack>
-
       <Collapse unmountOnExit in={contentOpen.value} sx={{ px: 0.5 }}>
         {children}
       </Collapse>

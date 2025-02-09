@@ -2,9 +2,9 @@ import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
 import Radio from '@mui/material/Radio';
-import Rating from '@mui/material/Rating';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
 // ----------------------------------------------------------------------
 
@@ -14,41 +14,51 @@ export default function FilterRating({ filterRating, onChangeRating }) {
   return (
     <RadioGroup value={filterRating} onChange={onChangeRating}>
       <Stack spacing={2} alignItems="flex-start">
-        {RATINGS.map((rating) => (
-          <FormControlLabel
-            key={rating}
-            value={rating}
-            control={<Radio sx={{ display: 'none' }} />}
-            label={
-              <Stack
-                direction="row"
-                alignItems="center"
-                sx={{
-                  ...(filterRating === rating && {
-                    fontWeight: 'fontWeightSemiBold',
-                  }),
-                }}
-              >
-                <Rating
-                  size="small"
-                  value={3}
-                  readOnly
+        {RATINGS.map((rating) => {
+          // Extract the numeric value from the rating string.
+          // For example: 'up_4_stars' -> 4
+          const ratingValue = Number(rating.split('_')[1]);
+          return (
+            <FormControlLabel
+              key={rating}
+              value={rating}
+              control={<Radio sx={{ display: 'none' }} />}
+              label={
+                <Stack
+                  direction="row"
+                  alignItems="center"
                   sx={{
-                    mr: 1,
                     ...(filterRating === rating && {
-                      opacity: 0.48,
+                      fontWeight: 'fontWeightSemiBold',
                     }),
                   }}
-                />
-                & Up
-              </Stack>
-            }
-            sx={{
-              m: 0,
-              '&:hover': { opacity: 0.48 },
-            }}
-          />
-        ))}
+                >
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{
+                      mr: 1,
+                      ...(filterRating === rating && { opacity: 0.48 }),
+                    }}
+                  >
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <StarFilledIcon
+                        key={index}
+                        width={16}
+                        color={index < ratingValue ? '#FFAB00' : '#ccc'}
+                      />
+                    ))}
+                  </Stack>
+                  & Up
+                </Stack>
+              }
+              sx={{
+                m: 0,
+                '&:hover': { opacity: 0.48 },
+              }}
+            />
+          );
+        })}
       </Stack>
     </RadioGroup>
   );

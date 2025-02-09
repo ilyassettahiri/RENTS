@@ -1,6 +1,5 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,15 +8,15 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
-import Rating from '@mui/material/Rating';
+// Removed MUI's Rating import since we'll use our custom stars
+
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { fDate } from 'src/utils/format-time';
 import CrudService from 'src/services/cruds-service';
-
-// ----------------------------------------------------------------------
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
 const AVATAR_SIZE = 48;
 const WIDTH = `calc(100% - ${AVATAR_SIZE + 20}px)`;
@@ -70,9 +69,7 @@ export default function ReviewItem({
       >
         <Avatar
           alt={name}
-
           src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
-
           sx={{ width: AVATAR_SIZE, height: AVATAR_SIZE, mr: 2.5 }}
         />
 
@@ -85,7 +82,17 @@ export default function ReviewItem({
           >
             <Typography variant="subtitle2">{name}</Typography>
 
-            {!hasReply && <Rating size="small" value={rating} precision={0.5} readOnly />}
+            {/* Replace MUI's Rating with custom star display */}
+            {!hasReply && (
+              <Stack direction="row" spacing={0.5}>
+                {Array.from({ length: 5 }).map((_, index) => {
+                  // For a review rating of 3.5, stars at index 0, 1, and 2 will be filled.
+                  // (For simplicity, we are not handling half stars here.)
+                  const starColor = rating > index ? '#FFAB00' : '#ccc';
+                  return <StarFilledIcon key={index} width={20} color={starColor} />;
+                })}
+              </Stack>
+            )}
           </Stack>
 
           {createdAt && (
@@ -109,7 +116,7 @@ export default function ReviewItem({
           {!hasReply && (
             <Stack direction="row" alignItems="center" spacing={2} sx={{ mt: 2 }}>
               <Button size="small" color="inherit" onClick={() => onLike(id)}>
-                 {t('Helpful')} ({helpful})
+                {t('Helpful')} ({helpful})
               </Button>
 
               <Box
@@ -152,9 +159,7 @@ export default function ReviewItem({
                 <Stack key={reply.id} direction="row" sx={{ mt: 2 }}>
                   <Avatar
                     alt={reply.name}
-
                     src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${reply.profile_image}`}
-
                     sx={{ width: AVATAR_SIZE, height: AVATAR_SIZE, mr: 2.5 }}
                   />
                   <Box>
@@ -196,7 +201,6 @@ ReviewItem.propTypes = {
       name: PropTypes.string.isRequired,
       picture: PropTypes.string,
       profile_image: PropTypes.string,
-
       message: PropTypes.string.isRequired,
       created_at: PropTypes.string.isRequired,
     })
