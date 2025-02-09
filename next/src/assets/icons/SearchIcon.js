@@ -10,7 +10,7 @@ const SearchIcon = ({ width = 24, color = 'black', sx= {}, ...props }) => (
 
       <svg
         width={width}
-    height = "auto"
+    height = {width}
         viewBox="0 0 24 24"
         fill={color}
 

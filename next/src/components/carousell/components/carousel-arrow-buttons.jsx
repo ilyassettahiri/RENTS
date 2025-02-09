@@ -297,7 +297,7 @@ export function ArrowButton({ sx, svgIcon, svgSize, options, variant, ...other }
         className={carouselClasses.arrowSvg}
         sx={{
           width: svgSize ?? 20,
-          height: "auto",
+          height: svgSize ?? 20,
           ...(options?.axis === 'y' && { transform: ' rotate(90deg)' }),
           ...(options?.direction === 'rtl' && { transform: ' scaleX(-1)' }),
         }}

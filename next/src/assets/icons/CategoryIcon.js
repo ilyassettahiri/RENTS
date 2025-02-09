@@ -11,7 +11,7 @@ const CategoryIcon = ({ width = 24,  color = 'black', sx = {}, ...props }) => (
 
     <svg
       width={width}
-  height = "auto"
+  height = {width}
       viewBox="0 0 24 24"
       fill={color}
       xmlns="http://www.w3.org/2000/svg"

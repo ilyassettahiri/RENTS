@@ -79,7 +79,7 @@ export default function NavMobile({ data }) {
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 384.53 152.45"
                   width="100%"
-                  height="auto"
+                  height="100%"
                 >
                   <defs>
                     <style>{`.cls-1{fill:#1e90ff;}`}</style>

@@ -7,7 +7,7 @@ const ChatIcon = ({ width = 30,  color = 'currentColor', ...props }) => (
   <svg
     fill={color}
     width={width}
-height = "auto"
+height = {width}
     viewBox="0 0 473 473"
     xmlns="http://www.w3.org/2000/svg"
     {...props}

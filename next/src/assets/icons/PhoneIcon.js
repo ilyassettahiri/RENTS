@@ -7,7 +7,7 @@ const PhoneIcon = ({ width = 24,  color = 'black', ...props }) => (
   <svg
     fill={color} // Use the dynamic `color` prop
     width={width} // Dynamic width
-height = "auto" // Dynamic height
+height = {width} // Dynamic height
     viewBox="0 0 473.806 473.806"
     xmlns="http://www.w3.org/2000/svg"
     {...props}

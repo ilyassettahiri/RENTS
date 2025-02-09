@@ -7,7 +7,7 @@ function EmailIcon({ width = 24,  color = 'black', sx = {}, ...props }) {
   return (
     <svg
       fill={color}
-  height = "auto"
+  height = {width}
       width={width}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 75.294 75.294"

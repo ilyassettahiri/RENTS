@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 const ShareIcon = ({ width = 24,  color = '#000000', ...props }) => (
   <svg
     fill={color}
-height = "auto"
+height = {width}
     width={width}
     version="1.1"
     id="Capa_1"

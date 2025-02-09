@@ -3,11 +3,11 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const FavoriteIcon = ({ width = 24, height = 24, color = 'black', ...props }) => (
+const FavoriteIcon = ({ width = 24, color = 'black', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={width}
-height = "auto"
+height = {width}
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}

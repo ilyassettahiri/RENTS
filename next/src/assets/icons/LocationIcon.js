@@ -10,7 +10,7 @@ const LocationIcon = ({ width = 24,  color = 'black', sx= {}, ...props }) => (
       <svg
         fill={color}// Dynamic fill color
         width={width} // Dynamic width
-    height = "auto" // Dynamic height
+    height = {width} // Dynamic height
         viewBox="0 0 477 477" // Maintain aspect ratio
         xmlns="http://www.w3.org/2000/svg"
         {...props}
