@@ -3,11 +3,11 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const ChatIcon = ({ width = 30, height = "auto", color = 'currentColor', ...props }) => (
+const ChatIcon = ({ width = 30,  color = 'currentColor', ...props }) => (
   <svg
     fill={color}
     width={width}
-    height={height}
+height = "auto"
     viewBox="0 0 473 473"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
@@ -25,7 +25,7 @@ const ChatIcon = ({ width = 30, height = "auto", color = 'currentColor', ...prop
 
 ChatIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

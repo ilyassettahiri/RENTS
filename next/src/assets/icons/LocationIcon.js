@@ -3,14 +3,14 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const LocationIcon = ({ width = 24, height = "auto", color = 'black', sx= {}, ...props }) => (
+const LocationIcon = ({ width = 24,  color = 'black', sx= {}, ...props }) => (
 
 
 
       <svg
         fill={color}// Dynamic fill color
         width={width} // Dynamic width
-        height={height} // Dynamic height
+    height = "auto" // Dynamic height
         viewBox="0 0 477 477" // Maintain aspect ratio
         xmlns="http://www.w3.org/2000/svg"
         {...props}
@@ -29,7 +29,7 @@ const LocationIcon = ({ width = 24, height = "auto", color = 'black', sx= {}, ..
 
 LocationIcon.propTypes = {
   width: PropTypes.number, // Width of the icon
-  height: PropTypes.number, // Height of the icon
+   // Height of the icon
     color: PropTypes.string,
 
   sx: PropTypes.shape({

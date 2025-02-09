@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const ShareIcon = ({ width = 24, height = "auto", color = '#000000', ...props }) => (
+const ShareIcon = ({ width = 24,  color = '#000000', ...props }) => (
   <svg
     fill={color}
-    height={height}
+height = "auto"
     width={width}
     version="1.1"
     id="Capa_1"
@@ -24,7 +24,7 @@ const ShareIcon = ({ width = 24, height = "auto", color = '#000000', ...props })
 
 ShareIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

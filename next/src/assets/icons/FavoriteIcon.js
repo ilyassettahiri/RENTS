@@ -7,7 +7,7 @@ const FavoriteIcon = ({ width = 24, height = 24, color = 'black', ...props }) =>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={width}
-    height={height}
+height = "auto"
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
@@ -22,7 +22,7 @@ const FavoriteIcon = ({ width = 24, height = 24, color = 'black', ...props }) =>
 
 FavoriteIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

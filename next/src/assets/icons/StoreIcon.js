@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const StoreIcon = ({ width = 20, height = "auto", color = '#000000', ...props }) => (
+const StoreIcon = ({ width = 20, color = '#000000', ...props }) => (
   <svg
     fill={color}
     version="1.1"
@@ -11,7 +11,7 @@ const StoreIcon = ({ width = 20, height = "auto", color = '#000000', ...props })
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
     width={width}
-    height={height}
+    height="auto"
     viewBox="0 0 971.67 971.67"
     xmlSpace="preserve"
     {...props}
@@ -26,7 +26,7 @@ const StoreIcon = ({ width = 20, height = "auto", color = '#000000', ...props })
 
 StoreIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

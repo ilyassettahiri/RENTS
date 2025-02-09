@@ -3,11 +3,11 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const PhoneIcon = ({ width = 24, height = "auto", color = 'black', ...props }) => (
+const PhoneIcon = ({ width = 24,  color = 'black', ...props }) => (
   <svg
     fill={color} // Use the dynamic `color` prop
     width={width} // Dynamic width
-    height={height} // Dynamic height
+height = "auto" // Dynamic height
     viewBox="0 0 473.806 473.806"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
@@ -24,7 +24,7 @@ const PhoneIcon = ({ width = 24, height = "auto", color = 'black', ...props }) =
 
 PhoneIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

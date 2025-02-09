@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const RightIcon = ({ width = 24, height = "auto", isRTL = false, ...props }) => {
+const RightIcon = ({ width = 24,  isRTL = false, ...props }) => {
   // If RTL is true, render the Left Arrow instead
   const pathData = isRTL
     ? "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" // Left Arrow
@@ -13,7 +13,7 @@ const RightIcon = ({ width = 24, height = "auto", isRTL = false, ...props }) => 
   return (
     <svg
       width={width}
-      height={height}
+  height = "auto"
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -26,7 +26,7 @@ const RightIcon = ({ width = 24, height = "auto", isRTL = false, ...props }) => 
 
 RightIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   isRTL: PropTypes.bool,
 };
 

@@ -3,11 +3,11 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const WhatsappIcon = ({ width = 24, height = "auto", color = '#000000', ...props }) => (
+const WhatsappIcon = ({ width = 24, color = '#000000', ...props }) => (
   <svg
     fill={color}
     width={width}
-    height={height}
+    height="auto"
     viewBox="0 0 30.667 30.667"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
@@ -20,7 +20,7 @@ const WhatsappIcon = ({ width = 24, height = "auto", color = '#000000', ...props
 
 WhatsappIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

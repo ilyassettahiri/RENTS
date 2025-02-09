@@ -2,7 +2,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const CategoryIcon = ({ width = 24, height = "auto", color = 'black', sx = {}, ...props }) => (
+const CategoryIcon = ({ width = 24,  color = 'black', sx = {}, ...props }) => (
 
 
 
@@ -11,7 +11,7 @@ const CategoryIcon = ({ width = 24, height = "auto", color = 'black', sx = {}, .
 
     <svg
       width={width}
-      height={height}
+  height = "auto"
       viewBox="0 0 24 24"
       fill={color}
       xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +28,7 @@ const CategoryIcon = ({ width = 24, height = "auto", color = 'black', sx = {}, .
 
 CategoryIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
     color: PropTypes.string,
 
   sx: PropTypes.shape({

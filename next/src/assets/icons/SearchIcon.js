@@ -4,13 +4,13 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const SearchIcon = ({ width = 24, height = "auto",color = 'black', sx= {}, ...props }) => (
+const SearchIcon = ({ width = 24, color = 'black', sx= {}, ...props }) => (
 
 
 
       <svg
         width={width}
-        height={height}
+    height = "auto"
         viewBox="0 0 24 24"
         fill={color}
 
@@ -30,7 +30,7 @@ const SearchIcon = ({ width = 24, height = "auto",color = 'black', sx= {}, ...pr
 
 SearchIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
       color: PropTypes.string,
 
   sx: PropTypes.shape({

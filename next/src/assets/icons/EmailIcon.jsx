@@ -3,11 +3,11 @@ import PropTypes from 'prop-types';
 
 // ----------------------------------------------------------------------
 
-function EmailIcon({ width = 24, height = "auto", color = 'black', sx = {}, ...props }) {
+function EmailIcon({ width = 24,  color = 'black', sx = {}, ...props }) {
   return (
     <svg
       fill={color}
-      height={height}
+  height = "auto"
       width={width}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 75.294 75.294"
@@ -23,7 +23,7 @@ function EmailIcon({ width = 24, height = "auto", color = 'black', sx = {}, ...p
 
 EmailIcon.propTypes = {
   width: PropTypes.number, // Width of the icon
-  height: PropTypes.number, // Height of the icon
+   // Height of the icon
   color: PropTypes.string, // Color of the icon
   sx: PropTypes.object, // Style object for custom styles
 };

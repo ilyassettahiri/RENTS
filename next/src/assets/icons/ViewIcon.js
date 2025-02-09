@@ -3,12 +3,12 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const ViewIcon = ({ width = 20, height = "auto", color = '#000000', ...props }) => (
+const ViewIcon = ({ width = 20, color = '#000000', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     width={width}
-    height={height}
+    height="auto"
     fill={color}
     {...props}
   >
@@ -18,7 +18,7 @@ const ViewIcon = ({ width = 20, height = "auto", color = '#000000', ...props }) 
 
 ViewIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

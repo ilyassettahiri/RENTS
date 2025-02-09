@@ -2,10 +2,10 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const StarFilledIcon = ({ width = 20, height = "auto", color = 'black', ...props }) => (
+const StarFilledIcon = ({ width = 20, color = 'black', ...props }) => (
   <svg
     width={width}
-    height={height}
+    height="auto"
     viewBox="0 0 32 32"
     fill={color}
     xmlns="http://www.w3.org/2000/svg"
@@ -18,7 +18,7 @@ const StarFilledIcon = ({ width = 20, height = "auto", color = 'black', ...props
 
 StarFilledIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 

@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const MenuIcon = ({ width = 24, height = "auto", color = 'currentColor', ...props }) => (
+const MenuIcon = ({ width = 24,  color = 'currentColor', ...props }) => (
   <svg
     width={width}
-    height={height}
+height = "auto"
     viewBox="0 0 20 20"
     xmlns="http://www.w3.org/2000/svg"
     fill={color}
@@ -21,7 +21,7 @@ const MenuIcon = ({ width = 24, height = "auto", color = 'currentColor', ...prop
 
 MenuIcon.propTypes = {
   width: PropTypes.number,
-  height: PropTypes.number,
+
   color: PropTypes.string,
 };
 
