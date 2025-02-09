@@ -113,9 +113,9 @@ export async function generateMetadata({ params }) {
 const HomeTypePage = ({ params }) => {
   const { city, category, type } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   const seoTitle = `Trouvez ${translatedCategory} à louer à ${displayCity} - Découvrez une large sélection d'options de location premium sur RENTS.ma`;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   const seoDescription = `Vous cherchez à louer le meilleur ${translatedCategory} à ${displayCity} ?
   Découvrez une large sélection d'options de location premium de ${translatedCategory} sur RENTS.ma,

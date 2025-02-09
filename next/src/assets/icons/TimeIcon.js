@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const TimeIcon = ({ width = 24, height = 24, color = '#000000', ...props }) => (
+const TimeIcon = ({ width = 24, height = "auto", color = '#000000', ...props }) => (
   <svg
     fill={color}
     width={width}

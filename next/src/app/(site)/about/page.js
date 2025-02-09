@@ -62,31 +62,7 @@ export default async function AboutPage() {
 
     return (
       <>
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="about-page-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "AboutPage",
-              name: 'About RENTS.ma',
-              url: 'https://rents.ma/about',
-              description: 'Learn more about RENTS.ma, Morocco’s trusted platform for rentals.',
-              mainEntity: {
-                "@type": "Organization",
-                name: 'RENTS.ma',
-                url: 'https://rents.ma',
-                logo: 'https://rents.ma/favicon/android-chrome-192x192.png',
-                sameAs: [
-                  'https://facebook.com/rents.ma',
-                  'https://instagram.com/rents.ma',
-                  'https://twitter.com/rents_ma',
-                ],
-              },
-            }),
-          }}
-        />
+
         <AboutView aboutData={aboutData} />
       </>
     );

@@ -20,7 +20,7 @@ export default function Verified({ size = 13, color = '#3897F0', bgColor = '#FFF
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width={size}
-        height={size}
+        height="auto"
         viewBox="0 0 536.541 536.541"
         fill="none"
       >

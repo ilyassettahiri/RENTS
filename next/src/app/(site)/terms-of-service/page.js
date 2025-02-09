@@ -64,21 +64,7 @@ export default async function TermconditionPage() {
 
     return (
       <>
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="terms-of-service-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebPage",
-              name: 'Terms of Service - RENTS.ma',
-              url: 'https://rents.ma/terms-of-service',
-              description: 'Understand the terms and policies for using RENTS.ma, Morocco’s leading rental marketplace.',
-            }),
-          }}
-        />
-        {/* Render Terms of Service Content */}
+
         <TermconditionView termData={termData} />
       </>
     );

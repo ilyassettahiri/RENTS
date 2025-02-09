@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const FavoriteFilledIcon = ({ width = 24, height = 24, color = 'black', ...props }) => (
+const FavoriteFilledIcon = ({ width = 24, height = "auto", color = 'black', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={width}

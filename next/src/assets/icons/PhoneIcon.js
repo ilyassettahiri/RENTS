@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const PhoneIcon = ({ width = 24, height = 24, color = 'black', ...props }) => (
+const PhoneIcon = ({ width = 24, height = "auto", color = 'black', ...props }) => (
   <svg
     fill={color} // Use the dynamic `color` prop
     width={width} // Dynamic width

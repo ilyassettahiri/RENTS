@@ -2,7 +2,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const StarFilledIcon = ({ width = 20, height = 20, color = 'black', ...props }) => (
+const StarFilledIcon = ({ width = 20, height = "auto", color = 'black', ...props }) => (
   <svg
     width={width}
     height={height}

@@ -2,7 +2,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const CategoryIcon = ({ width = 24, height = 24, color = 'black', sx = {}, ...props }) => (
+const CategoryIcon = ({ width = 24, height = "auto", color = 'black', sx = {}, ...props }) => (
 
 
 

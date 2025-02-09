@@ -1,30 +1,69 @@
-'use client';
+
+"use client";
+
+
 
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
 import { GoogleMap, useLoadScript, Marker, InfoWindow } from '@react-google-maps/api';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import axios from 'axios';
+import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
+import axios from 'axios';
 
 import Image from 'src/components/image';
-
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
 import { mapStyle } from './styles';
 
-// Define libraries outside the component to prevent re-creation on each render
+// Define the libraries once
 const libraries = ['places'];
 
-// ----------------------------------------------------------------------
-
 export default function Map({ offices, sx, ...other }) {
+  const [showMap, setShowMap] = useState(false);
+
+  if (!showMap) {
+    // Render a placeholder with a CTA button that when clicked shows the map
+    return (
+      <Box
+        sx={{
+          height: 500,
+          position: 'relative',
+          backgroundColor: 'grey.300', // or use a static image if available
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          ...sx,
+        }}
+        {...other}
+      >
+        <Button variant="contained" onClick={() => setShowMap(true)}>
+          View Map
+        </Button>
+      </Box>
+    );
+  }
+
+  // Once the user clicks the CTA, render the actual map.
+  return <ActualMap offices={offices} sx={sx} {...other} />;
+}
+
+Map.propTypes = {
+  offices: PropTypes.object.isRequired,
+  sx: PropTypes.object,
+};
+
+//
+// The ActualMap component contains your original map logic.
+// This component is rendered only when showMap is true.
+//
+function ActualMap({ offices, sx, ...other }) {
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: GOOGLE_MAP_API,
-    libraries, // Use the constant here
+    libraries,
   });
 
   const [tooltip, setTooltip] = useState(null);
@@ -33,7 +72,7 @@ export default function Map({ offices, sx, ...other }) {
   useEffect(() => {
     if (!isLoaded) return;
 
-    // Function to get lat/lng from address using Google Maps Geocoding API
+    // Use the Google Geocoding API to get the coordinates from the address
     const getLatLng = async (address) => {
       try {
         const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
@@ -54,9 +93,7 @@ export default function Map({ offices, sx, ...other }) {
       }
     };
 
-    // Construct full address from offices attributes
     const fullAddress = `${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.zip}, ${offices.attributes.country}`;
-
     getLatLng(fullAddress);
   }, [offices, isLoaded]);
 
@@ -98,11 +135,14 @@ export default function Map({ offices, sx, ...other }) {
   );
 }
 
-Map.propTypes = {
+ActualMap.propTypes = {
   offices: PropTypes.object.isRequired,
   sx: PropTypes.object,
 };
 
+//
+// MapPopup displays additional information when a marker is clicked.
+//
 function MapPopup({ offices, onClose }) {
   const handleClose = useCallback(
     (event) => {
@@ -137,14 +177,24 @@ function MapPopup({ offices, onClose }) {
         }}
       >
         {offices.attributes.address && (
-          <Stack direction="row" gap={0.9} alignItems="flex-start" sx={{ typography: 'caption' }}>
-            <LocationIcon width={24} height={24} color="black"  />
+          <Stack
+            direction="row"
+            gap={0.9}
+            alignItems="flex-start"
+            sx={{ typography: 'caption' }}
+          >
+            <LocationIcon width={24} height={24} color="black" />
             {`${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.country} ${offices.attributes.zip}`}
           </Stack>
         )}
 
         {offices.attributes.phone && (
-          <Stack direction="row" gap={0.9} alignItems="flex-start" sx={{ typography: 'caption' }}>
+          <Stack
+            direction="row"
+            gap={0.9}
+            alignItems="flex-start"
+            sx={{ typography: 'caption' }}
+          >
             <PhoneIcon width={18} />
             {offices.attributes.phone}
           </Stack>

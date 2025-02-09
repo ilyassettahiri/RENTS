@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const ChatIcon = ({ width = 30, height = 30, color = 'currentColor', ...props }) => (
+const ChatIcon = ({ width = 30, height = "auto", color = 'currentColor', ...props }) => (
   <svg
     fill={color}
     width={width}

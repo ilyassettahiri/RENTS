@@ -49,7 +49,6 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle} | RENTS.ma`,
     description: listingDescription,
 
-    keywords: `${url} blog, RENTS.ma blog, Morocco rentals, rental tips, ${url} article`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
@@ -63,7 +62,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with a blog-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${url} - Blog Post | RENTS.ma`,
+          alt: `${listingTitle}  - Blog Post | RENTS.ma`,
         },
       ],
     },
@@ -101,29 +100,10 @@ export default async function ArticlePage({ params }) {
 
 
 
-
   return (
       <>
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="article-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: `${articleData.title || url}`,
-              author: {
-                "@type": "Person",
-                name: articleData.author || 'RENTS.ma',
-              },
-              datePublished: articleData.publishedAt || new Date().toISOString(),
-              url: `https://rents.ma/post/${url}`,
-              description: articleData.description || `Read the blog post "${url}" on RENTS.ma.`,
-            }),
-          }}
-        />
-        {/* Render Article Content */}
+
+
         <ArticleView params={params} articleData={articleData} />
       </>
     );

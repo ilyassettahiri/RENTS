@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const LocationIcon = ({ width = 24, height = 24, color = 'black', sx= {}, ...props }) => (
+const LocationIcon = ({ width = 24, height = "auto", color = 'black', sx= {}, ...props }) => (
 
 
 

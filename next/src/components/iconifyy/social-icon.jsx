@@ -16,7 +16,7 @@ export const SocialIcon = forwardRef(({ icon, width = 20, sx, ...other }, ref) =
       ref={ref}
       sx={{
         width,
-        height: width,
+        height: "auto",
         flexShrink: 0,
         ...(['twitter', 'github'].includes(`${socialName}`) && {
           color: 'text.primary',

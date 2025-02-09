@@ -59,26 +59,8 @@ export default async function FaqsPage() {
 
     return (
       <>
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="faqs-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqData.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: faq.answer,
-                },
-              })),
-            }),
-          }}
-        />
-        {/* Render FAQ Content */}
+
+
         <FaqsView faqData={faqData} />
       </>
     );

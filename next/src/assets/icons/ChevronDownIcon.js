@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import PropTypes from 'prop-types';
 
-const ChevronDownIcon = ({ width = 20, height = 20, color = 'currentColor', ...props }) => (
+const ChevronDownIcon = ({ width = 20, height = "auto", color = 'currentColor', ...props }) => (
   <svg
     fill={color}
     xmlns="http://www.w3.org/2000/svg"

@@ -4,12 +4,12 @@ const axios = require('axios');
 const config = {
   siteUrl: 'https://rents.ma', // Your domain
   generateRobotsTxt: false, // Generate robots.txt alongside the sitemap
-  sitemapSize: 30000, // Split sitemap if it exceeds this number of entries
+  sitemapSize: 7000, // Split sitemap if it exceeds this number of entries
 
   alternateRefs: [
-    { hrefLang: 'en', href: 'https://www.rents.ma/en' },
-    { hrefLang: 'fr', href: 'https://www.rents.ma/fr' },
-    { hrefLang: 'ar', href: 'https://www.rents.ma/ar' },
+    { hrefLang: 'en', href: 'https://rents.ma/en' },
+    { hrefLang: 'fr', href: 'https://rents.ma/fr' },
+    { hrefLang: 'ar', href: 'https://rents.ma/ar' },
   ],
 
   additionalPaths: async (config) => {
@@ -141,52 +141,111 @@ const config = {
 
 
 
+
       // Map paths dynamically
       const dynamicPaths = [
+        // Listings
+        ...listings.flatMap((listing) =>
+          languages.flatMap((lang) => {
 
+            const categoryForRent = `${listing.attributes.category}-for-rent`;
+
+            const paths = [ ];
+
+
+            if (listing.attributes.category === 'jobs') {
+              paths.push({
+                loc: `/${lang}/jobs/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                changefreq: 'daily',
+                priority: 1,
+
+              });
+            } else if (listing.attributes.category === 'services') {
+              paths.push({
+                loc: `/${lang}/services/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                changefreq: 'daily',
+                priority: 1,
+
+              });
+            } else if (listing.attributes.category === 'restaurants') {
+              paths.push({
+                  loc: `/${lang}/restaurants/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  changefreq: 'daily',
+                  priority: 1,
+
+              });
+            } else {
+              paths.push({
+                loc: `/${lang}/${listing.attributes.city}/${listing.attributes.category}/${categoryForRent}/${listing.attributes.url}`,
+                changefreq: 'daily',
+                priority: 1,
+
+              });
+            }
+
+            return paths;
+
+          })
+        ),
         // Stores
         ...stores.flatMap((store) =>
           languages.map((lang) => ({
             loc: `/${lang}/store/${store.attributes.url}`,
-
-
+            changefreq: 'daily',
+            priority: 1,
 
           }))
         ),
         // Articles
         ...articles.map((article) => ({
-
-            loc: `/post/${article.attributes.url}`,
-
-
-
-
+          loc: `/post/${article.attributes.url}`,
+          changefreq: 'daily',
+          priority: 1,
         })),
       ];
 
       const staticPaths = [
         // English static paths
-        { loc: '/about', },
-        { loc: '/blog', },
-        { loc: '/contact-us', },
-        { loc: '/faqs',  },
-        { loc: '/privacy-policy',  },
-        { loc: '/en/stores',  },
-        { loc: '/terms-of-service',  },
-        { loc: '/en',  },
+        { loc: '/about', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/blog', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/contact-us', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/faqs', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/privacy-policy', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/en/stores', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/terms-of-service', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/en', changefreq: 'weekly', priority: 0.6 },
 
 
-        { loc: '/fr/stores',  },
+        { loc: '/fr/stores', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/fr',  },
+        { loc: '/fr', changefreq: 'weekly', priority: 0.6 },
 
 
-        { loc: '/ar/stores',  },
+        { loc: '/ar/stores', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar',  },
+        { loc: '/en/jobs', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/jobs', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/jobs', changefreq: 'weekly', priority: 0.6 },
+
+
+        { loc: '/en/restaurants', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/restaurants', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/restaurants', changefreq: 'weekly', priority: 0.6 },
+
+
+        { loc: '/en/services', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/services', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/services', changefreq: 'weekly', priority: 0.6 },
+
+
+        { loc: '/ar', changefreq: 'weekly', priority: 0.6 },
 
         // Homepage (default)
-        { loc: '/',  },
+        { loc: '/', changefreq: 'weekly', priority: 0.6 },
       ];
 
       const categoryPaths = languages.flatMap(lang =>
