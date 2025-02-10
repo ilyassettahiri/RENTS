@@ -130,6 +130,15 @@ export const typography = {
   },
 
 
+  homeH1: {
+    fontWeight: 700,
+    lineHeight: 1.5,
+    fontSize: pxToRem(30),
+    fontFamily: primaryFont.style.fontFamily,
+    ...responsiveFontSizes({ sm: 30, md: 30, lg: 30 }),
+  },
+
+
   subtitle1: {
     fontWeight: 600,
     lineHeight: 1.5,

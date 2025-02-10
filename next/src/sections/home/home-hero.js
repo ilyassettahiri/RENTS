@@ -69,7 +69,7 @@ export default function HomeHero({ tours, categoryy }) {
   };
 
   return (
-    <Box sx={{ minHeight: { md: '62vh' }, position: 'relative' }}>
+    <Box sx={{ minHeight: { md: '70vh' }, position: 'relative' }}>
 
         <Box
           sx={{
@@ -105,13 +105,15 @@ export default function HomeHero({ tours, categoryy }) {
 
               paddingLeft: { lg: '50px' },
               paddingRight: { lg: '50px' },
-              mt: { xs: -4, md: -8 } ,
+              mt: { xs: -5, md: -10 } ,
             }}
           >
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-              Find everything you need to rent across Morocco
-              </Typography>
 
+                <Stack sx={{ alignItems: 'center', color: '#FFFFFF',my:4}} >
+                  <Typography variant="homeH1" component="h1" >
+                  Find Your Perfect Rental
+                  </Typography>
+                </Stack>
               <Box
                 sx={{
                   display: { xs: 'none', md: 'block' },
@@ -303,7 +305,7 @@ function CarouselItem({ categoryy }) {
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,
-            height: { xs: 1, md: '58vh' },
+            height: { xs: 1, md: '70vh' },
           }}
         />
       </Box>

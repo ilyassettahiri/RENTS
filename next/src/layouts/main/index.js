@@ -18,7 +18,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HEADER } from '../config-layout';
 import Header from './header';
 
-import Newsletter from './newsletter';
 import Footer from './footer';
 
 const queryClient = new QueryClient();
@@ -70,7 +69,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
             {children}
           </Box>
 
-          {/* <Newsletter /> */}
+
           <Footer />
         </Box>
 

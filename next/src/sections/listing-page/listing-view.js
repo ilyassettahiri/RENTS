@@ -3,6 +3,7 @@
 import { useState, useCallback, useMemo  } from "react";
 import PropTypes from 'prop-types';
 
+import dynamic from 'next/dynamic';
 
 
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import Review from 'src/sections/review/review';
 import ListingSummary from 'src/sections/listing-page/listing-summary';
-import StorePopularProducts from 'src/sections/store/landing/store-popular-products';
+
 import ListingsCarousel from 'src/sections/home/listings-carousel';
 import Map from 'src/components/map';
 
@@ -34,6 +35,12 @@ import ListingImage from './listing-image';
 
 
 import ListingForm from './listing-form';
+
+
+const StorePopularProducts = dynamic(
+  () => import('src/sections/store/landing/store-popular-products'),
+  { ssr: false, loading: () => <span /> }
+);
 
 
 export default function ListingView({ params, listingData, seoDescription }) {
@@ -89,7 +96,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
 
 
 
-              <ListingImage images={memoizedListingData.images || []}  params={params}/>
+        <ListingImage images={memoizedListingData.images || []}  params={params}/>
 
 
 

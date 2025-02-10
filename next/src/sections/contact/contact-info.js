@@ -11,6 +11,7 @@ import LocationIcon from 'src/assets/icons/LocationIcon';
 
 import ContactMap from 'src/components/map';
 import Iconify from 'src/components/iconify';
+import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 // ----------------------------------------------------------------------
 
@@ -81,34 +82,7 @@ export default function ContactInfo() {
 
             <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
               <Typography variant="overline">Follow Us</Typography>
-                  <Stack direction="row" alignItems="center">
-                    <a href="https://www.facebook.com/profile.php?id=61556972157814" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="facebook icon">
-                        <Iconify icon="mdi:facebook" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.instagram.com/rents.ma1/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="instagram icon">
-                        <Iconify icon="mdi:instagram" />
-                      </IconButton>
-                    </a>
-
-                    <a href="https://www.pinterest.com/rents025/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="pinterest icon">
-                        <Iconify icon="mdi:pinterest" />
-                      </IconButton>
-                    </a>
-                    <a href="https://x.com/nftsutility" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="twitter icon">
-                        <Iconify icon="mdi:twitter" />
-                      </IconButton>
-                    </a>
-                    <a href="https://www.linkedin.com/company/105228094/" target="_blank" rel="noopener noreferrer">
-                      <IconButton color="primary" aria-label="linkedin icon">
-                        <Iconify icon="mdi:linkedin" />
-                      </IconButton>
-                    </a>
-                  </Stack>
+                  <SocialMediaIcons/>
             </Stack>
           </Stack>
         </Grid>

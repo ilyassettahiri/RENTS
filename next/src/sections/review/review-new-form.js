@@ -32,18 +32,25 @@ function CustomRatingInput({ value, onChange }) {
     <Stack direction="row" spacing={0.5}>
       {Array.from({ length: 5 }).map((_, index) => {
         const ratingValue = index + 1;
-        // Use hover value if available, otherwise use the saved value
+        // Use hover value if available; otherwise, use the current value
         const fillColor = ratingValue <= (hover || value) ? '#FFAB00' : '#ccc';
         return (
-          <div
+          <button
             key={index}
+            type="button"
             onMouseEnter={() => setHover(ratingValue)}
             onMouseLeave={() => setHover(0)}
             onClick={() => onChange(ratingValue)}
-            style={{ cursor: 'pointer' }}
+            style={{
+              cursor: 'pointer',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              margin: 0,
+            }}
           >
             <StarFilledIcon width={20} color={fillColor} />
-          </div>
+          </button>
         );
       })}
     </Stack>

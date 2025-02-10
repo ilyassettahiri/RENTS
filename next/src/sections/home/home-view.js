@@ -242,8 +242,6 @@ export default function HomeView({ homeData }) {
 
 
 
-            <Typography variant="h2" sx={{ display: 'none'}}> Discover Morocco’s Leading Marketplace for Rentals</Typography>
-            <Typography variant="h3" sx={{ display: 'none'}}> Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals</Typography>
 
 
 
@@ -253,7 +251,7 @@ export default function HomeView({ homeData }) {
           maxWidth={false}
 
           sx={{
-            mb: { xs: 12, md: 15 },
+            mb: { xs: 12, md: 13 },
             mt: { xs: -15, md: 0 },
 
             left: { md: 0 },
@@ -328,6 +326,8 @@ export default function HomeView({ homeData }) {
         <Stack sx={{ py: 4,   }}/>
 
 
+            <Typography variant="h2" sx={{ display: 'none'}}> Discover Morocco’s Leading Marketplace for Rentals</Typography>
+            <Typography variant="h3" sx={{ display: 'none'}}> Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals</Typography>
 
 
 
