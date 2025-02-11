@@ -280,7 +280,7 @@ export default function Footer() {
 
 
 
-              <Stack spacing={2} alignItems="center" sx={{ py: 3, textAlign: 'center' }} >
+              <Stack spacing={2} alignItems="center" sx={{ py: 2, textAlign: 'center' }} >
                   <SocialMediaIcons/>
               </Stack>
 

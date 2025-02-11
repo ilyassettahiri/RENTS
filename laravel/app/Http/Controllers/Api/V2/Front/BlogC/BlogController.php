@@ -143,6 +143,82 @@ class BlogController extends JsonApiController
     }
 
 
+
+
+    public function getBlogFetsh(Request $request)
+    {
+
+
+        $limit = 12;
+
+        $page = $request->query('include');
+
+
+
+
+        $blog = Blog::find(1);
+
+        // Fetch all blog categories and their articles
+        $blogcategories = Blogcategory::with('articles')->get();
+
+        $articlesPaginator = $blog->articles()
+        ->with('author', 'blogtags')
+        ->orderBy('created_at', 'desc')
+        ->paginate($limit, ['*'], 'page', $page);
+
+        $articles = $articlesPaginator->getCollection();
+
+
+        // Map articles to their JSON:API structure
+        $articlesData = $articles->map(function ($article) {
+            return [
+                'type' => 'articles',
+                'id' => $article->id,
+                'attributes' => [
+                    'blog_id' => $article->blog_id,
+                    'title' => $article->title,
+                    'actor' => $article->actor,
+                    'url' => $article->url,
+                    'category' => $article->category,
+                    'tag' => $article->blogtags->pluck('name'), // Assuming you have a name attribute in the Tag model
+                    'thumb' => $article->thumb,
+                    'content' => $article->content,
+                    'created_at' => $article->created_at,
+                    'updated_at' => $article->updated_at,
+                    'author' => [
+                        'name' => $article->author->name,
+                        'bio' => $article->author->bio,
+                        'picture' => $article->author->picture, // Assuming you have a profile_picture attribute in the Author model
+                    ],
+                ],
+            ];
+        });
+
+        // Map blog categories to their JSON:API structure
+        $blogcategoriesData = $blogcategories->map(function ($blogcategory) {
+            return [
+                'type' => 'blogcategories',
+                'id' => $blogcategory->id,
+                'attributes' => [
+                    'name' => $blogcategory->name,
+                    'thumb' => $blogcategory->thumb, // Assuming you have a thumb attribute
+                    'article_count' => $blogcategory->articles->count(),
+                ],
+            ];
+        });
+
+        // Ensure JSON:API compliance
+        return response()->json([
+            'data' => [
+                'articles' => $articlesData,
+                'blogcategories' => $blogcategoriesData,
+                'total'          => $articlesPaginator->total(),
+
+            ],
+        ]);
+    }
+
+
     public function store(JsonApiRoute $route, Store $store)
     {
 

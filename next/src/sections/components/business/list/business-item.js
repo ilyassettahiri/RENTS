@@ -205,9 +205,9 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-              <Stack spacing={1} sx={{ mt: { xs: 0, md: 2 },  }}>
+              <Stack spacing={1} >
                 <Link component={RouterLink}  color="inherit"
-
+                  sx={{ my: 1,  }}
                     href={`${paths.eCommerce.stores}/${url}`}
                   >
 
@@ -228,7 +228,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 <TextMaxLine line={1}>
 
 
-                <Markdown content={description}  />
+                  <Markdown content={description}  />
 
                 </TextMaxLine>
 
@@ -291,7 +291,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                <Stack spacing={5} direction={{ xs: 'row', md: 'row' }} sx={{ py: 1 }}>
+                <Stack spacing={5} direction={{ xs: 'row', md: 'row' }} sx={{ py: { xs: 0, md: 1 } }}>
 
 
 

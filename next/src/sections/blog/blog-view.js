@@ -1,11 +1,11 @@
-
 'use client';
 
-import { useMemo } from "react";
+import { useState, useMemo } from "react";
 import CrudService from "src/services/cruds-service";
 
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { useQuery } from '@tanstack/react-query';
 
 import PostSidebar from './common/post-sidebar';
@@ -14,26 +14,34 @@ import PostSearchMobile from './common/post-search-mobile';
 import FeaturedPosts from './travel/featured-posts';
 
 export default function BlogView() {
+  // Pagination state and posts per page.
+  const [page, setPage] = useState(1);
 
-
+  // Fetch paginated blogs. The API should support query parameters for pagination.
   const { data: blogData, isLoading, error: blogError } = useQuery({
-    queryKey: ['blogs'],
-    queryFn: () => CrudService.getBlogs(),
+    queryKey: ['blogs', page],
+    queryFn: () => CrudService.getBlogFetsh(page),
     onError: (error) => {
       console.error('Failed to fetch data:', error);
     },
+    keepPreviousData: true,
   });
 
+  // Extract the articles, total count, and blog categories from the API response.
   const articles = useMemo(() => blogData?.data?.articles || [], [blogData]);
+  const totalArticles = blogData?.data?.total || 0;
   const blogCategories = useMemo(() => blogData?.data?.blogcategories || [], [blogData]);
 
-
+  // Helper function to extract unique tags.
   const extractUniqueTags = (posts) => {
     const tags = posts.flatMap(post => post.attributes.tag);
     return [...new Set(tags)];
   };
 
-
+  // Handler for page change.
+  const handlePageChange = (event, value) => {
+    setPage(value);
+  };
 
   return (
     <>
@@ -41,9 +49,8 @@ export default function BlogView() {
 
       <FeaturedPosts posts={articles.slice(-5)} Loading={isLoading} />
 
-      {/* <TrendingTopics blogcategories={blogCategories} /> */}
-
-      <Container maxWidth={false}
+      <Container
+        maxWidth={false}
         sx={{
           mt: { xs: 4, md: 10 },
           paddingLeft: { lg: '50px' },
@@ -52,7 +59,22 @@ export default function BlogView() {
       >
         <Grid container spacing={{ md: 8 }}>
           <Grid xs={12} md={8}>
+            {/* Render posts for the current page */}
             <Posts posts={articles} Loading={isLoading} />
+
+            {/* Pagination controls rendered in the parent */}
+            <Pagination
+              count={Math.ceil(totalArticles / 12)}
+              page={page}
+              onChange={handlePageChange}
+              color="primary"
+              sx={{
+                py: { xs: 8, md: 10 },
+                [`& .${paginationClasses.ul}`]: {
+                  justifyContent: 'center',
+                },
+              }}
+            />
           </Grid>
 
           <Grid xs={12} md={4}>

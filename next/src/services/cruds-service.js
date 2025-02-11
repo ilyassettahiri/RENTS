@@ -650,6 +650,12 @@ class CrudService {
   };
 
 
+  getBlogFetsh = async (page) => {
+    const blogsEndpoint = `blogfetsh?include=${page}`;
+    return HttpService.get(blogsEndpoint);
+  };
+
+
 
   getBlog = async (id) => {
     const blogsEndpoint = `blogs/edit-blog/${id}`;

@@ -492,6 +492,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
         // Article Front
     Route::get('article/{url}', [ArticleController::class, 'getArticle']);
 
+    Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
 
     // Service page
     Route::get('services/{url}', [ServicepageController::class, 'getService']);
