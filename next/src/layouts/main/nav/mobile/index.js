@@ -10,17 +10,14 @@ import { useTranslation } from 'react-i18next';
 import MenuIcon from 'src/assets/icons/MenuIcon';
 
 import List from '@mui/material/List';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
-import { paths as getPaths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Logo from 'src/components/logo/logo';
-import Iconify from 'src/components/iconify';
+
 import Scrollbar from 'src/components/scrollbar';
 
 import NavList from './nav-list';

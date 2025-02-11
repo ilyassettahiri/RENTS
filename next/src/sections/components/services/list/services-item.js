@@ -3,7 +3,7 @@
 
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect,  } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import { useTranslate } from 'src/locales/use-locales';
@@ -28,7 +28,7 @@ import { useRouter } from 'src/routes/hooks';
 import Typography from '@mui/material/Typography';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import { fDate,capitalizeFirstLetter } from 'src/utils/format-time';
+import { capitalizeFirstLetter } from 'src/utils/format-time';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import ProductPrice from 'src/sections/store/common/product-price';

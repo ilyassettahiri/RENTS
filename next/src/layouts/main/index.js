@@ -2,7 +2,7 @@
 
 
 
-import { useContext, useMemo } from 'react';
+import { useContext } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
 import { paths as getPaths } from 'src/routes/paths';

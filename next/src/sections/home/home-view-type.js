@@ -12,7 +12,6 @@ import { paths as getPaths } from 'src/routes/paths';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { orderBy } from 'src/utils/helper';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { useRouter, useSearchParams} from 'src/routes/hooks';
 import { useQuery } from '@tanstack/react-query';
 
@@ -31,7 +30,6 @@ import { EmptyContent } from 'src/components/empty-content';
 
 
 
-import { ProductSearch } from 'src/sections/home/product-search';
 
 
 import { ProductSort } from 'src/sections/home/product-sort';
@@ -351,8 +349,8 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
           maxWidth={false}
 
           sx={{
-            mb: { xs: 12, md: 15 },
-            mt: { xs: -15, md: 0 },
+            mb: { xs: 18, md: 14 },
+            mt: { xs: -20, md: -14 },
             left: { md: 0 },
             right: { md: 0 },
             bottom: { md: 0 },
@@ -408,7 +406,7 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
           zIndex: 1,
           borderRadius: '20px',
 
-          mt: { xs: -6, md: -6 },
+          mt: { xs: -9, md: -4 },
 
           paddingLeft: { lg: '50px' },
           paddingRight: { lg: '50px' },

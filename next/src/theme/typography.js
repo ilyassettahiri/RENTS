@@ -1,4 +1,4 @@
-import { Barlow, Public_Sans } from 'next/font/google';
+import {  Public_Sans } from 'next/font/google';
 
 // ----------------------------------------------------------------------
 

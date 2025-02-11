@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback,useMemo   } from 'react';
+import { useState, useCallback,useMemo   } from 'react';
 import CrudService from "src/services/cruds-service";
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';

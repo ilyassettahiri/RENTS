@@ -2,10 +2,7 @@
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 
 export default function JobFormSkeleton() {
   return (

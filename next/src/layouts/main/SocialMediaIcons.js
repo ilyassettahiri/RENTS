@@ -17,8 +17,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="Facebook"
           src={`${staticImageBaseUrl}/socialicon/facebook.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
 
@@ -30,8 +30,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="Instagram"
           src={`${staticImageBaseUrl}/socialicon/instagram.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
 
@@ -43,8 +43,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="Pinterest"
           src={`${staticImageBaseUrl}/socialicon/pinterest.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
 
@@ -56,8 +56,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="Twitter"
           src={`${staticImageBaseUrl}/socialicon/twitter.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
 
@@ -69,8 +69,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="LinkedIn"
           src={`${staticImageBaseUrl}/socialicon/linkedin.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
 
@@ -82,8 +82,8 @@ const SocialMediaIcons = () => {
         <Image
           alt="YouTube"
           src={`${staticImageBaseUrl}/socialicon/youtube.webp`}
-          width={24}
-          height={24}
+          width={28}
+          height={28}
         />
       </a>
     </Stack>

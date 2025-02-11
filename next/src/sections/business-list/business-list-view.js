@@ -15,14 +15,10 @@ import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 
 import { useQuery } from '@tanstack/react-query';
-import ServiceSearchSkeleton from 'src/sections/components/services/filters/services-search-skeleton';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Iconify from 'src/components/iconify';
 
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
 
 import { ProductSort } from 'src/sections/home/product-sort';
 import ProductFiltersSkeleton from 'src/sections/business-list/product-filters-skeleton';

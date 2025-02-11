@@ -7,7 +7,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
-import { fShortenNumber } from 'src/utils/format-number';
 
 import { bgGradient } from 'src/theme/css';
 

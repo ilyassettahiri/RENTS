@@ -1,11 +1,9 @@
 'use client';
 
 
-import { useMemo } from "react";
 
 import Divider from '@mui/material/Divider';
-import { useQuery } from '@tanstack/react-query';
-import CrudService from "src/services/cruds-service";
+
 import ContactInfo from 'src/sections/contact/contact-info';
 import ContactForm from 'src/sections/contact/contact-form';
 

@@ -6,7 +6,6 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
-import { useContext, useState, useMemo } from "react";
 
 import Markdown from 'src/components/markdown';
 import { alpha, useTheme } from '@mui/material/styles';

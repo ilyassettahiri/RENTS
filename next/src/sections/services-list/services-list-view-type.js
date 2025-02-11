@@ -5,7 +5,6 @@ import { useState, useEffect, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 
 import Container from '@mui/material/Container';
-import { useDebounce } from 'src/hooks/use-debounce';
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 
@@ -14,13 +13,12 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
-import { useRouter, usePathname, useSearchParams} from 'src/routes/hooks';
+import { useRouter, useSearchParams} from 'src/routes/hooks';
 import Typography from '@mui/material/Typography';
 
 
 import CrudService from 'src/services/cruds-service';
 
-import ServiceSearchSkeleton from 'src/sections/components/services/filters/services-search-skeleton';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
@@ -28,7 +26,6 @@ import Stack from '@mui/material/Stack';
 import { EmptyContent } from 'src/components/empty-content';
 
 import { ProductSort } from 'src/sections/home/product-sort';
-import { ProductSearch } from 'src/sections/home/product-search';
 
 import { ProductFilters } from 'src/sections/home/product-filters';
 

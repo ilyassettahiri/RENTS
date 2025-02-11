@@ -11,7 +11,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
-import { useBoolean } from 'src/hooks/use-boolean';
 import { EmptyContent } from 'src/components/empty-content';
 import { useCollapseNav } from 'src/sections/chat/hooks/use-collapse-nav';
 import dayjs from 'dayjs';

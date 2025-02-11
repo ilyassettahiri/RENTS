@@ -5,11 +5,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-import Label from 'src/components/label';
-import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
-import Container from '@mui/material/Container';
+
 import CrudService from "src/services/cruds-service";
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';

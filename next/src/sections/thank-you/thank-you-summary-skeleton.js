@@ -2,9 +2,6 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
-import PropTypes from 'prop-types';
-
-import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

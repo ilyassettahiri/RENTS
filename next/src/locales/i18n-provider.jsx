@@ -9,7 +9,7 @@ import { initReactI18next, I18nextProvider as Provider } from 'react-i18next';
 
 
 
-import { i18nOptions, fallbackLng } from './config-locales';
+import { i18nOptions } from './config-locales';
 
 // ----------------------------------------------------------------------
 

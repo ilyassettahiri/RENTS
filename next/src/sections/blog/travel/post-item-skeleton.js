@@ -1,8 +1,6 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 import Avatar from '@mui/material/Avatar';
-import Card from '@mui/material/Card';
 
 // ----------------------------------------------------------------------
 

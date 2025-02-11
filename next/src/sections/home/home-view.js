@@ -251,8 +251,8 @@ export default function HomeView({ homeData }) {
           maxWidth={false}
 
           sx={{
-            mb: { xs: 12, md: 13 },
-            mt: { xs: -15, md: 0 },
+            mb: { xs: 18, md: 14 },
+            mt: { xs: -20, md: -14 },
 
             left: { md: 0 },
             right: { md: 0 },
@@ -314,7 +314,7 @@ export default function HomeView({ homeData }) {
           zIndex: 1,
           borderRadius: '20px',
 
-          mt: { xs: -6, md: -6 },
+          mt: { xs: -9, md: -4 },
 
           paddingLeft: { lg: '50px' },
           paddingRight: { lg: '50px' },

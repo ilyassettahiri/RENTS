@@ -1,15 +1,10 @@
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import Avatar from '@mui/material/Avatar';
-import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
+
 import Typography from '@mui/material/Typography';
-import InputAdornment from '@mui/material/InputAdornment';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Iconify from 'src/components/iconify';
 import PostItemMobile from './post-item-mobile';
 
 export default function PostSidebar({

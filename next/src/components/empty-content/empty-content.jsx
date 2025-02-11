@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
 
-import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 

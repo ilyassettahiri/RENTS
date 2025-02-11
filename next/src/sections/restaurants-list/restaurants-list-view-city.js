@@ -6,7 +6,6 @@ import PropTypes from 'prop-types';
 
 
 import Container from '@mui/material/Container';
-import { useDebounce } from 'src/hooks/use-debounce';
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 
@@ -28,7 +27,6 @@ import Stack from '@mui/material/Stack';
 import { EmptyContent } from 'src/components/empty-content';
 
 import { ProductSort } from 'src/sections/home/product-sort';
-import { ProductSearch } from 'src/sections/home/product-search';
 
 import { ProductFilters } from 'src/sections/home/product-filters';
 

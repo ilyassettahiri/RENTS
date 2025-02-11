@@ -3,7 +3,6 @@
 
 import { useContext, useState, useCallback } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
-import LoginDialog from 'src/sections/auth/login-dialog';
 
 function useAuthDialog() {
   const { isAuthenticated } = useContext(AuthContext);

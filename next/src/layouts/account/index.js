@@ -14,8 +14,8 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Avatar from '@mui/material/Avatar';
-import { useContext, useEffect, useState, useMemo } from 'react';
-import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { useContext, useState, useMemo } from 'react';
+import { useQuery, useQueryClient, } from "@tanstack/react-query";
 import Skeleton from '@mui/material/Skeleton';
 import ChatIcon from 'src/assets/icons/ChatIcon';
 import  FavoriteIcon  from 'src/assets/icons/FavoriteIcon';
@@ -32,7 +32,6 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useRouter, useActiveLink } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { AuthContext, AuthContextProvider } from 'src/context/AuthContextProvider';
-import Nav from 'src/layouts/account/nav';
 
 
 

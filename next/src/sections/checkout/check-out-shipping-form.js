@@ -1,13 +1,9 @@
 'use client';
 
 
-import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
-import Collapse from '@mui/material/Collapse';
-import Typography from '@mui/material/Typography';
-import FormControlLabel from '@mui/material/FormControlLabel';
+
 import { useTranslation } from 'react-i18next';
 
 import { RHFTextField } from 'src/components/hook-form';

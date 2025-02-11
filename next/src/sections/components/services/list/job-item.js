@@ -3,7 +3,7 @@
 
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect,  } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import { useTranslate } from 'src/locales/use-locales';
@@ -36,11 +36,9 @@ import TextMaxLine from 'src/components/text-max-line';
 import LoginDialog from 'src/sections/auth/login-dialog';
 
 import ChatIcon from 'src/assets/icons/ChatIcon';
-import TimeIcon from 'src/assets/icons/TimeIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 

@@ -3,7 +3,7 @@
 
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect , useMemo} from 'react';
+import { useState, useCallback, useEffect , } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -28,22 +28,19 @@ import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import Verified from 'src/sections/components/listings/list/verified';
 
-import { fCurrency, fShortenNumber } from 'src/utils/format-number';
+import {  fShortenNumber } from 'src/utils/format-number';
 import Popover from '@mui/material/Popover';
 import CardActionArea from '@mui/material/CardActionArea';
 
 import Image from 'src/components/image';
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import LoginDialog from 'src/sections/auth/login-dialog';
 
 import ChatIcon from 'src/assets/icons/ChatIcon';
-import TimeIcon from 'src/assets/icons/TimeIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 

@@ -5,7 +5,6 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
 import { fDate } from 'src/utils/format-time';
-import { fCurrency } from 'src/utils/format-number';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 
 import Iconify from 'src/components/iconify';

@@ -2,7 +2,6 @@
 
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect, useMemo } from 'react';
 
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
@@ -30,7 +29,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import { PlayerDialog } from 'src/components/player';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------

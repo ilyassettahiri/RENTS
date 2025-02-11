@@ -1,12 +1,11 @@
 'use client';
 
 
-import {useState, useMemo } from "react";
+import {useState } from "react";
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useQuery } from '@tanstack/react-query';
 import CrudService from "src/services/cruds-service";
 
 import Box from '@mui/material/Box';
@@ -18,7 +17,6 @@ import LoadingButton from '@mui/lab/LoadingButton';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Image from 'src/components/image';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------

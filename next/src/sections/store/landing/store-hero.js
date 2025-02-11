@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -15,20 +15,17 @@ import MenuItem from '@mui/material/MenuItem';
 import CardActionArea from '@mui/material/CardActionArea';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { paths as getPaths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
 import { useRouter } from 'src/routes/hooks';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import CrudService from 'src/services/cruds-service';
 import TextMaxLine from 'src/components/text-max-line';
 
-import Grid from "@mui/material/Grid";
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import { bgGradient } from 'src/theme/css';
 import Stack from '@mui/material/Stack';
 import Link from '@mui/material/Link';
-import IconButton from '@mui/material/IconButton';
 import Checkbox from '@mui/material/Checkbox';
 import Verified from 'src/sections/components/listings/list/verified';
 

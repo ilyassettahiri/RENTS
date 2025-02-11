@@ -1,7 +1,7 @@
 "use client";
 
 
-import {useState, useEffect, useCallback, useMemo, useContext} from 'react';
+import {useState, useEffect, useCallback, useContext} from 'react';
 import { useTranslate } from 'src/locales/use-locales';
 
 import PropTypes from 'prop-types';

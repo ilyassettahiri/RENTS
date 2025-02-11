@@ -4,8 +4,7 @@
 import PropTypes from 'prop-types';
 
 import { useState, useCallback, useEffect, useMemo } from "react";
-import { useQuery } from '@tanstack/react-query';
-import CrudService from "src/services/cruds-service";
+
 
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';

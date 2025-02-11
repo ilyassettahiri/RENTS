@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useCallback,useMemo   } from 'react';
+import { useState, useCallback,useMemo   } from 'react';
 import CrudService from "src/services/cruds-service";
 import { useQuery } from '@tanstack/react-query';
 import PropTypes from 'prop-types';
 import { useTranslate } from 'src/locales/use-locales';
 
-import Box from '@mui/material/Box';
 import { paths as getPaths } from 'src/routes/paths';
 
 import Stack from '@mui/material/Stack';
@@ -14,8 +13,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 
 import Typography from '@mui/material/Typography';
-import InputAdornment from '@mui/material/InputAdornment';
-import TableContainer from '@mui/material/TableContainer';
+
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 

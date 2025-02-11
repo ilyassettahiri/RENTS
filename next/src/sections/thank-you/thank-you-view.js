@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useQuery } from '@tanstack/react-query';
 import Box from '@mui/material/Box';
@@ -14,7 +14,6 @@ import { RouterLink } from 'src/routes/components';
 import Map from 'src/components/map';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
 import CrudService from 'src/services/cruds-service';

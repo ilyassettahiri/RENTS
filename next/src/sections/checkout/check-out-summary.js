@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect,  } from 'react';
 
 import PropTypes from 'prop-types';
 import CrudService from 'src/services/cruds-service';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -24,9 +23,7 @@ import TextField from '@mui/material/TextField';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
 import FilterTime from 'src/sections/components/listings/filters/filter-time';

@@ -3,7 +3,6 @@
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Container from '@mui/material/Container';
 
 import ListingItem from 'src/sections/components/listings/list/listing-item';
 
