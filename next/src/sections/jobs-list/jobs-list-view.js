@@ -254,6 +254,9 @@ export default function JobsListView() {
 
 
       <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+
+      <Stack  sx={{ my: 5 }}/>
+
     </Container>
   );
 }

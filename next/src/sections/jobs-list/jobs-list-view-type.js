@@ -371,6 +371,7 @@ export default function JobsListViewType({ params, seoTitle , seoDescription }) 
 
 
       <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <Stack  sx={{ my: 5 }}/>
     </Container>
   );
 }
