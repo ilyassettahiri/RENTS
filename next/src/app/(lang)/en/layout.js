@@ -10,8 +10,8 @@ import ClientLayout from 'src/app/client-layout';
 export const metadata = {
 
   metadataBase: new URL('https://rents.ma'),
-  title: 'RENTS.ma: Discover Morocco’s Leading Marketplace for Rentals - Cars, Bikes, Properties & More',
-  description: 'Explore RENTS.ma, Morocco’s top rental marketplace offering a wide range of rental options including cars, bikes, properties, and equipment. Find trusted rentals with flexible terms across Morocco’s popular cities like Marrakech, Casablanca, and beyond.',
+  title: 'RENTS.ma – Rent Anything in Morocco: Cars, Bikes & More',
+  description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
 
   icons: {

@@ -10,8 +10,8 @@ import ClientLayout from 'src/app/client-layout';
 export const metadata = {
 
   metadataBase: new URL('https://rents.ma'),
-  title: 'RENTS.ma: Découvrez le plus grand marché de location au Maroc - Voitures, Motos, Propriétés & Plus',
-  description: 'Explorez RENTS.ma, le principal marché de location au Maroc proposant des voitures, motos, propriétés et plus. Trouvez des locations fiables à Casablanca, Marrakech, et au-delà.',
+  title: 'RENTS.ma - Le principal marché de location au Maroc',
+  description: 'RENTS.ma, le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
   keywords: 'Locations au Maroc, Location de voitures, Location de motos, Location de propriétés, Casablanca, Marrakech',
 
   icons: {
