@@ -13,8 +13,8 @@ import HomeView from 'src/sections/home/home-view';
 
 
 export const metadata = {
-  title: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
-  description: 'Explore RENTS.ma, Morocco’s Leading rental marketplace offering a wide range of rental options including cars, bikes, properties, and equipment.',
+  title: 'RENTS.ma – Your Trusted Rental Marketplace in Morocco',
+  description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.',
 
 
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals',
@@ -29,7 +29,7 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
+        alt: 'RENTS.ma – Your Trusted Rental Marketplace in Morocco',
       },
     ],
   },
@@ -94,7 +94,7 @@ export default async function HomePage() {
               name: "Home - RENTS.ma",
               url: "https://rents.ma/en",
               description:
-                "Discover Morocco’s leading marketplace for rentals. Find cars, bikes, properties, and equipment for rent in cities like Marrakech and Casablanca.",
+                "Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.",
             }),
           }}
         />

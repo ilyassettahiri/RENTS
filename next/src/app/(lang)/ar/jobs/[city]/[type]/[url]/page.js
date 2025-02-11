@@ -99,7 +99,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
 
@@ -110,7 +110,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+    title: `${listingTitle}`,
     description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
 
 
@@ -120,7 +120,7 @@ export async function generateMetadata({ params }) {
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}/${type}/${params.url}`,
 
-      title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
 
       images: [
@@ -135,7 +135,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | فرصة عمل ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `اكتشف فرصة عمل ${type} في ${cityLabel}, ${listingDescription}`,
 
       image: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة

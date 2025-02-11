@@ -101,7 +101,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
@@ -112,7 +112,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
+    title: `${listingTitle} | Location de ${translatedCategory}`,
     description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
 
     keywords: `${translatedCategory} à louer à ${displayCity}, ${displayCity} ${translatedCategory} en location, Meilleur ${translatedCategory} à ${displayCity}, Fournisseurs fiables de ${translatedCategory} à ${displayCity}`,

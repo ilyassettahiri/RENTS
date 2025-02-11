@@ -105,7 +105,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
@@ -116,7 +116,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
+    title: `${listingTitle}`,
     description: `${type} في ${cityLabel}, ${listingDescription}`,
 
     keywords: `${type} في ${cityLabel}, توظيف ${type} في ${cityLabel}, خدمات ${type} موثوقة ${cityLabel}, محترفو ${type} ${cityLabel}, ${type} على RENTS.ma`,
@@ -125,7 +125,7 @@ export async function generateMetadata({ params }) {
       locale: 'ar_MA',
       url: `https://rents.ma/ar/services/${city}/${type}/${url}`,
 
-      title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `${type} في ${cityLabel}, ${listingDescription}`,
 
       images: [
@@ -140,7 +140,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | استئجار ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `${type} في ${cityLabel}, ${listingDescription}`,
 
       image: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة

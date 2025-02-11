@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
@@ -48,8 +48,8 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | ${type} Job in ${displayCity}`,
-    description: `${type} Job in ${displayCity}, listingDescription`,
+    title: `${listingTitle}`,
+    description: `${type} Job in ${displayCity}, ${listingDescription}`,
 
 
     keywords: `${type} job in ${displayCity}, ${displayCity} ${type} job opportunity, ${type} careers in ${displayCity}, ${type} job details ${displayCity}`,
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }) {
       url: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
 
       title: `${listingTitle} | ${type} Job in ${displayCity}`,
-      description: `${type} Job in ${displayCity}, listingDescription`,
+      description: `${type} Job in ${displayCity}, ${listingDescription}`,
 
       images: [
         {
@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
 
       title: `${listingTitle} | ${type} Job in ${displayCity}`,
-      description: `${type} Job in ${displayCity}, listingDescription`,
+      description: `${type} Job in ${displayCity}, ${listingDescription}`,
 
       image: listingPicture, // Replace with a job-specific or generic image
     },

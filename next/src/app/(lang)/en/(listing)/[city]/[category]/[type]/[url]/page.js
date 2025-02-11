@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
+    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription; // First 300 characters
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
   } catch (error) {
@@ -48,29 +48,29 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | ${category} rental in ${displayCity}`,
-    description: `${category} for rent in ${displayCity}, ${listingDescription}`,
+    title: `${listingTitle} |${category} rental`,
+    description: `${listingDescription}`,
 
     keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} in ${displayCity}, Trusted ${category} providers in ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | ${category} rental in ${displayCity}`,
-      description: `${category} for rent in ${displayCity}, ${listingDescription}`,
+      title: `${listingTitle} | ${category} rental `,
+      description: `${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Best ${category} for Rent in ${displayCity} - ${category}`,
+          alt: `Best ${category} for Rent in ${displayCity} - ${category} rental`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | ${category} rental in ${displayCity}`,
-      description: `${category} for rent in ${displayCity}, ${listingDescription}`,
+      title: `${listingTitle} | ${category} rental`,
+      description: `${listingDescription}`,
       image: listingPicture, // Replace with listing-specific or generic image
     },
     alternates: {
