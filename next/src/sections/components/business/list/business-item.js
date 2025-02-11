@@ -202,12 +202,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
           <Stack spacing={3} sx={{ p: 2 }}>
-            <Stack
-              spacing={{
-                xs: 3,
-                sm: vertical ? 3 : 1,
-              }}
-            >
+
 
 
               <Stack spacing={1}>
@@ -238,10 +233,10 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 </TextMaxLine>
 
               </Stack>
-            </Stack>
+
 
             <Stack
-              spacing={1.5}
+              spacing={2}
               direction="row"
               alignItems="center"
               flexWrap="wrap"
@@ -296,7 +291,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 0 }}>
+                <Stack spacing={5} direction={{ xs: 'row', md: 'row' }} sx={{ py: 0 }}>
 
 
 
@@ -317,15 +312,15 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                    <Stack spacing={1} direction="row" alignItems="center">
+                    <Stack spacing={1.5} direction="row" alignItems="center">
                       <Avatar
                         variant="rounded"
                         alt={`${name} - ${name} store on RENTS.ma`}
                         src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile}`}
-                        sx={{ width: 40, height: 40 }}
+                        sx={{ width: 50, height: 50 }}
                       />
 
-                      <Stack spacing={0}>
+                      <Stack spacing={0.5}>
                           <Link variant="subtitle2" color="inherit"
 
                           href={`${paths.eCommerce.stores}/${url}`}
@@ -367,17 +362,17 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   </Box>
 
 
-                  <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
+                  <Stack spacing={3} direction="row" alignItems="center" flexShrink={0}>
 
                     <StyledButton aria-label="faok icon">
 
-                      <PhoneIcon width={24} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                      <PhoneIcon width={26} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
                     </StyledButton>
 
 
                     <StyledButton aria-label="farok icon">
 
-                      <WhatsappIcon width={24}
+                      <WhatsappIcon width={26}
 
 
 
@@ -395,7 +390,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
                     <StyledButton aria-label="feaok icon">
 
-                      <ChatIcon width={24} onClick={handleChatClick} color="black"/>
+                      <ChatIcon width={26} onClick={handleChatClick} color="black"/>
 
                     </StyledButton>
 

@@ -18,7 +18,7 @@ export default function BusinessItemSkeleton() {
           variant="rectangular"
           sx={{
             width: { xs: 1, sm: 240 }, // Full width on mobile, fixed width on larger screens
-            height: 346,
+            height: 300,
             flexShrink: 0,
           }}
         />
@@ -54,10 +54,7 @@ export default function BusinessItemSkeleton() {
             <Skeleton variant="text" sx={{ height: 20, width: 24 }} />
           </Stack>
 
-          <Stack direction="row" alignItems="center" spacing={1.5}>
-            <Skeleton variant="rectangular" sx={{ height: 16, width: 56, borderRadius: 0.5 }} />
-            <Skeleton variant="rectangular" sx={{ height: 16, width: 56, borderRadius: 0.5 }} />
-          </Stack>
+
         </Stack>
       </Stack>
     </Card>
