@@ -63,6 +63,36 @@ const ServicesPageCity = ({ params }) => {
   with the best providers in ${displayCity}. Discover verified experts, compare options, and contact service providers directly
   via phone or secure chat for a hassle-free booking experience.`;
 
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/en"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "services",
+        "item": `https://rents.ma/en/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": displayCity,
+        "item": `https://rents.ma/en/services/${city}`
+      },
+
+    ]
+  };
+
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -102,6 +132,20 @@ const ServicesPageCity = ({ params }) => {
           }),
         }}
       />
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* Render Services-Specific Content */}
       <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>

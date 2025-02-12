@@ -116,6 +116,42 @@ const RestaurantsPageType = ({ params }) => {
   const seoTitle = `أفضل المطاعم ${type} في ${cityLabel} - اكتشف الطعام الشهي على RENTS.ma`;
   const seoDescription = `تعرف على أفضل المطاعم ${type} في ${cityLabel} عبر RENTS.ma. استمتع بتجربة طعام فريدة مع خيارات من المطاعم الموثوقة.`;
 
+
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "restaurants",
+        "item": `https://rents.ma/ar/restaurants`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/restaurants/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/ar/restaurants/${city}/${type}`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout>
       <Script
@@ -131,6 +167,19 @@ const RestaurantsPageType = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
       <RestaurantsListViewType params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
     </MainLayout>
   );

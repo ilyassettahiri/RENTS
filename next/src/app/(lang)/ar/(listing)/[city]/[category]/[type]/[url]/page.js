@@ -271,6 +271,47 @@ export default async function ListingPage({ params }) {
     تواصل مباشرة مع البائع عبر الهاتف للمساعدة الفورية أو استخدم ميزة الدردشة الآمنة
     للاستفسار عن التوافر وحجز الإيجار بكل سهولة.`;
 
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/ar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": cityLabel,
+          "item": `https://rents.ma/ar/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": translatedCategory,
+          "item": `https://rents.ma/ar/${city}/${category}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/ar/${city}/${category}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/ar/${city}/${category}/${type}/${url}`
+        }
+      ]
+    };
+
+
+
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         {/* بيانات منظمة خاصة بالقائمة */}
@@ -325,6 +366,18 @@ export default async function ListingPage({ params }) {
             }),
           }}
         />
+
+
+        {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
         {/* عرض محتوى القائمة */}
         <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
       </MainLayout>

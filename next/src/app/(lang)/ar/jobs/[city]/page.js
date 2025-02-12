@@ -119,6 +119,34 @@ const JobsPageCity = ({ params }) => {
   ابحث عن الوظائف، قارن العروض، وتقدم مباشرة من خلال RENTS.ma لتجربة بحث آمنة وسهلة.`;
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "jobs",
+        "item": `https://rents.ma/ar/jobs`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/jobs/${city}`
+      },
+
+    ]
+  };
+
+
   return (
     <>
       {/* بيانات منظمة خاصة بالوظائف */}
@@ -136,6 +164,22 @@ const JobsPageCity = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* عرض محتوى الوظائف في المدينة */}
       <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>

@@ -65,6 +65,34 @@ const ServicesPageCity = ({ params }) => {
   et contactez-les directement par téléphone ou via le chat sécurisé pour une réservation facile et rapide.`;
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://rents.ma/fr"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "services",
+        "item": `https://rents.ma/fr/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": displayCity,
+        "item": `https://rents.ma/fr/services/${city}`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout >
       {/* Page-Specific Structured Data */}
@@ -104,6 +132,20 @@ const ServicesPageCity = ({ params }) => {
           }),
         }}
       />
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* Render Services-Specific Content */}
       <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>

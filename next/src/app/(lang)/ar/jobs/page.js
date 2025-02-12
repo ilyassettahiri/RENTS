@@ -66,6 +66,31 @@ export async function generateMetadata() {
 }
 
 export default function JobsPage() {
+
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "jobs",
+        "item": `https://rents.ma/ar/jobs`
+      },
+
+    ]
+  };
+
+
+
   return (
     <>
       {/* بيانات منظمة خاصة بالوظائف */}
@@ -88,6 +113,21 @@ export default function JobsPage() {
           }),
         }}
       />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* عرض محتوى الوظائف */}
       <JobsView />
     </>

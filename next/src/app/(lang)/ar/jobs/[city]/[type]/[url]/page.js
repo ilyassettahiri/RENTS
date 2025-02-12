@@ -202,6 +202,45 @@ export default async function JobPage({ params }) {
     تواصل مع صاحب العمل مباشرة أو استخدم ميزة الدردشة الآمنة لمزيد من التفاصيل والتقديم بسهولة.`;
 
 
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/ar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "jobs",
+          "item": `https://rents.ma/ar/jobs`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": cityLabel,
+          "item": `https://rents.ma/ar/jobs/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/ar/jobs/${city}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/ar/jobs/${city}/${type}/${url}`
+        }
+      ]
+    };
+
+
     return (
       <>
         {/* Page-Specific Structured Data */}
@@ -237,6 +276,22 @@ export default async function JobPage({ params }) {
             })
           }}
         />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
         <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
       </>
     );

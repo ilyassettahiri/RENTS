@@ -125,6 +125,39 @@ const ServicesPageType = ({ params }) => {
 
 
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "services",
+        "item": `https://rents.ma/ar/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/services/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/ar/services/${city}/${type}`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -142,6 +175,24 @@ const ServicesPageType = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
+
       {/* Render Type-Specific Content */}
       <ServicesListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>

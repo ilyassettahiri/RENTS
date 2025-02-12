@@ -116,6 +116,40 @@ const JobsPageType = ({ params }) => {
   قدم طلبك مباشرة أو تواصل مع أصحاب العمل عبر ميزة الدردشة الآمنة لمزيد من التفاصيل.`;
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "jobs",
+        "item": `https://rents.ma/ar/jobs`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/jobs/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/ar/jobs/${city}/${type}`
+      },
+
+    ]
+  };
+
+
   return (
     <>
       {/* بيانات منظمة خاصة بالوظائف */}
@@ -133,6 +167,21 @@ const JobsPageType = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* عرض محتوى الوظائف حسب النوع */}
       <JobsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>

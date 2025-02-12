@@ -126,6 +126,41 @@ const HomeTypePage = ({ params }) => {
   pour réserver votre location en toute confiance.`;
 
 
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://rents.ma/fr"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": displayCity,
+        "item": `https://rents.ma/fr/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": translatedCategory,
+        "item": `https://rents.ma/fr/${city}/${category}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/fr/${city}/${category}/${type}`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -144,6 +179,21 @@ const HomeTypePage = ({ params }) => {
         }}
       />
       {/* Render Type-Specific Content */}
+
+
+
+
+        {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
       <HomeViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
   );

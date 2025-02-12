@@ -144,6 +144,47 @@ export default async function ListingPage({ params }) {
     Contact the seller directly via phone for immediate assistance or use the secure chat feature
     to inquire about availability and reserve your rental with ease.`;
 
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": city,
+          "item": `https://rents.ma/en/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": category,
+          "item": `https://rents.ma/en/${city}/${category}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/en/${city}/${category}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/en/${city}/${category}/${type}/${url}`
+        }
+      ]
+    };
+
+
+
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         {/* Page-Specific Structured Data */}
@@ -199,6 +240,16 @@ export default async function ListingPage({ params }) {
             }),
           }}
         />
+
+        {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
         {/* Render Listing Content */}
         <ListingView params={params} listingData={listingData}  seoDescription={seoDescription}/>
       </MainLayout>

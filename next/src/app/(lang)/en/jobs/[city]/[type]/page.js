@@ -59,6 +59,39 @@ const JobsPageType = ({ params }) => {
 
 
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/en"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "jobs",
+        "item": `https://rents.ma/en/jobs`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": displayCity,
+        "item": `https://rents.ma/en/jobs/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/en/jobs/${city}/${type}`
+      },
+
+    ]
+  };
+
+
   return (
     <>
       {/* Page-Specific Structured Data */}
@@ -76,6 +109,21 @@ const JobsPageType = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* Render Type-Specific Jobs Content */}
       <JobsListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>

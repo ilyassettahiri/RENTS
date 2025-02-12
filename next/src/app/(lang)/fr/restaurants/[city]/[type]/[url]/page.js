@@ -99,6 +99,48 @@ export default async function RestaurantPage({ params }) {
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Découvrez les meilleurs restaurants ${type} à ${displayCity} sur RENTS.ma. Profitez d'une expérience culinaire exceptionnelle avec des établissements de confiance.`;
 
+
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://rents.ma/fr"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "restaurants",
+          "item": `https://rents.ma/fr/restaurants`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": displayCity,
+          "item": `https://rents.ma/fr/restaurants/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/fr/restaurants/${city}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/fr/restaurants/${city}/${type}/${url}`
+        }
+      ]
+    };
+
+
+
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         <Script
@@ -123,6 +165,22 @@ export default async function RestaurantPage({ params }) {
             }),
           }}
         />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
         <RestaurantPageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );

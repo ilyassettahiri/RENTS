@@ -65,6 +65,29 @@ export const metadata = {
 };
 
 export default function RestaurantsPage() {
+
+
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://rents.ma/fr"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "restaurants",
+        "item": `https://rents.ma/fr/restaurants`
+      },
+    ]
+  };
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -86,6 +109,21 @@ export default function RestaurantsPage() {
           }),
         }}
       />
+
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
       {/* Render Restaurants Content */}
       <RestaurantsView />
     </MainLayout>

@@ -182,6 +182,50 @@ export default async function ServicePage({ params }) {
     أو خبرة مهنية، فإن RENTS.ma يوصلك مع مقدمي الخدمات الموثوقين في ${cityLabel}.
     تواصل مع مقدم الخدمة مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة للاستفسار والحجز بسهولة.`;
 
+
+
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/ar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "services",
+          "item": `https://rents.ma/ar/services`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": cityLabel,
+          "item": `https://rents.ma/ar/services/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/ar/services/${city}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/ar/services/${city}/${type}/${url}`
+        }
+      ]
+    };
+
+
+
+
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         {/* Page-Specific Structured Data */}
@@ -207,6 +251,21 @@ export default async function ServicePage({ params }) {
             }),
           }}
         />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
         <ServicePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );

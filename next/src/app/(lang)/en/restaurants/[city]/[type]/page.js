@@ -55,6 +55,44 @@ const RestaurantsPageType = ({ params }) => {
 
   const seoDescription = `Looking for the best ${type} restaurants in ${displayCity}? Discover top-rated dining experiences on RENTS.ma. From local favorites to fine dining, explore the best culinary spots and book your next meal with trusted listings.`;
 
+
+
+
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/en"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "restaurants",
+        "item": `https://rents.ma/en/restaurants`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": displayCity,
+        "item": `https://rents.ma/en/restaurants/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": type,
+        "item": `https://rents.ma/en/restaurants/${city}/${type}`
+      },
+
+    ]
+  };
+
+
+
   return (
     <MainLayout>
       <Script
@@ -70,6 +108,22 @@ const RestaurantsPageType = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       <RestaurantsListViewType params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
     </MainLayout>
   );

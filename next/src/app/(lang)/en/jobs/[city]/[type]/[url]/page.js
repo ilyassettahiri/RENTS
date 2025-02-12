@@ -146,6 +146,46 @@ export default async function JobPage({ params }) {
     with verified companies hiring in ${displayCity}. Contact the employer directly or use the secure
     chat feature for more details and to apply with ease.`;
 
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "jobs",
+          "item": `https://rents.ma/en/jobs`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": displayCity,
+          "item": `https://rents.ma/en/jobs/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/en/jobs/${city}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/en/jobs/${city}/${type}/${url}`
+        }
+      ]
+    };
+
+
     return (
       <>
         {/* Page-Specific Structured Data */}
@@ -181,6 +221,22 @@ export default async function JobPage({ params }) {
             })
           }}
         />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
         <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
       </>
     );

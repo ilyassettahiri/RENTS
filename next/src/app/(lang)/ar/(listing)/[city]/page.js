@@ -209,6 +209,29 @@ const HomeCityPage = ({ params }) => {
   الآمنة وعالية الجودة. احجز مباشرة أو اتصل بالمزودين عبر الهاتف أو من خلال الدردشة الآمنة لإتمام معاملتك بكل سهولة.`;
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/${city}`
+      },
+
+    ]
+  };
+
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالمدينة */}
@@ -230,6 +253,20 @@ const HomeCityPage = ({ params }) => {
           }),
         }}
       />
+
+
+
+        {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
       {/* عرض المحتوى الخاص بالمدينة */}
       <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>

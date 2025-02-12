@@ -23,7 +23,7 @@ const SocialMediaIcons = () => {
       </a>
 
       <a
-        href="https://www.instagram.com/rents.ma1/"
+        href="https://www.instagram.com/rents.ma1"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -36,7 +36,7 @@ const SocialMediaIcons = () => {
       </a>
 
       <a
-        href="https://www.pinterest.com/rents025/"
+        href="https://www.pinterest.com/rents025"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -49,7 +49,7 @@ const SocialMediaIcons = () => {
       </a>
 
       <a
-        href="https://x.com/nftsutility"
+        href="https://x.com/rents0ma"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -62,7 +62,7 @@ const SocialMediaIcons = () => {
       </a>
 
       <a
-        href="https://www.linkedin.com/company/105230094/"
+        href="https://www.linkedin.com/company/rents-ma"
         target="_blank"
         rel="noopener noreferrer"
       >

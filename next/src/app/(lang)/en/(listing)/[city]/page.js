@@ -147,6 +147,25 @@ const HomeCityPage = ({ params }) => {
   or secure chat for hassle-free transactions.`;
 
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/en"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": city,
+        "item": `https://rents.ma/en/${city}`
+      },
+    ]
+  };
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
@@ -169,6 +188,18 @@ const HomeCityPage = ({ params }) => {
           }),
         }}
       />
+
+
+              {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
       {/* Render City-Specific Content */}
       <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>

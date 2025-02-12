@@ -71,6 +71,28 @@ export const metadata = {
 export default function ServicesPage() {
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/en"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "services",
+        "item": `https://rents.ma/en/services`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout>
       {/* Page-Specific Structured Data */}
@@ -93,6 +115,21 @@ export default function ServicesPage() {
           }),
         }}
       />
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+
       {/* Render Services Content */}
       <ServicesView />
     </MainLayout>

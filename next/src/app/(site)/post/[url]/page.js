@@ -96,12 +96,51 @@ export default async function ArticlePage({ params }) {
       },
     });
 
+
+
     const articleData = response.data;
+
+    // Generate JSON-LD schema for the article
+    const article = articleData?.data?.article;
+    const attributes = article?.attributes || {};
+    const headline = attributes.title || '';
+    const image = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${
+      attributes.thumb || '/favicon/android-chrome-512x512.png'
+    }`;
+    const datePublished = attributes.created_at;
+    const dateModified = attributes.updated_at;
+    const author = attributes.author || {};
+
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": headline,
+      "image": [image],
+      "datePublished": datePublished,
+      "dateModified": dateModified,
+      "author": [
+        {
+          "@type": "Person",
+          "name": author.name || '',
+          // You can include an author URL if available:
+          "url": author.profileUrl || ''
+        }
+      ]
+    };
 
 
 
   return (
       <>
+
+
+        <Script
+          id="article-json-ld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleSchema),
+          }}
+        />
 
 
         <ArticleView params={params} articleData={articleData} />

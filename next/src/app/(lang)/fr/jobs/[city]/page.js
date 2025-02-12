@@ -58,6 +58,32 @@ const JobsPageCity = ({ params }) => {
   pour une expérience de recherche d'emploi sécurisée et efficace.`;
 
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://rents.ma/fr"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "jobs",
+        "item": `https://rents.ma/fr/jobs`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": displayCity,
+        "item": `https://rents.ma/fr/jobs/${city}`
+      },
+
+    ]
+  };
+
 
   return (
     <>
@@ -76,6 +102,21 @@ const JobsPageCity = ({ params }) => {
           }),
         }}
       />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
       {/* Render City-Specific Jobs Content */}
       <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </>

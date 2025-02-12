@@ -184,6 +184,34 @@ const HomeCategoryPage = ({ params }) => {
   تواصل مع مقدمي الخدمات مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز الإيجار بثقة.`;
 
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://rents.ma/ar"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": cityLabel,
+        "item": `https://rents.ma/ar/${city}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": translatedCategory,
+        "item": `https://rents.ma/ar/${city}/${category}`
+      },
+
+    ]
+  };
+
+
   return (
     <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالفئة */}
@@ -201,6 +229,20 @@ const HomeCategoryPage = ({ params }) => {
           }),
         }}
       />
+
+
+
+        {/* Breadcrumb Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
       {/* عرض محتوى خاص بالفئة */}
       <HomeViewCategory params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
     </MainLayout>
