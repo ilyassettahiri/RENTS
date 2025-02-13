@@ -47,6 +47,24 @@ const Image = forwardRef(
           verticalAlign: 'bottom',
         }}
       />
+
+
+      {overlay && (
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            background: overlay, // expects a CSS color/gradient
+            pointerEvents: 'none', // ensures overlay doesn't block interactions
+            zIndex: 1,
+          }}
+        />
+      )}
+
+
     </Box>
   )
 );
