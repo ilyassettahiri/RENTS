@@ -2,36 +2,22 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 
-// Use the API URL directly. (Make sure this is the correct endpoint for your articles.)
+// Define your API endpoint and base URL for images.
 const API_URL = "https://rentapi.rents.ma/api/v2";
-// Use your image base URL (adjust if necessary)
-const IMAGE_BASE_URL = "https://rents.fra1.cdn.digitaloceanspaces.com/storage";
+const IMAGE_BASE_URL = "https://rents.fra1.cdn.digitaloceanspaces.com/storage/listingsmall/";
 
 /**
- * Removes HTML tags from a string.
- * @param {string} html - The HTML string.
- * @returns {string} - The plain text.
+ * Generates a simple description from listing attributes.
+ * @param {Object} listing - The listing attributes.
+ * @returns {string} - The description text.
  */
-function stripHtmlTags(html) {
-  if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+function generateDescription({ category, city, title, type,  }) {
+  return `${title}, ${category} for rent in ${city} morocco, ${type}`;
 }
 
-/**
- * Returns an excerpt containing the first N words.
- * @param {string} text - The plain text.
- * @param {number} wordLimit - Maximum number of words.
- * @returns {string} - The truncated text with an ellipsis if truncated.
- */
-function getExcerpt(text, wordLimit = 300) {
-  const words = text.split(/\s+/);
-  if (words.length <= wordLimit) return text;
-  return words.slice(0, wordLimit).join(' ') + '...';
-}
-
-async function generateRSS() {
+async function generateListingRSS() {
   try {
-    // Call the API directly using the hardcoded API_URL.
+    // Fetch data from the API endpoint.
     const response = await axios.get(`${API_URL}/cancelleds`, {
       headers: {
         'Content-Type': 'application/json',
@@ -39,28 +25,49 @@ async function generateRSS() {
       },
     });
 
-    // Assume your API response returns an object with an "articles" array.
-    const articles = response.data.articles || [];
+    // Extract the listings from the response (assuming a JSON:API structure).
+    const listings = response.data.listings || [];
 
-    // Map each article to an RSS <item> element.
-    const rssItems = articles
-      .map((article) => {
-        const { title, url, created_at, image, content } = article.attributes;
+    // Map each listing to an RSS <item> element.
+    const rssItems = listings
+      .map((listing) => {
+        // Destructure the needed attributes.
+        const {
+          title,
+          url,
+          created_at,
+          picture,
+          category,
+          city,
 
-        // Build the full image URL using the IMAGE_BASE_URL.
-        const imageUrl = `${IMAGE_BASE_URL}${image}`;
-        // Remove HTML tags from the content and create an excerpt (first 300 words).
-        const plainContent = stripHtmlTags(content);
-        const description = getExcerpt(plainContent, 300);
+          type,
+
+        } = listing.attributes;
+
+        // Build the full image URL if a picture is provided.
+        const imageUrl = picture ? `${IMAGE_BASE_URL}${picture}` : '';
+        const description = generateDescription({ category, city, title, type });
+
+        // Determine the link based on the category.
+        let link = '';
+        if (category === 'jobs') {
+          link = `https://rents.ma/en/jobs/${city}/${type}/${url}`;
+        } else if (category === 'services') {
+          link = `https://rents.ma/en/services/${city}/${type}/${url}`;
+        } else if (category === 'restaurants') {
+          link = `https://rents.ma/en/restaurants/${city}/${type}/${url}`;
+        } else {
+          link = `https://rents.ma/en/${city}/${category}/${category}-for-rent/${url}`;
+        }
 
         return `
   <item>
     <title><![CDATA[${title}]]></title>
-    <link>https://rents.ma/post/${url}</link>
+    <link>${link}</link>
     <description><![CDATA[${description}]]></description>
     <pubDate>${new Date(created_at).toUTCString()}</pubDate>
-    <guid>https://rents.ma/post/${url}</guid>
-    <enclosure url="${imageUrl}" type="image/jpeg" />
+    <guid>${link}</guid>
+    ${imageUrl ? `<enclosure url="${imageUrl}" type="image/jpeg" />` : ''}
   </item>`;
       })
       .join('');
@@ -69,28 +76,34 @@ async function generateRSS() {
     const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>Rents.ma Articles</title>
+    <title>Rents.ma Listings</title>
     <link>https://rents.ma/</link>
-    <description>Latest articles from Rents.ma</description>
+    <description>Latest listings from Rents.ma</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <image>
       <url>https://rents.ma/favicon/android-chrome-512x512.png</url>
-      <title>Rents.ma Articles</title>
+      <title>Rents.ma Listings</title>
       <link>https://rents.ma/</link>
     </image>
     ${rssItems}
   </channel>
 </rss>`;
 
-    // Write the generated RSS feed to the public folder.
-    const filePath = path.join(process.cwd(), 'public', 'rss.xml');
+    // Ensure the directory public/listing exists.
+    const dirPath = path.join(process.cwd(), 'public', 'listing');
+    if (!fs.existsSync(dirPath)) {
+      fs.mkdirSync(dirPath, { recursive: true });
+    }
+
+    // Write the RSS feed to public/listing/rss.xml.
+    const filePath = path.join(dirPath, 'rss.xml');
     fs.writeFileSync(filePath, rssFeed);
-    console.log('RSS feed generated successfully at public/rss.xml');
+    console.log('Listing RSS feed generated successfully at public/listing/rss.xml');
   } catch (error) {
-    console.error('Error generating RSS feed:', error);
+    console.error('Error generating listing RSS feed:', error);
     process.exit(1);
   }
 }
 
-generateRSS();
+generateListingRSS();
