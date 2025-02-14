@@ -152,28 +152,43 @@ class CrudService {
   };
 
 
-  getSearchCity = async (city, searchKeyword = '') => {
+  getSearchCity = async (city, searchKeyword = '', currentPage) => {
     const searchcityEndpoint = `search/${city}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+    let queryParams = `?page=${currentPage}`;
+    // Append searchKeyword if available.
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
     const url = `${searchcityEndpoint}${queryParams}`;
-
 
     return HttpService.get(url);
   };
 
 
 
-  getSearchCategory = async (city, category, searchKeyword = '') => {
+  getSearchCategory = async (city, category, searchKeyword = '', currentPage ) => {
     const searchcityEndpoint = `search/${city}/${category}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);
   };
 
-  getSearchType = async (city, category, type, searchKeyword = '') => {
+  getSearchType = async (city, category, type, searchKeyword = '', currentPage) => {
     const searchcityEndpoint = `search/${city}/${category}/${type}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);

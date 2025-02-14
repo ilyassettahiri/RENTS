@@ -9,7 +9,7 @@
     "start": "next start -p 3002",
     "build": "next build",
     "postbuild": "next-sitemap",
-    "rssbuild": "node next/generate-rss.js",
+    "rssbuild": "node generate-rss.js",
     "lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\"",
     "lint:fix": "eslint --fix \"src/**/*.{js,jsx,ts,tsx}\"",
     "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",

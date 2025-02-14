@@ -1,5 +1,12 @@
 import MainLayout from 'src/layouts/main';
 
+
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -49,7 +56,27 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const HomeCategoryPage = ({ params }) => {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export default async function HomeCategoryPage({ params }) {
+
+
+
   const { city } = params;
   const category = params.category.replace('-for-rent', '');
 
@@ -90,40 +117,81 @@ const HomeCategoryPage = ({ params }) => {
     ]
   };
 
-  return (
-    <MainLayout headerOnDark headerColor="white">
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="category-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `${category} Rentals in ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/en/${city}/${category}-for-rent`,
-            description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
 
-          }),
-        }}
-      />
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/search/${city}/${category}?page=1`;
+
+  const authToken = cookies().get('authToken')?.value;
 
 
-              {/* Breadcrumb Structured Data */}
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
+
+
+
+
+    return (
+
+
+      <MainLayout headerOnDark headerColor="white">
+        {/* Page-Specific Structured Data */}
         <Script
           type="application/ld+json"
-          id="breadcrumb-structured-data"
+          id="category-page-structured-data"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              name: `${category} Rentals in ${displayCity} | RENTS.ma`,
+              url: `https://rents.ma/en/${city}/${category}-for-rent`,
+              description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
+
+            }),
           }}
         />
 
 
-      {/* Render Category-Specific Content */}
-      <HomeViewCategory params={params} seoDescription={seoDescription}  seoTitle={seoTitle} />
-    </MainLayout>
-  );
-};
+                {/* Breadcrumb Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="breadcrumb-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(breadcrumbSchema),
+            }}
+          />
+
+
+        {/* Render Category-Specific Content */}
+        <HomeViewCategory listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle} />
+      </MainLayout>
+
+
+    );
+
+
+
+  } catch (error) {
+    console.error('Error fetching Listing data:', error);
+
+
+    return <HomeViewCategory params={params} listingData={null} />;
+  }
+}
+
+
+
+
+
+
 
 HomeCategoryPage.propTypes = {
   params: PropTypes.shape({
@@ -134,4 +202,3 @@ HomeCategoryPage.propTypes = {
   }).isRequired,
 };
 
-export default HomeCategoryPage;

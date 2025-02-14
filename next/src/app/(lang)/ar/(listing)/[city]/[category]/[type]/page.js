@@ -1,6 +1,10 @@
 import MainLayout from 'src/layouts/main';
 
 
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
 import HomeViewType from 'src/sections/home/home-view-city';
 import Script from 'next/script';
 import PropTypes from 'prop-types';
@@ -170,7 +174,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const HomeTypePage = ({ params }) => {
+export default async function HomeTypePage  ({ params }) {
   const { city, category, type } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);
@@ -219,41 +223,71 @@ const HomeTypePage = ({ params }) => {
 
 
 
-  return (
-    <MainLayout headerOnDark headerColor="white">
-      {/* بيانات منظمة خاصة بالنوع */}
-      <Script
-        type="application/ld+json"
-        id="type-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `${translatedCategory} للإيجار في ${cityLabel} | RENTS.ma`,
-            url: `https://rents.ma/ar/${city}/${category}/${type}`,
-            description: `استكشف أفضل عروض تأجير ${translatedCategory} في ${cityLabel}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/search/${city}/${category}/${type}?page=1`;
 
-          }),
-        }}
-      />
+  const authToken = cookies().get('authToken')?.value;
 
 
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
 
-        {/* Breadcrumb Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+    const listingData = response.data;
 
 
 
-      {/* عرض محتوى خاص بالنوع */}
-      <HomeViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </MainLayout>
-  );
+
+
+      return (
+        <MainLayout headerOnDark headerColor="white">
+          {/* بيانات منظمة خاصة بالنوع */}
+          <Script
+            type="application/ld+json"
+            id="type-page-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                name: `${translatedCategory} للإيجار في ${cityLabel} | RENTS.ma`,
+                url: `https://rents.ma/ar/${city}/${category}/${type}`,
+                description: `استكشف أفضل عروض تأجير ${translatedCategory} في ${cityLabel}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
+
+              }),
+            }}
+          />
+
+
+
+            {/* Breadcrumb Structured Data */}
+            <Script
+              type="application/ld+json"
+              id="breadcrumb-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(breadcrumbSchema),
+              }}
+            />
+
+
+
+          {/* عرض محتوى خاص بالنوع */}
+          <HomeViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        </MainLayout>
+      );
+
+
+  } catch (error) {
+    console.error('Error fetching Listing data:', error);
+
+
+    return <HomeViewType params={params} listingData={null} />;
+  }
 };
 
 HomeTypePage.propTypes = {
@@ -264,4 +298,3 @@ HomeTypePage.propTypes = {
   }).isRequired,
 };
 
-export default HomeTypePage;

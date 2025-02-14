@@ -1,6 +1,11 @@
 import MainLayout from 'src/layouts/main';
 
 
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import HomeViewCity from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -134,7 +139,10 @@ export async function generateMetadata({ params }) {
 }
 
 
-const HomeCityPage = ({ params }) => {
+
+
+
+export default async function HomeCityPage  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
@@ -172,49 +180,80 @@ const HomeCityPage = ({ params }) => {
   };
 
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/search/${city}?page=1`;
 
-  return (
-    <MainLayout headerOnDark headerColor="white">
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="city-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Locations à ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/fr/${city}`,
-            description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${displayCity}. Fournisseurs de confiance sur RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
+  const authToken = cookies().get('authToken')?.value;
 
-              itemListElement: generateListItems(categories, city),
 
-            },
-          }),
-        }}
-      />
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
-        {/* Breadcrumb Structured Data */}
+
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        {/* Page-Specific Structured Data */}
         <Script
           type="application/ld+json"
-          id="breadcrumb-structured-data"
+          id="city-page-structured-data"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              name: `Locations à ${displayCity} | RENTS.ma`,
+              url: `https://rents.ma/fr/${city}`,
+              description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${displayCity}. Fournisseurs de confiance sur RENTS.ma.`,
+              mainEntity: {
+                "@type": "ItemList",
+
+                itemListElement: generateListItems(categories, city),
+
+              },
+            }),
           }}
         />
 
 
 
+          {/* Breadcrumb Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="breadcrumb-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(breadcrumbSchema),
+            }}
+          />
 
-      {/* Render City-Specific Content */}
-      <HomeViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </MainLayout>
-  );
+
+
+
+        {/* Render City-Specific Content */}
+        <HomeViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+      </MainLayout>
+    );
+
+
+      } catch (error) {
+        console.error('Error fetching Listing data:', error);
+
+
+        return <HomeViewCity params={params} listingData={null} />;
+  }
 };
+
+
+
 
 HomeCityPage.propTypes = {
   params: PropTypes.shape({
@@ -225,4 +264,3 @@ HomeCityPage.propTypes = {
   }).isRequired,
 };
 
-export default HomeCityPage;

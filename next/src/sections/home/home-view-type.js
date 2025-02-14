@@ -134,7 +134,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function HomeViewType({ params, seoTitle , seoDescription }) {
+export default function HomeViewType({listingData, params, seoTitle , seoDescription }) {
 
 
 
@@ -157,6 +157,7 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
 
 
 
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
@@ -169,8 +170,9 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
 
 
     const { data: homeData, isLoading: isHomeLoading, error: homeError } = useQuery({
-      queryKey: ['searchhome', city, category, type, getsearchKeyword],
-      queryFn: () => CrudService.getSearchType(city, category, type, getsearchKeyword),
+      queryKey: ['searchhome', city, category, type, getsearchKeyword, currentPage],
+      queryFn: () => CrudService.getSearchType(city, category, type, getsearchKeyword, currentPage),
+      initialData: currentPage === 1 ? listingData : undefined,
       onError: (error) => {
         console.error('Failed to fetch Home:', error);
       },
@@ -459,7 +461,12 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
 
 
 
-        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
+        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+          pagination={homeData?.pagination}
+          onPageChange={setCurrentPage}
+
+        />
 
 
         <Stack sx={{ my: 5 }} />
@@ -480,6 +487,9 @@ export default function HomeViewType({ params, seoTitle , seoDescription }) {
 }
 
 HomeViewType.propTypes = {
+
+      listingData: PropTypes.object.isRequired,
+
   params: PropTypes.shape({
     category: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,

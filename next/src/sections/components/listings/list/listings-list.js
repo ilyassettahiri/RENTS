@@ -10,19 +10,18 @@ import ListingsItemSkeleton from 'src/sections/components/listings/list/listings
 
 const ITEMS_PER_PAGE = 32;
 
-export default function ListingsList({ tours, loading, favorites, onFavoriteToggle, columns = 4 }) {
-  const [currentPage, setCurrentPage] = useState(1);
+export default function ListingsList({ tours, loading, favorites, onFavoriteToggle,
 
-  const handlePageChange = (event, value) => {
-    setCurrentPage(value);
+  pagination,
+  onPageChange,
+  columns = 4 }) {
+
+
+   const handlePageChange = (event, value) => {
+    onPageChange(value);
   };
 
-  const indexOfLastTour = currentPage * ITEMS_PER_PAGE;
-  const indexOfFirstTour = indexOfLastTour - ITEMS_PER_PAGE;
-  const currentTours = tours.slice(indexOfFirstTour, indexOfLastTour);
 
-  // Calculate the number of pages
-  const pageCount = Math.ceil(tours.length / ITEMS_PER_PAGE);
 
   return (
     <>
@@ -38,9 +37,14 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
           },
         }}
       >
-        {(loading ? [...Array(ITEMS_PER_PAGE)] : currentTours).map((tour, index) =>
+        {(loading ? [...Array(ITEMS_PER_PAGE)] : tours).map((tour, index) =>
           tour ? (
-            <ListingItem key={tour.id} tour={tour} favorites={favorites} onFavoriteToggle={onFavoriteToggle} />
+            <ListingItem
+              key={tour.id}
+              tour={tour}
+              favorites={favorites}
+              onFavoriteToggle={onFavoriteToggle}
+            />
           ) : (
             <ListingsItemSkeleton key={index} />
           )
@@ -48,20 +52,22 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
       </Box>
 
       <Box sx={{my: 10,}}/>
-      {pageCount > 1 && (
+
+      {pagination && pagination.lastPage > 1 && (
         <Pagination
-          count={pageCount}
-          page={currentPage}
+          count={pagination.lastPage}
+          page={pagination.currentPage}
           onChange={handlePageChange}
           color="primary"
           sx={{
-
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
             },
           }}
         />
       )}
+
+
     </>
   );
 }
@@ -71,5 +77,14 @@ ListingsList.propTypes = {
   loading: PropTypes.bool.isRequired,
   favorites: PropTypes.array.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
+
+  pagination: PropTypes.shape({
+    currentPage: PropTypes.number,
+    lastPage: PropTypes.number,
+    perPage: PropTypes.number,
+    total: PropTypes.number,
+  }),
+  onPageChange: PropTypes.func.isRequired,
+
   columns: PropTypes.number,
 };

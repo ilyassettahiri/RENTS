@@ -255,6 +255,8 @@ class SearchController extends JsonApiController
 
             $authuser = Auth::user();
 
+            $perPage = 32;
+
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
 
@@ -409,7 +411,7 @@ class SearchController extends JsonApiController
                 $query->orderBy('created_at', 'desc');
 
 
-                $listings = $query->get();
+                $listings = $query->paginate($perPage);
 
 
 
@@ -568,7 +570,7 @@ class SearchController extends JsonApiController
                 $query->orderBy('created_at', 'desc');
 
 
-                $listings = $query->get();
+                $listings = $query->paginate($perPage);
 
                 $listingsData = $listings->map(function ($listing) {
 
@@ -657,7 +659,10 @@ class SearchController extends JsonApiController
 
 
                     $searchKeyword = $request->query('searchKeyword');
+                    $page = $request->query('page', 1);
 
+
+                    $perPage = 32;
 
 
                     $authuser = Auth::user();
@@ -773,7 +778,9 @@ class SearchController extends JsonApiController
                     $query->orderBy('created_at', 'desc');
 
 
-                    $listings = $query->get();
+                    // Pass the current page explicitly to the paginate() method.
+                    $listings = $query->paginate($perPage, ['*'], 'page', $page);
+
 
                     $listingsData = $listings->map(function ($listing) {
 
@@ -835,6 +842,12 @@ class SearchController extends JsonApiController
                         // Ensure JSON:API compliance
                         $responseData = [
                             'data' => $listingsData,
+                            'pagination' => [
+                                'total' => $listings->total(),
+                                'perPage' => $listings->perPage(),
+                                'currentPage' => $listings->currentPage(),
+                                'lastPage' => $listings->lastPage(),
+                            ],
                         ];
 
                         // Conditionally add 'favorites' key if user is authenticated
@@ -864,8 +877,9 @@ class SearchController extends JsonApiController
 
 
                 $category = str_replace('-for-rent', '', $category);
+                $page = $request->query('page', 1);
 
-
+                $perPage = 32;
 
 
                 $authuser = Auth::user();
@@ -1023,7 +1037,7 @@ class SearchController extends JsonApiController
                 $query->orderBy('created_at', 'desc');
 
 
-                $listings = $query->get();
+                $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
 
 
@@ -1149,6 +1163,16 @@ class SearchController extends JsonApiController
                     // Ensure JSON:API compliance
                     $responseData = [
                         'data' => $listingsData,
+
+
+                        'pagination' => [
+                            'total' => $listings->total(),
+                            'perPage' => $listings->perPage(),
+                            'currentPage' => $listings->currentPage(),
+                            'lastPage' => $listings->lastPage(),
+                        ],
+
+
                     ];
 
                     // Conditionally add 'favorites' key if user is authenticated
@@ -1183,8 +1207,9 @@ class SearchController extends JsonApiController
 
             $category = str_replace('-for-rent', '', $category);
 
+            $page = $request->query('page', 1);
 
-
+            $perPage = 32;
 
             $authuser = Auth::user();
 
@@ -1341,7 +1366,7 @@ class SearchController extends JsonApiController
             $query->orderBy('created_at', 'desc');
 
 
-            $listings = $query->get();
+            $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
 
 
@@ -1467,6 +1492,15 @@ class SearchController extends JsonApiController
                 // Ensure JSON:API compliance
                 $responseData = [
                     'data' => $listingsData,
+
+                    'pagination' => [
+                        'total' => $listings->total(),
+                        'perPage' => $listings->perPage(),
+                        'currentPage' => $listings->currentPage(),
+                        'lastPage' => $listings->lastPage(),
+                    ],
+
+
                 ];
 
                 // Conditionally add 'favorites' key if user is authenticated

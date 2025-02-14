@@ -131,7 +131,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function HomeViewCity({ params, seoTitle , seoDescription }) {
+export default function HomeViewCity({listingData, params, seoTitle , seoDescription }) {
 
 
 
@@ -143,7 +143,7 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 
-    const {t, currentLang } = useTranslate();
+  const {t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -153,6 +153,7 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
@@ -165,13 +166,14 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
   const { data: homeData, isLoading: isHomeLoading, error: homeError } = useQuery({
-    queryKey: ['searchhome', city, getsearchKeyword],
-    queryFn: () => CrudService.getSearchCity(city, getsearchKeyword),
+    queryKey: ['searchhome', city, getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchCity(city, getsearchKeyword, currentPage),
+    // Use SSR-fetched listingData as the initial data for page 1
+    initialData: currentPage === 1 ? listingData : undefined,
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
     },
   });
-
 
 
 
@@ -456,7 +458,11 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 
-        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
+        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+          pagination={homeData?.pagination}
+          onPageChange={setCurrentPage}
+        />
 
 
         <Stack sx={{ my: 5 }} />
@@ -478,6 +484,8 @@ export default function HomeViewCity({ params, seoTitle , seoDescription }) {
 
 
 HomeViewCity.propTypes = {
+  listingData: PropTypes.object.isRequired,
+
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
 
