@@ -101,7 +101,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 1, md:1 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { xs: 0, md:3 } }}>
 
 
 
@@ -112,7 +112,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
                   sx={{
                     display: { xs: 'none', md: 'block' },
-                    mt: 1,
+
                   }}
 
                   >
@@ -177,7 +177,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-            <Divider sx={{ my: 8 }} />
+            <Divider sx={{borderStyle: 'dashed', my: 8 }} />
 
 
               <Review
@@ -189,7 +189,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
 
 
 
-            <Divider sx={{ my: 8 }} />
+            <Divider sx={{borderStyle: 'dashed', my: 8 }} />
 
 
 

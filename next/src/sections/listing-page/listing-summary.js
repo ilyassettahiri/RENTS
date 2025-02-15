@@ -22,7 +22,7 @@ export default function ListingSummary({ specifications, description, category }
   return (
     <Stack spacing={5}>
       <Stack spacing={3}>
-        <Typography sx={{typography: 'bodyh5' }} > {t('Specifications')}</Typography>
+
         <Box
           sx={{
             rowGap: 2.5,
