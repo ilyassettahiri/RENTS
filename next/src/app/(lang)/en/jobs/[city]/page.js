@@ -1,4 +1,11 @@
 import JobsListViewCity from 'src/sections/jobs-list/jobs-list-view-city';
+
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
@@ -45,7 +52,7 @@ export async function generateMetadata({ params }) {
 }
 
 
-const JobsPageCity = ({ params }) => {
+export default async function JobsPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
@@ -83,42 +90,76 @@ const JobsPageCity = ({ params }) => {
     ]
   };
 
-  return (
-    <>
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="jobs-city-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Jobs in ${displayCity} - RENTS.ma`,
-            url: `https://rents.ma/en/jobs/${city}`,
-            description: `Find job opportunities in ${displayCity} across various industries. Connect with top employers and discover your next career step.`,
-
-          }),
-        }}
-      />
 
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchjob/${city}?page=1`;
+
+  const authToken = cookies().get('authToken')?.value;
 
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
+        return (
+          <>
+            {/* Page-Specific Structured Data */}
+            <Script
+              type="application/ld+json"
+              id="jobs-city-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: `Jobs in ${displayCity} - RENTS.ma`,
+                  url: `https://rents.ma/en/jobs/${city}`,
+                  description: `Find job opportunities in ${displayCity} across various industries. Connect with top employers and discover your next career step.`,
 
-      {/* Render City-Specific Jobs Content */}
-      <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </>
-  );
+                }),
+              }}
+            />
+
+
+
+
+              <Script
+                type="application/ld+json"
+                id="breadcrumb-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(breadcrumbSchema),
+                }}
+              />
+
+
+
+
+            {/* Render City-Specific Jobs Content */}
+            <JobsListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          </>
+        );
+
+
+
+          } catch (error) {
+            console.error('Error fetching Listing data:', error);
+
+
+            return <JobsListViewCity params={params} listingData={null} />;
+  }
+
+
+
 };
 
 JobsPageCity.propTypes = {
@@ -128,4 +169,3 @@ JobsPageCity.propTypes = {
   }).isRequired,
 };
 
-export default JobsPageCity;

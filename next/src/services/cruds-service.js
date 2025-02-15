@@ -197,17 +197,34 @@ class CrudService {
 
 
 
-  getSearchJobCity = async (city, searchKeyword = '') => {
+  getSearchJobCity = async (city, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchjob/${city}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchjobcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);
   };
 
-  getSearchJobType = async (city, type, searchKeyword = '') => {
+  getSearchJobType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchjob/${city}/${type}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+
+
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchjobcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);
@@ -216,34 +233,61 @@ class CrudService {
 
 
 
-  getSearchRestaurantCity = async (city, searchKeyword = '') => {
+  getSearchRestaurantCity = async (city, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchrestaurant/${city}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchjobcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);
   };
 
-  getSearchRestaurantType = async (city, type, searchKeyword = '') => {
+  getSearchRestaurantType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchrestaurant/${city}/${type}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchjobcityEndpoint}${queryParams}`;
 
     return HttpService.get(url);
   };
 
 
-  getSearchServiceCity = async (city, searchKeyword = '') => {
+  getSearchServiceCity = async (city, searchKeyword = '', currentPage) => {
     const searchcityserviceEndpoint = `searchservice/${city}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchcityserviceEndpoint}${queryParams}`;
 
     return HttpService.get(url);
   };
 
-  getSearchServiceType = async (city, type, searchKeyword = '') => {
+  getSearchServiceType = async (city, type, searchKeyword = '', currentPage) => {
     const searchcityserviceEndpoint = `searchservice/${city}/${type}`;
-    const queryParams = searchKeyword ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
     const url = `${searchcityserviceEndpoint}${queryParams}`;
 
     return HttpService.get(url);
@@ -252,27 +296,48 @@ class CrudService {
 
 
     // Search Service
-    getSearchServiceListings = async (search) => {
+    getSearchServiceListings = async (searchKeyword = '', currentPage) => {
       const searchservicelistingsEndpoint = "service/search";
-      const queryString = new URLSearchParams(search).toString();
+
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
+
       const url = `${searchservicelistingsEndpoint}?${queryString}`;
 
       return HttpService.get(url);
     };
 
 
-    getSearchJobListings = async (search) => {
+    getSearchJobListings = async (searchKeyword = '', currentPage) => {
       const searchservicelistingsEndpoint = "job/search";
-      const queryString = new URLSearchParams(search).toString();
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
       const url = `${searchservicelistingsEndpoint}?${queryString}`;
 
       return HttpService.get(url);
     };
 
 
-    getSearchRestaurantListings = async (search) => {
+    getSearchRestaurantListings = async (searchKeyword = '', currentPage) => {
       const searchservicelistingsEndpoint = "restaurant/search";
-      const queryString = new URLSearchParams(search).toString();
+
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
       const url = `${searchservicelistingsEndpoint}?${queryString}`;
 
       return HttpService.get(url);

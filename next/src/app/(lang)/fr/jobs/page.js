@@ -1,3 +1,9 @@
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import JobsView from 'src/sections/jobs-list/jobs-list-view';
 import Script from 'next/script';
 
@@ -66,7 +72,7 @@ export async function generateMetadata() {
   };
 }
 
-export default function JobsPage() {
+export default async function JobsPage() {
 
 
 
@@ -92,46 +98,77 @@ export default function JobsPage() {
 
 
 
-  return (
-    <>
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="jobs-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: 'Emplois au Maroc - RENTS.ma',
-            url: 'https://rents.ma/fr/jobs',
-            description:
-              'Explorez une large gamme d’opportunités d’emploi au Maroc. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs.',
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: generateCityJobsListItems(topCitiesInMorocco),
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/job/search?page=1`;
 
-            },
-          }),
-        }}
-      />
+  const authToken = cookies().get('authToken')?.value;
+
+
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
 
+        return (
+          <>
+            {/* Page-Specific Structured Data */}
+            <Script
+              type="application/ld+json"
+              id="jobs-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: 'Emplois au Maroc - RENTS.ma',
+                  url: 'https://rents.ma/fr/jobs',
+                  description:
+                    'Explorez une large gamme d’opportunités d’emploi au Maroc. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs.',
+                  mainEntity: {
+                    "@type": "ItemList",
+                    itemListElement: generateCityJobsListItems(topCitiesInMorocco),
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+                  },
+                }),
+              }}
+            />
 
 
 
 
-      {/* Render Jobs Content */}
-      <JobsView />
-    </>
-  );
+
+              <Script
+                type="application/ld+json"
+                id="breadcrumb-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(breadcrumbSchema),
+                }}
+              />
+
+
+
+
+            {/* Render Jobs Content */}
+            <JobsView listingData={listingData}/>
+          </>
+        );
+
+
+
+          } catch (error) {
+            console.error('Error fetching Listing data:', error);
+
+
+            return <JobsView params={params} listingData={null} />;
+  }
+
 }

@@ -1,5 +1,12 @@
 import MainLayout from 'src/layouts/main';
 
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
+
 import RestaurantsListViewCity from 'src/sections/restaurants-list/restaurants-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -46,7 +53,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const RestaurantsPageCity = ({ params }) => {
+export default async function RestaurantsPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
@@ -84,64 +91,96 @@ const RestaurantsPageCity = ({ params }) => {
   };
 
 
-  return (
-    <MainLayout>
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="restaurants-city-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Meilleurs Restaurants à ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/fr/restaurants/${city}`,
-            description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez des établissements de confiance sur RENTS.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Restaurants de Cuisine Marocaine',
-                  url: `https://rents.ma/fr/restaurants/${city}/marocaine`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Restaurants de Cuisine Internationale',
-                  url: `https://rents.ma/fr/restaurants/${city}/internationale`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Restaurants Gastronomiques',
-                  url: `https://rents.ma/fr/restaurants/${city}/gastronomique`,
-                },
-              ],
-            },
-          }),
-        }}
-      />
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchrestaurant/${city}?page=1`;
+
+  const authToken = cookies().get('authToken')?.value;
+
+
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+        return (
+          <MainLayout>
+            {/* Page-Specific Structured Data */}
+            <Script
+              type="application/ld+json"
+              id="restaurants-city-page-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: `Meilleurs Restaurants à ${displayCity} | RENTS.ma`,
+                  url: `https://rents.ma/fr/restaurants/${city}`,
+                  description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez des établissements de confiance sur RENTS.ma.`,
+                  mainEntity: {
+                    "@type": "ItemList",
+                    itemListElement: [
+                      {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: 'Restaurants de Cuisine Marocaine',
+                        url: `https://rents.ma/fr/restaurants/${city}/marocaine`,
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: 'Restaurants de Cuisine Internationale',
+                        url: `https://rents.ma/fr/restaurants/${city}/internationale`,
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: 'Restaurants Gastronomiques',
+                        url: `https://rents.ma/fr/restaurants/${city}/gastronomique`,
+                      },
+                    ],
+                  },
+                }),
+              }}
+            />
 
 
 
 
-      {/* Render Restaurants Content */}
-      <RestaurantsListViewCity params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
-    </MainLayout>
-  );
+              <Script
+                type="application/ld+json"
+                id="breadcrumb-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(breadcrumbSchema),
+                }}
+              />
+
+
+
+
+            {/* Render Restaurants Content */}
+            <RestaurantsListViewCity listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+          </MainLayout>
+        );
+
+
+
+          } catch (error) {
+            console.error('Error fetching Listing data:', error);
+
+
+            return <RestaurantsListViewCity params={params} listingData={null} />;
+  }
+
 };
 
 RestaurantsPageCity.propTypes = {
@@ -150,4 +189,3 @@ RestaurantsPageCity.propTypes = {
   }).isRequired,
 };
 
-export default RestaurantsPageCity;

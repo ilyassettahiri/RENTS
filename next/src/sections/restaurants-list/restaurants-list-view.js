@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
+import PropTypes from 'prop-types';
 
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -85,7 +86,7 @@ const keywordCategoryMap = {
 };
 
 
-export default function RestaurantsListView() {
+export default function RestaurantsListView(listingData,) {
 
 
 
@@ -98,6 +99,7 @@ export default function RestaurantsListView() {
     const { currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
@@ -105,8 +107,10 @@ export default function RestaurantsListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['restaurants'],
-    queryFn: () => CrudService.getRestaurant(),
+    queryKey: ['restaurants', currentPage],
+    queryFn: () => CrudService.getRestaurant(currentPage),
+    initialData: currentPage === 1 ? listingData : undefined,
+
     onError: (error) => {
       console.error('Failed to fetch initial restaurants:', error);
     },
@@ -241,11 +245,23 @@ export default function RestaurantsListView() {
 
 
 
-      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+      pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+      />
     </Container>
   );
 }
 
 
+
+RestaurantsListView.propTypes = {
+
+  listingData: PropTypes.object.isRequired,
+
+
+
+};
 
 

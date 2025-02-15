@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
+import PropTypes from 'prop-types';
 
 import { useRouter, } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
@@ -89,13 +90,14 @@ const keywordCategoryMap = {
 
 
 
-export default function JobsListView() {
+export default function JobsListView(listingData,) {
 
 
 
 
   const router = useRouter();
 
+  const [currentPage, setCurrentPage] = useState(1);
 
 
   const [favorites, setFavorites] = useState([]);
@@ -108,8 +110,10 @@ export default function JobsListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['jobs'],
-    queryFn: () => CrudService.getJobs(),
+    queryKey: ['jobs', currentPage],
+    queryFn: () => CrudService.getJobs(currentPage),
+    initialData: currentPage === 1 ? listingData : undefined,
+
     onError: (error) => {
       console.error('Failed to fetch initial jobs:', error);
     },
@@ -253,7 +257,11 @@ export default function JobsListView() {
 
 
 
-      <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+      pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+      />
 
       <Stack  sx={{ my: 5 }}/>
 
@@ -261,6 +269,15 @@ export default function JobsListView() {
   );
 }
 
+
+
+JobsListView.propTypes = {
+
+  listingData: PropTypes.object.isRequired,
+
+
+
+};
 
 
 

@@ -1,5 +1,9 @@
 import MainLayout from 'src/layouts/main';
 
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
 
 import ServicesListViewCity from 'src/sections/services-list/services-list-view-city';
 import PropTypes from 'prop-types';
@@ -51,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 
 
-const ServicesPageCity = ({ params }) => {
+export default async function ServicesPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
@@ -93,63 +97,95 @@ const ServicesPageCity = ({ params }) => {
   };
 
 
-  return (
-    <MainLayout >
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="services-city-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Services Professionnels à ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/fr/services/${city}`,
-            description: `Découvrez des services professionnels fiables à ${displayCity}. Connectez-vous avec des prestataires qualifiés pour vos besoins.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Services d’Entretien de Maison',
-                  url: `https://rents.ma/fr/services/${city}/nettoyage`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Services de Soins de voiture',
-                  url: `https://rents.ma/fr/services/${city}/car-repair`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Services de traiteur',
-                  url: `https://rents.ma/fr/services/${city}/traiteur`,
-                },
-              ],
-            },
-          }),
-        }}
-      />
 
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchservice/${city}?page=1`;
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+  const authToken = cookies().get('authToken')?.value;
+
+
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
 
-      {/* Render Services-Specific Content */}
-      <ServicesListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </MainLayout>
-  );
+        return (
+          <MainLayout >
+            {/* Page-Specific Structured Data */}
+            <Script
+              type="application/ld+json"
+              id="services-city-page-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: `Services Professionnels à ${displayCity} | RENTS.ma`,
+                  url: `https://rents.ma/fr/services/${city}`,
+                  description: `Découvrez des services professionnels fiables à ${displayCity}. Connectez-vous avec des prestataires qualifiés pour vos besoins.`,
+                  mainEntity: {
+                    "@type": "ItemList",
+                    itemListElement: [
+                      {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: 'Services d’Entretien de Maison',
+                        url: `https://rents.ma/fr/services/${city}/nettoyage`,
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: 'Services de Soins de voiture',
+                        url: `https://rents.ma/fr/services/${city}/car-repair`,
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: 'Services de traiteur',
+                        url: `https://rents.ma/fr/services/${city}/traiteur`,
+                      },
+                    ],
+                  },
+                }),
+              }}
+            />
+
+
+
+              <Script
+                type="application/ld+json"
+                id="breadcrumb-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(breadcrumbSchema),
+                }}
+              />
+
+
+
+
+            {/* Render Services-Specific Content */}
+            <ServicesListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          </MainLayout>
+        );
+
+
+          } catch (error) {
+            console.error('Error fetching Listing data:', error);
+
+
+            return <ServicesListViewCity params={params} listingData={null} />;
+  }
+
 };
 
 
@@ -161,4 +197,3 @@ ServicesPageCity.propTypes = {
   }).isRequired,
 };
 
-export default ServicesPageCity;

@@ -1,6 +1,11 @@
 import MainLayout from 'src/layouts/main';
 
 
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import ServicesListViewType from 'src/sections/services-list/services-list-view-type';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -50,7 +55,7 @@ export async function generateMetadata({ params }) {
 }
 
 
-const ServicesPageType = ({ params }) => {
+export default async function ServicesPageType ({ params }) {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
@@ -99,39 +104,72 @@ const ServicesPageType = ({ params }) => {
   };
 
 
-  return (
-    <MainLayout>
-      {/* Page-Specific Structured Data */}
-      <Script
-        type="application/ld+json"
-        id="services-type-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Professional ${type} in ${displayCity} | RENTS.ma`,
-            url: `https://rents.ma/en/services/${city}/${type}`,
-            description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchservice/${city}/${type}?page=1`;
 
-          }),
-        }}
-      />
+  const authToken = cookies().get('authToken')?.value;
 
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
 
 
 
-      {/* Render Type-Specific Content */}
-      <ServicesListViewType params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </MainLayout>
-  );
+      return (
+        <MainLayout>
+          {/* Page-Specific Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="services-type-page-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                name: `Professional ${type} in ${displayCity} | RENTS.ma`,
+                url: `https://rents.ma/en/services/${city}/${type}`,
+                description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+
+              }),
+            }}
+          />
+
+
+            <Script
+              type="application/ld+json"
+              id="breadcrumb-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(breadcrumbSchema),
+              }}
+            />
+
+
+
+          {/* Render Type-Specific Content */}
+          <ServicesListViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        </MainLayout>
+      );
+
+
+
+
+        } catch (error) {
+          console.error('Error fetching Listing data:', error);
+
+
+          return <ServicesListViewType params={params} listingData={null} />;
+  }
+
+
+
 };
 
 ServicesPageType.propTypes = {
@@ -142,4 +180,3 @@ ServicesPageType.propTypes = {
   }).isRequired,
 };
 
-export default ServicesPageType;

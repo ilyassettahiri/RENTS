@@ -187,7 +187,12 @@ class SearchRestaurantController extends JsonApiController
     {
 
 
+        $searchKeyword = $request->query('searchKeyword');
 
+        $page = $request->query('page', 1);
+
+
+        $perPage = 32;
 
         $authuser = Auth::user();
 
@@ -238,7 +243,7 @@ class SearchRestaurantController extends JsonApiController
             $query->orderBy('created_at', 'desc');
 
 
-            $services = $query->get();
+            $services = $query->paginate($perPage, ['*'], 'page', $page);
 
 
 
@@ -304,6 +309,12 @@ class SearchRestaurantController extends JsonApiController
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $servicesData,
+                'pagination' => [
+                    'total' => $services->total(),
+                    'perPage' => $services->perPage(),
+                    'currentPage' => $services->currentPage(),
+                    'lastPage' => $services->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated
@@ -337,7 +348,7 @@ class SearchRestaurantController extends JsonApiController
 
             $query->orderBy('created_at', 'desc');
 
-            $services = $query->get();
+            $services = $query->paginate($perPage, ['*'], 'page', $page);
 
 
             $servicesData = $services->map(function ($service) {
@@ -400,6 +411,12 @@ class SearchRestaurantController extends JsonApiController
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $servicesData,
+                'pagination' => [
+                    'total' => $services->total(),
+                    'perPage' => $services->perPage(),
+                    'currentPage' => $services->currentPage(),
+                    'lastPage' => $services->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated
@@ -433,7 +450,10 @@ class SearchRestaurantController extends JsonApiController
             // Retrieve the searchKeyword from the request query parameters
             $searchKeyword = $request->query('searchKeyword');
 
+            $page = $request->query('page', 1);
 
+
+            $perPage = 32;
 
             $authuser = Auth::user();
 
@@ -490,7 +510,7 @@ class SearchRestaurantController extends JsonApiController
             $query->orderBy('created_at', 'desc');
 
 
-            $services = $query->get();
+            $services = $query->paginate($perPage, ['*'], 'page', $page);
 
 
 
@@ -558,6 +578,12 @@ class SearchRestaurantController extends JsonApiController
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $servicesData,
+                'pagination' => [
+                    'total' => $services->total(),
+                    'perPage' => $services->perPage(),
+                    'currentPage' => $services->currentPage(),
+                    'lastPage' => $services->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated
@@ -591,7 +617,10 @@ class SearchRestaurantController extends JsonApiController
             // Retrieve the searchKeyword from the request query parameters
             $searchKeyword = $request->query('searchKeyword');
 
+            $page = $request->query('page', 1);
 
+
+            $perPage = 32;
 
             $authuser = Auth::user();
 
@@ -649,7 +678,7 @@ class SearchRestaurantController extends JsonApiController
 
 
 
-            $services = $query->get();
+            $services = $query->paginate($perPage, ['*'], 'page', $page);
 
 
 
@@ -717,6 +746,12 @@ class SearchRestaurantController extends JsonApiController
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $servicesData,
+                'pagination' => [
+                    'total' => $services->total(),
+                    'perPage' => $services->perPage(),
+                    'currentPage' => $services->currentPage(),
+                    'lastPage' => $services->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated

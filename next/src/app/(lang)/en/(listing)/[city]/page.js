@@ -254,8 +254,10 @@ export default async function HomeCityPage({ params }) {
     console.error('Error fetching Listing data:', error);
 
 
-    return <ListingView params={params} listingData={null} />;
+    return <HomeViewCity params={params} listingData={null} />;
   }
+
+
 }
 
 

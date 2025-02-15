@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
+import PropTypes from 'prop-types';
 
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -84,7 +85,7 @@ const keywordCategoryMap = {
 };
 
 
-export default function ServicesListView() {
+export default function ServicesListView(listingData,) {
 
 
 
@@ -97,6 +98,7 @@ export default function ServicesListView() {
     const { currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
@@ -104,8 +106,10 @@ export default function ServicesListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services'],
-    queryFn: () => CrudService.getSerice(),
+    queryKey: ['services', currentPage],
+    queryFn: () => CrudService.getSerice(currentPage),
+    initialData: currentPage === 1 ? listingData : undefined,
+
     onError: (error) => {
       console.error('Failed to fetch initial services:', error);
     },
@@ -240,11 +244,23 @@ export default function ServicesListView() {
 
 
 
-      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+      pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+      />
     </Container>
   );
 }
 
+
+ServicesListView.propTypes = {
+
+      listingData: PropTypes.object.isRequired,
+
+
+
+};
 
 
 

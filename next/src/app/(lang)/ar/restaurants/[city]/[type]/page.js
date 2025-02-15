@@ -1,6 +1,12 @@
 
 import MainLayout from 'src/layouts/main';
 
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import RestaurantsListViewType from 'src/sections/restaurants-list/restaurants-list-view-type';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -109,7 +115,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const RestaurantsPageType = ({ params }) => {
+export default async function RestaurantsPageType ({ params }) {
   const { city, type } = params;
   const cityLabel = getCityLabel(city);
 
@@ -152,37 +158,68 @@ const RestaurantsPageType = ({ params }) => {
   };
 
 
-  return (
-    <MainLayout>
-      <Script
-        type="application/ld+json"
-        id="restaurants-type-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `أفضل المطاعم ${type} في ${cityLabel} | RENTS.ma`,
-            url: `https://rents.ma/ar/restaurants/${city}/${type}`,
-            description: seoDescription,
-          }),
-        }}
-      />
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchrestaurant/${city}/${type}?page=1`;
+
+  const authToken = cookies().get('authToken')?.value;
+
+
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const listingData = response.data;
+
+
+
+      return (
+        <MainLayout>
+          <Script
+            type="application/ld+json"
+            id="restaurants-type-page-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                name: `أفضل المطاعم ${type} في ${cityLabel} | RENTS.ma`,
+                url: `https://rents.ma/ar/restaurants/${city}/${type}`,
+                description: seoDescription,
+              }),
+            }}
+          />
 
 
 
 
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+            <Script
+              type="application/ld+json"
+              id="breadcrumb-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(breadcrumbSchema),
+              }}
+            />
 
 
-      <RestaurantsListViewType params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
-    </MainLayout>
-  );
+          <RestaurantsListViewType listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+        </MainLayout>
+      );
+
+
+
+        } catch (error) {
+          console.error('Error fetching Listing data:', error);
+
+
+          return <RestaurantsListViewType params={params} listingData={null} />;
+  }
+
 };
 
 RestaurantsPageType.propTypes = {
@@ -192,4 +229,3 @@ RestaurantsPageType.propTypes = {
   }).isRequired,
 };
 
-export default RestaurantsPageType;

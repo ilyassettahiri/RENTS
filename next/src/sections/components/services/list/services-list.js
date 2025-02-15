@@ -9,19 +9,23 @@ import ListingsItemSkeleton from 'src/sections/components/listings/list/listings
 
 import ServiceItem from './services-item';
 
+const ITEMS_PER_PAGE = 32;
 
 // ----------------------------------------------------------------------
 
-export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle, columns = 4 }) {
-  const [page, setPage] = useState(1);
-  const itemsPerPage = 32;
+export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle,
 
-  const handleChangePage = (event, value) => {
-    setPage(value);
-  };
+  pagination,
+  onPageChange,
 
-  const paginatedJobs = jobs.slice((page - 1) * itemsPerPage, page * itemsPerPage);
-  const totalPages = Math.ceil(jobs.length / itemsPerPage);
+  columns = 4 }) {
+
+
+    const handlePageChange = (event, value) => {
+      onPageChange(value);
+    };
+
+
 
   return (
     <>
@@ -37,7 +41,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
           },
         }}
       >
-        {(loading ? [...Array(itemsPerPage)] : paginatedJobs).map((job, index) =>
+        {(loading ? [...Array(ITEMS_PER_PAGE)] : jobs).map((job, index) =>
           job ? (
 
           <ServiceItem key={job.id} job={job} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
@@ -49,18 +53,23 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
         )}
       </Box>
 
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChangePage}
-        color="primary"
-        sx={{
-          my: 10,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      />
+
+
+
+      {pagination && pagination.lastPage > 1 && (
+        <Pagination
+          count={pagination.lastPage}
+          page={pagination.currentPage}
+          onChange={handlePageChange}
+          color="primary"
+          sx={{
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+          }}
+        />
+      )}
+
     </>
   );
 }
@@ -72,4 +81,11 @@ ServiceList.propTypes = {
   onFavoriteToggle: PropTypes.func.isRequired,
   columns: PropTypes.number, // New prop for columns
 
+    pagination: PropTypes.shape({
+      currentPage: PropTypes.number,
+      lastPage: PropTypes.number,
+      perPage: PropTypes.number,
+      total: PropTypes.number,
+    }),
+    onPageChange: PropTypes.func.isRequired,
 };

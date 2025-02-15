@@ -119,7 +119,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function JobsListViewCity({ params, seoTitle , seoDescription }) {
+export default function JobsListViewCity({listingData, params, seoTitle , seoDescription }) {
 
 
 
@@ -134,6 +134,7 @@ export default function JobsListViewCity({ params, seoTitle , seoDescription }) 
   const { city } = params;
 
   const getsearchKeyword = searchParams.get('searchKeyword');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
@@ -141,8 +142,10 @@ export default function JobsListViewCity({ params, seoTitle , seoDescription }) 
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['jobs', city, getsearchKeyword],
-    queryFn: () => CrudService.getSearchJobCity(city, getsearchKeyword),
+    queryKey: ['jobs', city, getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchJobCity(city, getsearchKeyword, currentPage),
+    initialData: currentPage === 1 ? listingData : undefined,
+
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
     },
@@ -371,7 +374,11 @@ export default function JobsListViewCity({ params, seoTitle , seoDescription }) 
 
 
 
-      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+      pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+      />
       <Stack  sx={{ my: 5 }}/>
     </Container>
   );
@@ -379,6 +386,9 @@ export default function JobsListViewCity({ params, seoTitle , seoDescription }) 
 
 
 JobsListViewCity.propTypes = {
+
+        listingData: PropTypes.object.isRequired,
+
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
 

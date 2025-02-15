@@ -1,3 +1,9 @@
+
+import axios from 'axios';
+
+import { cookies } from 'next/headers';
+
+
 import JobsListViewCity from 'src/sections/jobs-list/jobs-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -105,7 +111,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const JobsPageCity = ({ params }) => {
+export default async function JobsPageCity  ({ params })  {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
@@ -147,43 +153,75 @@ const JobsPageCity = ({ params }) => {
   };
 
 
-  return (
-    <>
-      {/* بيانات منظمة خاصة بالوظائف */}
-      <Script
-        type="application/ld+json"
-        id="jobs-city-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `وظائف في ${cityLabel} - RENTS.ma`,
-            url: `https://rents.ma/ar/jobs/${city}`,
-            description: `اكتشف فرص العمل في ${cityLabel} عبر صناعات متنوعة. تواصل مع أفضل أصحاب العمل واكتشف خطوتك المهنية التالية.`,
 
-          }),
-        }}
-      />
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/searchjob/${city}?page=1`;
+
+  const authToken = cookies().get('authToken')?.value;
 
 
+  try {
+    // Fetch job data server-side
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
 
-
-
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
+    const listingData = response.data;
 
 
 
 
-      {/* عرض محتوى الوظائف في المدينة */}
-      <JobsListViewCity params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
-    </>
-  );
+        return (
+          <>
+            {/* بيانات منظمة خاصة بالوظائف */}
+            <Script
+              type="application/ld+json"
+              id="jobs-city-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: `وظائف في ${cityLabel} - RENTS.ma`,
+                  url: `https://rents.ma/ar/jobs/${city}`,
+                  description: `اكتشف فرص العمل في ${cityLabel} عبر صناعات متنوعة. تواصل مع أفضل أصحاب العمل واكتشف خطوتك المهنية التالية.`,
+
+                }),
+              }}
+            />
+
+
+
+
+
+              <Script
+                type="application/ld+json"
+                id="breadcrumb-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(breadcrumbSchema),
+                }}
+              />
+
+
+
+
+            {/* عرض محتوى الوظائف في المدينة */}
+            <JobsListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          </>
+        );
+
+
+
+          } catch (error) {
+            console.error('Error fetching Listing data:', error);
+
+
+            return <JobsListViewCity params={params} listingData={null} />;
+  }
+
 };
 
 JobsPageCity.propTypes = {
@@ -192,4 +230,3 @@ JobsPageCity.propTypes = {
   }).isRequired,
 };
 
-export default JobsPageCity;

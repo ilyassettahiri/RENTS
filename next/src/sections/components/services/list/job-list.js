@@ -10,16 +10,19 @@ import ServiceItemSkeleton from './services-item-skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function JobList({ jobs, loading, favorites, onFavoriteToggle, columns = 4 }) {
-  const [page, setPage] = useState(1);
-  const itemsPerPage = 32;
+export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
 
-  const handleChangePage = (event, value) => {
-    setPage(value);
+  pagination,
+  onPageChange,
+
+  columns = 4 }) {
+
+
+
+   const handlePageChange = (event, value) => {
+    onPageChange(value);
   };
 
-  const paginatedJobs = jobs.slice((page - 1) * itemsPerPage, page * itemsPerPage);
-  const totalPages = Math.ceil(jobs.length / itemsPerPage);
 
   return (
     <>
@@ -35,7 +38,7 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle, co
           },
         }}
       >
-        {(loading ? [...Array(itemsPerPage)] : paginatedJobs).map((job, index) =>
+        {(loading ? [...Array(ITEMS_PER_PAGE)] : jobs).map((job, index) =>
           job ? (
 
           <JobItem key={job.id} job={job} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
@@ -47,18 +50,24 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle, co
         )}
       </Box>
 
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChangePage}
-        color="primary"
-        sx={{
-          mt: 10,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      />
+
+
+      {pagination && pagination.lastPage > 1 && (
+        <Pagination
+          count={pagination.lastPage}
+          page={pagination.currentPage}
+          onChange={handlePageChange}
+          color="primary"
+          sx={{
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+          }}
+        />
+      )}
+
+
+
     </>
   );
 }
@@ -69,5 +78,14 @@ JobList.propTypes = {
   favorites: PropTypes.array.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
   columns: PropTypes.number, // New prop for columns
+
+
+    pagination: PropTypes.shape({
+      currentPage: PropTypes.number,
+      lastPage: PropTypes.number,
+      perPage: PropTypes.number,
+      total: PropTypes.number,
+    }),
+    onPageChange: PropTypes.func.isRequired,
 
 };

@@ -118,7 +118,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function ServicesListViewType({ params, seoTitle , seoDescription }) {
+export default function ServicesListViewType({listingData, params, seoTitle , seoDescription }) {
 
 
 
@@ -134,14 +134,17 @@ export default function ServicesListViewType({ params, seoTitle , seoDescription
   const {city, type } = params;
 
   const getsearchKeyword = searchParams.get('searchKeyword');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [favorites, setFavorites] = useState([]);
 
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services', city, type, getsearchKeyword],
-    queryFn: () => CrudService.getSearchServiceType(city, type, getsearchKeyword),
+    queryKey: ['services', city, type, getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchServiceType(city, type, getsearchKeyword, currentPage),
+    initialData: currentPage === 1 ? listingData : undefined,
+
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
     },
@@ -369,13 +372,20 @@ export default function ServicesListViewType({ params, seoTitle , seoDescription
 
 
 
-      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+      pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+      />
     </Container>
   );
 }
 
 
 ServicesListViewType.propTypes = {
+
+        listingData: PropTypes.object.isRequired,
+
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
