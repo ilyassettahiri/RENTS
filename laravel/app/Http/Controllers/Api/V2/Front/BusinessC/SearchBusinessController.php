@@ -25,6 +25,7 @@ use App\Models\Review;
 use App\Models\Listing;
 
 use App\Models\Favorite;
+use App\Models\User;
 
 
 
@@ -188,26 +189,25 @@ class SearchBusinessController extends JsonApiController
 
 
 
+        $searchKeyword = $request->query('searchKeyword');
+
+        $page = $request->query('page', 1);
+
+
+
+        $perPage = 32;
+
         $authuser = Auth::user();
 
 
-
+        $favoriteIds = [];
 
         if ($authuser) {
-
-
             $favorites = Favoritestore::where('user_id', $authuser->id)->get();
-
-
-
-
-
-            $favoriteIds = array_filter($favorites->pluck('service_id')->toArray());
+            $favoriteIds = $favorites->pluck('onlinestore_id')->toArray();
 
 
         }
-
-
 
 
 
@@ -230,19 +230,22 @@ class SearchBusinessController extends JsonApiController
 
             $query->orderBy('created_at', 'desc');
 
-            $businesslist = $query->get();
+            $businesslist = $query->paginate($perPage, ['*'], 'page', $page);
+
+
 
 
 
 
             $businessData = $businesslist->map(function ($business) {
-
                 $user = User::where('id', $business->user_id)->first();
+
 
                 $storereviews = $business->review()->orderBy('created_at')->get();
 
                 $totalReviews = $storereviews->count();
                 $averageRating = $totalReviews > 0 ? $storereviews->avg('rating') : 0;
+
 
                 return [
                     'type' => 'business',
@@ -252,6 +255,9 @@ class SearchBusinessController extends JsonApiController
                         'description' => $business->description,
                         'city' => $business->city,
                         'id' => $business->id,
+                        'phone' => $business->phone,
+                        'category' => $business->type,
+
 
                         'totalReviews' => $totalReviews,
                         'averageRating' => round($averageRating, 1),
@@ -265,9 +271,9 @@ class SearchBusinessController extends JsonApiController
 
                         'seller' => [
                             'name' => $user->name,
-                            'profile_image' => $user->profile_image,
                             'id' => $user->id,
 
+                            'profile_image' => $user->profile_image,
                             'created_at' => $user->created_at->toIso8601String(),
 
                         ],
@@ -279,9 +285,17 @@ class SearchBusinessController extends JsonApiController
 
 
 
+
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $businessData,
+
+                'pagination' => [
+                    'total' => $businesslist->total(),
+                    'perPage' => $businesslist->perPage(),
+                    'currentPage' => $businesslist->currentPage(),
+                    'lastPage' => $businesslist->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated
@@ -313,12 +327,14 @@ class SearchBusinessController extends JsonApiController
 
             $query->orderBy('created_at', 'desc');
 
-            $businesslist = $query->get();
+            $businesslist = $query->paginate($perPage, ['*'], 'page', $page);
+
+
 
 
             $businessData = $businesslist->map(function ($business) {
-
                 $user = User::where('id', $business->user_id)->first();
+
 
                 $storereviews = $business->review()->orderBy('created_at')->get();
 
@@ -334,25 +350,29 @@ class SearchBusinessController extends JsonApiController
                         'description' => $business->description,
                         'city' => $business->city,
                         'id' => $business->id,
+                        'phone' => $business->phone,
+                        'category' => $business->type,
+
 
                         'totalReviews' => $totalReviews,
                         'averageRating' => round($averageRating, 1),
 
+
+                        'url' => $business->url,
+                        'created_at' => $business->created_at,
                         'picture' => $business->picture,
 
                         'profile' => $business->profile_picture,
 
-                        'url' => $business->url,
-                        'created_at' => $business->created_at,
-
                         'seller' => [
                             'name' => $user->name,
-                            'profile_image' => $user->profile_image,
                             'id' => $user->id,
 
+                            'profile_image' => $user->profile_image,
                             'created_at' => $user->created_at->toIso8601String(),
 
                         ],
+
 
                     ],
                 ];
@@ -361,9 +381,17 @@ class SearchBusinessController extends JsonApiController
 
 
 
+
             // Ensure JSON:API compliance
             $responseData = [
                 'data' => $businessData,
+
+                'pagination' => [
+                    'total' => $businesslist->total(),
+                    'perPage' => $businesslist->perPage(),
+                    'currentPage' => $businesslist->currentPage(),
+                    'lastPage' => $businesslist->lastPage(),
+                ],
             ];
 
             // Conditionally add 'favorites' key if user is authenticated

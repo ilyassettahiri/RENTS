@@ -346,13 +346,24 @@ class CrudService {
 
 
         // Search Business
-    getSearchBusinessListings = async (search) => {
-      const searchbusinesslistingsEndpoint = "business/search";
-      const queryString = new URLSearchParams(search).toString();
-      const url = `${searchbusinesslistingsEndpoint}?${queryString}`;
+        getSearchBusinessListings = async (searchParams = {}, currentPage) => {
+          const searchBusinessListingsEndpoint = "business/search";
 
-      return HttpService.get(url);
-    };
+          // Build query parameters
+          const params = new URLSearchParams();
+          params.set('page', currentPage);
+
+          // Add each key from the searchParams object if it exists
+          Object.entries(searchParams).forEach(([key, value]) => {
+            if (value) {
+              params.set(key, value);
+            }
+          });
+
+          const url = `${searchBusinessListingsEndpoint}?${params.toString()}`;
+          return HttpService.get(url);
+        };
+
 
 
 

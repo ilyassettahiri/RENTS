@@ -11,24 +11,28 @@ import BusinessItem from './business-item';
 import BusinessItemSkeleton from './business-item-skeleton';
 
 // ----------------------------------------------------------------------
+const ITEMS_PER_PAGE = 32;
 
-export default function BusinessList({ businesses, loading, favorites, onFavoriteToggle }) {
-  const [page, setPage] = useState(1);
-  const itemsPerPage = 32;
+export default function BusinessList({ businesses, loading, favorites, onFavoriteToggle,
 
-  const handleChangePage = (event, value) => {
-    setPage(value);
+  pagination,
+  onPageChange,
+
+}) {
+
+
+  const handlePageChange = (event, value) => {
+    onPageChange(value);
   };
 
-  const paginatedBusinesses = businesses.slice((page - 1) * itemsPerPage, page * itemsPerPage);
-  const totalPages = Math.ceil(businesses.length / itemsPerPage);
+
 
   return (
     <>
 
 
       <Stack spacing={4}>
-        {(loading ? [...Array(itemsPerPage)] : paginatedBusinesses).map((business, index) =>
+        {(loading ? [...Array(ITEMS_PER_PAGE)] : businesses).map((business, index) =>
           business ? (
             <BusinessItem key={business.id} business={business} favorites={favorites} onFavoriteToggle={onFavoriteToggle} />
           ) : (
@@ -37,18 +41,26 @@ export default function BusinessList({ businesses, loading, favorites, onFavorit
         )}
       </Stack>
 
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChangePage}
-        color="primary"
-        sx={{
-          my: 10,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      />
+
+
+
+      {pagination && pagination.lastPage > 1 && (
+        <Pagination
+          count={pagination.lastPage}
+          page={pagination.currentPage}
+          onChange={handlePageChange}
+          color="primary"
+          sx={{
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+            my: 10
+
+          }}
+        />
+      )}
+      <Stack sx={{my: 10,}}/>
+
 
 
     </>
@@ -60,4 +72,15 @@ BusinessList.propTypes = {
   loading: PropTypes.bool,
   favorites: PropTypes.array.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
+
+
+    pagination: PropTypes.shape({
+      currentPage: PropTypes.number,
+      lastPage: PropTypes.number,
+      perPage: PropTypes.number,
+      total: PropTypes.number,
+    }),
+    onPageChange: PropTypes.func.isRequired,
+
+
 };

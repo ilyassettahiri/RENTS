@@ -4,15 +4,14 @@ import { useState, useEffect, useCallback, useMemo  } from "react";
 import CrudService from "src/services/cruds-service";
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
+import { useRouter, useSearchParams} from 'src/routes/hooks';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useDebounce } from 'src/hooks/use-debounce';
-import { useTranslate } from 'src/locales/use-locales';
-import { paths as getPaths } from 'src/routes/paths';
+
 
 import { useQuery } from '@tanstack/react-query';
 
@@ -133,17 +132,14 @@ export default function BusinessListView() {
 
 
 
-  const { currentLang } = useTranslate();
+  const [currentPage, setCurrentPage] = useState(1);
 
 
-  const paths = getPaths(currentLang.value);
 
 
   const [favorites, setFavorites] = useState([]);
 
-  const [searchQuery, setSearchQuery] = useState('');
 
-  const debouncedQuery = useDebounce(searchQuery);
 
   const [searchParamsState, setSearchParamsState] = useState({});
 
@@ -151,11 +147,13 @@ export default function BusinessListView() {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['business'],
-    queryFn: () => CrudService.getBusiness(),
+    queryKey: ['business' ,searchParamsState, currentPage],
+    queryFn: () => CrudService.getSearchBusinessListings(searchParamsState, currentPage),
     onError: (error) => {
       console.error('Failed to fetch initial business:', error);
     },
+    keepPreviousData: true,
+
   });
 
 
@@ -242,11 +240,7 @@ export default function BusinessListView() {
     setSortBy(newValue);
   }, []);
 
-  const handleSearch = useCallback((params) => {
-    console.log('Search Parameters:', params); // Log the search parameters
 
-    setSearchParamsState(params);
-  }, []);
 
   const productsEmpty = !business.length;
 
@@ -261,7 +255,11 @@ export default function BusinessListView() {
 
 
 
+  const handleSearch = useCallback((newSearchs) => {
+    setSearchParamsState(newSearchs);
 
+    setCurrentPage(1);
+  }, []);
 
 
 
@@ -393,7 +391,13 @@ export default function BusinessListView() {
             {!isLoading  && (notFound || productsEmpty) && renderNotFound}
 
 
-          <BusinessList businesses={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+          <BusinessList businesses={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+
+          pagination={initialData?.pagination}
+          onPageChange={setCurrentPage}
+
+          />
         </Box>
       </Stack>
     </Container>
