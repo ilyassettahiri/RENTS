@@ -256,7 +256,6 @@ export default function ServicesListView(listingData,) {
 
 ServicesListView.propTypes = {
 
-      listingData: PropTypes.object.isRequired,
 
 
 

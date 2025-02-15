@@ -171,7 +171,7 @@ export default async function RestaurantsPage() {
           console.error('Error fetching Listing data:', error);
 
 
-          return <RestaurantsView params={params} listingData={null} />;
+          return <RestaurantsView  listingData={null} />;
     }
 
 

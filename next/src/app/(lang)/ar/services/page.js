@@ -165,7 +165,7 @@ export default async function ServicesPage() {
           console.error('Error fetching Listing data:', error);
 
 
-          return <ServicesView params={params} listingData={null} />;
+          return <ServicesView  listingData={null} />;
   }
 
 }

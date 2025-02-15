@@ -258,7 +258,6 @@ export default function RestaurantsListView(listingData,) {
 
 RestaurantsListView.propTypes = {
 
-  listingData: PropTypes.object.isRequired,
 
 
 

@@ -273,7 +273,6 @@ export default function JobsListView(listingData,) {
 
 JobsListView.propTypes = {
 
-  listingData: PropTypes.object.isRequired,
 
 
 

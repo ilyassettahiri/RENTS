@@ -10,6 +10,8 @@ import ServiceItemSkeleton from './services-item-skeleton';
 
 // ----------------------------------------------------------------------
 
+const ITEMS_PER_PAGE = 32;
+
 export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
 
   pagination,

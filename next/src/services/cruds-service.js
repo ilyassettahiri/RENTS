@@ -307,7 +307,7 @@ class CrudService {
       }
 
 
-      const url = `${searchservicelistingsEndpoint}?${queryString}`;
+      const url = `${searchservicelistingsEndpoint}?${searchKeyword}`;
 
       return HttpService.get(url);
     };
@@ -322,7 +322,7 @@ class CrudService {
         queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
       }
 
-      const url = `${searchservicelistingsEndpoint}?${queryString}`;
+      const url = `${searchservicelistingsEndpoint}?${searchKeyword}`;
 
       return HttpService.get(url);
     };
@@ -338,7 +338,7 @@ class CrudService {
         queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
       }
 
-      const url = `${searchservicelistingsEndpoint}?${queryString}`;
+      const url = `${searchservicelistingsEndpoint}?${searchKeyword}`;
 
       return HttpService.get(url);
     };

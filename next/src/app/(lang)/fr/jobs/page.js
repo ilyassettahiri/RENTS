@@ -168,7 +168,7 @@ export default async function JobsPage() {
             console.error('Error fetching Listing data:', error);
 
 
-            return <JobsView params={params} listingData={null} />;
+            return <JobsView  listingData={null} />;
   }
 
 }
