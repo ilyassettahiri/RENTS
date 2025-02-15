@@ -375,10 +375,10 @@ export default function JobsListViewType({listingData, params, seoTitle , seoDes
 
       <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-      pagination={initialData?.pagination}
+          pagination={initialData?.pagination}
           onPageChange={setCurrentPage}
       />
-      <Stack  sx={{ my: 5 }}/>
+
     </Container>
   );
 }

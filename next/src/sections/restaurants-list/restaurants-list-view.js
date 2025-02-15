@@ -10,7 +10,7 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
 
-import { useRouter} from 'src/routes/hooks';
+import { useRouter, useSearchParams} from 'src/routes/hooks';
 
 import CrudService from 'src/services/cruds-service';
 
@@ -86,14 +86,17 @@ const keywordCategoryMap = {
 };
 
 
-export default function RestaurantsListView(listingData,) {
+export default function RestaurantsListView({ listingData }) {
 
 
 
 
   const router = useRouter();
 
+  const searchParams = useSearchParams();
 
+
+  const getsearchKeyword = searchParams.get('searchKeyword');
 
 
     const { currentLang } = useTranslate();
@@ -107,8 +110,8 @@ export default function RestaurantsListView(listingData,) {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['restaurants', currentPage],
-    queryFn: () => CrudService.getRestaurant(currentPage),
+    queryKey: ['restaurants' ,getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchRestaurantListings(getsearchKeyword, currentPage),
     initialData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {
@@ -258,6 +261,7 @@ export default function RestaurantsListView(listingData,) {
 
 RestaurantsListView.propTypes = {
 
+  listingData: PropTypes.object.isRequired,
 
 
 

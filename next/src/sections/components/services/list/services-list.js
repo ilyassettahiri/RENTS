@@ -56,6 +56,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
 
 
 
+
       {pagination && pagination.lastPage > 1 && (
         <Pagination
           count={pagination.lastPage}
@@ -66,9 +67,14 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
             },
+
+            my: 10
           }}
         />
       )}
+
+      <Box sx={{my: 10,}}/>
+
 
     </>
   );

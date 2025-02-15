@@ -10,7 +10,7 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
 
-import { useRouter,} from 'src/routes/hooks';
+import { useRouter, useSearchParams} from 'src/routes/hooks';
 
 import CrudService from 'src/services/cruds-service';
 
@@ -85,15 +85,17 @@ const keywordCategoryMap = {
 };
 
 
-export default function ServicesListView(listingData,) {
+export default function ServicesListView({ listingData }) {
 
 
 
 
   const router = useRouter();
 
+  const searchParams = useSearchParams();
 
 
+  const getsearchKeyword = searchParams.get('searchKeyword');
 
     const { currentLang } = useTranslate();
 
@@ -106,9 +108,11 @@ export default function ServicesListView(listingData,) {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services', currentPage],
-    queryFn: () => CrudService.getSerice(currentPage),
+    queryKey: ['services',getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchServiceListings(getsearchKeyword, currentPage),
     initialData: currentPage === 1 ? listingData : undefined,
+
+
 
     onError: (error) => {
       console.error('Failed to fetch initial services:', error);
@@ -246,7 +250,7 @@ export default function ServicesListView(listingData,) {
 
       <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-      pagination={initialData?.pagination}
+          pagination={initialData?.pagination}
           onPageChange={setCurrentPage}
       />
     </Container>
@@ -256,6 +260,7 @@ export default function ServicesListView(listingData,) {
 
 ServicesListView.propTypes = {
 
+      listingData: PropTypes.object.isRequired,
 
 
 

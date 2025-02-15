@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
 
-import { useRouter, } from 'src/routes/hooks';
+import { useRouter, useSearchParams} from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
@@ -90,12 +90,17 @@ const keywordCategoryMap = {
 
 
 
-export default function JobsListView(listingData,) {
+export default function JobsListView({ listingData }) {
 
 
 
 
   const router = useRouter();
+
+  const searchParams = useSearchParams();
+
+
+  const getsearchKeyword = searchParams.get('searchKeyword');
 
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -110,8 +115,8 @@ export default function JobsListView(listingData,) {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['jobs', currentPage],
-    queryFn: () => CrudService.getJobs(currentPage),
+    queryKey: ['jobs' ,getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchJobListings(getsearchKeyword, currentPage),
     initialData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {
@@ -259,11 +264,11 @@ export default function JobsListView(listingData,) {
 
       <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-      pagination={initialData?.pagination}
+          pagination={initialData?.pagination}
           onPageChange={setCurrentPage}
       />
 
-      <Stack  sx={{ my: 5 }}/>
+
 
     </Container>
   );
@@ -273,6 +278,7 @@ export default function JobsListView(listingData,) {
 
 JobsListView.propTypes = {
 
+  listingData: PropTypes.object.isRequired,
 
 
 

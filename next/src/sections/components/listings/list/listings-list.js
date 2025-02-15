@@ -51,7 +51,6 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
         )}
       </Box>
 
-      <Box sx={{my: 10,}}/>
 
       {pagination && pagination.lastPage > 1 && (
         <Pagination
@@ -63,9 +62,12 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
             },
+            my: 10
+
           }}
         />
       )}
+      <Box sx={{my: 10,}}/>
 
 
     </>

@@ -64,10 +64,14 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
             },
+
+            my: 10
+
           }}
         />
       )}
 
+      <Box sx={{my: 10,}}/>
 
 
     </>
