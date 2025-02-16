@@ -70,6 +70,46 @@ const translateCategoryToAr = (category) => categoryTranslationsAr[category] || 
 
 
 
+function generateItemListStructuredData(listingData, city) {
+  // Assuming you have a base URL for images (update if needed)
+  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+
+  const itemList = listingData.data.map((listing, index) => {
+    const {
+      title,
+      category,
+      url,
+      picture,
+      price,
+      currency,
+    } = listing.attributes;
+
+    return {
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Product",
+        "name": title,
+        "image": picture ? imageBaseUrl + picture : null,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": currency || "MAD",
+          "price": price,
+          "availability": "https://schema.org/InStock",
+          "url": `https://rents.ma/fr/${city}/${category}/${url}`
+        },
+        "url": `https://rents.ma/fr/${city}/${category}/${url}`
+      }
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": itemList
+  };
+}
+
 
 
 export async function generateMetadata({ params }) {
@@ -185,6 +225,7 @@ export default async function HomeCategoryPage  ({ params })  {
 
     const listingData = response.data;
 
+    const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
 
 
@@ -218,6 +259,14 @@ export default async function HomeCategoryPage  ({ params })  {
             }}
           />
 
+
+          <Script
+            type="application/ld+json"
+            id="itemlist-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(itemListStructuredData),
+            }}
+          />
 
 
 
