@@ -12,6 +12,50 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+
+
+
+function generateItemListStructuredData(listingData, city) {
+  // Assuming you have a base URL for images (update if needed)
+  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+
+  const itemList = listingData.data.map((listing, index) => {
+    const {
+      title,
+      category,
+      url,
+      picture,
+      price,
+    } = listing.attributes;
+
+    return {
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Product",
+        "name": title,
+        "image": picture ? imageBaseUrl + picture : null,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MAD",
+          "price": price,
+          "availability": "https://schema.org/InStock",
+          "url": `https://rents.ma/en/services/${city}/${url}`
+        },
+        "url": `https://rents.ma/en/services/${city}/${url}`
+      }
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": itemList
+  };
+}
+
+
+
 export async function generateMetadata({ params }) {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
@@ -116,6 +160,7 @@ export default async function ServicesPageCity ({ params }) {
 
     const listingData = response.data;
 
+    const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
 
       return (
@@ -168,7 +213,13 @@ export default async function ServicesPageCity ({ params }) {
               }}
             />
 
-
+            <Script
+              type="application/ld+json"
+              id="itemlist-structured-data"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(itemListStructuredData),
+              }}
+            />
 
 
           {/* Render Services-Specific Content */}

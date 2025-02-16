@@ -11,6 +11,89 @@ import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<\/?[^>]+(>|$)/g, '');
+}
+
+function generateJobItemListStructuredData(listingData, city) {
+
+  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+
+  const itemList = listingData.data.map((job, index) => {
+    const {
+      title,
+      description,
+      created_at,
+      url,
+      specifications,
+      price,
+      currency,
+      address,
+      city,
+      zip,
+      picture,
+      country,
+      seller
+    } = job.attributes;
+
+    // Use the job's enddate as validThrough or default to 30 days from now
+    const validThrough = job.attributes.enddate || new Date(new Date().setDate(new Date().getDate() + 30)).toISOString();
+
+    // Calculate baseSalary if salary info is provided; fallback to price if available.
+    const salaryValue = specifications?.salary || price;
+    const baseSalary = salaryValue ? {
+      "@type": "MonetaryAmount",
+      "currency": currency || "MAD",
+      "value": {
+        "@type": "QuantitativeValue",
+        "value": salaryValue,
+        "unitText": "MONTH"
+      }
+    } : undefined;
+
+    return {
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "JobPosting",
+        "title": title,
+        "description": stripHtmlTags(description),
+        "employmentType": specifications?.employment_type || "Full-time",
+        "datePosted": created_at,
+        "validThrough": validThrough,
+        "hiringOrganization": {
+          "@type": "Organization",
+          "name": seller?.name || "Unknown Company",
+          "sameAs": "https://rents.ma"
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": address || "",
+            "addressLocality": city,
+            "postalCode": zip || "",
+            "addressCountry": country || "Morocco"
+          }
+        },
+        ...(baseSalary ? { "baseSalary": baseSalary } : {}),
+        "url": `https://rents.ma/en/jobs/${city}/${url}`,
+        "image": picture ? imageBaseUrl + picture : null,
+
+      }
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": itemList
+  };
+}
+
+
+
 export async function generateMetadata({ params }) {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
@@ -110,6 +193,7 @@ export default async function JobsPageCity  ({ params })  {
 
     const listingData = response.data;
 
+    const jobItemListStructuredData = generateJobItemListStructuredData(listingData, city);
 
 
         return (
@@ -141,7 +225,14 @@ export default async function JobsPageCity  ({ params })  {
                 }}
               />
 
-
+              {/* Job Carousel Structured Data */}
+              <Script
+                type="application/ld+json"
+                id="jobs-itemlist-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(jobItemListStructuredData),
+                }}
+              />
 
 
             {/* Render City-Specific Jobs Content */}

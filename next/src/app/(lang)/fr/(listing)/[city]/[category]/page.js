@@ -93,7 +93,7 @@ function generateItemListStructuredData(listingData, city) {
         "image": picture ? imageBaseUrl + picture : null,
         "offers": {
           "@type": "Offer",
-          "priceCurrency": currency || "MAD",
+          "priceCurrency": "MAD",
           "price": price,
           "availability": "https://schema.org/InStock",
           "url": `https://rents.ma/fr/${city}/${category}/${url}`

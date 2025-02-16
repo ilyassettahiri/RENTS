@@ -201,6 +201,7 @@ export default async function JobPage({ params }) {
     جزئي، أو عمل حر، يربطك RENTS.ma بشركات موثوقة في ${cityLabel}.
     تواصل مع صاحب العمل مباشرة أو استخدم ميزة الدردشة الآمنة لمزيد من التفاصيل والتقديم بسهولة.`;
 
+    const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
 
     const breadcrumbSchema = {
@@ -272,7 +273,14 @@ export default async function JobPage({ params }) {
                   "addressCountry": attributes.country || "Morocco"
                 }
               },
-              ...(baseSalary ? { "baseSalary": baseSalary } : {})
+              ...(baseSalary ? { "baseSalary": baseSalary } : {}),
+
+              "url": `https://rents.ma/ar/jobs/${city}/${url}`,
+              "image": attributes.picture ? imageBaseUrl + attributes.picture  : null,
+
+
+
+
             })
           }}
         />

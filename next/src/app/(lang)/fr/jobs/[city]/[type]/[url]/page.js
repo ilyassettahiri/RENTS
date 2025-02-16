@@ -144,6 +144,7 @@ export default async function JobPage({ params }) {
     vérifiées à ${displayCity}. Contactez l'employeur directement ou utilisez la fonctionnalité de chat sécurisé
     pour plus d'informations et postulez facilement.`;
 
+    const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
 
     const breadcrumbSchema = {
@@ -215,7 +216,10 @@ export default async function JobPage({ params }) {
                   "addressCountry": attributes.country || "Morocco"
                 }
               },
-              ...(baseSalary ? { "baseSalary": baseSalary } : {})
+              ...(baseSalary ? { "baseSalary": baseSalary } : {}),
+
+              "url": `https://rents.ma/fr/jobs/${city}/${url}`,
+              "image": attributes.picture ? imageBaseUrl + attributes.picture  : null,
             })
           }}
         />
