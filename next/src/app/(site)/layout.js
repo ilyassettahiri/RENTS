@@ -53,6 +53,18 @@ export const metadata = {
     },
   },
 
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+
 };
 
 export const viewport = {
@@ -82,7 +94,10 @@ export default function RootLayout({ children }) {
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",
       "https://instagram.com/rents.ma1",
-      "https://twitter.com/rents_ma",
+      "https://x.com/rents0ma",
+      "https://pinterest.com/rents025",
+      "https://www.youtube.com/@RENTS-ma",
+      "https://www.linkedin.com/company/105228094",
     ],
   };
 

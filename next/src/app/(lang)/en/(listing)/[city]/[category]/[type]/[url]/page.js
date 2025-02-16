@@ -114,6 +114,7 @@ export default async function ListingPage({ params }) {
     const listingTitle = attributes.title || '';
     const price = attributes.price || '';
     const description = attributes.description || '';
+
     const picture = attributes.picture || '/favicon/android-chrome-512x512.png';
     // Use the listing's end date (if available) as the price validity date
     const priceValidUntil = attributes.enddate || '2025-12-31';
@@ -249,6 +250,34 @@ export default async function ListingPage({ params }) {
             __html: JSON.stringify(breadcrumbSchema),
           }}
         />
+
+
+          {/* LocalBusiness Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="local-business-schema"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": attributes.seller?.name || "RENTS.ma",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": attributes.address || "No Address Provided",
+                  "addressLocality": attributes.city || city,
+                  // If you have a region property, replace the value below accordingly.
+                  "addressRegion": attributes.city || "",
+                  "postalCode": attributes.zip || "No Postal Code",
+                  "addressCountry": attributes.country || "MA"
+                },
+                "url": `https://rents.ma/en/${city}/${category}/${type}/${url}`,
+                "telephone": attributes.phone ? `+212${attributes.phone}` : ""
+              })
+            }}
+          />
+
+
+
 
         {/* Render Listing Content */}
         <ListingView params={params} listingData={listingData}  seoDescription={seoDescription}/>

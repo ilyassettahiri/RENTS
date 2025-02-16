@@ -316,6 +316,35 @@ export default async function ListingPage({ params }) {
         />
 
 
+
+          {/* LocalBusiness Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="local-business-schema"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": attributes.seller?.name || "RENTS.ma",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": attributes.address || "No Address Provided",
+                  "addressLocality": attributes.city || city,
+                  // If you have a region property, replace the value below accordingly.
+                  "addressRegion": attributes.city || "",
+                  "postalCode": attributes.zip || "No Postal Code",
+                  "addressCountry": attributes.country || "MA"
+                },
+                "url": `https://rents.ma/en/${city}/${category}/${type}/${url}`,
+                "telephone": attributes.phone ? `+212${attributes.phone}` : ""
+              })
+            }}
+          />
+
+
+
+
+
         {/* Render Listing Content */}
         <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
       </MainLayout>

@@ -241,6 +241,9 @@ export default async function HomeCityPage({ params }) {
             />
 
 
+
+
+
           {/* Render City-Specific Content */}
           <HomeViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
       </MainLayout>

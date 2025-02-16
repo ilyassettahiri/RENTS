@@ -266,6 +266,34 @@ export default async function ServicePage({ params }) {
 
 
 
+          {/* LocalBusiness Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="local-business-schema"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": serviceData?.data?.attributes?.seller?.name || "RENTS.ma",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": serviceData?.data?.attributes?.address || "No Address Provided",
+                  "addressLocality": serviceData?.data?.attributes?.city || city,
+                  // If you have a region property, replace the value below accordingly.
+                  "addressRegion": serviceData?.data?.attributes?.city || "",
+                  "postalCode": serviceData?.data?.attributes?.zip || "No Postal Code",
+                  "addressCountry": serviceData?.data?.attributes?.country || "MA"
+                },
+                "url": `https://rents.ma/ar/services/${city}/${type}/${url}`,
+                "telephone": serviceData?.data?.attributes?.phone ? `+212${serviceData?.data?.attributes?.phone}` : ""
+              })
+            }}
+          />
+
+
+
+
+
         <ServicePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
       </MainLayout>
     );

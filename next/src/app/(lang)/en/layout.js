@@ -52,6 +52,18 @@ export const metadata = {
     },
   },
 
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+
 };
 
 export const viewport = {
@@ -81,7 +93,10 @@ export default function RootLayout({ children }) {
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",
       "https://instagram.com/rents.ma1",
-      "https://twitter.com/rents_ma",
+      "https://x.com/rents0ma",
+      "https://pinterest.com/rents025",
+      "https://www.youtube.com/@RENTS-ma",
+      "https://www.linkedin.com/company/105228094",
     ],
   };
 
@@ -99,7 +114,22 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
-
+          <Script
+            type="application/ld+json"
+            id="website-schema"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "url": "https://rents.ma/en",
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": "https://rents.ma/en/all-cities?searchKeyword={search_term_string}",
+                  "query-input": "required name=search_term_string"
+                }
+              })
+            }}
+          />
 
 
 

@@ -59,7 +59,7 @@ export default function BusinessList({ businesses, loading, favorites, onFavorit
           }}
         />
       )}
-      <Stack sx={{my: 10,}}/>
+      <Stack sx={{my: 5,}}/>
 
 
 

@@ -69,7 +69,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
             {children}
           </Box>
 
-          <Box sx={{my: 3}}/>
+          <Box sx={{my: 1}}/>
 
           <Footer />
         </Box>
