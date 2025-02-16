@@ -1132,6 +1132,8 @@ class SearchController extends JsonApiController
                             'title' => $listing->title,
                             'price' => $listing->price,
                             'currency' => $listing->currency,
+                            'description' => $listing->description,
+
                             'per' => $listing->typea,
                             'city' => $listing->city,
                             'id' => $listing->id,
@@ -1461,6 +1463,7 @@ class SearchController extends JsonApiController
                         'title' => $listing->title,
                         'price' => $listing->price,
                         'currency' => $listing->currency,
+                        'description' => $listing->description,
                         'per' => $listing->typea,
                         'city' => $listing->city,
                         'id' => $listing->id,

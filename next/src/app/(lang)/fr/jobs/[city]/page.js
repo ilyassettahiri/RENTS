@@ -31,7 +31,6 @@ function generateJobItemListStructuredData(listingData, city) {
       currency,
       address,
       picture,
-      city,
       zip,
       country,
       seller

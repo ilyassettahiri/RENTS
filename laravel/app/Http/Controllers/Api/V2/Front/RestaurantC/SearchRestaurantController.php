@@ -265,6 +265,8 @@ class SearchRestaurantController extends JsonApiController
                         'title' => $service->title,
                         'price' => $service->price,
                         'currency' => $service->currency,
+                        'description' => $service->description,
+
                         'per' => $service->typea,
                         'city' => $service->city,
                         'id' => $service->id,
@@ -369,6 +371,8 @@ class SearchRestaurantController extends JsonApiController
                         'title' => $service->title,
                         'price' => $service->price,
                         'currency' => $service->currency,
+                        'description' => $service->description,
+
                         'per' => $service->typea,
                         'city' => $service->city,
                         'id' => $service->id,
@@ -534,6 +538,8 @@ class SearchRestaurantController extends JsonApiController
                         'title' => $service->title,
                         'price' => $service->price,
                         'currency' => $service->currency,
+                        'description' => $service->description,
+
                         'per' => $service->typea,
                         'city' => $service->city,
                         'id' => $service->id,
@@ -702,6 +708,8 @@ class SearchRestaurantController extends JsonApiController
                         'title' => $service->title,
                         'price' => $service->price,
                         'currency' => $service->currency,
+                        'description' => $service->description,
+
                         'per' => $service->typea,
                         'city' => $service->city,
                         'id' => $service->id,

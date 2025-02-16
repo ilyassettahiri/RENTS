@@ -142,6 +142,7 @@ function generateItemListStructuredData(listingData, city) {
       url,
       picture,
       price,
+      description,
       currency,
     } = listing.attributes;
 
@@ -151,6 +152,7 @@ function generateItemListStructuredData(listingData, city) {
       "item": {
         "@type": "Product",
         "name": title,
+        "description": description,
         "image": picture ? imageBaseUrl + picture : null,
         "offers": {
           "@type": "Offer",
