@@ -76,17 +76,18 @@ export default function Nav({ open, onClose, userDetails }) {
         <Stack spacing={2} direction="row" alignItems="center">
           
 
-          <SoftBox width="3.2rem" >
+         
 
             <Image
-                src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
+                src={`${process.env.REACT_APP_IMAGE_BASE_URL}/${userDetails.image}`}
+
               
                 ratio="1/1"
-                width="100%"
-                sx={{ borderRadius: '25px' }}
+
+                sx={{ width: 64, height: 64,  borderRadius: '50px' }}
                 
             />
-          </SoftBox>
+        
 
 
           <Stack direction="row" alignItems="center" sx={{ typography: 'caption', cursor: 'pointer', '&:hover': { opacity: 0.72 } }}>

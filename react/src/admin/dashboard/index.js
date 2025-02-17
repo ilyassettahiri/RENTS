@@ -34,10 +34,8 @@ import Globe from "examples/Globe";
 import typography from "assets/theme/base/typography";
 import breakpoints from "assets/theme/base/breakpoints";
 
-// Data
-import salesTableData from "admin/dashboard/data/salesTableData";
+
 import reportsBarChartData from "admin/dashboard/data/reportsBarChartData";
-import gradientLineChartData from "admin/dashboard/data/gradientLineChartData";
 
 function Dashboard() {
   const { t } = useTranslation();

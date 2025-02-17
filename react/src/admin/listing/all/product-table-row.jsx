@@ -72,12 +72,12 @@ export function RenderCellStock({ params }) {
 
 export function RenderCellProduct({ params, onViewRow }) {
 
-  const imageUrl = `${process.env.REACT_APP_IMAGE_LISTING_SMALL}${params.row.picture}`;
+  
 
   return (
     <Stack direction="row" alignItems="center" sx={{ py: 2, width: 1 }}>
       <Image
-        src={imageUrl}
+        src={`${process.env.REACT_APP_IMAGE_LISTING_SMALL}${params.row.picture}`}
         alt={params.row.title}
         ratio="1/1"
         sx={{ width: 64, height: 64, mr: 2, borderRadius: '10px' }}

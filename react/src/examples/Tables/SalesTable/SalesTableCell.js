@@ -24,16 +24,17 @@ function SalesTableCell({ title, content, image, noBorder, ...rest }) {
 
         <SoftBox display="flex" alignItems="center">
       
-          <SoftBox mx={2} width="2.5rem" >
+          
             <Image
+              
+
               src={`${process.env.REACT_APP_IMAGE_LISTING_SMALL}${image}`}
-             
+              
               ratio="1/1"
-              width="100%"
-              sx={{ borderRadius: '6px' }}
+              sx={{ width: 50, height: 50,  mr: 2, borderRadius: '10px' }}
               
             />
-          </SoftBox>
+         
           <SoftTypography variant="button" fontWeight="medium" 
               sx={{
                 whiteSpace: 'nowrap',      // Keep text on one line

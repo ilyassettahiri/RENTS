@@ -366,17 +366,17 @@ function DashboardNavbar({  userDetails }) {
                     >
 
 
-                      <SoftBox  width="2.5rem" >
+                      
 
                         <Image
-                            src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
+                            src={`${process.env.REACT_APP_IMAGE_BASE_URL}/${userDetails.image}`}
+
                           
                             ratio="1/1"
-                            width="100%"
-                            sx={{ borderRadius: '25px' }}
+
+                            sx={{ width: 40, height: 40,  borderRadius: '50px' }}
                             
                         />
-                      </SoftBox>
 
                     </IconButton>
                     <Nav open={navOpen} onClose={handleCloseNav} userDetails={userDetails}/>
