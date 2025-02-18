@@ -18,17 +18,12 @@ import SoftBox from "components/SoftBox";
 import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
 
-// Soft UI Dashboard PRO React example components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-
-
 
 
 import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCard";
 import SalesTable from "examples/Tables/SalesTable";
 import ReportsBarChart from "examples/Charts/BarCharts/ReportsBarChart";
 import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
-//import Globe from "examples/Globe";
 
 // Soft UI Dashboard PRO React base styles
 import typography from "assets/theme/base/typography";
@@ -141,29 +136,19 @@ function Dashboard() {
 
 
   return (
-    <>
+    
       
       <SoftBox py={3}>
         <Grid container>
-          <Grid item xs={12} lg={7}>
+
+
+          <Grid item xs={12} lg={12}>
             
 
-            <Grid container>
-              <Grid item xs={12}>
-                {/* <Globe
-                  display={{ xs: "none", md: "block" }}
-                  position="absolute"
-                  top="0%"
-                  right={0}
-                  mt={{ xs: 10, lg: 10 }}
-                  mr={{ xs: 0, lg: 0 }}
-                  canvasStyle={{  }}
-                /> */}
-              </Grid>
-            </Grid>
+            
 
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={5}>
+              <Grid item xs={12} sm={6}>
                 <SoftBox mb={3}>
                   
                   <MiniStatisticsCard
@@ -185,7 +170,7 @@ function Dashboard() {
 
 
               </Grid>
-              <Grid item xs={12} sm={5}>
+              <Grid item xs={12} sm={6}>
                 <SoftBox mb={3}>
 
                   <MiniStatisticsCard
@@ -212,13 +197,19 @@ function Dashboard() {
               </Grid>
             </Grid>
           </Grid>
-          <Grid item xs={12} md={10} lg={7}>
-            <Grid item xs={12} lg={10}>
+
+
+
+          <Grid item xs={12} md={12} lg={12}>
+            <Grid item xs={12} lg={12}>
               <SoftBox mb={3} position="relative">
                 <SalesTable title="Top 5 Listings" rows={topListingsRows} />
               </SoftBox>
             </Grid>
           </Grid>
+
+
+
           <Grid container spacing={3}>
             <Grid item xs={12} lg={5}>
               <ReportsBarChart
@@ -255,10 +246,12 @@ function Dashboard() {
               />
             </Grid>
           </Grid>
+
+          
         </Grid>
       </SoftBox>
       
-    </>
+    
   );
 }
 
