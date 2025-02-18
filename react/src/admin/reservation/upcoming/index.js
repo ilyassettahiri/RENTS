@@ -432,15 +432,15 @@ function ListUpcoming() {
 
 
           
-            <Card sx={{ height: "100%" }}>
+            <Card>
 
               <DataGrid
                 checkboxSelection
                 disableRowSelectionOnClick
                 rows={dataFiltered}
                 columns={columns}
+                rowHeight={90}
                 loading={isLoading}
-                getRowHeight={() => 'auto'}
                 pageSizeOptions={[100, 200, 500]}
                 initialState={{ pagination: { paginationModel: { pageSize: 100 } } }}
                 onRowSelectionModelChange={(newSelectionModel) => setSelectedRowIds(newSelectionModel)}

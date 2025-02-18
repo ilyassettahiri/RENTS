@@ -413,7 +413,7 @@ function ListListing() {
 
 
           
-            <Card sx={{ height: "100%" }}>
+            <Card>
 
               <DataGrid
                 checkboxSelection
@@ -421,7 +421,7 @@ function ListListing() {
                 rows={dataFiltered}
                 columns={columns}
                 loading={isLoading}
-                getRowHeight={() => 'auto'}
+                rowHeight={90}
                 pageSizeOptions={[100, 200, 500]}
                 initialState={{ pagination: { paginationModel: { pageSize: 100 } } }}
                 onRowSelectionModelChange={(newSelectionModel) => setSelectedRowIds(newSelectionModel)}

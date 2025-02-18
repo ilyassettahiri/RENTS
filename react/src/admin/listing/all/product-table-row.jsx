@@ -38,13 +38,19 @@ export function RenderCellPublish({ params }) {
 
 export function RenderCellCreatedAt({ params }) {
   return (
-    <Stack spacing={0.5}>
+    <Stack direction="row" alignItems="center" sx={{ py: 2, width: 1 }}>
       <Box component="span">{fDate(params.row.createdAt)}</Box>
       
-      <Box component="span" sx={{ typography: 'caption', color: 'text.secondary' }}>
+      <Box component="span" sx={{ ml: 1, typography: 'caption', color: 'text.secondary' }}>
         {fTime(params.row.createdAt)}
       </Box>
     </Stack>
+
+    
+
+
+
+
   );
 }
 
