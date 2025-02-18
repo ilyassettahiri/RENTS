@@ -35,7 +35,6 @@ import DefaultLineChart from "examples/Charts/LineCharts/DefaultLineChart";
 import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
 import SalesTable from "examples/Tables/SalesTable";
 import DataTable from "examples/Tables/DataTable/StatsTable";
-import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 
 // Overview page components

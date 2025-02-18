@@ -169,10 +169,11 @@ function Header({ user, isDemo }) {
                   <Image
                       src={imageUrl ?? `${process.env.REACT_APP_IMAGE_BASE_URL}${image}`}
                     
-                      ratio="1/1"
-                      width="100%"
-                      sx={{ borderRadius: '50px' }}
                       
+                      ratio="1/1"
+
+                      sx={{ width: 60, height: 60,  borderRadius: '50px' }}
+                            
                   />
               </SoftBox>
 

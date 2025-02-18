@@ -68,7 +68,7 @@ import {
  
  
 
-function DashboardNavbar({  userDetails }) {
+export function DashboardNavbar({  userDetails }) {
   
   const authContext = useContext(AuthContext);
   const { t, i18n } = useTranslation(); 
@@ -369,7 +369,7 @@ function DashboardNavbar({  userDetails }) {
                       
 
                         <Image
-                            src={`${process.env.REACT_APP_IMAGE_BASE_URL}/${userDetails.image}`}
+                            src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
 
                           
                             ratio="1/1"

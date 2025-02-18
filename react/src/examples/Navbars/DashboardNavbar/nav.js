@@ -79,7 +79,7 @@ export default function Nav({ open, onClose, userDetails }) {
          
 
             <Image
-                src={`${process.env.REACT_APP_IMAGE_BASE_URL}/${userDetails.image}`}
+                src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
 
               
                 ratio="1/1"

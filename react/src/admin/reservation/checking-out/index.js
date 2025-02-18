@@ -457,17 +457,22 @@ function ListCheckingOut() {
                   toolbar: { setFilterButtonEl },
                   columnsManagement: { getTogglableColumns },
                 }}
-                sx={{ [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex',  },
+                sx={{ 
+                  border: 'none',
+                  
+                  fontSize: '14px',
+  
+                        // Override the problematic width on the input element with class "css-1sltude"
+                    "& .css-1sltude": {
+                      width: "auto !important",
+                    },
+                    // Override the problematic width on the select container element
+                    "& .css-1cdw6bk-MuiInputBase-root-MuiTablePagination-select": {
+                      width: "auto !important",
+                    },
+  
                 
-                border: 'none',
-                
-                fontSize: '14px',
-
-                '& .MuiButtonBase-root.MuiButton-root': {
-                    color: 'black', // Set button color to black
-                  },
-              
-                }}
+                  }}
               />
             </Card>
 
