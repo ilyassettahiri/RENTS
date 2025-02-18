@@ -2519,7 +2519,7 @@ function CreateListing() {
             </Card>
           </Grid>
           <SoftBox   display="flex" justifyContent="center" alignItems="center">
-            <SoftButton sx={{ py: 1.5 }}  variant="gradient" color="info" size="small" type="submit"
+            <SoftButton sx={{ py: 1.5, px: 10 }}  variant="gradient" color="info" size="small" type="submit"
             
             disabled={isSubmitting} // Disable the button when submitting
 

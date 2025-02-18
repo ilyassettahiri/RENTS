@@ -773,7 +773,7 @@ function CreateStore() {
             <Grid item xs={12} lg={12}>
                 <SoftBox display="flex" justifyContent="center" mb={5}>
 
-                  <SoftButton sx={{ py: 1.5 }} variant="gradient" color="info" size="small" type="submit"
+                  <SoftButton sx={{ py: 1.5, px: 10 }} variant="gradient" color="info" size="small" type="submit"
                   
                   disabled={isSubmitting}
                   

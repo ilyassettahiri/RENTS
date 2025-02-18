@@ -28,7 +28,7 @@ import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCar
 import SalesTable from "examples/Tables/SalesTable";
 import ReportsBarChart from "examples/Charts/BarCharts/ReportsBarChart";
 import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
-import Globe from "examples/Globe";
+//import Globe from "examples/Globe";
 
 // Soft UI Dashboard PRO React base styles
 import typography from "assets/theme/base/typography";
@@ -150,7 +150,7 @@ function Dashboard() {
 
             <Grid container>
               <Grid item xs={12}>
-                <Globe
+                {/* <Globe
                   display={{ xs: "none", md: "block" }}
                   position="absolute"
                   top="0%"
@@ -158,7 +158,7 @@ function Dashboard() {
                   mt={{ xs: 10, lg: 10 }}
                   mr={{ xs: 0, lg: 0 }}
                   canvasStyle={{  }}
-                />
+                /> */}
               </Grid>
             </Grid>
 

@@ -3508,8 +3508,8 @@ function EditListing() {
 
 
 
-                        <SoftBox ml="auto" mt={4} mb={2} display="flex" justifyContent="flex-end">
-                          <SoftButton sx={{ py: 1.5 }}  variant="gradient" color="info" size="small" type="submit">
+                        <SoftBox  mt={4} mb={2} display="flex" justifyContent="center">
+                          <SoftButton sx={{ py: 1.5, px: 10 }}  variant="gradient" color="info" size="small" type="submit">
                             Save
                           </SoftButton>
                         </SoftBox>
@@ -3554,7 +3554,7 @@ function EditListing() {
                                       {/* Only show the save button if the status has changed */}
                                       {selectedStatus !== initialStatus && (
                                         <SoftBox mb={2} display="flex" justifyContent="center">
-                                          <SoftButton onClick={handleSave} variant="gradient" color="info" size="small"
+                                          <SoftButton sx={{ py: 1.5}} onClick={handleSave} variant="gradient" color="info" size="small"
                                           
                                           disabled={isSubmitting} // Disable the button when submitting
 
