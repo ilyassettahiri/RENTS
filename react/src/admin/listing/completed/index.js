@@ -441,6 +441,8 @@ function ListCompleted() {
                 sx={{ 
                   border: 'none',
                   
+                  [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex',  },
+
                   fontSize: '14px',
   
                         // Override the problematic width on the input element with class "css-1sltude"
@@ -452,6 +454,10 @@ function ListCompleted() {
                       width: "auto !important",
                     },
   
+
+                    '& .MuiButtonBase-root.MuiButton-root': {
+                      color: 'black', // Set button color to black
+                    },
                 
                   }}
               />

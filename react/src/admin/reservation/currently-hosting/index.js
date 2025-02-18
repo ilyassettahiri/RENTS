@@ -460,6 +460,9 @@ function ListCurrentlyHosting() {
                 sx={{ 
                   border: 'none',
                   
+
+                  [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex',  },
+
                   fontSize: '14px',
   
                         // Override the problematic width on the input element with class "css-1sltude"
@@ -469,6 +472,10 @@ function ListCurrentlyHosting() {
                     // Override the problematic width on the select container element
                     "& .css-1cdw6bk-MuiInputBase-root-MuiTablePagination-select": {
                       width: "auto !important",
+                    },
+
+                    '& .MuiButtonBase-root.MuiButton-root': {
+                      color: 'black', // Set button color to black
                     },
   
                 

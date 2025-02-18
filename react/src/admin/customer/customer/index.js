@@ -427,6 +427,8 @@ function ListCustomer() {
                   
                   fontSize: '14px',
   
+                  [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex',  },
+
                         // Override the problematic width on the input element with class "css-1sltude"
                     "& .css-1sltude": {
                       width: "auto !important",
@@ -436,6 +438,9 @@ function ListCustomer() {
                       width: "auto !important",
                     },
   
+                    '& .MuiButtonBase-root.MuiButton-root': {
+                      color: 'black', // Set button color to black
+                    },
                 
                   }}
               />
