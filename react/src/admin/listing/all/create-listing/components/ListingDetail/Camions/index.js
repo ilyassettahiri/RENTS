@@ -149,7 +149,7 @@ function Camions({ onDataChange, initialState, isOpen }) {
           <FormField
             type="text"
             name="type"
-            placeholder="Enter type"
+            placeholder="Eg: Pickup"
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -209,7 +209,7 @@ function Camions({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="insurance"
-            placeholder="Enter insurance"
+            placeholder="Eg: Full coverage"
             value={initiallistingsData.insurance}
             onChange={(e) => handleSelectChange("insurance", e.target.value)}
           />

@@ -168,7 +168,7 @@ function Routers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="gbpsSpeed"
-            placeholder="Enter Gbps Speed"
+            placeholder="Eg: 1 Gbps"
             value={initiallistingsData.gbpsSpeed}
             onChange={(e) => handleSelectChange("gbpsSpeed", e.target.value)}
           />
@@ -190,7 +190,7 @@ function Routers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="wireless"
-            placeholder="Enter wireless "
+            placeholder="Eg: 802.11ac "
             value={initiallistingsData.wireless}
             onChange={(e) => handleSelectChange("wireless", e.target.value)}
           />
@@ -213,7 +213,7 @@ function Routers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="frequency"
-            placeholder="Enter frequency"
+            placeholder="Eg: 2.4 GHz"
             value={initiallistingsData.frequency}
             onChange={(e) => handleSelectChange("frequency", e.target.value)}
           />
@@ -249,7 +249,7 @@ function Routers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="antennas"
-            placeholder="Enter antennas "
+            placeholder="Eg: 2 "
             value={initiallistingsData.antennas}
             onChange={(e) => handleSelectChange("antennas", e.target.value)}
           />
@@ -297,7 +297,7 @@ function Routers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="signalCoverage"
-            placeholder="Enter Signal Coverage"
+            placeholder="Eg: 150 ft"
             value={initiallistingsData.signalCoverage}
             onChange={(e) => handleSelectChange("signalCoverage", e.target.value)}
           />

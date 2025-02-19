@@ -230,7 +230,7 @@ function Magasins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="surfaceArea"
-            placeholder="Enter Surface Area"
+            placeholder="Eg: 200 m2"
             value={initiallistingsData.surfaceArea}
             onChange={(e) => handleSelectChange("surfaceArea", e.target.value)}
           />
@@ -251,7 +251,7 @@ function Magasins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="capacity"
-            placeholder="Enter capacity"
+            placeholder="Eg: "
             value={initiallistingsData.capacity}
             onChange={(e) => handleSelectChange("capacity", e.target.value)}
           />
@@ -371,7 +371,7 @@ function Magasins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="lighting"
-            placeholder="Enter lighting"
+            placeholder="Eg: LD Light"
             value={initiallistingsData.lighting}
             onChange={(e) => handleSelectChange("lighting", e.target.value)}
           />

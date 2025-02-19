@@ -207,7 +207,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Enter type"
+            placeholder="Eg: Necklace"
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -229,7 +229,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material"
+            placeholder="Eg: Gold"
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -252,7 +252,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="occasion"
-            placeholder="Enter occasion"
+            placeholder="Eg: Wedding"
             value={initiallistingsData.occasion}
             onChange={(e) => handleSelectChange("occasion", e.target.value)}
           />
@@ -275,7 +275,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="chainType"
-            placeholder="Enter Chain Type"
+            placeholder="Eg: Cable Chain"
             value={initiallistingsData.chainType}
             onChange={(e) => handleSelectChange("chainType", e.target.value)}
           />
@@ -299,7 +299,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="gemType"
-            placeholder="Enter Gem Type"
+            placeholder="Eg: Diamond"
             value={initiallistingsData.gemType}
             onChange={(e) => handleSelectChange("gemType", e.target.value)}
           />
@@ -322,7 +322,7 @@ function Jewelrys({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="color"
-            placeholder="Enter color"
+            placeholder="Eg: Red"
             value={initiallistingsData.color}
             onChange={(e) => handleSelectChange("color", e.target.value)}
           />

@@ -173,7 +173,7 @@ function Printers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="printSpeed"
-            placeholder="Enter Print Speed"
+            placeholder="Eg: 20 ppm"
             value={initiallistingsData.printSpeed}
             onChange={(e) => handleSelectChange("printSpeed", e.target.value)}
           />
@@ -263,7 +263,7 @@ function Printers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="inputSheets"
-            placeholder="Enter Input Sheets"
+            placeholder="Eg: 500 sheets"
             value={initiallistingsData.inputSheets}
             onChange={(e) => handleSelectChange("inputSheets", e.target.value)}
           />

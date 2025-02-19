@@ -198,7 +198,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cruiseCapacity"
-            placeholder="Enter Capacity : Ex: 5 passengers"
+            placeholder="Eg: 5 passengers"
             value={initiallistingsData.cruiseCapacity}
             onChange={(e) => handleSelectChange("cruiseCapacity", e.target.value)}
           />
@@ -246,7 +246,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="dailyCruisingTime"
-            placeholder="Enter Cruising Time: Ex: 30min"
+            placeholder="Eg: 30min"
             value={initiallistingsData.dailyCruisingTime}
             onChange={(e) => handleSelectChange("dailyCruisingTime", e.target.value)}
           />
@@ -268,7 +268,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="length"
-            placeholder="Enter length ex: 10m"
+            placeholder="Eg: 10m"
             value={initiallistingsData.length}
             onChange={(e) => handleSelectChange("length", e.target.value)}
           />

@@ -159,7 +159,7 @@ function Gamings({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="storage"
-            placeholder="Enter storage"
+            placeholder="Eg: 32GB"
             value={initiallistingsData.storage}
             onChange={(e) => handleSelectChange("storage", e.target.value)}
           />
@@ -195,7 +195,7 @@ function Gamings({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="ports"
-            placeholder="Enter ports"
+            placeholder="Eg: 3"
             value={initiallistingsData.ports}
             onChange={(e) => handleSelectChange("ports", e.target.value)}
           />

@@ -25,9 +25,6 @@ import CrudService from "services/cruds-service";
 // NewProduct page components
 import FormField from "admin/components/FormField";
 
-// Soft UI Dashboard PRO React example components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-
 
 import Billiards from 'admin/listing/all/create-listing/components/ListingDetail/Billiards';
 import Boxings from 'admin/listing/all/create-listing/components/ListingDetail/Boxings';

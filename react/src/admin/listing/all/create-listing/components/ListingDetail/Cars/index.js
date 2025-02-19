@@ -155,7 +155,7 @@ function Cars({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="seats"
-            placeholder="Enter seats"
+            placeholder="Eg: 5 seats"
             value={initiallistingsData.seats}
             onChange={(e) => handleSelectChange("seats", e.target.value)}
           />

@@ -381,7 +381,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="toolType"
-            placeholder="Enter Tool Type"
+            placeholder="Eg: Cordless Drill"
             value={initiallistingsData.toolType}
             onChange={(e) => handleSelectChange("toolType", e.target.value)}
           />
@@ -416,7 +416,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="voltage"
-            placeholder="Enter voltage"
+            placeholder="Eg: 18V"
             value={initiallistingsData.voltage}
             onChange={(e) => handleSelectChange("voltage", e.target.value)}
           />
@@ -478,7 +478,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="display"
-            placeholder="Enter display"
+            placeholder="Eg: LED Display"
             value={initiallistingsData.display}
             onChange={(e) => handleSelectChange("display", e.target.value)}
           />
@@ -502,7 +502,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="frequency"
-            placeholder="Enter frequency"
+            placeholder="Eg: 60Hz"
             value={initiallistingsData.frequency}
             onChange={(e) => handleSelectChange("frequency", e.target.value)}
           />
@@ -543,7 +543,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="voltageSensingRanges"
-            placeholder="Enter Voltage Sensing Ranges"
+            placeholder="Eg: 100-240V"
             value={initiallistingsData.voltageSensingRanges}
             onChange={(e) => handleSelectChange("voltageSensingRanges", e.target.value)}
           />
@@ -566,7 +566,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="detector"
-            placeholder="Enter detector"
+            placeholder="Eg: Infrared Detector"
             value={initiallistingsData.detector}
             onChange={(e) => handleSelectChange("detector", e.target.value)}
           />
@@ -596,7 +596,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="operatingAltitude"
-            placeholder="Enter Operating Altitude"
+            placeholder="Eg: 3000 ft"
             value={initiallistingsData.operatingAltitude}
             onChange={(e) => handleSelectChange("operatingAltitude", e.target.value)}
           />
@@ -618,7 +618,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="compatible"
-            placeholder="Enter compatible"
+            placeholder="Eg: Universal"
             value={initiallistingsData.compatible}
             onChange={(e) => handleSelectChange("compatible", e.target.value)}
           />
@@ -651,7 +651,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="accessories"
-            placeholder="Enter accessories"
+            placeholder="Eg: Charger, Battery"
             value={initiallistingsData.accessories}
             onChange={(e) => handleSelectChange("accessories", e.target.value)}
           />
@@ -676,7 +676,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="style"
-            placeholder="Enter style"
+            placeholder="Eg: Modern"
             value={initiallistingsData.style}
             onChange={(e) => handleSelectChange("style", e.target.value)}
           />

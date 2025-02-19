@@ -137,7 +137,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="luggage"
-            placeholder="Enter luggage"
+            placeholder="Eg: 2 suitcases"
             value={initiallistingsData.luggage}
             onChange={(e) => handleSelectChange("luggage", e.target.value)}
           />
@@ -162,7 +162,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="storage"
-            placeholder="Enter storage"
+            placeholder="Eg: 15 cubic ft"
             value={initiallistingsData.storage}
             onChange={(e) => handleSelectChange("storage", e.target.value)}
           />

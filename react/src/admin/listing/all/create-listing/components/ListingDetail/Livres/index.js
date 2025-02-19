@@ -140,7 +140,7 @@ function Livres({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="genre"
-            placeholder="Enter genre"
+            placeholder="Eg: "
             value={initiallistingsData.genre}
             onChange={(e) => handleSelectChange("genre", e.target.value)}
           />

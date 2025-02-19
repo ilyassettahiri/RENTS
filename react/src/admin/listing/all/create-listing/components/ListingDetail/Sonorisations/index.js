@@ -318,7 +318,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Enter brand name"
+            placeholder="Eg: Sony"
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -342,7 +342,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="size"
-            placeholder="Enter size"
+            placeholder="Eg: 10x5x2 cm"
             value={initiallistingsData.size}
             onChange={(e) => handleSelectChange("size", e.target.value)}
           />
@@ -364,7 +364,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="connectivityTechnology"
-            placeholder="Enter Connectivity Technology"
+            placeholder="Eg: Bluetooth 5.0"
             value={initiallistingsData.connectivityTechnology}
             onChange={(e) => handleSelectChange("connectivityTechnology", e.target.value)}
           />
@@ -388,7 +388,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="fastenerType"
-            placeholder="Enter Fastener Type"
+            placeholder="Eg: Bolt"
             value={initiallistingsData.fastenerType}
             onChange={(e) => handleSelectChange("fastenerType", e.target.value)}
           />
@@ -412,7 +412,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerSource"
-            placeholder="Enter Power Source"
+            placeholder="Eg: AC Powered"
             value={initiallistingsData.powerSource}
             onChange={(e) => handleSelectChange("powerSource", e.target.value)}
           />
@@ -435,7 +435,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="outputPower"
-            placeholder="Enter Output Power"
+            placeholder="Eg: 500W"
             value={initiallistingsData.outputPower}
             onChange={(e) => handleSelectChange("outputPower", e.target.value)}
           />
@@ -459,7 +459,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="numberOfChannels"
-            placeholder="Enter Number Of Channels"
+            placeholder="Eg: 4"
             value={initiallistingsData.numberOfChannels}
             onChange={(e) => handleSelectChange("numberOfChannels", e.target.value)}
           />
@@ -482,7 +482,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="deviceCompatibility"
-            placeholder="Enter Device Compatibility"
+            placeholder="Eg: Universal"
             value={initiallistingsData.deviceCompatibility}
             onChange={(e) => handleSelectChange("deviceCompatibility", e.target.value)}
           />
@@ -506,7 +506,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerInWatts"
-            placeholder="Enter Power In Watts"
+            placeholder="Eg: 300W"
             value={initiallistingsData.powerInWatts}
             onChange={(e) => handleSelectChange("powerInWatts", e.target.value)}
           />
@@ -554,7 +554,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="weight"
-            placeholder="Enter weight"
+            placeholder="Eg: 2 kg"
             value={initiallistingsData.weight}
             onChange={(e) => handleSelectChange("weight", e.target.value)}
           />
@@ -588,7 +588,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="mixageTable"
-            placeholder="Enter Mixage Table"
+            placeholder="Eg: 12-channel mixer"
             value={initiallistingsData.mixageTable}
             onChange={(e) => handleSelectChange("mixageTable", e.target.value)}
           />
@@ -610,7 +610,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="amplifier"
-            placeholder="Enter amplifier"
+            placeholder="Eg: 300W amplifier"
             value={initiallistingsData.amplifier}
             onChange={(e) => handleSelectChange("amplifier", e.target.value)}
           />

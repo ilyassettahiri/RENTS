@@ -182,7 +182,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="photoSize"
-            placeholder="Enter Photo Size "
+            placeholder="Eg: 12 MP "
             value={initiallistingsData.photoSize}
             onChange={(e) => handleSelectChange("photoSize", e.target.value)}
           />
@@ -202,7 +202,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="sensorSize"
-            placeholder="Enter Sensor Size"
+            placeholder="Eg: Full Frame (36x24mm)"
             value={initiallistingsData.sensorSize}
             onChange={(e) => handleSelectChange("sensorSize", e.target.value)}
           />
@@ -224,7 +224,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="imageStabilization"
-            placeholder="Enter Image Stabilization"
+            placeholder="Eg: 5-axis stabilization"
             value={initiallistingsData.imageStabilization}
             onChange={(e) => handleSelectChange("imageStabilization", e.target.value)}
           />
@@ -249,7 +249,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="shutterSpeed"
-            placeholder="Enter Shutter Speed"
+            placeholder="Eg: 1/8000 sec"
             value={initiallistingsData.shutterSpeed}
             onChange={(e) => handleSelectChange("shutterSpeed", e.target.value)}
           />
@@ -277,7 +277,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="exposureControl"
-            placeholder="Enter Exposure Control"
+            placeholder="Eg: Auto"
             value={initiallistingsData.exposureControl}
             onChange={(e) => handleSelectChange("exposureControl", e.target.value)}
           />
@@ -303,7 +303,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="imageResolution"
-            placeholder="Enter Image Resolution"
+            placeholder="Eg: 6000 x 4000"
             value={initiallistingsData.imageResolution}
             onChange={(e) => handleSelectChange("imageResolution", e.target.value)}
           />
@@ -363,7 +363,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="memory"
-            placeholder="Enter memory"
+            placeholder="Eg: 64GB"
             value={initiallistingsData.memory}
             onChange={(e) => handleSelectChange("memory", e.target.value)}
           />
@@ -387,7 +387,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="lens"
-            placeholder="Enter lens"
+            placeholder="Eg: 50mm f/1.8"
             value={initiallistingsData.lens}
             onChange={(e) => handleSelectChange("lens", e.target.value)}
           />

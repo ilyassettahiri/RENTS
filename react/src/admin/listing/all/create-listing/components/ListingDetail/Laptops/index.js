@@ -225,7 +225,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="ram"
-            placeholder="Enter ram"
+            placeholder="Eg: 16GB"
             value={initiallistingsData.ram}
             onChange={(e) => handleSelectChange("ram", e.target.value)}
           />
@@ -248,7 +248,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="graphicsCard"
-            placeholder="Enter Graphics Card"
+            placeholder="Eg: NVIDIA GeForce RTX 3060"
             value={initiallistingsData.graphicsCard}
             onChange={(e) => handleSelectChange("graphicsCard", e.target.value)}
           />
@@ -301,7 +301,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryLife"
-            placeholder="Enter Battery Life"
+            placeholder="Eg: 8 hrs"
             value={initiallistingsData.batteryLife}
             onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
           />
@@ -322,7 +322,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="storage"
-            placeholder="Enter storage"
+            placeholder="Eg: 512GB"
             value={initiallistingsData.storage}
             onChange={(e) => handleSelectChange("storage", e.target.value)}
           />
@@ -345,7 +345,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="resolution"
-            placeholder="Enter resolution"
+            placeholder="Eg: 1920 x 1080"
             value={initiallistingsData.resolution}
             onChange={(e) => handleSelectChange("resolution", e.target.value)}
           />
@@ -367,7 +367,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="weight"
-            placeholder="Enter weight"
+            placeholder="Eg: 2.5 kg"
             value={initiallistingsData.weight}
             onChange={(e) => handleSelectChange("weight", e.target.value)}
           />
@@ -390,7 +390,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="screenSize"
-            placeholder="Enter Screen Size"
+            placeholder="Eg: 15.6 inches"
             value={initiallistingsData.screenSize}
             onChange={(e) => handleSelectChange("screenSize", e.target.value)}
           />
@@ -413,7 +413,7 @@ function Laptops({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cpu"
-            placeholder="Enter cpu"
+            placeholder="Eg: Intel Core i7"
             value={initiallistingsData.cpu}
             onChange={(e) => handleSelectChange("cpu", e.target.value)}
           />

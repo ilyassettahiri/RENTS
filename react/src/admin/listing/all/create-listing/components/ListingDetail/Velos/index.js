@@ -172,7 +172,7 @@ function Velos({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="bikeType"
-            placeholder="Enter Bike Type"
+            placeholder="Eg: Mountain Bike"
             value={initiallistingsData.bikeType}
             onChange={(e) => handleSelectChange("bikeType", e.target.value)}
           />
@@ -193,7 +193,7 @@ function Velos({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="seatpost"
-            placeholder="Enter Seat Post"
+            placeholder="Eg: Dropper Seatpost"
             value={initiallistingsData.seatpost}
             onChange={(e) => handleSelectChange("seatpost", e.target.value)}
           />

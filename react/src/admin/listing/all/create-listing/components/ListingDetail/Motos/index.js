@@ -211,7 +211,7 @@ function Motos({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="speed"
-            placeholder="Enter speed"
+            placeholder="Eg: 200km/h"
             value={initiallistingsData.speed}
             onChange={(e) => handleSelectChange("speed", e.target.value)}
           />
@@ -248,7 +248,7 @@ function Motos({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="intercom"
-            placeholder="Enter intercom"
+            placeholder="Eg: Wired Intercoms"
             value={initiallistingsData.intercom}
             onChange={(e) => handleSelectChange("intercom", e.target.value)}
           />

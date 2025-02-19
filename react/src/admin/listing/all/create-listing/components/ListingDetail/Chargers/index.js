@@ -189,7 +189,7 @@ function Chargers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="length"
-            placeholder="Enter length"
+            placeholder="Eg: 200 cm"
             value={initiallistingsData.length}
             onChange={(e) => handleSelectChange("length", e.target.value)}
           />
@@ -210,7 +210,7 @@ function Chargers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="inputVoltage"
-            placeholder="Enter Input Voltage"
+            placeholder="Eg: 220V"
             value={initiallistingsData.inputVoltage}
             onChange={(e) => handleSelectChange("inputVoltage", e.target.value)}
           />
@@ -233,7 +233,7 @@ function Chargers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="wattage"
-            placeholder="Enter wattage"
+            placeholder="Eg: 500W"
             value={initiallistingsData.wattage}
             onChange={(e) => handleSelectChange("wattage", e.target.value)}
           />
@@ -272,7 +272,7 @@ function Chargers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="connectorType"
-            placeholder="Enter Connector Type"
+            placeholder="Eg: Type 2"
             value={initiallistingsData.connectorType}
             onChange={(e) => handleSelectChange("connectorType", e.target.value)}
           />
@@ -295,7 +295,7 @@ function Chargers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="amperage"
-            placeholder="Enter amperage"
+            placeholder="Eg: 30A"
             value={initiallistingsData.amperage}
             onChange={(e) => handleSelectChange("amperage", e.target.value)}
           />

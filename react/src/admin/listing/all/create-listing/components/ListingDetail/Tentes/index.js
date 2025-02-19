@@ -146,7 +146,7 @@ function Tentes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material"
+            placeholder="Eg: Canvas"
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -167,7 +167,7 @@ function Tentes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="style"
-            placeholder="Enter style"
+            placeholder="Eg: Modern"
             value={initiallistingsData.style}
             onChange={(e) => handleSelectChange("style", e.target.value)}
           />
@@ -188,7 +188,7 @@ function Tentes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="fabric"
-            placeholder="Enter fabric"
+            placeholder="Eg: Polyester"
             value={initiallistingsData.fabric}
             onChange={(e) => handleSelectChange("fabric", e.target.value)}
           />

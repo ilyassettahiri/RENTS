@@ -200,7 +200,7 @@ function Clothes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="numberOfPieces"
-            placeholder="Enter Number Of Pieces"
+            placeholder="Eg: 3"
             value={initiallistingsData.numberOfPieces}
             onChange={(e) => handleSelectChange("numberOfPieces", e.target.value)}
           />
@@ -223,7 +223,7 @@ function Clothes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="closureType"
-            placeholder="Enter Closure Type"
+            placeholder="Eg: Zipper"
             value={initiallistingsData.closureType}
             onChange={(e) => handleSelectChange("closureType", e.target.value)}
           />
@@ -278,7 +278,7 @@ function Clothes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="heelHeight"
-            placeholder="Enter Heel Height"
+            placeholder="Eg: 10 cm"
             value={initiallistingsData.heelHeight}
             onChange={(e) => handleSelectChange("heelHeight", e.target.value)}
           />
@@ -314,7 +314,7 @@ function Clothes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="color"
-            placeholder="Enter color"
+            placeholder="Eg: Red"
             value={initiallistingsData.color}
             onChange={(e) => handleSelectChange("color", e.target.value)}
           />

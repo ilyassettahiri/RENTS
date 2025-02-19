@@ -189,7 +189,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Enter service type"
+            placeholder="Eg: Consulting"
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -230,7 +230,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="experience"
-            placeholder="Enter experience Ex: 10 years"
+            placeholder="Eg: 10 years"
             value={initiallistingsData.experience}
             onChange={(e) => handleSelectChange("experience", e.target.value)}
           />
@@ -276,7 +276,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="deliveryTime"
-            placeholder="Enter Delivery Time"
+            placeholder="Eg: 3 days"
             value={initiallistingsData.deliveryTime}
             onChange={(e) => handleSelectChange("deliveryTime", e.target.value)}
           />

@@ -137,7 +137,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="passengers"
-            placeholder="Enter passengers"
+            placeholder="Eg: 4"
             value={initiallistingsData.passengers}
             onChange={(e) => handleSelectChange("passengers", e.target.value)}
           />
@@ -158,7 +158,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="luggage"
-            placeholder="Enter luggage"
+            placeholder="Eg: 2 suitcases"
             value={initiallistingsData.luggage}
             onChange={(e) => handleSelectChange("luggage", e.target.value)}
           />

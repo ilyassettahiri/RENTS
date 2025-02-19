@@ -227,7 +227,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="flightTime"
-            placeholder="Enter Flight Time Ex: 30 min"
+            placeholder="Eg: 30 min"
             value={initiallistingsData.flightTime}
             onChange={(e) => handleSelectChange("flightTime", e.target.value)}
           />
@@ -249,7 +249,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryLife"
-            placeholder="Enter Battery Life"
+            placeholder="Eg: 25 min"
             value={initiallistingsData.batteryLife}
             onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
           />
@@ -287,7 +287,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="videoResolution"
-            placeholder="Enter Video Resolution"
+            placeholder="Eg: 4K"
             value={initiallistingsData.videoResolution}
             onChange={(e) => handleSelectChange("videoResolution", e.target.value)}
           />
@@ -326,7 +326,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryCapacity"
-            placeholder="Enter Battery Capacity"
+            placeholder="Eg: 6000 mAh"
             value={initiallistingsData.batteryCapacity}
             onChange={(e) => handleSelectChange("batteryCapacity", e.target.value)}
           />
@@ -350,7 +350,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="memory"
-            placeholder="Enter memory"
+            placeholder="Eg: 32GB"
             value={initiallistingsData.memory}
             onChange={(e) => handleSelectChange("memory", e.target.value)}
           />
@@ -376,7 +376,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="imageResolution"
-            placeholder="Enter Image Resolution"
+            placeholder="Eg: 12 MP"
             value={initiallistingsData.imageResolution}
             onChange={(e) => handleSelectChange("imageResolution", e.target.value)}
           />
@@ -415,7 +415,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="remoteControl"
-            placeholder="Enter Remote Control"
+            placeholder="Eg: Standard Remote"
             value={initiallistingsData.remoteControl}
             onChange={(e) => handleSelectChange("remoteControl", e.target.value)}
           />
@@ -439,7 +439,7 @@ function Drones({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="maxDistance"
-            placeholder="Enter Max Distance"
+            placeholder="Eg: 500 m"
             value={initiallistingsData.maxDistance}
             onChange={(e) => handleSelectChange("maxDistance", e.target.value)}
           />

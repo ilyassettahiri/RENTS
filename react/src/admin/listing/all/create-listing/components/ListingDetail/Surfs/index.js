@@ -126,7 +126,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="surfCategory"
-            placeholder="Enter Surf Category"
+            placeholder="Eg: Longboard"
             value={initiallistingsData.surfCategory}
             onChange={(e) => handleSelectChange("surfCategory", e.target.value)}
           />
@@ -149,7 +149,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="surfTypes"
-            placeholder="Enter Surf Types"
+            placeholder="Eg: Shortboard"
             value={initiallistingsData.surfTypes}
             onChange={(e) => handleSelectChange("surfTypes", e.target.value)}
           />
@@ -173,7 +173,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="surfingSize"
-            placeholder="Enter Surfing Size"
+            placeholder="Eg: 6.5 ft"
             value={initiallistingsData.surfingSize}
             onChange={(e) => handleSelectChange("surfingSize", e.target.value)}
           />

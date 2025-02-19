@@ -308,7 +308,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="buildingSize"
-            placeholder="Building Size"
+            placeholder="Eg: 500 m2"
             value={initiallistingsData.buildingSize}
             onChange={(e) => handleSelectChange("buildingSize", e.target.value)}
           />
@@ -333,7 +333,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="lighting"
-            placeholder="Enter lighting Ex: LED Lighting"
+            placeholder="Eg: LED Lighting"
             value={initiallistingsData.lighting}
             onChange={(e) => handleSelectChange("lighting", e.target.value)}
           />
@@ -356,7 +356,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="capacity"
-            placeholder="Enter capacity "
+            placeholder="Eg: 50 people "
             value={initiallistingsData.capacity}
             onChange={(e) => handleSelectChange("capacity", e.target.value)}
           />
@@ -379,7 +379,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="bailType"
-            placeholder="Enter Bail Type "
+            placeholder="Eg: Standard "
             value={initiallistingsData.bailType}
             onChange={(e) => handleSelectChange("bailType", e.target.value)}
           />
@@ -401,7 +401,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="securityDeposit"
-            placeholder="Enter Security Deposit "
+            placeholder="Eg: 5000DH "
             value={initiallistingsData.securityDeposit}
             onChange={(e) => handleSelectChange("securityDeposit", e.target.value)}
           />
@@ -427,7 +427,7 @@ function Bureauxs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="officeTaxes"
-            placeholder="Enter Office Taxes "
+            placeholder="Eg: 2000DH/month "
             value={initiallistingsData.officeTaxes}
             onChange={(e) => handleSelectChange("officeTaxes", e.target.value)}
           />

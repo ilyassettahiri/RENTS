@@ -177,7 +177,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="audioType"
-            placeholder="Enter audio type"
+            placeholder="Eg: Stereo"
             value={initiallistingsData.audioType}
             onChange={(e) => handleSelectChange("audioType", e.target.value)}
           />
@@ -203,7 +203,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="soundQuality"
-            placeholder="Enter sound Quality "
+            placeholder="Eg: High Fidelity"
             value={initiallistingsData.soundQuality}
             onChange={(e) => handleSelectChange("soundQuality", e.target.value)}
           />
@@ -241,7 +241,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="maxWirelessRange"
-            placeholder="max Wireless Range "
+            placeholder="Eg: 30ft"
             value={initiallistingsData.maxWirelessRange}
             onChange={(e) => handleSelectChange("maxWirelessRange", e.target.value)}
           />
@@ -269,7 +269,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryLife"
-            placeholder="battery Life "
+            placeholder="Eg: 10 hours"
             value={initiallistingsData.batteryLife}
             onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
           />
@@ -292,7 +292,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="chargingTime"
-            placeholder="charging Time "
+            placeholder="Eg: 2 hours"
             value={initiallistingsData.chargingTime}
             onChange={(e) => handleSelectChange("chargingTime", e.target.value)}
           />

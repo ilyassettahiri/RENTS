@@ -222,7 +222,7 @@ function Tablettes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="displaySize"
-            placeholder="Enter Display Size"
+            placeholder="Eg: 10.1 inches"
             value={initiallistingsData.displaySize}
             onChange={(e) => handleSelectChange("displaySize", e.target.value)}
           />
@@ -242,7 +242,7 @@ function Tablettes({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="displayResolution"
-            placeholder="Enter Display Resolution"
+            placeholder="Eg: 1920 x 1080"
             value={initiallistingsData.displayResolution}
             onChange={(e) => handleSelectChange("displayResolution", e.target.value)}
           />

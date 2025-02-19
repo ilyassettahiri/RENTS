@@ -273,7 +273,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="toolType"
-            placeholder="Enter Tool Type"
+            placeholder="Eg: Electric Pressure Washer"
             value={initiallistingsData.toolType}
             onChange={(e) => handleSelectChange("toolType", e.target.value)}
           />
@@ -306,7 +306,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerSource"
-            placeholder="Enter Power Source"
+            placeholder="Eg: Electric"
             value={initiallistingsData.powerSource}
             onChange={(e) => handleSelectChange("powerSource", e.target.value)}
           />
@@ -328,7 +328,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerOutput"
-            placeholder="Enter Power Output"
+            placeholder="Eg: 2000 PSI"
             value={initiallistingsData.powerOutput}
             onChange={(e) => handleSelectChange("powerOutput", e.target.value)}
           />
@@ -349,7 +349,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="enginePower"
-            placeholder="Enter Engine Power"
+            placeholder="Eg: 5.5 HP"
             value={initiallistingsData.enginePower}
             onChange={(e) => handleSelectChange("enginePower", e.target.value)}
           />
@@ -371,7 +371,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="hoseLength"
-            placeholder="Enter Hose Length"
+            placeholder="Eg: 30 ft"
             value={initiallistingsData.hoseLength}
             onChange={(e) => handleSelectChange("hoseLength", e.target.value)}
           />
@@ -392,7 +392,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cordLength"
-            placeholder="Enter Cord Length"
+            placeholder="Eg: 10 ft"
             value={initiallistingsData.cordLength}
             onChange={(e) => handleSelectChange("cordLength", e.target.value)}
           />
@@ -413,7 +413,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="weight"
-            placeholder="Enter weight"
+            placeholder="Eg: 25 kg"
             value={initiallistingsData.weight}
             onChange={(e) => handleSelectChange("weight", e.target.value)}
           />
@@ -474,7 +474,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="outletConnectionSize"
-            placeholder="Enter Outlet Connection Size"
+            placeholder="Eg: 1/2 inch"
             value={initiallistingsData.outletConnectionSize}
             onChange={(e) => handleSelectChange("outletConnectionSize", e.target.value)}
           />
@@ -497,7 +497,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="maxWorkingTemperature"
-            placeholder="Enter max Working Temperature"
+            placeholder="Eg: 120°C"
             value={initiallistingsData.maxWorkingTemperature}
             onChange={(e) => handleSelectChange("maxWorkingTemperature", e.target.value)}
           />
@@ -520,7 +520,7 @@ function Pressurewashers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="connectionType"
-            placeholder="Enter Connection Type"
+            placeholder="Eg: Quick Connect"
             value={initiallistingsData.connectionType}
             onChange={(e) => handleSelectChange("connectionType", e.target.value)}
           />

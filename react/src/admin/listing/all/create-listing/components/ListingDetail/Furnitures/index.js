@@ -211,7 +211,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Enter type"
+            placeholder="Eg: Chair"
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -232,7 +232,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material"
+            placeholder="Eg: Wood"
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -254,7 +254,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="shape"
-            placeholder="Enter shape"
+            placeholder="Eg: Rectangular"
             value={initiallistingsData.shape}
             onChange={(e) => handleSelectChange("shape", e.target.value)}
           />
@@ -278,7 +278,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cushionThickness"
-            placeholder="Enter Cushion Thickness"
+            placeholder="Eg: 5 cm"
             value={initiallistingsData.cushionThickness}
             onChange={(e) => handleSelectChange("cushionThickness", e.target.value)}
           />
@@ -299,7 +299,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="capacity"
-            placeholder="Enter capacity"
+            placeholder="Eg: 3 persons"
             value={initiallistingsData.capacity}
             onChange={(e) => handleSelectChange("capacity", e.target.value)}
           />
@@ -321,7 +321,7 @@ function Furnitures({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="fillMaterial"
-            placeholder="Enter Fill Material"
+            placeholder="Eg: Foam"
             value={initiallistingsData.fillMaterial}
             onChange={(e) => handleSelectChange("fillMaterial", e.target.value)}
           />

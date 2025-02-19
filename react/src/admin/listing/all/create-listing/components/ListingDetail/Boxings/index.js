@@ -171,7 +171,7 @@ function Boxings({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Enter brand name"
+            placeholder="Eg: Everlast"
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />

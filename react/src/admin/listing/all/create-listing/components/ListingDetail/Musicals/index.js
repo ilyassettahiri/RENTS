@@ -144,7 +144,7 @@ function Musicals({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="musicType"
-            placeholder="Enter Music Type"
+            placeholder="Eg: Jazz"
             value={initiallistingsData.musicType}
             onChange={(e) => handleSelectChange("musicType", e.target.value)}
           />
@@ -169,7 +169,7 @@ function Musicals({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material"
+            placeholder="Eg: Wood"
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -193,7 +193,7 @@ function Musicals({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="style"
-            placeholder="Enter style"
+            placeholder="Eg: Classic"
             value={initiallistingsData.style}
             onChange={(e) => handleSelectChange("style", e.target.value)}
           />
@@ -217,7 +217,7 @@ function Musicals({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="finishType"
-            placeholder="Enter Finish Type"
+            placeholder="Eg: Matte"
             value={initiallistingsData.finishType}
             onChange={(e) => handleSelectChange("finishType", e.target.value)}
           />

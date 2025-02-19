@@ -271,7 +271,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brandName"
-            placeholder="Enter Brand Name"
+            placeholder="Eg: Philips"
             value={initiallistingsData.brandName}
             onChange={(e) => handleSelectChange("brandName", e.target.value)}
           />
@@ -292,7 +292,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="size"
-            placeholder="Enter size"
+            placeholder="Eg: 15x10 cm"
             value={initiallistingsData.size}
             onChange={(e) => handleSelectChange("size", e.target.value)}
           />
@@ -315,7 +315,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="voltage"
-            placeholder="Enter voltage"
+            placeholder="Eg: 220V"
             value={initiallistingsData.voltage}
             onChange={(e) => handleSelectChange("voltage", e.target.value)}
           />
@@ -408,7 +408,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="power"
-            placeholder="Enter power"
+            placeholder="Eg: 60W"
             value={initiallistingsData.power}
             onChange={(e) => handleSelectChange("power", e.target.value)}
           />
@@ -432,7 +432,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="lightSourceType"
-            placeholder="Enter Light SourceType"
+            placeholder="Eg: LED"
             value={initiallistingsData.lightSourceType}
             onChange={(e) => handleSelectChange("lightSourceType", e.target.value)}
           />
@@ -486,7 +486,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="controller"
-            placeholder="Enter controller"
+            placeholder="Eg: DMX Controller"
             value={initiallistingsData.controller}
             onChange={(e) => handleSelectChange("controller", e.target.value)}
           />

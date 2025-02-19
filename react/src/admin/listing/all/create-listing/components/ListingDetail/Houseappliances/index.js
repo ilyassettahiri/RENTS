@@ -182,7 +182,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="accessLocation"
-            placeholder="Enter Access Location"
+            placeholder="Eg: Front Entrance"
             value={initiallistingsData.accessLocation}
             onChange={(e) => handleSelectChange("accessLocation", e.target.value)}
           />
@@ -205,7 +205,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="finishType"
-            placeholder="Enter Finish Type"
+            placeholder="Eg: Matte"
             value={initiallistingsData.finishType}
             onChange={(e) => handleSelectChange("finishType", e.target.value)}
           />
@@ -228,7 +228,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cycleOptions"
-            placeholder="Enter Cycle Options"
+            placeholder="Eg: Wash/Dry Cycle"
             value={initiallistingsData.cycleOptions}
             onChange={(e) => handleSelectChange("cycleOptions", e.target.value)}
           />
@@ -266,7 +266,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="installationMethod"
-            placeholder="Enter Installation Method"
+            placeholder="Eg: Built-in"
             value={initiallistingsData.installationMethod}
             onChange={(e) => handleSelectChange("installationMethod", e.target.value)}
           />
@@ -303,7 +303,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="controlType"
-            placeholder="Enter Control Type"
+            placeholder="Eg: Digital"
             value={initiallistingsData.controlType}
             onChange={(e) => handleSelectChange("controlType", e.target.value)}
           />
@@ -325,7 +325,7 @@ function Houseappliances({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="certification"
-            placeholder="Enter Certification"
+            placeholder="Eg: UL Certified"
             value={initiallistingsData.certification}
             onChange={(e) => handleSelectChange("certification", e.target.value)}
           />

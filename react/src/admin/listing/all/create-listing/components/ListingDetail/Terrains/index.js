@@ -256,7 +256,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="propertySubtype"
-            placeholder="Enter Property Subtype"
+            placeholder="Eg: Residential Subdivision"
             value={initiallistingsData.propertySubtype}
             onChange={(e) => handleSelectChange("propertySubtype", e.target.value)}
           />
@@ -280,7 +280,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="totalLotSize"
-            placeholder="Enter total Lot Size"
+            placeholder="Eg: 5000 sqft"
             value={initiallistingsData.totalLotSize}
             onChange={(e) => handleSelectChange("totalLotSize", e.target.value)}
           />
@@ -303,7 +303,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="landValuation"
-            placeholder="Enter land Valuation"
+            placeholder="Eg: 250,000 DH"
             value={initiallistingsData.landValuation}
             onChange={(e) => handleSelectChange("landValuation", e.target.value)}
           />
@@ -327,7 +327,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="totalRating"
-            placeholder="Enter total Rating"
+            placeholder="Eg: 4.5"
             value={initiallistingsData.totalRating}
             onChange={(e) => handleSelectChange("totalRating", e.target.value)}
           />
@@ -351,7 +351,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="roadAccess"
-            placeholder="Enter road Access"
+            placeholder="Eg: 24/7 Access"
             value={initiallistingsData.roadAccess}
             onChange={(e) => handleSelectChange("roadAccess", e.target.value)}
           />
@@ -376,7 +376,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="slopeDescription"
-            placeholder="Enter slope Description"
+            placeholder="Eg: Gentle slope"
             value={initiallistingsData.slopeDescription}
             onChange={(e) => handleSelectChange("slopeDescription", e.target.value)}
           />
@@ -400,7 +400,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="propertyUsage"
-            placeholder="Enter Property Usage"
+            placeholder="Eg: Commercial"
             value={initiallistingsData.propertyUsage}
             onChange={(e) => handleSelectChange("propertyUsage", e.target.value)}
           />
@@ -425,7 +425,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="annualTaxes"
-            placeholder="Enter Annual Taxes"
+            placeholder="Eg: 5000 DH/year"
             value={initiallistingsData.annualTaxes}
             onChange={(e) => handleSelectChange("annualTaxes", e.target.value)}
           />
@@ -448,7 +448,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="deededAcres"
-            placeholder="Enter Deeded Acres"
+            placeholder="Eg: 2 acres"
             value={initiallistingsData.deededAcres}
             onChange={(e) => handleSelectChange("deededAcres", e.target.value)}
           />
@@ -473,7 +473,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="leasedAcres"
-            placeholder="Enter Leased Acres"
+            placeholder="Eg: 1 acre"
             value={initiallistingsData.leasedAcres}
             onChange={(e) => handleSelectChange("leasedAcres", e.target.value)}
           />
@@ -496,7 +496,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="elevation"
-            placeholder="Enter elevation"
+            placeholder="Eg: 500 ft"
             value={initiallistingsData.elevation}
             onChange={(e) => handleSelectChange("elevation", e.target.value)}
           />
@@ -519,7 +519,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="vegetation"
-            placeholder="Enter vegetation"
+            placeholder="Eg: Sparse"
             value={initiallistingsData.vegetation}
             onChange={(e) => handleSelectChange("vegetation", e.target.value)}
           />
@@ -566,7 +566,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="zoning"
-            placeholder="Enter zoning"
+            placeholder="Eg: Residential"
             value={initiallistingsData.zoning}
             onChange={(e) => handleSelectChange("zoning", e.target.value)}
           />

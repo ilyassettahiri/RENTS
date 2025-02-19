@@ -238,7 +238,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="toolType"
-            placeholder="Enter Tool Type"
+            placeholder="Eg: Extension Ladder"
             value={initiallistingsData.toolType}
             onChange={(e) => handleSelectChange("toolType", e.target.value)}
           />
@@ -281,7 +281,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerSource"
-            placeholder="Enter Power Source"
+            placeholder="Eg: Electric"
             value={initiallistingsData.powerSource}
             onChange={(e) => handleSelectChange("powerSource", e.target.value)}
           />
@@ -303,7 +303,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material"
+            placeholder="Eg: Aluminum"
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -326,7 +326,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="height"
-            placeholder="Enter height"
+            placeholder="Eg: 10 cm"
             value={initiallistingsData.height}
             onChange={(e) => handleSelectChange("height", e.target.value)}
           />
@@ -348,7 +348,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="weight"
-            placeholder="Enter weight"
+            placeholder="Eg: 50 kg"
             value={initiallistingsData.weight}
             onChange={(e) => handleSelectChange("weight", e.target.value)}
           />
@@ -370,7 +370,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="numberOfSteps"
-            placeholder="Enter Number Of Steps"
+            placeholder="Eg: 5"
             value={initiallistingsData.numberOfSteps}
             onChange={(e) => handleSelectChange("numberOfSteps", e.target.value)}
           />
@@ -396,7 +396,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="loadCapacity"
-            placeholder="Enter Load Capacity"
+            placeholder="Eg: 300 kg"
             value={initiallistingsData.loadCapacity}
             onChange={(e) => handleSelectChange("loadCapacity", e.target.value)}
           />
@@ -420,7 +420,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryLife"
-            placeholder="Enter Battery Life"
+            placeholder="Eg: 2 hrs"
             value={initiallistingsData.batteryLife}
             onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
           />
@@ -463,7 +463,7 @@ function Ladders({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="wheelSize"
-            placeholder="Enter Wheel Size"
+            placeholder="Eg: 20 cm"
             value={initiallistingsData.wheelSize}
             onChange={(e) => handleSelectChange("wheelSize", e.target.value)}
           />

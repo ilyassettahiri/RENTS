@@ -189,7 +189,7 @@ function Photographies({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Enter brand  name"
+            placeholder="Eg: Canon"
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -213,7 +213,7 @@ function Photographies({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="size"
-            placeholder="Enter size  "
+            placeholder="Eg: 4.5 x 3.0 x 2.8 inches"
             value={initiallistingsData.size}
             onChange={(e) => handleSelectChange("size", e.target.value)}
           />
@@ -288,7 +288,7 @@ function Photographies({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="battery"
-            placeholder="Enter battery  "
+            placeholder="Eg: 1800mAh "
             value={initiallistingsData.battery}
             onChange={(e) => handleSelectChange("battery", e.target.value)}
           />

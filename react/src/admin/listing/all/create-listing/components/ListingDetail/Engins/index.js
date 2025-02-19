@@ -190,7 +190,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Enter type"
+            placeholder="Eg: Excavator"
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -214,7 +214,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="mechanicalCondition"
-            placeholder="Enter Mechanical Condition"
+            placeholder="Eg: Good"
             value={initiallistingsData.mechanicalCondition}
             onChange={(e) => handleSelectChange("mechanicalCondition", e.target.value)}
           />
@@ -237,7 +237,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="seats"
-            placeholder="Enter seats"
+            placeholder="Eg: 4"
             value={initiallistingsData.seats}
             onChange={(e) => handleSelectChange("seats", e.target.value)}
           />
@@ -272,7 +272,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cabType"
-            placeholder="Enter Cab Type"
+            placeholder="Eg: Enclosed"
             value={initiallistingsData.cabType}
             onChange={(e) => handleSelectChange("cabType", e.target.value)}
           />
@@ -309,7 +309,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="couplerType"
-            placeholder="Enter Coupler Type"
+            placeholder="Eg: 5th Wheel"
             value={initiallistingsData.couplerType}
             onChange={(e) => handleSelectChange("couplerType", e.target.value)}
           />
@@ -334,7 +334,7 @@ function Engins({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="hydraulicsType"
-            placeholder="Enter Hydraulics Type"
+            placeholder="Eg: Hydrostatic"
             value={initiallistingsData.hydraulicsType}
             onChange={(e) => handleSelectChange("hydraulicsType", e.target.value)}
           />

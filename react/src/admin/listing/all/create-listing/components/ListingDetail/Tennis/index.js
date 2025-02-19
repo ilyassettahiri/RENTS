@@ -128,7 +128,7 @@ function Tennis({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="tennisTerrain"
-            placeholder="Enter Tennis Terrain"
+            placeholder="Eg: Hard Court"
             value={initiallistingsData.tennisTerrain}
             onChange={(e) => handleSelectChange("tennisTerrain", e.target.value)}
           />
@@ -150,7 +150,7 @@ function Tennis({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brandName"
-            placeholder="Enter Brand Name"
+            placeholder="Eg: Wilson"
             value={initiallistingsData.brandName}
             onChange={(e) => handleSelectChange("brandName", e.target.value)}
           />

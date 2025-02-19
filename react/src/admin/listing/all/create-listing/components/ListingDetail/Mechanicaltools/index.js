@@ -214,7 +214,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="toolType"
-            placeholder="Enter Tool Type"
+            placeholder="Eg: Power Saw"
             value={initiallistingsData.toolType}
             onChange={(e) => handleSelectChange("toolType", e.target.value)}
           />
@@ -251,7 +251,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="powerSource"
-            placeholder="Enter Power Source "
+            placeholder="Eg: Corded "
             value={initiallistingsData.powerSource}
             onChange={(e) => handleSelectChange("powerSource", e.target.value)}
           />
@@ -275,7 +275,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="voltage"
-            placeholder="Enter voltage "
+            placeholder="Eg: 220V "
             value={initiallistingsData.voltage}
             onChange={(e) => handleSelectChange("voltage", e.target.value)}
           />
@@ -300,7 +300,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="batteryLife"
-            placeholder="Enter Battery Life "
+            placeholder="Eg: 5 hrs "
             value={initiallistingsData.batteryLife}
             onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
           />
@@ -322,7 +322,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="bladeDiameter"
-            placeholder="Enter Blade Diameter "
+            placeholder="Eg: 8 cm "
             value={initiallistingsData.bladeDiameter}
             onChange={(e) => handleSelectChange("bladeDiameter", e.target.value)}
           />
@@ -345,7 +345,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="material"
-            placeholder="Enter material "
+            placeholder="Eg: Steel "
             value={initiallistingsData.material}
             onChange={(e) => handleSelectChange("material", e.target.value)}
           />
@@ -369,7 +369,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="style"
-            placeholder="Enter style "
+            placeholder="Eg: Modern "
             value={initiallistingsData.style}
             onChange={(e) => handleSelectChange("style", e.target.value)}
           />
@@ -393,7 +393,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cuttingWidth"
-            placeholder="Enter Cutting Width "
+            placeholder="Eg: 15 cm "
             value={initiallistingsData.cuttingWidth}
             onChange={(e) => handleSelectChange("cuttingWidth", e.target.value)}
           />
@@ -415,7 +415,7 @@ function Mechanicaltools({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="carburetorType"
-            placeholder="Enter Carburetor Type "
+            placeholder="Eg: Single Barrel "
             value={initiallistingsData.carburetorType}
             onChange={(e) => handleSelectChange("carburetorType", e.target.value)}
           />

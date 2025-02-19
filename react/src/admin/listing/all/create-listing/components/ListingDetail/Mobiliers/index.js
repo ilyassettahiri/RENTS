@@ -143,7 +143,7 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="theme"
-            placeholder="Ex: Italian - Japanese - Moroccan  - Indian"
+            placeholder="Eg: Italian - Japanese - Moroccan  - Indian"
             value={initiallistingsData.theme}
             onChange={(e) => handleSelectChange("theme", e.target.value)}
           />
@@ -210,7 +210,7 @@ function Mobiliers({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="festiveDecorations"
-            placeholder="Enter Table Capacity (Number of People)"
+            placeholder="Eg: 5 People"
             value={initiallistingsData.festiveDecorations}
             onChange={(e) => handleSelectChange("festiveDecorations", e.target.value)}
           />

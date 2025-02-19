@@ -216,7 +216,7 @@ function Jobs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="employmentType"
-            placeholder="Enter employment type"
+            placeholder="Eg: CDI"
             value={initiallistingsData.employmentType}
             onChange={(e) => handleSelectChange("employmentType", e.target.value)}
           />
@@ -289,7 +289,7 @@ function Jobs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="salary"
-            placeholder="Ex : 6000 DH"
+            placeholder="Eg : 6000 DH"
             value={initiallistingsData.salary}
             onChange={(e) => handleSelectChange("salary", e.target.value)}
           />
@@ -318,7 +318,7 @@ function Jobs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="responsibilities"
-            placeholder="Ex : Customer Support"
+            placeholder="Eg : Customer Support"
             value={initiallistingsData.responsibilities}
             onChange={(e) => handleSelectChange("responsibilities", e.target.value)}
           />
