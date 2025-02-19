@@ -14,7 +14,7 @@ function menuItem(theme) {
     borderRadius: borderRadius.md,
     transition: transitions.create("background-color", {
       easing: transitions.easing.easeInOut,
-      duration: transitions.duration.standard,
+      
     }),
 
     "&:not(:last-child)": {

@@ -36,11 +36,10 @@ const NotificationItem = forwardRef(({ color, image, title, date, ...rest }, ref
         src={`${process.env.REACT_APP_IMAGE_LISTING_SMALL}${image}`}
         alt={title[0]} // provide alt text for accessibility
         ratio="1/1" // example ratio, can be customized as needed
-        width="100%"
-        height="100%"
-        sx={{ borderRadius: "4px" }} // optional, to apply border-radius or any styles
+       
+        sx={{ width: 45, height: 45,  borderRadius: '8px' }}
+
         
-        disabledEffect={false} // enable image effect
       />
     </SoftBox>
     <SoftBox>

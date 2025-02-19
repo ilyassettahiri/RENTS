@@ -157,8 +157,7 @@ export function DashboardNavbar({  userDetails }) {
   const handleOpenMenu = (event) => setOpenMenu(event.currentTarget);
   const handleCloseMenu = () => {
     setOpenMenu(false);
-    setUnreadCount(0); // Reset unread count when menu is opened
-    navigate("/reservation/upcoming");
+    setUnreadCount(0); 
   };
 
 
@@ -197,12 +196,7 @@ export function DashboardNavbar({  userDetails }) {
           />
         ))
       ) : (
-        <NotificationItem
-          image="/logo/admin.jpg"
-          title={["No new notifications"]}
-          date=""
-          onClick={handleCloseMenu}
-        />
+        <> </>
       )}
     </Menu>
   );

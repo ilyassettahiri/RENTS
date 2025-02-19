@@ -15,13 +15,15 @@ const DefaultItem = forwardRef(({ color, countryCode, title, ...rest }, ref) => 
     ref={ref} 
     display="flex" 
     alignItems="center" 
+    
     sx={{ 
+      
       cursor: 'pointer',  // Add cursor pointer
       '&:hover': { 
         backgroundColor: '#f9f9f9'  // Change background color on hover
       },
       borderRadius: '8px',  // Optional: Add border-radius to enhance hover effect
-      p: 0  // Optional: Add padding for spacing
+      p: 1  // Optional: Add padding for spacing
     }}
   >
     
