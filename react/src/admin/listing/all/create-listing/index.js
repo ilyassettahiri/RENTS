@@ -2381,7 +2381,7 @@ function CreateListing() {
                       <SoftBox p={1}>
                         <FormField
                           type="text"
-                          placeholder="apartment for rent..."
+                          placeholder="Eg: apartment for rent..."
                           label={t("Title")}
                           name="title"
                           value={title.text}

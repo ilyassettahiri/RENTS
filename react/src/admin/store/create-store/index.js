@@ -578,7 +578,7 @@ function CreateStore() {
                         <FormField
                           type="text"
                           label={t("Store Name")}
-                          placeholder={t("Enter store name")}
+                          placeholder="Eg: Brand name"
                           name="name"
                           value={name.text}
                           onChange={changeNameHandler}
@@ -697,7 +697,7 @@ function CreateStore() {
                         <FormField
                           type="text"
                           label={t("Phone")}
-                          placeholder="0611111111"
+                          placeholder="Eg: 0611111111"
                           name="phone"
                           value={phone.text}
                           onChange={changePhoneHandler}
@@ -716,7 +716,7 @@ function CreateStore() {
                           type="text"
                           label={t("Email")}
                           name="email"
-                          placeholder="example@gmail.com"
+                          placeholder="Eg: example@gmail.com"
 
                           value={email.text}
                           onChange={changeEmailHandler}

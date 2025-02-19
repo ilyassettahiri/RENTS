@@ -666,7 +666,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("First Name")}
-              placeholder={t("Enter your first name")}
+              placeholder="Eg: first name"
               name="firstName"
               value={firstName.text}
               onChange={changeFirstNameHandler}
@@ -684,7 +684,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Last Name")}
-              placeholder={t("Enter your last name")}
+              placeholder="Eg: last name"
               inputProps={{ type: "lastName" }}
               name="lastName"
               value={lastName.text}
@@ -761,7 +761,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Email")}
-              placeholder="example@email.com"
+              placeholder="Eg: example@email.com"
               inputProps={{ type: "email" }}
               name="email"
               value={email.text}
@@ -781,14 +781,14 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Confirmation Email")}
-              placeholder="example@email.com"
+              placeholder="Eg: example@email.com"
               inputProps={{ type: "email" }}
             />
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Address")}
-              placeholder={t("Enter your address")}
+              placeholder="Eg: your address"
     
               name="streetAddress"
               value={streetAddress.text}
@@ -808,7 +808,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Phone")}
-              placeholder="06 35 63 16 20"
+              placeholder="Eg: 0611111111"
               inputProps={{ type: "tel" }}
               name="phoneNumber"
               value={phoneNumber.text}
@@ -829,7 +829,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={5}>
             <FormField
               label={t("City")}
-              placeholder="New York"
+              placeholder="Eg: Marrakech"
               name="city"
               value={city.text}
               onChange={changeCityHandler}
@@ -848,7 +848,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} md={2}>
             <FormField
               label={t("Zip")}
-              placeholder="12345"
+              placeholder="Eg: 40000"
               name="zipCode"
               value={zipCode.text}
               onChange={changeZipCodeHandler}
@@ -870,7 +870,7 @@ function BasicInfo({ user }) {
             </SoftTypography>
             <SoftSelect
               label="Country"
-              placeholder="United States"
+              placeholder="Eg: Morocco"
               options={[
                 { value: "USA", label: "United States" },
                 { value: "CAN", label: "Canada" },
