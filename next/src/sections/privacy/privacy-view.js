@@ -25,8 +25,8 @@ export default function PrivacyView({ termData }) {
         maxWidth={false}
         sx={{
           mt: { xs: 4, md: 10 },
-          paddingLeft: { lg: '50px' },
-          paddingRight: { lg: '50px' },
+          paddingLeft: {xs: '5px', lg: '50px' },
+          paddingRight: {xs: '5px', lg: '50px' },
         }}
       >
 

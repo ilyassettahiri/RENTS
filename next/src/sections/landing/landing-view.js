@@ -233,8 +233,8 @@ export default function LandingView({ params }) {
       <Container
         maxWidth={false}
         sx={{
-          paddingLeft: { lg: '50px' },
-          paddingRight: { lg: '50px' },
+          paddingLeft: {xs: '5px', lg: '50px' },
+          paddingRight: {xs: '5px', lg: '50px' },
         }}
       >
         <Stack

@@ -104,8 +104,8 @@ export default function ListingView({ params, listingData, seoDescription }) {
           maxWidth={false}
           sx={{
             overflow: 'hidden',
-            paddingLeft: { lg: '50px' },
-            paddingRight: { lg: '50px' },
+            paddingLeft: {xs: '5px', lg: '50px' },
+            paddingRight: {xs: '5px', lg: '50px' },
           }}
         >
 

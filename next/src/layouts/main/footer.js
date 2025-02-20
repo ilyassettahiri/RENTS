@@ -172,8 +172,8 @@ export default function Footer() {
         sx={{
           overflow: 'hidden',
           py: 2 ,
-          paddingLeft: { lg: '50px' },
-          paddingRight: { lg: '50px' },
+          paddingLeft: {xs: '5px', lg: '50px' },
+          paddingRight: {xs: '5px', lg: '50px' },
           bgcolor: 'black',
           color: 'white',
           borderTopLeftRadius: '20px',

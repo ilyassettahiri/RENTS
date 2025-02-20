@@ -253,8 +253,8 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            paddingLeft: { lg: '50px' },
-            paddingRight: { lg: '50px' },
+            paddingLeft: {xs: '5px', lg: '50px' },
+            paddingRight: {xs: '5px', lg: '50px' },
           }}
         >
           {!emailVerified && isAuthenticated && (

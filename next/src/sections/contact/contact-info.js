@@ -32,8 +32,8 @@ export default function ContactInfo() {
       sx={{
         pt: { xs: 5, md: 5 },
         pb: { xs: 10, md: 15 },
-                paddingLeft: { lg: '50px' },
-        paddingRight: { lg: '50px' },
+                paddingLeft: {xs: '5px', lg: '50px' },
+        paddingRight: {xs: '5px', lg: '50px' },
       }}
     >
       <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>

@@ -17,8 +17,8 @@ export default function AboutOurMission({ profilePicture, third, last }) {
       sx={{
         overflow: 'hidden',
         py: { xs: 5, md: 10 },
-        paddingLeft: { lg: '50px' },
-        paddingRight: { lg: '50px' },
+        paddingLeft: {xs: '5px', lg: '50px' },
+        paddingRight: {xs: '5px', lg: '50px' },
       }}
     >
       <Grid
