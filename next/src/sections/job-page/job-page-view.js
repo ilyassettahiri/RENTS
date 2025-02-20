@@ -80,8 +80,8 @@ export default function JobPageView({ params, jobData, seoDescription }) {
           maxWidth={false}
           sx={{
             overflow: 'hidden',
-            paddingLeft: {xs: '5px', lg: '50px' },
-            paddingRight: {xs: '5px', lg: '50px' },
+            paddingLeft: {xs: '8px', lg: '50px' },
+            paddingRight: {xs: '8px', lg: '50px' },
             mb: 10,
 
           }}

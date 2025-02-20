@@ -31,8 +31,8 @@ export default function HomeHeroSkeleton() {
           top: 0,
           width: '100%',
           height: 1,
-          paddingLeft: {xs: '5px', lg: '50px' },
-          paddingRight: {xs: '5px', lg: '50px' },
+          paddingLeft: {xs: '8px', lg: '50px' },
+          paddingRight: {xs: '8px', lg: '50px' },
           mt: { xs: -4, md: -8 },
         }}
       >

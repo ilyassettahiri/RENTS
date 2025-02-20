@@ -203,8 +203,8 @@ export default function CheckoutView({ params }) {
         overflow: 'hidden',
         pt: 5,
         pb: { xs: 8, md: 15 },
-        paddingLeft: {xs: '5px', lg: '50px' },
-        paddingRight: {xs: '5px', lg: '50px' },
+        paddingLeft: {xs: '8px', lg: '50px' },
+        paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
 

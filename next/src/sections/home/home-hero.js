@@ -103,8 +103,8 @@ export default function HomeHero({ tours, categoryy }) {
               width: '100%',
               position: 'absolute',
 
-              paddingLeft: {xs: '5px', lg: '50px' },
-              paddingRight: {xs: '5px', lg: '50px' },
+              paddingLeft: {xs: '8px', lg: '50px' },
+              paddingRight: {xs: '8px', lg: '50px' },
               mt: { xs: -6, md: -8 } ,
             }}
           >

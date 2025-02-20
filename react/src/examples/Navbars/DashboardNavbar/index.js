@@ -184,6 +184,12 @@ export function DashboardNavbar({  userDetails }) {
       anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
       open={Boolean(openMenu)}
       onClose={handleCloseMenu}
+
+      PaperProps={{
+        sx: {
+          width: "300px", // Adjust this value to make the menu bigger
+        },
+      }}
     >
       {notifications.length > 0 ? (
         notifications.map((notification) => (
@@ -213,6 +219,12 @@ export function DashboardNavbar({  userDetails }) {
       }}
       open={Boolean(openLanguage)}
       onClose={handleCloseLanguage}
+
+      PaperProps={{
+        sx: {
+          width: "250px", // Adjust this value to make the menu bigger
+        },
+      }}
     >
       <DefaultItem
         countryCode="GB"

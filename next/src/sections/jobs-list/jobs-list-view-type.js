@@ -285,8 +285,8 @@ export default function JobsListViewType({listingData, params, seoTitle , seoDes
       sx={{
         mt: { xs: 10, md: 7 },
 
-        paddingLeft: {xs: '5px', lg: '50px' },
-        paddingRight: {xs: '5px', lg: '50px' },
+        paddingLeft: {xs: '8px', lg: '50px' },
+        paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
             <Typography component="h1" variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>

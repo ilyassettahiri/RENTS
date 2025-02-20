@@ -258,8 +258,8 @@ export default function HomeView({ homeData }) {
             right: { md: 0 },
             bottom: { md: 0 },
             mx: { md: 'auto' },
-            paddingLeft: {xs: '5px', lg: '50px' },
-            paddingRight: {xs: '5px', lg: '50px' },
+            paddingLeft: {xs: '8px', lg: '50px' },
+            paddingRight: {xs: '8px', lg: '50px' },
 
             position: { md: 'absolute' },
           }}
@@ -316,8 +316,8 @@ export default function HomeView({ homeData }) {
 
           mt: { xs: -9, md: -4 },
 
-          paddingLeft: {xs: '5px', lg: '50px' },
-          paddingRight: {xs: '5px', lg: '50px' },
+          paddingLeft: {xs: '8px', lg: '50px' },
+          paddingRight: {xs: '8px', lg: '50px' },
           backgroundColor: 'white',
         }}
       >

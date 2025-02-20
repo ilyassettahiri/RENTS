@@ -291,8 +291,8 @@ export default function RestaurantsListViewCity({listingData, params, seoTitle ,
       sx={{
         mt: { xs: 10, md: 7 },
 
-        paddingLeft: {xs: '5px', lg: '50px' },
-        paddingRight: {xs: '5px', lg: '50px' },
+        paddingLeft: {xs: '8px', lg: '50px' },
+        paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
 

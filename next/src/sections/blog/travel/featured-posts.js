@@ -14,8 +14,8 @@ export default function FeaturedPosts({ posts, Loading }) {
       sx={{
         pt: { xs: 0, md: 5 },
         pb: 10,
-        paddingLeft: {xs: '5px', lg: '50px' },
-        paddingRight: {xs: '5px', lg: '50px' },
+        paddingLeft: {xs: '8px', lg: '50px' },
+        paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
       <Box

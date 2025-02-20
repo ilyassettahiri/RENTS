@@ -25,8 +25,8 @@ export default function TermconditionView({ termData }) {
         maxWidth={false}
         sx={{
           mt: { xs: 4, md: 10 },
-          paddingLeft: {xs: '5px', lg: '50px' },
-          paddingRight: {xs: '5px', lg: '50px' },
+          paddingLeft: {xs: '8px', lg: '50px' },
+          paddingRight: {xs: '8px', lg: '50px' },
         }}
       >
 
