@@ -31,7 +31,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
     <>
       <Box
         sx={{
-          columnGap: 4,
+          columnGap: { xs: 2, md: 2 },
           display: 'grid',
           rowGap: { xs: 4, md: 5 },
           gridTemplateColumns: {

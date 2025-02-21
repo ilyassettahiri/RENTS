@@ -52,7 +52,16 @@ export default function ArticleView({ params, articleData }) {
 
 
 
-          <Container sx={{ my: { xs: 5, md: 7 } }}>
+          <Container maxWidth={false} sx={{
+
+
+            my: 5,
+
+            paddingLeft: {xs: '8px', lg: '80px' },
+            paddingRight: {xs: '8px', lg: '80px' },
+
+
+          }}>
             <Grid container spacing={{ md: 12 }}>
               <Grid xs={12} md={8}>
                 <Markdown content={article.attributes.content}  />

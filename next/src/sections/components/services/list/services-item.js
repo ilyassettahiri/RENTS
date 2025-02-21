@@ -242,7 +242,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                 position: 'absolute',
               }}
             >
-              <Stack
+              {/* <Stack
                 spacing={0.6}
                 direction="row"
                 sx={{
@@ -258,155 +258,12 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
                 {formattedDuration}
 
-              </Stack>
+              </Stack> */}
             </Stack>
 
 
           </Box>
 
-          <Stack sx={{ px: 1, py: 1 }}>
-
-
-
-
-
-
-
-              <Stack spacing={4} direction={{ xs: 'row', md: 'row' }}>
-
-
-
-
-                  <Box
-                    sx={{
-                      flexGrow:  1,
-                      gap: 1,
-                      display: 'grid',
-                      gridTemplateColumns: {
-                        xs: 'repeat(1, 1fr)',
-                        sm: 'repeat(1, 1fr)',
-                        md: 'repeat(1, 1fr)',
-                        lg: 'repeat(1, 1fr)',
-                      },
-                    }}
-                  >
-
-
-
-                    <Stack spacing={1} direction="row" alignItems="center">
-                      <Avatar
-                        variant="rounded"
-                        alt={title}
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
-                        sx={{ width: 35, height: 35 }}
-                      />
-
-                      <Stack spacing={0}>
-
-
-
-
-
-
-
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                            <TextMaxLine variant="body0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                              {capitalizeFirstLetter(seller.name)}
-                            </TextMaxLine>
-                            <Verified />
-                          </Box>
-
-
-
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              sx={{ typography: 'body2', color: 'text.secondary' }}
-                            >
-                                <LocationIcon width={17} height={15} color="#637381"   />
-
-
-                                  <Box sx={{ml: 0.3, typography: 'caption' }}>
-
-
-                                    <TextMaxLine variant="caption" line={1}>
-
-                                      {capitalizeFirstLetter(city)}
-                                    </TextMaxLine>
-
-                                  </Box>
-
-
-
-                            </Stack>
-
-
-                      </Stack>
-
-                    </Stack>
-
-                  </Box>
-
-
-
-
-                  <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
-
-                    <StyledButton aria-label="faok icone">
-
-                      <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
-                    </StyledButton>
-
-
-                    <StyledButton aria-label="faok icon">
-
-                      <WhatsappIcon width={21}
-
-
-
-                      onClick={() => {
-                        const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                        const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
-
-                        window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
-
-                      }}
-
-                      />
-                    </StyledButton>
-
-
-
-                    <StyledButton aria-label="faok ircon">
-
-                      <ChatIcon width={21} onClick={handleChatClick}/>
-
-                    </StyledButton>
-
-
-
-
-
-
-
-
-
-                  </Stack>
-
-
-
-
-
-
-
-              </Stack>
-
-
-
-
-
-
-          </Stack>
 
 
 
@@ -416,7 +273,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
             alignItems="center"
             justifyContent="space-between"
 
-            sx={{ px: 1,my:1 }}
+            sx={{ px: 1, my: 3 }}
 
           >
                 <Stack  >
@@ -467,26 +324,156 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-          <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
+          <Divider sx={{ borderStyle: 'dashed',  }} />
 
 
 
-          <Grid container   sx={{ p: 1, pb: 2, typography: 'body2', color: 'text.secondary', textTransform: 'capitalize' }}>
-            <Grid xs={12}>
-              <Stack direction="row" sx={{ typography: 'body2' }}>
-                <UserIcon width={22} height={22}/>
 
 
 
-                      <TextMaxLine variant="body2" line={1} sx={{ ml: 1 }}>
+            <Stack sx={{ px: 1, py: 1 }}>
 
-                          {capitalizeFirstLetter(jobtype)}
-                      </TextMaxLine>
 
-              </Stack>
-            </Grid>
-          </Grid>
 
+
+
+
+
+            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }}>
+
+
+
+
+                <Box
+                  sx={{
+                    flexGrow:  1,
+                    gap: 1,
+                    display: 'grid',
+                    gridTemplateColumns: {
+                      xs: 'repeat(1, 1fr)',
+                      sm: 'repeat(1, 1fr)',
+                      md: 'repeat(1, 1fr)',
+                      lg: 'repeat(1, 1fr)',
+                    },
+                  }}
+                >
+
+
+
+                  <Stack spacing={1} direction="row" alignItems="center">
+                    <Avatar
+                      variant="rounded"
+                      alt={title}
+                      src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
+                      sx={{ width: 40, height: 40 }}
+                    />
+
+                    <Stack spacing={0}>
+
+
+
+
+
+
+
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                          <TextMaxLine variant="body0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {capitalizeFirstLetter(seller.name)}
+                          </TextMaxLine>
+                          <Verified />
+                        </Box>
+
+
+
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            sx={{ typography: 'body2', color: 'text.secondary' }}
+                          >
+                              <LocationIcon width={17} height={15} color="#637381"   />
+
+
+                                <Box sx={{ml: 0.3, typography: 'caption' }}>
+
+
+                                  <TextMaxLine variant="caption" line={1}>
+
+                                    {capitalizeFirstLetter(city)}
+                                  </TextMaxLine>
+
+                                </Box>
+
+
+
+                          </Stack>
+
+
+                    </Stack>
+
+                  </Stack>
+
+                </Box>
+
+
+
+
+                <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
+
+                  <StyledButton aria-label="faok icone">
+
+                    <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                  </StyledButton>
+
+
+                  <StyledButton aria-label="faok icon">
+
+                    <WhatsappIcon width={21}
+
+
+
+                    onClick={() => {
+                      const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+                      const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
+
+                      window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
+                    }}
+
+                    />
+                  </StyledButton>
+
+
+
+                  <StyledButton aria-label="faok ircon">
+
+                    <ChatIcon width={21} onClick={handleChatClick}/>
+
+                  </StyledButton>
+
+
+
+
+
+
+
+
+
+                </Stack>
+
+
+
+
+
+
+
+            </Stack>
+
+
+
+
+
+
+            </Stack>
 
 
           <Popover

@@ -27,7 +27,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
     <>
       <Box
         sx={{
-          columnGap: { xs: 2, md: 3 },
+          columnGap: { xs: 2, md: 2 },
           display: 'grid',
           rowGap: { xs: 4, md: 5 },
           gridTemplateColumns: {

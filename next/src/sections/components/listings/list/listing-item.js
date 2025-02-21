@@ -207,7 +207,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
               }}
             >
 
-            <Stack
+            {/* <Stack
                 spacing={0.5}
                 direction="row"
                 sx={{
@@ -221,10 +221,10 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 }}
               >
 
-                <TimeIcon color="white" sx={{ mr: 0.2, mt: 0.5 }} width={14} />
+                <TimeIcon color="white" sx={{ mr: 0.2 }} width={14} />
 
                  {formattedDuration}
-            </Stack>
+            </Stack> */}
 
             </Stack>
           </Box>
@@ -295,7 +295,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
           {/* Seller */}
 
-          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 2, px: 1 }}>
+          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 1, px: 1 }}>
 
 
 

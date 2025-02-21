@@ -47,42 +47,42 @@ export const typography = {
   fontWeightBold: 700,
   h1: {
     fontWeight: 700,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(20),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 20, md: 24, lg: 24 }),
   },
   h2: {
     fontWeight: 700,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(22),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 25, lg: 26}),
   },
   h3: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h4: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h5: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
   h6: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
@@ -90,7 +90,7 @@ export const typography = {
 
   subtitle0: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(15),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 15, md: 15, lg: 15 }),
@@ -98,7 +98,7 @@ export const typography = {
 
   body0: {
     fontWeight: 500,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(15),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 15, md: 15, lg: 15 }),
@@ -106,7 +106,7 @@ export const typography = {
 
   bodyh6: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(16),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
@@ -114,7 +114,7 @@ export const typography = {
 
   bodyh5: {
     fontWeight: 600,
-    lineHeight: 28 / 18,
+    lineHeight: 2,
     fontSize: pxToRem(22),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
@@ -123,7 +123,7 @@ export const typography = {
 
   articleH1: {
     fontWeight: 700,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(40),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 40, md: 40, lg: 40 }),
@@ -132,7 +132,7 @@ export const typography = {
 
   homeH1: {
     fontWeight: 700,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(30),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 30, md: 30, lg: 30 }),
@@ -141,20 +141,20 @@ export const typography = {
 
   subtitle1: {
     fontWeight: 600,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(16),
   },
   subtitle2: {
     fontWeight: 600,
-    lineHeight: 22 / 14,
+    lineHeight: 2,
     fontSize: pxToRem(14),
   },
   body1: {
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(16),
   },
   body2: {
-    lineHeight: 22 / 14,
+    lineHeight: 2,
     fontSize: pxToRem(14),
   },
   caption: {
@@ -163,13 +163,13 @@ export const typography = {
   },
   overline: {
     fontWeight: 700,
-    lineHeight: 1.5,
+    lineHeight: 2,
     fontSize: pxToRem(12),
     textTransform: 'uppercase',
   },
   button: {
     fontWeight: 700,
-    lineHeight: 24 / 14,
+    lineHeight: 2,
     fontSize: pxToRem(14),
     textTransform: 'capitalize',
   },
