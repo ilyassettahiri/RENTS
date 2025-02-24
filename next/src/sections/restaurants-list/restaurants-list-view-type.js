@@ -296,7 +296,7 @@ export default function RestaurantsListViewType({listingData, params, seoTitle ,
 
 
 
-                <ServicesHero/>
+                <ServicesHero categoryy="restaurants"/>
 
 
 

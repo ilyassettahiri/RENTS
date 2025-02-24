@@ -207,7 +207,7 @@ export default function ServicesListView({ listingData }) {
 
 
 
-                <ServicesHero/>
+                <ServicesHero categoryy="services"/>
 
 
 

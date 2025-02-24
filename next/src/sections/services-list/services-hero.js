@@ -3,6 +3,7 @@
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import PropTypes from 'prop-types';
 
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
@@ -14,7 +15,7 @@ import Image from 'src/components/image';
 
 
 
-export default function ServicesHero() {
+export default function ServicesHero({categoryy }) {
 
 
 
@@ -40,7 +41,7 @@ export default function ServicesHero() {
             height: '100%',
           }}
         >
-                 <CarouselItem/>
+                 <CarouselItem categoryy={categoryy}/>
 
         </Box>
 
@@ -54,13 +55,17 @@ export default function ServicesHero() {
   );
 }
 
+ServicesHero.propTypes = {
+
+  categoryy: PropTypes.string.isRequired,
+
+};
 
 
 
 
 
-
-function CarouselItem() {
+function CarouselItem({ categoryy }) {
   const theme = useTheme();
 
   const renderOverlay = (
@@ -112,9 +117,9 @@ function CarouselItem() {
       >
         {renderOverlay}
         <Image
-          alt="find reliable services near you on RENTS.ma"
+          alt={`Hero image for ${categoryy} category`}
           priority
-          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/cars.jpg`}
+          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,
             height: { xs: 1, md: '55vh' },
@@ -125,3 +130,7 @@ function CarouselItem() {
   );
 }
 
+CarouselItem.propTypes = {
+  categoryy: PropTypes.string.isRequired,
+
+};
