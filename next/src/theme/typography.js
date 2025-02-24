@@ -50,14 +50,14 @@ export const typography = {
     lineHeight: 2,
     fontSize: pxToRem(20),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 20, md: 24, lg: 24 }),
+    ...responsiveFontSizes({ sm: 18, md: 24, lg: 24 }),
   },
   h2: {
     fontWeight: 700,
     lineHeight: 2,
-    fontSize: pxToRem(22),
+    fontSize: pxToRem(20),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 25, lg: 26}),
+    ...responsiveFontSizes({ sm: 18, md: 24, lg: 24 }),
   },
   h3: {
     fontWeight: 600,
@@ -93,7 +93,7 @@ export const typography = {
     lineHeight: 2,
     fontSize: pxToRem(15),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 15, md: 15, lg: 15 }),
+    ...responsiveFontSizes({ sm: 16, md: 16, lg: 16 }),
   },
 
   body0: {
@@ -113,11 +113,11 @@ export const typography = {
   },
 
   bodyh5: {
-    fontWeight: 600,
+    fontWeight: 700,
     lineHeight: 2,
-    fontSize: pxToRem(22),
+    fontSize: pxToRem(20),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 22, md: 22, lg: 22 }),
+    ...responsiveFontSizes({ sm: 18, md: 20, lg: 20 }),
   },
 
 

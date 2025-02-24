@@ -64,11 +64,11 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
 
               <Stack direction="row" alignItems="center" justifyContent="space-between">
-                <Typography sx={{ typography: 'h5' }}>Salary</Typography>
+                <Typography sx={{ typography: 'h1' }}>Salary</Typography>
                 <ProductPrice
                   price={price}
                   per={per}
-                  sx={{ typography: 'h5' }}
+                  sx={{ typography: 'h1' }}
                 />
               </Stack>
 

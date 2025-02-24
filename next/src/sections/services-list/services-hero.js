@@ -24,7 +24,7 @@ export default function ServicesHero({categoryy }) {
 
 
   return (
-    <Box sx={{ minHeight: { md: '55vh' }, position: 'relative' }}>
+    <Box sx={{ minHeight: { md: '60vh' }, position: 'relative' }}>
 
         <Box
           sx={{
@@ -122,7 +122,7 @@ function CarouselItem({ categoryy }) {
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,
-            height: { xs: 1, md: '55vh' },
+            height: { xs: 1, md: '60vh' },
           }}
         />
       </Box>

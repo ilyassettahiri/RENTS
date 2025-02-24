@@ -6,6 +6,7 @@ import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import { useTranslate } from 'src/locales/use-locales';
+import Box from '@mui/material/Box';
 
 import { paths as getPaths } from 'src/routes/paths';
 
@@ -24,13 +25,10 @@ import PostSocialsShare from './common/post-socials-share';
 export default function ArticleView({ params, articleData }) {
 
 
-  const { url } = params;
 
 
 
-    const { currentLang } = useTranslate();
 
-  const paths = getPaths(currentLang.value);
 
 
 
@@ -43,9 +41,13 @@ export default function ArticleView({ params, articleData }) {
   return (
     <>
 
-          <PostHero post={article} />
 
 
+
+          <Box sx={{ position: 'relative' }}>
+            <PostHero post={article} />
+
+          </Box>
 
 
 
@@ -55,11 +57,16 @@ export default function ArticleView({ params, articleData }) {
           <Container maxWidth={false} sx={{
 
 
-            my: 5,
+            py: 2,
 
             paddingLeft: {xs: '8px', lg: '80px' },
             paddingRight: {xs: '8px', lg: '80px' },
+            position: 'relative',
+            zIndex: 1,
+            borderRadius: '20px',
+            backgroundColor: 'white',
 
+            mt: { xs: -3, md: -3 },
 
           }}>
             <Grid container spacing={{ md: 12 }}>
