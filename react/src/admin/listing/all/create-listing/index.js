@@ -1145,7 +1145,7 @@ function CreateListing() {
   
     // Check for errors
     const isEmpty = newText.trim().length === 0;
-    const isTooLong = newText.length > 1055;
+    const isTooLong = newText.length > 2055;
     const containsUrl = urlPattern.test(newText);
     const containsImg = imgPattern.test(newText);
   
@@ -1156,7 +1156,7 @@ function CreateListing() {
       textError: isEmpty
         ? "The Description is required"
         : isTooLong
-        ? "The Description cannot exceed 1055 characters"
+        ? "The Description cannot exceed 2055 characters"
         : containsUrl
         ? "The Description cannot contain URLs"
         : containsImg
