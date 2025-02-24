@@ -5,6 +5,8 @@ import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
 
 import { useTranslate } from 'src/locales/use-locales';
+import Box from '@mui/material/Box';
+import { alpha } from '@mui/material/styles';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
@@ -22,6 +24,7 @@ import Stack from '@mui/material/Stack';
 
 import ServiceList from '../components/services/list/services-list';
 
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
@@ -189,56 +192,14 @@ export default function ServicesListView({ listingData }) {
 
 
   return (
-    <Container
-      maxWidth={false}
-      sx={{
-        mt: { xs: 10, md: 7 },
-
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
-      }}
-    >
 
 
 
-
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-                  Discover Trusted Services Across Morocco
-                  From cleaning and maintenance to event planning and personal care, find reliable services near you on RENTS.ma. Explore, compare, and connect with professionals for all your needs.
+    <>
 
 
 
-              </Typography>
-
-
-
-
-                    <ServiceSearch
-
-                      categories={categories}
-                      keywordCategoryMap={keywordCategoryMap}
-
-                      onSearch={handleSearch}
-                      sx={{
-                        color: { md: 'common.white' },
-                        colorr: "black",
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#919EAB',
-                        },
-
-                        bgcolor: (theme) => ({
-
-                          md: theme.palette.common.white, // Adjusted as `alpha` was not defined
-                        }),
-                      }}
-                    />
-
-
-
-
-
-        <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
+            <Box sx={{ position: 'relative' }}>
 
 
 
@@ -246,14 +207,132 @@ export default function ServicesListView({ listingData }) {
 
 
 
+                <ServicesHero/>
 
 
-      <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-          pagination={initialData?.pagination}
-          onPageChange={setCurrentPage}
-      />
-    </Container>
+
+
+
+
+                <Container
+
+                maxWidth={false}
+
+                sx={{
+                mb: { xs: 20, md: 20 },
+                mt: { xs: -20, md: 0 },
+
+                left: { md: 0 },
+                right: { md: 0 },
+                bottom: { md: 0 },
+                mx: { md: 'auto' },
+                paddingLeft: {xs: '8px', lg: '50px' },
+                paddingRight: {xs: '8px', lg: '50px' },
+
+                position: { md: 'absolute' },
+                }}
+                >
+
+
+
+
+
+
+                      <ServiceSearch
+
+                        categories={categories}
+                        keywordCategoryMap={keywordCategoryMap}
+
+                        onSearch={handleSearch}
+                        sx={{
+                          color: { md: 'common.white' },
+
+                          colorr: "white",
+
+                          placeholderColor: {
+                            xs: '#919EAB',
+                            md: '#F4F6F8',
+                          },
+
+                          bgcolor: (theme) => ({
+
+                            md: alpha(theme.palette.common.white, 0.08),
+                          }),
+                          }}
+                      />
+
+
+
+
+
+
+
+
+
+
+
+
+                </Container>
+
+
+            </Box>
+
+
+          <Container
+                    maxWidth={false}
+                    sx={{
+                      position: 'relative',
+                      zIndex: 1,
+                      borderRadius: '20px',
+
+                      mt: { xs: -10, md: -10 },
+
+                      paddingLeft: {xs: '8px', lg: '50px' },
+                      paddingRight: {xs: '8px', lg: '50px' },
+                      backgroundColor: 'white',
+                    }}
+          >
+
+
+
+
+                    <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
+                        Discover Trusted Services Across Morocco
+                        From cleaning and maintenance to event planning and personal care, find reliable services near you on RENTS.ma. Explore, compare, and connect with professionals for all your needs.
+
+
+
+                    </Typography>
+
+
+
+
+
+
+
+
+
+              <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
+
+
+
+
+
+
+
+
+
+            <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+                pagination={initialData?.pagination}
+                onPageChange={setCurrentPage}
+            />
+          </Container>
+
+
+    </>
+
   );
 }
 

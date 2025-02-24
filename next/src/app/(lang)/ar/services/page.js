@@ -117,7 +117,7 @@ export default async function ServicesPage() {
 
 
       return (
-        <MainLayout>
+        <MainLayout headerOnDark headerColor="white">
           {/* Page-Specific Structured Data */}
           <Script
             type="application/ld+json"

@@ -121,7 +121,7 @@ export default async function RestaurantsPageType ({ params }) {
 
 
       return (
-        <MainLayout>
+        <MainLayout headerOnDark headerColor="white">
           <Script
             type="application/ld+json"
             id="restaurants-type-page-structured-data"

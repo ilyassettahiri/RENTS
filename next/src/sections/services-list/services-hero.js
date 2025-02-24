@@ -1,0 +1,127 @@
+'use client';
+
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+
+import Typography from '@mui/material/Typography';
+import { alpha, useTheme } from '@mui/material/styles';
+import { bgGradient } from 'src/theme/css';
+import Image from 'src/components/image';
+
+
+
+
+
+
+export default function ServicesHero() {
+
+
+
+
+
+
+
+  return (
+    <Box sx={{ minHeight: { md: '55vh' }, position: 'relative' }}>
+
+        <Box
+          sx={{
+            position: 'relative',
+            display: 'block',
+            overflow: 'hidden',
+            margin: 0,
+            padding: 0,
+            opacity: 1,
+            alignItems: 'center',
+            color: '#FFFFFF',
+            zIndex: 0,
+            width: '100%',
+            height: '100%',
+          }}
+        >
+                 <CarouselItem/>
+
+        </Box>
+
+
+
+
+
+
+
+    </Box>
+  );
+}
+
+
+
+
+
+
+
+function CarouselItem() {
+  const theme = useTheme();
+
+  const renderOverlay = (
+    <Box
+      sx={{
+        ...bgGradient({
+          startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
+          endColor: `${theme.palette.common.black} 100%`,
+        }),
+        backgroundColor: alpha(theme.palette.common.black, 0.24),
+        top: 0,
+        left: 0,
+        zIndex: 8,
+        width: 1,
+        height: 1,
+        position: 'absolute',
+      }}
+    />
+  );
+
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        textAlign: 'center',
+        alignItems: 'center',
+        position: 'relative',
+        color: 'common.white',
+        justifyContent: 'center',
+      }}
+    >
+      <Stack
+        alignItems="center"
+        sx={{
+          zIndex: 9,
+          py: { xs: 30, md: 0 },
+          position: { md: 'absolute' },
+        }}
+      />
+      <Box
+        sx={{
+          width: 1,
+          height: 1,
+          position: {
+            xs: 'absolute',
+            md: 'relative',
+          },
+        }}
+      >
+        {renderOverlay}
+        <Image
+          alt="find reliable services near you on RENTS.ma"
+          priority
+          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/cars.jpg`}
+          sx={{
+            width: 1,
+            height: { xs: 1, md: '55vh' },
+          }}
+        />
+      </Box>
+    </Box>
+  );
+}
+

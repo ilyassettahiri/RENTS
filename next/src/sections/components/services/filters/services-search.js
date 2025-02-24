@@ -122,8 +122,8 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
         {renderSearchs}
 
       </Box>
-      <Box  sx={{  display: { xs: 'block', md: 'none' }}}>
-        <Button sx={{ py: 1.5,...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
+      <Box  sx={{ mx: 2, display: { xs: 'block', md: 'none' }}}>
+        <Button size="large" sx={{ ...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={28} height={28} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
           Search
         </Button>
 

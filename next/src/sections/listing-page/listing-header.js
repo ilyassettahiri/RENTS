@@ -61,7 +61,7 @@ const StyledButton = styled((props) => (
   </CardActionArea>
 ))(({ theme }) => ({
   ...theme.typography.body0,
-  padding: `${theme.spacing(0.9)} ${theme.spacing(1.5)}`,
+  padding: `${theme.spacing(0.5)} ${theme.spacing(1.5)}`,
   borderRadius: theme.shape.borderRadius,
   border: `solid 1px ${theme.palette.divider}`,
 }));
@@ -178,31 +178,14 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
   return (
     <>
-      <Stack
-        spacing={3}
-        direction={{ xs: 'row', md: 'row' }}
-        sx={{
-          mb: 2,
-        }}
-      >
-        <Typography variant="h1" component="h1" sx={{ flexGrow: 1, pr: { md: 10 } }}>
+
+        <Typography variant="h1" component="h1" sx={{ mb: 2, }}>
 
           {capitalizeFirstLetter(title)}
         </Typography>
 
-        <Stack direction="row" alignItems="center" flexShrink={0}>
 
 
-          <Checkbox
-            color="error"
-            checked={favorite}
-            onChange={handleChangeFavorite}
-            icon={<FavoriteIcon color="black"/>}
-            checkedIcon={<FavoriteFilledIcon />}
-            inputProps={{ 'aria-label': 'favorite icon' }}
-          />
-        </Stack>
-      </Stack>
 
       <Stack spacing={3} direction={{ xs: 'row', md: 'row' }}>
 
@@ -257,7 +240,18 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
+            <Stack direction="row" alignItems="center" flexShrink={0} ml="auto">
 
+
+              <Checkbox
+                color="error"
+                checked={favorite}
+                onChange={handleChangeFavorite}
+                icon={<FavoriteIcon color="black"/>}
+                checkedIcon={<FavoriteFilledIcon />}
+                inputProps={{ 'aria-label': 'favorite icon' }}
+              />
+            </Stack>
 
 
 
@@ -292,10 +286,10 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                 variant="rounded"
                 alt={title}
                 src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
-                sx={{ width: 55, height: 55 }}
+                sx={{ width: 60, height: 60 }}
               />
 
-              <Stack spacing={0.7}>
+              <Stack spacing={0.5}>
 
 
 
@@ -342,7 +336,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                             alignItems="center"
                             sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                              <StoreIcon  color="#637381"/>
+                              <StoreIcon  color="#637381" width={20}/>
                               <Link component={RouterLink}
 
                               href={`${paths.eCommerce.stores}/${sellerUrl}`}

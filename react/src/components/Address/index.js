@@ -81,6 +81,8 @@ function Address({ address, onAddressChange }) {
                 { value: 'Settat', label: t('Settat') },
                 { value: 'Ksar-el-kbir', label: t('Ksar El Kbir') },
                 { value: 'Larache', label: t('Larache') },
+                { value: 'Chefchaouen', label: t('Chefchaouen') },
+
                 { value: 'Khemisset', label: t('Khemisset') },
                 { value: 'Guelmim', label: t('Guelmim') },
                 { value: 'Berrechid', label: t('Berrechid') },
@@ -95,6 +97,8 @@ function Address({ address, onAddressChange }) {
                 { value: 'Tifelt', label: t('Tifelt') },
                 { value: 'Ouarzazate', label: t('Ouarzazate') },
                 { value: 'Zagora', label: t('Zagora') },
+                { value: 'Merzouga', label: t('Merzouga') },
+
                 { value: 'Taghazout', label: t('Taghazout') },
                 { value: 'Essaouira', label: t('Essaouira') },
                 { value: 'Taroudant', label: t('Taroudant') },

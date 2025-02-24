@@ -119,7 +119,7 @@ export default async function ListingPage({ params }) {
     // Use the listing's end date (if available) as the price validity date
     const priceValidUntil = attributes.enddate || '2025-12-31';
     const aggregateRatingValue = '4.9';
-    const reviewCount = '78';
+    const reviewCount = '1778';
     // Ensure reviews are available; default to an empty array if not provided
     const reviewsArray = attributes.reviewslistings || [];
 

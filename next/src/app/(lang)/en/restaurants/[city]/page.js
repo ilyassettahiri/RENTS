@@ -159,7 +159,7 @@ export default async function RestaurantsPageCity ({ params }) {
 
 
       return (
-        <MainLayout>
+        <MainLayout headerOnDark headerColor="white">
           <Script
             type="application/ld+json"
             id="restaurants-city-page-structured-data"
