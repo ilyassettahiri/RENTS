@@ -19,12 +19,12 @@ import CrudService from 'src/services/cruds-service';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
 import ServiceList from '../components/services/list/services-list';
 
-import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
@@ -220,8 +220,8 @@ export default function ServicesListView({ listingData }) {
                 maxWidth={false}
 
                 sx={{
-                mb: { xs: 20, md: 20 },
-                mt: { xs: -20, md: 0 },
+                mb: { xs: 17, md: 20 },
+                mt: { xs: -20, md: -10 },
 
                 left: { md: 0 },
                 right: { md: 0 },
@@ -286,7 +286,7 @@ export default function ServicesListView({ listingData }) {
                       zIndex: 1,
                       borderRadius: '20px',
 
-                      mt: { xs: -10, md: -10 },
+                      mt: { xs: -8, md: -8 },
 
                       paddingLeft: {xs: '8px', lg: '50px' },
                       paddingRight: {xs: '8px', lg: '50px' },
@@ -294,6 +294,7 @@ export default function ServicesListView({ listingData }) {
                     }}
           >
 
+                    <Stack sx={{ py: 4,   }}/>
 
 
 
@@ -313,7 +314,7 @@ export default function ServicesListView({ listingData }) {
 
 
 
-              <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
+
 
 
 

@@ -16,6 +16,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useRouter, useSearchParams} from 'src/routes/hooks';
 import Typography from '@mui/material/Typography';
 
+import Box from '@mui/material/Box';
+import { alpha } from '@mui/material/styles';
 
 import CrudService from 'src/services/cruds-service';
 
@@ -31,6 +33,7 @@ import { ProductFilters } from 'src/sections/home/product-filters';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 import ServiceList from '../components/services/list/services-list';
@@ -280,104 +283,181 @@ export default function ServicesListViewType({listingData, params, seoTitle , se
 
 
   return (
-    <Container
-      maxWidth={false}
-      sx={{
-        mt: { xs: 10, md: 7 },
-
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
-      }}
-    >
 
 
 
-            <Typography component="h1" variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
-            <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
+    <>
+
+
+
+            <Box sx={{ position: 'relative' }}>
 
 
 
 
 
-                    <ServiceSearch
 
-                      categories={categories}
-                      keywordCategoryMap={keywordCategoryMap}
 
-                      onSearch={handleSearch}
-                      sx={{
-                        color: { md: 'common.white' },
-                        colorr: "black",
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#919EAB',
-                        },
-
-                        bgcolor: (theme) => ({
-
-                          md: theme.palette.common.white, // Adjusted as `alpha` was not defined
-                        }),
-                      }}
-                    />
+                <ServicesHero/>
 
 
 
-        <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
 
 
-        <Stack direction="row" justifyContent="space-between" sx={{ my: 1, }}>
-          <Stack spacing={2.5} >
 
-              <ProductFilters
-                filters={filters}
-                canReset={canReset}
-                open={openFilters.value}
-                onOpen={openFilters.onTrue}
-                onClose={openFilters.onFalse}
-                options={{
 
-                  ratings: PRODUCT_RATING_OPTIONS,
-                  genders: PRODUCT_GENDER_OPTIONS,
-                  categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
+                <Container
+
+                maxWidth={false}
+
+                sx={{
+                mb: { xs: 17, md: 20 },
+                mt: { xs: -20, md: -10 },
+
+                left: { md: 0 },
+                right: { md: 0 },
+                bottom: { md: 0 },
+                mx: { md: 'auto' },
+                paddingLeft: {xs: '8px', lg: '50px' },
+                paddingRight: {xs: '8px', lg: '50px' },
+
+                position: { md: 'absolute' },
                 }}
-              />
-
-          </Stack>
-
-          <Stack alignItems="flex-end" spacing={2.5} >
-            <ProductSort  sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-
-          </Stack>
-        </Stack>
-
-
-
-        <Stack direction="row" justifyContent="space-between" >
-          <Stack spacing={2.5} sx={{ my: 3 }}>
-            {canReset && renderResults}
-          </Stack>
-
-
-        </Stack>
-
-
-
-
-        {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+                >
 
 
 
 
 
 
+                      <ServiceSearch
+
+                        categories={categories}
+                        keywordCategoryMap={keywordCategoryMap}
+
+                        onSearch={handleSearch}
+                        sx={{
+                          color: { md: 'common.white' },
+
+                          colorr: "white",
+
+                          placeholderColor: {
+                            xs: '#919EAB',
+                            md: '#F4F6F8',
+                          },
+
+                          bgcolor: (theme) => ({
+
+                            md: alpha(theme.palette.common.white, 0.08),
+                          }),
+                          }}
+                      />
 
 
-      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-      pagination={initialData?.pagination}
-          onPageChange={setCurrentPage}
-      />
-    </Container>
+
+
+
+
+
+
+
+
+
+                </Container>
+
+
+            </Box>
+
+
+
+                <Container
+                                      maxWidth={false}
+                                      sx={{
+                                        position: 'relative',
+                                        zIndex: 1,
+                                        borderRadius: '20px',
+
+                                        mt: { xs: -8, md: -8 },
+
+                                        paddingLeft: {xs: '8px', lg: '50px' },
+                                        paddingRight: {xs: '8px', lg: '50px' },
+                                        backgroundColor: 'white',
+                                      }}
+                >
+
+
+                        <Stack sx={{ py: 4,   }}/>
+
+                        <Typography component="h1" variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+                        <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
+
+
+
+
+
+
+
+
+
+
+
+                    <Stack direction="row" justifyContent="space-between" sx={{ my: 1, }}>
+                      <Stack spacing={2.5} >
+
+                          <ProductFilters
+                            filters={filters}
+                            canReset={canReset}
+                            open={openFilters.value}
+                            onOpen={openFilters.onTrue}
+                            onClose={openFilters.onFalse}
+                            options={{
+
+                              ratings: PRODUCT_RATING_OPTIONS,
+                              genders: PRODUCT_GENDER_OPTIONS,
+                              categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
+                            }}
+                          />
+
+                      </Stack>
+
+                      <Stack alignItems="flex-end" spacing={2.5} >
+                        <ProductSort  sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
+
+                      </Stack>
+                    </Stack>
+
+
+
+                    <Stack direction="row" justifyContent="space-between" >
+                      <Stack spacing={2.5} sx={{ my: 3 }}>
+                        {canReset && renderResults}
+                      </Stack>
+
+
+                    </Stack>
+
+
+
+
+                    {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+
+
+
+
+
+
+
+
+                  <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+                  pagination={initialData?.pagination}
+                      onPageChange={setCurrentPage}
+                  />
+                </Container>
+
+
+    </>
   );
 }
 
