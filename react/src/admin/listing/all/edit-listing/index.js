@@ -757,8 +757,12 @@ function EditListing() {
   
 
   const [motosData, setMotosData] = useState({
+    motoTypes: '',
+    brand: '',
+
     condition: '',
     gearbox: '',
+    
     insurance: '',
     power: '',
     speed: '',
@@ -2243,6 +2247,8 @@ function EditListing() {
             
             setMotosData({
               condition: fetchedData.motos.condition || '',
+              motoTypes: fetchedData.motos.motoTypes || '',
+              brand: fetchedData.motos.brand || '',
               gearbox: fetchedData.motos.gearbox || '',
               insurance: fetchedData.motos.insurance || '',
               power: fetchedData.motos.power || '',

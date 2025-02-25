@@ -29,6 +29,10 @@ const icon7 = `${imagePath}/categoryicons/motos/power_in_watts.svg`;
 const icon8 = `${imagePath}/categoryicons/motos/toolkit.svg`;
 const icon9 = `${imagePath}/categoryicons/motos/transmission.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon12 = `${imagePath}/categoryicons/photographies/brand.svg`;
+const icon13 = `${imagePath}/categoryicons/motos/motocycle.svg`;
+
+
 
 export {
   icon1,
@@ -40,7 +44,9 @@ export {
   icon7,
   icon8,
   icon9,
-  icon30
+  icon30,
+  icon12,
+  icon13
 };
 
 
@@ -78,9 +84,51 @@ const MotorcycleSpeed = [
   { value: '250 mph (402 km/h)', label: '250 mph (402 km/h)' }
 ];
 const MotorcycleCondition = [
-  { value: 'new', label: 'New' },
-  { value: 'used', label: 'Used' }
+  { value: 'Excellent', label: 'Excellent' },
+  { value: 'Good', label: 'Good' },
+  { value: 'Fair', label: 'Fair' },
+  { value: 'Poor', label: 'Poor' }
 ];
+
+
+const MotorcyclemotoTypes = [
+  { value: 'sport', label: 'Sport' },
+  { value: 'cruiser', label: 'Cruiser' },
+  { value: 'touring', label: 'Touring' },
+  { value: 'standard', label: 'Standard' },
+  { value: 'dual-sport', label: 'Dual-Sport' },
+  { value: 'off-road', label: 'Off-Road' },
+  { value: 'dirt-bike', label: 'Dirt Bike' },
+  { value: 'scooter', label: 'Scooter' },
+  { value: 'moped', label: 'Moped' },
+  { value: 'cafe-racer', label: 'Cafe Racer' },
+  { value: 'bagger', label: 'Bagger' },
+  { value: 'chopper', label: 'Chopper' },
+  { value: 'bobber', label: 'Bobber' },
+  { value: 'electric', label: 'Electric' },
+  { value: 'quad', label: 'Quad' },
+  { value: 'enduro', label: 'Enduro' }
+];
+
+const Motorcyclebrand = [
+  { value: 'honda', label: 'Honda' },
+  { value: 'yamaha', label: 'Yamaha' },
+  { value: 'suzuki', label: 'Suzuki' },
+  { value: 'kawasaki', label: 'Kawasaki' },
+  { value: 'ducati', label: 'Ducati' },
+  { value: 'bmw', label: 'BMW' },
+  { value: 'triumph', label: 'Triumph' },
+  { value: 'harley-davidson', label: 'Harley-Davidson' },
+  { value: 'aprilia', label: 'Aprilia' },
+  { value: 'ktm', label: 'KTM' },
+  { value: 'royal-enfield', label: 'Royal Enfield' },
+  { value: 'indian', label: 'Indian' },
+  { value: 'mv-agusta', label: 'MV Agusta' },
+  { value: 'norton', label: 'Norton' },
+  { value: 'other', label: 'Other' }
+];
+
+
 const MotorcycleInsurance = [
   { value: 'Liability Coverage', label: 'Liability Coverage' },
   { value: 'Collision Coverage', label: 'Collision Coverage' },
@@ -132,6 +180,9 @@ function Motos({ onDataChange, initialState, isOpen }) {
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse7, setCollapse7] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+
 
 
   useEffect(() => {
@@ -146,6 +197,40 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+      <CollapseList
+        image={<img src={icon13} style={{ width: '40px' }} />}
+        title="Type"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        <OneSelect
+          name="motoTypes"
+          options={MotorcyclemotoTypes}
+          value={initiallistingsData.motoTypes}
+          onChange={(option) => handleSelectChange("motoTypes", option.value)}
+        />
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon12} style={{ width: '40px' }} />}
+        title="Brand"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        <OneSelect
+          name="brand"
+          options={Motorcyclebrand}
+          value={initiallistingsData.brand}
+          onChange={(option) => handleSelectChange("brand", option.value)}
+        />
+      </CollapseList>
+
+
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
         title="Condition"

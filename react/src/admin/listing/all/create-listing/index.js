@@ -679,8 +679,12 @@ function CreateListing() {
     
 
     const [motosData, setMotosData] = useState({
+      motoTypes: '',
+      brand: '',
+
       condition: '',
       gearbox: '',
+      
       insurance: '',
       power: '',
       speed: '',

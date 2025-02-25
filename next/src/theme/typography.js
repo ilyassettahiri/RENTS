@@ -123,7 +123,7 @@ export const typography = {
 
   articleH1: {
     fontWeight: 700,
-    lineHeight: 2,
+    lineHeight: 1.5,
     fontSize: pxToRem(40),
     fontFamily: primaryFont.style.fontFamily,
     ...responsiveFontSizes({ sm: 40, md: 40, lg: 40 }),
