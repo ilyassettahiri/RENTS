@@ -4248,6 +4248,8 @@ class ListingController extends JsonApiController
                                 $moto->enddate = $enddate;
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
+                                $moto->children_price = $motosData['motoTypes'] ?? null;
+                                $moto->brand_name = $motosData['brand'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
@@ -8595,6 +8597,8 @@ class ListingController extends JsonApiController
                                 $moto->enddate = $enddate;
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
+                                $moto->brand_name = $motosData['brand'] ?? null;
+                                $moto->children_price = $motosData['motoTypes'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;

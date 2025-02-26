@@ -3363,6 +3363,9 @@ class EditListingController extends Controller
 
                                             'motos' => [
                                                     'condition' => $this->listingcategory->condition,
+                                                    'brand' => $this->listingcategory->brand_name,
+                                                    'motoTypes' => $this->listingcategory->children_price,
+
                                                     'gearbox' => $this->listingcategory->gearbox,
                                                     'insurance' => $this->listingcategory->insurance,
                                                     'power' => $this->listingcategory->power,

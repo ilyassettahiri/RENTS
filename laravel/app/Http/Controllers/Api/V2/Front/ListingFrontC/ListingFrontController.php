@@ -23837,7 +23837,12 @@ class ListingFrontController extends JsonApiController
                                     'url' => $url,
 
                                     'specifications' => [
+
+                                        'brand' => $listingcategory->brand_name,
+                                        'type' => $listingcategory->children_price,
                                         'condition' => $listingcategory->condition,
+
+
                                         'gearbox' => $listingcategory->gearbox,
                                         'insurance' => $listingcategory->insurance,
                                         'power' => $listingcategory->power,

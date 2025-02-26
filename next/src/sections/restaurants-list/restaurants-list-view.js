@@ -206,7 +206,7 @@ export default function RestaurantsListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="restaurants"/>
+                <ServicesHero categoryy="restaurants" htitle="Find Top-Rated Restaurants"/>
 
 
 
@@ -219,7 +219,7 @@ export default function RestaurantsListView({ listingData }) {
                 maxWidth={false}
 
                 sx={{
-                mb: { xs: 17, md: 20 },
+                mb: { xs: 17, md: 18 },
                 mt: { xs: -20, md: -10 },
 
                 left: { md: 0 },

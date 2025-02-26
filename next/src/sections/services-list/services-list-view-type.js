@@ -298,7 +298,7 @@ export default function ServicesListViewType({listingData, params, seoTitle , se
 
 
 
-                <ServicesHero categoryy="services"/>
+                <ServicesHero categoryy="services" htitle="Find Trusted Service Providers"/>
 
 
 
@@ -311,7 +311,7 @@ export default function ServicesListViewType({listingData, params, seoTitle , se
                 maxWidth={false}
 
                 sx={{
-                mb: { xs: 17, md: 20 },
+                mb: { xs: 17, md: 18 },
                 mt: { xs: -20, md: -10 },
 
                 left: { md: 0 },

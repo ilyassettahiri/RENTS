@@ -15,7 +15,7 @@ import Image from 'src/components/image';
 
 
 
-export default function ServicesHero({categoryy }) {
+export default function ServicesHero({categoryy, htitle }) {
 
 
 
@@ -24,7 +24,7 @@ export default function ServicesHero({categoryy }) {
 
 
   return (
-    <Box sx={{ minHeight: { md: '60vh' }, position: 'relative' }}>
+    <Box sx={{ minHeight: { md: '65vh' }, position: 'relative' }}>
 
         <Box
           sx={{
@@ -48,6 +48,32 @@ export default function ServicesHero({categoryy }) {
 
 
 
+        <Stack
+            spacing={2}
+            justifyContent="center"
+            sx={{
+              top: 0,
+              height: 1,
+              alignItems: 'center',
+              width: '100%',
+              position: 'absolute',
+              color: '#FFFFFF',
+              paddingLeft: {xs: '8px', lg: '50px' },
+              paddingRight: {xs: '8px', lg: '50px' },
+              mt: { xs: -6, md: -10 } ,
+            }}
+          >
+              <Typography variant="homeH1" component="h1" >
+              {htitle}
+              </Typography>
+
+
+
+
+
+          </Stack>
+
+
 
 
 
@@ -58,6 +84,8 @@ export default function ServicesHero({categoryy }) {
 ServicesHero.propTypes = {
 
   categoryy: PropTypes.string.isRequired,
+  htitle: PropTypes.string.isRequired,
+
 
 };
 
@@ -122,7 +150,7 @@ function CarouselItem({ categoryy }) {
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,
-            height: { xs: 1, md: '60vh' },
+            height: { xs: 1, md: '65vh' },
           }}
         />
       </Box>
