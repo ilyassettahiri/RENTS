@@ -105,7 +105,7 @@ export default function HomeHero({ tours, categoryy }) {
 
               paddingLeft: {xs: '8px', lg: '50px' },
               paddingRight: {xs: '8px', lg: '50px' },
-              mt: { xs: -6, md: -8 } ,
+              mt: { xs: -6, md: -6 } ,
             }}
           >
               <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
@@ -282,7 +282,7 @@ function CarouselItem({ categoryy }) {
         alignItems="center"
         sx={{
           zIndex: 9,
-          py: { xs: 30, md: 0 },
+          py: { xs: 35, md: 0 },
           position: { md: 'absolute' },
         }}
       />

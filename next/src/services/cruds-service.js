@@ -147,7 +147,7 @@ class CrudService {
     const searchlistingsEndpoint = "search";
     const queryString = new URLSearchParams(filters).toString();
     const url = `${searchlistingsEndpoint}?${queryString}`;
-    console.log('Request URL:', url); // Log the request URL
+
     return HttpService.get(url);
   };
 

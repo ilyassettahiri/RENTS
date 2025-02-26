@@ -24,7 +24,7 @@ export default function ServicesHero({categoryy, htitle }) {
 
 
   return (
-    <Box sx={{ minHeight: { md: '65vh' }, position: 'relative' }}>
+    <Box sx={{ minHeight: { md: '69vh' }, position: 'relative' }}>
 
         <Box
           sx={{
@@ -129,7 +129,7 @@ function CarouselItem({ categoryy }) {
         alignItems="center"
         sx={{
           zIndex: 9,
-          py: { xs: 30, md: 0 },
+          py: { xs: 35, md: 0 },
           position: { md: 'absolute' },
         }}
       />
@@ -150,7 +150,7 @@ function CarouselItem({ categoryy }) {
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
             width: 1,
-            height: { xs: 1, md: '65vh' },
+            height: { xs: 1, md: '69vh' },
           }}
         />
       </Box>

@@ -302,7 +302,7 @@ export default function RestaurantsListViewCity({listingData, params, seoTitle ,
 
 
 
-                <ServicesHero categoryy="restaurants" htitle="Find Top-Rated Restaurants"/>
+                <ServicesHero categoryy="restaurants" htitle="Restaurants"/>
 
 
 

@@ -207,7 +207,7 @@ export default function ServicesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="services" htitle="Find Trusted Service Providers"/>
+                <ServicesHero categoryy="services" htitle="Services"/>
 
 
 
