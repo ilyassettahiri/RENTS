@@ -77,7 +77,8 @@ const BikeType = [
   { value: 'Recumbent Bike', label: 'Recumbent Bike' },
   { value: 'Tandem Bike', label: 'Tandem Bike' },
   { value: 'Track Bike', label: 'Track Bike' },
-  { value: 'Kids Bike', label: 'Kids Bike' }
+  { value: 'Kids Bike', label: 'Kids Bike' },
+  { value: 'other', label: 'Other' }
 ];
 
 const BikeSeatpost = [
@@ -86,14 +87,15 @@ const BikeSeatpost = [
   { value: 'Steel Seatpost', label: 'Steel Seatpost' },
   { value: 'Suspension Seatpost', label: 'Suspension Seatpost' },
   { value: 'Adjustable Seatpost', label: 'Adjustable Seatpost' },
-  { value: 'Dropper Seatpost', label: 'Dropper Seatpost' }
+  { value: 'Dropper Seatpost', label: 'Dropper Seatpost' },
+  { value: 'other', label: 'Other' }
 ];
 
 const BikeCondition = [
   { value: 'Brand New', label: 'Brand New' },
-  { value: 'Like New', label: 'Like New' },
+  
   { value: 'Excellent', label: 'Excellent' },
-  { value: 'Very Good', label: 'Very Good' },
+  
   { value: 'Good', label: 'Good' },
   { value: 'Poor', label: 'Poor' }
 ];
@@ -107,7 +109,7 @@ const BikeStorage = [
   { value: 'Bikepacking Bags', label: 'Bikepacking Bags' },
   { value: 'Trunk Bag', label: 'Trunk Bag' },
   { value: 'Basket', label: 'Basket' },
-  { value: 'Cargo Trailer', label: 'Cargo Trailer' }
+  { value: 'Cargo Trailer', label: 'Cargo Trailer' },
 ];
 
 const BikeFork = [
@@ -162,20 +164,20 @@ function Velos({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Bike Type"
+        title="Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
         
 
-          <FormField
-            
-            type="text"
-            name="bikeType"
-            placeholder="Eg: Mountain Bike"
-            value={initiallistingsData.bikeType}
-            onChange={(e) => handleSelectChange("bikeType", e.target.value)}
-          />
+          
+
+                  <OneSelect
+                    name="bikeType"
+                    options={BikeType}
+                    value={initiallistingsData.bikeType}
+                    onChange={(option) => handleSelectChange("bikeType", option.value)}
+                  />
 
 
 
@@ -189,14 +191,14 @@ function Velos({ onDataChange, initialState, isOpen }) {
         
 
 
-          <FormField
-            
-            type="text"
-            name="seatpost"
-            placeholder="Eg: Dropper Seatpost"
-            value={initiallistingsData.seatpost}
-            onChange={(e) => handleSelectChange("seatpost", e.target.value)}
-          />
+          
+
+                  <OneSelect
+                    name="seatpost"
+                    options={BikeSeatpost}
+                    value={initiallistingsData.seatpost}
+                    onChange={(option) => handleSelectChange("seatpost", option.value)}
+                  />
 
 
 
@@ -207,12 +209,19 @@ function Velos({ onDataChange, initialState, isOpen }) {
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
-        <MultSelect
-          name="condition"
-          options={BikeCondition}
-          value={initiallistingsData.condition}
-          onChange={(options) => handleSelectChange("condition", options)}
-        />
+
+
+        
+
+                  <OneSelect
+                    name="condition"
+                    options={BikeCondition}
+                    value={initiallistingsData.condition}
+                    onChange={(option) => handleSelectChange("condition", option.value)}
+                  />
+
+
+
       </CollapseList>
       <CollapseList
         image={<img src={icon6} style={{ width: '40px' }} />}
@@ -233,12 +242,19 @@ function Velos({ onDataChange, initialState, isOpen }) {
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
-        <MultSelect
-          name="fork"
-          options={BikeFork}
-          value={initiallistingsData.fork}
-          onChange={(options) => handleSelectChange("fork", options)}
-        />
+        
+
+
+                  <OneSelect
+                    name="fork"
+                    options={BikeFork}
+                    value={initiallistingsData.fork}
+                    onChange={(option) => handleSelectChange("fork", option.value)}
+                  />
+
+
+
+
       </CollapseList>
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
@@ -246,12 +262,18 @@ function Velos({ onDataChange, initialState, isOpen }) {
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
       >
-        <MultSelect
-          name="gear"
-          options={BikeGear}
-          value={initiallistingsData.gear}
-          onChange={(options) => handleSelectChange("gear", options)}
-        />
+        
+
+
+                  <OneSelect
+                    name="gear"
+                    options={BikeGear}
+                    value={initiallistingsData.gear}
+                    onChange={(option) => handleSelectChange("gear", option.value)}
+                  />
+
+
+
       </CollapseList>
 
       <CollapseList

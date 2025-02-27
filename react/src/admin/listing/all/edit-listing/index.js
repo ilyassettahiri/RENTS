@@ -1045,10 +1045,10 @@ function EditListing() {
   const [velosData, setVelosData] = useState({
     bikeType: '',
     seatpost: '',
-    condition: [],
+    condition: '',
     storage: [],
-    fork: [],
-    gear: [],
+    fork: '',
+    gear: '',
     moreDetails: [],
 
   });

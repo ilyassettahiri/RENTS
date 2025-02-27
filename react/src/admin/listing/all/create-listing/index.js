@@ -693,6 +693,18 @@ function CreateListing() {
       moreDetails: [],
 
     });
+
+
+    const [velosData, setVelosData] = useState({
+      bikeType: '',
+      seatpost: '',
+      condition: '',
+      storage: [],
+      fork: '',
+      gear: '',
+      moreDetails: [],
+
+    });
     
     
     const [musculationsData, setMusculationsData] = useState({
@@ -963,16 +975,7 @@ function CreateListing() {
 
     });
     
-    const [velosData, setVelosData] = useState({
-      bikeType: '',
-      seatpost: '',
-      condition: [],
-      storage: [],
-      fork: [],
-      gear: [],
-      moreDetails: [],
 
-    });
 
     
     const [villasData, setVillasData] = useState({
