@@ -194,18 +194,18 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
               </IconButton>
             </Badge>
 
-            <Badge badgeContent={0} color="info">
+
                 <IconButton
                   onClick={onOpenNav} // This will open the Nav drawer or redirect to login
                   size="small"
                   color="inherit"
-                  sx={{ p: 0 }}
+
                   aria-label="user info"
                 >
                   <UserIcon width={26} height={26}/>
                 </IconButton>
 
-            </Badge>
+
           </Stack>
         </Stack>
       </Stack>
@@ -253,8 +253,8 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            paddingLeft: {xs: '8px', lg: '50px' },
-            paddingRight: {xs: '8px', lg: '50px' },
+            paddingLeft: {xs: '2px', lg: '50px' },
+            paddingRight: {xs: '2px', lg: '50px' },
           }}
         >
           {!emailVerified && isAuthenticated && (

@@ -4107,6 +4107,10 @@ class ListingController extends JsonApiController
                                 $car->enddate = $enddate;
                                 // Storing additional data from carsData
                                 $car->transmission = $carsData['transmission'] ?? null;
+
+                                $car->model = $carsData['model'] ?? null;
+                                $car->year = $carsData['insurance'] ?? null;
+
                                 $car->fuel_type = $carsData['fuelType'] ?? null;
                                 $car->number_of_doors = $carsData['numberOfDoors'] ?? null;
                                 $car->condition = $carsData['condition'] ?? null;
@@ -4526,12 +4530,10 @@ class ListingController extends JsonApiController
                                 $velo->enddate = $enddate;
                                 $velo->bike_type = $velosData['bikeType'] ?? null;
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
-                                $velo->condition = is_array($velosData['condition']) ? implode(', ', $velosData['condition']) : $velosData['condition'];
+                                $velo->condition = $velosData['condition'] ?? null;
                                 $velo->storage = is_array($velosData['storage']) ? implode(', ', $velosData['storage']) : $velosData['storage'];
-                                $velo->fork = is_array($velosData['fork']) ? implode(', ', $velosData['fork']) : $velosData['fork'];
-                                $velo->gear = is_array($velosData['gear']) ? implode(', ', $velosData['gear']) : $velosData['gear'];
-
-
+                                $velo->fork = $velosData['fork'] ?? null;
+                                $velo->gear = $velosData['gear'] ?? null;
                                 $velo->more_details = is_array($velosData['moreDetails']) ? implode(', ', $velosData['moreDetails']) : $velosData['moreDetails'];
 
 
@@ -8452,6 +8454,10 @@ class ListingController extends JsonApiController
                                 $car->enddate = $enddate;
                                 // Storing additional data from carsData
                                 $car->transmission = $carsData['transmission'] ?? null;
+
+                                $car->model = $carsData['model'] ?? null;
+                                $car->year = $carsData['insurance'] ?? null;
+
                                 $car->fuel_type = $carsData['fuelType'] ?? null;
                                 $car->number_of_doors = $carsData['numberOfDoors'] ?? null;
                                 $car->condition = $carsData['condition'] ?? null;
@@ -8883,11 +8889,11 @@ class ListingController extends JsonApiController
                                 $velo->enddate = $enddate;
                                 $velo->bike_type = $velosData['bikeType'] ?? null;
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
-                                $velo->condition = is_array($velosData['condition']) ? implode(', ', $velosData['condition']) : $velosData['condition'];
                                 $velo->storage = is_array($velosData['storage']) ? implode(', ', $velosData['storage']) : $velosData['storage'];
-                                $velo->fork = is_array($velosData['fork']) ? implode(', ', $velosData['fork']) : $velosData['fork'];
-                                $velo->gear = is_array($velosData['gear']) ? implode(', ', $velosData['gear']) : $velosData['gear'];
 
+                                $velo->condition = $velosData['condition'] ?? null;
+                                $velo->fork = $velosData['fork'] ?? null;
+                                $velo->gear = $velosData['gear'] ?? null;
 
                                 $velo->more_details = is_array($velosData['moreDetails']) ? implode(', ', $velosData['moreDetails']) : $velosData['moreDetails'];
 

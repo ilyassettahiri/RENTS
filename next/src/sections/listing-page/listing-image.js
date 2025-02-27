@@ -255,7 +255,7 @@ function PhotoItem({ photo,  id , alttext, params }) {
         alt={alttext}
         priority={id === 0}
         src={photo}
-        ratio={{ xs: '3/4', md: '4/3' }}
+        ratio={{ xs: '4/6', md: '4/3' }}
         onClick={handleImageClick}
         sx={{ borderRadius: { xs: 0, md: 2 }, cursor: 'pointer' }}
       />
@@ -322,8 +322,8 @@ function CarouselThumbnail({ data , params }) {
           selectedIndex={carouselLarge.dots.selectedIndex + 1}
           sx={{
             position: 'absolute',
-            bottom: 16,
-            right: 16,
+            bottom: 30,
+            right: 10,
           }}
         />
     </Box>

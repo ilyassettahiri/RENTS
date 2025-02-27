@@ -21,6 +21,10 @@ const icon4 = `${imagePath}/categoryicons/cars/car_number_of_doors.svg`;
 const icon5 = `${imagePath}/categoryicons/cars/car_seat.svg`;
 const icon6 = `${imagePath}/categoryicons/cars/car_transmission.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/cars/model.svg`;
+
+const icon11 = `${imagePath}/categoryicons/motos/insurance.svg`;
+
 
 export {
   icon1,
@@ -29,7 +33,8 @@ export {
   icon4,
   icon5,
   icon6,
-  icon30
+  icon30,
+  icon11
 };
 
 
@@ -80,6 +85,18 @@ const MoreDetails = [
   { value: 'Alloy Wheels', label: 'Alloy Wheels' }
 ];
 
+const CarInsurance = [
+  { value: 'Liability Coverage', label: 'Liability Coverage' },
+  { value: 'Collision Coverage', label: 'Collision Coverage' },
+  { value: 'Comprehensive Coverage', label: 'Comprehensive Coverage' },
+  { value: 'Uninsured/Underinsured Motorist Coverage', label: 'Uninsured/Underinsured Motorist Coverage' },
+  { value: 'Medical Payments/PIP', label: 'Medical Payments/PIP' },
+  { value: 'Accessory Coverage', label: 'Accessory Coverage' },
+  { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
+  { value: 'Rental Reimbursement', label: 'Rental Reimbursement' }
+];
+
+
 function Cars({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
@@ -90,6 +107,10 @@ function Cars({ onDataChange, initialState, isOpen }) {
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+
+  const [collapse11, setCollapse11] = useState(isOpen);
+
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -103,6 +124,30 @@ function Cars({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+      <CollapseList
+        image={<img src={icon10} style={{ width: "40px" }} />}
+        title="Brand & Model"
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="model"
+            placeholder="Eg: Peugeot 208"
+            value={initiallistingsData.model}
+            onChange={(e) => handleSelectChange("model", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
       <CollapseList
         image={<img src={icon6} style={{ width: "40px" }} />}
         title="Transmission"
@@ -176,6 +221,23 @@ function Cars({ onDataChange, initialState, isOpen }) {
           onChange={(option) => handleSelectChange("condition", option.value)}
         />
       </CollapseList>
+
+
+            <CollapseList
+              image={<img src={icon11} style={{ width: '40px' }} />}
+              title="Insurance"
+              open={collapse11}
+              onClick={() => setCollapse11(!collapse11)}
+            >
+              <OneSelect
+                name="insurance"
+                options={CarInsurance}
+                value={initiallistingsData.insurance}
+                onChange={(option) => handleSelectChange("insurance", option.value)}
+              />
+            </CollapseList>
+
+
       <CollapseList
         image={<img src={icon30} style={{ width: "40px" }} />}
         title="More Details"

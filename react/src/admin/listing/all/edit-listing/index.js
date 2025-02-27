@@ -444,11 +444,14 @@ function EditListing() {
   
 
   const [carsData, setCarsData] = useState({
+
+    model: '',
     transmission: '',
     fuelType: '',
     numberOfDoors: '',
     condition: '',
     seats: '',
+    insurance: '',
     moreDetails: [],
 
 
@@ -2218,6 +2221,8 @@ function EditListing() {
 
             setCarsData({
               transmission: fetchedData.cars.transmission || '',
+              model: fetchedData.cars.model || '',
+              insurance: fetchedData.cars.insurance || '',
               fuelType: fetchedData.cars.fuelType || '',
               numberOfDoors: fetchedData.cars.numberOfDoors || '',
               condition: fetchedData.cars.condition || '',
@@ -2299,10 +2304,10 @@ function EditListing() {
             setVelosData({
               bikeType: fetchedData.velos.bikeType || '',
               seatpost: fetchedData.velos.seatpost || '',
-              condition: fetchedData.velos.condition || [],
+              condition: fetchedData.velos.condition || '',
               storage: fetchedData.velos.storage || [],
-              fork: fetchedData.velos.fork || [],
-              gear: fetchedData.velos.gear || [],
+              fork: fetchedData.velos.fork || '',
+              gear: fetchedData.velos.gear || '',
               moreDetails: fetchedData.velos.moreDetails || [],
             });
             

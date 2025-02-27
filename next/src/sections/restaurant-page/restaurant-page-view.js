@@ -94,6 +94,12 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
             overflow: 'hidden',
             paddingLeft: {xs: '8px', lg: '50px' },
             paddingRight: {xs: '8px', lg: '50px' },
+            position: 'relative',
+            zIndex: 1,
+            borderRadius: '10px',
+
+            mt: { xs: -3,md: 0 },
+            backgroundColor: 'white',
 
 
 
@@ -101,7 +107,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {md:3 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ xs: -1, mt: {md:3 } }}>
 
 
 

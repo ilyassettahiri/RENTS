@@ -3240,6 +3240,10 @@ class EditListingController extends Controller
 
                                             'cars' => [
                                                 'transmission' => $this->listingcategory->transmission,
+
+                                                'model' => $this->listingcategory->model,
+                                                'insurance' => $this->listingcategory->year,
+
                                                 'fuelType' => $this->listingcategory->fuel_type,
                                                 'numberOfDoors' => $this->listingcategory->number_of_doors,
                                                 'condition' => $this->listingcategory->condition,
@@ -3597,10 +3601,13 @@ class EditListingController extends Controller
                                             'velos' => [
                                                 'bikeType' => $this->listingcategory->bike_type,
                                                 'seatpost' => $this->listingcategory->seatpost,
-                                                'condition' => explode(', ', $this->listingcategory->condition),
+                                                'condition' => $this->listingcategory->condition,
                                                 'storage' => explode(', ', $this->listingcategory->storage),
-                                                'fork' => explode(', ', $this->listingcategory->fork),
-                                                'gear' => explode(', ', $this->listingcategory->gear),
+
+
+
+                                                'fork' => $this->listingcategory->fork,
+                                                'gear' => $this->listingcategory->gear,
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

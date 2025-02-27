@@ -106,10 +106,16 @@ export default function ListingView({ params, listingData, seoDescription }) {
             overflow: 'hidden',
             paddingLeft: {xs: '8px', lg: '50px' },
             paddingRight: {xs: '8px', lg: '50px' },
+            position: 'relative',
+            zIndex: 1,
+            borderRadius: '10px',
+
+            mt: { xs: -3,md: 0 },
+            backgroundColor: 'white',
           }}
         >
 
-          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: { md: 3 } }}>
+          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: -1,  md: 3 } }}>
 
 
 

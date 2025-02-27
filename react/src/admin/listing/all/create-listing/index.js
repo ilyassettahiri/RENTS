@@ -365,16 +365,7 @@ function CreateListing() {
     });
     
 
-    const [carsData, setCarsData] = useState({
-      transmission: '',
-      fuelType: '',
-      numberOfDoors: '',
-      condition: '',
-      seats: '',
-      moreDetails: [],
-
-
-    });
+    
     
     const [chargersData, setChargersData] = useState({
       compatibility: [],
@@ -691,6 +682,21 @@ function CreateListing() {
       toolkit: [],
       intercom: '',
       moreDetails: [],
+
+    });
+
+
+    const [carsData, setCarsData] = useState({
+
+      model: '',
+      transmission: '',
+      fuelType: '',
+      numberOfDoors: '',
+      condition: '',
+      seats: '',
+      insurance: '',
+      moreDetails: [],
+
 
     });
 

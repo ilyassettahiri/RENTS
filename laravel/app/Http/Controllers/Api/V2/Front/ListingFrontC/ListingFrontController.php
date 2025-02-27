@@ -22869,11 +22869,12 @@ class ListingFrontController extends JsonApiController
 
 
                                     'specifications' => [
+                                        'model' => $listingcategory->model,
                                         'transmission' => $listingcategory->transmission,
                                         'fuel_type' => $listingcategory->fuel_type,
                                         'number_of_doors' => $listingcategory->number_of_doors,
                                         'condition' => $listingcategory->condition,
-                                        'more_details' => $listingcategory->more_details,
+                                        'insurance' => $listingcategory->year,
                                         'seats' => $listingcategory->seats,
                                         'more_details' => $listingcategory->more_details,
 
