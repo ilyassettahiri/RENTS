@@ -1827,7 +1827,11 @@ class EditListingController extends Controller
                                             'country' => $this->listingcategory->country,
 
                                             'apartments' => [
+
                                                 'rooms' => $this->listingcategory->rooms,
+
+                                                'surface' => $this->listingcategory->surface,
+
                                                 'livingRooms' => $this->listingcategory->living_rooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
@@ -1899,6 +1903,7 @@ class EditListingController extends Controller
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'conferenceRoom' => $this->listingcategory->conference_room,
                                                 'buildingSize' => $this->listingcategory->building_size,
+                                                'surface' => $this->listingcategory->surface,
 
                                                 'capacity' => $this->listingcategory->capacity,
                                                 'bailType' => $this->listingcategory->bail_type,
@@ -2027,8 +2032,11 @@ class EditListingController extends Controller
 
 
                                             'maisons' => [
+
+                                                'surface' => $this->listingcategory->surface,
                                                 'securitySystem' => explode(', ', $this->listingcategory->security_system),
                                                 'rooms' => $this->listingcategory->rooms,
+
                                                 'livingRooms' => $this->listingcategory->living_rooms,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
@@ -2236,6 +2244,8 @@ class EditListingController extends Controller
 
                                             'villas' => [
                                                 'rooms' => $this->listingcategory->rooms,
+                                                'surface' => $this->listingcategory->surface,
+
                                                 'livingRooms' => $this->listingcategory->living_rooms,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
@@ -3499,6 +3509,14 @@ class EditListingController extends Controller
 
 
                                             'taxiaeroports' => [
+
+                                                'model' => $this->listingcategory->model,
+                                                'driverName' => $this->listingcategory->brand_name,
+                                                'vehicleNumber' => $this->listingcategory->year,
+                                                'driverContact' => $this->listingcategory->detailc,
+                                                'taxiType' => $this->listingcategory->answerdetailc,
+
+
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
                                                 'storage' => $this->listingcategory->storage,
@@ -3556,6 +3574,13 @@ class EditListingController extends Controller
 
 
                                             'transportations' => [
+
+                                                'model' => $this->listingcategory->model,
+                                                'driverName' => $this->listingcategory->food_allowed,
+                                                'vehicleNumber' => $this->listingcategory->year,
+                                                'type' => $this->listingcategory->type,
+
+
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
                                                 'condition' => $this->listingcategory->condition,

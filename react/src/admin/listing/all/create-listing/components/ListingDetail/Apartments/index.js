@@ -128,6 +128,9 @@ function Apartments({ onDataChange, initialState, isOpen }) {
   const [collapse8, setCollapse8] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
 
+  const [collapse50, setCollapse50] = useState(isOpen);
+
+
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -141,6 +144,32 @@ function Apartments({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+          <CollapseList
+            image={<img src={icon3} style={{ width: "40px" }} />}
+            title="Surface"
+            open={collapse50}
+            onClick={() => setCollapse50(!collapse50)}
+          >
+            
+    
+    
+              <FormField
+                
+                type="text"
+                name="surface"
+                placeholder="Eg: 120 m²"
+                value={initiallistingsData.surface}
+                onChange={(e) => handleSelectChange("surface", e.target.value)}
+              />
+    
+    
+    
+          </CollapseList>
+
+
+
       <CollapseList
         image={<img src={icon3} style={{ width: "40px" }} />}
         title="Facilities"

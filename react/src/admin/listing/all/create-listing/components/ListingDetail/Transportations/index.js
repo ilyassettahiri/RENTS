@@ -83,6 +83,18 @@ const PersonalTransportationLuggage = [
   { value: '6 Pieces of Luggage', label: '6 Pieces of Luggage' }
 ];
 
+
+const TransportationsType = [
+  { value: 'Sedan', label: 'Sedan' },
+  { value: 'SUV', label: 'SUV' },
+  { value: 'Minivan', label: 'Minivan' },
+  { value: 'Luxury', label: 'Luxury' },
+  { value: 'Van', label: 'Van' },
+  { value: 'Bus', label: 'Bus' },
+  { value: 'Accessible', label: 'Accessible' }
+];
+
+
 const PersonalTransportationCondition = [
   { value: 'Excellent', label: 'Excellent' },
   { value: 'Good', label: 'Good' },
@@ -112,6 +124,11 @@ function Transportations({ onDataChange, initialState, isOpen }) {
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
 
+  const [collapse6, setCollapse6] = useState(isOpen);
+  const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -125,6 +142,121 @@ function Transportations({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Brand & Model"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="model"
+            placeholder="Eg: Mercedes-Benz E-Class"
+            value={initiallistingsData.model}
+            onChange={(e) => handleSelectChange("model", e.target.value)}
+          />
+
+
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Type"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        
+
+
+        <OneSelect
+          name="type"
+          options={TransportationsType}
+          value={initiallistingsData.type}
+          onChange={(option) => handleSelectChange("type", option.value)}
+        />
+
+
+
+
+
+      </CollapseList>
+
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Driver Name"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="driverName"
+            placeholder="Eg: full name"
+            value={initiallistingsData.driverName}
+            onChange={(e) => handleSelectChange("driverName", e.target.value)}
+          />
+
+
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Vehicle Number"
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="vehicleNumber"
+            placeholder="Eg: ABC-1234"
+            value={initiallistingsData.vehicleNumber}
+            onChange={(e) => handleSelectChange("vehicleNumber", e.target.value)}
+          />
+
+
+
+
+
+      </CollapseList>
+
+
+
+
+
+
+
       <CollapseList
         image={<img src={icon8} style={{ width: '40px' }} />}
         title="Passengers"

@@ -267,6 +267,9 @@ function CreateListing() {
     });
     
     const [apartmentsData, setApartmentsData] = useState({
+
+      surface: '', 
+
       facilities: [],
       service: [],
       kitchen: [],
@@ -308,6 +311,9 @@ function CreateListing() {
     });
     
     const [bureauxsData, setBureauxsData] = useState({
+
+      surface: '',
+
       propertyType: '',
       security: [],
       soilType: [],
@@ -596,6 +602,8 @@ function CreateListing() {
 
     
     const [maisonsData, setMaisonsData] = useState({
+
+      surface: '',
       securitySystem: [],
       rooms: '',
       livingRooms: '',
@@ -652,6 +660,44 @@ function CreateListing() {
       moreDetails: [],
 
     });
+
+
+
+    const [transportationsData, setTransportationsData] = useState({
+
+      model: '',
+      driverName: '',
+      vehicleNumber: '',
+      type: '',
+      
+      condition: '',
+      gearbox: '',
+      passengers: '',
+      luggage: '',
+      
+      duration: [],
+      
+      moreDetails: [],
+
+    });
+    
+
+
+    const [taxiaeroportsData, setTaxiaeroportsData] = useState({
+
+      model: '',
+      driverName: '',
+      vehicleNumber: '', 
+      driverContact: '',
+      taxiType: '',  
+
+      passengers: '',
+      luggage: '',
+      storage: '',
+      moreDetails: [],
+
+    });
+
 
 
     const [scootersData, setScootersData] = useState({
@@ -841,6 +887,9 @@ function CreateListing() {
 
 
     const [riadsData, setRiadsData] = useState({
+
+      surface: '',
+      
       securitySystem: [],
       rooms: '',
       livingRooms: '',
@@ -950,13 +999,7 @@ function CreateListing() {
     });
 
 
-    const [taxiaeroportsData, setTaxiaeroportsData] = useState({
-      passengers: '',
-      luggage: '',
-      storage: '',
-      moreDetails: [],
 
-    });
     
     const [tennisData, setTennisData] = useState({
       tennisTerrain: '',
@@ -1000,20 +1043,12 @@ function CreateListing() {
     
 
 
-    const [transportationsData, setTransportationsData] = useState({
-      passengers: '',
-      luggage: '',
-      condition: '',
-      duration: [],
-      gearbox: '',
-      moreDetails: [],
-
-    });
-    
 
 
     
     const [villasData, setVillasData] = useState({
+
+      surface: '',
       rooms: '',
       livingRooms: '',
       bedrooms: '',

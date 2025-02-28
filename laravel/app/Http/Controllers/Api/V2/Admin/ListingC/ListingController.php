@@ -2451,7 +2451,12 @@ class ListingController extends JsonApiController
                                 $apartment->enddate = $enddate;
 
                                                                 // Storing additional data from apartmentsData
+
+
+
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
+                                $apartment->surface = $apartmentsData['surface'] ?? null;
+
                                 $apartment->living_rooms = $apartmentsData['livingRooms'] ?? null;
                                 $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
@@ -2526,6 +2531,9 @@ class ListingController extends JsonApiController
                                 $bureaux->enddate = $enddate;
                                 // Storing additional data from bureauxsData
                                 $bureaux->property_type = $bureauxsData['propertyType'] ?? null;
+                                $bureaux->surface = $bureauxsData['surface'] ?? null;
+
+
                                 $bureaux->security = is_array($bureauxsData['security']) ? implode(', ', $bureauxsData['security']) : $bureauxsData['security'];
                                 $bureaux->soil_type = is_array($bureauxsData['soilType']) ? implode(', ', $bureauxsData['soilType']) : $bureauxsData['soilType'];
                                 $bureaux->parking = $bureauxsData['parking'] ?? null;
@@ -2681,6 +2689,10 @@ class ListingController extends JsonApiController
                                 // Storing additional data from maisonsData
                                 $maison->security_system = is_array($maisonsData['securitySystem']) ? implode(', ', $maisonsData['securitySystem']) : $maisonsData['securitySystem'];
                                 $maison->rooms = $maisonsData['rooms'] ?? null;
+
+                                $maison->surface = $maisonsData['surface'] ?? null;
+
+
                                 $maison->living_rooms = $maisonsData['livingRooms'] ?? null;
                                 $maison->bedrooms = $maisonsData['bedrooms'] ?? null;
                                 $maison->bathrooms = $maisonsData['bathrooms'] ?? null;
@@ -2925,6 +2937,10 @@ class ListingController extends JsonApiController
                                 $villa->startdate  = $startdate ;
                                 $villa->enddate = $enddate;
                                 $villa->rooms = $villasData['rooms'] ?? null;
+
+                                $villa->surface = $villasData['surface'] ?? null;
+
+
                                 $villa->living_rooms = $villasData['livingRooms'] ?? null;
                                 $villa->bedrooms = $villasData['bedrooms'] ?? null;
                                 $villa->bathrooms = $villasData['bathrooms'] ?? null;
@@ -4408,6 +4424,14 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->startdate  = $startdate ;
                                 $taxiaeroport->enddate = $enddate;
                                 // Storing additional data from taxiaeroportsData
+
+                                $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
+                                $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
+                                $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->detailc = $taxiaeroportsData['driverContact'] ?? null;
+                                $taxiaeroport->answerdetailc = $taxiaeroportsData['taxiType'] ?? null;
+
+
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
                                 $taxiaeroport->storage = $taxiaeroportsData['storage'] ?? null;
@@ -4473,6 +4497,14 @@ class ListingController extends JsonApiController
                                 $transportation->picture = $thumb;
                                 $transportation->startdate  = $startdate ;
                                 $transportation->enddate = $enddate;
+
+
+                                $transportation->model = $transportationsData['model'] ?? null;
+                                $transportation->food_allowed = $transportationsData['driverName'] ?? null;
+                                $transportation->year = $transportationsData['vehicleNumber'] ?? null;
+                                $transportation->type = $transportationsData['type'] ?? null;
+
+
                                 $transportation->passengers = $transportationsData['passengers'] ?? null;
                                 $transportation->luggage = $transportationsData['luggage'] ?? null;
                                 $transportation->condition = $transportationsData['condition'] ?? null;
@@ -6770,6 +6802,8 @@ class ListingController extends JsonApiController
 
                                                                 // Storing additional data from apartmentsData
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
+                                $apartment->surface = $apartmentsData['surface'] ?? null;
+
                                 $apartment->living_rooms = $apartmentsData['livingRooms'] ?? null;
                                 $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
@@ -6845,6 +6879,8 @@ class ListingController extends JsonApiController
                                 $bureaux->enddate = $enddate;
                                 // Storing additional data from bureauxsData
                                 $bureaux->property_type = $bureauxsData['propertyType'] ?? null;
+                                $bureaux->surface = $bureauxsData['surface'] ?? null;
+
                                 $bureaux->security = is_array($bureauxsData['security']) ? implode(', ', $bureauxsData['security']) : $bureauxsData['security'];
                                 $bureaux->soil_type = is_array($bureauxsData['soilType']) ? implode(', ', $bureauxsData['soilType']) : $bureauxsData['soilType'];
                                 $bureaux->parking = $bureauxsData['parking'] ?? null;
@@ -7005,6 +7041,9 @@ class ListingController extends JsonApiController
                                 // Storing additional data from maisonsData
                                 $maison->security_system = is_array($maisonsData['securitySystem']) ? implode(', ', $maisonsData['securitySystem']) : $maisonsData['securitySystem'];
                                 $maison->rooms = $maisonsData['rooms'] ?? null;
+
+                                $maison->surface = $maisonsData['surface'] ?? null;
+
                                 $maison->living_rooms = $maisonsData['livingRooms'] ?? null;
                                 $maison->bedrooms = $maisonsData['bedrooms'] ?? null;
                                 $maison->bathrooms = $maisonsData['bathrooms'] ?? null;
@@ -7254,6 +7293,8 @@ class ListingController extends JsonApiController
                                 $villa->startdate  = $startdate ;
                                 $villa->enddate = $enddate;
                                 $villa->rooms = $villasData['rooms'] ?? null;
+                                $villa->surface = $villasData['surface'] ?? null;
+
                                 $villa->living_rooms = $villasData['livingRooms'] ?? null;
                                 $villa->bedrooms = $villasData['bedrooms'] ?? null;
                                 $villa->bathrooms = $villasData['bathrooms'] ?? null;
@@ -8776,6 +8817,14 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->startdate  = $startdate ;
                                 $taxiaeroport->enddate = $enddate;
                                 // Storing additional data from taxiaeroportsData
+
+                                $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
+                                $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
+                                $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->detailc = $taxiaeroportsData['driverContact'] ?? null;
+                                $taxiaeroport->answerdetailc = $taxiaeroportsData['taxiType'] ?? null;
+
+
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
                                 $taxiaeroport->storage = $taxiaeroportsData['storage'] ?? null;
@@ -8844,6 +8893,15 @@ class ListingController extends JsonApiController
                                 $transportation->picture = $thumb;
                                 $transportation->startdate  = $startdate ;
                                 $transportation->enddate = $enddate;
+
+
+
+                                $transportation->model = $transportationsData['model'] ?? null;
+                                $transportation->food_allowed = $transportationsData['driverName'] ?? null;
+                                $transportation->year = $transportationsData['vehicleNumber'] ?? null;
+                                $transportation->type = $transportationsData['type'] ?? null;
+
+
                                 $transportation->passengers = $transportationsData['passengers'] ?? null;
                                 $transportation->luggage = $transportationsData['luggage'] ?? null;
                                 $transportation->condition = $transportationsData['condition'] ?? null;

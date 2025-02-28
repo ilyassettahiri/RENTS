@@ -345,6 +345,9 @@ function EditListing() {
   });
   
   const [apartmentsData, setApartmentsData] = useState({
+
+    surface: '',
+
     facilities: [],
     service: [],
     kitchen: [],
@@ -386,6 +389,9 @@ function EditListing() {
   });
   
   const [bureauxsData, setBureauxsData] = useState({
+
+    surface: '',
+
     propertyType: '',
     security: [],
     soilType: [],
@@ -731,6 +737,9 @@ function EditListing() {
 
   
   const [maisonsData, setMaisonsData] = useState({
+
+    surface: '',
+
     securitySystem: [],
     rooms: '',
     livingRooms: '',
@@ -884,6 +893,9 @@ function EditListing() {
 
 
   const [riadsData, setRiadsData] = useState({
+
+    surface: '',
+
     securitySystem: [],
     rooms: '',
     livingRooms: '',
@@ -1007,6 +1019,13 @@ function EditListing() {
 
 
   const [taxiaeroportsData, setTaxiaeroportsData] = useState({
+
+    model: '',
+    driverName: '',
+    vehicleNumber: '', 
+    driverContact: '',
+    taxiType: '',  
+
     passengers: '',
     luggage: '',
     storage: '',
@@ -1057,11 +1076,19 @@ function EditListing() {
 
 
   const [transportationsData, setTransportationsData] = useState({
+
+    model: '',
+    driverName: '',
+    vehicleNumber: '',
+    type: '',
+    
+    condition: '',
+    gearbox: '',
     passengers: '',
     luggage: '',
-    condition: '',
+    
     duration: [],
-    gearbox: '',
+    
     moreDetails: [],
 
   });
@@ -1079,6 +1106,9 @@ function EditListing() {
 
   
   const [villasData, setVillasData] = useState({
+
+    surface: '',
+
     rooms: '',
     livingRooms: '',
     bedrooms: '',
@@ -1827,6 +1857,10 @@ function EditListing() {
             
 
             setApartmentsData({
+
+              
+              surface: fetchedData.apartments.surface || '',
+
               facilities: fetchedData.apartments.facilities || [],
               service: fetchedData.apartments.service || [],
               kitchen: fetchedData.apartments.kitchen || [],
@@ -1857,6 +1891,9 @@ function EditListing() {
               securityDeposit: fetchedData.bureauxs.securityDeposit || '',
               officeTaxes: fetchedData.bureauxs.officeTaxes || '',
               facilities: fetchedData.bureauxs.facilities || [],
+
+              surface: fetchedData.bureauxs.surface || '',
+
               amenities: fetchedData.bureauxs.amenities || [],
               services: fetchedData.bureauxs.services || [],
               moreDetails: fetchedData.bureauxs.moreDetails || [],
@@ -1896,6 +1933,9 @@ function EditListing() {
               livingRooms: fetchedData.maisons.livingRooms || '',
               bedrooms: fetchedData.maisons.bedrooms || '',
               bathrooms: fetchedData.maisons.bathrooms || '',
+
+              surface: fetchedData.maisons.surface || '',
+
               floors: fetchedData.maisons.floors || '',
               amenities: fetchedData.maisons.amenities || [],
               facilities: fetchedData.maisons.facilities || [],
@@ -1915,6 +1955,9 @@ function EditListing() {
               bedrooms: fetchedData.riads.bedrooms || '',
               bathrooms: fetchedData.riads.bathrooms || '',
               view: fetchedData.riads.view || '',
+
+              surface: fetchedData.riads.surface || '',
+
               facilities: fetchedData.riads.facilities || [],
               amenities: fetchedData.riads.amenities || [],
               services: fetchedData.riads.services || [],
@@ -1959,6 +2002,9 @@ function EditListing() {
               view: fetchedData.villas.view || '',
               securitySystem: fetchedData.villas.securitySystem || [],
               facilities: fetchedData.villas.facilities || [],
+
+              surface: fetchedData.villas.surface || '',
+
               amenities: fetchedData.villas.amenities || [],
               services: fetchedData.villas.services || [],
               moreDetails: fetchedData.villas.moreDetails || [],
@@ -2313,6 +2359,14 @@ function EditListing() {
           case 'airport-taxis': {
             
             setTaxiaeroportsData({
+
+
+              model: fetchedData.taxiaeroports.model || '',
+              driverName: fetchedData.taxiaeroports.driverName || '',
+              vehicleNumber: fetchedData.taxiaeroports.vehicleNumber || '',
+              driverContact: fetchedData.taxiaeroports.driverContact || '',
+              taxiType: fetchedData.taxiaeroports.taxiType || '',
+
               passengers: fetchedData.taxiaeroports.passengers || '',
               luggage: fetchedData.taxiaeroports.luggage || '',
               storage: fetchedData.taxiaeroports.storage || '',
@@ -2325,6 +2379,13 @@ function EditListing() {
           case 'transportation': {
             
             setTransportationsData({
+
+              model: fetchedData.transportations.model || '',
+              driverName: fetchedData.transportations.driverName || '',
+              vehicleNumber: fetchedData.transportations.vehicleNumber || '',
+              type: fetchedData.transportations.type || '',
+
+
               passengers: fetchedData.transportations.passengers || '',
               luggage: fetchedData.transportations.luggage || '',
               condition: fetchedData.transportations.condition || '',
