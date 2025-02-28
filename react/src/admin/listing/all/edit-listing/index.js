@@ -423,6 +423,8 @@ function EditListing() {
   
   const [camionsData, setCamionsData] = useState({
     type: '',
+    model: '',
+
     fuelType: '',
     condition: '',
     transmission: '',
@@ -433,6 +435,12 @@ function EditListing() {
   
   const [caravansData, setCaravansData] = useState({
     gearbox: '',
+
+    model: '',
+    sleepingSpaces: '',
+    pets: '',
+    insurance: '',
+
     fuelType: '',
     kitchenEquipment: [],
     toilet: '',
@@ -549,7 +557,12 @@ function EditListing() {
 
   
 
+
   const [enginsData, setEnginsData] = useState({
+
+    model: '',
+
+    
     type: '',
     mechanicalCondition: '',
     transmissionType: '',
@@ -900,6 +913,14 @@ function EditListing() {
   
 
   const [scootersData, setScootersData] = useState({
+
+
+
+    model: '',
+    power: '',
+    speed: '',
+
+
     condition: '',
     moreDetails: [],
 
@@ -2192,6 +2213,7 @@ function EditListing() {
             
             setCamionsData({
               type: fetchedData.camions.type || '',
+              model: fetchedData.camions.model || '',
               fuelType: fetchedData.camions.fuelType || '',
               condition: fetchedData.camions.condition || '',
               transmission: fetchedData.camions.transmission || '',
@@ -2205,6 +2227,13 @@ function EditListing() {
           case 'caravans': {
             
             setCaravansData({
+
+              model: fetchedData.caravans.model || '',
+              sleepingSpaces: fetchedData.caravans.sleepingSpaces || '',
+              pets: fetchedData.caravans.pets || '',
+              insurance: fetchedData.caravans.insurance || '',
+
+
               gearbox: fetchedData.caravans.gearbox || '',
               fuelType: fetchedData.caravans.fuelType || '',
               kitchenEquipment: fetchedData.caravans.kitchenEquipment || [],
@@ -2236,6 +2265,7 @@ function EditListing() {
             
             setEnginsData({
               type: fetchedData.engins.type || '',
+              model: fetchedData.engins.model || '',
               mechanicalCondition: fetchedData.engins.mechanicalCondition || '',
               transmissionType: fetchedData.engins.transmissionType || '',
               cabType: fetchedData.engins.cabType || '',
@@ -2269,6 +2299,12 @@ function EditListing() {
             
 
             setScootersData({
+
+              model: fetchedData.scooters.model || '',
+              power: fetchedData.scooters.power || '',
+              speed: fetchedData.scooters.speed || '',
+
+
               condition: fetchedData.scooters.condition || '',
               moreDetails: fetchedData.scooters.moreDetails || [],
             });

@@ -48,9 +48,9 @@ export const typography = {
   h1: {
     fontWeight: 700,
     lineHeight: 2,
-    fontSize: pxToRem(18),
+    fontSize: pxToRem(20),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 18, md: 24, lg: 24 }),
+    ...responsiveFontSizes({ sm: 20, md: 24, lg: 24 }),
   },
   h2: {
     fontWeight: 700,

@@ -39,24 +39,30 @@ export {
 
 
 const MoreDetails = [
-  { value: 'Top Speed', label: 'Top Speed (up to XX mph)' }, // Replace XX with actual speed
-  { value: 'Battery Life', label: 'Battery Life (up to XX miles)' }, // Replace XX with actual distance
-  { value: 'Weight Capacity', label: 'Weight Capacity (up to XX lbs/kg)' }, // Replace XX with weight
-  { value: 'Motor Power', label: 'Motor Power (e.g., 250W, 500W, etc.)' },
-  { value: 'Charging Time', label: 'Charging Time (e.g., 3-5 hours)' },
-  { value: 'Foldable Design', label: 'Foldable for Easy Storage' },
-  { value: 'LED Lights', label: 'Built-in LED Lights for Safety' },
-  { value: 'Shock Absorption', label: 'Front and Rear Shock Absorption' },
-  { value: 'Braking System', label: 'E-Brake and Rear Brake' },
-  { value: 'Tire Type', label: 'Pneumatic or Solid Tires' },
-  { value: 'Display Features', label: 'LCD Display for Speed and Battery Level' },
-  { value: 'App Connectivity', label: 'Mobile App for Tracking and Settings' },
-  { value: 'Cruise Control', label: 'Cruise Control Feature' },
-  { value: 'Regenerative Braking', label: 'Regenerative Braking System' },
-  { value: 'Warranty', label: 'Manufacturer Warranty Details' }
+  { value: 'Anti-lock Braking System (ABS)', label: 'Anti-lock Braking System (ABS)' },
+  { value: 'Traction Control System', label: 'Traction Control System' },
+ 
+  { value: 'Keyless Ignition', label: 'Keyless Ignition' },
+  { value: 'Bluetooth Connectivity', label: 'Bluetooth Connectivity' },
+  { value: 'GPS Navigation', label: 'GPS Navigation' },
+  { value: 'Heated Grips', label: 'Heated Grips' },
+  { value: 'LED Headlights', label: 'LED Headlights' },
+  { value: 'Adjustable Suspension', label: 'Adjustable Suspension' },
+  { value: 'Integrated Dash Cam', label: 'Integrated Dash Cam' },
+  
+  
+  { value: 'USB Charging Port', label: 'USB Charging Port' },
+  { value: 'Smartphone App Integration', label: 'Smartphone App Integration' },
+  { value: 'Regenerative Braking System', label: 'Regenerative Braking System' },
+  { value: 'Tire Pressure Monitoring', label: 'Tire Pressure Monitoring System' }
 ];
 
 
+const ScooterPower = [
+  { value: 'Gasoline', label: 'Gasoline' },
+  { value: 'Diesel', label: 'Diesel' },
+  { value: 'Electric', label: 'Electric' }
+];
 
 const ElectricScooterCondition = [
   { value: 'Excellent', label: 'Excellent' },
@@ -71,6 +77,9 @@ function Scooters({ onDataChange, initialState, isOpen }) {
   
   const [collapse1, setCollapse1] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse4, setCollapse4] = useState(isOpen);
+  const [collapse5, setCollapse5] = useState(isOpen);
+  const [collapse6, setCollapse6] = useState(isOpen);
 
 
   useEffect(() => {
@@ -85,6 +94,79 @@ function Scooters({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Brand & Model"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
+      >
+
+
+
+          <FormField
+            
+            type="text"
+            name="model"
+            placeholder="Eg: Vespa Primavera"
+            value={initiallistingsData.model}
+            onChange={(e) => handleSelectChange("model", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Power"
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
+      >
+        <OneSelect
+          name="power"
+          options={ScooterPower}
+          value={initiallistingsData.power}
+          onChange={(option) => handleSelectChange("power", option.value)}
+        />
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Max Speed"
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
+      >
+
+
+
+          <FormField
+            
+            type="text"
+            name="speed"
+            placeholder="Eg: 120km/h"
+            value={initiallistingsData.speed}
+            onChange={(e) => handleSelectChange("speed", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+
+
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
         title="Condition"

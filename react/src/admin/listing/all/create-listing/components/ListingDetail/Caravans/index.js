@@ -24,6 +24,8 @@ const icon7 = `${imagePath}/categoryicons/caravans/minimum_age.svg`;
 const icon8 = `${imagePath}/categoryicons/caravans/toilet.svg`;
 const icon9 = `${imagePath}/categoryicons/caravans/accessories.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon11 = `${imagePath}/categoryicons/motos/insurance.svg`;
+
 
 export {
   icon1,
@@ -35,7 +37,8 @@ export {
   icon7,
   icon8,
   icon9,
-  icon30
+  icon30,
+  icon11
 };
 
 
@@ -63,6 +66,22 @@ const CaravanGearbox = [
   { value: 'Automatic', label: 'Automatic' }
 ];
 
+
+const Pets = [
+  { value: 'Allowed', label: 'Allowed' },
+  { value: 'Not Allowed', label: 'Not Allowed' }
+];
+
+const SleepingSpaces = [
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4' },
+  { value: '5', label: '5' },
+  { value: '6', label: '6' },
+  
+];
+
 const CaravanFuelType = [
   { value: 'Gasoline', label: 'Gasoline' },
   { value: 'Diesel', label: 'Diesel' },
@@ -82,6 +101,17 @@ const CaravanToilet = [
   { value: 'Flush toilet', label: 'Flush toilet' },
   { value: 'Cassette toilet', label: 'Cassette toilet' },
   { value: 'Composting toilet', label: 'Composting toilet' }
+];
+
+const CaravanInsurance = [
+  { value: 'Liability Coverage', label: 'Liability Coverage' },
+  { value: 'Collision Coverage', label: 'Collision Coverage' },
+  { value: 'Comprehensive Coverage', label: 'Comprehensive Coverage' },
+  { value: 'Uninsured/Underinsured Motorist Coverage', label: 'Uninsured/Underinsured Motorist Coverage' },
+  { value: 'Medical Payments/PIP', label: 'Medical Payments/PIP' },
+  { value: 'Accessory Coverage', label: 'Accessory Coverage' },
+  { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
+  { value: 'Rental Reimbursement', label: 'Rental Reimbursement' }
 ];
 
 const CaravanFurniture = [
@@ -116,6 +146,14 @@ function Caravans({ onDataChange, initialState, isOpen }) {
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
 
+  const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+
+
+
+
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -129,6 +167,85 @@ function Caravans({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+          <CollapseList
+            image={<img src={icon5} style={{ width: "40px" }} />}
+            title="Brand & Model"
+            open={collapse7}
+            onClick={() => setCollapse7(!collapse7)}
+          >
+            
+    
+    
+              <FormField
+                
+                type="text"
+                name="model"
+                placeholder="Eg: Volkswagen California"
+                value={initiallistingsData.model}
+                onChange={(e) => handleSelectChange("model", e.target.value)}
+              />
+    
+    
+    
+          </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: "40px" }} />}
+        title="Sleeping Spaces"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        <OneSelect
+          name="sleepingSpaces"
+          options={SleepingSpaces}
+          value={initiallistingsData.sleepingSpaces}
+          onChange={(option) => handleSelectChange("sleepingSpaces", option.value)}
+        />
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: "40px" }} />}
+        title="Pets"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        <OneSelect
+          name="pets"
+          options={Pets}
+          value={initiallistingsData.pets}
+          onChange={(option) => handleSelectChange("pets", option.value)}
+        />
+      </CollapseList>
+
+
+            <CollapseList
+              image={<img src={icon11} style={{ width: '40px' }} />}
+              title="Insurance"
+              open={collapse10}
+              onClick={() => setCollapse10(!collapse10)}
+            >
+              <OneSelect
+                name="insurance"
+                options={CaravanInsurance}
+                value={initiallistingsData.insurance}
+                onChange={(option) => handleSelectChange("insurance", option.value)}
+              />
+            </CollapseList>
+
+
+
+
       <CollapseList
         image={<img src={icon5} style={{ width: "40px" }} />}
         title="Gearbox"
@@ -144,7 +261,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon3} style={{ width: "40px" }} />}
-        title="Fuel Type"
+        title="Fuel"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >

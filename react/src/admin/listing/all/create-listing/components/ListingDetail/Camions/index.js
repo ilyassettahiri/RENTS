@@ -25,6 +25,8 @@ const icon8 = `${imagePath}/categoryicons/camions/type.svg`;
 const icon9 = `${imagePath}/categoryicons/camions/condition.svg`;
 const icon10 = `${imagePath}/categoryicons/camions/other_details.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon13 = `${imagePath}/categoryicons/sonorisations/brand.svg`;
+
 
 export {
   icon1,
@@ -37,7 +39,8 @@ export {
   icon8,
   icon9,
   icon10,
-  icon30
+  icon30,
+  icon13
 };
 
 
@@ -71,9 +74,9 @@ const TruckFuelType = [
 ];
 
 const TruckCondition = [
-  { value: 'new', label: 'New' },
-  { value: 'used', label: 'Used' },
-  { value: 'refurbished', label: 'Refurbished' }
+  { value: 'New', label: 'New' },
+  { value: 'Excellent', label: 'Excellent' },
+  { value: 'Good', label: 'Good' }
 ];
 
 const TruckTransmission = [
@@ -82,10 +85,7 @@ const TruckTransmission = [
   { value: 'Automated Manual Transmission (AMT)', label: 'Automated Manual Transmission (AMT)' }
 ];
 
-const TruckInsurance = [
-  { value: 'Comprehensive', label: 'Comprehensive' },
-  { value: 'Third-party liability', label: 'Third-party liability' }
-];
+
 
 const TruckNavigationSystem = [
   { value: 'GPS', label: 'GPS' },
@@ -110,6 +110,19 @@ const MoreDetails = [
 ];
 
 
+const TruckInsurance = [
+  { value: 'Liability Coverage', label: 'Liability Coverage' },
+  { value: 'Collision Coverage', label: 'Collision Coverage' },
+  { value: 'Comprehensive Coverage', label: 'Comprehensive Coverage' },
+  { value: 'Uninsured/Underinsured Motorist Coverage', label: 'Uninsured/Underinsured Motorist Coverage' },
+  { value: 'Medical Payments/PIP', label: 'Medical Payments/PIP' },
+  { value: 'Accessory Coverage', label: 'Accessory Coverage' },
+  { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
+  { value: 'Rental Reimbursement', label: 'Rental Reimbursement' }
+];
+
+
+
 function Camions({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
@@ -121,6 +134,8 @@ function Camions({ onDataChange, initialState, isOpen }) {
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+
   const [collapse30, setCollapse30] = useState(isOpen);
 
 
@@ -146,20 +161,46 @@ function Camions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            type="text"
+          
+
+          <OneSelect
             name="type"
-            placeholder="Eg: Pickup"
+            options={TruckType}
             value={initiallistingsData.type}
-            onChange={(e) => handleSelectChange("type", e.target.value)}
+            onChange={(option) => handleSelectChange("type", option.value)}
           />
 
 
 
       </CollapseList>
+
+
+      <CollapseList
+        image={<img src={icon13} style={{ width: "40px" }} />}
+        title="Brand & Model"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+       
+
+
+
+          <FormField
+            type="text"
+            name="model"
+            placeholder="Eg: Ford F-150"
+            value={initiallistingsData.model}
+            onChange={(e) => handleSelectChange("model", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
       <CollapseList
         image={<img src={icon4} style={{ width: "40px" }} />}
-        title="Fuel Type"
+        title="Fuel"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >
@@ -205,16 +246,15 @@ function Camions({ onDataChange, initialState, isOpen }) {
         
 
 
-          <FormField
-            
-            type="text"
+          
+
+
+          <OneSelect
             name="insurance"
-            placeholder="Eg: Full coverage"
+            options={TruckInsurance}
             value={initiallistingsData.insurance}
-            onChange={(e) => handleSelectChange("insurance", e.target.value)}
+            onChange={(option) => handleSelectChange("insurance", option.value)}
           />
-
-
 
 
 

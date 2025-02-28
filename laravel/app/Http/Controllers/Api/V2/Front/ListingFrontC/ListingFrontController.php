@@ -21909,6 +21909,7 @@ class ListingFrontController extends JsonApiController
 
                                     'specifications' => [
                                         'type' => $listingcategory->type,
+                                        'model' => $listingcategory->model,
                                         'fuel_type' => $listingcategory->fuel_type,
                                         'condition' => $listingcategory->condition,
                                         'transmission' => $listingcategory->transmission,
@@ -22389,6 +22390,13 @@ class ListingFrontController extends JsonApiController
                                     'url' => $url,
 
                                     'specifications' => [
+
+                                        'model' => $listingcategory->model,
+                                        'sleeping spaces' => $listingcategory->bedlinen,
+                                        'pets' => $listingcategory->minimum_age,
+                                        'insurance' => $listingcategory->year,
+
+
                                         'gearbox' => $listingcategory->gearbox,
                                         'fuel_type' => $listingcategory->fuel_type,
                                         'kitchen_equipment' => $listingcategory->kitchen_equipment,
@@ -23356,6 +23364,8 @@ class ListingFrontController extends JsonApiController
 
 
                                     'specifications' => [
+
+                                        'model' => $listingcategory->brand_name,
                                         'type' => $listingcategory->type,
                                         'mechanical_condition' => $listingcategory->mechanical_condition,
                                         'transmission' => $listingcategory->transmission,
@@ -24327,6 +24337,11 @@ class ListingFrontController extends JsonApiController
                                     'url' => $url,
 
                                     'specifications' => [
+
+                                        'model' => $listingcategory->model,
+                                        'power' => $listingcategory->weight_capacity,
+                                        'maximum speed' => $listingcategory->maximum_speed,
+
                                         'condition' => $listingcategory->condition,
                                         'more_details' => $listingcategory->more_details,
 

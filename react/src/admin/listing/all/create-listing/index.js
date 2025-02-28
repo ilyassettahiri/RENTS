@@ -343,27 +343,7 @@ function CreateListing() {
 
     });
     
-    const [camionsData, setCamionsData] = useState({
-      type: '',
-      fuelType: '',
-      condition: '',
-      transmission: '',
-      insurance: '',
-      navigation: '',
-      moreDetails: []
-    });
-    
-    const [caravansData, setCaravansData] = useState({
-      gearbox: '',
-      fuelType: '',
-      kitchenEquipment: [],
-      toilet: '',
-      furniture: [],
-      accessories: [],
-      moreDetails: [],
 
-    });
-    
 
     
     
@@ -459,18 +439,6 @@ function CreateListing() {
   
     
 
-    const [enginsData, setEnginsData] = useState({
-      type: '',
-      mechanicalCondition: '',
-      transmissionType: '',
-      cabType: '',
-      cabCondition: '',
-      couplerType: '',
-      hydraulicsType: '',
-      seats: '',
-      moreDetails: [],
-
-    });
     
     const [footballsData, setFootballsData] = useState({
       type: '',
@@ -686,6 +654,71 @@ function CreateListing() {
     });
 
 
+    const [scootersData, setScootersData] = useState({
+
+
+      model: '',
+      power: '',
+      speed: '',
+
+
+      condition: '',
+      moreDetails: [],
+
+    });
+
+
+
+    const [enginsData, setEnginsData] = useState({
+
+      model: '',
+
+      
+      type: '',
+      mechanicalCondition: '',
+      transmissionType: '',
+      cabType: '',
+      cabCondition: '',
+      couplerType: '',
+      hydraulicsType: '',
+      seats: '',
+      moreDetails: [],
+
+    });
+
+
+    
+    const [caravansData, setCaravansData] = useState({
+      gearbox: '',
+
+      model: '',
+      sleepingSpaces: '',
+      pets: '',
+      insurance: '',
+
+      fuelType: '',
+      kitchenEquipment: [],
+      toilet: '',
+      furniture: [],
+      accessories: [],
+      moreDetails: [],
+
+    });
+    
+
+    const [camionsData, setCamionsData] = useState({
+      type: '',
+      model: '',
+
+      fuelType: '',
+      condition: '',
+      transmission: '',
+      insurance: '',
+      navigation: '',
+      moreDetails: []
+    });
+
+
     const [carsData, setCarsData] = useState({
 
       model: '',
@@ -836,11 +869,7 @@ function CreateListing() {
     });
     
 
-    const [scootersData, setScootersData] = useState({
-      condition: '',
-      moreDetails: [],
-
-    });
+   
 
     
     const [servicesData, setServicesData] = useState({

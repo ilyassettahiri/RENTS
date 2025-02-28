@@ -106,7 +106,7 @@ export default function ServicePageView({ params, serviceData, seoDescription })
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: -1,  md:3 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 0,  md:3 } }}>
 
 
 

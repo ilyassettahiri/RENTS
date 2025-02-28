@@ -93,9 +93,10 @@ const MachinerySeatCondition = [
 
 
 const EngineSeats = [
-  { value: '1 to 2 passengers', label: '1 to 2 passengers' },
-  { value: '3 to 5 passengers', label: '3 to 5 passengers' },
-  { value: '6 or more', label: '6 or more' }
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4' },
 ];
 
 const MachineryTransmissionType = [
@@ -164,6 +165,9 @@ function Engins({ onDataChange, initialState, isOpen }) {
   const [collapse8, setCollapse8] = useState(isOpen);
   const [collapse9, setCollapse9] = useState(isOpen);
 
+  const [collapse10, setCollapse10] = useState(isOpen);
+
+
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -177,6 +181,38 @@ function Engins({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+
+
+
+          <CollapseList
+            image={<img src={icon6} style={{ width: "40px" }} />}
+            title="Brand & Model"
+            open={collapse10}
+            onClick={() => setCollapse10(!collapse10)}
+          >
+            
+    
+    
+              <FormField
+                
+                type="text"
+                name="model"
+                placeholder="Eg: Caterpillar D6T"
+                value={initiallistingsData.model}
+                onChange={(e) => handleSelectChange("model", e.target.value)}
+              />
+    
+    
+    
+          </CollapseList>
+
+
+
+
+
       <CollapseList
         image={<img src={icon6} style={{ width: '40px' }} />}
         title="Type"
@@ -186,14 +222,13 @@ function Engins({ onDataChange, initialState, isOpen }) {
         
 
 
-          <FormField
-            
-            type="text"
-            name="type"
-            placeholder="Eg: Excavator"
-            value={initiallistingsData.type}
-            onChange={(e) => handleSelectChange("type", e.target.value)}
-          />
+
+        <OneSelect
+          name="type"
+          options={MachineryType}
+          value={initiallistingsData.type}
+          onChange={(option) => handleSelectChange("type", option.value)}
+        />
 
 
 
@@ -210,14 +245,14 @@ function Engins({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="mechanicalCondition"
-            placeholder="Eg: Good"
-            value={initiallistingsData.mechanicalCondition}
-            onChange={(e) => handleSelectChange("mechanicalCondition", e.target.value)}
-          />
+          
+
+        <OneSelect
+          name="mechanicalCondition"
+          options={MachineryMechanicalCondition}
+          value={initiallistingsData.mechanicalCondition}
+          onChange={(option) => handleSelectChange("mechanicalCondition", option.value)}
+        />
 
 
 
@@ -233,14 +268,14 @@ function Engins({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="seats"
-            placeholder="Eg: 4"
-            value={initiallistingsData.seats}
-            onChange={(e) => handleSelectChange("seats", e.target.value)}
-          />
+          
+
+        <OneSelect
+          name="seats"
+          options={EngineSeats}
+          value={initiallistingsData.seats}
+          onChange={(option) => handleSelectChange("seats", option.value)}
+        />
 
 
 

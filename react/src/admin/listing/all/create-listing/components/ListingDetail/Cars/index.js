@@ -39,8 +39,8 @@ export {
 
 
 const CarTransmission = [
-  { value: 'Manual transmission', label: 'Manual transmission' },
-  { value: 'Automatic transmission', label: 'Automatic transmission' }
+  { value: 'Manual', label: 'Manual' },
+  { value: 'Automatic', label: 'Automatic' }
 ];
 
 const CarFuelType = [

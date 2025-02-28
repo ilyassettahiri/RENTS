@@ -3125,6 +3125,7 @@ class EditListingController extends Controller
 
                                             'camions' => [
                                                     'type' => $this->listingcategory->type,
+                                                    'model' => $this->listingcategory->model,
                                                     'fuelType' => $this->listingcategory->fuel_type,
                                                     'condition' => $this->listingcategory->condition,
                                                     'transmission' => $this->listingcategory->transmission,
@@ -3182,6 +3183,14 @@ class EditListingController extends Controller
 
                                             'caravans' => [
                                                 'gearbox' => $this->listingcategory->gearbox,
+
+
+                                                'model' => $this->listingcategory->model,
+                                                'sleepingSpaces' => $this->listingcategory->bedlinen,
+                                                'pets' => $this->listingcategory->minimum_age,
+                                                'insurance' => $this->listingcategory->year,
+
+
                                                 'fuelType' => $this->listingcategory->fuel_type,
                                                 'kitchenEquipment' => explode(', ', $this->listingcategory->kitchen_equipment),
                                                 'toilet' => $this->listingcategory->toilet,
@@ -3304,6 +3313,7 @@ class EditListingController extends Controller
 
                                             'engins' => [
                                                 'type' => $this->listingcategory->type,
+                                                'model' => $this->listingcategory->brand_name,
                                                 'mechanicalCondition' => $this->listingcategory->mechanical_condition,
                                                 'transmissionType' => $this->listingcategory->transmission,
                                                 'cabType' => $this->listingcategory->cab,
@@ -3429,6 +3439,12 @@ class EditListingController extends Controller
 
                                             'scooters' => [
                                                 'condition' => $this->listingcategory->condition,
+
+                                                'model' => $this->listingcategory->model,
+                                                'power' => $this->listingcategory->weight_capacity,
+                                                'speed' => $this->listingcategory->maximum_speed,
+
+
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

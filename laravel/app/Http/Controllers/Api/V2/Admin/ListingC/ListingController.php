@@ -3969,6 +3969,7 @@ class ListingController extends JsonApiController
                                 $camion->enddate = $enddate;
                                 // Storing additional data from camionsData
                                 $camion->type = $camionsData['type'] ?? null;
+                                $camion->model = $camionsData['model'] ?? null;
                                 $camion->fuel_type = $camionsData['fuelType'] ?? null;
                                 $camion->condition = $camionsData['condition'] ?? null;
                                 $camion->transmission = $camionsData['transmission'] ?? null;
@@ -4037,6 +4038,14 @@ class ListingController extends JsonApiController
                                 $caravan->enddate = $enddate;
                                 // Storing additional data from caravansData
                                 $caravan->gearbox = $caravansData['gearbox'] ?? null;
+
+                                $caravan->model = $caravansData['model'] ?? null;
+                                $caravan->bedlinen = $caravansData['sleepingSpaces'] ?? null;
+                                $caravan->minimum_age = $caravansData['pets'] ?? null;
+                                $caravan->year = $caravansData['insurance'] ?? null;
+
+
+
                                 $caravan->fuel_type = $caravansData['fuelType'] ?? null;
                                 $caravan->kitchen_equipment = is_array($caravansData['kitchenEquipment']) ? implode(', ', $caravansData['kitchenEquipment']) : $caravansData['kitchenEquipment'];
                                 $caravan->toilet = $caravansData['toilet'] ?? null;
@@ -4181,6 +4190,8 @@ class ListingController extends JsonApiController
                                 $engin->enddate = $enddate;
                                 // Storing additional data from enginsData
                                 $engin->type = $enginsData['type'] ?? null;
+                                $engin->brand_name = $enginsData['model'] ?? null;
+
                                 $engin->mechanical_condition = $enginsData['mechanicalCondition'] ?? null;
 
                                 $engin->transmission = $enginsData['transmissionType'] ?? null;
@@ -4329,6 +4340,9 @@ class ListingController extends JsonApiController
                                 // Storing additional data from scootersData
                                 $scooter->condition = $scootersData['condition'] ?? null;
 
+                                $scooter->model = $scootersData['model'] ?? null;
+                                $scooter->weight_capacity = $scootersData['power'] ?? null;
+                                $scooter->maximum_speed = $scootersData['speed'] ?? null;
 
                                 $scooter->more_details = is_array($scootersData['moreDetails']) ? implode(', ', $scootersData['moreDetails']) : $scootersData['moreDetails'];
 
@@ -8312,6 +8326,7 @@ class ListingController extends JsonApiController
                                 $camion->enddate = $enddate;
                                 // Storing additional data from camionsData
                                 $camion->type = $camionsData['type'] ?? null;
+                                $camion->model = $camionsData['model'] ?? null;
                                 $camion->fuel_type = $camionsData['fuelType'] ?? null;
                                 $camion->condition = $camionsData['condition'] ?? null;
                                 $camion->transmission = $camionsData['transmission'] ?? null;
@@ -8382,6 +8397,14 @@ class ListingController extends JsonApiController
                                 $caravan->enddate = $enddate;
                                 // Storing additional data from caravansData
                                 $caravan->gearbox = $caravansData['gearbox'] ?? null;
+
+
+                                $caravan->model = $caravansData['model'] ?? null;
+                                $caravan->bedlinen = $caravansData['sleepingSpaces'] ?? null;
+                                $caravan->minimum_age = $caravansData['pets'] ?? null;
+                                $caravan->year = $caravansData['insurance'] ?? null;
+
+
                                 $caravan->fuel_type = $caravansData['fuelType'] ?? null;
                                 $caravan->kitchen_equipment = is_array($caravansData['kitchenEquipment']) ? implode(', ', $caravansData['kitchenEquipment']) : $caravansData['kitchenEquipment'];
                                 $caravan->toilet = $caravansData['toilet'] ?? null;
@@ -8529,6 +8552,7 @@ class ListingController extends JsonApiController
                                 $engin->enddate = $enddate;
                                 // Storing additional data from enginsData
                                 $engin->type = $enginsData['type'] ?? null;
+                                $engin->brand_name = $enginsData['model'] ?? null;
                                 $engin->mechanical_condition = $enginsData['mechanicalCondition'] ?? null;
 
                                 $engin->transmission = $enginsData['transmissionType'] ?? null;
@@ -8680,6 +8704,10 @@ class ListingController extends JsonApiController
 
                                 // Storing additional data from scootersData
                                 $scooter->condition = $scootersData['condition'] ?? null;
+
+                                $scooter->model = $scootersData['model'] ?? null;
+                                $scooter->weight_capacity = $scootersData['power'] ?? null;
+                                $scooter->maximum_speed = $scootersData['speed'] ?? null;
 
 
                                 $scooter->more_details = is_array($scootersData['moreDetails']) ? implode(', ', $scootersData['moreDetails']) : $scootersData['moreDetails'];
