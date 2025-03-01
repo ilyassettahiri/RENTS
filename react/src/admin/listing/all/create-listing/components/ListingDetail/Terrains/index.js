@@ -311,30 +311,7 @@ function Terrains({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
-      <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Total Rating"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
-      >
-        
-
-
-
-
-
-          <FormField
-            
-            type="text"
-            name="totalRating"
-            placeholder="Eg: 4.5"
-            value={initiallistingsData.totalRating}
-            onChange={(e) => handleSelectChange("totalRating", e.target.value)}
-          />
-
-
-
-      </CollapseList>
+      
       <CollapseList
         image={<img src={icon6} style={{ width: '40px' }} />}
         title="Road Access"

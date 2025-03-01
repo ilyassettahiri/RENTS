@@ -1057,7 +1057,7 @@ function EditListing() {
     propertySubtype: '',
     totalLotSize: '',
     landValuation: '',
-    totalRating: '',
+    
     roadAccess: '',
     slopeDescription: '',
     propertyUsage: '',
@@ -1974,7 +1974,7 @@ function EditListing() {
               propertySubtype: fetchedData.terrains.propertySubtype || '',
               totalLotSize: fetchedData.terrains.totalLotSize || '',
               landValuation: fetchedData.terrains.landValuation || '',
-              totalRating: fetchedData.terrains.totalRating || '',
+             
               roadAccess: fetchedData.terrains.roadAccess || '',
               slopeDescription: fetchedData.terrains.slopeDescription || '',
               propertyUsage: fetchedData.terrains.propertyUsage || '',

@@ -1025,7 +1025,7 @@ function CreateListing() {
       propertySubtype: '',
       totalLotSize: '',
       landValuation: '',
-      totalRating: '',
+      
       roadAccess: '',
       slopeDescription: '',
       propertyUsage: '',

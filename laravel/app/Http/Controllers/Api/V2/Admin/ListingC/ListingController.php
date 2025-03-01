@@ -2861,7 +2861,7 @@ class ListingController extends JsonApiController
                                 $terrain->property_subtype = $terrainsData['propertySubtype'] ?? null;
                                 $terrain->total_lot_size = $terrainsData['totalLotSize'] ?? null;
                                 $terrain->land_valuation = $terrainsData['landValuation'] ?? null;
-                                $terrain->total_rating = $terrainsData['totalRating'] ?? null;
+
                                 $terrain->road_access = $terrainsData['roadAccess'] ?? null;
                                 $terrain->slope_description = $terrainsData['slopeDescription'] ?? null;
                                 $terrain->property_usage = $terrainsData['propertyUsage'] ?? null;
@@ -7215,7 +7215,7 @@ class ListingController extends JsonApiController
                                 $terrain->property_subtype = $terrainsData['propertySubtype'] ?? null;
                                 $terrain->total_lot_size = $terrainsData['totalLotSize'] ?? null;
                                 $terrain->land_valuation = $terrainsData['landValuation'] ?? null;
-                                $terrain->total_rating = $terrainsData['totalRating'] ?? null;
+
                                 $terrain->road_access = $terrainsData['roadAccess'] ?? null;
                                 $terrain->slope_description = $terrainsData['slopeDescription'] ?? null;
                                 $terrain->property_usage = $terrainsData['propertyUsage'] ?? null;

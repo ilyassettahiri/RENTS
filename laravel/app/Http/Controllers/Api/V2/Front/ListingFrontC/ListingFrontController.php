@@ -5268,7 +5268,7 @@ class ListingFrontController extends JsonApiController
                                     'url' => $url,
 
                                     'specifications' => [
-                                        'audio_type' => $listingcategory->audio_type,
+                                        'model' => $listingcategory->audio_type,
                                         'sound_quality' => $listingcategory->sound_quality,
                                         'connectivity' => $listingcategory->connectivity,
                                         'max_wireless_range' => $listingcategory->max_wireless_range,
@@ -5760,7 +5760,7 @@ class ListingFrontController extends JsonApiController
                                     'url' => $url,
 
                                     'specifications' => [
-                                        'photo_size' => $listingcategory->photo_size,
+                                        'model' => $listingcategory->photo_size,
                                         'sensor_size' => $listingcategory->sensor_size,
                                         'image_stabilization' => $listingcategory->image_stabilization,
                                         'shutter_speed' => $listingcategory->shutter_speed,
@@ -15612,7 +15612,7 @@ class ListingFrontController extends JsonApiController
                                         'property_subtype' => $listingcategory->property_subtype,
                                         'total_lot_size' => $listingcategory->total_lot_size,
                                         'land_valuation' => $listingcategory->land_valuation,
-                                        'total_rating' => $listingcategory->total_rating,
+
                                         'road_access' => $listingcategory->road_access,
                                         'slope_description' => $listingcategory->slope_description,
                                         'property_usage' => $listingcategory->property_usage,

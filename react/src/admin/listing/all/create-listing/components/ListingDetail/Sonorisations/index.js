@@ -306,7 +306,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Brand"
+        title="Brand & Model"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -318,7 +318,7 @@ function Sonorisations({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Sony"
+            placeholder="Eg: Sony 580 DR"
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />

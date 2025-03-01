@@ -165,7 +165,7 @@ function Audios({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon9} style={{ width: "40px" }} />}
-        title="Audio Type"
+        title="Brand & Model"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >

@@ -169,7 +169,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon8} style={{ width: "40px" }} />}
-        title="Photo Size"
+        title="Brand & Model"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -182,7 +182,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="photoSize"
-            placeholder="Eg: 12 MP "
+            placeholder="Eg: Canon EOS Rebel T7"
             value={initiallistingsData.photoSize}
             onChange={(e) => handleSelectChange("photoSize", e.target.value)}
           />

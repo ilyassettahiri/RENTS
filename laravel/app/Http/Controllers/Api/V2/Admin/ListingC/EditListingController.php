@@ -2181,7 +2181,7 @@ class EditListingController extends Controller
                                                 'propertySubtype' => $this->listingcategory->property_subtype,
                                                 'totalLotSize' => $this->listingcategory->total_lot_size,
                                                 'landValuation' => $this->listingcategory->land_valuation,
-                                                'totalRating' => $this->listingcategory->total_rating,
+
                                                 'roadAccess' => $this->listingcategory->road_access,
                                                 'slopeDescription' => $this->listingcategory->slope_description,
                                                 'propertyUsage' => $this->listingcategory->property_usage,

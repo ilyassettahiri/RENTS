@@ -172,16 +172,11 @@ function Photographies({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
-        title="Brand Name"
+        title="Brand & Model"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
-        <OneSelect
-          name="brand"
-          options={photographyBrand}
-          value={initiallistingsData.brand}
-          onChange={(option) => handleSelectChange("brand", option.value)}
-        />
+        
 
 
 
@@ -189,7 +184,7 @@ function Photographies({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Canon"
+            placeholder="Eg: Canon EOS Rebel T7"
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />

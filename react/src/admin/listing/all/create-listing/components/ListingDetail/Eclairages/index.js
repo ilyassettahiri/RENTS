@@ -259,7 +259,7 @@ function Eclairages({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Brand Name"
+        title="Brand & Model"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
