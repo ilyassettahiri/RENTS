@@ -101,6 +101,16 @@ function Register() {
       return;
     }
 
+    const phone = inputs.phoneNumber.trim();
+    if (phone.length < 10 || phone.length > 15 || !/^\d+$/.test(phone)) {
+      setIsSubmitting(false);
+      setErrors({ 
+        ...errors, 
+        phoneNumberError: "The Phone must contain only numbers and be between 10 and 15 digits" 
+      });
+      return;
+    }
+
     if (inputs.email.trim().length === 0 || !inputs.email.trim().match(mailFormat)) {
       setIsSubmitting(false);
 
@@ -137,12 +147,10 @@ function Register() {
       setErrors({ ...errors, streetAddressError: true });
       return;
     }
+
     
-    if (inputs.phoneNumber.trim().length === 0 || inputs.phoneNumber.length > 15) {
-      setIsSubmitting(false);
-      setErrors({ ...errors, phoneNumberError: true });
-      return;
-    }
+    
+    
     
     if (inputs.city.trim().length === 0 || inputs.city.length > 100) {
       setIsSubmitting(false);
@@ -293,7 +301,7 @@ function Register() {
                   <Grid item xs={12} sm={6}>
                     <FormField
                       
-                      placeholder={t("Full Name")}
+                      placeholder="Full Name"
                       name="name"
                       value={inputs.name}
                       onChange={changeHandler}
@@ -324,7 +332,7 @@ function Register() {
 
                         {errors.phoneNumberError && (
                           <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {t("Phone number is required and should not exceed 15 number.")}
+                            {t("The Phone must contain only numbers and be between 10 and 15 digits")}
                           </SoftTypography>
                         )}
 
@@ -419,7 +427,7 @@ function Register() {
                   <Grid item xs={12} sm={6}>
                     <FormField
                       
-                      placeholder={t("Address")}
+                      placeholder="Address"
             
                       name="streetAddress"
                       value={inputs.streetAddress}

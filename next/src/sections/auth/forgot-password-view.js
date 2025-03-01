@@ -103,7 +103,7 @@ export default function ForgotPasswordView() {
                   type="submit"
                   variant="contained"
                   loading={isSubmitting}
-                  sx={{ mt: 2.5 }}
+                  sx={{ mt: 4 }}
                 >
                   Reset Password
                 </LoadingButton>

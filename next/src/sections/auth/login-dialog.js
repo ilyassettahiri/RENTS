@@ -132,16 +132,16 @@ export default function LoginDialog({ open, onClose,  }) {
   );
 
   const renderSocials = (
-    <Stack direction="row" spacing={2}>
-      <Button fullWidth size="large" color="primary" variant="outlined">
+    <Stack direction="row" spacing={2} justifyContent="center" >
+      <Button  size="large" color="primary" variant="outlined">
         <Iconify icon="logos:google-icon" width={24} />
       </Button>
 
-      <Button fullWidth size="large" color="primary" variant="outlined">
+      <Button  size="large" color="primary" variant="outlined">
         <Iconify icon="carbon:logo-facebook" width={24} sx={{ color: '#1877F2' }} />
       </Button>
 
-      <Button color="primary" fullWidth variant="outlined" size="large">
+      <Button color="primary"  variant="outlined" size="large">
         <Iconify icon="carbon:logo-github" width={24} sx={{ color: 'text.primary' }} />
       </Button>
     </Stack>

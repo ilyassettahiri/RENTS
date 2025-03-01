@@ -66,7 +66,7 @@ const categories = [
   { value: 'clothes', label: 'Clothes' },
 
   { value: 'drones', label: 'Drones' },
-  { value: 'eclairage', label: 'Eclairage' },
+
   { value: 'electrical-tools', label: 'Electrical Tools' },
   { value: 'football', label: 'Football' },
   { value: 'tennis', label: 'Tennis' },

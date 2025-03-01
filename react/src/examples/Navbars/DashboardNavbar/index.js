@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';  // Import useTranslation for la
 
 // react-router components
 import { useNavigate } from "react-router-dom";
+import SoftTypography from "components/SoftTypography";
 
 // prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
@@ -250,28 +251,32 @@ export function DashboardNavbar({  userDetails }) {
     <>
 
 
-          {/* Alert for unverified email */}
+          {/*  */}
           {userDetails.emailVerified === null && (
             <Alert
               severity="warning"
-              sx={{ position: "fixed", top: 0, width: "100%", zIndex: 2000 }}
-              action={
-                <SoftButton sx={{ py: 1.5 }}  variant="gradient" color="info" size="small" 
-            
-                onClick={() => window.location.href = "https://rents.ma/en/verification"}
-
-
-                  
-                >
-                        {t("Verify Now")}
-
-                  </SoftButton>
-              }
+              
             >
-              Your email is not verified. Please check your inbox.
+              <SoftTypography variant="button" color="dark" fontWeight="regular" >
+                Your email is not verified. Please check your inbox.
+              </SoftTypography>
+              <a
+                href="https://rents.ma/verification"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  marginLeft: '16px',
+                  color: '#1976d2', 
+                  fontSize: '15px'
+                  
+                }}
+              >
+                {t("Verify now")}
+              </a>
             </Alert>
-          
           )}
+          
+          
 
           <AppBar
             position="static"

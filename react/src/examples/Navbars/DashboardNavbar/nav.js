@@ -96,13 +96,13 @@ export default function Nav({ open, onClose, userDetails }) {
         </Stack>
 
         <Stack spacing={0.5} alignItems="center">
-          <Typography variant="subtitle2" noWrap>
+          <SoftTypography variant="h5" color="dark" fontWeight="regular">
             {userDetails ? `${userDetails.name} ` : 'Loading...'}
             
-          </Typography>
-          <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
+          </SoftTypography>
+          <SoftTypography variant="caption" color="secondary" fontWeight="regular">
             {userDetails ? userDetails.email : 'Loading...'}
-          </Typography>
+          </SoftTypography>
         </Stack>
       </Stack>
 
@@ -124,10 +124,13 @@ export default function Nav({ open, onClose, userDetails }) {
           <ListItemIcon>
             <Iconify icon="carbon:logout" />
           </ListItemIcon>
-          <ListItemText
-            primary={t('Logout')}
-            primaryTypographyProps={{ typography: 'body2' }}
-          />
+
+          <SoftTypography variant="body2" color="dark" fontWeight="regular">
+            <ListItemText
+              primary={t('Logout')}
+              primaryTypographyProps={{ typography: 'body2' }}
+            />
+          </SoftTypography>
         </ListItemButton>
       </Stack>
     </Stack>
@@ -174,7 +177,7 @@ function NavItem({ item, onClose }) {
       <ListItemButton sx={{ px: 1, height: 44, borderRadius: 1 }}>
         <ListItemIcon>{item.icon}</ListItemIcon>
 
-        <SoftTypography variant="button" color="dark" fontWeight="regular">
+        <SoftTypography variant="body2" color="dark" fontWeight="regular">
 
             <ListItemText
               primary={t(item.title)}
