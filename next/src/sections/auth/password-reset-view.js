@@ -7,6 +7,7 @@ import { useMemo } from 'react';
 import AuthService from 'src/services/auth-service';
 import { RouterLink } from 'src/routes/components';
 import PropTypes from 'prop-types';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
@@ -22,6 +23,8 @@ import Image from 'src/components/image';
 
 export default function PasswordResetView({ searchParams }) {
   const { token, email } = searchParams; // Extract token and email from URL
+
+  const theme = useTheme();
 
   const { t } = useTranslation();
   const paths = useMemo(() => getPaths(t('en')), [t]);
@@ -70,70 +73,92 @@ export default function PasswordResetView({ searchParams }) {
 
 
   return (
-    <Stack sx={{ textAlign: 'center' }}>
-      <Image
-        alt="reset password"
-        src="/assets/icons/ic_lock_password.svg"
-        sx={{ mb: 5, width: 96, height: 96, mx: 'auto' }}
-      />
 
-      <Typography variant="h3" paragraph>
-        Reset Your Password
-      </Typography>
 
-      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 5 }}>
-        Please enter your new password below to reset your account password.
-      </Typography>
 
-      <FormProvider methods={methods} onSubmit={onSubmit}>
-        <Stack spacing={3}>
-          <RHFTextField
-            name="newPassword"
-            label="New Password"
-            type="password"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton edge="end" aria-label="view password icon">
-                    <Iconify icon="carbon:view-off" />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-          <RHFTextField
-            name="confirmNewPassword"
-            label="Confirm New Password"
-            type="password"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton edge="end" aria-label="hide password icon">
-                    <Iconify icon="carbon:view-off" />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-          <LoadingButton
-            fullWidth
-            size="large"
-            type="submit"
-            variant="contained"
-            loading={isSubmitting}
-          >
-            Reset Password
-          </LoadingButton>
-        </Stack>
-      </FormProvider>
+    <Stack
+        spacing={4}
+        sx={{
+          p: 3,
+          width: 1,
+          mx: 'auto',
+          flexShrink: 0,
+          maxWidth: 500,
+          borderRadius: 2,
+          bgcolor: 'background.default',
+          boxShadow: theme.customShadows.z24,
+          textAlign: { xs: 'center', md: 'left' },
+        }}
+    >
 
-      <Typography variant="body2" sx={{ mt: 3 }}>
-        Remembered your password?{' '}
-        <RouterLink href={paths.login} color="primary">
-          Login
-        </RouterLink>
-      </Typography>
+              <Stack sx={{ textAlign: 'center' }}>
+                <Image
+                  alt="reset password"
+                  src="/assets/icons/ic_lock_password.svg"
+                  sx={{ mb: 5, width: 96, height: 96, mx: 'auto' }}
+                />
+
+                <Typography variant="h3" paragraph>
+                  Reset Your Password
+                </Typography>
+
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 5 }}>
+                  Please enter your new password below to reset your account password.
+                </Typography>
+
+                <FormProvider methods={methods} onSubmit={onSubmit}>
+                  <Stack spacing={3}>
+                    <RHFTextField
+                      name="newPassword"
+                      label="New Password"
+                      type="password"
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton edge="end" aria-label="view password icon">
+                              <Iconify icon="carbon:view-off" />
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      }}
+                    />
+                    <RHFTextField
+                      name="confirmNewPassword"
+                      label="Confirm New Password"
+                      type="password"
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton edge="end" aria-label="hide password icon">
+                              <Iconify icon="carbon:view-off" />
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      }}
+                    />
+                    <LoadingButton
+                      fullWidth
+                      size="large"
+                      type="submit"
+                      variant="contained"
+                      loading={isSubmitting}
+                    >
+                      Reset Password
+                    </LoadingButton>
+                  </Stack>
+                </FormProvider>
+
+                <Typography variant="body2" sx={{ mt: 3 }}>
+                  Remembered your password?{' '}
+                  <RouterLink href={paths.login} color="primary">
+                    Login
+                  </RouterLink>
+                </Typography>
+              </Stack>
+
+
     </Stack>
+
   );
 }
 

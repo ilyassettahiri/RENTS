@@ -307,7 +307,7 @@ class CrudService {
       }
 
 
-      const url = `${searchservicelistingsEndpoint}?${queryParams}`;
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
 
       return HttpService.get(url);
     };
@@ -322,7 +322,9 @@ class CrudService {
         queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
       }
 
-      const url = `${searchservicelistingsEndpoint}?${queryParams}`;
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
+
+
 
       return HttpService.get(url);
     };
@@ -338,7 +340,7 @@ class CrudService {
         queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
       }
 
-      const url = `${searchservicelistingsEndpoint}?${queryParams}`;
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
 
       return HttpService.get(url);
     };
@@ -361,6 +363,10 @@ class CrudService {
           });
 
           const url = `${searchBusinessListingsEndpoint}?${params.toString()}`;
+
+
+
+
           return HttpService.get(url);
         };
 

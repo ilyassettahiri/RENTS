@@ -5,12 +5,15 @@ import { useContext, useState,  } from "react";
 import { AuthContext } from 'src/context/AuthContextProvider';
 import AuthService from 'src/services/auth-service';
 import { useRouter } from 'src/routes/hooks';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Grid from '@mui/material/Grid';
+
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -32,6 +35,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function RegisterView() {
   const authContext = useContext(AuthContext);
   const passwordShow = useBoolean();
+  const theme = useTheme();
 
   const router = useRouter();
 
@@ -161,68 +165,90 @@ export default function RegisterView() {
 
   const renderForm = (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-      <Stack spacing={2.5}>
-        <RHFTextField name="fullName" label="Full Name" />
-
-        <RHFTextField name="email" label="Email address" />
-
-        <RHFTextField
-          name="password"
-          label="Password"
-          type={passwordShow.value ? 'text' : 'password'}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="register user icon">
-                  <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
-
-        <RHFTextField
-          name="confirmPassword"
-          label="Confirm Password"
-          type={passwordShow.value ? 'text' : 'password'}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="view icon">
-                  <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
-
-        <LoadingButton
-          fullWidth
-          color="primary"
-          size="large"
-          type="submit"
-          variant="contained"
-          loading={isSubmitting}
-        >
-          Register
-        </LoadingButton>
-
-        <Typography variant="caption" align="center" sx={{ color: 'text.secondary', mt: 3 }}>
-          {`I agree to `}
-          <Link color="text.primary" href="#" underline="always">
-            Terms of Service
-          </Link>
-          {` and `}
-          <Link color="text.primary" href="#" underline="always">
-            Privacy Policy.
-          </Link>
-        </Typography>
-      </Stack>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <RHFTextField name="fullName" label="Full Name" />
+        </Grid>
+        <Grid item xs={12} md={6}>
+          <RHFTextField name="email" label="Email address" />
+        </Grid>
+        <Grid item xs={12} md={6}>
+          <RHFTextField
+            name="password"
+            label="Password"
+            type={passwordShow.value ? 'text' : 'password'}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
+                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Grid>
+        <Grid item xs={12} md={6}>
+          <RHFTextField
+            name="confirmPassword"
+            label="Confirm Password"
+            type={passwordShow.value ? 'text' : 'password'}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
+                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Grid>
+        <Grid item xs={12}>
+          <LoadingButton
+            fullWidth
+            color="primary"
+            size="large"
+            type="submit"
+            variant="contained"
+            loading={isSubmitting}
+          >
+            Register
+          </LoadingButton>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography variant="caption" align="center" sx={{ color: 'text.secondary', mt: 3 }}>
+            {`I agree to `}
+            <Link color="text.primary" href="#" underline="always">
+              Terms of Service
+            </Link>
+            {` and `}
+            <Link color="text.primary" href="#" underline="always">
+              Privacy Policy.
+            </Link>
+          </Typography>
+        </Grid>
+      </Grid>
     </FormProvider>
   );
 
   return (
-    <>
+    <Stack
+          spacing={4}
+          sx={{
+            p: 3,
+            width: 1,
+            mx: 'auto',
+            flexShrink: 0,
+            maxWidth: 700,
+            borderRadius: 2,
+            bgcolor: 'background.default',
+            boxShadow: theme.customShadows.z24,
+            textAlign: { xs: 'center', md: 'left' },
+          }}
+    >
+
+
       {renderHead}
 
       {renderForm}
@@ -234,6 +260,8 @@ export default function RegisterView() {
       </Divider>
 
       {renderSocials}
-    </>
+
+
+    </Stack>
   );
 }

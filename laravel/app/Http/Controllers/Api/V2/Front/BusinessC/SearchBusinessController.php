@@ -106,6 +106,7 @@ use App\Models\Taxiaeroport  ;
 use App\Models\Transportation  ;
 use App\Models\Velo  ;
 
+use App\Models\Favoritestore;
 
 
 
@@ -192,6 +193,7 @@ class SearchBusinessController extends JsonApiController
         $searchKeyword = $request->query('searchKeyword');
 
         $page = $request->query('page', 1);
+
 
 
 

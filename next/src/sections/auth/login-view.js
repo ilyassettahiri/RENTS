@@ -4,6 +4,7 @@ import { useContext, useState } from "react";
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import AuthService from 'src/services/auth-service';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
@@ -30,6 +31,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 export default function LoginView() {
   const authContext = useContext(AuthContext);
+  const theme = useTheme();
 
 
     const { currentLang } = useTranslate();
@@ -142,7 +144,7 @@ export default function LoginView() {
 
   const renderForm = (
     <FormProvider methods={methods} onSubmit={handleSubmit(submitHandler)}>
-      <Stack spacing={2.5} alignItems="flex-end">
+      <Stack spacing={3} alignItems="flex-end">
         <RHFTextField name="email" label="Email address" />
 
         <RHFTextField
@@ -185,7 +187,22 @@ export default function LoginView() {
   );
 
   return (
-    <>
+    <Stack
+        spacing={4}
+        sx={{
+          p: 3,
+          width: 1,
+          mx: 'auto',
+          flexShrink: 0,
+          maxWidth: 500,
+          borderRadius: 2,
+          bgcolor: 'background.default',
+          boxShadow: theme.customShadows.z24,
+          textAlign: { xs: 'center', md: 'left' },
+        }}
+    >
+
+
       {renderHead}
 
       {renderForm}
@@ -197,6 +214,9 @@ export default function LoginView() {
       </Divider>
 
       {renderSocials}
-    </>
+
+
+
+    </Stack>
   );
 }

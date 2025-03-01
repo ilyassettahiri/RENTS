@@ -29,22 +29,9 @@ export default function AuthBackgroundLayout({ children }) {
           minHeight: '100vh',
         }}
       >
-        <Stack
-          spacing={4}
-          sx={{
-            p: 4,
-            width: 1,
-            mx: 'auto',
-            flexShrink: 0,
-            maxWidth: 400,
-            borderRadius: 2,
-            bgcolor: 'background.default',
-            boxShadow: theme.customShadows.z24,
-            textAlign: { xs: 'center', md: 'left' },
-          }}
-        >
+
           {children}
-        </Stack>
+
       </Stack>
     </>
   );
