@@ -149,7 +149,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="white"/>}
                     inputProps={{ 'aria-label': 'Mark as favorite' }}
-                    checkedIcon={<FavoriteFilledIcon />}
+                    checkedIcon={<FavoriteFilledIcon color="red"/>}
                     sx={{ color: 'common.white', position: 'absolute', m: 1, top: 0, left: 0, zIndex: 9  }}
                   />
 

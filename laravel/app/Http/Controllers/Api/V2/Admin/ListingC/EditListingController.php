@@ -1144,6 +1144,8 @@ class EditListingController extends Controller
 
 
                                             'lightings' => [
+
+                                                'brandName' => $this->listingcategory->brand_name,
                                                 'connectivity' => explode(', ', $this->listingcategory->connectivity),
                                                 'includedAccessories' => explode(', ', $this->listingcategory->included_accessories),
                                                 'condition' => $this->listingcategory->condition,

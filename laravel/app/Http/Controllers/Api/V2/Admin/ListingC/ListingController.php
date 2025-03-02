@@ -1624,6 +1624,9 @@ class ListingController extends JsonApiController
                                 $lighting->startdate  = $startdate ;
                                 $lighting->enddate = $enddate;
                                 // Storing additional data from lightingsData
+
+                                $lighting->brand_name = $lightingsData['brandName'] ?? null;
+
                                 $lighting->connectivity = is_array($lightingsData['connectivity']) ? implode(', ', $lightingsData['connectivity']) : $lightingsData['connectivity'];
                                 $lighting->included_accessories = is_array($lightingsData['includedAccessories']) ? implode(', ', $lightingsData['includedAccessories']) : $lightingsData['includedAccessories'];
                                 $lighting->condition = $lightingsData['condition'] ?? null;
@@ -5966,6 +5969,9 @@ class ListingController extends JsonApiController
                                 $lighting->startdate  = $startdate ;
                                 $lighting->enddate = $enddate;
                                 // Storing additional data from lightingsData
+
+                                $lighting->brand_name = $lightingsData['brandName'] ?? null;
+
                                 $lighting->connectivity = is_array($lightingsData['connectivity']) ? implode(', ', $lightingsData['connectivity']) : $lightingsData['connectivity'];
                                 $lighting->included_accessories = is_array($lightingsData['includedAccessories']) ? implode(', ', $lightingsData['includedAccessories']) : $lightingsData['includedAccessories'];
                                 $lighting->condition = $lightingsData['condition'] ?? null;

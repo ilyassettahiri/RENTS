@@ -8239,6 +8239,7 @@ class ListingFrontController extends JsonApiController
 
 
                                     'specifications' => [
+                                        'model' => $listingcategory->brand_name,
                                         'connectivity' => $listingcategory->connectivity,
                                         'included_accessories' => $listingcategory->included_accessories,
                                         'condition' => $listingcategory->condition,

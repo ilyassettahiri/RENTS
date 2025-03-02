@@ -351,7 +351,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
                         checked={favorite}
                         onChange={handleChangeFavorite}
                         icon={<FavoriteIcon color="black"/>}
-                        checkedIcon={<FavoriteFilledIcon />}
+                        checkedIcon={<FavoriteFilledIcon color="red"/>}
                       />
 
 

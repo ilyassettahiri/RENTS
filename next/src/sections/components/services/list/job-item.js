@@ -168,8 +168,8 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                           color="error"
                           checked={favorite}
                           onChange={handleChangeFavorite}
-                          icon={<FavoriteIcon color="white"/>}
-                          checkedIcon={<FavoriteFilledIcon />}
+                          icon={<FavoriteIcon color="black"/>}
+                          checkedIcon={<FavoriteFilledIcon color="red"/>}
 
                           inputProps={{ 'aria-label': 'Mark as favorite' }}
                           sx={{ position: 'absolute', right: 16, top: 16 }}
@@ -190,7 +190,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                                       src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
 
-                                      sx={{ width: 48, height: 48, borderRadius: 1 }}
+                                      sx={{ width: 60, height: 60, borderRadius: 1 }}
                                     />
 
 

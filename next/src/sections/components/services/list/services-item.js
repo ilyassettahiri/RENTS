@@ -221,7 +221,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
                 inputProps={{ 'aria-label': 'Mark as favorite' }}
-                checkedIcon={<FavoriteFilledIcon />}
+                checkedIcon={<FavoriteFilledIcon color="red"/>}
                 sx={{ color: 'common.white' }}
               />
             </Stack>

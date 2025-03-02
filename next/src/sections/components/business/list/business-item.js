@@ -190,7 +190,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
-                checkedIcon={<FavoriteFilledIcon />}
+                checkedIcon={<FavoriteFilledIcon color="red"/>}
                 sx={{ color: 'common.white',
                   top: 12,
                   left: 12,

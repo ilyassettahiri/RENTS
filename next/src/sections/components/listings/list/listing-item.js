@@ -185,7 +185,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
-                checkedIcon={<FavoriteFilledIcon />}
+                checkedIcon={<FavoriteFilledIcon color="red"/>}
                 sx={{ color: 'common.white' }}
                 inputProps={{ 'aria-label': 'Mark as favorite' }}
               />

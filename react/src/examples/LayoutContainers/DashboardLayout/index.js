@@ -128,27 +128,30 @@ function DashboardLayout({  }) {
 
                         <DashboardNavbar userDetails={userDetails}/>
                        
-                        {!isLoading && !error && (
-                        <Sidenav
-                          routes={routes}
-                          hasStore={hasStore}
-                          // Listing counts
-                          listingAll={listingAll}
-                          listingCompleted={listingCompleted}
-                          listingDraft={listingDraft}
-                          listingBoosted={listingBoosted}
-                          // Reservation counts
-                          reservationUpcoming={reservationUpcoming}
-                          reservationCheckout={reservationCheckout}
-                          reservationCurrently={reservationCurrently}
-                          reservationAll={reservationAll}
-                        />
-                      )}
-                       
+                        
+                        
+                        
 
+                          
+                          <Sidenav
+                            routes={routes}
+                            hasStore={hasStore}
+                            // Listing counts
+                            listingAll={listingAll}
+                            listingCompleted={listingCompleted}
+                            listingDraft={listingDraft}
+                            listingBoosted={listingBoosted}
+                            // Reservation counts
+                            reservationUpcoming={reservationUpcoming}
+                            reservationCheckout={reservationCheckout}
+                            reservationCurrently={reservationCurrently}
+                            reservationAll={reservationAll}
+                          />
+                          
+                          
+                        
 
-      
-                          <Outlet />
+                        <Outlet />
                         <Footer />
 
 

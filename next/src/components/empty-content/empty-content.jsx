@@ -34,7 +34,7 @@ export function EmptyContent({
       <Box
         component="img"
         alt="empty content"
-        src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_UR}/empty/ic-content.svg`}
+        src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/empty/ic-content.svg`}
         sx={{ width: 1, maxWidth: 160, ...slotProps?.img }}
       />
 

@@ -214,7 +214,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
         </Stack>
 
 
-
+        <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
 
             <Box sx={{ display: { xs: 'none', md: 'block' } }}>
               {category === 'jobs' ? (
@@ -237,7 +237,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
               )}
             </Box>
 
-
+        </Stack>
 
 
             <Stack direction="row" alignItems="center" flexShrink={0} ml="auto">
@@ -248,7 +248,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="black"/>}
-                checkedIcon={<FavoriteFilledIcon />}
+                checkedIcon={<FavoriteFilledIcon color="red"/>}
                 inputProps={{ 'aria-label': 'favorite icon' }}
               />
             </Stack>
