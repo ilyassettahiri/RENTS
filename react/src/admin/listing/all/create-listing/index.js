@@ -42,11 +42,12 @@ import Chargers from 'admin/listing/all/create-listing/components/ListingDetail/
 import Drones from 'admin/listing/all/create-listing/components/ListingDetail/Drones';
 import Gamings from 'admin/listing/all/create-listing/components/ListingDetail/Gamings';
 import Laptops from 'admin/listing/all/create-listing/components/ListingDetail/Laptops';
-import Lightings from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
+import Lightings from 'admin/listing/all/create-listing/components/ListingDetail/Lightings';
 import Printers from 'admin/listing/all/create-listing/components/ListingDetail/Printers';
 import Routers from 'admin/listing/all/create-listing/components/ListingDetail/Routers';
 import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail/Tablettes';
 
+import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
 import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
 import Photographies from 'admin/listing/all/create-listing/components/ListingDetail/Photographies';
 import Sonorisations from 'admin/listing/all/create-listing/components/ListingDetail/Sonorisations';
@@ -114,7 +115,7 @@ const LightingsIcon = `${imagePath}/categories/Lightings.svg`;
 const PrintersIcon = `${imagePath}/categories/Printers.svg`;
 const RoutersIcon = `${imagePath}/categories/Routers.svg`;
 const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
-
+const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
 const PhotographiesIcon = `${imagePath}/categories/Photographies.svg`;
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
@@ -172,7 +173,7 @@ export {
   PrintersIcon,
   RoutersIcon,
   TablettesIcon,
- 
+  EclairagesIcon,
   MobiliersIcon,
   PhotographiesIcon,
   SonorisationsIcon,
@@ -402,7 +403,37 @@ function CreateListing() {
 
     });
 
-   
+    const [eclairagesData, setEclairagesData] = useState({
+      brandName: '',
+      size: '',
+      voltage: '',
+      chandeliers: [],
+      lamps: [],
+      light: [],
+      projectors: [],
+      led: [],
+      power: '',
+      lightSourceType: '',
+      lightColor: [],
+      lightingMethod: [],
+      controller: '',
+      other: [],
+      moreDetails: [],
+
+    });
+
+
+    const [lightingsData, setLightingsData] = useState({
+      brandName: '',
+      connectivity: [],
+      includedAccessories: [],
+      condition: '',
+      colorTemperature: [],
+      compatibility: [],
+      moreDetails: [],
+
+    });
+
     
     const [electricaltoolsData, setElectricaltoolsData] = useState({
       toolType: '',
@@ -541,25 +572,7 @@ function CreateListing() {
 
     });
     
-    const [lightingsData, setLightingsData] = useState({
-      
-      brandName: '',
-      size: '',
-      voltage: '',
-      chandeliers: [],
-      lamps: [],
-      light: [],
-      projectors: [],
-      led: [],
-      power: '',
-      lightSourceType: '',
-      lightColor: [],
-      lightingMethod: [],
-      controller: '',
-      other: [],
-      moreDetails: [],
-
-    });
+    
 
 
     const [livresData, setLivresData] = useState({
@@ -1425,7 +1438,12 @@ function CreateListing() {
     }));
   };
   
-  
+  const updateEclairagesData = (field, value) => {
+    setEclairagesData(prevData => ({
+      ...prevData,
+      [field]: value
+    }));
+  };
   
   const updateMobiliersData = (field, value) => {
     setMobiliersData(prevData => ({
@@ -1720,6 +1738,8 @@ function CreateListing() {
             return <Routers onDataChange={updateRoutersData} initialState={routersData} isOpen={false}/>;
           case 'tablets':
             return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={false}/>;
+          case 'eclairage':
+            return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={false}/>;
           case 'restaurants':
             return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={false}/>;
           case 'photography':
@@ -2120,7 +2140,11 @@ function CreateListing() {
           formData.append(`data[attributes][tablettes][${key}]`, tablettesData[key]);
         });
         break;
-      
+      case 'eclairage':
+        Object.keys(eclairagesData).forEach(key => {
+          formData.append(`data[attributes][eclairages][${key}]`, eclairagesData[key]);
+        });
+        break;
       case 'restaurants':
         Object.keys(mobiliersData).forEach(key => {
           formData.append(`data[attributes][mobiliers][${key}]`, mobiliersData[key]);
@@ -2410,6 +2434,7 @@ function CreateListing() {
                             { value: "musical", label: t("Musical"), icon: MusicalsIcon },
                             { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
                             { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
+                            //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
                             { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
                             { value: "photography", label: t("Photography"), icon: PhotographiesIcon },
                             { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },

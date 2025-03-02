@@ -30,6 +30,8 @@ const icon7 = `${imagePath}/categoryicons/lightings/led_light.svg`;
 const icon8 = `${imagePath}/categoryicons/lightings/self_timer.svg`;
 const icon9 = `${imagePath}/categoryicons/lightings/weight.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/eclairages/brand.svg`;
+
 
 export {
   icon1,
@@ -41,7 +43,8 @@ export {
   icon7,
   icon8,
   icon9,
-  icon30
+  icon30,
+  icon10
 };
 
 
@@ -117,6 +120,7 @@ function Lightings({ onDataChange, initialState, isOpen }) {
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
 
 
   useEffect(() => {
@@ -131,6 +135,30 @@ function Lightings({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+            <CollapseList
+              image={<img src={icon10} style={{ width: '40px' }} />}
+              title="Brand & Model"
+              open={collapse10}
+              onClick={() => setCollapse10(!collapse10)}
+            >
+              
+      
+      
+      
+                <FormField
+                  
+                  type="text"
+                  name="brandName"
+                  placeholder="Eg: Philips"
+                  value={initiallistingsData.brandName}
+                  onChange={(e) => handleSelectChange("brandName", e.target.value)}
+                />
+      
+      
+      
+            </CollapseList>
+
       <CollapseList
         image={<img src={icon4} style={{ width: '40px' }} />}
         title="Connectivity"
