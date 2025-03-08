@@ -21,8 +21,9 @@ export default function ListingsCarouselService({ tours, title, category = 'serv
           display: { xs: 'flex', md: 'flex' }, // Flex display for both mobile and desktop
           overflowX: 'auto',
 
-          gap: { xs: 2, md: 3 },
-          padding: 1,
+          gap: { xs: 1, md: 2 },
+          py: 3,
+          px: 1,
           scrollbarWidth: 'none', // Hide scrollbar in Firefox
           '&::-webkit-scrollbar': {
             display: 'none', // Hide scrollbar in Chrome, Safari
@@ -34,9 +35,9 @@ export default function ListingsCarouselService({ tours, title, category = 'serv
           key={tour.id}
           sx={{
             flex: '0 0 auto', // Prevent items from shrinking or growing
-            width: { xs: '98%', md: '30%' }, // Set width based on viewport size
-            maxWidth: '350px', // Constrain the maximum width
-            minWidth: '200px', // Set a minimum width for consistency
+            width: { xs: '100%', md: '30%' }, // Set width based on viewport size
+            maxWidth: '360px',
+            minWidth: '300px'
           }}
           >
             <ItemComponent job={tour} />

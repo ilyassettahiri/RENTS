@@ -198,7 +198,7 @@ export default function JobsListView({ listingData }) {
     <Container
       maxWidth={false}
       sx={{
-        mt: { xs: 10, md: 7 },
+        mt: 7,
 
         paddingLeft: {xs: '8px', lg: '50px' },
         paddingRight: {xs: '8px', lg: '50px' },
@@ -243,7 +243,7 @@ export default function JobsListView({ listingData }) {
 
 
 
-        <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
+        <Stack  sx={{ my: 5 }}/>
 
 
 

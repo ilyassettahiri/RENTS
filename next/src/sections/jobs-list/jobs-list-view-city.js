@@ -288,7 +288,7 @@ export default function JobsListViewCity({listingData, params, seoTitle , seoDes
     <Container
       maxWidth={false}
       sx={{
-        mt: { xs: 10, md: 7 },
+        mt: 7,
 
         paddingLeft: {xs: '8px', lg: '50px' },
         paddingRight: {xs: '8px', lg: '50px' },
@@ -325,7 +325,7 @@ export default function JobsListViewCity({listingData, params, seoTitle , seoDes
 
 
 
-        <Stack  sx={{ my: { xs: 9, md: 5 }, }}/>
+        <Stack  sx={{ my: 5 }}/>
 
         <Stack direction="row" justifyContent="space-between" sx={{ my: 1, }}>
           <Stack spacing={2.5} >

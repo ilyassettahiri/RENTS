@@ -30,6 +30,8 @@ const icon7 = `${imagePath}/categoryicons/villas/facilities.svg`;
 const icon8 = `${imagePath}/categoryicons/villas/amenities.svg`;
 const icon9 = `${imagePath}/categoryicons/villas/service.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon40 = `${imagePath}/categoryicons/apartments/surface.svg`;
+
 
 export {
   icon1,
@@ -41,7 +43,8 @@ export {
   icon7,
   icon8,
   icon9,
-  icon30
+  icon30,
+  icon40
 };
 
 const MoreDetails = [
@@ -175,7 +178,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
 
 
                 <CollapseList
-                  image={<img src={icon3} style={{ width: "40px" }} />}
+                  image={<img src={icon40} style={{ width: "40px" }} />}
                   title="Surface"
                   open={collapse50}
                   onClick={() => setCollapse50(!collapse50)}

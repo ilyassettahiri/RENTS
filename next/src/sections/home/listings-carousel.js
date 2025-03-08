@@ -18,8 +18,9 @@ export default function ListingsCarousel({ tours, title }) {
           display: 'flex', // Use flexbox for the scrolling layout
           overflowX: 'auto', // Enable horizontal scrolling
 
-          gap: { xs: 2, md: 3 },
-          padding: 1, // Add padding around the container
+          gap: { xs: 1, md: 2 },
+          py: 3,
+          px: 1,
           scrollbarWidth: 'none', // Hide scrollbar in Firefox
           '&::-webkit-scrollbar': {
             display: 'none', // Hide scrollbar in Chrome and Safari
@@ -31,9 +32,9 @@ export default function ListingsCarousel({ tours, title }) {
           key={tour.id}
           sx={{
             flex: '0 0 auto', // Prevent items from shrinking or growing
-            width: { xs: '98%', md: '30%' }, // Set width based on viewport size
-            maxWidth: '350px', // Constrain the maximum width
-            minWidth: '200px', // Set a minimum width for consistency
+            width: { xs: '100%', md: '30%' }, // Set width based on viewport size
+            maxWidth: '360px', // Constrain the maximum width
+            minWidth: '300px'
           }}
           >
             <ListingItem tour={tour} />

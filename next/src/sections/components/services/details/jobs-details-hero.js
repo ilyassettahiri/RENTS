@@ -50,7 +50,16 @@ export default function ServicesDetailsHero({ job, favorites, onFavoriteToggle }
     >
       <CarouselBasic3 data={images} jobUrl={job.attributes.url}/>
 
-      <Container>
+      <Container
+          maxWidth={false}
+          sx={{
+            overflow: 'hidden',
+            paddingLeft: {xs: '8px', lg: '8px' },
+            paddingRight: {xs: '8px', lg: '8px' },
+
+
+          }}
+      >
         <Box>
           {job && (
             <ListingHeader

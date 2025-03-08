@@ -34,6 +34,15 @@ const icon11 = `${imagePath}/categoryicons/transportations/usb.svg`;
 const icon12 = `${imagePath}/categoryicons/transportations/wheelchair_accessible.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
+const icon31 = `${imagePath}/categoryicons/transportations/type.svg`;
+
+const  icon51 = `${imagePath}/categoryicons/transportations/driver_name.svg`;
+
+const icon41  = `${imagePath}/categoryicons/transportations/vehicle_number.svg`;
+
+const icon61 = `${imagePath}/categoryicons/transportations/model.svg`;
+
+
 export {
   icon1,
   icon2,
@@ -47,7 +56,11 @@ export {
   icon10,
   icon11,
   icon12,
-  icon30
+  icon30,
+  icon31,
+  icon41,
+  icon51,
+  icon61,
 };
 
 
@@ -149,7 +162,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon31} style={{ width: '40px' }} />}
         title="Brand & Model"
         open={collapse9}
         onClick={() => setCollapse9(!collapse9)}
@@ -175,7 +188,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon41} style={{ width: '40px' }} />}
         title="Type"
         open={collapse8}
         onClick={() => setCollapse8(!collapse8)}
@@ -202,7 +215,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon51} style={{ width: '40px' }} />}
         title="Driver Name"
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
@@ -228,7 +241,7 @@ function Transportations({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon61} style={{ width: '40px' }} />}
         title="Vehicle Number"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}

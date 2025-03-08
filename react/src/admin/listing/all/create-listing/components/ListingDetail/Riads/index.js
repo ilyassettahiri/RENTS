@@ -28,6 +28,8 @@ const icon11 = `${imagePath}/categoryicons/riads/surface.svg`;
 const icon12 = `${imagePath}/categoryicons/riads/view.svg`;
 const icon13 = `${imagePath}/categoryicons/riads/year_of_construction.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon40 = `${imagePath}/categoryicons/apartments/surface.svg`;
+
 
 export {
   icon1,
@@ -43,7 +45,8 @@ export {
   icon11,
   icon12,
   icon13,
-  icon30
+  icon30,
+  icon40
 };
 
 
@@ -175,7 +178,7 @@ function Riads({ onDataChange, initialState, isOpen }) {
 
 
                 <CollapseList
-                  image={<img src={icon3} style={{ width: "40px" }} />}
+                  image={<img src={icon40} style={{ width: "40px" }} />}
                   title="Surface"
                   open={collapse50}
                   onClick={() => setCollapse50(!collapse50)}

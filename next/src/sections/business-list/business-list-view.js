@@ -268,7 +268,7 @@ export default function BusinessListView() {
     <Container
       maxWidth={false}
       sx={{
-        mt: { xs: 10, md: 7 },
+        mt: 7,
 
 
         paddingLeft: {xs: '8px', lg: '50px' },
@@ -302,7 +302,7 @@ export default function BusinessListView() {
 
 
 
-      <Stack  sx={{  my: { xs: 10, md: 3 }, }}/>
+      <Stack  sx={{ my: 5 }}/>
 
 
       <Stack
