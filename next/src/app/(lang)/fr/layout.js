@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 
 import Script from 'next/script';
 import { cookies } from 'next/headers';
+import ClientAnalytics from 'src/app/client-analytics';
 
 import ClientLayout from 'src/app/client-layout';
 
@@ -115,6 +116,23 @@ export default function RootLayout({ children }) {
         />
 
 
+
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-ZYRNGEDF1C"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-ZYRNGEDF1C');
+          `}
+        </Script>
+
+
+        <ClientAnalytics />
 
           <Script
             type="application/ld+json"

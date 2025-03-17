@@ -114,6 +114,7 @@ export default async function ArticlePage({ params }) {
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
+      "url": `https://rents.ma/post/${url}`,
       "headline": headline,
       "image": [image],
       "datePublished": datePublished,
