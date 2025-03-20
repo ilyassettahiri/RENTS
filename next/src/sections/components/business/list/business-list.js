@@ -23,6 +23,7 @@ export default function BusinessList({ businesses, loading, favorites, onFavorit
 
   const handlePageChange = (event, value) => {
     onPageChange(value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
 

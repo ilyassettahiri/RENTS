@@ -23,6 +23,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
 
     const handlePageChange = (event, value) => {
       onPageChange(value);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
 

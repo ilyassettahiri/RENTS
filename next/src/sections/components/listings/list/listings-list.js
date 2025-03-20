@@ -19,6 +19,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
 
    const handlePageChange = (event, value) => {
     onPageChange(value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
 

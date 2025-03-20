@@ -41,6 +41,7 @@ export default function BlogView() {
   // Handler for page change.
   const handlePageChange = (event, value) => {
     setPage(value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

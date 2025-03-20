@@ -80,7 +80,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
                   <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
 
-                  <Button
+                  {/* <Button
                     href={`${paths.travel.checkout}/${category}/${url}`}
                     size="large"
                     variant="contained"
@@ -90,7 +90,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
                   >
 
                     {t(action)}
-                  </Button>
+                  </Button> */}
 
 
                   <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
