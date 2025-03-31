@@ -54,7 +54,7 @@ const RoutersIcon = `${imagePath}/categories/Routers.svg`;
 const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
 const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
-const PhotographiesIcon = `${imagePath}/categories/Photographies.svg`;
+const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
 const TentesIcon = `${imagePath}/categories/Tentes.svg`;
 const ClothesIcon = `${imagePath}/categories/Clothes.svg`;
@@ -112,7 +112,7 @@ export {
   TablettesIcon,
   EclairagesIcon,
   MobiliersIcon,
-  PhotographiesIcon,
+  ToursIcon,
   SonorisationsIcon,
   TentesIcon,
   ClothesIcon,
@@ -852,7 +852,7 @@ function DetailStore() {
                                         { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                                         //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
                                         { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
-                                        { value: "photography", label: t("Photography"), icon: PhotographiesIcon },
+                                        { value: "tours", label: t("Tours"), icon: ToursIcon },
                                         { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                                         { value: "tents", label: t("Tents"), icon: TentesIcon }
 

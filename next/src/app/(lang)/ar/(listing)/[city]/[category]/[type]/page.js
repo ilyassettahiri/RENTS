@@ -114,7 +114,7 @@ const categoryTranslationsAr = {
   chargers: 'شواحن',
   gym: 'صالة رياضية',
   musical: 'موسيقى',
-  photography: 'تصوير',
+  tours: 'جولات',
   'power-tools': 'أدوات كهربائية',
   'pressure-washers': 'غسالات الضغط',
   printers: 'طابعات',

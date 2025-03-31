@@ -63,7 +63,7 @@ const categoryTranslationsAr = {
   chargers: 'Chargeurs',
   gym: 'Salle de sport',
   musical: 'Musique',
-  photography: 'Photographie',
+  tours: 'visites',
   'power-tools': 'Outils électriques',
   'pressure-washers': 'Nettoyeurs haute pression',
   printers: 'Imprimantes',

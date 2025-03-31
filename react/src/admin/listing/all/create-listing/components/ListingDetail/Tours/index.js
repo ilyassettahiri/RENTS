@@ -14,17 +14,17 @@ import MultSelect from "admin/components/MultSelect";
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 // Define the dynamic paths for each image
-const icon1 = `${imagePath}/categoryicons/photographies/battery.svg`;
-const icon2 = `${imagePath}/categoryicons/photographies/brand.svg`;
-const icon3 = `${imagePath}/categoryicons/photographies/camera.svg`;
-const icon4 = `${imagePath}/categoryicons/photographies/lcd.svg`;
-const icon5 = `${imagePath}/categoryicons/photographies/max_shutter_speed.svg`;
-const icon6 = `${imagePath}/categoryicons/photographies/maximum_webcam_image_resolution.svg`;
-const icon7 = `${imagePath}/categoryicons/photographies/other_equipment.svg`;
-const icon8 = `${imagePath}/categoryicons/photographies/photography.svg`;
-const icon9 = `${imagePath}/categoryicons/photographies/sensor.svg`;
-const icon10 = `${imagePath}/categoryicons/photographies/size.svg`;
-const icon11 = `${imagePath}/categoryicons/photographies/wide_angle.svg`;
+const icon1 = `${imagePath}/categoryicons/tours/battery.svg`;
+const icon2 = `${imagePath}/categoryicons/tours/brand.svg`;
+const icon3 = `${imagePath}/categoryicons/tours/camera.svg`;
+const icon4 = `${imagePath}/categoryicons/tours/lcd.svg`;
+const icon5 = `${imagePath}/categoryicons/tours/max_shutter_speed.svg`;
+const icon6 = `${imagePath}/categoryicons/tours/maximum_webcam_image_resolution.svg`;
+const icon7 = `${imagePath}/categoryicons/tours/other_equipment.svg`;
+const icon8 = `${imagePath}/categoryicons/tours/photography.svg`;
+const icon9 = `${imagePath}/categoryicons/tours/sensor.svg`;
+const icon10 = `${imagePath}/categoryicons/tours/size.svg`;
+const icon11 = `${imagePath}/categoryicons/tours/wide_angle.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
 export {
@@ -143,7 +143,7 @@ const photographyOther = [
   { value: 'external lenses', label: 'external lenses' }
 ];
 
-function Photographies({ onDataChange, initialState, isOpen }) {
+function Tours({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   
@@ -322,15 +322,15 @@ function Photographies({ onDataChange, initialState, isOpen }) {
   );
 }
 
-Photographies.propTypes = {
+Tours.propTypes = {
   onDataChange: PropTypes.func.isRequired,
   initialState: PropTypes.object,
   isOpen: PropTypes.bool,
 };
 
-Photographies.defaultProps = {
+Tours.defaultProps = {
   
   isOpen: false,
 };
 
-export default Photographies;
+export default Tours;

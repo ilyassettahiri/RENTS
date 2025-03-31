@@ -65,7 +65,7 @@ import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail
 
 import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
 import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
-import Photographies from 'admin/listing/all/create-listing/components/ListingDetail/Photographies';
+import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
 import Sonorisations from 'admin/listing/all/create-listing/components/ListingDetail/Sonorisations';
 import Tentes from 'admin/listing/all/create-listing/components/ListingDetail/Tentes';
 
@@ -132,7 +132,7 @@ const RoutersIcon = `${imagePath}/categories/Routers.svg`;
 const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
 const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
-const PhotographiesIcon = `${imagePath}/categories/Photographies.svg`;
+const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
 const TentesIcon = `${imagePath}/categories/Tentes.svg`;
 const ClothesIcon = `${imagePath}/categories/Clothes.svg`;
@@ -190,7 +190,7 @@ export {
   TablettesIcon,
   EclairagesIcon,
   MobiliersIcon,
-  PhotographiesIcon,
+  ToursIcon,
   SonorisationsIcon,
   TentesIcon,
   ClothesIcon,
@@ -825,7 +825,7 @@ function EditListing() {
   });
 
   
-  const [photographiesData, setPhotographiesData] = useState({
+  const [toursData, setToursData] = useState({
     brand: '',
     size: '',
     camera: [],
@@ -1766,19 +1766,19 @@ function EditListing() {
 
             break;
           }
-          case 'photography': {
+          case 'tours': {
             
 
-            setPhotographiesData({
-              brand: fetchedData.photographies.brand || '',
-              size: fetchedData.photographies.size || '',
-              camera: fetchedData.photographies.camera || [],
-              sensor: fetchedData.photographies.sensor || [],
-              wideAngle: fetchedData.photographies.wideAngle || [],
-              lcd: fetchedData.photographies.lcd || [],
-              battery: fetchedData.photographies.battery || '',
-              otherEquipment: fetchedData.photographies.otherEquipment || [],
-              moreDetails: fetchedData.photographies.moreDetails || [],
+            setToursData({
+              brand: fetchedData.tours.brand || '',
+              size: fetchedData.tours.size || '',
+              camera: fetchedData.tours.camera || [],
+              sensor: fetchedData.tours.sensor || [],
+              wideAngle: fetchedData.tours.wideAngle || [],
+              lcd: fetchedData.tours.lcd || [],
+              battery: fetchedData.tours.battery || '',
+              otherEquipment: fetchedData.tours.otherEquipment || [],
+              moreDetails: fetchedData.tours.moreDetails || [],
             });
 
             break;
@@ -2578,8 +2578,8 @@ function EditListing() {
     }));
   };
   
-  const updatePhotographiesData = (field, value) => {
-    setPhotographiesData(prevData => ({
+  const updateToursData = (field, value) => {
+    setToursData(prevData => ({
       ...prevData,
       [field]: value
     }));
@@ -2865,8 +2865,8 @@ function EditListing() {
         return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
       case 'restaurants':
         return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={true}/>;
-      case 'photography':
-        return <Photographies onDataChange={updatePhotographiesData} initialState={photographiesData} isOpen={true}/>;
+      case 'tours':
+        return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={true}/>;
       case 'sound-systems':
         return <Sonorisations onDataChange={updateSonorisationsData} initialState={sonorisationsData} isOpen={true}/>;
       case 'tents':
@@ -3224,7 +3224,7 @@ function EditListing() {
             ...(selectedCategory.value === 'tablets' && { tablettes: tablettesData }),
             ...(selectedCategory.value === 'eclairage' && { eclairages: eclairagesData }),
             ...(selectedCategory.value === 'restaurants' && { mobiliers: mobiliersData }),
-            ...(selectedCategory.value === 'photography' && { photographies: photographiesData }),
+            ...(selectedCategory.value === 'tours' && { tours: toursData }),
             ...(selectedCategory.value === 'sound-systems' && { sonorisations: sonorisationsData }),
             ...(selectedCategory.value === 'tents' && { tentes: tentesData }),
             ...(selectedCategory.value === 'clothes' && { clothes: clothesData }),
@@ -3457,7 +3457,7 @@ function EditListing() {
                                         { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                                         //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
                                         { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
-                                        { value: "photography", label: t("Photography"), icon: PhotographiesIcon },
+                                        { value: "tours", label: t("Tours"), icon: ToursIcon },
                                         { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                                         { value: "tents", label: t("Tents"), icon: TentesIcon }
 
