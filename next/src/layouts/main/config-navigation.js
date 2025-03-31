@@ -36,7 +36,7 @@ export const pageLinks = [
     items: [
       { value: 'eclairage', title: 'Eclairage',  },
 
-      { value: 'photography', title: 'Photography',  },
+      { value: 'tours', title: 'Tours',  },
       { value: 'sound-systems', title: 'Sound Systems',  },
       { value: 'tents', title: 'Tents',  },
     ],

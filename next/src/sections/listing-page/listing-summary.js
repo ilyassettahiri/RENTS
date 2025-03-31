@@ -428,11 +428,11 @@ function renderSpecificationsByCategory(category, specifications) {
         />
       ));
 
-    case 'photography':
+    case 'tours':
       return validSpecifications.map(([key, value]) => (
         <OverviewItem
           key={key}
-          icon={`${imageBaseUrl}/categoryicons/photographies/${key}.svg`}
+          icon={`${imageBaseUrl}/categoryicons/tours/${key}.svg`}
           label={formatLabel(key)}
           text={formatLabel(value)}
         />

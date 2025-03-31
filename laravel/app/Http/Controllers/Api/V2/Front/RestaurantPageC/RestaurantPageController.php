@@ -469,7 +469,7 @@ class RestaurantPageController extends JsonApiController
 
 
 
-                    'recentlistings' => Mobilier::orderBy('created_at', 'desc')->take(10)->get()->map(function ($recentlisting) {
+                    'recentlistings' => Mobilier::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
 
                         $user = User::where('id', $recentlisting->user_id)->first();
 

@@ -56,7 +56,7 @@ const categories = [
   'Motorcycles',
   'Gym',
   'Musical',
-  'Photography',
+  'Tours',
   'Power-Tools',
   'Pressure-Washers',
   'Printers',

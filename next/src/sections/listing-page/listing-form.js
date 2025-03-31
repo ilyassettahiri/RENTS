@@ -22,7 +22,7 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import FilterTime from 'src/sections/components/listings/filters/filter-time';
 import FilterGuests from 'src/sections/components/listings/filters/filter-guests';
 
-export default function ListingForm({ tour, action = 'Reserve' }) {
+export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
 
@@ -33,8 +33,40 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
   const paths = getPaths(currentLang.value);
 
   const { attributes } = tour;
-  const { price,per, category, url, startdate, enddate, reservations } = attributes;
+  const { price,per,city,jobtype, title, category, url, startdate, enddate, reservations, phone } = attributes;
 
+
+
+  const formatJobType = (jobtypee) => {
+    if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
+    return jobtypee
+    .toLowerCase()
+    .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
+    .trim()
+    .replace(/\s+/g, "-") // Replace spaces with hyphens
+    .replace(/-+/g, "-");
+  };
+
+
+  const type = category === 'services' || category === 'jobs' || category === 'restaurants'
+    ? formatJobType(jobtype)
+    : `${category}-for-rent`;
+
+
+  const getHref = () => {
+    if (category === 'services') {
+      return `${paths.career.root}/${city}/${type}/${url}`;
+    }
+    if (category === 'jobs') {
+      return `${paths.job.root}/${city}/${type}/${url}`;
+    }
+
+    if (category === 'restaurants') {
+      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
+    }
+
+    return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
+  };
 
 
 
@@ -207,14 +239,26 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
             )}
 
 
-            {/* <Button
-              href={`${paths.travel.checkout}/${category}/${url}`}
+            <Button
+
+              // href={`${paths.travel.checkout}/${category}/${url}`}
+
               size="large"
               variant="contained"
               color="primary"
               onClick={() => {
-                sessionStorage.setItem('startDate', startDate);
-                sessionStorage.setItem('endDate', endDate);
+
+                // sessionStorage.setItem('startDate', startDate);
+
+                // sessionStorage.setItem('endDate', endDate);
+
+
+                const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+                const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
+
+                window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+
+
               }}
               sx={{ typography: 'subtitle0', mt: 2 }}
             >
@@ -227,7 +271,7 @@ export default function ListingForm({ tour, action = 'Reserve' }) {
                     sx={{ typography: 'subtitle0' }}
 
                     /> )
-            </Button> */}
+            </Button>
           </Stack>
 
 
@@ -247,6 +291,13 @@ ListingForm.propTypes = {
   tour: PropTypes.shape({
     attributes: PropTypes.shape({
       price: PropTypes.number.isRequired,
+      phone: PropTypes.string.isRequired,
+
+      title: PropTypes.string.isRequired,
+
+      city: PropTypes.string.isRequired,
+      jobtype: PropTypes.string.isRequired,
+
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
       per: PropTypes.string.isRequired,

@@ -64,7 +64,7 @@ const pageLinks = [
     items: [
       { value: 'eclairage', title: 'Eclairage',  },
 
-      { value: 'photography', title: 'Photography',  },
+      { value: 'tours', title: 'Tours',  },
 
       { value: 'tents', title: 'Tents',  },
       { value: 'clothes', title: 'Clothes',  },

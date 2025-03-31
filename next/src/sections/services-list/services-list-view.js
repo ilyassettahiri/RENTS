@@ -65,7 +65,7 @@ const categories = [
   { value: 'tutoring', label: 'Tutoring' },
   { value: 'language-classes', label: 'Language Classes' },
   { value: 'music-lessons', label: 'Music Lessons' },
-  { value: 'photography', label: 'Photography' },
+  { value: 'tours', label: 'Tours' },
   { value: 'videography', label: 'Videography' },
   { value: 'graphic-design', label: 'Graphic Design' },
   { value: 'web-development', label: 'Web Development' },

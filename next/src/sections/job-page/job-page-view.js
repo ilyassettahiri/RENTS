@@ -103,7 +103,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
                   }}
                   >
 
-                      <JobForm tour={jobData.data} action = 'Postuler'/>
+                      <JobForm tour={jobData.data} action = 'Postuler via WhatsApp'/>
 
                   </Grid>
 
