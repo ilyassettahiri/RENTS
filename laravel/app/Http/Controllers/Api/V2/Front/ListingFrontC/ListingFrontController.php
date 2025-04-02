@@ -362,7 +362,7 @@ class ListingFrontController extends JsonApiController
 
 
 
-            case 'photography':
+            case 'tours':
                 $photographie = Photographie::where('url', $listing->url)->first();
                 if ($photographie) {
                     $listing->photographie_id = $photographie->id;
@@ -10645,7 +10645,7 @@ class ListingFrontController extends JsonApiController
 
 
 
-            case 'photography':
+            case 'tours':
 
 
 
@@ -10694,14 +10694,14 @@ class ListingFrontController extends JsonApiController
 
 
                                     'specifications' => [
-                                        'size' => $listingcategory->size,
-                                        'battery' => $listingcategory->battery,
-                                        'brand_name' => $listingcategory->brand_name,
-                                        'camera' => $listingcategory->camera,
-                                        'sensor' => $listingcategory->sensor,
-                                        'angle' => $listingcategory->angle,
-                                        'lcd' => $listingcategory->lcd,
-                                        'other_equipment' => $listingcategory->other_equipment,
+                                        'type' => $listingcategory->brand_name,
+                                        'duration' => $listingcategory->size,
+                                        'age_requirement' => $listingcategory->battery,
+                                        'cancellation' => $listingcategory->lcd,
+                                        'equipment' => $listingcategory->camera,
+                                        'language' => $listingcategory->sensor,
+                                        'safety_equipment' => $listingcategory->angle,
+
                                         'more_details' => $listingcategory->more_details,
 
                                     ],
@@ -10817,7 +10817,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                             'city' => $recentlisting->city,
                                             'id' => $recentlisting->id,
-                                            'category' => 'photography',
+                                            'category' => 'tours',
                                             'url' => $recentlisting->url,
                                             'created_at' => $recentlisting->created_at->toIso8601String(),
                                                                                                                                             'picture' => $recentlisting->picture,
@@ -10855,7 +10855,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'averageRating' => $averageRating,
                                                 'totalReviews' => $totalReviews,
 
@@ -10881,7 +10881,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -10906,7 +10906,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -10934,7 +10934,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -10959,7 +10959,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -10983,7 +10983,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -11007,7 +11007,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -11032,7 +11032,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -11062,7 +11062,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,
@@ -11086,7 +11086,7 @@ class ListingFrontController extends JsonApiController
                                             'currency' => $recentlisting->currency,
                                                 'city' => $recentlisting->city,
                                                 'id' => $recentlisting->id,
-                                                'category' => 'photography',
+                                                'category' => 'tours',
                                                 'url' => $recentlisting->url,
                                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                                 'picture' => $recentlisting->picture,

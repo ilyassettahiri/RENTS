@@ -1490,7 +1490,7 @@ class EditListingController extends Controller
 
 
 
-            case 'photography':
+            case 'tours':
 
 
 
@@ -1515,15 +1515,14 @@ class EditListingController extends Controller
                                             'country' => $this->listingcategory->country,
 
 
-                                            'photographies' => [
-                                                'size' => $this->listingcategory->size,
-                                                'battery' => $this->listingcategory->battery,
-                                                'brand' => $this->listingcategory->brand_name,
-                                                'camera' => explode(', ', $this->listingcategory->camera),
-                                                'sensor' => explode(', ', $this->listingcategory->sensor),
-                                                'wideAngle' => explode(', ', $this->listingcategory->angle),
-                                                'lcd' => explode(', ', $this->listingcategory->lcd),
-                                                'otherEquipment' => explode(', ', $this->listingcategory->other_equipment),
+                                            'tours' => [
+                                                'type' => $this->listingcategory->brand_name,
+                                                'duration' => $this->listingcategory->size,
+                                                'ageRequirement' => $this->listingcategory->battery,
+                                                'cancellation' => $this->listingcategory->lcd,
+                                                'equipment' => explode(', ', $this->listingcategory->camera),
+                                                'language' => explode(', ', $this->listingcategory->sensor),
+                                                'safetyEquipment' => explode(', ', $this->listingcategory->angle),
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

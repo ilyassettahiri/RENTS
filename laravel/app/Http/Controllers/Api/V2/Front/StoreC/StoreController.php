@@ -241,7 +241,7 @@ class StoreController extends JsonApiController
                     'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
                     'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
                     'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
-                    'photography' => array_filter($favorites->pluck('photographie_id')->toArray()),
+                    'tours' => array_filter($favorites->pluck('photographie_id')->toArray()),
                     'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
                     'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
                     'clothes' => array_filter($favorites->pluck('clothes_id')->toArray()),
@@ -562,7 +562,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'photography':
+                                        case 'tours':
                                             $photographie = Photographie::where('url', $listing->url)->first();
                                             if ($photographie) {
                                                 $listing->photographie_id = $photographie->id;

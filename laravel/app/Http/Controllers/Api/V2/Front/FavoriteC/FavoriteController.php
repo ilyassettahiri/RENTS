@@ -371,7 +371,7 @@ class FavoriteController extends JsonApiController
                                         'alttext' => $image->alttext,
                                     ];
                                 });
-                            case 'photography':
+                            case 'tours':
                                 return Photographiesimg::where('photographie_id', $favorite->photographie_id)->get()->map(function ($image) {
                                     return [
                                         'picturesmall' => $image->picturesmall,
@@ -1600,7 +1600,7 @@ class FavoriteController extends JsonApiController
 
 
 
-                    case 'photography':
+                    case 'tours':
 
 
 

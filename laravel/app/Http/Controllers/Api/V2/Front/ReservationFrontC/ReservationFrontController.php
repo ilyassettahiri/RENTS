@@ -1258,7 +1258,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-            case 'photography':
+            case 'tours':
 
 
                 $this->listingcategory = Photographie::where('url', $url)->first();
@@ -4757,7 +4757,7 @@ class ReservationFrontController extends JsonApiController
 
 
 
-                    case 'photography':
+                    case 'tours':
 
 
                         $this->listingcategory = Photographie::where('url', $url)->first();

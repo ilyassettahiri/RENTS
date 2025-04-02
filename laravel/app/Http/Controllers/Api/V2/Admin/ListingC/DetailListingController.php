@@ -1467,7 +1467,7 @@ class DetailListingController extends Controller
 
 
 
-            case 'photography':
+            case 'tours':
 
 
                 $this->listingcategory = Photographie::where('url', $url)->first();

@@ -826,14 +826,19 @@ function EditListing() {
 
   
   const [toursData, setToursData] = useState({
-    brand: '',
-    size: '',
-    camera: [],
-    sensor: [],
-    wideAngle: [],
-    lcd: [],
-    battery: '',
-    otherEquipment: [],
+      
+      
+
+    type: '',
+    duration: '',
+    equipment: [],
+    language: [],
+    safetyEquipment: [],
+    ageRequirement: '',
+    
+    cancellation: '',
+    
+    
     moreDetails: [],
 
   });
@@ -1770,14 +1775,16 @@ function EditListing() {
             
 
             setToursData({
-              brand: fetchedData.tours.brand || '',
-              size: fetchedData.tours.size || '',
-              camera: fetchedData.tours.camera || [],
-              sensor: fetchedData.tours.sensor || [],
-              wideAngle: fetchedData.tours.wideAngle || [],
-              lcd: fetchedData.tours.lcd || [],
-              battery: fetchedData.tours.battery || '',
-              otherEquipment: fetchedData.tours.otherEquipment || [],
+              type: fetchedData.tours.type || '',
+              duration: fetchedData.tours.duration || '',
+              equipment: fetchedData.tours.equipment || [],
+              language: fetchedData.tours.language || [],
+              safetyEquipment: fetchedData.tours.safetyEquipment || [],
+              
+              ageRequirement: fetchedData.tours.ageRequirement || '',
+
+              cancellation: fetchedData.tours.cancellation || '',
+              
               moreDetails: fetchedData.tours.moreDetails || [],
             });
 

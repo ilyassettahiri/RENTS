@@ -2049,10 +2049,10 @@ class ListingController extends JsonApiController
 
 
 
-            case 'photography':
+            case 'tours':
 
 
-                $photographiesData = $request->input('data.attributes.photographies');
+                $photographiesData = $request->input('data.attributes.tours');
 
                                 $photographie = new Photographie();
                                 $photographie->user_id = $user->id;
@@ -2077,14 +2077,15 @@ class ListingController extends JsonApiController
                                 $photographie->startdate  = $startdate ;
                                 $photographie->enddate = $enddate;
                                 // Storing additional data from photographiesData
-                                $photographie->size = $photographiesData['size'] ?? null;
-                                $photographie->battery = $photographiesData['battery'] ?? null;
-                                $photographie->brand_name = $photographiesData['brand'] ?? null;
-                                $photographie->camera = is_array($photographiesData['camera']) ? implode(', ', $photographiesData['camera']) : $photographiesData['camera'];
-                                $photographie->sensor = is_array($photographiesData['sensor']) ? implode(', ', $photographiesData['sensor']) : $photographiesData['sensor'];
-                                $photographie->angle = is_array($photographiesData['wideAngle']) ? implode(', ', $photographiesData['wideAngle']) : $photographiesData['wideAngle'];
-                                $photographie->lcd = is_array($photographiesData['lcd']) ? implode(', ', $photographiesData['lcd']) : $photographiesData['lcd'];
-                                $photographie->other_equipment = is_array($photographiesData['otherEquipment']) ? implode(', ', $photographiesData['otherEquipment']) : $photographiesData['otherEquipment'];
+                                $photographie->size = $photographiesData['duration'] ?? null;
+                                $photographie->battery = $photographiesData['ageRequirement'] ?? null;
+                                $photographie->brand_name = $photographiesData['type'] ?? null;
+                                $photographie->lcd = $photographiesData['cancellation'] ?? null;
+
+                                $photographie->camera = is_array($photographiesData['equipment']) ? implode(', ', $photographiesData['equipment']) : $photographiesData['equipment'];
+                                $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
+                                $photographie->angle = is_array($photographiesData['safetyEquipment']) ? implode(', ', $photographiesData['safetyEquipment']) : $photographiesData['safetyEquipment'];
+
 
 
                                 $photographie->more_details = is_array($photographiesData['moreDetails']) ? implode(', ', $photographiesData['moreDetails']) : $photographiesData['moreDetails'];
@@ -6402,10 +6403,10 @@ class ListingController extends JsonApiController
 
 
 
-            case 'photography':
+            case 'tours':
 
 
-                $photographiesData = $request->input('attributes.photographies');
+                $photographiesData = $request->input('attributes.tours');
 
                 $photographie = Photographie::where('url', $url)->first();
 
@@ -6428,14 +6429,20 @@ class ListingController extends JsonApiController
                                 $photographie->startdate  = $startdate ;
                                 $photographie->enddate = $enddate;
                                 // Storing additional data from photographiesData
-                                $photographie->size = $photographiesData['size'] ?? null;
-                                $photographie->battery = $photographiesData['battery'] ?? null;
-                                $photographie->brand_name = $photographiesData['brand'] ?? null;
-                                $photographie->camera = is_array($photographiesData['camera']) ? implode(', ', $photographiesData['camera']) : $photographiesData['camera'];
-                                $photographie->sensor = is_array($photographiesData['sensor']) ? implode(', ', $photographiesData['sensor']) : $photographiesData['sensor'];
-                                $photographie->angle = is_array($photographiesData['wideAngle']) ? implode(', ', $photographiesData['wideAngle']) : $photographiesData['wideAngle'];
-                                $photographie->lcd = is_array($photographiesData['lcd']) ? implode(', ', $photographiesData['lcd']) : $photographiesData['lcd'];
-                                $photographie->other_equipment = is_array($photographiesData['otherEquipment']) ? implode(', ', $photographiesData['otherEquipment']) : $photographiesData['otherEquipment'];
+
+
+
+
+                                $photographie->size = $photographiesData['duration'] ?? null;
+                                $photographie->battery = $photographiesData['ageRequirement'] ?? null;
+                                $photographie->brand_name = $photographiesData['type'] ?? null;
+                                $photographie->lcd = $photographiesData['cancellation'] ?? null;
+
+                                $photographie->camera = is_array($photographiesData['equipment']) ? implode(', ', $photographiesData['equipment']) : $photographiesData['equipment'];
+                                $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
+                                $photographie->angle = is_array($photographiesData['safetyEquipment']) ? implode(', ', $photographiesData['safetyEquipment']) : $photographiesData['safetyEquipment'];
+
+
 
 
                                 $photographie->more_details = is_array($photographiesData['moreDetails']) ? implode(', ', $photographiesData['moreDetails']) : $photographiesData['moreDetails'];
@@ -9136,7 +9143,7 @@ class ListingController extends JsonApiController
                 case 'restaurants':
                     $listingcategory = Mobilier::where('url', $url)->first();
                     break;
-                case 'photography':
+                case 'tours':
                     $listingcategory = Photographie::where('url', $url)->first();
                     break;
                 case 'sound-systems':

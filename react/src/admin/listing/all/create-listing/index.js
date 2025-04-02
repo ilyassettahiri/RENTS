@@ -824,14 +824,19 @@ function CreateListing() {
 
     
     const [toursData, setToursData] = useState({
-      brand: '',
-      size: '',
-      camera: [],
-      sensor: [],
-      wideAngle: [],
-      lcd: [],
-      battery: '',
-      otherEquipment: [],
+      
+      
+
+      type: '',
+      duration: '',
+      equipment: [],
+      language: [],
+      safetyEquipment: [],
+      ageRequirement: '',
+      
+      cancellation: '',
+      
+      
       moreDetails: [],
 
     });

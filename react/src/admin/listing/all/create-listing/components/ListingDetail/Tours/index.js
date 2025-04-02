@@ -65,83 +65,60 @@ const MoreDetails = [
 
 
 
-const photographyBrand = [
-  { value: 'Canon', label: 'Canon' },
-  { value: 'Nikon', label: 'Nikon' },
-  { value: 'Sony', label: 'Sony' },
-  { value: 'Fujifilm', label: 'Fujifilm' },
-  { value: 'Panasonic', label: 'Panasonic' },
-  { value: 'Olympus', label: 'Olympus' },
-  { value: 'Leica', label: 'Leica' },
-  { value: 'Pentax', label: 'Pentax' },
-  { value: 'Sigma', label: 'Sigma' },
-  { value: 'Hasselblad', label: 'Hasselblad' },
-  { value: 'GoPro', label: 'GoPro' },
-  { value: 'DJI', label: 'DJI' },
-  { value: 'Ricoh', label: 'Ricoh' },
-  { value: 'Phase One', label: 'Phase One' },
-  { value: 'Zeiss', label: 'Zeiss' }
+
+const toursEquipment = [
+  
+  { value: 'Hiking Boots', label: 'Hiking Boots' },
+  { value: 'Binoculars', label: 'Binoculars' },
+  { value: 'Guidebook', label: 'Guidebook' },
+  { value: 'Flashlight', label: 'Flashlight' },
+  { value: 'Rain Jacket', label: 'Rain Jacket' },
+  { value: 'Trekking Poles', label: 'Trekking Poles' },
+  { value: 'First Aid Kit', label: 'First Aid Kit' },
+  { value: 'Portable Charger', label: 'Portable Charger' },
+  { value: 'GPS Device', label: 'GPS Device' },
+  { value: 'Insect Repellent', label: 'Insect Repellent' },
+  { value: 'Sleeping Bag', label: 'Sleeping Bag' },
+  
 ];
-const photographySize = [
-  { value: 'Compact', label: 'Compact' },
-  { value: 'Mirrorless', label: 'Mirrorless' },
-  { value: 'DSLR', label: 'DSLR' },
-  { value: 'Medium Format', label: 'Medium Format' },
-  { value: 'Large Format', label: 'Large Format' }
+
+const toursLanguage = [
+  { value: 'English', label: 'English' },
+  { value: 'Spanish', label: 'Spanish' },
+  { value: 'French', label: 'French' },
+  { value: 'German', label: 'German' },
+  { value: 'Arabic', label: 'Arabic' },
+  { value: 'Chinese', label: 'Chinese' },
+  { value: 'Japanese', label: 'Japanese' },
+  { value: 'Italian', label: 'Italian' },
+  { value: 'Dutch', label: 'Dutch' },
+  
 ];
-const photographyCamera = [
-  { value: 'Compact Camera', label: 'Compact Camera' },
-  { value: 'Mirrorless Camera', label: 'Mirrorless Camera' },
-  { value: 'DSLR Camera', label: 'DSLR Camera' },
-  { value: 'Medium Format Camera', label: 'Medium Format Camera' },
-  { value: 'Large Format Camera', label: 'Large Format Camera' },
-  { value: 'Action Camera', label: 'Action Camera' },
-  { value: 'Point-and-Shoot Camera', label: 'Point-and-Shoot Camera' },
-  { value: 'Instant Camera', label: 'Instant Camera' },
-  { value: 'Film Camera', label: 'Film Camera' },
-  { value: 'Underwater Camera', label: 'Underwater Camera' },
-  { value: '360-Degree Camera', label: '360-Degree Camera' },
-  { value: 'Aerial/Drone Camera', label: 'Aerial/Drone Camera' }
+const toursSafetyEquipment = [
+  { value: 'First Aid Kit', label: 'First Aid Kit' },
+  { value: 'Life Jacket', label: 'Life Jacket' },
+  { value: 'Safety Helmet', label: 'Safety Helmet' },
+  { value: 'Emergency Whistle', label: 'Emergency Whistle' },
+  { value: 'Flashlight', label: 'Flashlight' },
+  { value: 'Reflective Vest', label: 'Reflective Vest' },
+  { value: 'Emergency Blanket', label: 'Emergency Blanket' },
+  { value: 'GPS Tracker', label: 'GPS Tracker' },
+  { value: 'Portable Radio', label: 'Portable Radio' },
+  { value: 'Personal Locator Beacon', label: 'Personal Locator Beacon' },
+  { value: 'Safety Harness', label: 'Safety Harness' },
+  { value: 'Fire Extinguisher', label: 'Fire Extinguisher' },
+  { value: 'Protective Gloves', label: 'Protective Gloves' },
+  { value: 'Safety Goggles', label: 'Safety Goggles' },
 ];
-const photographySensor = [
-  { value: 'Full Frame Sensor', label: 'Full Frame Sensor' },
-  { value: 'APS-C Sensor', label: 'APS-C Sensor' },
-  { value: 'Micro Four Thirds Sensor', label: 'Micro Four Thirds Sensor' },
-  { value: 'Medium Format Sensor', label: 'Medium Format Sensor' },
-  { value: 'Crop Sensor', label: 'Crop Sensor' },
-  { value: 'CMOS Sensor', label: 'CMOS Sensor' },
-  { value: 'CCD Sensor', label: 'CCD Sensor' }
+
+const toursCancellation = [
+  { value: 'Full Refund Available', label: 'Full Refund Available' },
+  { value: 'Partial Refund Available', label: 'Partial Refund Available' },
+  { value: 'No Refund', label: 'No Refund' }
+  
 ];
-const photographyWideAngle = [
-  { value: 'Prime Wide Angle Lens', label: 'Prime Wide Angle Lens' },
-  { value: 'Zoom Wide Angle Lens', label: 'Zoom Wide Angle Lens' },
-  { value: 'Fisheye Lens', label: 'Fisheye Lens' },
-  { value: 'Ultra Wide Angle Lens', label: 'Ultra Wide Angle Lens' }
-];
-const photographyLCD = [
-  { value: 'Fixed LCD Screen', label: 'Fixed LCD Screen' },
-  { value: 'Tilting LCD Screen', label: 'Tilting LCD Screen' },
-  { value: 'Vari-angle LCD Screen', label: 'Vari-angle LCD Screen' },
-  { value: 'Touchscreen LCD Screen', label: 'Touchscreen LCD Screen' }
-];
-const photographyBattery = [
-  { value: 'Lithium-ion Battery', label: 'Lithium-ion Battery' },
-  { value: 'Nickel Metal Hydride Battery', label: 'Nickel Metal Hydride Battery' },
-  { value: 'Alkaline Battery', label: 'Alkaline Battery' },
-  { value: 'Rechargeable Battery Pack', label: 'Rechargeable Battery Pack' },
-  { value: 'AA Battery', label: 'AA Battery' },
-  { value: 'AAA Battery', label: 'AAA Battery' },
-  { value: 'Proprietary Battery', label: 'Proprietary Battery' }
-];
-const photographyOther = [ 
-  { value: 'external flashes', label: 'external flashes' },
-  { value: 'tripod', label: 'tripod' },
-  { value: 'bag', label: 'bag' },
-  { value: 'Panorama Capture', label: 'Panorama Capture' },
-  { value: 'Burst Shooting', label: 'Burst Shooting' },
-  { value: 'WiFi Connectivity', label: 'WiFi Connectivity' },
-  { value: 'external lenses', label: 'external lenses' }
-];
+
+
 
 function Tours({ onDataChange, initialState, isOpen }) {
 
@@ -172,7 +149,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
-        title="Brand & Model"
+        title="Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -183,10 +160,10 @@ function Tours({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="brand"
-            placeholder="Eg: Canon EOS Rebel T7"
-            value={initiallistingsData.brand}
-            onChange={(e) => handleSelectChange("brand", e.target.value)}
+            name="type"
+            placeholder="Eg: Desert Tours"
+            value={initiallistingsData.type}
+            onChange={(e) => handleSelectChange("type", e.target.value)}
           />
 
 
@@ -195,7 +172,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon10} style={{ width: '40px' }} />}
-        title="Size"
+        title="Duration"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >
@@ -207,10 +184,10 @@ function Tours({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="size"
-            placeholder="Eg: 4.5 x 3.0 x 2.8 inches"
-            value={initiallistingsData.size}
-            onChange={(e) => handleSelectChange("size", e.target.value)}
+            name="duration"
+            placeholder="Eg: 3 days 2 nights"
+            value={initiallistingsData.duration}
+            onChange={(e) => handleSelectChange("duration", e.target.value)}
           />
 
 
@@ -219,59 +196,71 @@ function Tours({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Camera"
+        title="Equipment"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
         <MultSelect
-          name="camera"
-          options={photographyCamera}
-          value={initiallistingsData.camera}
-          onChange={(options) => handleSelectChange("camera", options)}
+          name="equipment"
+          options={toursEquipment}
+          value={initiallistingsData.equipment}
+          onChange={(options) => handleSelectChange("equipment", options)}
         />
       </CollapseList>
       <CollapseList
         image={<img src={icon9} style={{ width: '40px' }} />}
-        title="Sensor"
+        title="Language"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
         <MultSelect
-          name="sensor"
-          options={photographySensor}
-          value={initiallistingsData.sensor}
-          onChange={(options) => handleSelectChange("sensor", options)}
+          name="language"
+          options={toursLanguage}
+          value={initiallistingsData.language}
+          onChange={(options) => handleSelectChange("language", options)}
         />
       </CollapseList>
       <CollapseList
         image={<img src={icon11} style={{ width: '40px' }} />}
-        title="Wide Angle"
+        title="Safety Equipment"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
         <MultSelect
-          name="wideAngle"
-          options={photographyWideAngle}
-          value={initiallistingsData.wideAngle}
-          onChange={(options) => handleSelectChange("wideAngle", options)}
+          name="safetyEquipment"
+          options={toursSafetyEquipment}
+          value={initiallistingsData.safetyEquipment}
+          onChange={(options) => handleSelectChange("safetyEquipment", options)}
         />
       </CollapseList>
-      <CollapseList
-        image={<img src={icon4} style={{ width: '40px' }} />}
-        title="LCD"
-        open={collapse6}
-        onClick={() => setCollapse6(!collapse6)}
-      >
-        <MultSelect
-          name="lcd"
-          options={photographyLCD}
-          value={initiallistingsData.lcd}
-          onChange={(options) => handleSelectChange("lcd", options)}
-        />
-      </CollapseList>
+      
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Battery"
+        title="Cancellation"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        
+
+
+
+          
+
+                          <OneSelect
+                            name="cancellation"
+                            options={toursCancellation}
+                            value={initiallistingsData.cancellation}
+                            onChange={(option) => handleSelectChange("cancellation", option.value)}
+                          />
+
+
+
+      </CollapseList>
+      
+
+      <CollapseList
+        image={<img src={icon1} style={{ width: '40px' }} />}
+        title="Age Requirement"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
@@ -282,28 +271,17 @@ function Tours({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="battery"
-            placeholder="Eg: 1800mAh "
-            value={initiallistingsData.battery}
-            onChange={(e) => handleSelectChange("battery", e.target.value)}
+            name="ageRequirement"
+            placeholder="Eg: 5 years "
+            value={initiallistingsData.ageRequirement}
+            onChange={(e) => handleSelectChange("ageRequirement", e.target.value)}
           />
 
 
 
       </CollapseList>
-      <CollapseList
-        image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Other Equipment"
-        open={collapse8}
-        onClick={() => setCollapse8(!collapse8)}
-      >
-        <MultSelect
-          name="otherEquipment"
-          options={photographyOther}
-          value={initiallistingsData.otherEquipment}
-          onChange={(options) => handleSelectChange("otherEquipment", options)}
-        />
-      </CollapseList>
+      
+
 
       <CollapseList
         image={<img src={icon30} style={{ width: "40px" }} />}

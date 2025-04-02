@@ -487,7 +487,7 @@ class DetailListingFrontController extends JsonApiController
                 });
                 break;
 
-            case 'photography':
+            case 'tours':
                 $listingCategory = Photographie::where('url', $url)->first();
                 $images = $listingCategory->servicesimg->map(function ($image) {
 
@@ -2004,7 +2004,7 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-                        case 'photography':
+                        case 'tours':
 
 
 
