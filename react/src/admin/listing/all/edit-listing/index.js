@@ -829,17 +829,18 @@ function EditListing() {
       
       
 
-    type: '',
-    duration: '',
-    equipment: [],
-    language: [],
-    safetyEquipment: [],
-    ageRequirement: '',
-    
-    cancellation: '',
-    
-    
-    moreDetails: [],
+      type: '',
+      duration: '',
+      
+      includes: '',
+      language: [],
+      bring: [],
+      departure: '',
+      
+      cancellation: '',
+      
+      
+      moreDetails: [],
 
   });
 
@@ -1777,11 +1778,11 @@ function EditListing() {
             setToursData({
               type: fetchedData.tours.type || '',
               duration: fetchedData.tours.duration || '',
-              equipment: fetchedData.tours.equipment || [],
+              includes: fetchedData.tours.includes || '',
               language: fetchedData.tours.language || [],
-              safetyEquipment: fetchedData.tours.safetyEquipment || [],
+              bring: fetchedData.tours.bring || [],
               
-              ageRequirement: fetchedData.tours.ageRequirement || '',
+              departure: fetchedData.tours.departure || '',
 
               cancellation: fetchedData.tours.cancellation || '',
               

@@ -112,8 +112,8 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | Location de ${translatedCategory}`,
-    description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
+    title: `${listingTitle}`,
+    description: `${listingDescription}`,
 
     keywords: `${translatedCategory} à louer à ${displayCity}, ${displayCity} ${translatedCategory} en location, Meilleur ${translatedCategory} à ${displayCity}, Fournisseurs fiables de ${translatedCategory} à ${displayCity}`,
     openGraph: {
@@ -121,8 +121,8 @@ export async function generateMetadata({ params }) {
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}/${type}/${url}`,
 
-      title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
-      description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
+      title: `${listingTitle}`,
+      description: `${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
@@ -135,8 +135,8 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | Location de ${translatedCategory} à ${displayCity}`,
-      description: `Location de ${translatedCategory} à ${displayCity}, ${listingDescription}`,
+      title: `${listingTitle}`,
+      description: `${listingDescription}`,
 
       image: listingPicture, // Replace with listing-specific or generic image
     },

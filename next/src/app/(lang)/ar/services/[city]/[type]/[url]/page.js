@@ -117,7 +117,7 @@ export async function generateMetadata({ params }) {
   return {
 
     title: `${listingTitle}`,
-    description: `${type} في ${cityLabel}, ${listingDescription}`,
+    description: `${listingDescription}`,
 
     keywords: `${type} في ${cityLabel}, توظيف ${type} في ${cityLabel}, خدمات ${type} موثوقة ${cityLabel}, محترفو ${type} ${cityLabel}, ${type} على RENTS.ma`,
     openGraph: {
@@ -126,7 +126,7 @@ export async function generateMetadata({ params }) {
       url: `https://rents.ma/ar/services/${city}/${type}/${url}`,
 
       title: `${listingTitle}`,
-      description: `${type} في ${cityLabel}, ${listingDescription}`,
+      description: `${listingDescription}`,
 
       images: [
         {
@@ -141,7 +141,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
 
       title: `${listingTitle}`,
-      description: `${type} في ${cityLabel}, ${listingDescription}`,
+      description: `${listingDescription}`,
 
       image: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
     },

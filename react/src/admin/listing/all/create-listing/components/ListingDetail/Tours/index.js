@@ -14,17 +14,14 @@ import MultSelect from "admin/components/MultSelect";
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 // Define the dynamic paths for each image
-const icon1 = `${imagePath}/categoryicons/tours/battery.svg`;
-const icon2 = `${imagePath}/categoryicons/tours/brand.svg`;
-const icon3 = `${imagePath}/categoryicons/tours/camera.svg`;
-const icon4 = `${imagePath}/categoryicons/tours/lcd.svg`;
-const icon5 = `${imagePath}/categoryicons/tours/max_shutter_speed.svg`;
-const icon6 = `${imagePath}/categoryicons/tours/maximum_webcam_image_resolution.svg`;
-const icon7 = `${imagePath}/categoryicons/tours/other_equipment.svg`;
-const icon8 = `${imagePath}/categoryicons/tours/photography.svg`;
-const icon9 = `${imagePath}/categoryicons/tours/sensor.svg`;
-const icon10 = `${imagePath}/categoryicons/tours/size.svg`;
-const icon11 = `${imagePath}/categoryicons/tours/wide_angle.svg`;
+const icon1 = `${imagePath}/categoryicons/activities/age_requirement.svg`;
+const icon2 = `${imagePath}/categoryicons/activities/duration.svg`;
+const icon3 = `${imagePath}/categoryicons/activities/language.svg`;
+const icon4 = `${imagePath}/categoryicons/activities/safety_equipment.svg`;
+const icon5 = `${imagePath}/categoryicons/activities/type.svg`;
+const icon6 = `${imagePath}/categoryicons/activities/equipment.svg`;
+const icon7 = `${imagePath}/categoryicons/activities/cancellation.svg`;
+const icon8 = `${imagePath}/categoryicons/activities/monitor.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
 export {
@@ -36,9 +33,7 @@ export {
   icon6,
   icon7,
   icon8,
-  icon9,
-  icon10,
-  icon11,
+  
   icon30
 };
 
@@ -95,20 +90,11 @@ const toursLanguage = [
   
 ];
 const toursSafetyEquipment = [
-  { value: 'First Aid Kit', label: 'First Aid Kit' },
-  { value: 'Life Jacket', label: 'Life Jacket' },
-  { value: 'Safety Helmet', label: 'Safety Helmet' },
-  { value: 'Emergency Whistle', label: 'Emergency Whistle' },
-  { value: 'Flashlight', label: 'Flashlight' },
-  { value: 'Reflective Vest', label: 'Reflective Vest' },
-  { value: 'Emergency Blanket', label: 'Emergency Blanket' },
-  { value: 'GPS Tracker', label: 'GPS Tracker' },
-  { value: 'Portable Radio', label: 'Portable Radio' },
-  { value: 'Personal Locator Beacon', label: 'Personal Locator Beacon' },
-  { value: 'Safety Harness', label: 'Safety Harness' },
-  { value: 'Fire Extinguisher', label: 'Fire Extinguisher' },
-  { value: 'Protective Gloves', label: 'Protective Gloves' },
-  { value: 'Safety Goggles', label: 'Safety Goggles' },
+  { value: '1 Stop', label: '1 Stop' },
+  { value: '2', label: '2 Stops' },
+  { value: '3', label: '3 Stops' },
+  { value: '4', label: '4 Stops' },
+  { value: '5', label: '5 Stops' },
 ];
 
 const toursCancellation = [
@@ -148,7 +134,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
   return (
     <SoftBox mt={3}>
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon5} style={{ width: '40px' }} />}
         title="Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
@@ -171,7 +157,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon10} style={{ width: '40px' }} />}
+        image={<img src={icon2} style={{ width: '40px' }} />}
         title="Duration"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
@@ -195,20 +181,26 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Equipment"
+        image={<img src={icon6} style={{ width: '40px' }} />}
+        title="Includes"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
-        <MultSelect
-          name="equipment"
-          options={toursEquipment}
-          value={initiallistingsData.equipment}
-          onChange={(options) => handleSelectChange("equipment", options)}
-        />
+        
+
+          <FormField
+            
+            type="text"
+            name="includes"
+            placeholder="Eg: Pickup and drop-off"
+            value={initiallistingsData.includes}
+            onChange={(e) => handleSelectChange("includes", e.target.value)}
+          />
+
+
       </CollapseList>
       <CollapseList
-        image={<img src={icon9} style={{ width: '40px' }} />}
+        image={<img src={icon3} style={{ width: '40px' }} />}
         title="Language"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
@@ -221,21 +213,21 @@ function Tours({ onDataChange, initialState, isOpen }) {
         />
       </CollapseList>
       <CollapseList
-        image={<img src={icon11} style={{ width: '40px' }} />}
-        title="Safety Equipment"
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="What to bring"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
         <MultSelect
-          name="safetyEquipment"
-          options={toursSafetyEquipment}
-          value={initiallistingsData.safetyEquipment}
-          onChange={(options) => handleSelectChange("safetyEquipment", options)}
+          name="bring"
+          options={toursEquipment}
+          value={initiallistingsData.bring}
+          onChange={(options) => handleSelectChange("bring", options)}
         />
       </CollapseList>
       
       <CollapseList
-        image={<img src={icon1} style={{ width: '40px' }} />}
+        image={<img src={icon7} style={{ width: '40px' }} />}
         title="Cancellation"
         open={collapse8}
         onClick={() => setCollapse8(!collapse8)}
@@ -260,7 +252,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Age Requirement"
+        title="Departure and return"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
@@ -271,10 +263,10 @@ function Tours({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="ageRequirement"
-            placeholder="Eg: 5 years "
-            value={initiallistingsData.ageRequirement}
-            onChange={(e) => handleSelectChange("ageRequirement", e.target.value)}
+            name="departure"
+            placeholder="Eg: We pick up all travelers from their accommodations at 10 AM for morning tour and 4 PM for afternoon tour "
+            value={initiallistingsData.departure}
+            onChange={(e) => handleSelectChange("departure", e.target.value)}
           />
 
 

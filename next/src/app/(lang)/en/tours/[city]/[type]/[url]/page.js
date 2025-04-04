@@ -1,0 +1,234 @@
+import MainLayout from 'src/layouts/main';
+
+import axios from 'axios';
+import Script from 'next/script';
+import { cookies } from 'next/headers';
+
+import TourPageView from 'src/sections/tour-page/tour-page-view';
+import PropTypes from 'prop-types';
+
+// ----------------------------------------------------------------------
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<[^>]*>?/gm, '');
+}
+
+export async function generateMetadata({ params }) {
+  const { city, type, url } = params;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/tours/${params.url}`;
+
+  let listingPicture = '/favicon/android-chrome-512x512.png';
+  let listingTitle = `Best ${type} Tour in ${displayCity} - Top Travel Experiences on RENTS.ma`;
+  let listingDescription = `Explore the finest ${type} tour in ${displayCity}. Discover top-rated travel experiences and book your next journey with trusted listings on RENTS.ma.`;
+
+  try {
+    const response = await axios.get(listingEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    const listingData = response.data;
+    listingTitle = listingData?.data?.attributes?.title || listingTitle;
+    const rawDescription = listingData?.data?.attributes?.description || '';
+    const plainDescription = stripHtmlTags(rawDescription);
+    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
+
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+  } catch (error) {
+    console.error('Error fetching listing data for metadata:', error);
+  }
+
+  return {
+    title: listingTitle,
+    description: listingDescription,
+    keywords: `Best ${type} tour in ${displayCity}, Top travel in ${displayCity}, ${type} tours in ${displayCity}, Trusted tours in ${displayCity}`,
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      url: `https://rents.ma/en/tours/${city}/${type}/${url}`,
+      title: listingTitle,
+      description: listingDescription,
+      images: [
+        {
+          url: listingPicture,
+          width: 1200,
+          height: 630,
+          alt: `${listingTitle} - Top Travel Experience in ${displayCity}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: listingTitle,
+      description: listingDescription,
+      image: listingPicture,
+    },
+    alternates: {
+      canonical: `https://rents.ma/en/tours/${city}/${type}/${url}`,
+      languages: {
+        en: `https://rents.ma/en/tours/${city}/${type}/${url}`,
+        ar: `https://rents.ma/ar/tours/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/tours/${city}/${type}/${url}`,
+      },
+    },
+  };
+}
+
+export default async function TourPage({ params }) {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const serviceEndpoint = `${API_URL}/tours/${params.url}`;
+
+  const authToken = cookies().get('authToken')?.value;
+
+  const enhancedParams = {
+    ...params,
+    category: params.category || 'services',
+  };
+
+  const { city, type, url, category } = enhancedParams;
+  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+
+  try {
+    const response = await axios.get(serviceEndpoint, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+    });
+
+    const serviceData = response.data;
+    const listingTitle = serviceData?.data?.attributes?.title;
+    const seoDescription = `Looking for the best ${type} tour in ${displayCity}? Discover top-rated travel experiences on RENTS.ma and book your next journey with trusted listings.`;
+
+
+
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rents.ma/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "tours",
+          "item": `https://rents.ma/en/tours`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": displayCity,
+          "item": `https://rents.ma/en/tours/${city}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": type,
+          "item": `https://rents.ma/en/tours/${city}/${type}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": listingTitle,
+          "item": `https://rents.ma/en/tours/${city}/${type}/${url}`
+        }
+      ]
+    };
+
+
+
+    return (
+      <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
+        <Script
+          type="application/ld+json"
+          id="tours-page-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Restaurant",
+              name: `${type} in ${displayCity}`,
+              description: `Discover the best ${type} tours in ${displayCity} on RENTS.ma.`,
+              provider: {
+                "@type": "Organization",
+                name: "RENTS.ma",
+                url: "https://rents.ma",
+              },
+              areaServed: city,
+              mainEntityOfPage: {
+                "@type": "WebPage",
+                "@id": `https://rents.ma/en/tours/${city}/${type}/${url}`,
+              },
+            }),
+          }}
+        />
+
+
+
+
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+
+
+          {/* LocalBusiness Structured Data */}
+          <Script
+            type="application/ld+json"
+            id="local-business-schema"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": serviceData?.data?.attributes?.seller?.name || "RENTS.ma",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": serviceData?.data?.attributes?.address || "No Address Provided",
+                  "addressLocality": serviceData?.data?.attributes?.city || city,
+                  // If you have a region property, replace the value below accordingly.
+                  "addressRegion": serviceData?.data?.attributes?.city || "",
+                  "postalCode": serviceData?.data?.attributes?.zip || "No Postal Code",
+                  "addressCountry": serviceData?.data?.attributes?.country || "MA"
+                },
+                "url": `https://rents.ma/en/tours/${city}/${type}/${url}`,
+                "telephone": serviceData?.data?.attributes?.phone ? `+212${serviceData?.data?.attributes?.phone}` : ""
+              })
+            }}
+          />
+
+
+
+
+        <TourPageView params={enhancedParams} serviceData={serviceData} seoDescription={seoDescription} />
+      </MainLayout>
+    );
+  } catch (error) {
+    console.error('Error fetching service data:', error);
+
+    return <TourPageView params={enhancedParams} serviceData={null} />;
+  }
+}
+
+TourPage.propTypes = {
+  params: PropTypes.shape({
+    city: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired,
+    category: PropTypes.string.isRequired,
+    url: PropTypes.string.isRequired,
+  }).isRequired,
+};

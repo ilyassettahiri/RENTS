@@ -247,8 +247,41 @@ class CrudService {
     return HttpService.get(url);
   };
 
+
+  getSearchTourCity = async (city, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchtour/${city}`;
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
   getSearchRestaurantType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchrestaurant/${city}/${type}`;
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
+
+  getSearchTourType = async (city, type, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchtour/${city}/${type}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -346,6 +379,23 @@ class CrudService {
     };
 
 
+    getSearchTourListings = async (searchKeyword = '', currentPage) => {
+      const searchservicelistingsEndpoint = "tour/search";
+
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
+
+      return HttpService.get(url);
+    };
+
+
+
 
         // Search Business
         getSearchBusinessListings = async (searchParams = {}, currentPage) => {
@@ -390,6 +440,11 @@ class CrudService {
 
         getRestaurant = async () => {
           const serviceEndpoint = "restaurant";
+          return HttpService.get(serviceEndpoint);
+        };
+
+        getTour = async () => {
+          const serviceEndpoint = "tour";
           return HttpService.get(serviceEndpoint);
         };
 

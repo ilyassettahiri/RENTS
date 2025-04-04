@@ -87,7 +87,7 @@ const categories = [
   { value: 'motorcycles', label: 'Motorcycles' },
   { value: 'gym', label: 'Gym' },
   { value: 'musical', label: 'Musical' },
-  { value: 'tours', label: 'Tours' },
+
   { value: 'power-tools', label: 'Power Tools' },
   { value: 'pressure-washers', label: 'Pressure Washers' },
   { value: 'printers', label: 'Printers' },

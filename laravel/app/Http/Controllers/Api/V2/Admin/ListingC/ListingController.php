@@ -2078,13 +2078,13 @@ class ListingController extends JsonApiController
                                 $photographie->enddate = $enddate;
                                 // Storing additional data from photographiesData
                                 $photographie->size = $photographiesData['duration'] ?? null;
-                                $photographie->battery = $photographiesData['ageRequirement'] ?? null;
+                                $photographie->battery = $photographiesData['departure'] ?? null;
                                 $photographie->brand_name = $photographiesData['type'] ?? null;
+                                $photographie->camera = $photographiesData['includes'] ?? null;
                                 $photographie->lcd = $photographiesData['cancellation'] ?? null;
 
-                                $photographie->camera = is_array($photographiesData['equipment']) ? implode(', ', $photographiesData['equipment']) : $photographiesData['equipment'];
                                 $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
-                                $photographie->angle = is_array($photographiesData['safetyEquipment']) ? implode(', ', $photographiesData['safetyEquipment']) : $photographiesData['safetyEquipment'];
+                                $photographie->angle = is_array($photographiesData['bring']) ? implode(', ', $photographiesData['bring']) : $photographiesData['bring'];
 
 
 
@@ -6434,13 +6434,13 @@ class ListingController extends JsonApiController
 
 
                                 $photographie->size = $photographiesData['duration'] ?? null;
-                                $photographie->battery = $photographiesData['ageRequirement'] ?? null;
+                                $photographie->battery = $photographiesData['departure'] ?? null;
                                 $photographie->brand_name = $photographiesData['type'] ?? null;
+                                $photographie->camera = $photographiesData['includes'] ?? null;
                                 $photographie->lcd = $photographiesData['cancellation'] ?? null;
 
-                                $photographie->camera = is_array($photographiesData['equipment']) ? implode(', ', $photographiesData['equipment']) : $photographiesData['equipment'];
                                 $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
-                                $photographie->angle = is_array($photographiesData['safetyEquipment']) ? implode(', ', $photographiesData['safetyEquipment']) : $photographiesData['safetyEquipment'];
+                                $photographie->angle = is_array($photographiesData['bring']) ? implode(', ', $photographiesData['bring']) : $photographiesData['bring'];
 
 
 

@@ -36,7 +36,7 @@ export const pageLinks = [
     items: [
       { value: 'eclairage', title: 'Eclairage',  },
 
-      { value: 'tours', title: 'Tours',  },
+
       { value: 'sound-systems', title: 'Sound Systems',  },
       { value: 'tents', title: 'Tents',  },
     ],
@@ -143,6 +143,8 @@ export const navConfig = (lang = 'en') => {
 
     { title: 'Services', path: langPaths.career.jobs },
     { title: 'Restaurants', path: langPaths.restaurant.restaurants },
+
+    { title: 'Tours', path: langPaths.tour.tours },
 
     { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Business', path: langPaths.eLearning.courses },

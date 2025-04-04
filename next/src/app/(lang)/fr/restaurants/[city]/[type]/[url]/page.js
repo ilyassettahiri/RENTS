@@ -44,14 +44,14 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle} | Découvrez la Cuisine ${type} à ${displayCity}`,
+    title: `${listingTitle}`,
     description: `${listingDescription}`,
     keywords: `Restaurants ${type} à ${displayCity}, Cuisine ${type} à ${displayCity}, Meilleurs restaurants au Maroc, Gastronomie ${type} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/restaurants/${city}/${type}/${url}`,
-      title: `${listingTitle} | Découvrez la Cuisine ${type} à ${displayCity}`,
+      title: `${listingTitle}`,
       description: `${listingDescription}`,
       images: [
         {
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | Découvrez la Cuisine ${type} à ${displayCity}`,
+      title: `${listingTitle}`,
       description: `${listingDescription}`,
       image: listingPicture,
     },

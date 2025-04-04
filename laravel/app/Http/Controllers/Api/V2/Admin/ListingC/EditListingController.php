@@ -1518,11 +1518,11 @@ class EditListingController extends Controller
                                             'tours' => [
                                                 'type' => $this->listingcategory->brand_name,
                                                 'duration' => $this->listingcategory->size,
-                                                'ageRequirement' => $this->listingcategory->battery,
+                                                'departure' => $this->listingcategory->battery,
                                                 'cancellation' => $this->listingcategory->lcd,
-                                                'equipment' => explode(', ', $this->listingcategory->camera),
+                                                'includes' => explode(', ', $this->listingcategory->camera),
                                                 'language' => explode(', ', $this->listingcategory->sensor),
-                                                'safetyEquipment' => explode(', ', $this->listingcategory->angle),
+                                                'bring' => explode(', ', $this->listingcategory->angle),
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

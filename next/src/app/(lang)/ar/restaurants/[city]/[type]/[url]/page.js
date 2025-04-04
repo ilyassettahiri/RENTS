@@ -112,14 +112,14 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+    title: `${listingTitle}`,
     description: `${listingDescription}`,
     keywords: `أفضل المطاعم ${type} في ${cityLabel}, مطاعم ${type} الموثوقة ${cityLabel}, تجربة طعام ${cityLabel}, ${type} على RENTS.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/restaurants/${city}/${type}/${url}`,
-      title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `${listingDescription}`,
       images: [
         {
@@ -132,7 +132,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | أفضل المطاعم ${type} في ${cityLabel}`,
+      title: `${listingTitle}`,
       description: `${listingDescription}`,
       image: listingPicture,
     },

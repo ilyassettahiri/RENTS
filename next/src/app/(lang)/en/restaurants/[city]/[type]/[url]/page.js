@@ -44,14 +44,14 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle} | Top Dining Experience in ${displayCity}`,
+    title: `${listingTitle}`,
     description: listingDescription,
     keywords: `Best ${type} restaurant in ${displayCity}, Top dining in ${displayCity}, ${type} cuisine in ${displayCity}, Trusted restaurants in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/restaurants/${city}/${type}/${url}`,
-      title: `${listingTitle} | Top Dining Experience in ${displayCity}`,
+      title: `${listingTitle}`,
       description: listingDescription,
       images: [
         {
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | Top Dining Experience in ${displayCity}`,
+      title: `${listingTitle}`,
       description: listingDescription,
       image: listingPicture,
     },

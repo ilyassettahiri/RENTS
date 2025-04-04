@@ -153,6 +153,13 @@ use App\Http\Controllers\Api\V2\Front\RestaurantPageC\RestaurantPageController;
 
 
 
+use App\Http\Controllers\Api\V2\Front\TourC\DetailTourController;
+use App\Http\Controllers\Api\V2\Front\TourC\SearchTourController;
+use App\Http\Controllers\Api\V2\Front\TourC\TourController;
+use App\Http\Controllers\Api\V2\Front\TourPageC\DetailTourPageController;
+use App\Http\Controllers\Api\V2\Front\TourPageC\TourPageController;
+
+
 use App\Http\Controllers\Api\V2\Front\StoreC\DetailStoreController;
 use App\Http\Controllers\Api\V2\Front\StoreC\StoreController;
 use App\Http\Controllers\Api\V2\Front\TermConditionC\DetailTermConditionController;
@@ -406,6 +413,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('restaurant/search', [SearchRestaurantController::class, 'getSearchRestaurantListings']);
 
+    Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
 
     Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
 
@@ -415,7 +423,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('job', [JobController::class, 'index']);
 
     Route::get('restaurant', [RestaurantController::class, 'index']);
-
+    Route::get('tour', [TourController::class, 'index']);
 
     Route::get('business', [BusinessController::class, 'index']);
 
@@ -434,6 +442,11 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('searchrestaurant/{city}', [SearchRestaurantController::class, 'getSearchRestaurantCity']);
     Route::get('searchrestaurant/{city}/{type}', [SearchRestaurantController::class, 'getSearchRestaurantType']);
+
+
+
+    Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
+    Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
 
 
 
@@ -503,6 +516,12 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('restaurants/{url}', [RestaurantpageController::class, 'getRestaurant']);
 
     Route::get('restaurantpic/{url}', [RestaurantpageController::class, 'getRestaurantpic']);
+
+
+
+    Route::get('tours/{url}', [TourpageController::class, 'getTour']);
+
+    Route::get('tourpic/{url}', [TourpageController::class, 'getTourpic']);
 
 
     // Job page

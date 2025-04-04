@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
   return {
 
     title: `${listingTitle}`,
-    description: `${type} à ${displayCity}, ${listingDescription}`,
+    description: `${listingDescription}`,
 
     keywords: `${type} à ${displayCity}, Engagez ${type} à ${displayCity}, Services ${type} fiables ${displayCity}, Professionnels ${type} ${displayCity}, ${type} sur RENTS.ma`,
     openGraph: {
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }) {
       url: `https://rents.ma/fr/services/${city}/${type}/${url}`,
 
       title: `${listingTitle}`,
-      description: `${type} à ${displayCity}, ${listingDescription}`,
+      description: `${listingDescription}`,
 
       images: [
         {
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
 
       title: `${listingTitle}`,
-      description: `${type} à ${displayCity}, ${listingDescription}`,
+      description: `${listingDescription}`,
 
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },

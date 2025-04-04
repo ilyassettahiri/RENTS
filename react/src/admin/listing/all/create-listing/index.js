@@ -117,7 +117,7 @@ const RoutersIcon = `${imagePath}/categories/Routers.svg`;
 const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
 const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
-const ToursIcon = `${imagePath}/categories/tours.svg`;
+const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
 const TentesIcon = `${imagePath}/categories/Tentes.svg`;
 const ClothesIcon = `${imagePath}/categories/Clothes.svg`;
@@ -829,10 +829,11 @@ function CreateListing() {
 
       type: '',
       duration: '',
-      equipment: [],
+      
+      includes: '',
       language: [],
-      safetyEquipment: [],
-      ageRequirement: '',
+      bring: [],
+      departure: '',
       
       cancellation: '',
       

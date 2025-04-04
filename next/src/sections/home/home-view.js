@@ -48,7 +48,7 @@ const categories = [
 
 
 
-  { value: 'tours', label: 'Tours' },
+
 
   { value: 'bicycles', label: 'Bicycles' },
   { value: 'villas', label: 'Villas' },
