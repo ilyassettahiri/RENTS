@@ -141,7 +141,7 @@ export const navConfig = (lang = 'en') => {
 
   return [
 
-    { title: 'Services', path: langPaths.career.jobs },
+    { title: 'Service Providers', path: langPaths.career.jobs },
     { title: 'Restaurants', path: langPaths.restaurant.restaurants },
 
     { title: 'Tours', path: langPaths.tour.tours },
@@ -149,7 +149,7 @@ export const navConfig = (lang = 'en') => {
     { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Business', path: langPaths.eLearning.courses },
     {
-      title: 'Categories',
+      title: 'All',
       path: `/${lang}${paths.pages}`,
       children: localizedPageLinks, // Use the localized page links with prefixed paths
     },

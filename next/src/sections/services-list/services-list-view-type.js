@@ -298,7 +298,7 @@ export default function ServicesListViewType({listingData, params, seoTitle , se
 
 
 
-                <ServicesHero categoryy="services" htitle="Services"/>
+                <ServicesHero categoryy="services" htitle="Service Providers "/>
 
 
 

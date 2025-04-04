@@ -177,7 +177,7 @@ export default function RestaurantsListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="restaurants" htitle="Restaurants"/>
+                <ServicesHero categoryy="restaurants" htitle="Restaurants in Morocco"/>
 
 
 

@@ -266,7 +266,7 @@ export default function ToursListViewType({listingData, params, seoTitle , seoDe
 
 
 
-                <ServicesHero categoryy="tours" htitle="Tours"/>
+                <ServicesHero categoryy="tours" htitle={`Tours in ${city}`}/>
 
 
 

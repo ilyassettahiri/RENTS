@@ -394,7 +394,7 @@ class TourPageController extends JsonApiController
                                         'cancellation' => $service->lcd,
                                         'includes' => $service->camera,
                                         'language' => $service->sensor,
-                                        'bring' => $service->angle,
+                                        'what_to_bring' => $service->angle,
 
                                         'more_details' => $service->more_details,
 

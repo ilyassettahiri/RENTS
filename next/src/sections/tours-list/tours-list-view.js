@@ -177,7 +177,7 @@ export default function ToursListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="tours" htitle="Tours"/>
+                <ServicesHero categoryy="tours" htitle="Tours in Morocco"/>
 
 
 

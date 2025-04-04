@@ -303,7 +303,7 @@ export default function ServicesListViewCity({listingData, params, seoTitle , se
 
 
 
-                <ServicesHero categoryy="services" htitle="Services"/>
+                <ServicesHero categoryy="services" htitle="Service Providers "/>
 
 
 
