@@ -51,7 +51,7 @@ const categories = [
   { value: 'apartments', label: 'Apartments' },
   { value: 'cars', label: 'Cars' },
   { value: 'offices', label: 'Offices' },
-  { value: 'activities', label: 'Activities' },
+
   { value: 'engins', label: 'Engins' },
   { value: 'lands', label: 'Lands' },
   { value: 'transportation', label: 'Transportation' },

@@ -101,7 +101,7 @@ export const pageLinks = [
     order: '7',
     subheader: 'LoisirsetDivertissements',
     items: [
-      { value: 'activities', title: 'Activities',  },
+
       { value: 'books', title: 'Books',  },
       { value: 'musical', title: 'Musical',  },
     ],
@@ -141,11 +141,13 @@ export const navConfig = (lang = 'en') => {
 
   return [
 
-    { title: 'Service Providers', path: langPaths.career.jobs },
+
     { title: 'Restaurants', path: langPaths.restaurant.restaurants },
 
     { title: 'Tours', path: langPaths.tour.tours },
 
+    { title: 'Activities', path: langPaths.activitie.activities },
+    { title: 'Service Providers', path: langPaths.career.jobs },
     { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Business', path: langPaths.eLearning.courses },
     {

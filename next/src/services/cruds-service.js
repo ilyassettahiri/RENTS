@@ -248,6 +248,23 @@ class CrudService {
   };
 
 
+
+
+  getSearchActivitieCity = async (city, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchactivitie/${city}`;
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
   getSearchTourCity = async (city, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchtour/${city}`;
 
@@ -265,6 +282,22 @@ class CrudService {
 
   getSearchRestaurantType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchrestaurant/${city}/${type}`;
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
+  getSearchActivitieType = async (city, type, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchactivitie/${city}/${type}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -379,6 +412,23 @@ class CrudService {
     };
 
 
+
+    getSearchActivitieListings = async (searchKeyword = '', currentPage) => {
+      const searchservicelistingsEndpoint = "activitie/search";
+
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
+
+      return HttpService.get(url);
+    };
+
+
     getSearchTourListings = async (searchKeyword = '', currentPage) => {
       const searchservicelistingsEndpoint = "tour/search";
 
@@ -445,6 +495,11 @@ class CrudService {
 
         getTour = async () => {
           const serviceEndpoint = "tour";
+          return HttpService.get(serviceEndpoint);
+        };
+
+        getActivitie = async () => {
+          const serviceEndpoint = "activitie";
           return HttpService.get(serviceEndpoint);
         };
 

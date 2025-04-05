@@ -36,9 +36,9 @@ import HomeHero from './home-hero';
 
 const categories = [
 
-  { value: 'activities', label: 'Activities' },
-  { value: 'apartments', label: 'Apartments' },
   { value: 'cars', label: 'Cars' },
+  { value: 'apartments', label: 'Apartments' },
+
 
   { value: 'motorcycles', label: 'Motorcycles' },
 
@@ -238,7 +238,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="activities"/>
+            <HomeHero tours={categories} categoryy="cars"/>
 
 
 

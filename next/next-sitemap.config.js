@@ -35,7 +35,7 @@ const config = {
 
       const categories = [
 
-        { value: 'activities', label: 'Activities' },
+
         { value: 'apartments', label: 'Apartments' },
         { value: 'cars', label: 'Cars' },
 

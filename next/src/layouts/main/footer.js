@@ -134,7 +134,7 @@ const pageLinks = [
     order: '7',
     subheader: 'LoisirsetDivertissements',
     items: [
-      { value: 'activities', title: 'Activities',  },
+
       { value: 'books', title: 'Books',  },
       { value: 'musical', title: 'Musical',  },
       { value: 'routers', title: 'Routers',  },

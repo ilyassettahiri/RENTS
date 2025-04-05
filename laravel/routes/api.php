@@ -153,6 +153,14 @@ use App\Http\Controllers\Api\V2\Front\RestaurantPageC\RestaurantPageController;
 
 
 
+use App\Http\Controllers\Api\V2\Front\ActivitieC\DetailActivitieController;
+use App\Http\Controllers\Api\V2\Front\ActivitieC\SearchActivitieController;
+use App\Http\Controllers\Api\V2\Front\ActivitieC\ActivitieController;
+use App\Http\Controllers\Api\V2\Front\ActivitiePageC\DetailActivitiePageController;
+use App\Http\Controllers\Api\V2\Front\ActivitiePageC\ActivitiePageController;
+
+
+
 use App\Http\Controllers\Api\V2\Front\TourC\DetailTourController;
 use App\Http\Controllers\Api\V2\Front\TourC\SearchTourController;
 use App\Http\Controllers\Api\V2\Front\TourC\TourController;
@@ -413,6 +421,9 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('restaurant/search', [SearchRestaurantController::class, 'getSearchRestaurantListings']);
 
+    Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
+
+
     Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
 
     Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
@@ -423,6 +434,8 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('job', [JobController::class, 'index']);
 
     Route::get('restaurant', [RestaurantController::class, 'index']);
+    Route::get('activitie', [ActivitieController::class, 'index']);
+
     Route::get('tour', [TourController::class, 'index']);
 
     Route::get('business', [BusinessController::class, 'index']);
@@ -443,6 +456,9 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('searchrestaurant/{city}', [SearchRestaurantController::class, 'getSearchRestaurantCity']);
     Route::get('searchrestaurant/{city}/{type}', [SearchRestaurantController::class, 'getSearchRestaurantType']);
 
+
+    Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
+    Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
 
 
     Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
@@ -516,6 +532,12 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('restaurants/{url}', [RestaurantpageController::class, 'getRestaurant']);
 
     Route::get('restaurantpic/{url}', [RestaurantpageController::class, 'getRestaurantpic']);
+
+
+
+    Route::get('activities/{url}', [ActivitiepageController::class, 'getActivitie']);
+
+    Route::get('activitiepic/{url}', [ActivitiepageController::class, 'getActivitiepic']);
 
 
 
