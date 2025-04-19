@@ -119,7 +119,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
                     variant="contained"
                     color="primary"
 
-                    sx={{ typography: 'subtitle1', mt: 0.5 }}
+                    sx={{ typography: 'subtitle1', mt: 0.5, py: 3.5 }}
 
                     onClick={() => {
 

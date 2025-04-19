@@ -174,6 +174,20 @@ const config = {
                   priority: 1,
 
               });
+            } else if (listing.attributes.category === 'activities') {
+              paths.push({
+                  loc: `/${lang}/activities/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  changefreq: 'daily',
+                  priority: 1,
+
+              });
+            } else if (listing.attributes.category === 'tours') {
+              paths.push({
+                  loc: `/${lang}/tours/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  changefreq: 'daily',
+                  priority: 1,
+
+              });
             } else {
               paths.push({
                 loc: `/${lang}/${listing.attributes.city}/${listing.attributes.category}/${categoryForRent}/${listing.attributes.url}`,
@@ -242,6 +256,18 @@ const config = {
         { loc: '/ar/services', changefreq: 'weekly', priority: 0.6 },
 
 
+        { loc: '/en/activities', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/activities', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/activities', changefreq: 'weekly', priority: 0.6 },
+
+
+        { loc: '/en/tours', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/tours', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/tours', changefreq: 'weekly', priority: 0.6 },
+
+
         { loc: '/ar', changefreq: 'weekly', priority: 0.6 },
 
         // Homepage (default)
@@ -298,6 +324,18 @@ const config = {
           },
           {
             loc: `/${lang}/services/${city.value}`,
+
+
+          },
+
+          {
+            loc: `/${lang}/activities/${city.value}`,
+
+
+          },
+
+          {
+            loc: `/${lang}/tours/${city.value}`,
 
 
           },

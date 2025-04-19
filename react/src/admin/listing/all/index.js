@@ -228,14 +228,14 @@ function ListListing() {
         let badgeContent = 'unknown';
     
         // Dynamically set color and badgeContent based on status value
-        if (params.value === 'published') {
+        if (params.value === 'active') {
           color = 'success';
-          badgeContent = 'Published';
+          badgeContent = 'Active';
         } else if (params.value === 'draft') {
           color = 'warning';
           badgeContent = 'Draft';
         } else if (params.value === 'pending') {
-          color = 'success';
+          color = 'warning';
           badgeContent = 'Pending';
         }
     

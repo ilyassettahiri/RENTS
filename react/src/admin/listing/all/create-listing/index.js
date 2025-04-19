@@ -1108,7 +1108,7 @@ function CreateListing() {
     currency: { value: "MAD", error: false, textError: "" },
     per: { value: "Day", error: false, textError: "" },
 
-    phone: { value: "", error: false, textError: "" },
+    phone: { value: "0631724613", error: false, textError: "" },
   });
   
 

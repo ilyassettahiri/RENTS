@@ -107,7 +107,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ xs: 0, mt: {md:3 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 0,  md:3 } }}>
 
 
 

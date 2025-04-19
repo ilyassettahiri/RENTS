@@ -36,7 +36,8 @@ use App\Models\Velosimg;
 use App\Models\Velo;
 use App\Models\Moto;
 use App\Models\Motosimg;
-
+use App\Models\Villasimg;
+use App\Models\Villa;
 
 use App\Models\Carsimg;
 use App\Models\Car;
@@ -61,7 +62,7 @@ class HomeController extends JsonApiController
         $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();
 
 
-        $activities = Activity::orderBy('created_at', 'desc')->take(12)->get();
+        $activities = Villa::orderBy('created_at', 'desc')->take(12)->get();
 
 
 
@@ -342,7 +343,7 @@ class HomeController extends JsonApiController
 
 
             return [
-                'type' => 'activities',
+                'type' => 'villas',
                 'id' => $activity->id,
                 'attributes' => [
                     'title' => $activity->title,
@@ -357,7 +358,7 @@ class HomeController extends JsonApiController
 
 
 
-                    'category' => 'activities',
+                    'category' => 'villas',
                     'url' => $activity->url,
                     'created_at' => $activity->created_at,
                     'picture' => $activity->picture,

@@ -167,7 +167,7 @@ function CreateStore() {
 
 
   const [phone, setPhone] = useState({
-    text: "",
+    text: "0631724613",
     error: false,
     textError: "",
   });

@@ -36,6 +36,7 @@ import HomeHero from './home-hero';
 
 const categories = [
 
+  { value: 'villas', label: 'Villas' },
   { value: 'cars', label: 'Cars' },
   { value: 'apartments', label: 'Apartments' },
 
@@ -51,7 +52,7 @@ const categories = [
 
 
   { value: 'bicycles', label: 'Bicycles' },
-  { value: 'villas', label: 'Villas' },
+
 
   { value: 'boats', label: 'Boats' },
 
@@ -175,7 +176,7 @@ export default function HomeView({ homeData }) {
       billiards: attributes.filter((item) => item.type === 'billiards'),
       velos: attributes.filter((item) => item.type === 'velos'),
       apartments: attributes.filter((item) => item.type === 'apartments'),
-      activities: attributes.filter((item) => item.type === 'activities'),
+      activities: attributes.filter((item) => item.type === 'villas'),
 
 
 
@@ -238,7 +239,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="cars"/>
+            <HomeHero tours={categories} categoryy="villas"/>
 
 
 

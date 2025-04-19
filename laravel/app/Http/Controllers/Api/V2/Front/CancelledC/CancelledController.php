@@ -219,7 +219,14 @@ class CancelledController extends JsonApiController
             } elseif ($listing->category === 'restaurants') {
                 $restaurant = Mobilier::where('url', $listing->url)->first();
                 return $restaurant ? $removeSpecialCharacters($restaurant->theme) : null;
+            } elseif ($listing->category === 'activities') {
+                $activitie = Activity::where('url', $listing->url)->first();
+                return $activitie ? $removeSpecialCharacters($activitie->type) : null;
+            } elseif ($listing->category === 'tours') {
+                $tour = Photographie::where('url', $listing->url)->first();
+                return $tour ? $removeSpecialCharacters($tour->brand_name) : null;
             }
+
             return null; // Return null if not jobs or services
         };
 

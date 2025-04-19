@@ -206,7 +206,17 @@ class ListingController extends JsonApiController
             } elseif ($listing->category === 'services') {
                 $service = Service::where('url', $listing->url)->first();
                 return $service ? $service->type_service : null;
+            } elseif ($listing->category === 'restaurants') {
+                $restaurant = Mobilier::where('url', $listing->url)->first();
+                return $restaurant ? $restaurant->theme : null;
+            } elseif ($listing->category === 'activities') {
+                $activitie = Activity::where('url', $listing->url)->first();
+                return $activitie ? $activitie->type : null;
+            } elseif ($listing->category === 'tours') {
+                $tour = Photographie::where('url', $listing->url)->first();
+                return $tour ? $tour->brand_name : null;
             }
+
             return null; // Return null if not jobs or services
         };
 

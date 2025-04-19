@@ -107,7 +107,7 @@ export default function ActivitiePageView({ params, serviceData, seoDescription 
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ xs: 0, mt: {md:3 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 0,  md:3 } }}>
 
 
 
@@ -157,7 +157,7 @@ export default function ActivitiePageView({ params, serviceData, seoDescription 
                   <ListingSummary
                     specifications={memoizedserviceData.specifications}
                     description={memoizedserviceData.description}
-                    category="restaurants"
+                    category="activities"
                   />
 
                   <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 3 }} />
@@ -187,7 +187,7 @@ export default function ActivitiePageView({ params, serviceData, seoDescription 
 
 
               <Review
-                category="restaurants"
+                category="activities"
                 url={url}
                 reviews={memoizedserviceData.reviewsListings}
                 seller={memoizedserviceData.seller}

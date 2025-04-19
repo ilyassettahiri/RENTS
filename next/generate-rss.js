@@ -12,7 +12,7 @@ const IMAGE_BASE_URL = "https://rents.fra1.cdn.digitaloceanspaces.com/storage/li
  * @returns {string} - The description text.
  */
 function generateDescription({ category, city, title, type,  }) {
-  return `${title}, ${category} for rent in ${city} morocco, ${type}`;
+  return `${title}, ${category} in ${city} morocco`;
 }
 
 async function generateListingRSS() {
@@ -50,12 +50,14 @@ async function generateListingRSS() {
 
         // Determine the link based on the category.
         let link = '';
-        if (category === 'jobs') {
-          link = `https://rents.ma/en/jobs/${city}/${type}/${url}`;
+        if (category === 'activities') {
+          link = `https://rents.ma/en/activities/${city}/${type}/${url}`;
         } else if (category === 'services') {
           link = `https://rents.ma/en/services/${city}/${type}/${url}`;
         } else if (category === 'restaurants') {
           link = `https://rents.ma/en/restaurants/${city}/${type}/${url}`;
+        } else if (category === 'tours') {
+          link = `https://rents.ma/en/tours/${city}/${type}/${url}`;
         } else {
           link = `https://rents.ma/en/${city}/${category}/${category}-for-rent/${url}`;
         }
