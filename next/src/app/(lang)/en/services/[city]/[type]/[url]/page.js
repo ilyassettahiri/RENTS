@@ -17,7 +17,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -114,7 +114,7 @@ export default async function ServicePage({ params }) {
   };
 
   const { city, type, url, category } = enhancedParams;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   try {
     // Fetch job data server-side

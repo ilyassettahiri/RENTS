@@ -58,7 +58,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
 
 
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicesPageCity ({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoTitle = `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`;
 

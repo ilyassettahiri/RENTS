@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   return {
     title: `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 export default async function RestaurantsPageType  ({ params })  {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   const seoTitle = `Meilleurs Restaurants ${type} à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`;
 

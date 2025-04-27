@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   return {
     title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 export default async function RestaurantsPageType ({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoTitle = `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`;
 

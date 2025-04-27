@@ -76,7 +76,7 @@ export async function generateMetadata({ params }) {
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   return {
     title: `Louez ${translatedCategory} à ${displayCity} - Rents.ma`,
@@ -120,7 +120,7 @@ export async function generateMetadata({ params }) {
 export default async function HomeTypePage  ({ params })  {
   const { city, category, type } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   const seoTitle = `Trouvez ${translatedCategory} à louer à ${displayCity} - Découvrez une large sélection d'options de location premium sur Rents.ma`;
 

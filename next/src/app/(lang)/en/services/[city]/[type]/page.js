@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
 
   return {
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicesPageType ({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
 
   const seoTitle = `Hire Professional ${type} Services in ${displayCity} - Trusted Experts on Rents.ma`;

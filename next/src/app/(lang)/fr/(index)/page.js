@@ -12,28 +12,28 @@ import HomeView from 'src/sections/home/home-view';
 
 
 export const metadata = {
-  title: 'RENTS.ma - Le principal marché de location au Maroc',
-  description: 'RENTS.ma, le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
+  title: 'Rents.ma - Le principal marché de location au Maroc',
+  description: 'Rents.ma, le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
 
   keywords: 'Locations au Maroc, Locations de voitures, Locations de propriétés, Locations de vélos, Locations d’équipements, Locations Marrakech, Locations Casablanca',
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr',
-    title: 'RENTS.ma - Le principal marché de location au Maroc',
+    title: 'Rents.ma - Le principal marché de location au Maroc',
     description: 'Trouvez des options de location fiables pour des voitures, vélos, propriétés et équipements au Maroc.',
     images: [
       {
         url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - Découvrez le principal marché de location au Maroc',
+        alt: 'Rents.ma - Découvrez le principal marché de location au Maroc',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Le principal marché de location au Maroc',
+    title: 'Rents.ma - Le principal marché de location au Maroc',
     description: 'Découvrez Rents.ma, votre destination unique pour des services de location fiables au Maroc.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },

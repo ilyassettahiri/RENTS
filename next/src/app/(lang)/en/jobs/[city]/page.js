@@ -95,7 +95,7 @@ function generateJobItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   return {
     title: `Jobs in ${displayCity} - Find Employment Opportunities on Rents.ma`,
@@ -136,7 +136,7 @@ export async function generateMetadata({ params }) {
 
 export default async function JobsPageCity  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoTitle = `Explore Job Opportunities in ${displayCity} - Find Your Next Career on Rents.ma`;
 

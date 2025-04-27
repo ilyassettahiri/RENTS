@@ -13,29 +13,29 @@ import HomeView from 'src/sections/home/home-view';
 
 
 export const metadata = {
-  title: 'RENTS.ma – Your Trusted Rental Marketplace in Morocco',
+  title: 'Rents.ma – Your Trusted Rental Marketplace in Morocco',
   description: 'Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.',
 
 
-  keywords: 'Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals',
+  keywords: 'Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Agadir rentals, Marrakech rentals, Casablanca rentals',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/en',
-    title: 'RENTS.ma - Morocco’s Best Marketplace for Rentals',
+    title: 'Rents.ma - Morocco’s Leading Marketplace for Rentals',
     description: 'Find trusted rental options for cars, bikes, properties, and equipment in Morocco.',
     images: [
       {
         url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma – Your Trusted Rental Marketplace in Morocco',
+        alt: 'Rents.ma – Your Trusted Rental Marketplace in Morocco',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Morocco’s Best Marketplace for Rentals',
+    title: 'Rents.ma - Morocco’s Leading Marketplace for Rentals',
     description: 'Discover Rents.ma, your one-stop destination for trusted rental services in Morocco.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },

@@ -100,7 +100,7 @@ const generateListItems = (categoriess, city) =>
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   return {
     title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | Rents.ma`,
@@ -153,7 +153,7 @@ export default async function HomeCityPage({ params }) {
 
 
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoTitle = `Explore the Best Rentals in ${displayCity} - Cars, Tools, Electronics & More | Rents.ma`;
 

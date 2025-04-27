@@ -25,7 +25,7 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png', // صورة عالية الجودة لـ Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - اكتشف السوق الرائد للإيجارات في المغرب',
+        alt: 'Rents.ma - اكتشف السوق الرائد للإيجارات في المغرب',
       },
     ],
   },

@@ -15,7 +15,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/activities/${params.url}`;
@@ -84,7 +84,7 @@ export default async function ActivitiePage({ params }) {
   const serviceEndpoint = `${API_URL}/activities/${params.url}`;
   const { city, type, url } = params;
   const authToken = cookies().get('authToken')?.value;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   try {
     const response = await axios.get(serviceEndpoint, {

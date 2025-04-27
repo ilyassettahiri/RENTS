@@ -57,7 +57,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   return {
     title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
@@ -97,7 +97,7 @@ export async function generateMetadata({ params }) {
 
 export default async function RestaurantsPageCity  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
+  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
 
   const seoTitle = `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`;
 

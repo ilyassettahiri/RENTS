@@ -58,7 +58,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   return {
     title: `Best Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`,
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ToursPageCity ({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoTitle = `Best Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`;
 

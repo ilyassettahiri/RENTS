@@ -11,7 +11,7 @@ import HomeView from 'src/sections/home/home-view';
 
 
 export const metadata = {
-  title: 'RENTS.ma – Rent Anything in Morocco: Cars, Bikes & More',
+  title: 'Rents.ma – Rent Anything in Morocco: Cars, Bikes & More',
   description: 'Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
 
 

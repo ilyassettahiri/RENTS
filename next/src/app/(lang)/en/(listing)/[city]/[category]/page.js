@@ -112,7 +112,7 @@ function generateItemListStructuredData(listingData, city) {
 export async function generateMetadata({ params }) {
   const { city } = params;
   const category = params.category.replace('-for-rent', '');
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoCategory = seoCategoryMap[category] || category;
 
@@ -179,7 +179,7 @@ export default async function HomeCategoryPage({ params }) {
   const { city } = params;
   const category = params.category.replace('-for-rent', '');
 
-  const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const displayCity = city === 'all-cities' ? 'all morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
 
   const seoTitle= `${seoCategory} rentals in ${displayCity} – Rents.ma`;
