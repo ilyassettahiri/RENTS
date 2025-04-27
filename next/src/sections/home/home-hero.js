@@ -108,9 +108,6 @@ export default function HomeHero({ tours, categoryy }) {
               mt: { xs: -6, md: -6 } ,
             }}
           >
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-              Find everything you need to rent across Morocco
-              </Typography>
 
               <Box
                 sx={{

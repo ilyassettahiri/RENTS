@@ -339,8 +339,8 @@ export default function HomeViewType({listingData, params, seoTitle , seoDescrip
 
             <HomeHero tours={categories} categoryy={category}/>
 
-            <Typography variant="h2" sx={{ display: 'none'}}> {seoTitle}</Typography>
-            <Typography variant="h3" sx={{ display: 'none'}}> {seoDescription}</Typography>
+            <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
+            <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 

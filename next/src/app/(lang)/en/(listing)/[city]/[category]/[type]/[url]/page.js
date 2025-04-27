@@ -9,6 +9,58 @@ import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
 
+const seoCategoryMap = {
+  villas:          'Villa',
+  cars:            'Car',
+  apartments:      'Apartment',
+  motorcycles:     'Motorcycle',
+  surf:            'Surf',
+  transportation:  'Transportation',
+  bicycles:        'Bicycle',
+  boats:           'Boat',
+  'airport-taxis': 'Airport taxi',
+  riads:           'Riad',
+  scooters:        'Scooter',
+  diving:          'Diving',
+  trucks:          'Truck',
+  caravans:        'Caravan',
+  clothes:         'Clothing',
+  engins:          'Engin',
+  drones:          'Drone',
+  offices:         'Office',
+  'electrical-tools': 'Electrical tool',
+  football:        'Football',
+  tennis:          'Tennis',
+  furniture:       'Furniture',
+  gaming:          'Gaming',
+  golf:            'Golf',
+  'home-appliances': 'Home appliance',
+  jewelry:         'Jewelry',
+  ladders:         'Ladder',
+  lighting:        'Lighting',
+  books:           'Book',
+  shops:           'Shop',
+  houses:          'House',
+  'mechanical-tools': 'Mechanical tool',
+  boxing:          'Boxing',
+  cameras:         'Camera',
+  tents:           'Tent',
+  lands:           'Land',
+  audio:           'Audio',
+  tablets:         'Tablet',
+  laptops:         'Laptop',
+  'sound-systems': 'Sound system',
+  routers:         'Router',
+  chargers:        'Charger',
+  gym:             'Gym',
+  musical:         'Musical instrument',
+  'power-tools':   'Power tool',
+  'pressure-washers': 'Pressure washer',
+  printers:        'Printer',
+  hunting:         'Hunting',
+  billiard:        'Billiard',
+};
+
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
@@ -17,6 +69,7 @@ function stripHtmlTags(html) {
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const seoCategory = seoCategoryMap[category] || category;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -48,28 +101,28 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} |${category} rental`,
+    title: `${listingTitle} | ${seoCategory} rental`,
     description: `${listingDescription}`,
 
-    keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} in ${displayCity}, Trusted ${category} providers in ${displayCity}`,
+    keywords: `${seoCategory} rental in ${displayCity}, ${displayCity} ${seoCategory} for rent, Best ${category} in ${displayCity}, Trusted ${seoCategory} rental providers in ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-      title: `${listingTitle} | ${category} rental `,
+      title: `${listingTitle} | ${seoCategory} rental `,
       description: `${listingDescription}`,
       images: [
         {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Best ${category} for Rent in ${displayCity} - ${category} rental`,
+          alt: `Best ${seoCategory} rental in ${displayCity} - ${seoCategory} rental`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | ${category} rental`,
+      title: `${listingTitle} | ${seoCategory} rental`,
       description: `${listingDescription}`,
       image: listingPicture, // Replace with listing-specific or generic image
     },
@@ -93,6 +146,7 @@ export default async function ListingPage({ params }) {
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const seoCategory = seoCategoryMap[category] || category;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -137,13 +191,8 @@ export default async function ListingPage({ params }) {
       },
     }));
 
-    const seoDescription = `Looking for the perfect ${category} for rent in ${displayCity}?
-    Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,
-    the best platform to rent ${category} in ${displayCity}. Whether you're seeking quality,
-    affordability, or reliability, RENTS.ma offers a wide range of trusted listings for ${category} rentals.
-    Compare prices, explore unique deals, and find the ideal rental to match your needs.
-    Contact the seller directly via phone for immediate assistance or use the secure chat feature
-    to inquire about availability and reserve your rental with ease.`;
+    const seoDescription = `Looking for the perfect ${seoCategory} rental in ${displayCity}?
+    Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,`;
 
 
 

@@ -13,17 +13,71 @@ import Script from 'next/script';
 import PropTypes from 'prop-types';
 
 
+const seoCategoryMap = {
+  villas:          'Villa',
+  cars:            'Car',
+  apartments:      'Apartment',
+  motorcycles:     'Motorcycle',
+  surf:            'Surf',
+  transportation:  'Transportation',
+  bicycles:        'Bicycle',
+  boats:           'Boat',
+  'airport-taxis': 'Airport taxi',
+  riads:           'Riad',
+  scooters:        'Scooter',
+  diving:          'Diving',
+  trucks:          'Truck',
+  caravans:        'Caravan',
+  clothes:         'Clothing',
+  engins:          'Engin',
+  drones:          'Drone',
+  offices:         'Office',
+  'electrical-tools': 'Electrical tool',
+  football:        'Football',
+  tennis:          'Tennis',
+  furniture:       'Furniture',
+  gaming:          'Gaming',
+  golf:            'Golf',
+  'home-appliances': 'Home appliance',
+  jewelry:         'Jewelry',
+  ladders:         'Ladder',
+  lighting:        'Lighting',
+  books:           'Book',
+  shops:           'Shop',
+  houses:          'House',
+  'mechanical-tools': 'Mechanical tool',
+  boxing:          'Boxing',
+  cameras:         'Camera',
+  tents:           'Tent',
+  lands:           'Land',
+  audio:           'Audio',
+  tablets:         'Tablet',
+  laptops:         'Laptop',
+  'sound-systems': 'Sound system',
+  routers:         'Router',
+  chargers:        'Charger',
+  gym:             'Gym',
+  musical:         'Musical instrument',
+  'power-tools':   'Power tool',
+  'pressure-washers': 'Pressure washer',
+  printers:        'Printer',
+  hunting:         'Hunting',
+  billiard:        'Billiard',
+};
+
 export async function generateMetadata({ params }) {
   const { city, type } = params;
   const category = params.category.replace('-for-rent', '');
 
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
+  const seoCategory = seoCategoryMap[category] || category;
+
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
-    title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-    description: `Explore top listings for ${category} rentals in ${displayCity} on RENTS.ma. Find quality options and trusted providers to meet your needs in ${displayCity}.`,
+    title: `${seoCategory} rentals in ${displayCity} State from $10/day | Rents.ma`,
+    description: `Explore top listings for ${seoCategory} rentals in ${displayCity} on RENTS.ma. Find quality options and trusted providers to meet your needs in ${displayCity}.`,
     keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} rentals in ${displayCity}, Trusted ${category} rentals ${displayCity}`,
     openGraph: {
       type: 'website',

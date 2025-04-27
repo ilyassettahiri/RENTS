@@ -12,6 +12,59 @@ import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 
+const seoCategoryMap = {
+  villas:          'Villa',
+  cars:            'Car',
+  apartments:      'Apartment',
+  motorcycles:     'Motorcycle',
+  surf:            'Surf',
+  transportation:  'Transportation',
+  bicycles:        'Bicycle',
+  boats:           'Boat',
+  'airport-taxis': 'Airport taxi',
+  riads:           'Riad',
+  scooters:        'Scooter',
+  diving:          'Diving',
+  trucks:          'Truck',
+  caravans:        'Caravan',
+  clothes:         'Clothing',
+  engins:          'Engin',
+  drones:          'Drone',
+  offices:         'Office',
+  'electrical-tools': 'Electrical tool',
+  football:        'Football',
+  tennis:          'Tennis',
+  furniture:       'Furniture',
+  gaming:          'Gaming',
+  golf:            'Golf',
+  'home-appliances': 'Home appliance',
+  jewelry:         'Jewelry',
+  ladders:         'Ladder',
+  lighting:        'Lighting',
+  books:           'Book',
+  shops:           'Shop',
+  houses:          'House',
+  'mechanical-tools': 'Mechanical tool',
+  boxing:          'Boxing',
+  cameras:         'Camera',
+  tents:           'Tent',
+  lands:           'Land',
+  audio:           'Audio',
+  tablets:         'Tablet',
+  laptops:         'Laptop',
+  'sound-systems': 'Sound system',
+  routers:         'Router',
+  chargers:        'Charger',
+  gym:             'Gym',
+  musical:         'Musical instrument',
+  'power-tools':   'Power tool',
+  'pressure-washers': 'Pressure washer',
+  printers:        'Printer',
+  hunting:         'Hunting',
+  billiard:        'Billiard',
+};
+
+
 function generateItemListStructuredData(listingData, city) {
   // Assuming you have a base URL for images (update if needed)
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
@@ -61,31 +114,34 @@ export async function generateMetadata({ params }) {
   const category = params.category.replace('-for-rent', '');
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
+  const seoCategory = seoCategoryMap[category] || category;
+
+
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
-    title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-    description: `Discover top ${category} rental options in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
-    keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} rentals ${displayCity}, Trusted ${category} rentals in ${displayCity}`,
+    title: `${seoCategory} rentals in ${displayCity} from $10/day | Rents.ma`,
+    description: `Discover top ${seoCategory} rentals options in ${displayCity}. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
+    keywords: `${seoCategory} rentals ${displayCity}, ${displayCity} ${category} for rent, Best ${seoCategory} rentals ${displayCity}, Trusted ${seoCategory} rentals in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/en/${city}/${category}-for-rent`,
-      title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-      description: `Explore trusted ${category} rental options in ${displayCity} on RENTS.ma. Find the best listings from trusted providers.`,
+      url: `https://rents.ma/en/${city}/${category}-rentals`,
+      title: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
+      description: `Explore trusted ${seoCategory} rentals options in ${displayCity} on RENTS.ma. Find the best listings from trusted providers.`,
       images: [
         {
           url: categoryImage, // Replace with a category-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
+          alt: `${seoCategory} rentals ${displayCity}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-      description: `Discover top ${category} rental options in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
+      title: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
+      description: `Discover top ${seoCategory} rentals options in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
@@ -124,14 +180,11 @@ export default async function HomeCategoryPage({ params }) {
   const category = params.category.replace('-for-rent', '');
 
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
+  const seoCategory = seoCategoryMap[category] || category;
 
-  const seoTitle= `Find ${category} for Rent in ${displayCity} - Explore a wide selection of premium ${category} rental options on RENTS.m`;
+  const seoTitle= `${seoCategory} rentals in ${displayCity} – RENTS.ma`;
 
-  const seoDescription = `Looking to find the best ${category} for rent in ${displayCity}?
-  Explore a wide selection of premium ${category} rental options on RENTS.ma, the leading platform for rentals in Morocco.
-  Whether you need short-term or long-term rentals, RENTS.ma connects you with trusted providers offering quality listings
-  in ${displayCity}. Compare prices, check availability, and discover exclusive offers from verified owners and agencies.
-  Contact providers directly via phone or use the secure chat feature to book your rental with confidence.`;
+  const seoDescription = `Explore top ${seoCategory} rentals in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best ${seoCategory} rentals available.`;
 
 
   const breadcrumbSchema = {
@@ -195,9 +248,9 @@ export default async function HomeCategoryPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: `${category} Rentals in ${displayCity} | RENTS.ma`,
+              name: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
               url: `https://rents.ma/en/${city}/${category}-for-rent`,
-              description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
+              description: `Explore the best ${seoCategory} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
 
             }),
           }}

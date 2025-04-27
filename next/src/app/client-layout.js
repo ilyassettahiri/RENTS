@@ -43,6 +43,7 @@ export default function ClientLayout({ children, lang, initialAuthState  }) {
 
 
 
+
                         {children}
 
                     </ThemeProvider>

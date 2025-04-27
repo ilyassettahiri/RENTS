@@ -148,7 +148,7 @@ export default function ListingView({ params, listingData, seoDescription }) {
                   onFavoriteToggle={handleFavoriteToggle}
                 />
 
-                <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
+                {/* <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography> */}
 
 
 
