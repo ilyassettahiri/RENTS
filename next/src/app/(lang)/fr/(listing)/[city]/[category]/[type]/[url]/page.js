@@ -79,7 +79,7 @@ export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
 
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -161,7 +161,7 @@ export default async function ListingPage({ params }) {
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   const authToken = cookies().get('authToken')?.value;
 

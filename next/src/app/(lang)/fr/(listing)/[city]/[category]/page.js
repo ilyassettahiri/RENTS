@@ -120,10 +120,20 @@ const seoCategoryMap = {
 };
 
 
+const slugify = (str) =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')       // spaces → dashes
+    .replace(/[^\w-]/g, '');    // keep only letters/numbers/dashes
+
 // Build inverse map: "singular-rentals" -> plural key
 const rentalsToPlural = Object.fromEntries(
   Object.entries(seoCategoryMap).map(
-    ([plural, singular]) => [`${singular.toLowerCase()}-rentals`, plural]
+    ([plural, singular]) => [
+      `${slugify(singular)}-rentals`, // slugified singular + suffix
+      plural
+    ]
   )
 );
 
@@ -192,7 +202,7 @@ export async function generateMetadata({ params }) {
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Location de ${translatedCategory} à ${displayCity} | Rents.ma`,
@@ -240,7 +250,7 @@ export default async function HomeCategoryPage  ({ params })  {
   const category = normalizeCategory(raw);
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
 
   const seoTitle = `Location de ${translatedCategory} à ${displayCity} – Rents.ma`;

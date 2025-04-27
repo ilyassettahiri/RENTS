@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
 
   return {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicesPageType  ({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Engagez des services professionnels de ${type} à ${displayCity} - Experts de confiance sur Rents.ma`;
 

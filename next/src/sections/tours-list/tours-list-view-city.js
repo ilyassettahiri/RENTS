@@ -233,8 +233,8 @@ export default function ToursListViewCity({listingData, params, seoTitle , seoDe
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
 
-    // Use "all-cities" as the default if searchLocation is empty
-    const location = searchLocation || "all-cities";
+    // Use "all-morocco" as the default if searchLocation is empty
+    const location = searchLocation || "all-morocco";
 
     // Construct the base URL path
     let newPath = `${paths.tour.tours}/${location}`;

@@ -486,7 +486,7 @@ class SearchServiceController extends JsonApiController
 
             $query = Service::query();
 
-            if ($city === 'all-cities') {
+            if ($city === 'all-morocco') {
 
 
 
@@ -656,7 +656,7 @@ class SearchServiceController extends JsonApiController
 
             $query = Service::query();
 
-            if ($city === 'all-cities') {
+            if ($city === 'all-morocco') {
 
 
 

@@ -64,13 +64,23 @@ const seoCategoryMap = {
   billiard:        'Billiard',
 };
 
+const slugify = (str) =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')       // spaces → dashes
+    .replace(/[^\w-]/g, '');    // keep only letters/numbers/dashes
 
 // Build inverse map: "singular-rentals" -> plural key
 const rentalsToPlural = Object.fromEntries(
   Object.entries(seoCategoryMap).map(
-    ([plural, singular]) => [`${singular.toLowerCase()}-rentals`, plural]
+    ([plural, singular]) => [
+      `${slugify(singular)}-rentals`, // slugified singular + suffix
+      plural
+    ]
   )
 );
+
 
 function normalizeCategory(slug) {
   if (slug.endsWith('-for-rent')) {
@@ -132,7 +142,7 @@ export async function generateMetadata({ params }) {
   const raw = params.category;
   const category = normalizeCategory(raw);
 
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
   const seoCategory = seoCategoryMap[category] || category;
 
@@ -200,7 +210,7 @@ export default async function HomeCategoryPage({ params }) {
   const raw = params.category;
   const category = normalizeCategory(raw);
 
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
 
   const seoTitle= `${seoCategory} rentals in ${displayCity} – Rents.ma`;

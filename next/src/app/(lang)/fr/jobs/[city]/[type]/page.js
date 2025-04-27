@@ -13,7 +13,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
 
 export default async function JobsPageType  ({ params })  {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Trouvez les meilleures offres d'emploi de ${type} à ${displayCity} - Avancez dans votre carrière avec Rents.ma`;
 

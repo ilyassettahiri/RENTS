@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
   return {
     title: `Best ${type} Activities in ${displayCity} - Explore Top Experiences on Rents.ma`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ActivitiesPageType ({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
   const seoTitle = `Best ${type} Activities in ${displayCity} - Explore Top Experiences on Rents.ma`;
   const seoDescription = `Looking for the best ${type} activities in ${displayCity}? Discover top-rated experiences on Rents.ma. From local favorites to premium adventures, explore the best options and book your next journey with trusted listings.`;

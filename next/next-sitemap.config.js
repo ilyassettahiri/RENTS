@@ -135,7 +135,7 @@ const config = {
 
         { value: 'dakhla', label: 'Dakhla' },
 
-        { value: 'all-cities', label: 'all-cities' },
+        { value: 'all-morocco', label: 'all-morocco' },
 
       ];
 

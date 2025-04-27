@@ -62,7 +62,7 @@ const cities = [
   { value: 'guercif', label: 'جرسيف' },
   { value: 'dakhla', label: 'الداخلة' },
   { value: 'hoceima', label: 'الحسيمة' },
-  { value: 'all-cities', label: 'جميع أنحاء المغرب' },
+  { value: 'all-morocco', label: 'جميع أنحاء المغرب' },
 ];
 
 const seoCategoryMap = {
@@ -175,10 +175,20 @@ const categoryTranslationsAr = {
 };
 
 
+const slugify = (str) =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')       // spaces → dashes
+    .replace(/[^\w-]/g, '');    // keep only letters/numbers/dashes
+
 // Build inverse map: "singular-rentals" -> plural key
 const rentalsToPlural = Object.fromEntries(
   Object.entries(seoCategoryMap).map(
-    ([plural, singular]) => [`${singular.toLowerCase()}-rentals`, plural]
+    ([plural, singular]) => [
+      `${slugify(singular)}-rentals`, // slugified singular + suffix
+      plural
+    ]
   )
 );
 

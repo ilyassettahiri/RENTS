@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ActivitiesPageType  ({ params })  {
   const { city, type } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`;
   const seoDescription = `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles.`;

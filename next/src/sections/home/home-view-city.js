@@ -304,8 +304,8 @@ export default function HomeViewCity({listingData, params, seoTitle , seoDescrip
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
 
-    // Use "all-cities" as the default if searchLocation is empty
-    const location = searchLocation || "all-cities";
+    // Use "all-morocco" as the default if searchLocation is empty
+    const location = searchLocation || "all-morocco";
 
     // Construct the base URL path
     let newPath = `${paths.home}/${location}`;

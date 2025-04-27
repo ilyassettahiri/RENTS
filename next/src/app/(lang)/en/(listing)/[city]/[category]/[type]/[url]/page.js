@@ -68,7 +68,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
 
 
@@ -145,7 +145,7 @@ export default async function ListingPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
   const { city, category, type, url } = params;
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
 
   const authToken = cookies().get('authToken')?.value;

@@ -744,7 +744,7 @@ class SearchController extends JsonApiController
 
                     $query = Listing::query();
 
-                    if ($city === 'all-cities') {
+                    if ($city === 'all-morocco') {
 
 
 
@@ -1029,7 +1029,7 @@ class SearchController extends JsonApiController
 
 
                 // Apply location search if present
-                if ($city !== 'all-cities') {
+                if ($city !== 'all-morocco') {
 
                     $query->where('city', 'like', '%' . $city . '%');
                 }
@@ -1360,7 +1360,7 @@ class SearchController extends JsonApiController
 
 
             // Apply location search if present
-            if ($city !== 'all-cities') {
+            if ($city !== 'all-morocco') {
 
                 $query->where('city', 'like', '%' . $city . '%');
             }

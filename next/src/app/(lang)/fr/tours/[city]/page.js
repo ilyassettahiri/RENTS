@@ -57,7 +57,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
@@ -97,7 +97,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ToursPageCity  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
+  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`;
 

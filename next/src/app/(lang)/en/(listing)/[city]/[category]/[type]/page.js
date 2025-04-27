@@ -69,7 +69,7 @@ export async function generateMetadata({ params }) {
   const { city, type } = params;
   const category = params.category.replace('-for-rent', '');
 
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
   const seoCategory = seoCategoryMap[category] || category;
 
@@ -132,7 +132,7 @@ export default async function HomeTypePage({ params }) {
 
 
   const { city, category, type } = params;
-  const displayCity = city === 'all-cities' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
   const seoTitle= `Find ${category} for Rent in ${displayCity} - Explore a wide selection of premium ${category} rental options on RENTS.m`;
 
