@@ -8,28 +8,28 @@ export async function generateMetadata() {
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
-    title: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
-    description: 'Explorez les meilleurs magasins et entreprises sur RENTS.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
-    keywords: 'Magasins au Maroc, Magasins RENTS.ma, Entreprises de location, Fournisseurs de confiance, Services de location au Maroc',
+    title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
+    description: 'Explorez les meilleurs magasins et entreprises sur Rents.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
+    keywords: 'Magasins au Maroc, Magasins Rents.ma, Entreprises de location, Fournisseurs de confiance, Services de location au Maroc',
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: 'https://rents.ma/fr/stores',
-      title: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
-      description: 'Découvrez des entreprises fiables sur RENTS.ma. Explorez des magasins proposant des locations de voitures, propriétés, équipements et plus encore.',
+      title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
+      description: 'Découvrez des entreprises fiables sur Rents.ma. Explorez des magasins proposant des locations de voitures, propriétés, équipements et plus encore.',
       images: [
         {
           url: categoryImage, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
+          alt: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Magasins - RENTS.ma | Découvrez des Entreprises de Confiance au Maroc',
-      description: 'Explorez les meilleurs magasins et entreprises sur RENTS.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
+      title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
+      description: 'Explorez les meilleurs magasins et entreprises sur Rents.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
       image: categoryImage, // Remplacez par une image spécifique ou générique
     },
     alternates: {
@@ -54,9 +54,9 @@ export default function BusinessListPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'Magasins - RENTS.ma',
+            name: 'Magasins - Rents.ma',
             url: 'https://rents.ma/fr/stores',
-            description: 'Explorez des entreprises fiables proposant des services de location sur RENTS.ma. Découvrez des voitures, propriétés, équipements et plus encore.',
+            description: 'Explorez des entreprises fiables proposant des services de location sur Rents.ma. Découvrez des voitures, propriétés, équipements et plus encore.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: [

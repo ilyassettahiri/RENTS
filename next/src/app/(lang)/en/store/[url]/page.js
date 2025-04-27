@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} Store - RENTS.ma | Discover Trusted Businesses`; // Default title
-  let listingDescription = `Explore the ${url} store on RENTS.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
+  let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`; // Default title
+  let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
 
   try {
     // Fetch the listing data
@@ -49,28 +49,28 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
+    title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
     keywords: `${url} store, Trusted businesses, Rental services, ${url} rentals`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/store/${url}`,
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       images: [
         {
           url: listingPicture, // Replace with a store-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${url} Store - RENTS.ma`,
+          alt: `${url} Store - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       image: listingPicture, // Replace with a store-specific or generic image
     },
@@ -100,9 +100,9 @@ const EcommerceLandingPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `${url} Store - RENTS.ma`,
+            name: `${url} Store - Rents.ma`,
             url: `https://rents.ma/store/${url}`,
-            description: `Discover trusted rentals and services at ${url} on RENTS.ma.`,
+            description: `Discover trusted rentals and services at ${url} on Rents.ma.`,
           }),
         }}
       />

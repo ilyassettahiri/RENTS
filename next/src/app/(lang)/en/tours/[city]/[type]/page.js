@@ -18,28 +18,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   return {
-    title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on RENTS.ma`,
-    description: `Discover the best ${type} tours in ${displayCity} on RENTS.ma. Explore top-rated travel experiences and book your next journey with trusted listings today!`,
-    keywords: `Best ${type} tours in ${displayCity}, Top ${type} tours in ${displayCity}, ${type} travel experiences ${displayCity}, Trusted ${type} tours on RENTS.ma`,
+    title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`,
+    description: `Discover the best ${type} tours in ${displayCity} on Rents.ma. Explore top-rated travel experiences and book your next journey with trusted listings today!`,
+    keywords: `Best ${type} tours in ${displayCity}, Top ${type} tours in ${displayCity}, ${type} travel experiences ${displayCity}, Trusted ${type} tours on Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/tours/${city}/${type}`,
-      title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on RENTS.ma`,
-      description: `Explore the finest ${type} travel experiences in ${displayCity}. Discover top-rated tours and book your next journey with trusted listings on RENTS.ma.`,
+      title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`,
+      description: `Explore the finest ${type} travel experiences in ${displayCity}. Discover top-rated tours and book your next journey with trusted listings on Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on RENTS.ma`,
+          alt: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on RENTS.ma`,
-      description: `Explore the finest ${type} travel experiences in ${displayCity}. Discover top-rated tours and book your next journey with trusted listings on RENTS.ma.`,
+      title: `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`,
+      description: `Explore the finest ${type} travel experiences in ${displayCity}. Discover top-rated tours and book your next journey with trusted listings on Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -57,8 +57,8 @@ export default async function ToursPageType ({ params }) {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-  const seoTitle = `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on RENTS.ma`;
-  const seoDescription = `Looking for the best ${type} tours in ${displayCity}? Discover top-rated travel experiences on RENTS.ma. From local favorites to premium excursions, explore the best travel options and book your next journey with trusted listings.`;
+  const seoTitle = `Best ${type} Tours in ${displayCity} - Explore Top Travel Experiences on Rents.ma`;
+  const seoDescription = `Looking for the best ${type} tours in ${displayCity}? Discover top-rated travel experiences on Rents.ma. From local favorites to premium excursions, explore the best travel options and book your next journey with trusted listings.`;
 
 
 
@@ -128,9 +128,9 @@ export default async function ToursPageType ({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Best ${type} Tours in ${displayCity} | RENTS.ma`,
+                name: `Best ${type} Tours in ${displayCity} | Rents.ma`,
                 url: `https://rents.ma/en/tours/${city}/${type}`,
-                description: `Explore the best ${type} tours in ${displayCity} on RENTS.ma. Find top-rated travel experiences and book your next journey with trusted listings.`,
+                description: `Explore the best ${type} tours in ${displayCity} on Rents.ma. Find top-rated travel experiences and book your next journey with trusted listings.`,
               }),
             }}
           />

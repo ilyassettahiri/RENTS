@@ -60,28 +60,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-    description: `Découvrez les meilleurs tours à ${displayCity} sur RENTS.ma. Explorez une sélection de circuits de confiance offrant des expériences de voyage exceptionnelles dans tout le Maroc.`,
+    title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+    description: `Découvrez les meilleurs tours à ${displayCity} sur Rents.ma. Explorez une sélection de circuits de confiance offrant des expériences de voyage exceptionnelles dans tout le Maroc.`,
     keywords: `Tours à ${displayCity}, Excursions à ${displayCity}, Meilleurs tours au Maroc, Expériences de voyage à ${displayCity}, Tours de confiance à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/tours/${city}`,
-      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur RENTS.ma.`,
+      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
+          alt: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur RENTS.ma.`,
+      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -99,9 +99,9 @@ export default async function ToursPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`;
+  const seoTitle = `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`;
 
-  const seoDescription = `Découvrez les meilleurs tours à ${displayCity} sur RENTS.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles dans tout le Maroc.`;
+  const seoDescription = `Découvrez les meilleurs tours à ${displayCity} sur Rents.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles dans tout le Maroc.`;
 
 
 
@@ -166,9 +166,9 @@ export default async function ToursPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Meilleurs Tours à ${displayCity} | RENTS.ma`,
+                  name: `Meilleurs Tours à ${displayCity} | Rents.ma`,
                   url: `https://rents.ma/fr/tours/${city}`,
-                  description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez des circuits de confiance sur RENTS.ma.`,
+                  description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez des circuits de confiance sur Rents.ma.`,
                   mainEntity: {
                     "@type": "ItemList",
                     itemListElement: [

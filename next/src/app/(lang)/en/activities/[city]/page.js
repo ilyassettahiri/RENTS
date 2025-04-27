@@ -61,31 +61,31 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   return {
-    title: `Best Activities in ${displayCity} - Trusted Experiences on RENTS.ma`,
+    title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
     description:
-      `Discover the best activities in ${displayCity} on RENTS.ma. From cultural tours to adventure excursions, explore top experiences and book your next adventure with trusted listings.`,
+      `Discover the best activities in ${displayCity} on Rents.ma. From cultural tours to adventure excursions, explore top experiences and book your next adventure with trusted listings.`,
     keywords: `Best activities in ${displayCity}, Cultural tours in ${displayCity}, Adventure activities in ${displayCity}, Trusted experiences in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/activities/${city}`,
-      title: `Best Activities in ${displayCity} - Trusted Experiences on RENTS.ma`,
+      title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
       description:
-        `Explore the finest experiences in ${displayCity}. Discover top-rated activities and book your next adventure with trusted listings on RENTS.ma.`,
+        `Explore the finest experiences in ${displayCity}. Discover top-rated activities and book your next adventure with trusted listings on Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Best Activities in ${displayCity} - Trusted Experiences on RENTS.ma`,
+          alt: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Best Activities in ${displayCity} - Trusted Experiences on RENTS.ma`,
+      title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
       description:
-        `Discover top-rated activities in ${displayCity}. Find cultural tours, adventure excursions, and more with trusted listings on RENTS.ma.`,
+        `Discover top-rated activities in ${displayCity}. Find cultural tours, adventure excursions, and more with trusted listings on Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -103,8 +103,8 @@ export default async function ActivitiesPageCity ({ params }) {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-  const seoTitle = `Best Activities in ${displayCity} - Trusted Experiences on RENTS.ma`;
-  const seoDescription = `Looking for the best activities in ${displayCity}? Explore a variety of top-rated experiences on RENTS.ma—from cultural tours to adventure excursions—and book your next adventure with trusted listings.`;
+  const seoTitle = `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`;
+  const seoDescription = `Looking for the best activities in ${displayCity}? Explore a variety of top-rated experiences on Rents.ma—from cultural tours to adventure excursions—and book your next adventure with trusted listings.`;
 
 
 
@@ -168,9 +168,9 @@ export default async function ActivitiesPageCity ({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Best Activities in ${displayCity} | RENTS.ma`,
+                name: `Best Activities in ${displayCity} | Rents.ma`,
                 url: `https://rents.ma/en/activities/${city}`,
-                description: `Discover the best activities in ${displayCity}. Explore top-rated experiences and book your next adventure with trusted listings on RENTS.ma.`,
+                description: `Discover the best activities in ${displayCity}. Explore top-rated experiences and book your next adventure with trusted listings on Rents.ma.`,
                 mainEntity: {
                   "@type": "ItemList",
                   itemListElement: [

@@ -82,7 +82,7 @@ export default async function HomePage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: "الرئيسية - RENTS.ma",
+              name: "الرئيسية - Rents.ma",
               url: "https://rents.ma/ar",
               description:
                 "اكتشف السوق الرائد للإيجارات في المغرب. ابحث عن سيارات، دراجات، عقارات، ومعدات للإيجار في مدن مثل مراكش والدار البيضاء.",

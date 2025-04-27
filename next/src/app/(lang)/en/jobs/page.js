@@ -33,15 +33,15 @@ const generateCityJobsListItems = (cities) =>
 
 export async function generateMetadata() {
   return {
-    title: 'Jobs in Morocco - Find Employment Opportunities on RENTS.ma',
+    title: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
     description:
-      'Explore a wide range of job opportunities across Morocco on RENTS.ma. Discover positions in various industries and connect with top employers nationwide. Start your job search today!',
-    keywords: 'Jobs in Morocco, Employment in Morocco, Job opportunities, Morocco industries, Careers on RENTS.ma',
+      'Explore a wide range of job opportunities across Morocco on Rents.ma. Discover positions in various industries and connect with top employers nationwide. Start your job search today!',
+    keywords: 'Jobs in Morocco, Employment in Morocco, Job opportunities, Morocco industries, Careers on Rents.ma',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/jobs',
-      title: 'Jobs in Morocco - Find Employment Opportunities on RENTS.ma',
+      title: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
       description:
         'Discover the latest job opportunities across Morocco. Find positions in various industries and connect with top employers.',
       images: [
@@ -49,15 +49,15 @@ export async function generateMetadata() {
           url: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
           width: 1200,
           height: 630,
-          alt: 'Jobs in Morocco - Find Employment Opportunities on RENTS.ma',
+          alt: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Jobs in Morocco - Find Employment Opportunities on RENTS.ma',
+      title: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
       description:
-        'Explore job opportunities across Morocco. Connect with top employers and start your career journey with RENTS.ma.',
+        'Explore job opportunities across Morocco. Connect with top employers and start your career journey with Rents.ma.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
     },
     alternates: {
@@ -129,7 +129,7 @@ export default async function JobsPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'Jobs in Morocco - RENTS.ma',
+                  name: 'Jobs in Morocco - Rents.ma',
                   url: 'https://rents.ma/en/jobs',
                   description:
                     'Explore a wide range of job opportunities in Morocco. Discover positions in various industries and connect with top employers.',

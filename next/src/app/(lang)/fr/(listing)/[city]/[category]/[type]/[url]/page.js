@@ -86,7 +86,7 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${translatedCategory} for Rent in ${displayCity} - ${translatedCategory} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -128,7 +128,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with listing-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Location de ${translatedCategory} à ${displayCity} – RENTS.ma`,
+          alt: `Location de ${translatedCategory} à ${displayCity} – Rents.ma`,
         },
       ],
     },
@@ -209,9 +209,9 @@ export default async function ListingPage({ params }) {
 
 
     const seoDescription = `Vous recherchez le ${translatedCategory} parfait en location à ${displayCity} ?
-    Découvrez des options premium comme « ${listingTitle} » disponibles exclusivement sur RENTS.ma,
+    Découvrez des options premium comme « ${listingTitle} » disponibles exclusivement sur Rents.ma,
     la meilleure plateforme pour la location de ${translatedCategory} à ${displayCity}. Que vous recherchiez la qualité,
-    l'accessibilité ou la fiabilité, RENTS.ma propose une large gamme d'annonces de confiance pour la location de ${translatedCategory}.
+    l'accessibilité ou la fiabilité, Rents.ma propose une large gamme d'annonces de confiance pour la location de ${translatedCategory}.
     Comparez les prix, explorez des offres uniques et trouvez la location idéale pour répondre à vos besoins.
     Contactez directement le vendeur par téléphone pour une assistance immédiate ou utilisez la fonction de chat sécurisé
     pour vous renseigner sur la disponibilité et réserver votre location en toute simplicité.`;

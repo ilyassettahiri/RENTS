@@ -35,15 +35,15 @@ const generateCityJobsListItems = (cities) =>
 
 
 export const metadata = {
-  title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+  title: 'Services in Morocco - Trusted Providers on Rents.ma',
   description:
-    'Discover a wide range of professional services across Morocco on RENTS.ma. From home maintenance to personal care, connect with reliable providers to meet your needs nationwide.',
-  keywords: 'Professional services in Morocco, Home maintenance services, Personal care services, Trusted service providers in Morocco, Services on RENTS.ma',
+    'Discover a wide range of professional services across Morocco on Rents.ma. From home maintenance to personal care, connect with reliable providers to meet your needs nationwide.',
+  keywords: 'Professional services in Morocco, Home maintenance services, Personal care services, Trusted service providers in Morocco, Services on Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/en/services',
-    title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+    title: 'Services in Morocco - Trusted Providers on Rents.ma',
     description:
       'Explore reliable professional services in Morocco. Connect with trusted providers for home maintenance, personal care, and more.',
     images: [
@@ -51,13 +51,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
         width: 1200,
         height: 630,
-        alt: 'Services in Morocco - Trusted Providers on RENTS.ma',
+        alt: 'Services in Morocco - Trusted Providers on Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services in Morocco - Trusted Providers on RENTS.ma',
+    title: 'Services in Morocco - Trusted Providers on Rents.ma',
     description:
       'Discover professional services across Morocco. Connect with reliable providers for home maintenance, personal care, and more.',
     image: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
@@ -128,7 +128,7 @@ export default async function ServicesPage() {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: 'Services in Morocco | RENTS.ma',
+                name: 'Services in Morocco | Rents.ma',
                 url: 'https://rents.ma/en/services',
                 description:
                   'Explore trusted professional services in Morocco. Connect with providers for home maintenance, personal care, and more.',

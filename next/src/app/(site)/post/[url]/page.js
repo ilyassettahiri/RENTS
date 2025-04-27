@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/article/${params.url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} - Blog Post | RENTS.ma`; // Default title
-  let listingDescription = `Read the blog post "${url}" on RENTS.ma. Explore insights, tips, and information related to rentals in Morocco.`;
+  let listingTitle = `${url} - Blog Post | Rents.ma`; // Default title
+  let listingDescription = `Read the blog post "${url}" on Rents.ma. Explore insights, tips, and information related to rentals in Morocco.`;
 
 
   try {
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
+    title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
 
     openGraph: {
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }) {
       locale: 'en_US',
       url: `https://rents.ma/post/${url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
 
       images: [
@@ -62,14 +62,14 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with a blog-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${listingTitle}  - Blog Post | RENTS.ma`,
+          alt: `${listingTitle}  - Blog Post | Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
 
       image: listingPicture, // Replace with a blog-specific or generic image

@@ -32,31 +32,31 @@ const generateCityJobsListItems = (cities) =>
 }));
 
 export const metadata = {
-  title: 'Activités au Maroc - Expériences Inoubliables sur RENTS.ma',
+  title: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
   description:
-    'Découvrez les meilleures activités au Maroc sur RENTS.ma. Explorez une sélection variée d’expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance.',
+    'Découvrez les meilleures activités au Maroc sur Rents.ma. Explorez une sélection variée d’expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance.',
   keywords: 'Activités au Maroc, Meilleures activités au Maroc, Expériences au Maroc, Aventures au Maroc, Prestataires de confiance',
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr/activities',
-    title: 'Activités au Maroc - Expériences Inoubliables sur RENTS.ma',
+    title: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
     description:
-      'Explorez les meilleures activités au Maroc. Découvrez des expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance sur RENTS.ma.',
+      'Explorez les meilleures activités au Maroc. Découvrez des expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance sur Rents.ma.',
     images: [
       {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Activités au Maroc - Expériences Inoubliables sur RENTS.ma',
+        alt: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Activités au Maroc - Expériences Inoubliables sur RENTS.ma',
+    title: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
     description:
-      'Découvrez les meilleures activités au Maroc sur RENTS.ma. Explorez une variété d’expériences uniques pour vivre des aventures inoubliables.',
+      'Découvrez les meilleures activités au Maroc sur Rents.ma. Explorez une variété d’expériences uniques pour vivre des aventures inoubliables.',
     image: '/favicon/android-chrome-512x512.png',
   },
   alternates: {
@@ -126,10 +126,10 @@ export default async function ActivitiesPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'Activités au Maroc | RENTS.ma',
+                  name: 'Activités au Maroc | Rents.ma',
                   url: 'https://rents.ma/fr/activities',
                   description:
-                    'Découvrez les meilleures activités au Maroc sur RENTS.ma. Explorez une sélection d’expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance.',
+                    'Découvrez les meilleures activités au Maroc sur Rents.ma. Explorez une sélection d’expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance.',
                   mainEntity: {
                     "@type": "ItemList",
                     itemListElement: generateCityJobsListItems(topCitiesInMorocco),

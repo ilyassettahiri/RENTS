@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/tours/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `Meilleurs Tours ${type} à ${displayCity} - Expérience de Voyage Exceptionnelle sur RENTS.ma`;
-  let listingDescription = `Découvrez les meilleurs tours ${type} à ${displayCity}. Connectez-vous avec des circuits de confiance sur RENTS.ma pour une expérience de voyage inoubliable.`;
+  let listingTitle = `Meilleurs Tours ${type} à ${displayCity} - Expérience de Voyage Exceptionnelle sur Rents.ma`;
+  let listingDescription = `Découvrez les meilleurs tours ${type} à ${displayCity}. Connectez-vous avec des circuits de confiance sur Rents.ma pour une expérience de voyage inoubliable.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture,
           width: 1200,
           height: 630,
-          alt: `Découvrez les circuits ${type} à ${displayCity} - RENTS.ma`,
+          alt: `Découvrez les circuits ${type} à ${displayCity} - Rents.ma`,
         },
       ],
     },
@@ -97,7 +97,7 @@ export default async function TourPage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Découvrez les meilleurs tours ${type} à ${displayCity} sur RENTS.ma. Profitez d'une expérience de voyage exceptionnelle avec des circuits de confiance.`;
+    const seoDescription = `Découvrez les meilleurs tours ${type} à ${displayCity} sur Rents.ma. Profitez d'une expérience de voyage exceptionnelle avec des circuits de confiance.`;
 
 
 
@@ -151,7 +151,7 @@ export default async function TourPage({ params }) {
               "@context": "https://schema.org",
               "@type": "Tour",
               name: `${type} à ${displayCity}`,
-              description: `Découvrez les meilleurs tours ${type} à ${displayCity} sur RENTS.ma.`,
+              description: `Découvrez les meilleurs tours ${type} à ${displayCity} sur Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

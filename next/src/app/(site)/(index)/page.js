@@ -12,7 +12,7 @@ import HomeView from 'src/sections/home/home-view';
 
 export const metadata = {
   title: 'RENTS.ma – Rent Anything in Morocco: Cars, Bikes & More',
-  description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
+  description: 'Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
 
 
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Marrakech rentals, Casablanca rentals',
@@ -34,7 +34,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'RENTS.ma - Morocco’s Best Marketplace for Rentals',
-    description: 'Discover RENTS.ma, your one-stop destination for trusted rental services in Morocco.',
+    description: 'Discover Rents.ma, your one-stop destination for trusted rental services in Morocco.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },
 
@@ -86,7 +86,7 @@ export default async function HomePage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: "Home - RENTS.ma",
+              name: "Home - Rents.ma",
               url: "https://rents.ma/",
               description:
                 "Discover Morocco’s leading marketplace for rentals. Find cars, bikes, properties, and equipment for rent in cities like Marrakech and Casablanca.",

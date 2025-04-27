@@ -121,27 +121,27 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على RENTS.ma`,
-    description: `اكتشف أفضل الجولات في ${cityLabel} على RENTS.ma. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`,
+    title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على Rents.ma`,
+    description: `اكتشف أفضل الجولات في ${cityLabel} على Rents.ma. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`,
     keywords: `جولات في ${cityLabel}, أفضل الجولات في ${cityLabel}, جولات موثوقة في ${cityLabel}, تجربة سياحية في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/tours/${city}`,
-      title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على RENTS.ma`,
+      title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على Rents.ma`,
       description: `اكتشف أفضل الجولات في ${cityLabel}. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على RENTS.ma`,
+          alt: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على RENTS.ma`,
+      title: `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على Rents.ma`,
       description: `اكتشف أفضل الجولات في ${cityLabel}. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`,
       image: '/favicon/android-chrome-512x512.png',
     },
@@ -160,8 +160,8 @@ export default async function ToursPageCity  ({ params })  {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على RENTS.ma`;
-  const seoDescription = `اكتشف أفضل الجولات في ${cityLabel} على RENTS.ma. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`;
+  const seoTitle = `أفضل الجولات في ${cityLabel} - تجربة سياحية مميزة على Rents.ma`;
+  const seoDescription = `اكتشف أفضل الجولات في ${cityLabel} على Rents.ma. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.`;
 
 
 
@@ -225,7 +225,7 @@ export default async function ToursPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `أفضل الجولات في ${cityLabel} | RENTS.ma`,
+                  name: `أفضل الجولات في ${cityLabel} | Rents.ma`,
                   url: `https://rents.ma/ar/tours/${city}`,
                   description: `اكتشف أفضل الجولات في ${cityLabel} واستمتع بتجربة سياحية مميزة مع جولات موثوقة.`,
                 }),

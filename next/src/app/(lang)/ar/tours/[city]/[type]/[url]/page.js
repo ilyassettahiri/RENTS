@@ -88,8 +88,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/tours/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `أفضل الجولات ${type} في ${cityLabel} - اكتشف تجارب السفر على RENTS.ma`;
-  let listingDescription = `استكشف أفضل الجولات ${type} في ${cityLabel}. احجز رحلتك واستمتع بتجربة سفر فريدة عبر RENTS.ma.`;
+  let listingTitle = `أفضل الجولات ${type} في ${cityLabel} - اكتشف تجارب السفر على Rents.ma`;
+  let listingDescription = `استكشف أفضل الجولات ${type} في ${cityLabel}. احجز رحلتك واستمتع بتجربة سفر فريدة عبر Rents.ma.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -114,7 +114,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
-    keywords: `أفضل الجولات ${type} في ${cityLabel}, جولات ${type} الموثوقة في ${cityLabel}, تجربة سفر ${cityLabel}, ${type} على RENTS.ma`,
+    keywords: `أفضل الجولات ${type} في ${cityLabel}, جولات ${type} الموثوقة في ${cityLabel}, تجربة سفر ${cityLabel}, ${type} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
@@ -165,7 +165,7 @@ export default async function TourPage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `اكتشف جولات ${type} في ${cityLabel} عبر RENTS.ma. استمتع بتجربة سفر فريدة مع رحلات مميزة وخدمة ممتازة.`;
+    const seoDescription = `اكتشف جولات ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة سفر فريدة مع رحلات مميزة وخدمة ممتازة.`;
 
 
 

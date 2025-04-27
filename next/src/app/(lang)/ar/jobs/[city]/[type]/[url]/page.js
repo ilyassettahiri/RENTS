@@ -82,8 +82,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${cityLabel} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${cityLabel} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${cityLabel} - Apply on Rents.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${cityLabel} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -128,7 +128,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `${type} وظيفة في ${cityLabel} - قدم الآن على RENTS.ma`,
+          alt: `${type} وظيفة في ${cityLabel} - قدم الآن على Rents.ma`,
         },
       ],
     },
@@ -195,10 +195,10 @@ export default async function JobPage({ params }) {
     const seller = attributes.seller || {};
 
     const seoDescription = `هل تبحث عن أفضل فرص العمل في ${cityLabel}؟
-    تصفح أفضل وظائف ${type} مثل "${listingTitle}" حصريًا على RENTS.ma،
+    تصفح أفضل وظائف ${type} مثل "${listingTitle}" حصريًا على Rents.ma،
     المنصة الرائدة لنشر الوظائف الموثوقة في المغرب. اكتشف خيارات مهنية مثيرة،
     قارن الرواتب، وتقدم مباشرة إلى أصحاب العمل الموثوقين. سواء كنت تبحث عن وظيفة بدوام كامل،
-    جزئي، أو عمل حر، يربطك RENTS.ma بشركات موثوقة في ${cityLabel}.
+    جزئي، أو عمل حر، يربطك Rents.ma بشركات موثوقة في ${cityLabel}.
     تواصل مع صاحب العمل مباشرة أو استخدم ميزة الدردشة الآمنة لمزيد من التفاصيل والتقديم بسهولة.`;
 
     const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';

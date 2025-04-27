@@ -32,15 +32,15 @@ const generateCityJobsListItems = (cities) =>
 }));
 
 export const metadata = {
-  title: 'Tours au Maroc - Meilleures Excursions sur RENTS.ma',
+  title: 'Tours au Maroc - Meilleures Excursions sur Rents.ma',
   description:
-    'Découvrez les meilleures excursions et circuits au Maroc sur RENTS.ma. Explorez une sélection variée de tours de confiance offrant des expériences de voyage exceptionnelles.',
+    'Découvrez les meilleures excursions et circuits au Maroc sur Rents.ma. Explorez une sélection variée de tours de confiance offrant des expériences de voyage exceptionnelles.',
   keywords: 'Tours au Maroc, Meilleures excursions au Maroc, Circuits de confiance au Maroc, Excursions marocaines, Tours de voyage Maroc',
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr/tours',
-    title: 'Tours au Maroc - Meilleures Excursions sur RENTS.ma',
+    title: 'Tours au Maroc - Meilleures Excursions sur Rents.ma',
     description:
       'Explorez des circuits fiables au Maroc. Connectez-vous avec des tours de confiance pour découvrir les richesses culturelles et naturelles du pays.',
     images: [
@@ -48,15 +48,15 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Tours au Maroc - Meilleures Excursions sur RENTS.ma',
+        alt: 'Tours au Maroc - Meilleures Excursions sur Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tours au Maroc - Meilleures Excursions sur RENTS.ma',
+    title: 'Tours au Maroc - Meilleures Excursions sur Rents.ma',
     description:
-      'Découvrez les meilleures excursions au Maroc sur RENTS.ma. Explorez une variété de tours de confiance pour une expérience de voyage exceptionnelle.',
+      'Découvrez les meilleures excursions au Maroc sur Rents.ma. Explorez une variété de tours de confiance pour une expérience de voyage exceptionnelle.',
     image: '/favicon/android-chrome-512x512.png',
   },
   alternates: {
@@ -127,11 +127,11 @@ export default async function ToursPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'Tours au Maroc | RENTS.ma',
+                  name: 'Tours au Maroc | Rents.ma',
                   url: 'https://rents.ma/fr/tours',
                   description:
 
-                  'Découvrez les meilleurs tours au Maroc sur RENTS.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.',
+                  'Découvrez les meilleurs tours au Maroc sur Rents.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.',
 
                   mainEntity: {
                     "@type": "ItemList",

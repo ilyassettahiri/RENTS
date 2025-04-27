@@ -8,28 +8,28 @@ import FaqsView from 'src/sections/faqs/faqs-view';
 
 export async function generateMetadata() {
   return {
-    title: 'FAQs - RENTS.ma | Help Center for Rentals in Morocco',
-    description: 'Find answers to common questions about RENTS.ma. Get help with rentals, listings, and more in Morocco.',
-    keywords: 'FAQs, RENTS.ma help, Rental FAQs, Frequently Asked Questions, Morocco rental platform',
+    title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
+    description: 'Find answers to common questions about Rents.ma. Get help with rentals, listings, and more in Morocco.',
+    keywords: 'FAQs, Rents.ma help, Rental FAQs, Frequently Asked Questions, Morocco rental platform',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/faqs',
-      title: 'FAQs - RENTS.ma | Help Center for Rentals in Morocco',
-      description: 'Explore RENTS.ma FAQs to find answers to your questions about renting cars, properties, and equipment in Morocco.',
+      title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
+      description: 'Explore Rents.ma FAQs to find answers to your questions about renting cars, properties, and equipment in Morocco.',
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
           width: 1200,
           height: 630,
-          alt: 'FAQs - RENTS.ma | Help Center for Rentals in Morocco',
+          alt: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'FAQs - RENTS.ma | Help Center for Rentals in Morocco',
-      description: 'Get answers to common questions about RENTS.ma rentals, listings, and more.',
+      title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
+      description: 'Get answers to common questions about Rents.ma rentals, listings, and more.',
       image: '/favicon/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
     },
 

@@ -18,28 +18,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-    description: `Découvrez les meilleurs ${type} tours à ${displayCity} sur RENTS.ma. Profitez d'une expérience de voyage unique avec des circuits de confiance.`,
+    title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+    description: `Découvrez les meilleurs ${type} tours à ${displayCity} sur Rents.ma. Profitez d'une expérience de voyage unique avec des circuits de confiance.`,
     keywords: `Tours ${type} à ${displayCity}, Excursions ${type} à ${displayCity}, Meilleurs tours au Maroc, Circuits ${type} à ${displayCity}, Expériences de voyage ${type} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/tours/${city}/${type}`,
-      title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-      description: `Découvrez les meilleurs ${type} tours à ${displayCity}. Réservez et explorez des expériences de voyage exceptionnelles avec RENTS.ma.`,
+      title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+      description: `Découvrez les meilleurs ${type} tours à ${displayCity}. Réservez et explorez des expériences de voyage exceptionnelles avec Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
+          alt: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`,
-      description: `Découvrez les meilleurs ${type} tours à ${displayCity} sur RENTS.ma. Réservez et explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`,
+      title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+      description: `Découvrez les meilleurs ${type} tours à ${displayCity} sur Rents.ma. Réservez et explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -57,8 +57,8 @@ export default async function ToursPageType  ({ params })  {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur RENTS.ma`;
-  const seoDescription = `Découvrez les meilleurs ${type} tours à ${displayCity} sur RENTS.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`;
+  const seoTitle = `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`;
+  const seoDescription = `Découvrez les meilleurs ${type} tours à ${displayCity} sur Rents.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`;
 
 
 
@@ -127,9 +127,9 @@ export default async function ToursPageType  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Meilleurs ${type} Tours à ${displayCity} | RENTS.ma`,
+                  name: `Meilleurs ${type} Tours à ${displayCity} | Rents.ma`,
                   url: `https://rents.ma/fr/tours/${city}/${type}`,
-                  description: `Découvrez les meilleurs ${type} tours à ${displayCity}. Profitez d'une expérience de voyage exceptionnelle avec RENTS.ma.`,
+                  description: `Découvrez les meilleurs ${type} tours à ${displayCity}. Profitez d'une expérience de voyage exceptionnelle avec Rents.ma.`,
                 }),
               }}
             />

@@ -33,15 +33,15 @@ const generateCityJobsListItems = (cities) =>
 }));
 
 export const metadata = {
-  title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
+  title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
   description:
-    'اكتشف أفضل المطاعم في المغرب على RENTS.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقاً متنوعة ولذيذة.',
-  keywords: 'مطاعم في المغرب، أفضل المطاعم في المغرب، مطاعم موثوقة، تجربة طعام مميزة، مطاعم على RENTS.ma',
+    'اكتشف أفضل المطاعم في المغرب على Rents.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقاً متنوعة ولذيذة.',
+  keywords: 'مطاعم في المغرب، أفضل المطاعم في المغرب، مطاعم موثوقة، تجربة طعام مميزة، مطاعم على Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'ar_MA',
     url: 'https://rents.ma/ar/restaurants',
-    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
+    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
     description:
       'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
     images: [
@@ -49,13 +49,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
+        alt: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على RENTS.ma',
+    title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
     description:
       'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
     image: '/favicon/android-chrome-512x512.png',
@@ -128,7 +128,7 @@ export default async function RestaurantsPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'أفضل المطاعم في المغرب | RENTS.ma',
+                  name: 'أفضل المطاعم في المغرب | Rents.ma',
                   url: 'https://rents.ma/ar/restaurants',
                   description:
                     'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',

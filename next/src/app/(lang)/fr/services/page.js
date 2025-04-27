@@ -34,15 +34,15 @@ const generateCityJobsListItems = (cities) =>
 
 
 export const metadata = {
-  title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+  title: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
   description:
-    'Découvrez une large gamme de services professionnels au Maroc sur RENTS.ma. De l’entretien de la maison aux soins personnels, connectez-vous avec des prestataires fiables pour répondre à vos besoins.',
-  keywords: 'Services professionnels au Maroc, Services d’entretien de maison, Services de soins personnels, Prestataires de confiance au Maroc, Services sur RENTS.ma',
+    'Découvrez une large gamme de services professionnels au Maroc sur Rents.ma. De l’entretien de la maison aux soins personnels, connectez-vous avec des prestataires fiables pour répondre à vos besoins.',
+  keywords: 'Services professionnels au Maroc, Services d’entretien de maison, Services de soins personnels, Prestataires de confiance au Maroc, Services sur Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr/services',
-    title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+    title: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
     description:
       'Explorez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires de confiance pour l’entretien de la maison, les soins personnels, et plus encore.',
     images: [
@@ -50,13 +50,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
         width: 1200,
         height: 630,
-        alt: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+        alt: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services au Maroc - Prestataires de Confiance sur RENTS.ma',
+    title: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
     description:
       'Découvrez des services professionnels au Maroc. Connectez-vous avec des prestataires fiables pour l’entretien de la maison, les soins personnels, et plus encore.',
     image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
@@ -129,7 +129,7 @@ export default async function ServicesPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'Services au Maroc | RENTS.ma',
+                  name: 'Services au Maroc | Rents.ma',
                   url: 'https://rents.ma/fr/services',
                   description:
                     'Découvrez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires pour l’entretien de la maison, les soins personnels, et plus encore.',

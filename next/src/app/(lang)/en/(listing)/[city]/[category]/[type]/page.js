@@ -77,27 +77,27 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${seoCategory} rentals in ${displayCity} State from $10/day | Rents.ma`,
-    description: `Explore top listings for ${seoCategory} rentals in ${displayCity} on RENTS.ma. Find quality options and trusted providers to meet your needs in ${displayCity}.`,
+    description: `Explore top listings for ${seoCategory} rentals in ${displayCity} on Rents.ma. Find quality options and trusted providers to meet your needs in ${displayCity}.`,
     keywords: `${category} rentals in ${displayCity}, ${displayCity} ${category} for rent, Best ${category} rentals in ${displayCity}, Trusted ${category} rentals ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}/${type}`,
-      title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-      description: `Explore trusted listings for ${category} rentals in ${displayCity}. Find quality options from trusted providers on RENTS.ma.`,
+      title: `Find ${category} for Rent in ${displayCity} - Rents.ma`,
+      description: `Explore trusted listings for ${category} rentals in ${displayCity}. Find quality options from trusted providers on Rents.ma.`,
       images: [
         {
           url: categoryImage, // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
+          alt: `Find ${category} for Rent in ${displayCity} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Find ${category} for Rent in ${displayCity} - RENTS.ma`,
-      description: `Discover top ${category} rental options in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
+      title: `Find ${category} for Rent in ${displayCity} - Rents.ma`,
+      description: `Discover top ${category} rental options in ${displayCity} on Rents.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
       image: categoryImage, // Replace with a type-specific or generic image
     },
     alternates: {
@@ -137,8 +137,8 @@ export default async function HomeTypePage({ params }) {
   const seoTitle= `Find ${category} for Rent in ${displayCity} - Explore a wide selection of premium ${category} rental options on RENTS.m`;
 
   const seoDescription = `Looking to find the best ${category} for rent in ${displayCity}?
-  Explore a wide selection of premium ${category} rental options on RENTS.ma, the leading platform for rentals in Morocco.
-  Whether you need short-term or long-term rentals, RENTS.ma connects you with trusted providers offering quality listings
+  Explore a wide selection of premium ${category} rental options on Rents.ma, the leading platform for rentals in Morocco.
+  Whether you need short-term or long-term rentals, Rents.ma connects you with trusted providers offering quality listings
   in ${displayCity}. Compare prices, check availability, and discover exclusive offers from verified owners and agencies.
   Contact providers directly via phone or use the secure chat feature to book your rental with confidence.`;
 
@@ -211,9 +211,9 @@ export default async function HomeTypePage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: `${category} Rentals in ${displayCity} | RENTS.ma`,
+              name: `${category} Rentals in ${displayCity} | Rents.ma`,
               url: `https://rents.ma/en/${city}/${category}/${type}`,
-              description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
+              description: `Explore the best ${category} rentals in ${displayCity}. Discover trusted listings and providers on Rents.ma.`,
 
             }),
           }}

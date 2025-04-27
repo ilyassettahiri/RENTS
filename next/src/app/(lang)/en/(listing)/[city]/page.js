@@ -103,28 +103,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   return {
-    title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | RENTS.ma`,
-    description: `Discover the best rental options in ${displayCity} with RENTS.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
+    title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | Rents.ma`,
+    description: `Discover the best rental options in ${displayCity} with Rents.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
     keywords: `Rentals in ${displayCity}, Car rentals in ${displayCity}, Equipment rentals in ${displayCity}, Tools for rent in ${displayCity}, Electronics rentals in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}`,
-      title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | RENTS.ma`,
-      description: `Discover the best rental options in ${displayCity} with RENTS.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
+      title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | Rents.ma`,
+      description: `Discover the best rental options in ${displayCity} with Rents.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Explore Rentals in ${displayCity} - RENTS.ma`,
+          alt: `Explore Rentals in ${displayCity} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | RENTS.ma`,
-      description: `Discover the best rental options in ${displayCity} with RENTS.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
+      title: `Explore Rentals in ${displayCity} - Cars, Equipment, and More | Rents.ma`,
+      description: `Discover the best rental options in ${displayCity} with Rents.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
       image: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
     },
     alternates: {
@@ -155,13 +155,13 @@ export default async function HomeCityPage({ params }) {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-  const seoTitle = `Explore the Best Rentals in ${displayCity} - Cars, Tools, Electronics & More | RENTS.ma`;
+  const seoTitle = `Explore the Best Rentals in ${displayCity} - Cars, Tools, Electronics & More | Rents.ma`;
 
   const seoDescription = `Looking for reliable rental options in ${displayCity}?
-  Discover a wide range of premium rentals including cars, tools, electronics, and more on RENTS.ma.
+  Discover a wide range of premium rentals including cars, tools, electronics, and more on Rents.ma.
   Compare listings, check availability, and connect with trusted providers in ${displayCity} for both short-term
   and long-term rentals. Whether you need vehicles for travel, equipment for events, or professional tools,
-  RENTS.ma is your go-to marketplace for secure and quality rentals. Book directly or contact providers via phone
+  Rents.ma is your go-to marketplace for secure and quality rentals. Book directly or contact providers via phone
   or secure chat for hassle-free transactions.`;
 
 
@@ -217,9 +217,9 @@ export default async function HomeCityPage({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Rentals in ${displayCity} | RENTS.ma`,
+                name: `Rentals in ${displayCity} | Rents.ma`,
                 url: `https://rents.ma/en/${city}`,
-                description: `Find cars, tools, electronics, and more for rent in ${displayCity}. Trusted providers on RENTS.ma.`,
+                description: `Find cars, tools, electronics, and more for rent in ${displayCity}. Trusted providers on Rents.ma.`,
                 mainEntity: {
                   "@type": "ItemList",
 

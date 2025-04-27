@@ -121,27 +121,27 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
-    description: `اكتشف أفضل المطاعم في ${cityLabel} على RENTS.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقًا لذيذة ومميزة.`,
+    title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على Rents.ma`,
+    description: `اكتشف أفضل المطاعم في ${cityLabel} على Rents.ma. استمتع بتجربة طعام فريدة من نوعها مع مطاعم موثوقة تقدم أطباقًا لذيذة ومميزة.`,
     keywords: `مطاعم في ${cityLabel}, أفضل المطاعم في ${cityLabel}, مطاعم موثوقة في ${cityLabel}, تجربة طعام في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/restaurants/${city}`,
-      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على Rents.ma`,
       description: `اكتشف أفضل المطاعم في ${cityLabel}. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباقًا متنوعة.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+          alt: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`,
+      title: `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على Rents.ma`,
       description: `اكتشف أفضل المطاعم في ${cityLabel}. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباقًا متنوعة.`,
       image: '/favicon/android-chrome-512x512.png',
     },
@@ -160,8 +160,8 @@ export default async function RestaurantsPageCity  ({ params })  {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على RENTS.ma`;
-  const seoDescription = `اكتشف أفضل المطاعم في ${cityLabel} على RENTS.ma. استمتع بتجربة طعام فريدة ومميزة مع مطاعم موثوقة.`;
+  const seoTitle = `أفضل المطاعم في ${cityLabel} - تجربة طعام مميزة على Rents.ma`;
+  const seoDescription = `اكتشف أفضل المطاعم في ${cityLabel} على Rents.ma. استمتع بتجربة طعام فريدة ومميزة مع مطاعم موثوقة.`;
 
 
 
@@ -225,7 +225,7 @@ export default async function RestaurantsPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `أفضل المطاعم في ${cityLabel} | RENTS.ma`,
+                  name: `أفضل المطاعم في ${cityLabel} | Rents.ma`,
                   url: `https://rents.ma/ar/restaurants/${city}`,
                   description: `اكتشف أفضل المطاعم في ${cityLabel} واستمتع بتجربة طعام مميزة مع مطاعم موثوقة.`,
                 }),

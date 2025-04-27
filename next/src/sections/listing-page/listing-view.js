@@ -43,7 +43,7 @@ const StorePopularProducts = dynamic(
 );
 
 
-export default function ListingView({ params, listingData, seoDescription }) {
+export default function ListingView({ params, listingData, seoDescription, seoTitle }) {
 
   const { category, url } = params;
 

@@ -19,28 +19,28 @@ export async function generateMetadata({ params }) {
 
 
   return {
-    title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-    description: `Need reliable ${type} services in ${displayCity}? RENTS.ma connects you with trusted professionals ready to meet your needs.`,
-    keywords: `Professional ${type} in ${displayCity}, ${type} services ${displayCity}, Reliable ${type} providers ${displayCity}, Hire ${type} in ${displayCity}, ${type} on RENTS.ma`,
+    title: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
+    description: `Need reliable ${type} services in ${displayCity}? Rents.ma connects you with trusted professionals ready to meet your needs.`,
+    keywords: `Professional ${type} in ${displayCity}, ${type} services ${displayCity}, Reliable ${type} providers ${displayCity}, Hire ${type} in ${displayCity}, ${type} on Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/services/${city}/${type}`,
-      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-      description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
+      description: `Find reliable ${type} services in ${displayCity} on Rents.ma. Connect with skilled professionals to meet your needs.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
+          alt: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
-      description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+      title: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
+      description: `Find reliable ${type} services in ${displayCity} on Rents.ma. Connect with skilled professionals to meet your needs.`,
       image: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
     },
     alternates: {
@@ -60,12 +60,12 @@ export default async function ServicesPageType ({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
 
-  const seoTitle = `Hire Professional ${type} Services in ${displayCity} - Trusted Experts on RENTS.ma`;
+  const seoTitle = `Hire Professional ${type} Services in ${displayCity} - Trusted Experts on Rents.ma`;
 
   const seoDescription = `Looking for reliable ${type} services in ${displayCity}?
-  RENTS.ma connects you with trusted professionals specializing in ${type} to meet your needs.
+  Rents.ma connects you with trusted professionals specializing in ${type} to meet your needs.
   Whether you require home maintenance, event planning, technical support, or specialized professional services,
-  you can find top-rated providers in ${displayCity}. Explore verified experts, compare services, and book easily through RENTS.ma.
+  you can find top-rated providers in ${displayCity}. Explore verified experts, compare services, and book easily through Rents.ma.
   Contact providers directly via phone or use the secure chat feature for a smooth booking experience.`;
 
 
@@ -134,9 +134,9 @@ export default async function ServicesPageType ({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Professional ${type} in ${displayCity} | RENTS.ma`,
+                name: `Professional ${type} in ${displayCity} | Rents.ma`,
                 url: `https://rents.ma/en/services/${city}/${type}`,
-                description: `Find reliable ${type} services in ${displayCity} on RENTS.ma. Connect with skilled professionals to meet your needs.`,
+                description: `Find reliable ${type} services in ${displayCity} on Rents.ma. Connect with skilled professionals to meet your needs.`,
 
               }),
             }}

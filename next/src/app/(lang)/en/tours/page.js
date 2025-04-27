@@ -35,16 +35,16 @@ const generateCityJobsListItems = (cities) =>
 
 
 export const metadata = {
-  title: 'Best Tours in Morocco - Trusted Travel on RENTS.ma',
+  title: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
   description:
-    'Discover the best tours in Morocco on RENTS.ma. From adventure trips to cultural experiences, explore top travel destinations and book your next tour with trusted listings.',
+    'Discover the best tours in Morocco on Rents.ma. From adventure trips to cultural experiences, explore top travel destinations and book your next tour with trusted listings.',
   keywords:
-    'Best tours in Morocco, Moroccan tours, Adventure Morocco, Cultural tours Morocco, Trusted tours on RENTS.ma',
+    'Best tours in Morocco, Moroccan tours, Adventure Morocco, Cultural tours Morocco, Trusted tours on Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/en/tours',
-    title: 'Best Tours in Morocco - Trusted Travel on RENTS.ma',
+    title: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
     description:
       'Explore the finest tours in Morocco. Find and book trusted travel experiences, from adventure tours to cultural journeys.',
     images: [
@@ -52,13 +52,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Best Tours in Morocco - Trusted Travel on RENTS.ma',
+        alt: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Tours in Morocco - Trusted Travel on RENTS.ma',
+    title: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
     description:
       'Discover top-rated tours across Morocco. Find local favorites and international travel experiences for your next adventure.',
     image: '/favicon/android-chrome-512x512.png',
@@ -133,7 +133,7 @@ export default async function ToursPage() {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: 'Best Tours in Morocco - Trusted Travel on RENTS.ma',
+                name: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
                 url: 'https://rents.ma/en/tours',
                 description:
 

@@ -26,8 +26,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/services/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
 
   try {
     // Fetch the listing data
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
 
-    keywords: `${type} à ${displayCity}, Engagez ${type} à ${displayCity}, Services ${type} fiables ${displayCity}, Professionnels ${type} ${displayCity}, ${type} sur RENTS.ma`,
+    keywords: `${type} à ${displayCity}, Engagez ${type} à ${displayCity}, Services ${type} fiables ${displayCity}, Professionnels ${type} ${displayCity}, ${type} sur Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Engagez ${type} à ${displayCity} - Services Fiables sur RENTS.ma`,
+          alt: `Engagez ${type} à ${displayCity} - Services Fiables sur Rents.ma`,
         },
       ],
     },
@@ -121,10 +121,10 @@ export default async function ServicePage({ params }) {
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Vous cherchez à engager les meilleurs services de ${type} à ${displayCity} ?
-    Découvrez des services professionnels et de confiance comme "${listingTitle}" uniquement sur RENTS.ma,
+    Découvrez des services professionnels et de confiance comme "${listingTitle}" uniquement sur Rents.ma,
     la principale plateforme de services fiables au Maroc. Trouvez des prestataires qualifiés offrant des services de ${type},
     comparez les options et choisissez celui qui convient le mieux à vos besoins. Que vous recherchiez une assistance personnelle,
-    des services d'amélioration de la maison ou une expertise professionnelle, RENTS.ma vous met en relation avec des prestataires
+    des services d'amélioration de la maison ou une expertise professionnelle, Rents.ma vous met en relation avec des prestataires
     de services vérifiés à ${displayCity}. Contactez directement le prestataire par téléphone ou utilisez la fonction de chat sécurisé pour
     toute question et réservation.`;
 
@@ -181,7 +181,7 @@ export default async function ServicePage({ params }) {
               "@context": "https://schema.org",
               "@type": "Service",
               name: `${type} à ${displayCity}`,
-              description: `Détails sur les services ${type} à ${displayCity}. Connectez-vous avec des prestataires de confiance sur RENTS.ma.`,
+              description: `Détails sur les services ${type} à ${displayCity}. Connectez-vous avec des prestataires de confiance sur Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

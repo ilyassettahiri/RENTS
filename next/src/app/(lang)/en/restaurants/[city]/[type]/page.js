@@ -18,28 +18,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
   return {
-    title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
-    description: `Discover the best ${type} restaurants in ${displayCity} on RENTS.ma. Explore top-rated dining experiences and book your next meal with trusted listings today!`,
-    keywords: `Best ${type} restaurants in ${displayCity}, Fine dining ${type} in ${displayCity}, Local ${type} eateries ${displayCity}, Top-rated ${type} restaurants ${displayCity}, Trusted ${type} restaurants on RENTS.ma`,
+    title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
+    description: `Discover the best ${type} restaurants in ${displayCity} on Rents.ma. Explore top-rated dining experiences and book your next meal with trusted listings today!`,
+    keywords: `Best ${type} restaurants in ${displayCity}, Fine dining ${type} in ${displayCity}, Local ${type} eateries ${displayCity}, Top-rated ${type} restaurants ${displayCity}, Trusted ${type} restaurants on Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/restaurants/${city}/${type}`,
-      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
-      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on RENTS.ma.`,
+      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
+      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
+          alt: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`,
-      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on RENTS.ma.`,
+      title: `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
+      description: `Explore the finest ${type} dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -57,9 +57,9 @@ export default async function RestaurantsPageType ({ params }) {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
 
-  const seoTitle = `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on RENTS.ma`;
+  const seoTitle = `Best ${type} Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`;
 
-  const seoDescription = `Looking for the best ${type} restaurants in ${displayCity}? Discover top-rated dining experiences on RENTS.ma. From local favorites to fine dining, explore the best culinary spots and book your next meal with trusted listings.`;
+  const seoDescription = `Looking for the best ${type} restaurants in ${displayCity}? Discover top-rated dining experiences on Rents.ma. From local favorites to fine dining, explore the best culinary spots and book your next meal with trusted listings.`;
 
 
 
@@ -129,9 +129,9 @@ export default async function RestaurantsPageType ({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Best ${type} Restaurants in ${displayCity} | RENTS.ma`,
+                name: `Best ${type} Restaurants in ${displayCity} | Rents.ma`,
                 url: `https://rents.ma/en/restaurants/${city}/${type}`,
-                description: `Explore the best ${type} restaurants in ${displayCity} on RENTS.ma. Find top-rated dining experiences and book your next meal with trusted listings.`,
+                description: `Explore the best ${type} restaurants in ${displayCity} on Rents.ma. Find top-rated dining experiences and book your next meal with trusted listings.`,
               }),
             }}
           />

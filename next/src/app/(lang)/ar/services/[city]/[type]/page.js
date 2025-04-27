@@ -81,28 +81,28 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-    description: `هل تحتاج إلى خدمات ${type} موثوقة في ${cityLabel}؟ يربطك RENTS.ma مع محترفين موثوقين جاهزين لتلبية احتياجاتك.`,
-    keywords: `خدمات ${type} مهنية في ${cityLabel}, خدمات ${type} ${cityLabel}, مقدمو خدمات ${type} موثوقون ${cityLabel}, توظيف ${type} في ${cityLabel}, ${type} على RENTS.ma`,
+    title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+    description: `هل تحتاج إلى خدمات ${type} موثوقة في ${cityLabel}؟ يربطك Rents.ma مع محترفين موثوقين جاهزين لتلبية احتياجاتك.`,
+    keywords: `خدمات ${type} مهنية في ${cityLabel}, خدمات ${type} ${cityLabel}, مقدمو خدمات ${type} موثوقون ${cityLabel}, توظيف ${type} في ${cityLabel}, ${type} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/services/${city}/${type}`,
-      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على Rents.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
           width: 1200,
           height: 630,
-          alt: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+          alt: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+      title: `توظيف خدمات مهنية ${type} في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+      description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على Rents.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالنوع أو صورة عامة
     },
     alternates: {
@@ -121,12 +121,12 @@ export default async function ServicesPageType  ({ params })  {
   const cityLabel = getCityLabel(city);
 
 
-  const seoTitle = `استأجر خدمات ${type} الاحترافية في ${cityLabel} - خبراء موثوقون على RENTS.ma`;
+  const seoTitle = `استأجر خدمات ${type} الاحترافية في ${cityLabel} - خبراء موثوقون على Rents.ma`;
 
   const seoDescription = `تبحث عن خدمات ${type} موثوقة في ${cityLabel}؟
-  يقدم لك RENTS.ma قائمة بأفضل المهنيين المتخصصين في ${type} لتلبية احتياجاتك.
+  يقدم لك Rents.ma قائمة بأفضل المهنيين المتخصصين في ${type} لتلبية احتياجاتك.
   سواء كنت بحاجة إلى خدمات صيانة منزلية، تخطيط فعاليات، دعم فني أو خدمات مهنية متخصصة،
-  ستجد مقدمي خدمات موثوقين في ${cityLabel}. اكتشف الخبراء المعتمدين، قارن الخدمات، واحجز بسهولة عبر RENTS.ma.
+  ستجد مقدمي خدمات موثوقين في ${cityLabel}. اكتشف الخبراء المعتمدين، قارن الخدمات، واحجز بسهولة عبر Rents.ma.
   تواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز سلس وآمن.`;
 
 
@@ -196,9 +196,9 @@ export default async function ServicesPageType  ({ params })  {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `خدمات ${type} في ${cityLabel} | RENTS.ma`,
+                name: `خدمات ${type} في ${cityLabel} | Rents.ma`,
                 url: `https://rents.ma/ar/services/${city}/${type}`,
-                description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على RENTS.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
+                description: `ابحث عن خدمات ${type} موثوقة في ${cityLabel} على Rents.ma. تواصل مع محترفين مهرة لتلبية احتياجاتك.`,
 
               }),
             }}

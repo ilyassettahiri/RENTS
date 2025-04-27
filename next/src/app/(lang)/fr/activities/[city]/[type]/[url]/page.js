@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/activities/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `Meilleures Activités ${type} à ${displayCity} - Expérience Exceptionnelle sur RENTS.ma`;
-  let listingDescription = `Découvrez les meilleures activités ${type} à ${displayCity}. Connectez-vous avec des prestataires de confiance sur RENTS.ma pour une expérience inoubliable.`;
+  let listingTitle = `Meilleures Activités ${type} à ${displayCity} - Expérience Exceptionnelle sur Rents.ma`;
+  let listingDescription = `Découvrez les meilleures activités ${type} à ${displayCity}. Connectez-vous avec des prestataires de confiance sur Rents.ma pour une expérience inoubliable.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture,
           width: 1200,
           height: 630,
-          alt: `Découvrez les activités ${type} à ${displayCity} - RENTS.ma`,
+          alt: `Découvrez les activités ${type} à ${displayCity} - Rents.ma`,
         },
       ],
     },
@@ -97,7 +97,7 @@ export default async function ActivitiePage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Découvrez les meilleures activités ${type} à ${displayCity} sur RENTS.ma. Profitez d'une expérience exceptionnelle avec des prestataires de confiance.`;
+    const seoDescription = `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma. Profitez d'une expérience exceptionnelle avec des prestataires de confiance.`;
 
 
 
@@ -151,7 +151,7 @@ export default async function ActivitiePage({ params }) {
               "@context": "https://schema.org",
               "@type": "Activity",
               name: `${type} à ${displayCity}`,
-              description: `Découvrez les meilleures activités ${type} à ${displayCity} sur RENTS.ma.`,
+              description: `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

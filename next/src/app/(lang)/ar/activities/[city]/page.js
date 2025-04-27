@@ -121,27 +121,27 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على RENTS.ma`,
-    description: `اكتشف أفضل الأنشطة في ${cityLabel} على RENTS.ma. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات مميزة.`,
+    title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
+    description: `اكتشف أفضل الأنشطة في ${cityLabel} على Rents.ma. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات مميزة.`,
     keywords: `أنشطة في ${cityLabel}, أفضل الأنشطة في ${cityLabel}, أنشطة موثوقة في ${cityLabel}, تجربة ترفيهية في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/activities/${city}`,
-      title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على RENTS.ma`,
+      title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
       description: `اكتشف أفضل الأنشطة في ${cityLabel}. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على RENTS.ma`,
+          alt: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على RENTS.ma`,
+      title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
       description: `اكتشف أفضل الأنشطة في ${cityLabel}. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.`,
       image: '/favicon/android-chrome-512x512.png',
     },
@@ -160,8 +160,8 @@ export default async function ActivitiesPageCity  ({ params })  {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على RENTS.ma`;
-  const seoDescription = `اكتشف أفضل الأنشطة في ${cityLabel} على RENTS.ma. استمتع بتجربة ترفيهية فريدة ومميزة مع أنشطة موثوقة.`;
+  const seoTitle = `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`;
+  const seoDescription = `اكتشف أفضل الأنشطة في ${cityLabel} على Rents.ma. استمتع بتجربة ترفيهية فريدة ومميزة مع أنشطة موثوقة.`;
 
 
 
@@ -224,7 +224,7 @@ export default async function ActivitiesPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `أفضل الأنشطة في ${cityLabel} | RENTS.ma`,
+                  name: `أفضل الأنشطة في ${cityLabel} | Rents.ma`,
                   url: `https://rents.ma/ar/activities/${city}`,
                   description: `اكتشف أفضل الأنشطة في ${cityLabel} واستمتع بتجربة ترفيهية مميزة مع أنشطة موثوقة.`,
                     }),

@@ -20,8 +20,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} Store - RENTS.ma | Discover Trusted Businesses`; // Default title
-  let listingDescription = `Explore the ${url} store on RENTS.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
+  let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`; // Default title
+  let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
 
   try {
     // Fetch the listing data
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
+    title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
 
     keywords: `متجر ${url}, أعمال موثوقة, خدمات التأجير, تأجيرات ${url}`,
@@ -56,21 +56,21 @@ export async function generateMetadata({ params }) {
       locale: 'ar_MA',
       url: `https://rents.ma/ar/store/${url}`,
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       images: [
         {
           url: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `متجر ${url} - RENTS.ma`,
+          alt: `متجر ${url} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       image: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
     },
@@ -98,9 +98,9 @@ const LandingPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `متجر ${url} - RENTS.ma`,
+            name: `متجر ${url} - Rents.ma`,
             url: `https://rents.ma/ar/store/${url}`,
-            description: `اكتشف التأجيرات والخدمات الموثوقة في متجر ${url} على RENTS.ma.`,
+            description: `اكتشف التأجيرات والخدمات الموثوقة في متجر ${url} على Rents.ma.`,
           }),
         }}
       />

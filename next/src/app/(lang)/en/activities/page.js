@@ -34,15 +34,15 @@ const generateCityJobsListItems = (cities) =>
 }));
 
 export const metadata = {
-  title: 'Best Activities in Morocco - Trusted Experiences on RENTS.ma',
+  title: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
   description:
-    'Discover the best activities in Morocco on RENTS.ma. From cultural tours to adventure excursions, explore top destinations and book your next experience with trusted listings.',
-  keywords: 'Best activities in Morocco, Moroccan experiences, Cultural tours Morocco, Adventure activities Morocco, Trusted activities on RENTS.ma',
+    'Discover the best activities in Morocco on Rents.ma. From cultural tours to adventure excursions, explore top destinations and book your next experience with trusted listings.',
+  keywords: 'Best activities in Morocco, Moroccan experiences, Cultural tours Morocco, Adventure activities Morocco, Trusted activities on Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/en/activities',
-    title: 'Best Activities in Morocco - Trusted Experiences on RENTS.ma',
+    title: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
     description:
     'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',
     images: [
@@ -50,13 +50,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'Best Activities in Morocco - Trusted Experiences on RENTS.ma',
+        alt: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Activities in Morocco - Trusted Experiences on RENTS.ma',
+    title: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
     description:
       'Discover top-rated activities across Morocco. Find local favorites and unique experiences for your next adventure.',
     image: '/favicon/android-chrome-512x512.png',
@@ -130,7 +130,7 @@ export default async function ActivitiesPage() {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: 'Best Activities in Morocco | RENTS.ma',
+                name: 'Best Activities in Morocco | Rents.ma',
                 url: 'https://rents.ma/en/activities',
                 description:
                 'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',

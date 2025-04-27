@@ -88,8 +88,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/services/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Hire ${type} in ${cityLabel} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${cityLabel}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingTitle = `Hire ${type} in ${cityLabel} - Trusted Services on Rents.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${cityLabel}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
 
   try {
     // Fetch the listing data
@@ -119,7 +119,7 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
 
-    keywords: `${type} في ${cityLabel}, توظيف ${type} في ${cityLabel}, خدمات ${type} موثوقة ${cityLabel}, محترفو ${type} ${cityLabel}, ${type} على RENTS.ma`,
+    keywords: `${type} في ${cityLabel}, توظيف ${type} في ${cityLabel}, خدمات ${type} موثوقة ${cityLabel}, محترفو ${type} ${cityLabel}, ${type} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
@@ -133,7 +133,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // استبدل بصورة خاصة بالنوع أو صورة عامة
           width: 1200,
           height: 630,
-          alt: `توظيف ${type} في ${cityLabel} - خدمات موثوقة على RENTS.ma`,
+          alt: `توظيف ${type} في ${cityLabel} - خدمات موثوقة على Rents.ma`,
         },
       ],
     },
@@ -176,10 +176,10 @@ export default async function ServicePage({ params }) {
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `هل تبحث عن أفضل خدمات ${type} في ${cityLabel}؟
-    اكتشف أفضل مقدمي الخدمات المحترفين مثل "${listingTitle}" حصريًا على RENTS.ma،
+    اكتشف أفضل مقدمي الخدمات المحترفين مثل "${listingTitle}" حصريًا على Rents.ma،
     المنصة الرائدة للخدمات الموثوقة في المغرب. ابحث عن مقدمي خدمات ${type} المميزين،
     قارن الخيارات، واختر الأنسب لاحتياجاتك. سواء كنت تبحث عن خدمات شخصية، تحسين المنزل،
-    أو خبرة مهنية، فإن RENTS.ma يوصلك مع مقدمي الخدمات الموثوقين في ${cityLabel}.
+    أو خبرة مهنية، فإن Rents.ma يوصلك مع مقدمي الخدمات الموثوقين في ${cityLabel}.
     تواصل مع مقدم الخدمة مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة للاستفسار والحجز بسهولة.`;
 
 
@@ -237,7 +237,7 @@ export default async function ServicePage({ params }) {
               "@context": "https://schema.org",
               "@type": "Service",
               name: `${type} في ${cityLabel}`,
-              description: `تفاصيل عن خدمات ${type} في ${cityLabel}. تواصل مع مقدمي الخدمات الموثوقين على RENTS.ma.`,
+              description: `تفاصيل عن خدمات ${type} في ${cityLabel}. تواصل مع مقدمي الخدمات الموثوقين على Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

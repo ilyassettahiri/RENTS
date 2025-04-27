@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/activities/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `Best ${type} Activity in ${displayCity} - Top Experiences on RENTS.ma`;
-  let listingDescription = `Explore the finest ${type} activity in ${displayCity}. Discover top-rated experiences and book your next adventure with trusted listings on RENTS.ma.`;
+  let listingTitle = `Best ${type} Activity in ${displayCity} - Top Experiences on Rents.ma`;
+  let listingDescription = `Explore the finest ${type} activity in ${displayCity}. Discover top-rated experiences and book your next adventure with trusted listings on Rents.ma.`;
 
 
   try {
@@ -105,7 +105,7 @@ export default async function ActivitiePage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Looking for the best ${type} activity in ${displayCity}? Discover top-rated experiences on RENTS.ma and book your next adventure with trusted listings.`;
+    const seoDescription = `Looking for the best ${type} activity in ${displayCity}? Discover top-rated experiences on Rents.ma and book your next adventure with trusted listings.`;
 
 
 
@@ -159,7 +159,7 @@ export default async function ActivitiePage({ params }) {
               "@context": "https://schema.org",
               "@type": "Activity",
               name: `${type} in ${displayCity}`,
-              description: `Discover the best ${type} activity in ${displayCity} on RENTS.ma.`,
+              description: `Discover the best ${type} activity in ${displayCity} on Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

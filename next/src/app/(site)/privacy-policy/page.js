@@ -8,28 +8,28 @@ import PrivacyView from 'src/sections/privacy/privacy-view';
 
 export async function generateMetadata() {
   return {
-    title: 'Privacy Policy - RENTS.ma | Your Data, Our Responsibility',
-    description: 'Learn how RENTS.ma handles your data with transparency and care. Read our privacy policy to understand your rights and our practices.',
-    keywords: 'Privacy policy, RENTS.ma privacy, Data handling, User privacy, Rental platform privacy policy',
+    title: 'Privacy Policy - Rents.ma | Your Data, Our Responsibility',
+    description: 'Learn how Rents.ma handles your data with transparency and care. Read our privacy policy to understand your rights and our practices.',
+    keywords: 'Privacy policy, Rents.ma privacy, Data handling, User privacy, Rental platform privacy policy',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/privacy-policy',
-      title: 'Privacy Policy - RENTS.ma | Your Data, Our Responsibility',
-      description: 'Understand how RENTS.ma protects your data and your rights. Transparency and care are at the heart of our practices.',
+      title: 'Privacy Policy - Rents.ma | Your Data, Our Responsibility',
+      description: 'Understand how Rents.ma protects your data and your rights. Transparency and care are at the heart of our practices.',
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
           width: 1200,
           height: 630,
-          alt: 'Privacy Policy - RENTS.ma',
+          alt: 'Privacy Policy - Rents.ma',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Privacy Policy - RENTS.ma | Your Data, Our Responsibility',
-      description: 'Discover how RENTS.ma handles your personal information with care and transparency.',
+      title: 'Privacy Policy - Rents.ma | Your Data, Our Responsibility',
+      description: 'Discover how Rents.ma handles your personal information with care and transparency.',
       image: '/favicon/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
     },
 
@@ -68,9 +68,9 @@ export default async function PrivacyPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: 'Privacy Policy - RENTS.ma',
+              name: 'Privacy Policy - Rents.ma',
               url: 'https://rents.ma/privacy-policy',
-              description: 'Learn how RENTS.ma handles your personal information with transparency and care.',
+              description: 'Learn how Rents.ma handles your personal information with transparency and care.',
             }),
           }}
         />

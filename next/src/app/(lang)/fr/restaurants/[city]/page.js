@@ -60,28 +60,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
-    description: `Découvrez les meilleurs restaurants à ${displayCity} sur RENTS.ma. Explorez une sélection de restaurants de confiance offrant des expériences culinaires exceptionnelles dans tout le Maroc.`,
+    title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
+    description: `Découvrez les meilleurs restaurants à ${displayCity} sur Rents.ma. Explorez une sélection de restaurants de confiance offrant des expériences culinaires exceptionnelles dans tout le Maroc.`,
     keywords: `Restaurants à ${displayCity}, Gastronomie à ${displayCity}, Meilleurs restaurants au Maroc, Cuisine locale à ${displayCity}, Restaurants de confiance à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/restaurants/${city}`,
-      title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
-      description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez une sélection de restaurants gastronomiques de confiance sur RENTS.ma.`,
+      title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
+      description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez une sélection de restaurants gastronomiques de confiance sur Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
+          alt: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`,
-      description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez une sélection de restaurants gastronomiques de confiance sur RENTS.ma.`,
+      title: `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`,
+      description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez une sélection de restaurants gastronomiques de confiance sur Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -99,9 +99,9 @@ export default async function RestaurantsPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur RENTS.ma`;
+  const seoTitle = `Meilleurs Restaurants à ${displayCity} - Découvrez la Gastronomie sur Rents.ma`;
 
-  const seoDescription = `Découvrez les meilleurs restaurants à ${displayCity} sur RENTS.ma. Explorez des établissements de confiance offrant des expériences culinaires exceptionnelles dans tout le Maroc.`;
+  const seoDescription = `Découvrez les meilleurs restaurants à ${displayCity} sur Rents.ma. Explorez des établissements de confiance offrant des expériences culinaires exceptionnelles dans tout le Maroc.`;
 
 
 
@@ -166,9 +166,9 @@ export default async function RestaurantsPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Meilleurs Restaurants à ${displayCity} | RENTS.ma`,
+                  name: `Meilleurs Restaurants à ${displayCity} | Rents.ma`,
                   url: `https://rents.ma/fr/restaurants/${city}`,
-                  description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez des établissements de confiance sur RENTS.ma.`,
+                  description: `Découvrez les meilleurs restaurants à ${displayCity}. Réservez et explorez des établissements de confiance sur Rents.ma.`,
                   mainEntity: {
                     "@type": "ItemList",
                     itemListElement: [

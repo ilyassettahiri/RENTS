@@ -8,28 +8,28 @@ export async function generateMetadata() {
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
-    title: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
-    description: 'استكشف أفضل المتاجر والأعمال على RENTS.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
-    keywords: 'المتاجر في المغرب, متاجر RENTS.ma, أعمال التأجير, مزودون موثوقون, خدمات التأجير في المغرب',
+    title: 'المتاجر - Rents.ma | اكتشف أعمالًا موثوقة في المغرب',
+    description: 'استكشف أفضل المتاجر والأعمال على Rents.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
+    keywords: 'المتاجر في المغرب, متاجر Rents.ma, أعمال التأجير, مزودون موثوقون, خدمات التأجير في المغرب',
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: 'https://rents.ma/ar/stores',
-      title: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
-      description: 'اكتشف الأعمال الموثوقة على RENTS.ma. استكشف المتاجر التي تقدم تأجير السيارات والعقارات والمعدات والمزيد.',
+      title: 'المتاجر - Rents.ma | اكتشف أعمالًا موثوقة في المغرب',
+      description: 'اكتشف الأعمال الموثوقة على Rents.ma. استكشف المتاجر التي تقدم تأجير السيارات والعقارات والمعدات والمزيد.',
       images: [
         {
           url: categoryImage, // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
+          alt: 'المتاجر - Rents.ma | اكتشف أعمالًا موثوقة في المغرب',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'المتاجر - RENTS.ma | اكتشف أعمالًا موثوقة في المغرب',
-      description: 'استكشف أفضل المتاجر والأعمال على RENTS.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
+      title: 'المتاجر - Rents.ma | اكتشف أعمالًا موثوقة في المغرب',
+      description: 'استكشف أفضل المتاجر والأعمال على Rents.ma. اعثر على مزودي خدمات تأجير موثوقين يقدمون السيارات والعقارات والمعدات والمزيد للإيجار في المغرب.',
       image: categoryImage, // استبدل بصورة مخصصة للمتاجر إذا كانت متوفرة
     },
     alternates: {
@@ -54,9 +54,9 @@ export default function BusinessListPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'المتاجر - RENTS.ma',
+            name: 'المتاجر - Rents.ma',
             url: 'https://rents.ma/ar/stores',
-            description: 'استكشف الأعمال الموثوقة التي تقدم خدمات التأجير على RENTS.ma. اكتشف السيارات والعقارات والمعدات والمزيد.',
+            description: 'استكشف الأعمال الموثوقة التي تقدم خدمات التأجير على Rents.ma. اكتشف السيارات والعقارات والمعدات والمزيد.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: [

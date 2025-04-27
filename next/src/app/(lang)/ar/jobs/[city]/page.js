@@ -159,27 +159,27 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على RENTS.ma`,
-    description: `استكشف أحدث فرص العمل في ${cityLabel} على RENTS.ma. اكتشف الوظائف في صناعات مختلفة وتواصل مع أفضل أصحاب العمل في ${cityLabel}. ابدأ بحثك عن وظيفة اليوم!`,
+    title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على Rents.ma`,
+    description: `استكشف أحدث فرص العمل في ${cityLabel} على Rents.ma. اكتشف الوظائف في صناعات مختلفة وتواصل مع أفضل أصحاب العمل في ${cityLabel}. ابدأ بحثك عن وظيفة اليوم!`,
     keywords: `وظائف في ${cityLabel}, فرص العمل في ${cityLabel}, وظائف في ${cityLabel}, قوائم وظائف في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}`,
-      title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على RENTS.ma`,
-      description: `اكتشف أفضل فرص العمل في ${cityLabel}. استكشف صناعات مختلفة وتواصل مع أفضل أصحاب العمل على RENTS.ma.`,
+      title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على Rents.ma`,
+      description: `اكتشف أفضل فرص العمل في ${cityLabel}. استكشف صناعات مختلفة وتواصل مع أفضل أصحاب العمل على Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `وظائف في ${cityLabel} - ابحث عن فرص العمل على RENTS.ma`,
+          alt: `وظائف في ${cityLabel} - ابحث عن فرص العمل على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على RENTS.ma`,
+      title: `وظائف في ${cityLabel} - ابحث عن فرص العمل على Rents.ma`,
       description: `استكشف فرص العمل في ${cityLabel}. اكتشف الوظائف في صناعات متنوعة وتواصل مع أفضل أصحاب العمل.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
@@ -199,13 +199,13 @@ export default async function JobsPageCity  ({ params })  {
   const cityLabel = getCityLabel(city);
 
 
-  const seoTitle = `استكشف فرص العمل في ${cityLabel} - ابحث عن وظيفتك التالية على RENTS.ma`;
+  const seoTitle = `استكشف فرص العمل في ${cityLabel} - ابحث عن وظيفتك التالية على Rents.ma`;
 
   const seoDescription = `تبحث عن أفضل فرص العمل في ${cityLabel}؟
-  اكتشف مجموعة متنوعة من فرص العمل على RENTS.ma، بما في ذلك الوظائف بدوام كامل، ودوام جزئي، وأعمال حرة في مختلف القطاعات.
+  اكتشف مجموعة متنوعة من فرص العمل على Rents.ma، بما في ذلك الوظائف بدوام كامل، ودوام جزئي، وأعمال حرة في مختلف القطاعات.
   استكشف فرص العمل في مجالات مثل التكنولوجيا، الضيافة، التعليم، والمزيد.
   تواصل مع أفضل أصحاب العمل والموظفين الموثوقين.
-  ابحث عن الوظائف، قارن العروض، وتقدم مباشرة من خلال RENTS.ma لتجربة بحث آمنة وسهلة.`;
+  ابحث عن الوظائف، قارن العروض، وتقدم مباشرة من خلال Rents.ma لتجربة بحث آمنة وسهلة.`;
 
 
 
@@ -269,7 +269,7 @@ export default async function JobsPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `وظائف في ${cityLabel} - RENTS.ma`,
+                  name: `وظائف في ${cityLabel} - Rents.ma`,
                   url: `https://rents.ma/ar/jobs/${city}`,
                   description: `اكتشف فرص العمل في ${cityLabel} عبر صناعات متنوعة. تواصل مع أفضل أصحاب العمل واكتشف خطوتك المهنية التالية.`,
 

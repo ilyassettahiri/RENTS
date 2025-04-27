@@ -139,28 +139,28 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
-    description: `استكشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. اعثر على أفضل العروض من مزودين موثوقين لتلبية احتياجاتك في ${cityLabel}.`,
+    title: `استئجار ${translatedCategory} في ${cityLabel} - Rents.ma`,
+    description: `استكشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على Rents.ma. اعثر على أفضل العروض من مزودين موثوقين لتلبية احتياجاتك في ${cityLabel}.`,
     keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} للإيجار في ${cityLabel}, تأجير ${translatedCategory} موثوق في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}/${type}`,
-      title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
-      description: `استكشف عروض تأجير ${translatedCategory} موثوقة في ${cityLabel}. اعثر على أفضل العروض من مزودين موثوقين على RENTS.ma.`,
+      title: `استئجار ${translatedCategory} في ${cityLabel} - Rents.ma`,
+      description: `استكشف عروض تأجير ${translatedCategory} موثوقة في ${cityLabel}. اعثر على أفضل العروض من مزودين موثوقين على Rents.ma.`,
       images: [
         {
           url: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
+          alt: `استئجار ${translatedCategory} في ${cityLabel} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `استئجار ${translatedCategory} في ${cityLabel} - RENTS.ma`,
-      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على RENTS.ma. من قوائم الجودة إلى المزودين الموثوقين، اعثر على أفضل العروض المتاحة في ${cityLabel}.`,
+      title: `استئجار ${translatedCategory} في ${cityLabel} - Rents.ma`,
+      description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على Rents.ma. من قوائم الجودة إلى المزودين الموثوقين، اعثر على أفضل العروض المتاحة في ${cityLabel}.`,
       image: categoryImage, // استبدل بصورة خاصة بالنوع إذا كانت متوفرة
     },
     alternates: {
@@ -179,11 +179,11 @@ export default async function HomeTypePage  ({ params }) {
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `اعثر على ${translatedCategory} للإيجار في ${cityLabel} - اكتشف مجموعة واسعة من خيارات الإيجار المتميزة على RENTS.ma`;
+  const seoTitle = `اعثر على ${translatedCategory} للإيجار في ${cityLabel} - اكتشف مجموعة واسعة من خيارات الإيجار المتميزة على Rents.ma`;
 
   const seoDescription = `هل تبحث عن أفضل ${translatedCategory} للإيجار في ${cityLabel}؟
-  اكتشف مجموعة واسعة من خيارات تأجير ${translatedCategory} على RENTS.ma، المنصة الرائدة للإيجارات في المغرب.
-  سواء كنت بحاجة إلى إيجار قصير الأجل أو طويل الأجل، يربطك RENTS.ma بمقدمي خدمات موثوقين يقدمون عروضًا مميزة
+  اكتشف مجموعة واسعة من خيارات تأجير ${translatedCategory} على Rents.ma، المنصة الرائدة للإيجارات في المغرب.
+  سواء كنت بحاجة إلى إيجار قصير الأجل أو طويل الأجل، يربطك Rents.ma بمقدمي خدمات موثوقين يقدمون عروضًا مميزة
   في ${cityLabel}. قارن الأسعار، تحقق من التوافر، واستفد من العروض الحصرية من الملاك والوكالات المعتمدة.
   تواصل مع مقدمي الخدمات مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز الإيجار بثقة.`;
 
@@ -255,9 +255,9 @@ export default async function HomeTypePage  ({ params }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `${translatedCategory} للإيجار في ${cityLabel} | RENTS.ma`,
+                name: `${translatedCategory} للإيجار في ${cityLabel} | Rents.ma`,
                 url: `https://rents.ma/ar/${city}/${category}/${type}`,
-                description: `استكشف أفضل عروض تأجير ${translatedCategory} في ${cityLabel}. اكتشف قوائم موثوقة ومزودين على RENTS.ma.`,
+                description: `استكشف أفضل عروض تأجير ${translatedCategory} في ${cityLabel}. اكتشف قوائم موثوقة ومزودين على Rents.ma.`,
 
               }),
             }}

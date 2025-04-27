@@ -34,7 +34,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'RENTS.ma - Le principal marché de location au Maroc',
-    description: 'Découvrez RENTS.ma, votre destination unique pour des services de location fiables au Maroc.',
+    description: 'Découvrez Rents.ma, votre destination unique pour des services de location fiables au Maroc.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },
   alternates: {
@@ -82,7 +82,7 @@ export default async function HomePage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: "Accueil - RENTS.ma",
+              name: "Accueil - Rents.ma",
               url: "https://rents.ma/fr",
               description:
                 "Découvrez le principal marché de location au Maroc. Trouvez des voitures, vélos, propriétés et équipements à louer dans des villes comme Marrakech et Casablanca.",

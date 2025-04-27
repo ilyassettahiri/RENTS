@@ -166,28 +166,28 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
-    description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+    title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | Rents.ma`,
+    description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع Rents.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
     keywords: `الإيجارات في ${cityLabel}, تأجير السيارات في ${cityLabel}, تأجير المعدات في ${cityLabel}, أدوات للإيجار في ${cityLabel}, تأجير الإلكترونيات في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}`,
-      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
-      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | Rents.ma`,
+      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع Rents.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `استكشاف الإيجارات في ${cityLabel} - RENTS.ma`,
+          alt: `استكشاف الإيجارات في ${cityLabel} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | RENTS.ma`,
-      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع RENTS.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
+      title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | Rents.ma`,
+      description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع Rents.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
     },
     alternates: {
@@ -206,12 +206,12 @@ export default async function HomeCityPage  ({ params })  {
   const cityLabel = getCityLabel(city);
 
 
-  const seoTitle = `استكشف أفضل الإيجارات في ${cityLabel} - سيارات، أدوات، إلكترونيات والمزيد | RENTS.ma`;
+  const seoTitle = `استكشف أفضل الإيجارات في ${cityLabel} - سيارات، أدوات، إلكترونيات والمزيد | Rents.ma`;
 
   const seoDescription = `تبحث عن خيارات تأجير موثوقة في ${cityLabel}؟
-  اكتشف مجموعة واسعة من خيارات التأجير المتميزة مثل السيارات، الأدوات، والإلكترونيات على RENTS.ma.
+  اكتشف مجموعة واسعة من خيارات التأجير المتميزة مثل السيارات، الأدوات، والإلكترونيات على Rents.ma.
   قارن بين الإعلانات، تحقق من التوفر، وتواصل مع مزودي الخدمات الموثوقين في ${cityLabel} لتأجير قصير أو طويل الأجل.
-  سواء كنت بحاجة إلى مركبات للسفر، معدات للفعاليات، أو أدوات مهنية، فإن RENTS.ma هو سوقك الأمثل للإيجارات
+  سواء كنت بحاجة إلى مركبات للسفر، معدات للفعاليات، أو أدوات مهنية، فإن Rents.ma هو سوقك الأمثل للإيجارات
   الآمنة وعالية الجودة. احجز مباشرة أو اتصل بالمزودين عبر الهاتف أو من خلال الدردشة الآمنة لإتمام معاملتك بكل سهولة.`;
 
 
@@ -270,7 +270,7 @@ export default async function HomeCityPage  ({ params })  {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `الإيجارات في ${cityLabel} | RENTS.ma`,
+                name: `الإيجارات في ${cityLabel} | Rents.ma`,
                 url: `https://rents.ma/ar/${city}`,
                 description: `استئجار سيارات، أدوات، إلكترونيات، وأكثر في ${cityLabel}. موفرون موثوقون على RENTS.ma.`,
                 mainEntity: {

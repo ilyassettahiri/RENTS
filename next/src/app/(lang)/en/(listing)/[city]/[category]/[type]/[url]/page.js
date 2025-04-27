@@ -76,7 +76,7 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${category} for Rent in ${displayCity} - ${category} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${category} (${category}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingDescription = `Discover this exclusive ${category} (${category}) for rent in ${displayCity}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -194,7 +194,7 @@ export default async function ListingPage({ params }) {
     const seoTitle= `${seoCategory} rental in ${displayCity} - cheap ${seoCategory} hire`;
 
     const seoDescription = `Looking for the perfect ${seoCategory} rental in ${displayCity}?
-    Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,`;
+    Discover premium options like "${listingTitle}" available exclusively on Rents.ma,`;
 
 
 

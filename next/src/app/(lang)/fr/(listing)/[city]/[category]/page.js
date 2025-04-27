@@ -124,27 +124,27 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `Location de ${translatedCategory} à ${displayCity} | Rents.ma`,
-    description: `Location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
+    description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
     keywords: `Locations de ${translatedCategory} à ${displayCity}, ${translatedCategory} à louer à ${displayCity}, Meilleures locations de ${translatedCategory} à ${displayCity}, Locations de confiance de ${translatedCategory} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}-for-rent`,
-      title: `Location de ${translatedCategory} à ${displayCity} – RENTS.ma`,
-      description: `Location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
+      title: `Location de ${translatedCategory} à ${displayCity} – Rents.ma`,
+      description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
       images: [
         {
           url: categoryImage, // Replace with a category-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Location de ${translatedCategory} à ${displayCity} – RENTS.ma`,
+          alt: `Location de ${translatedCategory} à ${displayCity} – Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Location de ${translatedCategory} à ${displayCity} – RENTS.ma`,
-      description: `Location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
+      title: `Location de ${translatedCategory} à ${displayCity} – Rents.ma`,
+      description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
@@ -170,8 +170,8 @@ export default async function HomeCategoryPage  ({ params })  {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
 
-  const seoTitle = `Location de ${translatedCategory} à ${displayCity} – RENTS.ma`;
-  const seoDescription = `Location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`;
+  const seoTitle = `Location de ${translatedCategory} à ${displayCity} – Rents.ma`;
+  const seoDescription = `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`;
 
 
 
@@ -236,9 +236,9 @@ export default async function HomeCategoryPage  ({ params })  {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: `Locations de ${translatedCategory} à ${displayCity} | RENTS.ma`,
+              name: `Locations de ${translatedCategory} à ${displayCity} | Rents.ma`,
               url: `https://rents.ma/fr/${city}/${category}-for-rent`,
-              description: `Location de ${translatedCategory} à ${displayCity} sur RENTS.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
+              description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
 
             }),
           }}

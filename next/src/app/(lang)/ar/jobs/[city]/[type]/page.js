@@ -74,28 +74,28 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
-    description: `ابحث عن أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. تصفح الوظائف التي تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين في ${cityLabel} لتطوير حياتك المهنية.`,
+    title: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
+    description: `ابحث عن أفضل فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. تصفح الوظائف التي تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين في ${cityLabel} لتطوير حياتك المهنية.`,
     keywords: `${type} وظائف في ${cityLabel}, قوائم وظائف ${type} في ${cityLabel}, فرص العمل في ${type} ${cityLabel}, وظائف ${type} في ${cityLabel}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/jobs/${city}/${type}`,
-      title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
-      description: `اكتشف أحدث فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+      title: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
+      description: `اكتشف أحدث فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
+          alt: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${type} وظائف في ${cityLabel} - فرص العمل على RENTS.ma`,
-      description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+      title: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
+      description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {
@@ -113,12 +113,12 @@ export default async function JobsPageType  ({ params })  {
   const { city, type } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `اكتشف أفضل وظائف ${type} في ${cityLabel} - طور مسيرتك المهنية مع RENTS.ma`;
+  const seoTitle = `اكتشف أفضل وظائف ${type} في ${cityLabel} - طور مسيرتك المهنية مع Rents.ma`;
 
   const seoDescription = `تبحث عن وظائف ${type} في ${cityLabel}؟
-  تصفح أحدث الفرص المهنية المصممة لمهاراتك على RENTS.ma، المنصة الرائدة للتوظيف في المغرب.
+  تصفح أحدث الفرص المهنية المصممة لمهاراتك على Rents.ma، المنصة الرائدة للتوظيف في المغرب.
   تواصل مع أصحاب العمل الموثوقين واكتشف وظائف ${cityLabel} بدوام كامل، جزئي، وفرص العمل الحر في ${cityLabel}.
-  سواء كنت تبحث عن تطوير مهني أو بداية جديدة، يوفر لك RENTS.ma وصولاً مباشرًا لأحدث الإعلانات الوظيفية.
+  سواء كنت تبحث عن تطوير مهني أو بداية جديدة، يوفر لك Rents.ma وصولاً مباشرًا لأحدث الإعلانات الوظيفية.
   قدم طلبك مباشرة أو تواصل مع أصحاب العمل عبر ميزة الدردشة الآمنة لمزيد من التفاصيل.`;
 
 
@@ -187,9 +187,9 @@ export default async function JobsPageType  ({ params })  {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `${type} وظائف في ${cityLabel} - RENTS.ma`,
+                name: `${type} وظائف في ${cityLabel} - Rents.ma`,
                 url: `https://rents.ma/ar/jobs/${city}/${type}`,
-                description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على RENTS.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
+                description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
 
               }),
             }}

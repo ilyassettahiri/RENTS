@@ -88,8 +88,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/activities/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `أفضل الأنشطة ${type} في ${cityLabel} - اكتشف الفعاليات المميزة على RENTS.ma`;
-  let listingDescription = `استكشف أفضل الأنشطة ${type} في ${cityLabel}. احجز فعاليات واستمتع بتجربة ترفيهية فريدة مع خدمة احترافية عبر RENTS.ma.`;
+  let listingTitle = `أفضل الأنشطة ${type} في ${cityLabel} - اكتشف الفعاليات المميزة على Rents.ma`;
+  let listingDescription = `استكشف أفضل الأنشطة ${type} في ${cityLabel}. احجز فعاليات واستمتع بتجربة ترفيهية فريدة مع خدمة احترافية عبر Rents.ma.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -114,7 +114,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
-    keywords: `أفضل الأنشطة ${type} في ${cityLabel}, فعاليات ${type} الموثوقة في ${cityLabel}, تجربة ترفيهية في ${cityLabel}, ${type} على RENTS.ma`,
+    keywords: `أفضل الأنشطة ${type} في ${cityLabel}, فعاليات ${type} الموثوقة في ${cityLabel}, تجربة ترفيهية في ${cityLabel}, ${type} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
@@ -165,7 +165,7 @@ export default async function ActivitiePage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `اكتشف الأنشطة ${type} في ${cityLabel} عبر RENTS.ma. استمتع بتجربة ترفيهية فريدة مع فعاليات مميزة وخدمة احترافية.`;
+    const seoDescription = `اكتشف الأنشطة ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة ترفيهية فريدة مع فعاليات مميزة وخدمة احترافية.`;
 
 
 

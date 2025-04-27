@@ -18,28 +18,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-    description: `Découvrez les meilleures activités ${type} à ${displayCity} sur RENTS.ma. Profitez d'une expérience unique avec des établissements de confiance.`,
+    title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+    description: `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma. Profitez d'une expérience unique avec des établissements de confiance.`,
     keywords: `Activités ${type} à ${displayCity}, Loisirs ${type} à ${displayCity}, Meilleures activités au Maroc, Activités locales ${type} à ${displayCity}, Établissements de loisirs ${type} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/activities/${city}/${type}`,
-      title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-      description: `Découvrez les meilleures activités ${type} à ${displayCity}. Réservez et explorez des expériences exceptionnelles avec RENTS.ma.`,
+      title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+      description: `Découvrez les meilleures activités ${type} à ${displayCity}. Réservez et explorez des expériences exceptionnelles avec Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
+          alt: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-      description: `Découvrez les meilleures activités ${type} à ${displayCity} sur RENTS.ma. Réservez et explorez des établissements de confiance.`,
+      title: `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+      description: `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma. Réservez et explorez des établissements de confiance.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -57,8 +57,8 @@ export default async function ActivitiesPageType  ({ params })  {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur RENTS.ma`;
-  const seoDescription = `Découvrez les meilleures activités ${type} à ${displayCity} sur RENTS.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles.`;
+  const seoTitle = `Meilleures Activités ${type} à ${displayCity} - Découvrez les Activités sur Rents.ma`;
+  const seoDescription = `Découvrez les meilleures activités ${type} à ${displayCity} sur Rents.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles.`;
 
 
 
@@ -127,9 +127,9 @@ export default async function ActivitiesPageType  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Meilleures Activités ${type} à ${displayCity} | RENTS.ma`,
+                  name: `Meilleures Activités ${type} à ${displayCity} | Rents.ma`,
                   url: `https://rents.ma/fr/activities/${city}/${type}`,
-                  description: `Découvrez les meilleures activités ${type} à ${displayCity}. Profitez d'une expérience exceptionnelle avec RENTS.ma.`,
+                  description: `Découvrez les meilleures activités ${type} à ${displayCity}. Profitez d'une expérience exceptionnelle avec Rents.ma.`,
                 }),
               }}
             />

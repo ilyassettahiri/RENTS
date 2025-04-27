@@ -98,27 +98,27 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Emplois à ${displayCity} - Trouvez des Opportunités sur RENTS.ma`,
-    description: `Explorez les dernières opportunités d’emploi à ${displayCity} sur RENTS.ma. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs à ${displayCity}. Commencez votre recherche d’emploi dès aujourd’hui!`,
+    title: `Emplois à ${displayCity} - Trouvez des Opportunités sur Rents.ma`,
+    description: `Explorez les dernières opportunités d’emploi à ${displayCity} sur Rents.ma. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs à ${displayCity}. Commencez votre recherche d’emploi dès aujourd’hui!`,
     keywords: `Emplois à ${displayCity}, Opportunités d’emploi à ${displayCity}, Carrières à ${displayCity}, Offres d’emploi ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/jobs/${city}`,
-      title: `Emplois à ${displayCity} - Trouvez des Opportunités sur RENTS.ma`,
-      description: `Découvrez les meilleures opportunités d’emploi à ${displayCity}. Explorez divers secteurs et connectez-vous avec des employeurs de confiance sur RENTS.ma.`,
+      title: `Emplois à ${displayCity} - Trouvez des Opportunités sur Rents.ma`,
+      description: `Découvrez les meilleures opportunités d’emploi à ${displayCity}. Explorez divers secteurs et connectez-vous avec des employeurs de confiance sur Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
           width: 1200,
           height: 630,
-          alt: `Emplois à ${displayCity} - Trouvez des Opportunités sur RENTS.ma`,
+          alt: `Emplois à ${displayCity} - Trouvez des Opportunités sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Emplois à ${displayCity} - Trouvez des Opportunités sur RENTS.ma`,
+      title: `Emplois à ${displayCity} - Trouvez des Opportunités sur Rents.ma`,
       description: `Explorez des opportunités d’emploi à ${displayCity}. Découvrez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs.`,
       image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
     },
@@ -138,12 +138,12 @@ export default async function JobsPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Découvrez les offres d'emploi à ${displayCity} - Trouvez votre prochaine carrière sur RENTS.ma`;
+  const seoTitle = `Découvrez les offres d'emploi à ${displayCity} - Trouvez votre prochaine carrière sur Rents.ma`;
 
   const seoDescription = `Vous recherchez les meilleures opportunités d'emploi à ${displayCity} ?
-  Explorez un large éventail d'options d'emploi sur RENTS.ma, y compris des postes à temps plein, à temps partiel et des missions freelance.
+  Explorez un large éventail d'options d'emploi sur Rents.ma, y compris des postes à temps plein, à temps partiel et des missions freelance.
   Trouvez des opportunités de carrière dans la technologie, l'hôtellerie, l'éducation et bien d'autres secteurs.
-  Connectez-vous avec des employeurs de confiance et des recruteurs renommés. Recherchez, comparez les offres et postulez directement sur RENTS.ma
+  Connectez-vous avec des employeurs de confiance et des recruteurs renommés. Recherchez, comparez les offres et postulez directement sur Rents.ma
   pour une expérience de recherche d'emploi sécurisée et efficace.`;
 
 
@@ -207,7 +207,7 @@ export default async function JobsPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Emplois à ${displayCity} - RENTS.ma`,
+                  name: `Emplois à ${displayCity} - Rents.ma`,
                   url: `https://rents.ma/fr/jobs/${city}`,
                   description: `Trouvez des opportunités d’emploi à ${displayCity} dans divers secteurs. Connectez-vous avec les meilleurs employeurs et découvrez votre prochaine carrière.`,
 

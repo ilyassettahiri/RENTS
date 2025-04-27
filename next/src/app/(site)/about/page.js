@@ -9,28 +9,28 @@ import AboutView from 'src/sections/about/about-view';
 
 export async function generateMetadata() {
   return {
-    title: 'About Us - RENTS.ma | Discover Morocco’s Leading Rental Marketplace',
-    description: 'Learn more about RENTS.ma, Morocco’s premier rental platform connecting users with trusted rental services for cars, properties, bikes, and equipment.',
-    keywords: 'About RENTS.ma, Morocco rental platform, Car rentals Morocco, Property rentals Morocco, Equipment rentals Morocco',
+    title: 'About Us - Rents.ma | Discover Morocco’s Leading Rental Marketplace',
+    description: 'Learn more about Rents.ma, Morocco’s premier rental platform connecting users with trusted rental services for cars, properties, bikes, and equipment.',
+    keywords: 'About Rents.ma, Morocco rental platform, Car rentals Morocco, Property rentals Morocco, Equipment rentals Morocco',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/about',
-      title: 'About Us - RENTS.ma | Discover Morocco’s Leading Rental Marketplace',
-      description: 'Discover the story behind RENTS.ma, the leading marketplace for rentals in Morocco.',
+      title: 'About Us - Rents.ma | Discover Morocco’s Leading Rental Marketplace',
+      description: 'Discover the story behind Rents.ma, the leading marketplace for rentals in Morocco.',
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with an About-specific image if available
           width: 1200,
           height: 630,
-          alt: 'About Us - RENTS.ma',
+          alt: 'About Us - Rents.ma',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'About Us - RENTS.ma | Discover Morocco’s Leading Rental Marketplace',
-      description: 'Learn more about RENTS.ma, Morocco’s trusted platform for connecting users with rental services.',
+      title: 'About Us - Rents.ma | Discover Morocco’s Leading Rental Marketplace',
+      description: 'Learn more about Rents.ma, Morocco’s trusted platform for connecting users with rental services.',
       image: '/favicon/android-chrome-512x512.png', // Replace with an About-specific image if available
     },
 

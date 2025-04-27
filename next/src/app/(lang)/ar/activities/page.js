@@ -33,15 +33,15 @@ const generateCityJobsListItems = (cities) =>
 }));
 
 export const metadata = {
-  title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على RENTS.ma',
+  title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على Rents.ma',
   description:
-    'اكتشف أفضل الأنشطة في المغرب على RENTS.ma. استمتع بتجربة ترفيهية فريدة من نوعها مع أنشطة موثوقة تقدم فعاليات متنوعة.',
-  keywords: 'أنشطة في المغرب، أفضل الأنشطة في المغرب، أنشطة موثوقة، تجربة ترفيهية مميزة، أنشطة على RENTS.ma',
+    'اكتشف أفضل الأنشطة في المغرب على Rents.ma. استمتع بتجربة ترفيهية فريدة من نوعها مع أنشطة موثوقة تقدم فعاليات متنوعة.',
+  keywords: 'أنشطة في المغرب، أفضل الأنشطة في المغرب، أنشطة موثوقة، تجربة ترفيهية مميزة، أنشطة على Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'ar_MA',
     url: 'https://rents.ma/ar/activities',
-    title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على RENTS.ma',
+    title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على Rents.ma',
     description:
       'اكتشف أفضل الأنشطة في المغرب. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.',
     images: [
@@ -49,13 +49,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على RENTS.ma',
+        alt: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على RENTS.ma',
+    title: 'أفضل الأنشطة في المغرب - تجربة ترفيهية مميزة على Rents.ma',
     description:
       'اكتشف أفضل الأنشطة في المغرب. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.',
     image: '/favicon/android-chrome-512x512.png',
@@ -128,7 +128,7 @@ export default async function ActivitiesPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'أفضل الأنشطة في المغرب | RENTS.ma',
+                  name: 'أفضل الأنشطة في المغرب | Rents.ma',
                   url: 'https://rents.ma/ar/activities',
                   description:
                     'اكتشف أفضل الأنشطة في المغرب. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.',

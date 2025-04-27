@@ -26,8 +26,8 @@ export async function generateMetadata({ params }) {
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
 
-  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`; // Default title
-  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma for reliable and professional services.`;
+  let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`; // Default title
+  let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
 
 
   try {
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }) {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
 
-    keywords: `${type} in ${displayCity}, Hire ${type} in ${displayCity}, Reliable ${type} services ${displayCity}, ${type} professionals ${displayCity}, ${type} on RENTS.ma`,
+    keywords: `${type} in ${displayCity}, Hire ${type} in ${displayCity}, Reliable ${type} services ${displayCity}, ${type} professionals ${displayCity}, ${type} on Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Hire ${type} in ${displayCity} - Trusted Services on RENTS.ma`,
+          alt: `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`,
         },
       ],
     },
@@ -129,10 +129,10 @@ export default async function ServicePage({ params }) {
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Looking to hire the best ${type} services in ${displayCity}?
-    Explore professional and trusted service listings like "${listingTitle}" exclusively on RENTS.ma,
+    Explore professional and trusted service listings like "${listingTitle}" exclusively on Rents.ma,
     the leading platform for reliable services in Morocco. Find top-rated professionals offering ${type} services,
     compare options, and choose the most suitable provider for your needs. Whether you're seeking personal assistance,
-    home improvement services, or professional expertise, RENTS.ma connects you with verified service providers in ${displayCity}.
+    home improvement services, or professional expertise, Rents.ma connects you with verified service providers in ${displayCity}.
     Contact the service provider directly via phone or use the secure chat feature for inquiries and bookings.`;
 
 
@@ -186,7 +186,7 @@ export default async function ServicePage({ params }) {
               "@context": "https://schema.org",
               "@type": "Service",
               name: `${type} in ${displayCity}`,
-              description: `Details about ${type} services in ${displayCity}. Connect with trusted providers on RENTS.ma.`,
+              description: `Details about ${type} services in ${displayCity}. Connect with trusted providers on Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

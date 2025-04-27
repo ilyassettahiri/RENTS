@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} Store - RENTS.ma | Discover Trusted Businesses`; // Default title
-  let listingDescription = `Explore the ${url} store on RENTS.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
+  let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`; // Default title
+  let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
 
   try {
     // Fetch the listing data
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
 
   return {
 
-    title: `${listingTitle} | RENTS.ma`,
+    title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
     keywords: `Magasin ${url}, Entreprises de confiance, Services de location, Locations ${url}`,
     openGraph: {
@@ -55,21 +55,21 @@ export async function generateMetadata({ params }) {
       url: `https://rents.ma/fr/store/${url}`,
 
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       images: [
         {
           url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Magasin ${url} - RENTS.ma`,
+          alt: `Magasin ${url} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
 
-      title: `${listingTitle} | RENTS.ma`,
+      title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       image: listingPicture, // Remplacez par une image spécifique ou générique
     },
@@ -99,9 +99,9 @@ const LandingPage = ({ params }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `Magasin ${url} - RENTS.ma`,
+            name: `Magasin ${url} - Rents.ma`,
             url: `https://rents.ma/fr/store/${url}`,
-            description: `Découvrez des services et des locations fiables au magasin ${url} sur RENTS.ma.`,
+            description: `Découvrez des services et des locations fiables au magasin ${url} sur Rents.ma.`,
           }),
         }}
       />

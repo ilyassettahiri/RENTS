@@ -20,8 +20,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${displayCity} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
 
   try {
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Replace with a job-specific or generic image
           width: 1200,
           height: 630,
-          alt: `${type} Job in ${displayCity} - Apply on RENTS.ma`,
+          alt: `${type} Job in ${displayCity} - Apply on Rents.ma`,
         },
       ],
     },
@@ -139,10 +139,10 @@ export default async function JobPage({ params }) {
     const seller = attributes.seller || {};
 
     const seoDescription = `Looking for the best job opportunities in ${displayCity}?
-    Explore top ${type} job listings like "${listingTitle}" exclusively on RENTS.ma,
+    Explore top ${type} job listings like "${listingTitle}" exclusively on Rents.ma,
     the leading platform for reliable job postings in Morocco. Discover exciting career
     options, compare salaries, and apply directly to trusted employers. Whether you're
-    seeking full-time positions, part-time roles, or freelance gigs, RENTS.ma connects you
+    seeking full-time positions, part-time roles, or freelance gigs, Rents.ma connects you
     with verified companies hiring in ${displayCity}. Contact the employer directly or use the secure
     chat feature for more details and to apply with ease.`;
 

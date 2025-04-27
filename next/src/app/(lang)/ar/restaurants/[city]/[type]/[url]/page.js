@@ -88,8 +88,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/restaurants/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `أفضل المطاعم ${type} في ${cityLabel} - اكتشف النكهات على RENTS.ma`;
-  let listingDescription = `استكشف أفضل المطاعم ${type} في ${cityLabel}. احجز طاولة واستمتع بأطباق شهية وخدمة مميزة عبر RENTS.ma.`;
+  let listingTitle = `أفضل المطاعم ${type} في ${cityLabel} - اكتشف النكهات على Rents.ma`;
+  let listingDescription = `استكشف أفضل المطاعم ${type} في ${cityLabel}. احجز طاولة واستمتع بأطباق شهية وخدمة مميزة عبر Rents.ma.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -114,7 +114,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: `${listingDescription}`,
-    keywords: `أفضل المطاعم ${type} في ${cityLabel}, مطاعم ${type} الموثوقة ${cityLabel}, تجربة طعام ${cityLabel}, ${type} على RENTS.ma`,
+    keywords: `أفضل المطاعم ${type} في ${cityLabel}, مطاعم ${type} الموثوقة ${cityLabel}, تجربة طعام ${cityLabel}, ${type} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
@@ -165,7 +165,7 @@ export default async function RestaurantPage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `اكتشف مطاعم ${type} في ${cityLabel} عبر RENTS.ma. استمتع بتجربة طعام فريدة مع أطباق لذيذة وخدمة مميزة.`;
+    const seoDescription = `اكتشف مطاعم ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة طعام فريدة مع أطباق لذيذة وخدمة مميزة.`;
 
 
 

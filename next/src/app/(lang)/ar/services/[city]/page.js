@@ -121,28 +121,28 @@ export async function generateMetadata({ params }) {
   const cityLabel = getCityLabel(city);
 
   return {
-    title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-    description: `ابحث عن محترفين مهرة للعمل في ${cityLabel} على RENTS.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${cityLabel} اليوم!`,
-    keywords: `الخدمات المهنية في ${cityLabel}, توظيف محترفين مهرة في ${cityLabel}, مقدمو الخدمات في ${cityLabel}, خدمات موثوقة في ${cityLabel}, خدمات في ${cityLabel} على RENTS.ma`,
+    title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+    description: `ابحث عن محترفين مهرة للعمل في ${cityLabel} على Rents.ma. تواصل مع مقدمي الخدمات الموثوقين الذين يقدمون مجموعة واسعة من الخدمات لتلبية احتياجاتك. استكشف أفضل الخيارات في ${cityLabel} اليوم!`,
+    keywords: `الخدمات المهنية في ${cityLabel}, توظيف محترفين مهرة في ${cityLabel}, مقدمو الخدمات في ${cityLabel}, خدمات موثوقة في ${cityLabel}, خدمات في ${cityLabel} على Rents.ma`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/services/${city}`,
-      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
           width: 1200,
           height: 630,
-          alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
+          alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على RENTS.ma`,
-      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في RENTS.ma.`,
+      title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
+      description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
     },
     alternates: {
@@ -160,11 +160,11 @@ export default async function ServicesPageCity  ({ params })  {
   const { city } = params;
   const cityLabel = getCityLabel(city);
 
-  const seoTitle = `استأجر خدمات احترافية في ${cityLabel} - مزودو خدمات موثوقون على RENTS.ma`;
+  const seoTitle = `استأجر خدمات احترافية في ${cityLabel} - مزودو خدمات موثوقون على Rents.ma`;
 
   const seoDescription = `هل تبحث عن خدمات احترافية موثوقة في ${cityLabel}؟
-  اكتشف مجموعة واسعة من مقدمي الخدمات المهرة على RENTS.ma، المنصة الرائدة للإيجارات والخدمات الموثوقة في المغرب.
-  سواء كنت بحاجة إلى خدمات صيانة منزلية، إصلاح سيارات، أو خدمات تموين، يربطك RENTS.ma بأفضل مزودي الخدمات في ${cityLabel}.
+  اكتشف مجموعة واسعة من مقدمي الخدمات المهرة على Rents.ma، المنصة الرائدة للإيجارات والخدمات الموثوقة في المغرب.
+  سواء كنت بحاجة إلى خدمات صيانة منزلية، إصلاح سيارات، أو خدمات تموين، يربطك Rents.ma بأفضل مزودي الخدمات في ${cityLabel}.
   استكشف خيارات متنوعة، قارن الأسعار، وتواصل مباشرة مع مقدمي الخدمات عبر الهاتف أو ميزة الدردشة الآمنة لتجربة حجز خالية من المتاعب.`;
 
 
@@ -230,7 +230,7 @@ export default async function ServicesPageCity  ({ params })  {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `الخدمات المهنية في ${cityLabel} | RENTS.ma`,
+                name: `الخدمات المهنية في ${cityLabel} | Rents.ma`,
                 url: `https://rents.ma/ar/services/${city}`,
                 description: `استكشف خدمات مهنية موثوقة في ${cityLabel}. تواصل مع مقدمي الخدمات المهرة لتلبية احتياجاتك.`,
                 mainEntity: {

@@ -20,8 +20,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${displayCity} - Apply on RENTS.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on RENTS.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
+  let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`; // Default title
+  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
   try {
     // Fetch the listing data
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture, // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Emploi ${type} à ${displayCity} - Postulez sur RENTS.ma`,
+          alt: `Emploi ${type} à ${displayCity} - Postulez sur Rents.ma`,
         },
       ],
     },
@@ -137,10 +137,10 @@ export default async function JobPage({ params }) {
     // Use seller info from attributes.seller (if provided in your API)
     const seller = attributes.seller || {};
     const seoDescription = `Vous recherchez les meilleures opportunités d'emploi à ${displayCity} ?
-    Explorez les offres d'emploi en tant que ${type} telles que "${listingTitle}" uniquement sur RENTS.ma,
+    Explorez les offres d'emploi en tant que ${type} telles que "${listingTitle}" uniquement sur Rents.ma,
     la plateforme leader des offres d'emploi fiables au Maroc. Découvrez des carrières passionnantes,
     comparez les salaires et postulez directement auprès d'employeurs de confiance. Que vous recherchiez
-    un poste à temps plein, à temps partiel ou en freelance, RENTS.ma vous connecte avec des entreprises
+    un poste à temps plein, à temps partiel ou en freelance, Rents.ma vous connecte avec des entreprises
     vérifiées à ${displayCity}. Contactez l'employeur directement ou utilisez la fonctionnalité de chat sécurisé
     pour plus d'informations et postulez facilement.`;
 

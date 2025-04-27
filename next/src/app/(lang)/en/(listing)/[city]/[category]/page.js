@@ -120,15 +120,15 @@ export async function generateMetadata({ params }) {
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
 
   return {
-    title: `${seoCategory} rentals in ${displayCity} from $10/day | Rents.ma`,
+    title: `${seoCategory} rentals in ${displayCity} morocco from $10/day | Rents.ma`,
     description: `Discover top ${seoCategory} rentals options in ${displayCity}. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
     keywords: `${seoCategory} rentals ${displayCity}, ${displayCity} ${category} for rent, Best ${seoCategory} rentals ${displayCity}, Trusted ${seoCategory} rentals in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/${city}/${category}-rentals`,
-      title: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
-      description: `Explore trusted ${seoCategory} rentals options in ${displayCity} on RENTS.ma. Find the best listings from trusted providers.`,
+      title: `${seoCategory} rentals in ${displayCity} morocco from $8/day | Rents.ma`,
+      description: `Explore trusted ${seoCategory} rentals options in ${displayCity} on Rents.ma. Find the best listings from trusted providers.`,
       images: [
         {
           url: categoryImage, // Replace with a category-specific or generic image
@@ -140,8 +140,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
-      description: `Discover top ${seoCategory} rentals options in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
+      title: `${seoCategory} rentals in ${displayCity} morocco from $8/day | Rents.ma`,
+      description: `Discover top ${seoCategory} rentals options in ${displayCity} on Rents.ma. From quality listings to trusted providers, find the best rentals available in ${displayCity}.`,
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
@@ -182,9 +182,9 @@ export default async function HomeCategoryPage({ params }) {
   const displayCity = city === 'all-cities' ? 'All Morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
 
-  const seoTitle= `${seoCategory} rentals in ${displayCity} – RENTS.ma`;
+  const seoTitle= `${seoCategory} rentals in ${displayCity} – Rents.ma`;
 
-  const seoDescription = `Explore top ${seoCategory} rentals in ${displayCity} on RENTS.ma. From quality listings to trusted providers, find the best ${seoCategory} rentals available.`;
+  const seoDescription = `Explore top ${seoCategory} rentals in ${displayCity} on Rents.ma. From quality listings to trusted providers, find the best ${seoCategory} rentals available.`;
 
 
   const breadcrumbSchema = {
@@ -248,7 +248,7 @@ export default async function HomeCategoryPage({ params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: `${seoCategory} rentals in ${displayCity} from $8/day | Rents.ma`,
+              name: `${seoCategory} rentals in ${displayCity} morocco from $8/day | Rents.ma`,
               url: `https://rents.ma/en/${city}/${category}-for-rent`,
               description: `Explore the best ${seoCategory} rentals in ${displayCity}. Discover trusted listings and providers on RENTS.ma.`,
 

@@ -16,27 +16,27 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Emplois ${type} à ${displayCity} - Opportunités sur RENTS.ma`,
-    description: `Découvrez les meilleures offres d’emploi ${type} à ${displayCity} sur RENTS.ma. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance à ${displayCity} pour faire progresser votre carrière.`,
+    title: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
+    description: `Découvrez les meilleures offres d’emploi ${type} à ${displayCity} sur Rents.ma. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance à ${displayCity} pour faire progresser votre carrière.`,
     keywords: `Emplois ${type} à ${displayCity}, Offres d’emploi ${type} ${displayCity}, Carrières dans ${type} à ${displayCity}, Opportunités d’emploi ${type} à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/jobs/${city}/${type}`,
-      title: `Emplois ${type} à ${displayCity} - Opportunités sur RENTS.ma`,
-      description: `Explorez les meilleures opportunités d’emploi ${type} à ${displayCity} sur RENTS.ma. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
+      title: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
+      description: `Explorez les meilleures opportunités d’emploi ${type} à ${displayCity} sur Rents.ma. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
-          alt: `Emplois ${type} à ${displayCity} - Opportunités sur RENTS.ma`,
+          alt: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Emplois ${type} à ${displayCity} - Opportunités sur RENTS.ma`,
+      title: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
       description: `Découvrez les meilleures opportunités d’emploi ${type} à ${displayCity}. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
       image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
     },
@@ -55,12 +55,12 @@ export default async function JobsPageType  ({ params })  {
   const { city, type } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Trouvez les meilleures offres d'emploi de ${type} à ${displayCity} - Avancez dans votre carrière avec RENTS.ma`;
+  const seoTitle = `Trouvez les meilleures offres d'emploi de ${type} à ${displayCity} - Avancez dans votre carrière avec Rents.ma`;
 
   const seoDescription = `Vous cherchez des opportunités d'emploi en tant que ${type} à ${displayCity} ?
-  Explorez les dernières offres d'emploi adaptées à vos compétences sur RENTS.ma, la principale plateforme de recrutement au Maroc.
+  Explorez les dernières offres d'emploi adaptées à vos compétences sur Rents.ma, la principale plateforme de recrutement au Maroc.
   Connectez-vous avec des employeurs de confiance et découvrez des postes ${type} à temps plein, partiel et freelance à ${displayCity}.
-  Que vous souhaitiez évoluer dans votre carrière ou démarrer un nouveau défi, RENTS.ma vous offre un accès direct aux meilleures annonces.
+  Que vous souhaitiez évoluer dans votre carrière ou démarrer un nouveau défi, Rents.ma vous offre un accès direct aux meilleures annonces.
   Postulez directement ou contactez les recruteurs via le chat sécurisé pour plus d'informations.`;
 
 
@@ -129,7 +129,7 @@ export default async function JobsPageType  ({ params })  {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
-                name: `Emplois ${type} à ${displayCity} - RENTS.ma`,
+                name: `Emplois ${type} à ${displayCity} - Rents.ma`,
                 url: `https://rents.ma/fr/jobs/${city}/${type}`,
                 description: `Découvrez les meilleures offres d’emploi ${type} à ${displayCity}. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
 

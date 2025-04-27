@@ -60,28 +60,28 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
   return {
-    title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-    description: `Découvrez les meilleures activités à ${displayCity} sur RENTS.ma. Explorez une sélection d'activités de confiance offrant des expériences exceptionnelles dans tout le Maroc.`,
+    title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+    description: `Découvrez les meilleures activités à ${displayCity} sur Rents.ma. Explorez une sélection d'activités de confiance offrant des expériences exceptionnelles dans tout le Maroc.`,
     keywords: `Activités à ${displayCity}, Loisirs à ${displayCity}, Meilleures activités au Maroc, Activités locales à ${displayCity}, Activités de confiance à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/activities/${city}`,
-      title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-      description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur RENTS.ma.`,
+      title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+      description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur Rents.ma.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
+          alt: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur RENTS.ma`,
-      description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur RENTS.ma.`,
+      title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
+      description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur Rents.ma.`,
       image: '/favicon/android-chrome-512x512.png',
     },
     alternates: {
@@ -99,8 +99,8 @@ export default async function ActivitiesPageCity  ({ params })  {
   const { city } = params;
   const displayCity = city === 'all-cities' ? 'Tout le Maroc' : city;
 
-  const seoTitle = `Meilleures Activités à ${displayCity} - Découvrez les Activités sur RENTS.ma`;
-  const seoDescription = `Découvrez les meilleures activités à ${displayCity} sur RENTS.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles dans tout le Maroc.`;
+  const seoTitle = `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`;
+  const seoDescription = `Découvrez les meilleures activités à ${displayCity} sur Rents.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles dans tout le Maroc.`;
 
 
 
@@ -166,9 +166,9 @@ export default async function ActivitiesPageCity  ({ params })  {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: `Meilleures Activités à ${displayCity} | RENTS.ma`,
+                  name: `Meilleures Activités à ${displayCity} | Rents.ma`,
                   url: `https://rents.ma/fr/activities/${city}`,
-                  description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez des établissements de confiance sur RENTS.ma.`,
+                  description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez des établissements de confiance sur Rents.ma.`,
                       mainEntity: {
                     "@type": "ItemList",
                     itemListElement: [

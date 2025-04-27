@@ -8,28 +8,28 @@ export async function generateMetadata() {
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
 
   return {
-    title: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
-    description: 'Explore the top stores and businesses on RENTS.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
-    keywords: 'Stores in Morocco, RENTS.ma stores, Rental businesses, Trusted providers, Rental services in Morocco',
+    title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
+    description: 'Explore the top stores and businesses on Rents.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
+    keywords: 'Stores in Morocco, Rents.ma stores, Rental businesses, Trusted providers, Rental services in Morocco',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/stores',
-      title: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
-      description: 'Discover trusted businesses on RENTS.ma. Explore stores offering rentals for cars, properties, equipment, and more.',
+      title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
+      description: 'Discover trusted businesses on Rents.ma. Explore stores offering rentals for cars, properties, equipment, and more.',
       images: [
         {
           url: categoryImage, // Replace with a store-specific or generic image
           width: 1200,
           height: 630,
-          alt: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
+          alt: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Stores - RENTS.ma | Discover Trusted Businesses in Morocco',
-      description: 'Explore the top stores and businesses on RENTS.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
+      title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
+      description: 'Explore the top stores and businesses on Rents.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
       image: categoryImage, // Replace with a store-specific or generic image
     },
     alternates: {
@@ -56,9 +56,9 @@ export default function BusinessListPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'Stores - RENTS.ma',
+            name: 'Stores - Rents.ma',
             url: 'https://rents.ma/en/stores',
-            description: 'Explore trusted businesses offering rental services on RENTS.ma. Discover cars, properties, equipment, and more.',
+            description: 'Explore trusted businesses offering rental services on Rents.ma. Discover cars, properties, equipment, and more.',
             mainEntity: {
               "@type": "ItemList",
               itemListElement: [

@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/tours/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png';
-  let listingTitle = `Best ${type} Tour in ${displayCity} - Top Travel Experiences on RENTS.ma`;
-  let listingDescription = `Explore the finest ${type} tour in ${displayCity}. Discover top-rated travel experiences and book your next journey with trusted listings on RENTS.ma.`;
+  let listingTitle = `Best ${type} Tour in ${displayCity} - Top Travel Experiences on Rents.ma`;
+  let listingDescription = `Explore the finest ${type} tour in ${displayCity}. Discover top-rated travel experiences and book your next journey with trusted listings on Rents.ma.`;
 
   try {
     const response = await axios.get(listingEndpoint, {
@@ -104,7 +104,7 @@ export default async function TourPage({ params }) {
 
     const serviceData = response.data;
     const listingTitle = serviceData?.data?.attributes?.title;
-    const seoDescription = `Looking for the best ${type} tour in ${displayCity}? Discover top-rated travel experiences on RENTS.ma and book your next journey with trusted listings.`;
+    const seoDescription = `Looking for the best ${type} tour in ${displayCity}? Discover top-rated travel experiences on Rents.ma and book your next journey with trusted listings.`;
 
 
 
@@ -158,7 +158,7 @@ export default async function TourPage({ params }) {
               "@context": "https://schema.org",
               "@type": "Restaurant",
               name: `${type} in ${displayCity}`,
-              description: `Discover the best ${type} tours in ${displayCity} on RENTS.ma.`,
+              description: `Discover the best ${type} tours in ${displayCity} on Rents.ma.`,
               provider: {
                 "@type": "Organization",
                 name: "RENTS.ma",

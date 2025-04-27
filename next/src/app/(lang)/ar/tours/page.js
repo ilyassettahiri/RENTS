@@ -34,15 +34,15 @@ const generateCityJobsListItems = (cities) =>
 
 
 export const metadata = {
-  title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على RENTS.ma',
+  title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
   description:
-    'اكتشف أفضل الجولات في المغرب على RENTS.ma. استمتع بتجربة سياحية فريدة من نوعها مع جولات موثوقة تقدم تجارب سفر مميزة.',
-  keywords: 'جولات في المغرب، أفضل الجولات في المغرب، جولات سياحية موثوقة، تجربة سياحية مميزة، جولات على RENTS.ma',
+    'اكتشف أفضل الجولات في المغرب على Rents.ma. استمتع بتجربة سياحية فريدة من نوعها مع جولات موثوقة تقدم تجارب سفر مميزة.',
+  keywords: 'جولات في المغرب، أفضل الجولات في المغرب، جولات سياحية موثوقة، تجربة سياحية مميزة، جولات على Rents.ma',
   openGraph: {
     type: 'website',
     locale: 'ar_MA',
     url: 'https://rents.ma/ar/tours',
-    title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على RENTS.ma',
+    title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
     description:
       'اكتشف أفضل الجولات في المغرب. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.',
     images: [
@@ -50,13 +50,13 @@ export const metadata = {
         url: '/favicon/android-chrome-512x512.png',
         width: 1200,
         height: 630,
-        alt: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على RENTS.ma',
+        alt: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على RENTS.ma',
+    title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
     description:
       'اكتشف أفضل الجولات في المغرب. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.',
     image: '/favicon/android-chrome-512x512.png',
@@ -129,7 +129,7 @@ export default async function ToursPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'أفضل الجولات في المغرب | RENTS.ma',
+                  name: 'أفضل الجولات في المغرب | Rents.ma',
                   url: 'https://rents.ma/ar/tours',
                   description:
                   'اكتشف أفضل الجولات في المغرب. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.',

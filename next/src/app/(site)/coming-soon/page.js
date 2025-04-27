@@ -5,28 +5,28 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Coming Soon - RENTS.ma | Exciting Updates Await',
-    description: 'Stay tuned for exciting updates from RENTS.ma. Our latest features and services are coming soon!',
-    keywords: 'Coming soon, RENTS.ma updates, New features RENTS.ma, Rental services updates',
+    title: 'Coming Soon - Rents.ma | Exciting Updates Await',
+    description: 'Stay tuned for exciting updates from Rents.ma. Our latest features and services are coming soon!',
+    keywords: 'Coming soon, Rents.ma updates, New features Rents.ma, Rental services updates',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/coming-soon',
-      title: 'Coming Soon - RENTS.ma | Exciting Updates Await',
-      description: 'Discover the latest features and updates coming to RENTS.ma. Stay tuned for more!',
+      title: 'Coming Soon - Rents.ma | Exciting Updates Await',
+      description: 'Discover the latest features and updates coming to Rents.ma. Stay tuned for more!',
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
           width: 1200,
           height: 630,
-          alt: 'Coming Soon - RENTS.ma',
+          alt: 'Coming Soon - Rents.ma',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Coming Soon - RENTS.ma | Exciting Updates Await',
-      description: 'Stay updated on what’s coming next at RENTS.ma. New features and services are on the way!',
+      title: 'Coming Soon - Rents.ma | Exciting Updates Await',
+      description: 'Stay updated on what’s coming next at Rents.ma. New features and services are on the way!',
       image: '/favicon/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
     },
 
@@ -47,9 +47,9 @@ export default function ComingSoonPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: 'Coming Soon - RENTS.ma',
+            name: 'Coming Soon - Rents.ma',
             url: 'https://rents.ma/coming-soon',
-            description: 'Stay tuned for the latest updates and features coming to RENTS.ma.',
+            description: 'Stay tuned for the latest updates and features coming to Rents.ma.',
             potentialAction: {
               "@type": "InformAction",
               target: {

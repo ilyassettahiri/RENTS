@@ -144,7 +144,7 @@ export async function generateMetadata({ params }) {
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on RENTS.ma.`; // Default description
+  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
 
   try {
     // Fetch the listing data
@@ -267,9 +267,9 @@ export default async function ListingPage({ params }) {
 
 
     const seoDescription =`هل تبحث عن ${translatedCategory} المثالي للإيجار في ${cityLabel}؟
-    اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على RENTS.ma،
+    اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على Rents.ma،
     أفضل منصة لاستئجار ${translatedCategory} في ${cityLabel}. سواء كنت تبحث عن الجودة أو الأسعار المناسبة أو الموثوقية،
-    يوفر RENTS.ma مجموعة واسعة من الإعلانات الموثوقة لاستئجار ${cityLabel}.
+    يوفر Rents.ma مجموعة واسعة من الإعلانات الموثوقة لاستئجار ${cityLabel}.
     قارن الأسعار، واستكشف العروض الحصرية، وابحث عن الإيجار المثالي الذي يناسب احتياجاتك.
     تواصل مباشرة مع البائع عبر الهاتف للمساعدة الفورية أو استخدم ميزة الدردشة الآمنة
     للاستفسار عن التوافر وحجز الإيجار بكل سهولة.`;

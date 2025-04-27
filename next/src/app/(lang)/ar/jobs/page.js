@@ -32,15 +32,15 @@ const generateCityJobsListItems = (cities) =>
 
 export async function generateMetadata() {
   return {
-    title: 'وظائف في المغرب - ابحث عن فرص عمل على RENTS.ma',
+    title: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
     description:
-      'استكشف مجموعة واسعة من فرص العمل عبر المغرب على RENTS.ma. اكتشف الوظائف في صناعات مختلفة وتواصل مع أفضل أصحاب العمل في جميع أنحاء البلاد. ابدأ بحثك عن وظيفة اليوم!',
-    keywords: 'وظائف في المغرب, التوظيف في المغرب, فرص العمل, صناعات المغرب, وظائف على RENTS.ma',
+      'استكشف مجموعة واسعة من فرص العمل عبر المغرب على Rents.ma. اكتشف الوظائف في صناعات مختلفة وتواصل مع أفضل أصحاب العمل في جميع أنحاء البلاد. ابدأ بحثك عن وظيفة اليوم!',
+    keywords: 'وظائف في المغرب, التوظيف في المغرب, فرص العمل, صناعات المغرب, وظائف على Rents.ma',
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: 'https://rents.ma/ar/jobs',
-      title: 'وظائف في المغرب - ابحث عن فرص عمل على RENTS.ma',
+      title: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
       description:
         'اكتشف أحدث فرص العمل في المغرب. ابحث عن وظائف في صناعات متنوعة وتواصل مع أفضل أصحاب العمل.',
       images: [
@@ -48,15 +48,15 @@ export async function generateMetadata() {
           url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
-          alt: 'وظائف في المغرب - ابحث عن فرص عمل على RENTS.ma',
+          alt: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'وظائف في المغرب - ابحث عن فرص عمل على RENTS.ma',
+      title: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
       description:
-        'استكشف فرص العمل في المغرب. تواصل مع أفضل أصحاب العمل وابدأ رحلتك المهنية مع RENTS.ma.',
+        'استكشف فرص العمل في المغرب. تواصل مع أفضل أصحاب العمل وابدأ رحلتك المهنية مع Rents.ma.',
       image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {
@@ -127,7 +127,7 @@ export default async function JobsPage() {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebPage",
-                  name: 'وظائف في المغرب - RENTS.ma',
+                  name: 'وظائف في المغرب - Rents.ma',
                   url: 'https://rents.ma/ar/jobs',
                   description:
                     'استكشف مجموعة واسعة من فرص العمل في المغرب. اكتشف الوظائف في صناعات متنوعة وتواصل مع أفضل أصحاب العمل.',
