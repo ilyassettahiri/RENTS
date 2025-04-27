@@ -66,6 +66,77 @@ const categoryTranslationsAr = {
   billiard: 'Billard',
 };
 
+
+const seoCategoryMap = {
+  villas:          'Villa',
+  cars:            'Car',
+  apartments:      'Apartment',
+  motorcycles:     'Motorcycle',
+  surf:            'Surf',
+  transportation:  'Transportation',
+  bicycles:        'Bicycle',
+  boats:           'Boat',
+  'airport-taxis': 'Airport taxi',
+  riads:           'Riad',
+  scooters:        'Scooter',
+  diving:          'Diving',
+  trucks:          'Truck',
+  caravans:        'Caravan',
+  clothes:         'Clothing',
+  engins:          'Engin',
+  drones:          'Drone',
+  offices:         'Office',
+  'electrical-tools': 'Electrical tool',
+  football:        'Football',
+  tennis:          'Tennis',
+  furniture:       'Furniture',
+  gaming:          'Gaming',
+  golf:            'Golf',
+  'home-appliances': 'Home appliance',
+  jewelry:         'Jewelry',
+  ladders:         'Ladder',
+  lighting:        'Lighting',
+  books:           'Book',
+  shops:           'Shop',
+  houses:          'House',
+  'mechanical-tools': 'Mechanical tool',
+  boxing:          'Boxing',
+  cameras:         'Camera',
+  tents:           'Tent',
+  lands:           'Land',
+  audio:           'Audio',
+  tablets:         'Tablet',
+  laptops:         'Laptop',
+  'sound-systems': 'Sound system',
+  routers:         'Router',
+  chargers:        'Charger',
+  gym:             'Gym',
+  musical:         'Musical instrument',
+  'power-tools':   'Power tool',
+  'pressure-washers': 'Pressure washer',
+  printers:        'Printer',
+  hunting:         'Hunting',
+  billiard:        'Billiard',
+};
+
+
+// Build inverse map: "singular-rentals" -> plural key
+const rentalsToPlural = Object.fromEntries(
+  Object.entries(seoCategoryMap).map(
+    ([plural, singular]) => [`${singular.toLowerCase()}-rentals`, plural]
+  )
+);
+
+function normalizeCategory(slug) {
+  if (slug.endsWith('-for-rent')) {
+    return slug.replace(/-for-rent$/, '');
+  }
+  if (slug.endsWith('-rentals')) {
+    return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
+  }
+  return slug;
+}
+
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
 
 
@@ -116,7 +187,8 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const category = params.category.replace('-for-rent', '');
+  const raw = params.category;
+  const category = normalizeCategory(raw);
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -164,7 +236,8 @@ export async function generateMetadata({ params }) {
 
 export default async function HomeCategoryPage  ({ params })  {
   const { city } = params;
-  const category = params.category.replace('-for-rent', '');
+  const raw = params.category;
+  const category = normalizeCategory(raw);
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const displayCity = city === 'all-cities' ? 'tout le maroc' : city;
@@ -268,7 +341,7 @@ export default async function HomeCategoryPage  ({ params })  {
 
 
         {/* Render Category-Specific Content */}
-        <HomeViewCategory listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle}/>
       </MainLayout>
     );
 
@@ -276,7 +349,7 @@ export default async function HomeCategoryPage  ({ params })  {
         console.error('Error fetching Listing data:', error);
 
 
-        return <HomeViewCategory params={params} listingData={null} />;
+        return <HomeViewCategory params={params} listingData={null} category={category}/>;
   }
 };
 

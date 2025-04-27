@@ -131,7 +131,7 @@ const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
-export default function HomeViewCategory({listingData, params, seoTitle , seoDescription }) {
+export default function HomeViewCategory({listingData, params,category, seoTitle , seoDescription }) {
 
 
 
@@ -142,7 +142,7 @@ export default function HomeViewCategory({listingData, params, seoTitle , seoDes
   const { t } = useTranslation();
 
   const {city } = params;
-  const category = params.category.replace('-for-rent', '');
+
 
   const getsearchKeyword = searchParams.get('searchKeyword');
 
@@ -484,7 +484,7 @@ HomeViewCategory.propTypes = {
   }).isRequired,
 
     seoTitle: PropTypes.string.isRequired,
-
+    category: PropTypes.string.isRequired,
     seoDescription: PropTypes.string.isRequired,
 };
 

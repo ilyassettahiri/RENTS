@@ -13,14 +13,12 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useBoolean } from 'src/hooks/use-boolean';
 import Nav from 'src/layouts/account/nav';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { HEADER } from '../config-layout';
 import Header from './header';
 
 import Footer from './footer';
 
-const queryClient = new QueryClient();
 
 export default function MainLayout({ children, headerOnDark = false, disabledSpacing = false, headerColor = 'white', sx, ...other }) {
   const navOpen = useBoolean();
@@ -42,7 +40,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
 
   return (
 
-    <QueryClientProvider client={queryClient}>
+
 
 
         <Box
@@ -74,7 +72,7 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
           <Footer />
         </Box>
 
-    </QueryClientProvider>
+
 
 
   );

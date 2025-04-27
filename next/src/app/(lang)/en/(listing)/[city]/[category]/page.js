@@ -65,6 +65,23 @@ const seoCategoryMap = {
 };
 
 
+// Build inverse map: "singular-rentals" -> plural key
+const rentalsToPlural = Object.fromEntries(
+  Object.entries(seoCategoryMap).map(
+    ([plural, singular]) => [`${singular.toLowerCase()}-rentals`, plural]
+  )
+);
+
+function normalizeCategory(slug) {
+  if (slug.endsWith('-for-rent')) {
+    return slug.replace(/-for-rent$/, '');
+  }
+  if (slug.endsWith('-rentals')) {
+    return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
+  }
+  return slug;
+}
+
 function generateItemListStructuredData(listingData, city) {
   // Assuming you have a base URL for images (update if needed)
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
@@ -111,7 +128,10 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const category = params.category.replace('-for-rent', '');
+
+  const raw = params.category;
+  const category = normalizeCategory(raw);
+
   const displayCity = city === 'all-cities' ? 'all morocco' : city;
 
   const seoCategory = seoCategoryMap[category] || category;
@@ -177,7 +197,8 @@ export default async function HomeCategoryPage({ params }) {
 
 
   const { city } = params;
-  const category = params.category.replace('-for-rent', '');
+  const raw = params.category;
+  const category = normalizeCategory(raw);
 
   const displayCity = city === 'all-cities' ? 'all morocco' : city;
   const seoCategory = seoCategoryMap[category] || category;
@@ -276,7 +297,7 @@ export default async function HomeCategoryPage({ params }) {
           />
 
         {/* Render Category-Specific Content */}
-        <HomeViewCategory listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle} />
+        <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle} />
       </MainLayout>
 
 
@@ -288,7 +309,7 @@ export default async function HomeCategoryPage({ params }) {
     console.error('Error fetching Listing data:', error);
 
 
-    return <HomeViewCategory params={params} listingData={null} />;
+    return <HomeViewCategory params={params} listingData={null} category={category}/>;
   }
 }
 
