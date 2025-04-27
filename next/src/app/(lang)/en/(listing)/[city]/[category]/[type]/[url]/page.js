@@ -191,6 +191,8 @@ export default async function ListingPage({ params }) {
       },
     }));
 
+    const seoTitle= `${seoCategory} rental in ${displayCity} - cheap ${seoCategory} hire`;
+
     const seoDescription = `Looking for the perfect ${seoCategory} rental in ${displayCity}?
     Discover premium options like "${listingTitle}" available exclusively on RENTS.ma,`;
 
@@ -329,7 +331,7 @@ export default async function ListingPage({ params }) {
 
 
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData}  seoDescription={seoDescription}/>
+        <ListingView params={params} listingData={listingData}  seoDescription={seoDescription} seoTitle={seoTitle}/>
       </MainLayout>
     );
 

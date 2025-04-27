@@ -263,6 +263,9 @@ export default async function ListingPage({ params }) {
       },
     }));
 
+    const seoTitle = `تأجير ${translatedCategory} في ${cityLabel} – تأجير رخيص لـ${translatedCategory}`;
+
+
     const seoDescription =`هل تبحث عن ${translatedCategory} المثالي للإيجار في ${cityLabel}؟
     اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على RENTS.ma،
     أفضل منصة لاستئجار ${translatedCategory} في ${cityLabel}. سواء كنت تبحث عن الجودة أو الأسعار المناسبة أو الموثوقية،
@@ -407,7 +410,7 @@ export default async function ListingPage({ params }) {
 
 
         {/* عرض محتوى القائمة */}
-        <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
+        <ListingView params={params} listingData={listingData} seoDescription={seoDescription} seoTitle={seoTitle}/>
       </MainLayout>
     );
 

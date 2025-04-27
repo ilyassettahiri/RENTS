@@ -205,6 +205,9 @@ export default async function ListingPage({ params }) {
       },
     }));
 
+    const seoTitle = `Location de ${translatedCategory} à ${displayCity} – location pas chère de ${translatedCategory}`;
+
+
     const seoDescription = `Vous recherchez le ${translatedCategory} parfait en location à ${displayCity} ?
     Découvrez des options premium comme « ${listingTitle} » disponibles exclusivement sur RENTS.ma,
     la meilleure plateforme pour la location de ${translatedCategory} à ${displayCity}. Que vous recherchiez la qualité,
@@ -346,7 +349,7 @@ export default async function ListingPage({ params }) {
 
 
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData} seoDescription={seoDescription}/>
+        <ListingView params={params} listingData={listingData} seoDescription={seoDescription} seoTitle={seoTitle}/>
       </MainLayout>
     );
 

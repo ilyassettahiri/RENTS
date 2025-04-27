@@ -147,8 +147,9 @@ export default function ListingView({ params, listingData, seoDescription }) {
                   favorites={favorites}
                   onFavoriteToggle={handleFavoriteToggle}
                 />
+                <Typography variant="h2" sx={{ display: 'none'}}> {seoTitle}</Typography>
 
-                {/* <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography> */}
+                <Typography sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 
@@ -253,4 +254,5 @@ ListingView.propTypes = {
   }).isRequired,
   listingData: PropTypes.object,
   seoDescription: PropTypes.string.isRequired,
+  seoTitle: PropTypes.string.isRequired,
 };
