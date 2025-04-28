@@ -9,6 +9,64 @@ import { useRouter } from 'src/routes/hooks';
 import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";
 
+
+// Plural-to-singular map for SEO slugs
+const seoCategoryMap = {
+
+  cars:              'car',
+  villas:            'villa',
+  apartments:        'apartment',
+  houses:            'house',
+  offices:           'office',
+  motorcycles:       'motorcycle',
+  surf:              'surf',
+  transportation:    'transportation',
+  bicycles:          'bicycle',
+  boats:             'boat',
+  'airport-taxis':   'airport-taxi',
+  riads:             'riad',
+  scooters:          'scooter',
+  diving:            'diving',
+  trucks:            'truck',
+  caravans:          'caravan',
+  clothes:           'clothing',
+  engins:            'engin',
+  drones:            'drone',
+
+  'electrical-tools':'electrical-tool',
+  football:          'football',
+  tennis:            'tennis',
+  furniture:         'furniture',
+  gaming:            'gaming',
+  golf:              'golf',
+  'home-appliances':'home-appliance',
+  jewelry:           'jewelry',
+  ladders:           'ladder',
+  lighting:          'lighting',
+  books:             'book',
+  shops:             'shop',
+
+  'mechanical-tools':'mechanical-tool',
+  boxing:            'boxing',
+  cameras:           'camera',
+  tents:             'tent',
+  lands:             'land',
+  audio:             'audio',
+  tablets:           'tablet',
+  laptops:           'laptop',
+  'sound-systems':  'sound-system',
+  routers:           'router',
+  chargers:          'charger',
+  gym:               'gym',
+  musical:           'musical-instrument',
+  'power-tools':     'power-tool',
+  'pressure-washers':'pressure-washer',
+  printers:          'printer',
+  hunting:           'hunting',
+  billiard:          'billiard',
+};
+
+
 // The authentication context
 export const AuthContext = createContext({
   isAuthenticated: false,
@@ -89,9 +147,12 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
   const handleCategoryClick = useCallback(async (category) => {
     setSelectedCategory(category);
 
+    const slug = seoCategoryMap[category] || category;
+    const city = "all-morocco"; // Default city value
     try {
-      const city = "all-morocco"; // Default city value
-      await router.push(`/en/${city}/${category}-for-rent`);
+
+
+      await router.push(`/en/${city}/${slug}-rentals`);
     } catch (error) {
       console.error('Router push error:', error);
     }

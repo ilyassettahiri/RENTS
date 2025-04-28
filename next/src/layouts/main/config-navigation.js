@@ -141,15 +141,16 @@ export const navConfig = (lang = 'en') => {
 
   return [
 
-
+    { title: 'Activities', path: langPaths.activitie.activities },
+    { title: 'Tours', path: langPaths.tour.tours },
     { title: 'Restaurants', path: langPaths.restaurant.restaurants },
 
-    { title: 'Tours', path: langPaths.tour.tours },
 
-    { title: 'Activities', path: langPaths.activitie.activities },
+
+
     { title: 'Service Providers', path: langPaths.career.jobs },
     { title: 'Jobs', path: langPaths.job.jobbs },
-    { title: 'Business', path: langPaths.eLearning.courses },
+    { title: 'Stores', path: langPaths.eLearning.courses },
     {
       title: 'All',
       path: `/${lang}${paths.pages}`,

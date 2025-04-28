@@ -5,6 +5,7 @@ import CrudService from "src/services/cruds-service";
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
 import { useRouter, useSearchParams} from 'src/routes/hooks';
+import Typography from '@mui/material/Typography';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -305,48 +306,51 @@ export default function BusinessListView() {
       <Stack  sx={{ my: 5 }}/>
 
 
+
       <Stack
         direction="row"
         alignItems="center"
         justifyContent="space-between"
-
-        sx={{ pb: 4 , }}
-
+        sx={{ pb: 4 }}
       >
-        <Button
-          color="primary"
-          variant="contained"
-          startIcon={<Iconify icon="carbon:filter" width={18} />}
-          onClick={mobileOpen.onTrue}
-          sx={{ display: { md: 'none' } }}
-        >
-          Filters
-        </Button>
+        {/* Left group: Filters + Count */}
+        <Stack direction="row" alignItems="center">
+          <Button
+            color="primary"
+            variant="contained"
+            startIcon={<Iconify icon="carbon:filter" width={18} />}
+            onClick={mobileOpen.onTrue}
+            sx={{ display: { xs: 'flex', md: 'none' } }}
+          >
+            Filters
+          </Button>
 
-        <Stack/>
-
-        <Stack
-          direction={{
-            xs: 'column-reverse',
-            md: 'row',
-          }}
-
-        >
-
-
-
-            <Stack direction="row" alignItems="center" justifyContent="space-between" >
-
-
-              <ProductSort  sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-
-            </Stack>
-
-
-
-
-
+          <Typography
+            variant="body1"
+            sx={{
+              ml: 2 // always 2 units to the right of whatever precedes it
+            }}
+          >
+            {canReset ? (
+              <>
+                <strong>{dataFiltered.length}</strong>
+                <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
+                  of {initialData?.pagination?.total ?? 0} results found
+                </Box>
+              </>
+            ) : (
+              <>
+                <strong>{initialData?.pagination?.total ?? 0}</strong>
+                <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
+                  results found
+                </Box>
+              </>
+            )}
+          </Typography>
         </Stack>
+
+        {/* Right: Sort dropdown */}
+        <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
       </Stack>
 
 
