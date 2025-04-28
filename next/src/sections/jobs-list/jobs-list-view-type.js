@@ -349,12 +349,12 @@ export default function JobsListViewType({listingData, params, seoTitle , seoDes
                             <Box>
                               <strong>{dataFiltered.length}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                of {jobs.length} results found
+                                of {initialData?.pagination?.total ?? 0} results found
                               </Box>
                             </Box>
                           ) : (
                             <Box>
-                              <strong>{jobs.length}</strong>
+                              <strong>{initialData?.pagination?.total ?? 0}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
                                   results found
                               </Box>

@@ -425,12 +425,12 @@ export default function HomeViewCategory({listingData, params,category, seoTitle
                 <Box>
                   <strong>{dataFiltered.length}</strong>
                   <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                    of {InitialListings.length} results found
+                    of {homeData?.pagination?.total ?? 0} results found
                   </Box>
                 </Box>
               ) : (
                 <Box>
-                  <strong>{InitialListings.length}</strong>
+                  <strong>{homeData?.pagination?.total ?? 0}</strong>
                   <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
                       results found
                   </Box>
