@@ -193,13 +193,7 @@ const rentalsToPlural = Object.fromEntries(
 );
 
 function normalizeCategory(slug) {
-  if (slug.endsWith('-for-rent')) {
-    return slug.replace(/-for-rent$/, '');
-  }
-  if (slug.endsWith('-rentals')) {
-    return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
-  }
-  return slug;
+  return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
 }
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;

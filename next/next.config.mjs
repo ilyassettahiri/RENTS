@@ -6,7 +6,10 @@
 const seoCategoryMap = {
 
   cars:              'car',
-
+  villas:            'villa',
+  apartments:        'apartment',
+  houses:            'house',
+  offices:           'office',
   motorcycles:       'motorcycle',
   surf:              'surf',
   transportation:    'transportation',

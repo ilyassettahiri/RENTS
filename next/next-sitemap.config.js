@@ -111,6 +111,60 @@ const config = {
       ];
 
 
+      const seoCategoryMap = {
+        cars:              'car',
+        motorcycles:       'motorcycle',
+        surf:              'surf',
+        transportation:    'transportation',
+        bicycles:          'bicycle',
+        boats:             'boat',
+        'airport-taxis':   'airport-taxi',
+        riads:             'riad',
+        scooters:          'scooter',
+        diving:            'diving',
+        trucks:            'truck',
+        caravans:          'caravan',
+        clothes:           'clothing',
+        engins:            'engin',
+        drones:            'drone',
+        'electrical-tools':'electrical-tool',
+        football:          'football',
+        tennis:            'tennis',
+        furniture:         'furniture',
+        gaming:            'gaming',
+        golf:              'golf',
+        'home-appliances':'home-appliance',
+        jewelry:           'jewelry',
+        ladders:           'ladder',
+        lighting:          'lighting',
+        books:             'book',
+        shops:             'shop',
+        'mechanical-tools':'mechanical-tool',
+        boxing:            'boxing',
+        cameras:           'camera',
+        tents:             'tent',
+        lands:             'land',
+        audio:             'audio',
+        tablets:           'tablet',
+        laptops:           'laptop',
+        'sound-systems':   'sound-system',
+        routers:           'router',
+        chargers:          'charger',
+        gym:               'gym',
+        musical:           'musical-instrument',
+        'power-tools':     'power-tool',
+        'pressure-washers':'pressure-washer',
+        printers:          'printer',
+        hunting:           'hunting',
+        billiard:          'billiard',
+
+
+        villas:            'villa',
+        apartments:        'apartment',
+        houses:            'house',
+        offices:           'office',
+      };
+
 
       const cities = [
         { value: 'casablanca', label: 'Casablanca' },
@@ -280,19 +334,23 @@ const config = {
           categories.flatMap(category => {
 
             const categoryForRent = `${category.value}-for-rent`;
+            const seoRental = `${seoCategoryMap[category.value]}-rentals`;
+
 
             return [
 
 
                 {
-                  loc: `/${lang}/${city.value}/${categoryForRent}`,
+                  loc: `/${lang}/${city.value}/${category.value}/${categoryForRent}`,
 
 
 
                 },
 
 
-
+                {
+                  loc: `/${lang}/${city.value}/${seoRental}`,
+                },
 
 
 
