@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo  } from 'react';
 
 import PropTypes from 'prop-types';
 
+import Box from '@mui/material/Box';
 
 import Container from '@mui/material/Container';
 import { useSetState } from 'src/hooks/use-set-state';
@@ -352,12 +353,12 @@ export default function JobsListViewCity({listingData, params, seoTitle , seoDes
                             <Box>
                               <strong>{dataFiltered.length}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                of {InitialListings.length} results found
+                                of {jobs.length} results found
                               </Box>
                             </Box>
                           ) : (
                             <Box>
-                              <strong>{InitialListings.length}</strong>
+                              <strong>{jobs.length}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
                                   results found
                               </Box>

@@ -396,12 +396,12 @@ export default function RestaurantsListViewCity({listingData, params, seoTitle ,
                             <Box>
                               <strong>{dataFiltered.length}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                of {InitialListings.length} results found
+                                of {services.length} results found
                               </Box>
                             </Box>
                           ) : (
                             <Box>
-                              <strong>{InitialListings.length}</strong>
+                              <strong>{services.length}</strong>
                               <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
                                   results found
                               </Box>
