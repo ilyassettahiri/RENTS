@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 
+
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -22,7 +23,17 @@ import ListingHeader from 'src/sections/listing-page/listing-header';
 import Map from 'src/components/map';
 import ServicesList from 'src/sections/components/services/list/services-list';
 
-
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 // ----------------------------------------------------------------------
 
 export default function TourPageView({ params, serviceData, seoDescription }) {
@@ -145,7 +156,7 @@ export default function TourPageView({ params, serviceData, seoDescription }) {
                 />
 
 
-                <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
+                <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
 
 
 

@@ -67,79 +67,62 @@ const categoryTranslationsAr = {
 };
 
 
-const seoCategoryMap = {
-  villas:          'Villa',
-  cars:            'Car',
-  apartments:      'Apartment',
-  motorcycles:     'Motorcycle',
-  surf:            'Surf',
-  transportation:  'Transportation',
-  bicycles:        'Bicycle',
-  boats:           'Boat',
-  'airport-taxis': 'Airport taxi',
-  riads:           'Riad',
-  scooters:        'Scooter',
-  diving:          'Diving',
-  trucks:          'Truck',
-  caravans:        'Caravan',
-  clothes:         'Clothing',
-  engins:          'Engin',
-  drones:          'Drone',
-  offices:         'Office',
-  'electrical-tools': 'Electrical tool',
-  football:        'Football',
-  tennis:          'Tennis',
-  furniture:       'Furniture',
-  gaming:          'Gaming',
-  golf:            'Golf',
-  'home-appliances': 'Home appliance',
-  jewelry:         'Jewelry',
-  ladders:         'Ladder',
-  lighting:        'Lighting',
-  books:           'Book',
-  shops:           'Shop',
-  houses:          'House',
-  'mechanical-tools': 'Mechanical tool',
-  boxing:          'Boxing',
-  cameras:         'Camera',
-  tents:           'Tent',
-  lands:           'Land',
-  audio:           'Audio',
-  tablets:         'Tablet',
-  laptops:         'Laptop',
-  'sound-systems': 'Sound system',
-  routers:         'Router',
-  chargers:        'Charger',
-  gym:             'Gym',
-  musical:         'Musical instrument',
-  'power-tools':   'Power tool',
-  'pressure-washers': 'Pressure washer',
-  printers:        'Printer',
-  hunting:         'Hunting',
-  billiard:        'Billiard',
+
+
+const pluralCategoryMap = {
+  car:               'cars',
+  villa:             'villas',
+  apartment:         'apartments',
+  house:             'houses',
+  office:            'offices',
+  motorcycle:        'motorcycles',
+  surf:              'surf',
+  transportation:    'transportation',
+  bicycle:           'bicycles',
+  boat:              'boats',
+  'airport-taxi':    'airport-taxis',
+  riad:              'riads',
+  scooter:           'scooters',
+  diving:            'diving',
+  truck:             'trucks',
+  caravan:           'caravans',
+  clothing:          'clothes',
+  engin:             'engins',
+  drone:             'drones',
+  'electrical-tool': 'electrical-tools',
+  football:          'football',
+  tennis:            'tennis',
+  furniture:         'furniture',
+  gaming:            'gaming',
+  golf:              'golf',
+  'home-appliance':  'home-appliances',
+  jewelry:           'jewelry',
+  ladder:            'ladders',
+  lighting:          'lighting',
+  book:              'books',
+  shop:              'shops',
+  'mechanical-tool': 'mechanical-tools',
+  boxing:            'boxing',
+  camera:            'cameras',
+  tent:              'tents',
+  land:              'lands',
+  audio:             'audio',
+  tablet:            'tablets',
+  laptop:            'laptops',
+  'sound-system':    'sound-systems',
+  router:            'routers',
+  charger:           'chargers',
+  gym:               'gym',
+  'musical-instrument': 'musical',
+  'power-tool':      'power-tools',
+  'pressure-washer': 'pressure-washers',
+  printer:           'printers',
+  hunting:           'hunting',
+  billiard:          'billiard',
 };
 
 
-const slugify = (str) =>
-  str
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-')       // spaces → dashes
-    .replace(/[^\w-]/g, '');    // keep only letters/numbers/dashes
 
-// Build inverse map: "singular-rentals" -> plural key
-const rentalsToPlural = Object.fromEntries(
-  Object.entries(seoCategoryMap).map(
-    ([plural, singular]) => [
-      `${slugify(singular)}-rentals`, // slugified singular + suffix
-      plural
-    ]
-  )
-);
-
-function normalizeCategory(slug) {
-  return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
-}
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
 
@@ -173,9 +156,9 @@ function generateItemListStructuredData(listingData, city) {
           "priceCurrency": "MAD",
           "price": price,
           "availability": "https://schema.org/InStock",
-          "url": `https://rents.ma/fr/${city}/${category}/${url}`
+          "url": `https://rents.ma/fr/${city}/${category}/${category}-for-rent/${url}`
         },
-        "url": `https://rents.ma/fr/${city}/${category}/${url}`
+        "url": `https://rents.ma/fr/${city}/${category}/${category}-for-rent/${url}`
       }
     };
   });
@@ -192,7 +175,10 @@ function generateItemListStructuredData(listingData, city) {
 export async function generateMetadata({ params }) {
   const { city } = params;
   const raw = params.category;
-  const category = normalizeCategory(raw);
+  const singular = raw.replace(/-rentals$/, '');
+
+
+  const category = pluralCategoryMap[singular];
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -205,7 +191,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/${city}/${category}-for-rent`,
+      url: `https://rents.ma/fr/${city}/${singular}-rentals`,
       title: `Location de ${translatedCategory} à ${displayCity} – Rents.ma`,
       description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
       images: [
@@ -224,11 +210,11 @@ export async function generateMetadata({ params }) {
       image: categoryImage, // Replace with a category-specific or generic image
     },
     alternates: {
-      canonical: `https://rents.ma/fr/${city}/${category}-for-rent`,
+      canonical: `https://rents.ma/fr/${city}/${singular}-rentals`,
       languages: {
-        en: `https://rents.ma/en/${city}/${category}-for-rent`,
-        ar: `https://rents.ma/ar/${city}/${category}-for-rent`,
-        fr: `https://rents.ma/fr/${city}/${category}-for-rent`,
+        en: `https://rents.ma/en/${city}/${singular}-for-rentals`,
+        ar: `https://rents.ma/ar/${city}/${singular}-for-rentals`,
+        fr: `https://rents.ma/fr/${city}/${singular}-for-rentals`,
       },
     },
   };
@@ -241,7 +227,11 @@ export async function generateMetadata({ params }) {
 export default async function HomeCategoryPage  ({ params })  {
   const { city } = params;
   const raw = params.category;
-  const category = normalizeCategory(raw);
+  const singular = raw.replace(/-rentals$/, '');
+
+
+  const category = pluralCategoryMap[singular];
+
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
@@ -250,6 +240,30 @@ export default async function HomeCategoryPage  ({ params })  {
   const seoTitle = `Location de ${translatedCategory} à ${displayCity} – Rents.ma`;
   const seoDescription = `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`;
 
+  const seoH3 = `Offres de location de ${translatedCategory} abordables près de chez vous à ${displayCity}`;
+
+
+  const seoPagedetail = `
+    Trouver et réserver ${translatedCategory} à ${displayCity} n’a jamais été aussi simple grâce à Rents.ma, la plateforme de référence qui met en relation locataires et prestataires de confiance dans toutes les régions du Maroc.
+    Que vous soyez un résident à la recherche d’un week-end détente ou un visiteur désireux d’explorer ${displayCity}, saisissez simplement votre destination dans la barre de recherche, sélectionnez la catégorie « ${translatedCategory} » et découvrez des centaines d’annonces adaptées à vos besoins.
+    Notre interface intuitive vous permet de filtrer vos résultats par fourchette de prix, dates de disponibilité, note du prestataire, avis clients, équipements inclus, type de carburant, capacité d’accueil, surface, et bien d’autres critères spécifiques à la location de ${translatedCategory}.
+    Chaque fiche annonce est enrichie de photos haute résolution et d’une description détaillée : caractéristiques techniques, options de confort, politique de nettoyage, modalités d’annulation, et conditions de dépôt de garantie sont clairement indiquées.
+    Une fois votre ${translatedCategory} idéal repéré, accédez à son calendrier de disponibilité en temps réel et visualisez le détail des tarifs jour par jour, y compris les éventuels frais supplémentaires.
+    Notre moteur de réservation sécurisé vous guide étape par étape : choisissez la durée de location, ajoutez vos options (assurance tous risques, GPS, siège bébé, services de ménage, équipements spécialisés), puis validez en quelques clics avec votre pièce d’identité ou permis de conduire.
+    Rents.ma propose plusieurs moyens de paiement : cartes bancaires, virements, portefeuilles électroniques, et même paiement à la livraison dans certaines villes, pour vous offrir une flexibilité maximale.
+    Après confirmation, vous recevez immédiatement un e-mail et un SMS contenant votre numéro de réservation, les instructions de prise en charge et les coordonnées directes du prestataire.
+    Le jour J, présentez votre confirmation et vos documents sur le lieu de retrait ou optez pour la livraison à domicile si cette option est disponible.
+    Avant de partir, effectuez ensemble l’état des lieux de votre ${translatedCategory} pour préciser toute éventuelle anomalie et éviter les litiges ultérieurs.
+    Gardez l’esprit serein grâce à notre assistance 24/7 : dépannage, remplacement d’urgence ou simple conseil, notre équipe est à votre écoute à tout moment.
+    À la fin de votre période de location, coordonnez le retour via notre messagerie sécurisée : restitution à l’emplacement initial, dépôt dans un parking dédié, ou collecte par le prestataire selon vos préférences.
+    Vous récupérez votre dépôt de garantie sous 48 heures après contrôle satisfaisant de l’état du ${translatedCategory}.
+    Besoin de prolonger votre séjour ? Connectez-vous à votre compte Rents.ma, accédez à vos réservations actives et envoyez une demande d’extension : la plupart des prestataires répondent en quelques heures.
+    À l’issue de chaque location, partagez votre expérience et consultez les évaluations des autres utilisateurs pour garantir une transparence et une qualité de service optimales.
+    Pour les professionnels et les contrats longue durée, Rents.ma propose des offres sur mesure : tarifs négociés, conditions flexibles, gestion dédiée et packs tout inclus (assurance, maintenance, support).
+    Notre rubrique “Offres écoresponsables” met en avant les véhicules électriques, hybrides et les logements équipés de panneaux solaires pour répondre à vos engagements environnementaux.
+    Profitez également de promotions saisonnières et d’un programme de fidélité qui récompense chaque réservation.
+    En résumé, Rents.ma vous offre une solution complète et fiable pour louer un(e) ${translatedCategory} à ${displayCity}, de la recherche initiale jusqu’au retour, avec un service client réactif et des prestataires rigoureusement sélectionnés.
+  `;
 
 
 
@@ -273,7 +287,7 @@ export default async function HomeCategoryPage  ({ params })  {
         "@type": "ListItem",
         "position": 3,
         "name": translatedCategory,
-        "item": `https://rents.ma/fr/${city}/${category}`
+        "item": `https://rents.ma/fr/${city}/${singular}-rentals`
       },
 
     ]
@@ -302,6 +316,37 @@ export default async function HomeCategoryPage  ({ params })  {
     const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": `Comment réserver une location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Recherchez les ${translatedCategory} disponibles à ${displayCity}, sélectionnez vos dates, choisissez les options (assurance, GPS, etc.), puis effectuez le paiement. Vous recevrez une confirmation instantanée par email et SMS.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Quels documents dois-je fournir pour louer un(e) ${translatedCategory} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Vous devez présenter un permis de conduire valide (pour les véhicules) ou une pièce d’identité, ainsi qu’une carte bancaire pour le dépôt de garantie. Certains prestataires peuvent demander une preuve de domicile ou une pièce d’identité supplémentaire.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Puis-je prolonger ma location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Oui : connectez-vous à votre compte Rents.ma, accédez à vos réservations actives et soumettez une demande de prolongation. La plupart des prestataires répondent en quelques heures et ajustent votre réservation automatiquement.`
+          }
+        }
+      ]
+    };
+
 
     return (
       <MainLayout headerOnDark headerColor="white">
@@ -314,7 +359,7 @@ export default async function HomeCategoryPage  ({ params })  {
               "@context": "https://schema.org",
               "@type": "WebPage",
               name: `Locations de ${translatedCategory} à ${displayCity} | Rents.ma`,
-              url: `https://rents.ma/fr/${city}/${category}-for-rent`,
+              url: `https://rents.ma/fr/${city}/${category}-rentals`,
               description: `Location de ${translatedCategory} à ${displayCity} sur Rents.ma. Des annonces de qualité et des fournisseurs de confiance vous attendent à ${displayCity}.`,
 
             }),
@@ -343,9 +388,18 @@ export default async function HomeCategoryPage  ({ params })  {
           />
 
 
+          <Script
+            type="application/ld+json"
+            id="faq-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqSchema)
+            }}
+          />
+
+
 
         {/* Render Category-Specific Content */}
-        <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle} seoPagedetail={seoPagedetail} seoH3={seoH3} />
       </MainLayout>
     );
 
@@ -353,7 +407,7 @@ export default async function HomeCategoryPage  ({ params })  {
         console.error('Error fetching Listing data:', error);
 
 
-        return <HomeViewCategory params={params} listingData={null} category={category}/>;
+        return <HomeViewCategory params={params} listingData={null} category={category} seoPagedetail={seoPagedetail} />;
   }
 };
 

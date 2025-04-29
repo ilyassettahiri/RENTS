@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
+
+
 import PropTypes from 'prop-types';
 import Typography from '@mui/material/Typography';
 
@@ -129,7 +131,17 @@ const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
 
 const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
-
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 export default function HomeViewCity({listingData, params, seoTitle , seoDescription }) {
 
@@ -334,7 +346,6 @@ export default function HomeViewCity({listingData, params, seoTitle , seoDescrip
             <HomeHero tours={categories} categoryy="apartments"/>
 
             <Typography variant="h1" sx={{ display: 'none'}}> {seoTitle}</Typography>
-            <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
 
 
 
@@ -465,6 +476,7 @@ export default function HomeViewCity({listingData, params, seoTitle , seoDescrip
         </Stack>
 
 
+        <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
 
 
 

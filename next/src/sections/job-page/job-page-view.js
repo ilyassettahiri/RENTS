@@ -6,6 +6,7 @@ import { useState, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 
+
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -22,6 +23,17 @@ import JobList from 'src/sections/components/services/list/job-list';
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
 
 // ----------------------------------------------------------------------
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 export default function JobPageView({ params, jobData, seoDescription }) {
 
@@ -93,7 +105,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-                  <Typography variant="h2" sx={{ display: 'none'}}> {seoDescription}</Typography>
+                  <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
 
 
                   <Grid xs={12} md={5} lg={4}

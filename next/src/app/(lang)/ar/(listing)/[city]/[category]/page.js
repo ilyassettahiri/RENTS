@@ -65,56 +65,58 @@ const cities = [
   { value: 'all-morocco', label: 'جميع أنحاء المغرب' },
 ];
 
-const seoCategoryMap = {
-  villas:          'Villa',
-  cars:            'Car',
-  apartments:      'Apartment',
-  motorcycles:     'Motorcycle',
-  surf:            'Surf',
-  transportation:  'Transportation',
-  bicycles:        'Bicycle',
-  boats:           'Boat',
-  'airport-taxis': 'Airport taxi',
-  riads:           'Riad',
-  scooters:        'Scooter',
-  diving:          'Diving',
-  trucks:          'Truck',
-  caravans:        'Caravan',
-  clothes:         'Clothing',
-  engins:          'Engin',
-  drones:          'Drone',
-  offices:         'Office',
-  'electrical-tools': 'Electrical tool',
-  football:        'Football',
-  tennis:          'Tennis',
-  furniture:       'Furniture',
-  gaming:          'Gaming',
-  golf:            'Golf',
-  'home-appliances': 'Home appliance',
-  jewelry:         'Jewelry',
-  ladders:         'Ladder',
-  lighting:        'Lighting',
-  books:           'Book',
-  shops:           'Shop',
-  houses:          'House',
-  'mechanical-tools': 'Mechanical tool',
-  boxing:          'Boxing',
-  cameras:         'Camera',
-  tents:           'Tent',
-  lands:           'Land',
-  audio:           'Audio',
-  tablets:         'Tablet',
-  laptops:         'Laptop',
-  'sound-systems': 'Sound system',
-  routers:         'Router',
-  chargers:        'Charger',
-  gym:             'Gym',
-  musical:         'Musical instrument',
-  'power-tools':   'Power tool',
-  'pressure-washers': 'Pressure washer',
-  printers:        'Printer',
-  hunting:         'Hunting',
-  billiard:        'Billiard',
+
+
+const pluralCategoryMap = {
+  car:               'cars',
+  villa:             'villas',
+  apartment:         'apartments',
+  house:             'houses',
+  office:            'offices',
+  motorcycle:        'motorcycles',
+  surf:              'surf',
+  transportation:    'transportation',
+  bicycle:           'bicycles',
+  boat:              'boats',
+  'airport-taxi':    'airport-taxis',
+  riad:              'riads',
+  scooter:           'scooters',
+  diving:            'diving',
+  truck:             'trucks',
+  caravan:           'caravans',
+  clothing:          'clothes',
+  engin:             'engins',
+  drone:             'drones',
+  'electrical-tool': 'electrical-tools',
+  football:          'football',
+  tennis:            'tennis',
+  furniture:         'furniture',
+  gaming:            'gaming',
+  golf:              'golf',
+  'home-appliance':  'home-appliances',
+  jewelry:           'jewelry',
+  ladder:            'ladders',
+  lighting:          'lighting',
+  book:              'books',
+  shop:              'shops',
+  'mechanical-tool': 'mechanical-tools',
+  boxing:            'boxing',
+  camera:            'cameras',
+  tent:              'tents',
+  land:              'lands',
+  audio:             'audio',
+  tablet:            'tablets',
+  laptop:            'laptops',
+  'sound-system':    'sound-systems',
+  router:            'routers',
+  charger:           'chargers',
+  gym:               'gym',
+  'musical-instrument': 'musical',
+  'power-tool':      'power-tools',
+  'pressure-washer': 'pressure-washers',
+  printer:           'printers',
+  hunting:           'hunting',
+  billiard:          'billiard',
 };
 
 
@@ -175,26 +177,6 @@ const categoryTranslationsAr = {
 };
 
 
-const slugify = (str) =>
-  str
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-')       // spaces → dashes
-    .replace(/[^\w-]/g, '');    // keep only letters/numbers/dashes
-
-// Build inverse map: "singular-rentals" -> plural key
-const rentalsToPlural = Object.fromEntries(
-  Object.entries(seoCategoryMap).map(
-    ([plural, singular]) => [
-      `${slugify(singular)}-rentals`, // slugified singular + suffix
-      plural
-    ]
-  )
-);
-
-function normalizeCategory(slug) {
-  return rentalsToPlural[slug] || slug.replace(/-rentals$/, '');
-}
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
 
@@ -234,9 +216,9 @@ function generateItemListStructuredData(listingData, city) {
           "priceCurrency": "MAD",
           "price": price,
           "availability": "https://schema.org/InStock",
-          "url": `https://rents.ma/ar/${city}/${category}/${url}`
+          "url": `https://rents.ma/ar/${city}/${category}/${category}-for-rent/${url}`
         },
-        "url": `https://rents.ma/ar/${city}/${category}/${url}`
+        "url": `https://rents.ma/ar/${city}/${category}/${category}-for-rent/${url}`
       }
     };
   });
@@ -254,7 +236,12 @@ function generateItemListStructuredData(listingData, city) {
 export async function generateMetadata({ params }) {
   const { city } = params;
   const raw = params.category;
-  const category = normalizeCategory(raw);
+  const singular = raw.replace(/-rentals$/, '');
+
+
+  const category = pluralCategoryMap[singular];
+
+
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -267,7 +254,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
-      url: `https://rents.ma/ar/${city}/${category}-for-rent`,
+      url: `https://rents.ma/ar/${city}/${singular}-rentals`,
       title: `استئجار ${translatedCategory} في ${cityLabel} - Rents.ma`,
       description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على Rents.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
       images: [
@@ -286,11 +273,11 @@ export async function generateMetadata({ params }) {
       image: categoryImage, // استبدل بصورة خاصة بالفئة إذا كانت متوفرة
     },
     alternates: {
-      canonical: `https://rents.ma/ar/${city}/${category}-for-rent`,
+      canonical: `https://rents.ma/ar/${city}/${singular}-rentals`,
       languages: {
-        en: `https://rents.ma/en/${city}/${category}-for-rent`,
-        ar: `https://rents.ma/ar/${city}/${category}-for-rent`,
-        fr: `https://rents.ma/fr/${city}/${category}-for-rent`,
+        en: `https://rents.ma/en/${city}/${singular}-rentals`,
+        ar: `https://rents.ma/ar/${city}/${singular}-rentals`,
+        fr: `https://rents.ma/fr/${city}/${singular}-rentals`,
       },
     },
   };
@@ -299,19 +286,51 @@ export async function generateMetadata({ params }) {
 export default async function HomeCategoryPage ({ params })  {
   const { city } = params;
   const raw = params.category;
-  const category = normalizeCategory(raw);
+  const singular = raw.replace(/-rentals$/, '');
+
+
+  const category = pluralCategoryMap[singular];
+
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const cityLabel = getCityLabel(city);
 
   const seoTitle = `اعثر على ${translatedCategory} للإيجار في ${cityLabel} - اكتشف مجموعة واسعة من خيارات الإيجار المتميزة على Rents.ma`;
 
-  const seoDescription = `هل تبحث عن أفضل ${translatedCategory} للإيجار في ${cityLabel}؟
-  اكتشف مجموعة واسعة من خيارات تأجير ${translatedCategory} على Rents.ma، المنصة الرائدة للإيجارات في المغرب.
-  سواء كنت بحاجة إلى إيجار قصير الأجل أو طويل الأجل، يربطك Rents.ma بمقدمي خدمات موثوقين يقدمون عروضًا مميزة
-  في ${cityLabel}. قارن الأسعار، تحقق من التوافر، واستفد من العروض الحصرية من الملاك والوكالات المعتمدة.
-  تواصل مع مقدمي الخدمات مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز الإيجار بثقة.`;
 
+  const seoDescription = `اكتشف أفضل عروض تأجير ${translatedCategory} في ${cityLabel} على Rents.ma. من الإعلانات عالية الجودة إلى مقدمي الخدمات الموثوقين، اعثر على أفضل خيارات تأجير ${translatedCategory} المتاحة.`;
+
+
+  const seoH3 = `عروض إيجار ${translatedCategory} ميسورة التكلفة بالقرب منك في ${cityLabel}`;
+
+
+
+
+
+
+
+
+  const seoPagedetail = `
+    هل تبحث عن أفضل خيارات تأجير ${translatedCategory} في ${cityLabel}؟
+    على Rents.ma، نقدم لك منصة متكاملة وسهلة الاستخدام لعرض مئات الإعلانات من مزودين موثوقين في جميع أنحاء ${cityLabel}.
+    ابدأ بكتابة اسم المدينة في شريط البحث، واختر فئة «${translatedCategory}» لتصفية النتائج فورياً.
+    يمكنك ضبط عوامل التصفية بحسب ميزانيتك—من الأسعار اليومية إلى الأسبوعية—وتحديد مواعيد الاستلام والإرجاع المناسبة لك.
+    يعرض كل إعلان صوراً عالية الجودة ووصفاً تفصيلياً لمواصفات ${translatedCategory}: السعة، الحالة، الخدمات المضافة، وسياسة التأمين.
+    عند العثور على الإعلان المثالي، انتقل إلى صفحة التفاصيل للاطلاع على جدول التوفر اللحظي والتكاليف الإضافية إن وجدت.
+    يتميز نظام الحجز الآمن بخطوات بسيطة: اختر المدة، أضف الاختيارات الإضافية (تأمين شامل، نظام ملاحة GPS، مقعد أطفال، خدمات تنظيف)، ثم أكّد الحجز باستخدام هويتك أو رخصة قيادتك.
+    دعم الدفع متعدد الخيارات يتيح لك الدفع عبر البطاقات المصرفية، التحويل البنكي، المحافظ الإلكترونية، أو الدفع نقداً عند التسليم في بعض المناطق.
+    فور إتمام الدفع، يصلك تأكيد عبر البريد الإلكتروني والرسائل النصية يحتوي على رقم الحجز والتعليمات التفصيلية لاستلام ${translatedCategory}.
+    في يوم الاستلام، قم بإبراز التأكيد والوثائق المطلوبة لمقدم الخدمة أو استلم ${translatedCategory} في موقع التسليم المحدد.
+    لا تنسَ إجراء جولة تفقدية مع المزود وتدوين أي ملاحظات على حالة ${translatedCategory} قبل المغادرة لتجنب أي خلافات لاحقة.
+    استمتع بخدمات دعم الطوارئ على مدار الساعة، سواء لطلب مساعدة على الطريق أو استبدال عاجل للمركبة أو المعدّة.
+    عند انتهاء الفترة، استخدم نظام المراسلة الداخلي لتنسيق عملية الإرجاع: إما في نقطة الاستلام الأصلية أو في موقع آخر حسب الاتفاق.
+    بعد فحص الحالة، يفرج المزود عن وديعة التأمين خلال 48 ساعة عمل، شريطة إرجاع ${translatedCategory} في نفس حالة الاستلام.
+    إذا كنت بحاجة إلى تمديد فترة الإيجار، سجّل دخولك إلى حسابك على Rents.ma وقدم طلب تمديد؛ يرد معظم المزودين خلال ساعات وتتم العملية آلياً.
+    بعد كل تجربة، شارك تقييمك وانطباعاتك لتحسين جودة الخدمة وضمان شفافية أكبر للمستخدمين المقبلين.
+    للمؤسسات والعقود طويلة الأمد، نوفر عروضاً مخصصة تشمل أسعاراً تنافسية، شروطاً مرنة، وإدارة حساب مخصصة مع باقات شاملة للتأمين والصيانة.
+    استكشف أيضاً عروضنا الصديقة للبيئة من ${translatedCategory} الكهربائية والهجينة، وتمتّع بخصومات موسمية وبرنامج ولاء يكافئ كل عملية حجز.
+    في Rents.ma، نجمع بين الثقة والسهولة والسرعة في حجز ${translatedCategory} في ${cityLabel}، لتعيش تجربة تأجير لا تضاهى.
+  `;
 
 
   const breadcrumbSchema = {
@@ -334,7 +353,7 @@ export default async function HomeCategoryPage ({ params })  {
         "@type": "ListItem",
         "position": 3,
         "name": translatedCategory,
-        "item": `https://rents.ma/ar/${city}/${category}`
+        "item": `https://rents.ma/ar/${city}/${singular}-rentals`
       },
 
     ]
@@ -363,6 +382,38 @@ export default async function HomeCategoryPage ({ params })  {
     const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": `كيف أحجز تأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `ابحث عن ${translatedCategory} المتوفرة في ${cityLabel}، اختر التواريخ، حدّد الخيارات الإضافية (التأمين، نظام الملاحة GPS، إلخ)، ثم قم بالدفع. ستتلقى تأكيداً فورياً عبر البريد الإلكتروني والرسائل النصية.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ما هي الوثائق المطلوبة لاستئجار ${translatedCategory}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `ستحتاج إلى رخصة قيادة سارية (للمركبات) أو بطاقة هوية حكومية، بالإضافة إلى بطاقة ائتمان/خصم كتأمين للوديعة. قد يطلب بعض المزودين إثبات عنوان أو وثيقة إضافية.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل يمكنني تمديد مدة استئجار ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم – سجّل دخولك إلى حسابك في Rents.ma، انتقل إلى حجوزاتك النشطة وقدّم طلب تمديد؛ يرد معظم المزودين خلال ساعات ويقومون بتعديل حجزك بسلاسة.`
+          }
+        }
+      ]
+    };
+
+
       return (
         <MainLayout headerOnDark headerColor="white">
           {/* بيانات منظمة خاصة بالفئة */}
@@ -374,7 +425,7 @@ export default async function HomeCategoryPage ({ params })  {
                 "@context": "https://schema.org",
                 "@type": "WebPage",
                 name: `تأجير ${translatedCategory} في ${cityLabel} | Rents.ma`,
-                url: `https://rents.ma/ar/${city}/${category}-for-rent`,
+                url: `https://rents.ma/ar/${city}/${singular}-rentals`,
                 description: `اكتشف أفضل خيارات تأجير ${translatedCategory} في ${cityLabel} على Rents.ma. من قوائم الجودة إلى المزودين الموثوقين.`,
 
               }),
@@ -400,8 +451,17 @@ export default async function HomeCategoryPage ({ params })  {
                 }}
               />
 
+              <Script
+                type="application/ld+json"
+                id="faq-structured-data"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(faqSchema)
+                }}
+              />
+
+
           {/* عرض محتوى خاص بالفئة */}
-          <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle} seoPagedetail={seoPagedetail} seoH3={seoH3}/>
         </MainLayout>
       );
 
@@ -411,7 +471,7 @@ export default async function HomeCategoryPage ({ params })  {
     console.error('Error fetching Listing data:', error);
 
 
-    return <HomeViewCategory params={params} listingData={null} category={category}/>;
+    return <HomeViewCategory params={params} listingData={null} category={category} seoPagedetail={seoPagedetail} />;
   }
 };
 
