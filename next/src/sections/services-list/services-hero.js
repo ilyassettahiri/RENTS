@@ -63,7 +63,7 @@ export default function ServicesHero({categoryy, htitle }) {
               mt: { xs: -6, md: -10 } ,
             }}
           >
-              <Typography variant="homeH1" component="h1" >
+              <Typography variant="homeH1" component="h4" >
               {htitle}
               </Typography>
 

@@ -7,17 +7,22 @@ import CountrySelect from 'src/components/country-select';
 
 
 const cities = [
-  { label: 'Casablanca' },
+  { label: 'Agadir' },
   { label: 'Marrakech' },
+  { label: 'Casablanca' },
+
   { label: 'Fes' },
-  { label: 'Sale' },
+
   { label: 'Tangier' },
   { label: 'Rabat' },
+  { label: 'Taghazout' },
+
   { label: 'Meknes' },
   { label: 'Oujda' },
   { label: 'Kenitra' },
-  { label: 'Agadir' },
+  { label: 'Sale' },
   { label: 'Tetouan' },
+  { label: 'Essaouira' },
   { label: 'Safi' },
   { label: 'Temara' },
   { label: 'Inzegan' },
@@ -27,7 +32,7 @@ const cities = [
   { label: 'Beni Mellal' },
   { label: 'El Jadida' },
   { label: 'Taza' },
-  { label: 'Taghazout' },
+
   { label: 'Ait Melloul' },
   { label: 'Nador' },
   { label: 'Settat' },
@@ -45,7 +50,7 @@ const cities = [
   { label: 'Sidi Kacem' },
   { label: 'Khenifra' },
   { label: 'Tifelt' },
-  { label: 'Essaouira' },
+
   { label: 'Taroudant' },
   { label: 'El Kelaa des Sraghna' },
   { label: 'Oulad Teima' },

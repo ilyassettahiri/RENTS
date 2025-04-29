@@ -162,16 +162,20 @@ ServiceSearch.propTypes = {
 
 
 const cities = [
-  { value: 'casablanca', label: 'Casablanca' },
+
+
   { value: 'marrakech', label: 'Marrakech' },
+  { value: 'agadir', label: 'Agadir' },
+  { value: 'casablanca', label: 'Casablanca' },
   { value: 'fes', label: 'Fes' },
-  { value: 'sale', label: 'Sale' },
+
   { value: 'tangier', label: 'Tangier' },
   { value: 'rabat', label: 'Rabat' },
   { value: 'meknes', label: 'Meknes' },
+  { value: 'taghazout', label: 'Taghazout' },
   { value: 'oujda', label: 'Oujda' },
   { value: 'kenitra', label: 'Kenitra' },
-  { value: 'agadir', label: 'Agadir' },
+  { value: 'sale', label: 'Sale' },
   { value: 'tetouan', label: 'Tetouan' },
   { value: 'safi', label: 'Safi' },
   { value: 'temara', label: 'Temara' },
@@ -201,7 +205,7 @@ const cities = [
   { value: 'tifelt', label: 'Tifelt' },
   { value: 'ouarzazate', label: 'Ouarzazate' },
   { value: 'zagora', label: 'Zagora' },
-  { value: 'taghazout', label: 'Taghazout' },
+
   { value: 'essaouira', label: 'Essaouira' },
   { value: 'taroudant', label: 'Taroudant' },
   { value: 'el-kelaa-des-sraghna', label: 'El Kelaa des Sraghna' },

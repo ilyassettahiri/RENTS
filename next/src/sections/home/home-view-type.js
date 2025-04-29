@@ -41,9 +41,11 @@ import { ProductFilters } from 'src/sections/home/product-filters';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
+import ServicesHero from 'src/sections/services-list/services-hero';
+
+
 import HomeHero from './home-hero';
 
-import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
