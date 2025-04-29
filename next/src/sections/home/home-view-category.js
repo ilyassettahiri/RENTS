@@ -130,20 +130,10 @@ const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
 
 const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
 
 
-export default function HomeViewCategory({listingData, params,category, seoTitle , seoDescription, seoPagedetail, seoH3 }) {
+
+export default function HomeViewCategory({listingData, params,category}) {
 
 
 
@@ -339,7 +329,6 @@ export default function HomeViewCategory({listingData, params,category, seoTitle
             <HomeHero tours={categories} categoryy={category}/>
 
 
-            <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
 
 
 
@@ -467,7 +456,6 @@ export default function HomeViewCategory({listingData, params,category, seoTitle
 
 
 
-        <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
 
 
 
@@ -486,11 +474,9 @@ export default function HomeViewCategory({listingData, params,category, seoTitle
 
         <Stack sx={{ my: 5 }} />
 
-        <Typography variant="h3" sx={visuallyHidden}> {seoH3}</Typography>
 
 
 
-        <Typography sx={visuallyHidden}> {seoPagedetail}</Typography>
 
 
 
@@ -514,11 +500,8 @@ HomeViewCategory.propTypes = {
     city: PropTypes.string.isRequired,
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
+
     category: PropTypes.string.isRequired,
-    seoDescription: PropTypes.string.isRequired,
-    seoPagedetail: PropTypes.string.isRequired,
-    seoH3: PropTypes.string.isRequired,
 
 
 };

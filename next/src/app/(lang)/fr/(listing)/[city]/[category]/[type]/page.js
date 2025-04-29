@@ -4,11 +4,27 @@ import axios from 'axios';
 
 import { cookies } from 'next/headers';
 
+import Typography from '@mui/material/Typography';
 
 import HomeViewType from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 
 import Script from 'next/script';
+
+
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 
 const categoryTranslationsAr = {
   activities: 'Activités',
@@ -71,8 +87,7 @@ const translateCategoryToAr = (category) => categoryTranslationsAr[category] || 
 
 
 export async function generateMetadata({ params }) {
-  const { city, type } = params;
-  const category = params.category.replace('-for-rent', '');
+  const { city, category, type } = params;
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -122,17 +137,23 @@ export default async function HomeTypePage  ({ params })  {
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
   const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
 
-  const seoTitle = `Trouvez ${translatedCategory} à louer à ${displayCity} - Découvrez une large sélection d'options de location premium sur Rents.ma`;
+  const seoTitle = `Louez ${translatedCategory} à ${displayCity}`;
 
-  const seoDescription = `Vous cherchez à louer le meilleur ${translatedCategory} à ${displayCity} ?
-  Découvrez une large sélection d'options de location premium de ${translatedCategory} sur Rents.ma,
-  la principale plateforme de location au Maroc. Que vous ayez besoin d'une location à court ou à long terme,
-  Rents.ma vous connecte avec des prestataires de confiance offrant des annonces de qualité à ${displayCity}.
-  Comparez les prix, vérifiez la disponibilité et profitez d'offres exclusives de propriétaires et d'agences vérifiés.
-  Contactez les prestataires directement par téléphone ou utilisez la fonctionnalité de chat sécurisé
-  pour réserver votre location en toute confiance.`;
+  const seoDescription = `Trouvez ${translatedCategory} à louer à ${displayCity} - Découvrez une large sélection d'options de location premium sur Rents.ma`;
 
 
+  const seoH3 = `Offres abordables de ${translatedCategory} à louer à ${displayCity}`;
+
+  // 2) Long paragraph block for SEO
+  const seoPagedetail = `
+    Parcourez dès maintenant la sélection inégalée de ${translatedCategory} à louer à ${displayCity} sur Rents.ma.
+    Filtrez par prix, dates, note du prestataire, équipements et plus encore pour trouver le véhicule ou l'équipement idéal.
+    Notre moteur de réservation sécurisé vous guide étape par étape : choisissez vos dates, ajoutez des options (assurance, GPS, siège bébé),
+    puis confirmez votre location en quelques clics. Vous recevrez une confirmation instantanée par email et SMS.
+    Profitez d’options de paiement flexibles, d’une assistance 24/7 et de prestataires rigoureusement sélectionnés.
+    Que ce soit pour un week-end détente ou un séjour longue durée, Rents.ma vous met en relation avec des fournisseurs de confiance
+    offrant des services de qualité et des tarifs transparents.
+  `;
 
 
   const breadcrumbSchema = {
@@ -168,8 +189,41 @@ export default async function HomeTypePage  ({ params })  {
   };
 
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `Comment réserver un(e) ${translatedCategory} à ${displayCity} ?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Recherchez les ${translatedCategory} disponibles à ${displayCity}, sélectionnez vos dates, ajoutez des options (assurance, GPS, etc.) puis confirmez et payez en ligne. Vous recevrez immédiatement une confirmation par email et SMS.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `Quels documents faut-il fournir pour louer un(e) ${translatedCategory} ?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Vous devez présenter un permis de conduire valide (pour les véhicules) ou une pièce d’identité, ainsi qu’une carte bancaire pour le dépôt de garantie. Certains prestataires peuvent demander un justificatif de domicile.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `Puis-je prolonger ma location de ${translatedCategory} à ${displayCity} ?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Oui – connectez-vous à votre compte Rents.ma, accédez à vos réservations actives et envoyez une demande de prolongation. La plupart des prestataires répondent sous quelques heures et ajustent automatiquement votre réservation.`
+        }
+      }
+    ]
+  };
+
+
+
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/search/${city}/${category}/${type}?page=1`;
+  const listingEndpoint = `${API_URL}/search/${city}/${category}?page=1`;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -219,9 +273,29 @@ export default async function HomeTypePage  ({ params })  {
             }}
           />
 
+          <Script
+            type="application/ld+json"
+            id="faq-fr-jsonld"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqSchema)
+            }}
+          />
 
 
-        <HomeViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+
+          <Typography component="h1" sx={visuallyHidden}> {seoTitle}</Typography>
+
+          <Typography component="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+          <Typography component="h3" sx={visuallyHidden}> {seoH3}</Typography>
+
+
+          <Typography component="p" sx={visuallyHidden}> {seoPagedetail}</Typography>
+
+
+
+
+        <HomeViewType listingData={listingData} params={params} />
       </MainLayout>
     );
 

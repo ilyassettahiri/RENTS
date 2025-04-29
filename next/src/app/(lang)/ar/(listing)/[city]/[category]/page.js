@@ -4,10 +4,25 @@ import MainLayout from 'src/layouts/main';
 import axios from 'axios';
 
 import { cookies } from 'next/headers';
+import Typography from '@mui/material/Typography';
 
 import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
+
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
@@ -460,8 +475,20 @@ export default async function HomeCategoryPage ({ params })  {
               />
 
 
+
+            <Typography component="h1" sx={visuallyHidden}> {seoTitle}</Typography>
+
+            <Typography component="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+            <Typography component="h3" sx={visuallyHidden}> {seoH3}</Typography>
+
+
+            <Typography component="p" sx={visuallyHidden}> {seoPagedetail}</Typography>
+
+
+
           {/* عرض محتوى خاص بالفئة */}
-          <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle} seoPagedetail={seoPagedetail} seoH3={seoH3}/>
+          <HomeViewCategory listingData={listingData} params={params} category={category}/>
         </MainLayout>
       );
 
@@ -471,7 +498,7 @@ export default async function HomeCategoryPage ({ params })  {
     console.error('Error fetching Listing data:', error);
 
 
-    return <HomeViewCategory params={params} listingData={null} category={category} seoPagedetail={seoPagedetail} />;
+    return <HomeViewCategory params={params} listingData={null} category={category} />;
   }
 };
 

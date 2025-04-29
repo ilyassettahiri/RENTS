@@ -6,10 +6,24 @@ import axios from 'axios';
 
 import { cookies } from 'next/headers';
 
+import Typography from '@mui/material/Typography';
 
 import HomeViewCategory from 'src/sections/home/home-view-category';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
+
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 
 const seoCategoryMap = {
@@ -178,7 +192,7 @@ export async function generateMetadata({ params }) {
   const seoCategory = seoCategoryMap[singular];
 
 
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'morocco' : city;
 
 
 
@@ -255,7 +269,7 @@ export default async function HomeCategoryPage({ params }) {
 
   const seoDescription = `Explore top ${seoCategory} rentals in ${displayCity} on Rents.ma. From quality listings to trusted providers, find the best ${seoCategory} rentals available.`;
 
-  const seoH3 = `Affordable ${seoCategory} rentals deals near you in ${displayCity}`;
+  const seoH3 = `Affordable ${seoCategory} rental deals near you in ${displayCity}`;
 
   const seoPagedetail = `
     Finding and securing ${seoCategory} rentals in ${displayCity} has never been easier thanks to Rents.ma, the premier online marketplace dedicated to connecting renters with trusted providers across Morocco’s most vibrant cities.
@@ -419,8 +433,19 @@ export default async function HomeCategoryPage({ params }) {
             }}
           />
 
+
+        <Typography component="h1" sx={visuallyHidden}> {seoTitle}</Typography>
+
+        <Typography component="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+        <Typography component="h3" sx={visuallyHidden}> {seoH3}</Typography>
+
+
+        <Typography component="p" sx={visuallyHidden}> {seoPagedetail}</Typography>
+
+
         {/* Render Category-Specific Content */}
-        <HomeViewCategory listingData={listingData} params={params} category={category} seoDescription={seoDescription}  seoTitle={seoTitle} seoPagedetail={seoPagedetail} seoH3={seoH3} />
+        <HomeViewCategory listingData={listingData} params={params} category={category} />
       </MainLayout>
 
 
@@ -432,7 +457,7 @@ export default async function HomeCategoryPage({ params }) {
     console.error('Error fetching Listing data:', error);
 
 
-    return <HomeViewCategory params={params} listingData={null} category={category} seoPagedetail={seoPagedetail} />;
+    return <HomeViewCategory params={params} listingData={null} category={category} />;
   }
 }
 

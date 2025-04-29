@@ -5,10 +5,26 @@ import axios from 'axios';
 
 import { cookies } from 'next/headers';
 
+import Typography from '@mui/material/Typography';
+
+
 import HomeViewType from 'src/sections/home/home-view-city';
 import Script from 'next/script';
 import PropTypes from 'prop-types';
 
+
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
@@ -131,8 +147,7 @@ const getCityLabel = (city) => {
 
 
 export async function generateMetadata({ params }) {
-  const { city, type } = params;
-  const category = params.category.replace('-for-rent', '');
+  const { city, category, type } = params;
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
@@ -188,6 +203,50 @@ export default async function HomeTypePage  ({ params }) {
   تواصل مع مقدمي الخدمات مباشرة عبر الهاتف أو استخدم ميزة الدردشة الآمنة لحجز الإيجار بثقة.`;
 
 
+  const seoH3 = `عروض إيجار ${translatedCategory} بأسعار معقولة في ${cityLabel}`;
+
+  // 2) Detailed SEO paragraph (Arabic)
+  const seoPagedetail = `
+    اكتشف أفضل خيارات استئجار ${translatedCategory} في ${cityLabel} عبر Rents.ma.
+    قم بتصفية النتائج حسب السعر والتوافر وتقييم المزود والمزيد لتجد الخيار الأمثل.
+    يضمن نظام الحجز الآمن لدينا حجزاً سريعاً مع خيارات دفع متعددة (بطاقات بنكية، تحويل، محافظ إلكترونية).
+    استمتع بدعم 24/7 وتقارير فورية عبر البريد الإلكتروني والرسائل النصية بعد كل عملية حجز.
+    سواء كنت تبحث عن إيجار قصير الأجل أو طويل الأجل، يربطك Rents.ma بمزودين موثوقين يقدمون أسعاراً شفافة وجودة عالية.
+  `;
+
+  // 3) FAQ structured data (Arabic)
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `كيف أحجز ${translatedCategory} في ${cityLabel}؟`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `ابحث عن ${translatedCategory} المتاحة في ${cityLabel}، اختر التواريخ، حدّد الخيارات الإضافية (التأمين، GPS، مقعد أطفال)، ثم أكمل الدفع. ستتلقى تأكيداً فورياً عبر البريد الإلكتروني والرسائل النصية.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `ما هي الوثائق المطلوبة لاستئجار ${translatedCategory}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `تحتاج إلى رخصة قيادة سارية أو بطاقة هوية حكومية سارية بالإضافة إلى بطاقة ائتمان/خصم كتأمين. قد يطلب بعض المزودين إثبات إقامة أو وثائق إضافية.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `هل يمكنني تمديد مدة استئجار ${translatedCategory} في ${cityLabel}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `نعم—سجّل دخولك إلى حسابك في Rents.ma، انتقل إلى الحجوزات النشطة وقدم طلب تمديد. يرد معظم المزودين خلال ساعات ويتم تعديل حجزك تلقائياً.`
+        }
+      }
+    ]
+  };
+
+
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -224,7 +283,7 @@ export default async function HomeTypePage  ({ params }) {
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/search/${city}/${category}/${type}?page=1`;
+  const listingEndpoint = `${API_URL}/search/${city}/${category}?page=1`;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -275,9 +334,31 @@ export default async function HomeTypePage  ({ params }) {
             />
 
 
+            <Script
+              type="application/ld+json"
+              id="faq-fr-jsonld"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(faqSchema)
+              }}
+            />
+
+
+
+
+            <Typography component="h1" sx={visuallyHidden}> {seoTitle}</Typography>
+
+            <Typography component="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+            <Typography component="h3" sx={visuallyHidden}> {seoH3}</Typography>
+
+
+            <Typography component="p" sx={visuallyHidden}> {seoPagedetail}</Typography>
+
+
+
 
           {/* عرض محتوى خاص بالنوع */}
-          <HomeViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <HomeViewType listingData={listingData} params={params} />
         </MainLayout>
       );
 

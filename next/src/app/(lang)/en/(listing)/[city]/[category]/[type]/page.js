@@ -1,6 +1,7 @@
 import MainLayout from 'src/layouts/main';
 
 import HomeViewType from 'src/sections/home/home-view-city';
+import Typography from '@mui/material/Typography';
 
 
 import axios from 'axios';
@@ -12,17 +13,33 @@ import Script from 'next/script';
 
 import PropTypes from 'prop-types';
 
+
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
+
+
 function capitalizeFirstLetter(string) {
   if (!string) return '';
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
 export async function generateMetadata({ params }) {
-  const { city, type } = params;
-  const category = params.category.replace('-for-rent', '');
+  const { city,category, type } = params;
+
   const displayCategory = capitalizeFirstLetter(category);
 
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'all-morocco' ? 'morocco' : city;
 
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
@@ -84,15 +101,27 @@ export default async function HomeTypePage({ params }) {
 
 
   const { city, category, type } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
 
-  const seoTitle= `Find ${category} for Rent in ${displayCity} - Explore a wide selection of premium ${category} for rent options on RENTS.m`;
+  const displayCategory = capitalizeFirstLetter(category);
 
-  const seoDescription = `Looking to find the best ${category} for rent in ${displayCity}?
-  Explore a wide selection of premium ${category} hire options on Rents.ma, the leading platform for rentals in Morocco.
-  Whether you need short-term or long-term rentals, Rents.ma connects you with trusted providers offering quality listings
-  in ${displayCity}. Compare prices, check availability, and discover exclusive offers from verified owners and agencies.
-  Contact providers directly via phone or use the secure chat feature to book your rental with confidence.`;
+  const displayCity = city === 'all-morocco' ? 'morocco' : city;
+
+
+  const seoTitle   = `${displayCategory} for rent in ${displayCity}`;
+
+  const seoDescription =
+    `Looking for ${category} for rent in ${displayCity}?` +
+    ` Explore a wide selection of premium ${category} for rent options on Rents.ma.`;
+  const seoH3 = `Affordable ${category} for rent deals near you in ${displayCity}`;
+
+  const seoPagedetail = `
+    Discover an unbeatable selection of ${category} for rent in ${displayCity} with Rents.ma.
+    Filter by price, availability, provider rating and more to find your perfect match.
+    Secure booking, multiple payment options, and 24/7 support mean you can rent with confidence.
+    Whether it’s a short getaway or a long-term hire, Rents.ma connects you with trusted providers
+    offering transparent pricing, high-quality equipment, and top-notch service.`;
+
+
 
 
   const breadcrumbSchema = {
@@ -131,7 +160,7 @@ export default async function HomeTypePage({ params }) {
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/search/${city}/${category}/${type}?page=1`;
+  const listingEndpoint = `${API_URL}/search/${city}/${category}?page=1`;
 
   const authToken = cookies().get('authToken')?.value;
 
@@ -149,6 +178,36 @@ export default async function HomeTypePage({ params }) {
     const listingData = response.data;
 
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `How do I book ${category} for rent in ${displayCity}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Search for available ${category} in ${displayCity}, pick dates, add extras (insurance, GPS), and pay securely. You’ll get instant confirmation via email and SMS.`
+          }
+        },
+        {
+          "@type": "Question",
+          name: `What documents are required to rent ${category}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `You’ll need a valid driver’s license or government ID and a credit/debit card for the deposit. Some providers may request proof of address.`
+          }
+        },
+        {
+          "@type": "Question",
+          name: `Can I extend my ${category} rental in ${displayCity}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Yes—log in to your Rents.ma account, go to active bookings, and request an extension. Providers typically respond within hours.`
+          }
+        }
+      ]
+    };
 
 
     return (
@@ -181,9 +240,30 @@ export default async function HomeTypePage({ params }) {
             }}
           />
 
+          <Script
+            type="application/ld+json"
+            id="faq-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqSchema)
+            }}
+          />
+
+
+
+
+            <Typography component="h1" sx={visuallyHidden}> {seoTitle}</Typography>
+
+            <Typography component="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+            <Typography component="h3" sx={visuallyHidden}> {seoH3}</Typography>
+
+
+            <Typography component="p" sx={visuallyHidden}> {seoPagedetail}</Typography>
+
+
 
         {/* Render Type-Specific Content */}
-        <HomeViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        <HomeViewType listingData={listingData} params={params}  />
       </MainLayout>
 
 
