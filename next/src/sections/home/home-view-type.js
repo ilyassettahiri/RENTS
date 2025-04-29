@@ -43,6 +43,8 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 import HomeHero from './home-hero';
 
+import ServicesHero from 'src/sections/services-list/services-hero';
+
 
 
 import ListingList from '../components/listings/list/listings-list';
@@ -307,8 +309,8 @@ export default function HomeViewType({listingData, params, }) {
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
 
-    // Use "all-morocco" as the default if searchLocation is empty
-    const location = searchLocation || "all-morocco";
+    // Use "morocco" as the default if searchLocation is empty
+    const location = searchLocation || "morocco";
 
     // Construct the base URL path
     let newPath = `${paths.home}/${location}`;
@@ -339,7 +341,10 @@ export default function HomeViewType({listingData, params, }) {
 
 
 
-            <HomeHero tours={categories} categoryy={category}/>
+            {/* <HomeHero tours={categories} categoryy={category}/> */}
+
+
+                <ServicesHero categoryy={category} htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}/>
 
 
 

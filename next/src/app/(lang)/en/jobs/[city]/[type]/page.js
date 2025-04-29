@@ -12,7 +12,7 @@ import Script from 'next/script';
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   return {
     title: `${type} Jobs in ${displayCity} - Opportunities on Rents.ma`,
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
 export default async function JobsPageType  ({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   const seoTitle = `Find the Best ${type} Jobs in ${displayCity} - Advance Your Career with Rents.ma`;
 

@@ -482,7 +482,7 @@ class SearchTourController extends JsonApiController
 
             $query = Photographie::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 
@@ -651,7 +651,7 @@ class SearchTourController extends JsonApiController
 
             $query = Photographie::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 

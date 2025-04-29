@@ -15,7 +15,7 @@ import Script from 'next/script';
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ToursPageType  ({ params })  {
   const { city, type } = params;
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`;
   const seoDescription = `Découvrez les meilleurs ${type} tours à ${displayCity} sur Rents.ma. Explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`;

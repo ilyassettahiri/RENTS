@@ -484,7 +484,7 @@ class SearchJobController extends JsonApiController
 
             $query = Job::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 
@@ -653,7 +653,7 @@ class SearchJobController extends JsonApiController
 
             $query = Job::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 

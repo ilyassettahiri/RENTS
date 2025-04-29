@@ -13,7 +13,7 @@ function stripHtmlTags(html) {
 
 export async function generateMetadata({ params }) {
   const { city, type } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -99,7 +99,7 @@ export default async function JobPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const jobEndpoint = `${API_URL}/jobs/${params.url}`;
   const { city, type, url } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   const authToken = cookies().get('authToken')?.value;
 

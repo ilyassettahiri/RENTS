@@ -58,7 +58,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   return {
     title: `Best Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }) {
 
 export default async function RestaurantsPageCity ({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   const seoTitle = `Best Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`;
 

@@ -148,7 +148,7 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
     setSelectedCategory(category);
 
     const slug = seoCategoryMap[category] || category;
-    const city = "all-morocco"; // Default city value
+    const city = "morocco"; // Default city value
     try {
 
 

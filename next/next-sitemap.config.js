@@ -189,7 +189,7 @@ const config = {
 
         { value: 'dakhla', label: 'Dakhla' },
 
-        { value: 'all-morocco', label: 'all-morocco' },
+        { value: 'morocco', label: 'morocco' },
 
       ];
 

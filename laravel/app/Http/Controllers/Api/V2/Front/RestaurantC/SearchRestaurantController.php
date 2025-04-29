@@ -483,7 +483,7 @@ class SearchRestaurantController extends JsonApiController
 
             $query = Mobilier::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 
@@ -652,7 +652,7 @@ class SearchRestaurantController extends JsonApiController
 
             $query = Mobilier::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 

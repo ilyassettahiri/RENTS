@@ -482,7 +482,7 @@ class SearchActivitieController extends JsonApiController
 
             $query = Activity::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 
@@ -651,7 +651,7 @@ class SearchActivitieController extends JsonApiController
 
             $query = Activity::query();
 
-            if ($city === 'all-morocco') {
+            if ($city === 'morocco') {
 
 
 

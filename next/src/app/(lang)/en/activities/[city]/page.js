@@ -58,7 +58,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   return {
     title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
@@ -101,7 +101,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ActivitiesPageCity ({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
   const seoTitle = `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`;
   const seoDescription = `Looking for the best activities in ${displayCity}? Explore a variety of top-rated experiences on Rents.ma—from cultural tours to adventure excursions—and book your next adventure with trusted listings.`;

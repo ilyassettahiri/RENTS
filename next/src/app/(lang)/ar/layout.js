@@ -145,7 +145,7 @@ export default function RootLayout({ children }) {
                 "url": "https://rents.ma/ar",
                 "potentialAction": {
                   "@type": "SearchAction",
-                  "target": "https://rents.ma/ar/all-morocco?searchKeyword={search_term_string}",
+                  "target": "https://rents.ma/ar/morocco?searchKeyword={search_term_string}",
                   "query-input": "required name=search_term_string"
                 }
               })

@@ -57,7 +57,7 @@ function generateItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
 
 
@@ -101,7 +101,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicesPageCity  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Trouvez des services professionnels à ${displayCity} - Prestataires de confiance sur Rents.ma`;
 

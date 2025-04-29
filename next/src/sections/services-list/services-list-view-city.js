@@ -276,8 +276,8 @@ export default function ServicesListViewCity({listingData, params, seoTitle , se
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
 
-    // Use "all-morocco" as the default if searchLocation is empty
-    const location = searchLocation || "all-morocco";
+    // Use "morocco" as the default if searchLocation is empty
+    const location = searchLocation || "morocco";
 
     // Construct the base URL path
     let newPath = `${paths.career.root}/${location}`;

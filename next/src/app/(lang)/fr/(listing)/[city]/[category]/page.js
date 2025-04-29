@@ -198,7 +198,7 @@ export async function generateMetadata({ params }) {
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Location de ${translatedCategory} à ${displayCity} | Rents.ma`,
@@ -250,7 +250,7 @@ export default async function HomeCategoryPage  ({ params })  {
 
 
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
 
   const seoTitle = `Location de ${translatedCategory} à ${displayCity} – Rents.ma`;

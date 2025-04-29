@@ -95,7 +95,7 @@ function generateJobItemListStructuredData(listingData, city) {
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   return {
     title: `Emplois à ${displayCity} - Trouvez des Opportunités sur Rents.ma`,
@@ -136,7 +136,7 @@ export async function generateMetadata({ params }) {
 
 export default async function JobsPageCity  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'all-morocco' ? 'tout le maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
   const seoTitle = `Découvrez les offres d'emploi à ${displayCity} - Trouvez votre prochaine carrière sur Rents.ma`;
 

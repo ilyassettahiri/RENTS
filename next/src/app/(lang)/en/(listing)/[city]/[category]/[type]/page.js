@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
 
   const displayCategory = capitalizeFirstLetter(category);
 
-  const displayCity = city === 'all-morocco' ? 'morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
   const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${category}.jpg`;
@@ -104,7 +104,7 @@ export default async function HomeTypePage({ params }) {
 
   const displayCategory = capitalizeFirstLetter(category);
 
-  const displayCity = city === 'all-morocco' ? 'morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
   const seoTitle   = `${displayCategory} for rent in ${displayCity}`;

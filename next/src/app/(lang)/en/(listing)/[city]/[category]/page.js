@@ -192,7 +192,7 @@ export async function generateMetadata({ params }) {
   const seoCategory = seoCategoryMap[singular];
 
 
-  const displayCity = city === 'all-morocco' ? 'morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
 
@@ -263,9 +263,9 @@ export default async function HomeCategoryPage({ params }) {
 
   const seoCategory = seoCategoryMap[singular];
 
-  const displayCity = city === 'all-morocco' ? 'all morocco' : city;
+  const displayCity = city === 'morocco' ? 'morocco' : city;
 
-  const seoTitle= `${seoCategory} rentals in ${displayCity} – Rents.ma`;
+  const seoTitle= `${seoCategory} rentals in ${displayCity}`;
 
   const seoDescription = `Explore top ${seoCategory} rentals in ${displayCity} on Rents.ma. From quality listings to trusted providers, find the best ${seoCategory} rentals available.`;
 
