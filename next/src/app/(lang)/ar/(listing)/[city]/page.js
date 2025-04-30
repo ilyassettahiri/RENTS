@@ -11,6 +11,19 @@ import HomeViewCity from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
   { value: 'marrakech', label: 'مراكش' },
@@ -68,82 +81,58 @@ const cities = [
 ];
 
 const categories = [
-
-
-  { value: 'apartments', label: 'Apartments' },
-  { value: 'cars', label: 'Cars' },
-
-  { value: 'motorcycles', label: 'Motorcycles' },
-
+  { value: 'apartment', label: 'Apartment' },
+  { value: 'car', label: 'Car' },
+  { value: 'motorcycle', label: 'Motorcycle' },
   { value: 'surf', label: 'Surf' },
-
   { value: 'transportation', label: 'Transportation' },
-  { value: 'offices', label: 'Offices' },
-
-  { value: 'engins', label: 'Engins' },
-
-
-  { value: 'bicycles', label: 'Bicycles' },
-  { value: 'villas', label: 'Villas' },
-
-  { value: 'boats', label: 'Boats' },
-
-  { value: 'airport-taxis', label: 'Airport Taxis' },
-  { value: 'riads', label: 'Riads' },
-
-  { value: 'scooters', label: 'Scooters' },
+  { value: 'office', label: 'Office' },
+  { value: 'engin', label: 'Engin' },
+  { value: 'bicycle', label: 'Bicycle' },
+  { value: 'villa', label: 'Villa' },
+  { value: 'boat', label: 'Boat' },
+  { value: 'airport-taxi', label: 'Airport Taxi' },
+  { value: 'riad', label: 'Riad' },
+  { value: 'scooter', label: 'Scooter' },
   { value: 'diving', label: 'Diving' },
-  { value: 'trucks', label: 'Trucks' },
-  { value: 'caravans', label: 'Caravans' },
-
-  { value: 'clothes', label: 'Clothes' },
-
-  { value: 'drones', label: 'Drones' },
-
-  { value: 'electrical-tools', label: 'Electrical Tools' },
+  { value: 'truck', label: 'Truck' },
+  { value: 'caravan', label: 'Caravan' },
+  { value: 'clothing', label: 'Clothing' },
+  { value: 'drone', label: 'Drone' },
+  { value: 'electrical-tool', label: 'Electrical Tool' },
   { value: 'football', label: 'Football' },
   { value: 'tennis', label: 'Tennis' },
   { value: 'furniture', label: 'Furniture' },
   { value: 'gaming', label: 'Gaming' },
   { value: 'golf', label: 'Golf' },
-  { value: 'home-appliances', label: 'Home Appliances' },
-
+  { value: 'home-appliance', label: 'Home Appliance' },
   { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladders', label: 'Ladders' },
-
+  { value: 'ladder', label: 'Ladder' },
   { value: 'lighting', label: 'Lighting' },
-  { value: 'books', label: 'Books' },
-  { value: 'shops', label: 'Shops' },
-  { value: 'houses', label: 'Houses' },
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
-  { value: 'restaurants', label: 'Restaurants' },
-
-
-
-
+  { value: 'book', label: 'Book' },
+  { value: 'shop', label: 'Shop' },
+  { value: 'house', label: 'House' },
+  { value: 'mechanical-tool', label: 'Mechanical Tool' },
+  { value: 'restaurant', label: 'Restaurant' },
   { value: 'boxing', label: 'Boxing' },
-
-  { value: 'cameras', label: 'Cameras' },
-
-
-
-  { value: 'tents', label: 'Tents' },
-  { value: 'lands', label: 'Lands' },
+  { value: 'camera', label: 'Camera' },
+  { value: 'tent', label: 'Tent' },
+  { value: 'land', label: 'Land' },
   { value: 'audio', label: 'Audio' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'laptops', label: 'Laptops' },
-  { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'chargers', label: 'Chargers' },
+  { value: 'tablet', label: 'Tablet' },
+  { value: 'laptop', label: 'Laptop' },
+  { value: 'sound-system', label: 'Sound System' },
+  { value: 'router', label: 'Router' },
+  { value: 'charger', label: 'Charger' },
   { value: 'gym', label: 'Gym' },
-  { value: 'musical', label: 'Musical' },
-
-  { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
-  { value: 'printers', label: 'Printers' },
+  { value: 'musical-instrument', label: 'Musical Instrument' },
+  { value: 'power-tool', label: 'Power Tool' },
+  { value: 'pressure-washer', label: 'Pressure Washer' },
+  { value: 'printer', label: 'Printer' },
   { value: 'hunting', label: 'Hunting' },
   { value: 'billiard', label: 'Billiard' }
 ];
+
 
 const getCityLabel = (city) => {
   const cityObj = cities.find((c) => c.value === city);
@@ -155,8 +144,8 @@ const generateListItems = (categoriess, city) =>
   categoriess.map((categoryy, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
-    url: `https://rents.ma/ar/${city}/${categoryy.value}/${categoryy.value}-for-rent`, // Locale removed
+    name: `${categoryy.label} rentals in ${city}`, // Adjust this text for each specific language script
+    url: `https://rents.ma/ar/${city}/${categoryy.value}-rentals`, // Locale removed
 }));
 
 
@@ -206,14 +195,6 @@ export default async function HomeCityPage  ({ params })  {
   const cityLabel = getCityLabel(city);
 
 
-  const seoTitle = `استكشف أفضل الإيجارات في ${cityLabel} - سيارات، أدوات، إلكترونيات والمزيد | Rents.ma`;
-
-  const seoDescription = `تبحث عن خيارات تأجير موثوقة في ${cityLabel}؟
-  اكتشف مجموعة واسعة من خيارات التأجير المتميزة مثل السيارات، الأدوات، والإلكترونيات على Rents.ma.
-  قارن بين الإعلانات، تحقق من التوفر، وتواصل مع مزودي الخدمات الموثوقين في ${cityLabel} لتأجير قصير أو طويل الأجل.
-  سواء كنت بحاجة إلى مركبات للسفر، معدات للفعاليات، أو أدوات مهنية، فإن Rents.ma هو سوقك الأمثل للإيجارات
-  الآمنة وعالية الجودة. احجز مباشرة أو اتصل بالمزودين عبر الهاتف أو من خلال الدردشة الآمنة لإتمام معاملتك بكل سهولة.`;
-
 
 
   const breadcrumbSchema = {
@@ -258,6 +239,37 @@ export default async function HomeCityPage  ({ params })  {
 
 
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `كم تكلفة الإيجارات في ${cityLabel}؟`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `تتراوح أسعار الإيجار في ${cityLabel} حسب الفئة: سيارات تبدأ من 200 درهم/يوم، شقق من 300 درهم/ليلة، أدوات من 50 درهم/يوم.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `ما الوثائق المطلوبة للإيجار في ${cityLabel}؟`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `هوية سارية أو جواز سفر ورخصة قيادة للمركبات، وهوية ووديعة ضمان للشقق، وقد يُطلب وديعة للأدوات.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `أين يمكنني استلام الإيجار في ${cityLabel}؟`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `أماكن الاستلام تختلف حسب المزود: مكاتب في وسط المدينة، مراكز بالمطار، أو توصيل إلى مكان إقامتك.`,
+          },
+        },
+      ],
+    };
+
 
 
       return (
@@ -295,8 +307,57 @@ export default async function HomeCityPage  ({ params })  {
 
 
 
+
+
+
+
+              {/* FAQ */}
+              <Script
+                type="application/ld+json"
+                id="faq-structured-data"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+              />
+
+              {/* Hidden SEO & A11y */}
+              <h1 style={visuallyHidden}>
+                الإيجارات في {cityLabel} | سيارات، شقق، أدوات والمزيد
+              </h1>
+              <h2 style={visuallyHidden}>
+                اكتشف أفضل خدمات الإيجار في {cityLabel}
+              </h2>
+              <h3 style={visuallyHidden}>
+                إيجار سيارات · إيجار شقق · إيجار دراجات · إيجار معدات · وأكثر
+              </h3>
+              <h4 style={visuallyHidden}>
+                نخدم {cityLabel} وضواحيها — المدينة القديمة، الأحياء الحديثة، والمطار
+              </h4>
+
+              {/* Hidden 1000-word city description */}
+              <p style={visuallyHidden}>{`
+                ${cityLabel} هو واحد من أكثر المدن حيوية في المغرب، ويقدم مجموعة شاملة من خيارات الإيجار عبر فئات متعددة. على Rents.ma، ستجد إيجار الشقق في ${cityLabel} بدءاً من الاستوديوهات التقليدية في المدينة القديمة إلى الشقق العصرية في الأحياء الجديدة، كلها مجهزة بخدمات مثل الواي فاي وتكييف الهواء والمطبخ الكامل.
+
+                توفر خدمة إيجار السيارات في ${cityLabel} سيارات صغيرة واقتصادية مناسبة للطرق الحضرية، وسيارات عائلية مريحة، وسيارات دفع رباعي للاستكشاف خارج المدينة، بالإضافة إلى سيارات فاخرة للمناسبات الخاصة. أسعار الإيجار تبدأ من 200 درهم يومياً مع خيارات إيجار بالساعة واليوم والأسبوع.
+
+                لركوب الدراجات، تشمل الخيارات تأجير الدراجات الهوائية والدراجات الكهربائية لاستكشاف الشوارع الخلابة والمسارات المخصصة. كما يمكنك استئجار سكوتر أو دراجة نارية لتجربة التنقل الحر عبر ممرات ${cityLabel}.
+
+                تتوفر أيضاً خدمات إيجار أدوات وُجهّز العمل مثل المعدات الكهربائية والميكانيكية، والرافعات، والغسالات عالية الضغط، والمولدات، وجميعها مقدمة من مزودين معتمدين مع ضمان الصيانة والتوصيل إلى موقعك.
+
+                إذا كنت تبحث عن أماكن إقامة فاخرة، يشمل Rents.ma إيجار الفيلات والرياضات المزودة بحمامات سباحة خاصة وخدمات ضيافة، مثالية للمجموعات والعائلات. يمكن أيضاً استئجار القوارب والرياضات المائية بالقرب من السواحل القريبة، بما في ذلك ألواح ركوب الأمواج والكاياك.
+
+                بالنسبة للفعاليات، يستعرض القسم الخاص بالإيجارات تنظيم الحفلات والمؤتمرات مع خيام، وكراسي، وطاولات، وأنظمة صوت وإضاءة، مع خدمات التركيب والفك محترفة.
+
+                توفر منصة Rents.ma خيارات دفع آمنة، ودعم متعدد اللغات (العربية، الفرنسية، الإنجليزية)، وتقويمات حية لمنع الحجز المزدوج، وسياسة إلغاء مرنة. يمكنك مقارنة الأسعار وقراءة التقييمات الحقيقية وحجز خدمتك خلال دقائق.
+
+                اعتمد على Rents.ma لكل احتياجاتك في ${cityLabel} — الحل الأمثل، الأسهل، والأكثر موثوقية للإيجار في المغرب.
+                      `}
+
+              </p>
+
+
+
+
           {/* عرض المحتوى الخاص بالمدينة */}
-          <HomeViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <HomeViewCity listingData={listingData} params={params} />
         </MainLayout>
       );
 

@@ -10,81 +10,67 @@ import HomeViewCity from 'src/sections/home/home-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 const categories = [
-
-
-  { value: 'apartments', label: 'Apartments' },
-  { value: 'cars', label: 'Cars' },
-
-  { value: 'motorcycles', label: 'Motorcycles' },
-
+  { value: 'apartment', label: 'Apartment' },
+  { value: 'car', label: 'Car' },
+  { value: 'motorcycle', label: 'Motorcycle' },
   { value: 'surf', label: 'Surf' },
-
   { value: 'transportation', label: 'Transportation' },
-  { value: 'offices', label: 'Offices' },
-
-  { value: 'engins', label: 'Engins' },
-
-
-  { value: 'bicycles', label: 'Bicycles' },
-  { value: 'villas', label: 'Villas' },
-
-  { value: 'boats', label: 'Boats' },
-
-  { value: 'airport-taxis', label: 'Airport Taxis' },
-  { value: 'riads', label: 'Riads' },
-
-  { value: 'scooters', label: 'Scooters' },
+  { value: 'office', label: 'Office' },
+  { value: 'engin', label: 'Engin' },
+  { value: 'bicycle', label: 'Bicycle' },
+  { value: 'villa', label: 'Villa' },
+  { value: 'boat', label: 'Boat' },
+  { value: 'airport-taxi', label: 'Airport Taxi' },
+  { value: 'riad', label: 'Riad' },
+  { value: 'scooter', label: 'Scooter' },
   { value: 'diving', label: 'Diving' },
-  { value: 'trucks', label: 'Trucks' },
-  { value: 'caravans', label: 'Caravans' },
-
-  { value: 'clothes', label: 'Clothes' },
-
-  { value: 'drones', label: 'Drones' },
-
-  { value: 'electrical-tools', label: 'Electrical Tools' },
+  { value: 'truck', label: 'Truck' },
+  { value: 'caravan', label: 'Caravan' },
+  { value: 'clothing', label: 'Clothing' },
+  { value: 'drone', label: 'Drone' },
+  { value: 'electrical-tool', label: 'Electrical Tool' },
   { value: 'football', label: 'Football' },
   { value: 'tennis', label: 'Tennis' },
   { value: 'furniture', label: 'Furniture' },
   { value: 'gaming', label: 'Gaming' },
   { value: 'golf', label: 'Golf' },
-  { value: 'home-appliances', label: 'Home Appliances' },
-
+  { value: 'home-appliance', label: 'Home Appliance' },
   { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladders', label: 'Ladders' },
-
+  { value: 'ladder', label: 'Ladder' },
   { value: 'lighting', label: 'Lighting' },
-  { value: 'books', label: 'Books' },
-  { value: 'shops', label: 'Shops' },
-  { value: 'houses', label: 'Houses' },
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
-  { value: 'restaurants', label: 'Restaurants' },
-
-
-
-
+  { value: 'book', label: 'Book' },
+  { value: 'shop', label: 'Shop' },
+  { value: 'house', label: 'House' },
+  { value: 'mechanical-tool', label: 'Mechanical Tool' },
+  { value: 'restaurant', label: 'Restaurant' },
   { value: 'boxing', label: 'Boxing' },
-
-  { value: 'cameras', label: 'Cameras' },
-
-
-
-  { value: 'tents', label: 'Tents' },
-  { value: 'lands', label: 'Lands' },
+  { value: 'camera', label: 'Camera' },
+  { value: 'tent', label: 'Tent' },
+  { value: 'land', label: 'Land' },
   { value: 'audio', label: 'Audio' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'laptops', label: 'Laptops' },
-  { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'chargers', label: 'Chargers' },
+  { value: 'tablet', label: 'Tablet' },
+  { value: 'laptop', label: 'Laptop' },
+  { value: 'sound-system', label: 'Sound System' },
+  { value: 'router', label: 'Router' },
+  { value: 'charger', label: 'Charger' },
   { value: 'gym', label: 'Gym' },
-  { value: 'musical', label: 'Musical' },
-
-  { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
-  { value: 'printers', label: 'Printers' },
+  { value: 'musical-instrument', label: 'Musical Instrument' },
+  { value: 'power-tool', label: 'Power Tool' },
+  { value: 'pressure-washer', label: 'Pressure Washer' },
+  { value: 'printer', label: 'Printer' },
   { value: 'hunting', label: 'Hunting' },
   { value: 'billiard', label: 'Billiard' }
 ];
@@ -94,37 +80,37 @@ const generateListItems = (categoriess, city) =>
   categoriess.map((categoryy, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `${categoryy.label} for rent`, // Adjust this text for each specific language script
-    url: `https://rents.ma/fr/${city}/${categoryy.value}/${categoryy.value}-for-rent`, // Locale removed
+    name: `Locations de ${categoryy.label} à ${city}`, // Adjust this text for each specific language script
+    url: `https://rents.ma/fr/${city}/${categoryy.value}-rentals`, // Locale removed
 }));
 
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
+
 
   return {
-    title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | Rents.ma`,
-    description: `Découvrez les meilleures options de location à ${displayCity} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
-    keywords: `Locations à ${displayCity}, Locations de voitures à ${displayCity}, Locations d’équipements à ${displayCity}, Outils à louer à ${displayCity}, Électroniques à louer à ${displayCity}`,
+    title: `Explorez les locations à ${city} - Voitures, équipements et plus | Rents.ma`,
+    description: `Découvrez les meilleures options de location à ${city} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+    keywords: `Locations à ${city}, Locations de voitures à ${city}, Locations d’équipements à ${city}, Outils à louer à ${city}, Électroniques à louer à ${city}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}`,
-      title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | Rents.ma`,
-      description: `Découvrez les meilleures options de location à ${displayCity} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+      title: `Explorez les locations à ${city} - Voitures, équipements et plus | Rents.ma`,
+      description: `Découvrez les meilleures options de location à ${city} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
       images: [
         {
           url: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
           width: 1200,
           height: 630,
-          alt: `Explorez les locations à ${displayCity} - Rents.ma`,
+          alt: `Explorez les locations à ${city} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Explorez les locations à ${displayCity} - Voitures, équipements et plus | Rents.ma`,
-      description: `Découvrez les meilleures options de location à ${displayCity} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
+      title: `Explorez les locations à ${city} - Voitures, équipements et plus | Rents.ma`,
+      description: `Découvrez les meilleures options de location à ${city} avec Rents.ma. Louez des véhicules, outils, électroniques, et plus auprès de fournisseurs de confiance.`,
       image: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
     },
     alternates: {
@@ -144,18 +130,9 @@ export async function generateMetadata({ params }) {
 
 export default async function HomeCityPage  ({ params })  {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
 
-  const seoTitle = `Explorez les meilleures locations à ${displayCity} - Voitures, Outils, Électronique & Plus | Rents.ma`;
 
-  const seoDescription = `Vous cherchez des options de location fiables à ${displayCity} ?
-  Découvrez une large sélection de locations premium, notamment des voitures, outils,
-  électroniques et bien plus sur Rents.ma. Comparez les annonces, vérifiez la disponibilité
-  et connectez-vous avec des prestataires de confiance à ${displayCity} pour des locations à court et long terme.
-  Que vous ayez besoin de véhicules pour voyager, d'équipements pour des événements ou d'outils professionnels,
-  Rents.ma est votre plateforme idéale pour des locations sécurisées et de qualité. Réservez directement ou contactez
-  les prestataires par téléphone ou via le chat sécurisé.`;
 
 
 
@@ -172,7 +149,7 @@ export default async function HomeCityPage  ({ params })  {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": displayCity,
+        "name": city,
         "item": `https://rents.ma/fr/${city}`
       },
 
@@ -201,6 +178,39 @@ export default async function HomeCityPage  ({ params })  {
 
 
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        name: `Combien coûtent les locations à ${city} ?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Les tarifs à ${city} varient selon la catégorie : voitures dès 200 MAD/jour, scooters dès 100 MAD/jour, appartements dès 300 MAD/nuit.`
+        }
+      },
+      {
+        "@type": "Question",
+        name: `Quels documents pour louer à ${city} ?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Une pièce d’identité et un permis de conduire pour les véhicules ; pièce d’identité et dépôt pour les logements.`
+        }
+      },
+      {
+        "@type": "Question",
+        name: `Où récupérer ma location à ${city} ?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Lieux de retrait selon le prestataire : centre-ville, aéroport ou livraison à votre hébergement.`
+        }
+      }
+    ]
+  };
+
+
+
     return (
       <MainLayout headerOnDark headerColor="white">
         {/* Page-Specific Structured Data */}
@@ -211,9 +221,9 @@ export default async function HomeCityPage  ({ params })  {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              name: `Locations à ${displayCity} | Rents.ma`,
+              name: `Locations à ${city} | Rents.ma`,
               url: `https://rents.ma/fr/${city}`,
-              description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${displayCity}. Fournisseurs de confiance sur Rents.ma.`,
+              description: `Trouvez des voitures, outils, électroniques, et plus à louer à ${city}. Fournisseurs de confiance sur Rents.ma.`,
               mainEntity: {
                 "@type": "ItemList",
 
@@ -238,8 +248,34 @@ export default async function HomeCityPage  ({ params })  {
 
 
 
+
+
+
+            {/* FAQ JSON-LD */}
+            <Script type="application/ld+json" id="faq-structured-data"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+            {/* Hidden SEO & A11y headings */}
+            <h1 style={visuallyHidden}>Locations à {city} | Voitures, Appartements, Équipements & Plus</h1>
+            <h2 style={visuallyHidden}>Découvrez les meilleures locations à {city}</h2>
+            <h3 style={visuallyHidden}>Explorez les meilleures locations à ${city} - Voitures, Outils, Électronique & Plus</h3>
+            <h4 style={visuallyHidden}>Desservant {city} et ses alentours</h4>
+
+            {/* Hidden long city description */}
+            <p style={visuallyHidden}>{`
+              ${city.charAt(0).toUpperCase() + city.slice(1)} est une destination prisée au Maroc, offrant un éventail complet de services de location. Sur Rents.ma, trouvez des locations d'appartements, de voitures, de motos, de surf, de transports de groupe, de bureaux, d'engins, de vélos, de villas et de bateaux à ${city}.
+              Les appartements incluent studios traditionnels en médina et lofts modernes à Gueliz. Les voitures vont des citadines économiques aux SUV et voitures de luxe, à partir de 200 MAD/jour. Les motos et scooters offrent liberté et agilité, avec casques et antivols inclus.
+              Les locations de surf comprennent planches et équipements, livrés aux plages proches. Les transports de groupe (minibus, autocars) facilitent les événements et excursions. Les bureaux et coworkings à ${city} offrent internet haut débit et salles de réunion.
+              Les engins et outils (excavateurs, nettoyeurs, générateurs) sont disponibles pour chantiers et événements. Les vélos et VAE sont parfaits pour explorer la ville et ses environs. Les villas et riads proposent des cours privées, piscines et services de conciergerie.
+              Chaque prestataire est vérifié, les calendriers sont en temps réel, les paiements sécurisés et le support multilingue (FR/EN/AR) est disponible. Comparez, réservez et recevez une confirmation instantanée par e-mail et SMS.
+              Faites confiance à Rents.ma pour toutes vos locations à ${city} — simple, rapide et fiable.
+            `}</p>
+
+
+
+
         {/* Render City-Specific Content */}
-        <HomeViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+        <HomeViewCity listingData={listingData} params={params} />
       </MainLayout>
     );
 

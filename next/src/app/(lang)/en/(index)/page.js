@@ -23,7 +23,7 @@ const visuallyHidden = {
 
 
 export const metadata = {
-  title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco ',
+  title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
   description: 'Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.',
 
   robots: 'index,follow',

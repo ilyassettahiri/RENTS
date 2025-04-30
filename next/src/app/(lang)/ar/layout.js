@@ -27,20 +27,20 @@ export const metadata = {
     type: 'website',
     locale: 'ar_MA',
     url: 'https://rents.ma/ar',
-    title: 'RENTS.ma - أكبر سوق للإيجارات في المغرب',
+    title: 'أكبر سوق للإيجارات في المغرب',
     description: 'اكتشف خيارات موثوقة للإيجار من سيارات ودراجات وعقارات وأكثر في المغرب.',
     images: [
       {
         url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - اكتشف أكبر سوق للإيجارات في المغرب',
+        alt: ' اكتشف أكبر سوق للإيجارات في المغرب',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - أكبر سوق للإيجارات في المغرب',
+    title: 'أكبر سوق للإيجارات في المغرب',
     description: 'اعثر على خيارات تأجير موثوقة للسيارات والدراجات والعقارات وغير ذلك في المغرب.',
     image: '/favicon.png', // A Twitter-specific image
   },
@@ -100,6 +100,41 @@ export default function RootLayout({ children }) {
       "https://www.youtube.com/@RENTS-ma",
       "https://www.linkedin.com/company/105228094",
     ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+212-631-724613',
+        contactType: 'customer service',
+        areaServed: 'MA',
+        availableLanguage: ['English', 'French', 'Arabic'],
+      },
+    ],
+  };
+
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'RENTS.ma',
+    url: 'https://rents.ma/ar',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://rents.ma/ar/search?query={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://rents.ma/ar',
+      },
+    ],
   };
 
 
@@ -135,22 +170,23 @@ export default function RootLayout({ children }) {
         <ClientAnalytics />
 
 
-          <Script
-            type="application/ld+json"
-            id="website-schema"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "url": "https://rents.ma/ar",
-                "potentialAction": {
-                  "@type": "SearchAction",
-                  "target": "https://rents.ma/ar/morocco?searchKeyword={search_term_string}",
-                  "query-input": "required name=search_term_string"
-                }
-              })
-            }}
-          />
+
+
+
+
+                {/* Website + Sitelinks SearchBox JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="website-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+                />
+
+                {/* BreadcrumbList JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="breadcrumb-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
 
 
 

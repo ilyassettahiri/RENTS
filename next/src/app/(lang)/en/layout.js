@@ -12,7 +12,7 @@ import ClientLayout from 'src/app/client-layout';
 export const metadata = {
 
   metadataBase: new URL('https://rents.ma'),
-  title: 'RENTS.ma – Rent Anything in Morocco: Cars, Bikes & More',
+  title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
   description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
 
@@ -27,20 +27,20 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/en',
-    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
+    title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     images: [
       {
         url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
+        alt: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
+    title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     image: '/favicon.png', // A Twitter-specific image
   },
@@ -85,20 +85,55 @@ export default function RootLayout({ children }) {
 
 
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "RENTS.ma",
-    url: "https://rents.ma/en",
-    logo: "https://rents.ma/favicon.png",
-    description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'RENTS.ma',
+    url: 'https://rents.ma/',
+    logo: 'https://rents.ma/favicon.png',
+    description:
+      "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
     sameAs: [
-      "https://facebook.com/profile.php?id=61556972157814",
-      "https://instagram.com/rents.ma1",
-      "https://x.com/rents0ma",
-      "https://pinterest.com/rents025",
-      "https://www.youtube.com/@RENTS-ma",
-      "https://www.linkedin.com/company/105228094",
+      'https://facebook.com/profile.php?id=61556972157814',
+      'https://instagram.com/rents.ma1',
+      'https://x.com/rents0ma',
+      'https://pinterest.com/rents025',
+      'https://www.youtube.com/@RENTS-ma',
+      'https://www.linkedin.com/company/105228094',
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+212-631-724613',
+        contactType: 'customer service',
+        areaServed: 'MA',
+        availableLanguage: ['English', 'French', 'Arabic'],
+      },
+    ],
+  };
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'RENTS.ma',
+    url: 'https://rents.ma/en',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://rents.ma/en/search?query={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://rents.ma/en',
+      },
     ],
   };
 
@@ -112,9 +147,11 @@ export default function RootLayout({ children }) {
 
         <Script
           type="application/ld+json"
-          id="structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          id="organization-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+
+
 
 
         <Script
@@ -134,24 +171,23 @@ export default function RootLayout({ children }) {
 
         <ClientAnalytics />
 
-          <Script
-            type="application/ld+json"
-            id="website-schema"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "url": "https://rents.ma/en",
-                "potentialAction": {
-                  "@type": "SearchAction",
-                  "target": "https://rents.ma/en/morocco?searchKeyword={search_term_string}",
-                  "query-input": "required name=search_term_string"
-                }
-              })
-            }}
-          />
 
 
+
+
+                {/* Website + Sitelinks SearchBox JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="website-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+                />
+
+                {/* BreadcrumbList JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="breadcrumb-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
 
 
 

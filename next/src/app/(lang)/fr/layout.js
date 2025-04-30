@@ -11,8 +11,8 @@ import ClientLayout from 'src/app/client-layout';
 export const metadata = {
 
   metadataBase: new URL('https://rents.ma'),
-  title: 'RENTS.ma - Le principal marché de location au Maroc',
-  description: 'RENTS.ma, le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
+  title: 'Le principal marché de location au Maroc',
+  description: 'Le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
   keywords: 'Locations au Maroc, Location de voitures, Location de motos, Location de propriétés, Casablanca, Marrakech',
 
   icons: {
@@ -26,20 +26,20 @@ export const metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr',
-    title: 'RENTS.ma - Le plus grand marché de location au Maroc',
+    title: 'Le plus grand marché de location au Maroc',
     description: 'Trouvez des options de location fiables pour voitures, motos, propriétés et plus au Maroc.',
     images: [
       {
         url: '/favicon.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
-        alt: 'RENTS.ma - Découvrez le plus grand marché de location au Maroc',
+        alt: 'Découvrez le plus grand marché de location au Maroc',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Le plus grand marché de location au Maroc',
+    title: 'Le plus grand marché de location au Maroc',
     description: 'Trouvez des locations fiables pour voitures, motos, propriétés et plus au Maroc.',
     image: '/favicon.png', // A Twitter-specific image
   },
@@ -99,8 +99,43 @@ export default function RootLayout({ children }) {
       "https://www.youtube.com/@RENTS-ma",
       "https://www.linkedin.com/company/105228094",
     ],
+
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+212-631-724613',
+        contactType: 'customer service',
+        areaServed: 'MA',
+        availableLanguage: ['English', 'French', 'Arabic'],
+      },
+    ],
   };
 
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'RENTS.ma',
+    url: 'https://rents.ma/fr',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://rents.ma/fr/search?query={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Acceuil',
+        item: 'https://rents.ma/fr',
+      },
+    ],
+  };
 
 
   return (
@@ -134,23 +169,24 @@ export default function RootLayout({ children }) {
 
         <ClientAnalytics />
 
-          <Script
-            type="application/ld+json"
-            id="website-schema"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "url": "https://rents.ma/fr",
-                "potentialAction": {
-                  "@type": "SearchAction",
-                  "target": "https://rents.ma/fr/morocco?searchKeyword={search_term_string}",
-                  "query-input": "required name=search_term_string"
-                }
-              })
-            }}
-          />
 
+
+
+
+
+                {/* Website + Sitelinks SearchBox JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="website-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+                />
+
+                {/* BreadcrumbList JSON-LD */}
+                <Script
+                  type="application/ld+json"
+                  id="breadcrumb-ld"
+                  dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
 
 
 
