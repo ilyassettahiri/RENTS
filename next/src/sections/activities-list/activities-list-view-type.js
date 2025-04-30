@@ -395,7 +395,7 @@ export default function ActivitiesListViewType({listingData, params, seoTitle , 
                                     categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
                                   }}
                                 />
-                                <Typography variant="body1">
+                                <Typography variant="body1" component="div">
                                   {canReset ? (
                                     <Box>
                                       <strong>{dataFiltered.length}</strong>

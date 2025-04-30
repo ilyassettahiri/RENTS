@@ -327,6 +327,7 @@ export default function BusinessListView() {
 
           <Typography
             variant="body1"
+            component="div"
             sx={{
               ml: 2 // always 2 units to the right of whatever precedes it
             }}
