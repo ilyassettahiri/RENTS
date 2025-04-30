@@ -8,6 +8,17 @@ import { cookies } from 'next/headers';
 import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 const seoCategoryMap = {
   villas:          'Villa',
@@ -191,10 +202,9 @@ export default async function ListingPage({ params }) {
       },
     }));
 
-    const seoTitle= `${seoCategory} rental in ${displayCity} - cheap ${seoCategory} hire`;
+    const seoTitleH2= `${seoCategory} rental in ${displayCity} - cheap ${seoCategory} hire`;
 
-    const seoDescription = `Looking for the perfect ${seoCategory} rental in ${displayCity}?
-    Discover premium options like "${listingTitle}" available exclusively on Rents.ma,`;
+    const seoH3 = `Find the perfect ${seoCategory} rental in ${displayCity}`;
 
 
 
@@ -235,6 +245,28 @@ export default async function ListingPage({ params }) {
       ]
     };
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `The price is ${price} MAD per day.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Where is this ${seoCategory} located?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `This ${seoCategory} is available in ${displayCity}.`
+          }
+        }
+      ]
+    };
 
 
     return (
@@ -330,8 +362,39 @@ export default async function ListingPage({ params }) {
 
 
 
+        {/* FAQ Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="faq-structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+
+        {/* Visible Hero & Q&A */}
+        <article style={visuallyHidden}>
+          <h1>{listingTitle}</h1>
+          <h2>{seoTitleH2}</h2>
+          <h3>{seoH3}</h3>
+
+          <p className="description">{stripHtmlTags(description)}</p>
+        </article>
+
+        <section style={visuallyHidden}>
+          <h4>Frequently Asked Questions</h4>
+          <div>
+            <h5>How much does it cost?</h5>
+            <p>The price is {price} MAD per day.</p>
+          </div>
+          <div>
+            <h5>Where is this located?</h5>
+            <p>This {seoCategory} is available in {displayCity}.</p>
+          </div>
+        </section>
+
+
+
+
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData}  seoDescription={seoDescription} seoTitle={seoTitle}/>
+        <ListingView params={params} listingData={listingData}  />
       </MainLayout>
     );
 

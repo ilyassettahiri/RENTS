@@ -9,6 +9,18 @@ import { cookies } from 'next/headers';
 import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
@@ -205,16 +217,8 @@ export default async function ListingPage({ params }) {
       },
     }));
 
-    const seoTitle = `Location de ${translatedCategory} à ${displayCity} – location pas chère de ${translatedCategory}`;
-
-
-    const seoDescription = `Vous recherchez le ${translatedCategory} parfait en location à ${displayCity} ?
-    Découvrez des options premium comme « ${listingTitle} » disponibles exclusivement sur Rents.ma,
-    la meilleure plateforme pour la location de ${translatedCategory} à ${displayCity}. Que vous recherchiez la qualité,
-    l'accessibilité ou la fiabilité, Rents.ma propose une large gamme d'annonces de confiance pour la location de ${translatedCategory}.
-    Comparez les prix, explorez des offres uniques et trouvez la location idéale pour répondre à vos besoins.
-    Contactez directement le vendeur par téléphone pour une assistance immédiate ou utilisez la fonction de chat sécurisé
-    pour vous renseigner sur la disponibilité et réserver votre location en toute simplicité.`;
+    const seoTitleH2 = `Location de ${translatedCategory} à ${displayCity} – pas chère`;
+    const seoH3 = `Vous cherchez un ${translatedCategory} à louer à ${displayCity}? Découvrez "${listingTitle}" sur Rents.ma, la plateforme de confiance.`;
 
 
     const breadcrumbSchema = {
@@ -254,6 +258,22 @@ export default async function ListingPage({ params }) {
       ]
     };
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: 'Combien ça coûte ?',
+          acceptedAnswer: { "@type": "Answer", text: `Le prix est de ${price} MAD par jour.` },
+        },
+        {
+          "@type": "Question",
+          name: `Où se trouve ce ${translatedCategory} ?`,
+          acceptedAnswer: { "@type": "Answer", text: `Ce ${translatedCategory} est disponible à ${displayCity}.` },
+        },
+      ],
+    };
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -347,9 +367,35 @@ export default async function ListingPage({ params }) {
 
 
 
+        {/* FAQ JSON-LD */}
+        <Script type="application/ld+json" id="faq-structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+
+        {/* Server-rendered hero & Q&A */}
+        <article style={visuallyHidden}>
+          <h1>{listingTitle}</h1>
+          <h2>{seoTitleH2}</h2>
+          <h3>{seoH3}</h3>
+          <p className="description">{stripHtmlTags(description)}</p>
+        </article>
+
+        <section style={visuallyHidden}>
+          <h4>Questions fréquentes</h4>
+          <div>
+            <h5>Combien ça coûte ?</h5>
+            <p>Le prix est de {price} MAD par jour.</p>
+          </div>
+          <div>
+            <h5>Où se trouve ce {translatedCategory} ?</h5>
+            <p>Ce {translatedCategory} est disponible à {displayCity}.</p>
+          </div>
+        </section>
+
+
 
         {/* Render Listing Content */}
-        <ListingView params={params} listingData={listingData} seoDescription={seoDescription} seoTitle={seoTitle}/>
+        <ListingView params={params} listingData={listingData} />
       </MainLayout>
     );
 

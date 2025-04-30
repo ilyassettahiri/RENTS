@@ -8,6 +8,17 @@ import { cookies } from 'next/headers';
 import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 function stripHtmlTags(html) {
   if (!html) return '';
@@ -263,17 +274,8 @@ export default async function ListingPage({ params }) {
       },
     }));
 
-    const seoTitle = `تأجير ${translatedCategory} في ${cityLabel} – تأجير رخيص لـ${translatedCategory}`;
-
-
-    const seoDescription =`هل تبحث عن ${translatedCategory} المثالي للإيجار في ${cityLabel}؟
-    اكتشف خيارات مميزة مثل "${listingTitle}" المتاحة حصريًا على Rents.ma،
-    أفضل منصة لاستئجار ${translatedCategory} في ${cityLabel}. سواء كنت تبحث عن الجودة أو الأسعار المناسبة أو الموثوقية،
-    يوفر Rents.ma مجموعة واسعة من الإعلانات الموثوقة لاستئجار ${cityLabel}.
-    قارن الأسعار، واستكشف العروض الحصرية، وابحث عن الإيجار المثالي الذي يناسب احتياجاتك.
-    تواصل مباشرة مع البائع عبر الهاتف للمساعدة الفورية أو استخدم ميزة الدردشة الآمنة
-    للاستفسار عن التوافر وحجز الإيجار بكل سهولة.`;
-
+    const seoH2 = `تأجير ${translatedCategory} في ${cityLabel} – أسعار رخيصة`;
+    const seoH3 = `هل تبحث عن ${translatedCategory} في ${cityLabel}? اكتشف "${listingTitle}" حصريًا على Rents.ma.`;
 
 
     const breadcrumbSchema = {
@@ -314,6 +316,22 @@ export default async function ListingPage({ params }) {
     };
 
 
+    const faq = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: 'كم السعر؟',
+          acceptedAnswer: { "@type": "Answer", text: `السعر هو ${price} درهم في اليوم.` },
+        },
+        {
+          "@type": "Question",
+          name: `أين يقع هذا ${translatedCategory}؟`,
+          acceptedAnswer: { "@type": "Answer", text: `هذا ${translatedCategory} متوفر في ${cityLabel}.` },
+        },
+      ],
+    };
 
     return (
       <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -408,9 +426,33 @@ export default async function ListingPage({ params }) {
 
 
 
+        {/* FAQ JSON-LD */}
+        <Script type="application/ld+json" id="faq-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+
+        {/* Server-rendered hero & Q&A */}
+        <article style={visuallyHidden}>
+          <h1>{listingTitle}</h1>
+          <h2>{seoH2}</h2>
+          <h3>{seoH3}</h3>
+          <p className="description">{stripHtmlTags(description)}</p>
+        </article>
+
+        <section >
+          <h4>الأسئلة الشائعة</h4>
+          <div>
+            <h5>كم السعر؟</h5>
+            <p>السعر هو {price} درهم في اليوم.</p>
+          </div>
+          <div>
+            <h5>أين يقع هذا {translatedCategory}؟</h5>
+            <p>هذا {translatedCategory} متوفر في {cityLabel}.</p>
+          </div>
+        </section>
+
 
         {/* عرض محتوى القائمة */}
-        <ListingView params={params} listingData={listingData} seoDescription={seoDescription} seoTitle={seoTitle}/>
+        <ListingView params={params} listingData={listingData} />
       </MainLayout>
     );
 

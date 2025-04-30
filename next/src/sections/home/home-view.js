@@ -295,10 +295,6 @@ export default function HomeView({ homeData }) {
 
 
 
-            <Typography variant="h1" sx={{ display: 'none'}}>Rent Anything in Morocco: Cars, Bikes & More</Typography>
-            <Typography variant="h2" sx={{ display: 'none'}}> Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy</Typography>
-
-
 
             <HomeHero tours={categories} categoryy="villas"/>
 

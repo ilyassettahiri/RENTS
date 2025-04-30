@@ -44,7 +44,7 @@ const StorePopularProducts = dynamic(
 );
 
 
-export default function ListingView({ params, listingData, seoDescription, seoTitle }) {
+export default function ListingView({ params, listingData}) {
 
   const { category, url } = params;
 
@@ -148,10 +148,6 @@ export default function ListingView({ params, listingData, seoDescription, seoTi
                   favorites={favorites}
                   onFavoriteToggle={handleFavoriteToggle}
                 />
-                <Typography variant="h2" sx={{ display: 'none'}}> {seoTitle}</Typography>
-
-                <Typography sx={{ display: 'none'}}> {seoDescription}</Typography>
-
 
 
                 <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
@@ -254,6 +250,5 @@ ListingView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   listingData: PropTypes.object,
-  seoDescription: PropTypes.string.isRequired,
-  seoTitle: PropTypes.string.isRequired,
+
 };
