@@ -130,7 +130,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function JobsListViewType({listingData, params, seoTitle , seoDescription }) {
+export default function JobsListViewType({listingData, params }) {
 
 
   const searchParams = useSearchParams();
@@ -301,8 +301,8 @@ export default function JobsListViewType({listingData, params, seoTitle , seoDes
         paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
-            <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
-            <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+
 
 
 
@@ -421,9 +421,9 @@ JobsListViewType.propTypes = {
     city: PropTypes.string.isRequired,
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
 
-    seoDescription: PropTypes.string.isRequired,
+
+
 };
 
 

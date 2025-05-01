@@ -214,7 +214,7 @@ export default async function RestaurantPage({ params }) {
 
 
 
-        <RestaurantPageView params={enhancedParams} serviceData={serviceData} seoDescription={seoDescription} />
+        <RestaurantPageView params={enhancedParams} serviceData={serviceData}  />
       </MainLayout>
     );
   } catch (error) {

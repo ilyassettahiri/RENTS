@@ -131,7 +131,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function JobsListViewCity({listingData, params, seoTitle , seoDescription }) {
+export default function JobsListViewCity({listingData, params }) {
 
 
 
@@ -308,8 +308,8 @@ export default function JobsListViewCity({listingData, params, seoTitle , seoDes
     >
 
 
-            <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
-            <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+
 
 
 
@@ -427,9 +427,9 @@ JobsListViewCity.propTypes = {
 
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
 
-    seoDescription: PropTypes.string.isRequired,
+
+
 };
 
 

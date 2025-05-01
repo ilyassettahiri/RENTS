@@ -252,7 +252,7 @@ export default async function ActivitiesPageCity  ({ params })  {
                 />
 
 
-            <ActivitiesListViewCity listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+            <ActivitiesListViewCity listingData={listingData} params={params}  />
           </MainLayout>
         );
 

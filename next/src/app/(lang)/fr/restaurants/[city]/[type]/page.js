@@ -150,7 +150,7 @@ export default async function RestaurantsPageType  ({ params })  {
 
 
             {/* Render Type-Specific Content */}
-            <RestaurantsListViewType listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+            <RestaurantsListViewType listingData={listingData} params={params}  />
           </MainLayout>
         );
 

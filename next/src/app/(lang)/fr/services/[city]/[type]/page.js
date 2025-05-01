@@ -155,7 +155,7 @@ export default async function ServicesPageType  ({ params }) {
 
 
           {/* Render Type-Specific Content */}
-          <ServicesListViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <ServicesListViewType listingData={listingData} params={params}   />
         </MainLayout>
       );
 

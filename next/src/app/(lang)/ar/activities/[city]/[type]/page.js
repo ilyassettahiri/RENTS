@@ -206,7 +206,7 @@ export default async function ActivitiesPageType ({ params }) {
             />
 
 
-          <ActivitiesListViewType listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+          <ActivitiesListViewType listingData={listingData} params={params}  />
         </MainLayout>
       );
 

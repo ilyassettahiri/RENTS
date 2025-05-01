@@ -208,7 +208,7 @@ export default async function ActivitiePage({ params }) {
 
 
 
-        <ActivitiePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
+        <ActivitiePageView params={params} serviceData={serviceData} />
       </MainLayout>
     );
   } catch (error) {

@@ -210,7 +210,7 @@ export default async function JobsPageType  ({ params })  {
 
 
           {/* عرض محتوى الوظائف حسب النوع */}
-          <JobsListViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <JobsListViewType listingData={listingData} params={params}   />
         </>
       );
 

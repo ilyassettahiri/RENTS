@@ -38,7 +38,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function ActivitiePageView({ params, serviceData, seoDescription }) {
+export default function ActivitiePageView({ params, serviceData}) {
 
   const { t } = useTranslation();
 
@@ -158,7 +158,7 @@ export default function ActivitiePageView({ params, serviceData, seoDescription 
                 />
 
 
-                <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
 
 
 
@@ -232,6 +232,6 @@ ActivitiePageView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   serviceData: PropTypes.object, // Expect job data or null
-  seoDescription: PropTypes.string.isRequired,
+
 
 };

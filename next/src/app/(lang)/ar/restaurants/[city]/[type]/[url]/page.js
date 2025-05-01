@@ -279,7 +279,7 @@ export default async function RestaurantPage({ params }) {
 
 
 
-        <RestaurantPageView params={params} serviceData={serviceData} seoDescription={seoDescription} />
+        <RestaurantPageView params={params} serviceData={serviceData}  />
       </MainLayout>
     );
   } catch (error) {

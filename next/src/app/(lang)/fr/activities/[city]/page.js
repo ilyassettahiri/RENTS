@@ -219,7 +219,7 @@ export default async function ActivitiesPageCity  ({ params })  {
 
 
             {/* Render Restaurants Content */}
-            <ActivitiesListViewCity listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+            <ActivitiesListViewCity listingData={listingData} params={params}  />
           </MainLayout>
         );
 

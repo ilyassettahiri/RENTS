@@ -36,7 +36,7 @@ const visuallyHidden = {
 };
 // ----------------------------------------------------------------------
 
-export default function RestaurantPageView({ params, serviceData, seoDescription }) {
+export default function RestaurantPageView({ params, serviceData}) {
 
   const { t } = useTranslation();
 
@@ -156,7 +156,7 @@ export default function RestaurantPageView({ params, serviceData, seoDescription
                 />
 
 
-                <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
 
 
 
@@ -230,6 +230,6 @@ RestaurantPageView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   serviceData: PropTypes.object, // Expect job data or null
-  seoDescription: PropTypes.string.isRequired,
+
 
 };

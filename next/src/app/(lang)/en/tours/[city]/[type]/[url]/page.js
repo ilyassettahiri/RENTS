@@ -214,7 +214,7 @@ export default async function TourPage({ params }) {
 
 
 
-        <TourPageView params={enhancedParams} serviceData={serviceData} seoDescription={seoDescription} />
+        <TourPageView params={enhancedParams} serviceData={serviceData}  />
       </MainLayout>
     );
   } catch (error) {

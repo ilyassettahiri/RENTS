@@ -102,7 +102,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function ActivitiesListViewCity({listingData, params, seoTitle , seoDescription }) {
+export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
@@ -377,8 +377,8 @@ export default function ActivitiesListViewCity({listingData, params, seoTitle , 
                           <Stack sx={{ py: 4,   }}/>
 
 
-                          <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
-                          <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+
 
 
 
@@ -474,9 +474,9 @@ ActivitiesListViewCity.propTypes = {
 
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
 
-    seoDescription: PropTypes.string.isRequired,
+
+
 };
 
 

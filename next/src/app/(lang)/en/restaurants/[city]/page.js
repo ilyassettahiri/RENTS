@@ -218,7 +218,7 @@ export default async function RestaurantsPageCity ({ params }) {
             />
 
 
-          <RestaurantsListViewCity listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+          <RestaurantsListViewCity listingData={listingData} params={params}  />
         </MainLayout>
       );
 

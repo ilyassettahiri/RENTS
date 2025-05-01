@@ -238,7 +238,7 @@ export default async function JobPage({ params }) {
 
 
 
-        <JobPageView params={params} jobData={jobData} seoDescription={seoDescription}/>
+        <JobPageView params={params} jobData={jobData} />
       </>
     );
 

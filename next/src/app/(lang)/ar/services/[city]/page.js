@@ -284,7 +284,7 @@ export default async function ServicesPageCity  ({ params })  {
 
 
           {/* Render Services-Specific Content */}
-          <ServicesListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <ServicesListViewCity listingData={listingData} params={params}   />
         </MainLayout>
       );
 

@@ -301,7 +301,7 @@ export default async function JobsPageCity  ({ params })  {
               />
 
             {/* عرض محتوى الوظائف في المدينة */}
-            <JobsListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+            <JobsListViewCity listingData={listingData} params={params}   />
           </>
         );
 

@@ -152,7 +152,7 @@ export default async function JobsPageType  ({ params })  {
 
 
           {/* Render Type-Specific Jobs Content */}
-          <JobsListViewType listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+          <JobsListViewType listingData={listingData} params={params}   />
         </>
       );
 

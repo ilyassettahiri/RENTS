@@ -104,7 +104,7 @@ const visuallyHidden = {
 };
 
 
-export default function ToursListViewCity({listingData, params, seoTitle , seoDescription }) {
+export default function ToursListViewCity({listingData, params }) {
 
 
 
@@ -379,8 +379,8 @@ export default function ToursListViewCity({listingData, params, seoTitle , seoDe
                           <Stack sx={{ py: 4,   }}/>
 
 
-                          <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
-                          <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+
 
 
 
@@ -474,9 +474,9 @@ ToursListViewCity.propTypes = {
 
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
 
-    seoDescription: PropTypes.string.isRequired,
+
+
 };
 
 

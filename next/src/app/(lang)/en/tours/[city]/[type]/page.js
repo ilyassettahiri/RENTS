@@ -150,7 +150,7 @@ export default async function ToursPageType ({ params }) {
 
 
 
-          <ToursListViewType listingData={listingData} params={params} seoDescription={seoDescription} seoTitle={seoTitle} />
+          <ToursListViewType listingData={listingData} params={params}  />
         </MainLayout>
       );
 

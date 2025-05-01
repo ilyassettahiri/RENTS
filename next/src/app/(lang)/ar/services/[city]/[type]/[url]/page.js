@@ -294,7 +294,7 @@ export default async function ServicePage({ params }) {
 
 
 
-        <ServicePageView params={params} serviceData={serviceData} seoDescription={seoDescription}/>
+        <ServicePageView params={params} serviceData={serviceData} />
       </MainLayout>
     );
 

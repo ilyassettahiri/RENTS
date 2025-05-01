@@ -133,7 +133,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function ServicesListViewCity({listingData, params, seoTitle , seoDescription }) {
+export default function ServicesListViewCity({listingData, params }) {
 
 
 
@@ -407,8 +407,8 @@ export default function ServicesListViewCity({listingData, params, seoTitle , se
                         <Stack sx={{ py: 4,   }}/>
 
 
-                        <Typography variant="h1" sx={visuallyHidden}> {seoTitle}</Typography>
-                        <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
+
 
 
 
@@ -501,9 +501,9 @@ ServicesListViewCity.propTypes = {
 
   }).isRequired,
 
-    seoTitle: PropTypes.string.isRequired,
 
-    seoDescription: PropTypes.string.isRequired,
+
+
 };
 
 

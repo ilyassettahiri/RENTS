@@ -35,7 +35,7 @@ const visuallyHidden = {
   border: 0,
 };
 
-export default function JobPageView({ params, jobData, seoDescription }) {
+export default function JobPageView({ params, jobData}) {
 
 
   const [favorites, setFavorites] = useState(jobData?.favorites || []);
@@ -105,7 +105,7 @@ export default function JobPageView({ params, jobData, seoDescription }) {
 
 
 
-                  <Typography variant="h2" sx={visuallyHidden}> {seoDescription}</Typography>
+
 
 
                   <Grid xs={12} md={5} lg={4}
@@ -180,6 +180,6 @@ JobPageView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
   jobData: PropTypes.object, // Expect job data or null
-  seoDescription: PropTypes.string.isRequired,
+
 
 };

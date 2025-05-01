@@ -235,7 +235,7 @@ export default async function JobsPageCity  ({ params })  {
 
 
             {/* Render City-Specific Jobs Content */}
-            <JobsListViewCity listingData={listingData} params={params} seoDescription={seoDescription}  seoTitle={seoTitle}/>
+            <JobsListViewCity listingData={listingData} params={params}   />
           </>
         );
 
