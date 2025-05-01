@@ -133,9 +133,9 @@ export const typography = {
   homeH1: {
     fontWeight: 700,
     lineHeight: 2,
-    fontSize: pxToRem(35),
+    fontSize: pxToRem(30),
     fontFamily: primaryFont.style.fontFamily,
-    ...responsiveFontSizes({ sm: 35, md: 35, lg: 35 }),
+    ...responsiveFontSizes({ sm: 30, md: 35, lg: 35 }),
   },
 
 

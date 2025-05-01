@@ -68,24 +68,23 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
               </Typography>
 
 
-              <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1 }}>
-                {resultsCount !== totalCount ? (
-                  <>
+                    <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1 }}>
+                      {resultsCount !== totalCount ? (
+                        <>
 
 
-                   ( {resultsCount} of {totalCount} results found )
+                          {resultsCount} of {totalCount} results found
 
-                  </>
-                ) : (
-                  <>
+                        </>
+                      ) : (
+                        <>
 
 
-                    ( {totalCount} results found )
+                          {totalCount} results found
 
-                  </>
-                )}
-              </Typography>
-
+                        </>
+                      )}
+                    </Typography>
 
 
           </Stack>

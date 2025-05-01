@@ -284,7 +284,7 @@ export default function RestaurantsListViewCity({listingData, params }) {
 
                 <ServicesHero categoryy="restaurants" htitle={`Restaurants in ${city}`}
 
-                resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
+                resultsCount={initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
 
 

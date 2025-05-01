@@ -177,7 +177,12 @@ export default function RestaurantsListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="restaurants" htitle="Restaurants in Morocco"/>
+                <ServicesHero categoryy="restaurants" htitle="Restaurants in morocco"
+
+                resultsCount={initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+                />
 
 
 

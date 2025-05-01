@@ -207,7 +207,12 @@ export default function ServicesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="services" htitle="Service Providers"/>
+                <ServicesHero categoryy="services" htitle="Service Providers"
+
+                resultsCount={initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+                />
 
 
 

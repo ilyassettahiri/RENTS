@@ -74,9 +74,8 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
   const renderHead = (
     <>
       <Box display="flex" alignItems="center" sx={{ py: 2, pr: 1, pl: 2.5 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          Filters
-        </Typography>
+        <Typography sx={{ flexGrow: 1 }}/>
+
         <Tooltip title="Reset">
           <IconButton onClick={filters.onResetState} aria-label="Reset">
             <Badge color="error" variant="dot" invisible={!canReset}>
@@ -189,6 +188,8 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         disableRipple
         color="primary"
         variant="contained"
+
+        sx={{ px: 8, py: 1.3 }}
         endIcon={
           <Badge color="error" variant="dot" invisible={!canReset}>
             <Iconify icon="ic:round-filter-list" />

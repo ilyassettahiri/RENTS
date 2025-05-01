@@ -335,18 +335,81 @@ export default function HomeViewCategory({listingData, params,category}) {
                 <ServicesHero categoryy={category}
 
                       htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}
-                        resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
-                        totalCount={homeData?.pagination?.total ?? 0}
 
-
+                      resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
+                      totalCount={homeData?.pagination?.total ?? 0}
                 />
 
 
 
 
+                {city === 'morocco' && (
+
+
+                      <Container
+
+                      maxWidth={false}
+
+                      sx={{
+                        mb: { xs: 18, md: 14 },
+                        mt: { xs: -20, md: -14 },
+
+                        left: { md: 0 },
+                        right: { md: 0 },
+                        bottom: { md: 0 },
+                        mx: { md: 'auto' },
+                        paddingLeft: {xs: '8px', lg: '50px' },
+                        paddingRight: {xs: '8px', lg: '50px' },
+
+                        position: { md: 'absolute' },
+                      }}
+                      >
 
 
 
+
+
+
+                              <ServiceSearch
+
+                                onCategoryClick={handleCategoryClick}
+                                onSearch={handleSearch}
+                                categories={categories}
+                                keywordCategoryMap={keywordCategoryMap}
+                                sx={{
+                                  color: { md: 'common.white' },
+
+                                  colorr: "white",
+
+                                  placeholderColor: {
+                                    xs: '#919EAB',
+                                    md: '#F4F6F8',
+                                  },
+
+                                  bgcolor: (theme) => ({
+
+                                    md: alpha(theme.palette.common.white, 0.08),
+                                  }),
+                                  }}
+                              />
+
+
+
+
+
+
+
+
+
+
+
+
+                      </Container>
+
+
+
+
+                )}
 
       </Box>
 
@@ -357,7 +420,9 @@ export default function HomeViewCategory({listingData, params,category}) {
           zIndex: 1,
           borderRadius: '20px',
 
-          mt: { xs: -15, md: -20 },
+          mt: city === 'morocco'
+          ? { xs: -9, md: -4 }
+          : { xs: -15, md: -20 },
 
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },

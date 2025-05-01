@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
 import PropTypes from 'prop-types';
+import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
@@ -18,7 +19,12 @@ export function ProductSort({ sort, onSort, sortOptions }) {
   const sortLabel = sortOptions.find((option) => option.value === sort)?.label;
 
   return (
-    <>
+    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+
+      <Typography variant="body2" >
+        Sort by:
+      </Typography>
+
       <Button
         disableRipple
         color="inherit"
@@ -54,7 +60,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
           ))}
         </MenuList>
       </CustomPopover>
-    </>
+    </Box>
   );
 }
 

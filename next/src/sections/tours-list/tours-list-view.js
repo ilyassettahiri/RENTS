@@ -177,7 +177,11 @@ export default function ToursListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="tours" htitle="Tours in Morocco"/>
+                <ServicesHero categoryy="tours" htitle="Tours in morocco"
+                resultsCount={initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+                />
 
 
 

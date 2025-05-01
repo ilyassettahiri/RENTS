@@ -177,7 +177,12 @@ export default function ActivitiesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="activities" htitle="Activities in Morocco"/>
+                <ServicesHero categoryy="activities" htitle="Activities in morocco"
+
+                resultsCount={initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+                />
 
 
 
