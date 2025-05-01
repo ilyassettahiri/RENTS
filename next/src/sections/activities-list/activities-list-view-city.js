@@ -289,68 +289,6 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-
-                <Container
-
-                maxWidth={false}
-
-                sx={{
-                mb: { xs: 17, md: 18 },
-                mt: { xs: -20, md: -10 },
-
-                left: { md: 0 },
-                right: { md: 0 },
-                bottom: { md: 0 },
-                mx: { md: 'auto' },
-                paddingLeft: {xs: '8px', lg: '50px' },
-                paddingRight: {xs: '8px', lg: '50px' },
-
-                position: { md: 'absolute' },
-                }}
-                >
-
-
-
-
-
-
-                      <ServiceSearch
-
-                        categories={categories}
-                        keywordCategoryMap={keywordCategoryMap}
-
-                        onSearch={handleSearch}
-                        sx={{
-                          color: { md: 'common.white' },
-
-                          colorr: "white",
-
-                          placeholderColor: {
-                            xs: '#919EAB',
-                            md: '#F4F6F8',
-                          },
-
-                          bgcolor: (theme) => ({
-
-                            md: alpha(theme.palette.common.white, 0.08),
-                          }),
-                          }}
-                      />
-
-
-
-
-
-
-
-
-
-
-
-
-                </Container>
-
-
             </Box>
 
 
@@ -364,7 +302,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
                                           zIndex: 1,
                                           borderRadius: '20px',
 
-                                          mt: { xs: -8, md: -8 },
+                                          mt: { xs: -20, md: -20 },
 
                                           paddingLeft: {xs: '8px', lg: '50px' },
                                           paddingRight: {xs: '8px', lg: '50px' },
@@ -374,7 +312,6 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-                          <Stack sx={{ py: 4,   }}/>
 
 
 
@@ -390,7 +327,8 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-                    <Stack direction="row" justifyContent="space-between" sx={{ my: 1 }}>
+
+                    <Stack direction="row" justifyContent="space-between" sx={{ py: 5 }}>
                       {/* left side: filter button + counts */}
                       <Stack direction="row" alignItems="center" spacing={2}>
                         <ProductFilters
@@ -434,7 +372,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
                       <Stack direction="row" justifyContent="space-between" >
-                        <Stack spacing={2.5} sx={{ my: 3 }}>
+                        <Stack spacing={2.5} sx={{ mb: 2 }}>
                           {canReset && renderResults}
                         </Stack>
 
