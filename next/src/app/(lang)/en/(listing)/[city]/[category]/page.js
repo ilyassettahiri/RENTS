@@ -353,7 +353,6 @@ export default async function HomeCategoryPage({ params }) {
     const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
 
-
     const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -371,7 +370,7 @@ export default async function HomeCategoryPage({ params }) {
           "name": `What documents do I need to rent a ${seoCategory}?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `You’ll need a valid driver’s license (for vehicles) or government ID, plus a credit/debit card for the security deposit. Some providers may request proof of address or additional ID.`
+            "text": `You’ll need a valid driver’s license (for vehicles) or government-issued ID, plus a credit/debit card for the security deposit. Some providers may request proof of address or additional ID.`
           }
         },
         {
@@ -380,6 +379,134 @@ export default async function HomeCategoryPage({ params }) {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": `Yes—log in to your Rents.ma account, go to your active bookings, and submit an extension request. Most providers respond within a few hours and adjust your reservation seamlessly.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `How far in advance can I book ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `You can book your ${seoCategory} up to 12 months in advance on Rents.ma. During peak season in ${displayCity}, we recommend booking at least two weeks ahead to secure the best options.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What payment methods are accepted for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `We accept all major credit/debit cards, bank transfers, digital wallets (e.g., PayPal, Apple Pay), and—where available—cash on delivery. You’ll see all available options at checkout.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Is a security deposit required for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Yes. A refundable security deposit is held on your card or collected in cash at pickup. Once the ${seoCategory} is returned in good condition, the deposit is released within 48 business hours.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What is the cancellation and refund policy for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Free cancellation is available up to 48 hours before your scheduled pickup. Cancellations within 48 hours incur a 20% fee. Refunds are processed to your original payment method within 5–7 business days.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Can I pick up and drop off my ${seoCategory} at different locations in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `One-way rentals are available for many providers—just select a different drop-off city in your search filters. A small one-way fee may apply, and availability varies by provider.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Are there age restrictions for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Minimum age is 21 for most vehicle rentals; some providers require you to be at least 25. Equipment rentals may have different age rules—please check each listing’s requirements.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Is insurance included with my ${seoCategory} rental in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Basic insurance coverage is included in all rentals. You can opt for full-coverage packages—covering collision, theft, and liability—during checkout for an additional fee.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Can I add additional drivers to my ${seoCategory} rental in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Yes. After booking, navigate to “My Bookings” and select “Add Driver.” Each additional driver must meet the same age and license requirements; a small daily fee applies.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What are the fuel and cleaning policies for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `You must return vehicles with the same fuel level as at pickup. Cleaning fees apply if the ${seoCategory} is returned excessively dirty. Equipment should be returned in its original condition to avoid extra charges.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What happens if my ${seoCategory} breaks down during my rental in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `All providers offer 24/7 roadside assistance or replacement. Use the emergency contact number provided in your confirmation SMS or in your account dashboard.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Do providers in ${displayCity} offer delivery and pickup for ${seoCategory}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Many providers offer delivery to your hotel or home with a small fee; some even include it for free. Select “Delivery & Pickup” in the search filters and compare options.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `How do I leave feedback after my ${seoCategory} rental in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Once your rental is complete, you’ll receive an email invitation to review. You can also log in to your account, go to “My Bookings,” and click “Leave a Review” to rate your experience.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Are there corporate or group packages for ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Yes—submit a corporate inquiry via our “Business Rentals” page. You’ll get custom quotes, bulk rates, dedicated support, and flexible terms within 24 hours.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Can I filter for eco-friendly ${seoCategory} rentals in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Absolutely. Use the “Eco-Friendly” filter to find electric, hybrid, and low-emission options, complete with real-time availability and pricing.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `How do loyalty rewards and promotions work on Rents.ma?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Earn points for every booking; redeem them for discounts on future rentals. Check our “Rewards” section for seasonal promotions, referral bonuses, and exclusive offers in ${displayCity}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What should I do if I need to change or cancel my ${seoCategory} booking in ${displayCity}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Log in, go to “My Bookings,” and choose “Modify” or “Cancel.” The system will show any applicable fees and refund amounts before you confirm.`
           }
         }
       ]

@@ -331,7 +331,6 @@ export default async function HomeCategoryPage  ({ params })  {
 
     const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
-
     const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -358,6 +357,134 @@ export default async function HomeCategoryPage  ({ params })  {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": `Oui : connectez-vous à votre compte Rents.ma, accédez à vos réservations actives et soumettez une demande de prolongation. La plupart des prestataires répondent en quelques heures et ajustent votre réservation automatiquement.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Combien de temps à l’avance puis-je réserver une location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Vous pouvez réserver jusqu’à 12 mois à l’avance sur Rents.ma. En haute saison à ${displayCity}, nous recommandons de réserver au moins deux semaines avant pour obtenir les meilleures offres.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Quels moyens de paiement sont acceptés pour les locations de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Nous acceptons les principales cartes bancaires, virements, portefeuilles numériques (PayPal, Apple Pay) et, selon la disponibilité, le paiement à la livraison. Toutes les options s’affichent lors du paiement.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Une caution est-elle requise pour les locations de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Oui. Une caution remboursable est préautorisée sur votre carte ou collectée en espèces au retrait. Une fois le bien rendue en bon état, la caution est libérée sous 48 heures ouvrées.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Quelle est la politique d’annulation et de remboursement pour les locations de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `L’annulation est gratuite jusqu’à 48 heures avant le retrait. Au-delà, des frais de 20 % s’appliquent. Les remboursements sont traités sur le mode de paiement d’origine sous 5–7 jours ouvrés.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Puis-je récupérer et restituer ma ${translatedCategory} à des emplacements différents à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Les locations aller simple sont possibles chez de nombreux prestataires : sélectionnez une ville de restitution différente dans les filtres. Des frais peuvent s’appliquer selon le prestataire.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Y a-t-il des restrictions d’âge pour la location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `L’âge minimum est généralement de 21 ans pour les véhicules (25 ans chez certains prestataires). Les règles peuvent varier pour le matériel : consultez les exigences de chaque annonce.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `L’assurance est-elle incluse avec ma location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Une assurance de base est incluse. Vous pouvez souscrire un pack tous risques (collision, vol, responsabilité) lors du paiement pour une couverture étendue.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Puis-je ajouter des conducteurs supplémentaires à ma location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Oui. Après réservation, allez dans « Mes réservations », sélectionnez celle concernée, puis « Ajouter un conducteur ». Des frais journaliers sont parfois appliqués.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Quelles sont les politiques de carburant et de nettoyage pour les locations de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Les véhicules doivent être rendus avec le même niveau de carburant. Des frais de nettoyage peuvent être facturés si le bien est rendu très sale. Le matériel doit être restitué en bon état.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Que faire si ma ${translatedCategory} tombe en panne pendant ma location à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Tous les prestataires offrent une assistance 24/7 ou un remplacement. Contactez le numéro d’urgence indiqué dans votre SMS de confirmation ou depuis votre tableau de bord.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Les prestataires à ${displayCity} proposent-ils la livraison et la récupération de ${translatedCategory} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Beaucoup proposent la livraison à votre hôtel ou domicile avec ou sans frais. Activez le filtre « Livraison & Récupération » pour comparer les offres.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Comment laisser un avis après ma location de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `À la fin de votre location, vous recevrez un email pour laisser un avis. Vous pouvez aussi vous rendre dans « Mes réservations » et cliquer sur « Laisser un avis ».`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Y a-t-il des formules groupe ou des forfaits entreprise pour les locations de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Oui : soumettez une demande via la page « Business Rentals ». Vous recevrez un devis personnalisé, des tarifs de groupe et un support dédié sous 24 heures.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Puis-je filtrer les ${translatedCategory} éco-responsables à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Oui : activez le filtre « Éco-Responsable » pour afficher les options électriques, hybrides et à faible émission avec disponibilité et tarifs en temps réel.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Comment fonctionnent les programmes de fidélité et les promotions sur Rents.ma ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Gagnez des points à chaque réservation et échangez-les contre des remises. Consultez la section « Récompenses » pour les promotions saisonnières, offres parrainage et avantages exclusifs.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `Que faire si je dois modifier ou annuler ma réservation de ${translatedCategory} à ${displayCity} ?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Connectez-vous, allez dans « Mes réservations » puis choisissez « Modifier » ou « Annuler ». Le système affichera les frais éventuels et le montant remboursé avant confirmation.`
           }
         }
       ]

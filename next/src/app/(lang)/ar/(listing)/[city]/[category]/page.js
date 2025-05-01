@@ -396,7 +396,6 @@ export default async function HomeCategoryPage ({ params })  {
 
     const itemListStructuredData = generateItemListStructuredData(listingData, city);
 
-
     const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -406,15 +405,15 @@ export default async function HomeCategoryPage ({ params })  {
           "name": `كيف أحجز تأجير ${translatedCategory} في ${cityLabel}؟`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `ابحث عن ${translatedCategory} المتوفرة في ${cityLabel}، اختر التواريخ، حدّد الخيارات الإضافية (التأمين، نظام الملاحة GPS، إلخ)، ثم قم بالدفع. ستتلقى تأكيداً فورياً عبر البريد الإلكتروني والرسائل النصية.`
+            "text": `ابحث عن ${translatedCategory} المتوفرة في ${cityLabel}، اختر التواريخ، حدّد الخيارات الإضافية (تأمين، GPS، إلخ)، ثم أكمل الدفع. ستتلقى تأكيداً فورياً عبر البريد الإلكتروني والرسائل النصية.`
           }
         },
         {
           "@type": "Question",
-          "name": `ما هي الوثائق المطلوبة لاستئجار ${translatedCategory}؟`,
+          "name": `ما الوثائق المطلوبة لاستئجار ${translatedCategory}؟`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `ستحتاج إلى رخصة قيادة سارية (للمركبات) أو بطاقة هوية حكومية، بالإضافة إلى بطاقة ائتمان/خصم كتأمين للوديعة. قد يطلب بعض المزودين إثبات عنوان أو وثيقة إضافية.`
+            "text": `تحتاج إلى رخصة قيادة سارية (للمركبات) أو بطاقة هوية حكومية، بالإضافة إلى بطاقة ائتمان/خصم كضمان. قد يطلب بعض المزودين إثبات عنوان أو وثيقة إضافية.`
           }
         },
         {
@@ -422,7 +421,135 @@ export default async function HomeCategoryPage ({ params })  {
           "name": `هل يمكنني تمديد مدة استئجار ${translatedCategory} في ${cityLabel}؟`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `نعم – سجّل دخولك إلى حسابك في Rents.ma، انتقل إلى حجوزاتك النشطة وقدّم طلب تمديد؛ يرد معظم المزودين خلال ساعات ويقومون بتعديل حجزك بسلاسة.`
+            "text": `نعم—سجّل الدخول إلى حسابك في Rents.ma، انتقل إلى "حجوزاتي النشطة" وقدم طلب تمديد. يرد معظم المزودين خلال ساعات ويعدّلون حجزك تلقائياً.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `كم مسبقاً يمكنني حجز تأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `يمكنك الحجز قبل 12 شهراً على Rents.ma. في موسم الذروة في ${cityLabel}، ننصح بالحجز قبل أسبوعين على الأقل للحصول على أفضل العروض.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ما طرق الدفع المقبولة لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نقبل بطاقات الائتمان/الخصم الرئيسية، التحويلات البنكية، المحافظ الرقمية (PayPal، Apple Pay)، وعند التوفر الدفع نقداً عند التسليم. تظهر كل الخيارات عند الدفع.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل مطلوب وديعة تأمين لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم. تُحتجز وديعة قابلة للاسترداد على بطاقتك أو تجمع نقداً عند الاستلام. بعد إعادة ${translatedCategory} بحالة جيدة، تحرر الوديعة خلال 48 ساعة عمل.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ما سياسة الإلغاء والاسترداد لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `الإلغاء مجاني حتى 48 ساعة قبل موعد الاستلام. بعد ذلك، تُطبق رسوم 20%. تُعالج الاستردادات على وسيلة الدفع الأصلية خلال 5–7 أيام عمل.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل يمكنني استلام وإعادة ${translatedCategory} في مواقع مختلفة في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم، توفر الكثير من المزودين خدمة ذهاب فقط—اختر مدينة الإعادة في الفلاتر. قد تُطبق رسوم إضافية حسب المزود.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ما الحد الأدنى للعمر لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `الحد الأدنى غالباً 21 عاماً للمركبات (25 عاماً لدى بعض المزودين). قد تختلف الشروط للمعدات—تحقق من متطلبات كل إعلان.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل التأمين مشمول مع تأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `تغطية التأمين الأساسية مشمولة. يمكنك اختيار باقة شاملة (تصادم، سرقة، مسؤولية) عند الدفع مقابل رسوم إضافية.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل يمكنني إضافة سائقين إضافيين لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم. بعد الحجز، توجه إلى "حجوزاتي"، اختر الحجز ثم "إضافة سائق". يُطبق عادةً رسم يومي لكل سائق إضافي.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ما سياسات الوقود والتنظيف لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `يجب إعادة المركبة بنفس مستوى الوقود عند الاستلام. قد تُفرض رسوم تنظيف إذا أُعيدت بحالة غير نظيفة. يجب إعادة المعدات في حالتها الأصلية لتجنب الرسوم.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ماذا أفعل إذا تعطلت ${translatedCategory} أثناء فترة الإيجار في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `جميع المزودين يقدمون خدمة المساعدة على الطريق 24/7 أو استبدال فوري. استخدم رقم الطوارئ المرفق في رسالة التأكيد أو في حسابك.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل يقدم المزودون في ${cityLabel} خدمة التوصيل والاستلام لتأجير ${translatedCategory}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم، كثيرٌ منهم يقدمون التوصيل إلى الفندق أو المنزل برسوم إضافية أو مجاناً. فعل فلتر "توصيل واستلام" في نتائج البحث للمقارنة.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `كيف أترك تقييماً بعد تأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `بعد انتهاء فترة الإيجار، ستصلك رسالة بريدية لدعوتك لترك تقييم. يمكنك أيضاً الذهاب إلى "حجوزاتي" ثم الضغط على "ترك تقييم".`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل هناك باقات جماعية أو مؤسسية لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم—قدّم استفساراً عبر صفحة "Business Rentals" للحصول على عرض مخصص، أسعار جماعية، ودعم خاص خلال 24 ساعة.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `هل يمكنني استخدام فلتر الإيجار الصديق للبيئة لتأجير ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `نعم: فَعّل فلتر "صديق للبيئة" لعرض الخيارات الكهربائية، الهجينة والمنخفضة الانبعاثات مع توفر الأسعار في الوقت الفعلي.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `كيف تعمل برامج الولاء والعروض الترويجية على Rents.ma؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `اكسب نقاطاً مع كل حجز واستبدلها بخصومات. اطلع على قسم "المكافآت" للعروض الموسمية، برامج الإحالة والمزايا الحصرية.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `ماذا أفعل إذا احتجت إلى تعديل أو إلغاء حجز ${translatedCategory} في ${cityLabel}؟`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `سجّل الدخول، انتقل إلى "حجوزاتي"، ثم اختر "تعديل" أو "إلغاء". سيعرض لك النظام أي رسوم محتملة والمبلغ المسترد قبل التأكيد.`
           }
         }
       ]
