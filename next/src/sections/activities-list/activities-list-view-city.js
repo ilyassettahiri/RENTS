@@ -282,7 +282,13 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-                <ServicesHero categoryy="activities" htitle={`Activities in ${city}`} />
+                <ServicesHero categoryy="activities" htitle={`Activities in ${city}`}
+
+                resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+
+                />
 
 
 
@@ -343,23 +349,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
                             categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
                           }}
                         />
-                        <Typography variant="body1" component="div">
-                          {canReset ? (
-                            <Box>
-                              <strong>{dataFiltered.length}</strong>
-                              <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                of {initialData?.pagination?.total ?? 0} results found
-                              </Box>
-                            </Box>
-                          ) : (
-                            <Box>
-                              <strong>{initialData?.pagination?.total ?? 0}</strong>
-                              <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                  results found
-                              </Box>
-                            </Box>
-                          )}
-                        </Typography>
+
                       </Stack>
 
                       {/* right side: sort dropdown */}

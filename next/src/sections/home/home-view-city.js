@@ -429,23 +429,7 @@ export default function HomeViewCity({listingData, params }) {
                 categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
               }}
             />
-            <Typography variant="body1" component="div">
-              {canReset ? (
-                <Box>
-                  <strong>{dataFiltered.length}</strong>
-                  <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                    of {homeData?.pagination?.total ?? 0} results found
-                  </Box>
-                </Box>
-              ) : (
-                <Box>
-                  <strong>{homeData?.pagination?.total ?? 0}</strong>
-                  <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                      results found
-                  </Box>
-                </Box>
-              )}
-            </Typography>
+
           </Stack>
 
           {/* right side: sort dropdown */}

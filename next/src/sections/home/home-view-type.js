@@ -344,7 +344,13 @@ export default function HomeViewType({listingData, params, }) {
 
 
 
-                <ServicesHero categoryy={category} htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}/>
+                <ServicesHero categoryy={category}
+
+                htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}
+                resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
+                totalCount={homeData?.pagination?.total ?? 0 }
+
+                />
 
 
 
@@ -386,23 +392,7 @@ export default function HomeViewType({listingData, params, }) {
                 categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
               }}
             />
-            <Typography variant="body1" component="div">
-              {canReset ? (
-                <Box>
-                  <strong>{dataFiltered.length}</strong>
-                  <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                    of {homeData?.pagination?.total ?? 0} results found
-                  </Box>
-                </Box>
-              ) : (
-                <Box>
-                  <strong>{homeData?.pagination?.total ?? 0}</strong>
-                  <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                      results found
-                  </Box>
-                </Box>
-              )}
-            </Typography>
+
           </Stack>
 
           {/* right side: sort dropdown */}

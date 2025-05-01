@@ -15,7 +15,7 @@ import Image from 'src/components/image';
 
 
 
-export default function ServicesHero({categoryy, htitle }) {
+export default function ServicesHero({categoryy, htitle, resultsCount, totalCount  }) {
 
 
 
@@ -68,6 +68,23 @@ export default function ServicesHero({categoryy, htitle }) {
               </Typography>
 
 
+              <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1 }}>
+                {resultsCount !== totalCount ? (
+                  <>
+
+
+                   ( {resultsCount} of {totalCount} results found )
+
+                  </>
+                ) : (
+                  <>
+
+
+                    ( {totalCount} results found )
+
+                  </>
+                )}
+              </Typography>
 
 
 
@@ -86,6 +103,8 @@ ServicesHero.propTypes = {
   categoryy: PropTypes.string.isRequired,
   htitle: PropTypes.string.isRequired,
 
+  resultsCount: PropTypes.number.isRequired,
+  totalCount:   PropTypes.number.isRequired,
 
 };
 
