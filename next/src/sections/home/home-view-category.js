@@ -351,7 +351,7 @@ export default function HomeViewCategory({listingData, params,category}) {
                       maxWidth={false}
 
                       sx={{
-                        mb: { xs: 18, md: 14 },
+                        mb: { xs: 18, md: 18 },
                         mt: { xs: -20, md: -14 },
 
                         left: { md: 0 },
@@ -420,9 +420,8 @@ export default function HomeViewCategory({listingData, params,category}) {
           zIndex: 1,
           borderRadius: '20px',
 
-          mt: city === 'morocco'
-          ? { xs: -9, md: -4 }
-          : { xs: -15, md: -20 },
+
+          mt: { xs: -10, md: -8 },
 
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },

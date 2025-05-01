@@ -305,7 +305,7 @@ export default function RestaurantsListViewType({listingData, params }) {
                                             zIndex: 1,
                                             borderRadius: '20px',
 
-                                            mt: { xs: -20, md: -20 },
+                                            mt: { xs: -8, md: -8 },
 
                                             paddingLeft: {xs: '8px', lg: '50px' },
                                             paddingRight: {xs: '8px', lg: '50px' },
