@@ -413,49 +413,7 @@ export default function HomeViewCity({listingData, params }) {
         }}
       >
 
-
-        <Stack direction="row" justifyContent="space-between" sx={{ py: 5 }}>
-          {/* left side: filter button + counts */}
-          <Stack direction="row" alignItems="center" spacing={2}>
-            <ProductFilters
-              filters={filters}
-              canReset={canReset}
-              open={openFilters.value}
-              onOpen={openFilters.onTrue}
-              onClose={openFilters.onFalse}
-              options={{
-                ratings: PRODUCT_RATING_OPTIONS,
-                genders: PRODUCT_GENDER_OPTIONS,
-                categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-              }}
-            />
-
-          </Stack>
-
-          {/* right side: sort dropdown */}
-          <Stack alignItems="flex-end" spacing={2}>
-            <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-          </Stack>
-        </Stack>
-
-
-
-        <Stack direction="row" justifyContent="space-between" >
-          <Stack spacing={2.5} sx={{ mb: 2 }}>
-            {canReset && renderResults}
-          </Stack>
-
-
-        </Stack>
-
-
-
-
-
-
-
-        {!isLoading  && (notFound || productsEmpty) && renderNotFound}
-
+        <Stack sx={{ py: 4,   }}/>
 
 
 

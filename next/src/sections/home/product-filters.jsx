@@ -21,6 +21,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+import FilterIcon from 'src/assets/icons/FilterIcon';
+
 
 export function ProductFilters({ open, onOpen, onClose, canReset, filters, options }) {
   const marksLabel = [...Array(21)].map((_, index) => {
@@ -189,10 +191,10 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         color="primary"
         variant="contained"
 
-        sx={{ px: 8, py: 1.3 }}
+        sx={{ px: 7, py: 1.2 }}
         endIcon={
           <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="ic:round-filter-list" />
+            <FilterIcon />
           </Badge>
         }
         onClick={onOpen}
