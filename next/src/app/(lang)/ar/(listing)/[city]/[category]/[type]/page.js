@@ -8,7 +8,7 @@ import { cookies } from 'next/headers';
 import Typography from '@mui/material/Typography';
 
 
-import HomeViewType from 'src/sections/home/home-view-city';
+import HomeViewType from 'src/sections/home/home-view-type';
 import Script from 'next/script';
 import PropTypes from 'prop-types';
 

@@ -454,6 +454,7 @@ export default function HomeViewCity({listingData, params }) {
                     onSearch={handleSearch}
                     categories={categories}
                     initialLocation={city}
+
                     initialKeyword={getsearchKeyword}
                     keywordCategoryMap={keywordCategoryMap}
                     sx={{

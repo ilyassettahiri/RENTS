@@ -110,6 +110,65 @@ const categories = [
 ];
 
 
+
+
+// Plural-to-singular map for SEO slugs
+const seoCategoryMap = {
+
+  cars:              'car',
+  villas:            'villa',
+  apartments:        'apartment',
+  houses:            'house',
+  offices:           'office',
+  motorcycles:       'motorcycle',
+  surf:              'surf',
+  transportation:    'transportation',
+  bicycles:          'bicycle',
+  boats:             'boat',
+  'airport-taxis':   'airport-taxi',
+  riads:             'riad',
+  scooters:          'scooter',
+  diving:            'diving',
+  trucks:            'truck',
+  caravans:          'caravan',
+  clothes:           'clothing',
+  engins:            'engin',
+  drones:            'drone',
+
+  'electrical-tools':'electrical-tool',
+  football:          'football',
+  tennis:            'tennis',
+  furniture:         'furniture',
+  gaming:            'gaming',
+  golf:              'golf',
+  'home-appliances':'home-appliance',
+  jewelry:           'jewelry',
+  ladders:           'ladder',
+  lighting:          'lighting',
+  books:             'book',
+  shops:             'shop',
+
+  'mechanical-tools':'mechanical-tool',
+  boxing:            'boxing',
+  cameras:           'camera',
+  tents:             'tent',
+  lands:             'land',
+  audio:             'audio',
+  tablets:           'tablet',
+  laptops:           'laptop',
+  'sound-systems':  'sound-system',
+  routers:           'router',
+  chargers:          'charger',
+  gym:               'gym',
+  musical:           'musical-instrument',
+  'power-tools':     'power-tool',
+  'pressure-washers':'pressure-washer',
+  printers:          'printer',
+  hunting:           'hunting',
+  billiard:          'billiard',
+};
+
+
 const keywordCategoryMap = {
 
 
@@ -314,9 +373,12 @@ export default function HomeViewType({listingData, params, }) {
     const location = searchLocation || "morocco";
 
     // Construct the base URL path
-    let newPath = `${paths.home}/${location}`;
+    let newPath = `/en/${location}`;
     if (searchCategories) {
-      newPath += `/${searchCategories}-for-rent`;
+
+
+      const singular = seoCategoryMap[searchCategories] || searchCategories;
+      newPath += `/${singular}-rentals`;
     }
 
     // Only add the searchKeyword if it's provided
@@ -324,8 +386,7 @@ export default function HomeViewType({listingData, params, }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.home]);
-
+  }, [router]);
 
 
 
@@ -342,16 +403,86 @@ export default function HomeViewType({listingData, params, }) {
 
 
 
-
-
                 <ServicesHero categoryy={category}
 
-                htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}
-                resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
-                totalCount={homeData?.pagination?.total ?? 0 }
+                      htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}
 
+                      resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
+                      totalCount={homeData?.pagination?.total ?? 0}
                 />
 
+
+
+                {city === 'morocco' && (
+
+
+                      <Container
+
+                      maxWidth={false}
+
+                      sx={{
+                        mb: { xs: 18, md: 18 },
+                        mt: { xs: -20, md: -14 },
+
+                        left: { md: 0 },
+                        right: { md: 0 },
+                        bottom: { md: 0 },
+                        mx: { md: 'auto' },
+                        paddingLeft: {xs: '8px', lg: '50px' },
+                        paddingRight: {xs: '8px', lg: '50px' },
+
+                        position: { md: 'absolute' },
+                      }}
+                      >
+
+
+
+
+
+
+                              <ServiceSearch
+
+                                onCategoryClick={handleCategoryClick}
+                                onSearch={handleSearch}
+                                categories={categories}
+                                initialLocation={city}
+                                initialCategory={category}
+                                initialKeyword={getsearchKeyword}
+                                keywordCategoryMap={keywordCategoryMap}
+                                sx={{
+                                  color: { md: 'common.white' },
+
+                                  colorr: "white",
+
+                                  placeholderColor: {
+                                    xs: '#919EAB',
+                                    md: '#F4F6F8',
+                                  },
+
+                                  bgcolor: (theme) => ({
+
+                                    md: alpha(theme.palette.common.white, 0.08),
+                                  }),
+                                  }}
+                              />
+
+
+
+
+
+
+
+
+
+
+
+
+                      </Container>
+
+
+
+
+                )}
 
 
 
@@ -377,48 +508,51 @@ export default function HomeViewType({listingData, params, }) {
 
 
 
-        <Stack direction="row" justifyContent="space-between" sx={{ py: 5 }}>
-          {/* left side: filter button + counts */}
-          <Stack direction="row" alignItems="center" spacing={2}>
-            <ProductFilters
-              filters={filters}
-              canReset={canReset}
-              open={openFilters.value}
-              onOpen={openFilters.onTrue}
-              onClose={openFilters.onFalse}
-              options={{
-                ratings: PRODUCT_RATING_OPTIONS,
-                genders: PRODUCT_GENDER_OPTIONS,
-                categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-              }}
-            />
 
-          </Stack>
-
-          {/* right side: sort dropdown */}
-          <Stack alignItems="flex-end" spacing={2}>
-            <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-          </Stack>
-        </Stack>
+                  {city !== 'morocco' ? (
 
 
+                  <>
+
+                    <Stack direction="row" justifyContent="space-between" sx={{ py: 5 }}>
+
+                          <Stack direction="row" alignItems="center" spacing={2}>
+                            <ProductFilters
+                              filters={filters}
+                              canReset={canReset}
+                              open={openFilters.value}
+                              onOpen={openFilters.onTrue}
+                              onClose={openFilters.onFalse}
+                              options={{
+                                ratings: PRODUCT_RATING_OPTIONS,
+                                genders: PRODUCT_GENDER_OPTIONS,
+                                categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
+                              }}
+                            />
+
+                          </Stack>
 
 
-        <Stack direction="row" justifyContent="space-between" >
-          <Stack spacing={2.5} sx={{ mb: 2 }}>
-            {canReset && renderResults}
-          </Stack>
+                          <Stack alignItems="flex-end" spacing={2}>
+                            <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
+                          </Stack>
+                    </Stack>
 
 
-        </Stack>
+                    <Stack direction="row" justifyContent="space-between" >
+                      <Stack spacing={2.5} sx={{ mb: 2 }}>
+                        {canReset && renderResults}
+                      </Stack>
 
 
+                    </Stack>
 
+                    {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+                  </>
 
-
-
-
-        {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+                  ) : (
+                    <Stack sx={{ py: 4 }} />
+                  )}
 
 
 

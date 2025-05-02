@@ -180,7 +180,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
 
     selectedCategory,
     handleCategoryClick,
-  }), [isAuthenticated, userId, emailVerified, login, logout, getRole, selectedCategory, handleCategoryClick, cityProp]);
+  }), [isAuthenticated, userId, emailVerified, login, logout, getRole, selectedCategory, handleCategoryClick]);
 
   return (
     <AuthContext.Provider value={contextValue}>

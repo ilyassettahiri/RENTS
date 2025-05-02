@@ -1,6 +1,6 @@
 import MainLayout from 'src/layouts/main';
 
-import HomeViewType from 'src/sections/home/home-view-city';
+import HomeViewType from 'src/sections/home/home-view-type';
 import Typography from '@mui/material/Typography';
 
 
