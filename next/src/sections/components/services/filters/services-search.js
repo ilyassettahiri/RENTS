@@ -23,9 +23,24 @@ const defaultValues = {
   searchLocation: '',
 };
 
-export default function ServiceSearch({ onSearch, categories, keywordCategoryMap,  sx }) {
+export default function ServiceSearch({ onSearch, categories, keywordCategoryMap,
+
+  initialKeyword = '',
+
+  initialCategory = '',
+  initialLocation = '',
+  sx
+
+}) {
   const mobileOpen = useBoolean();
-  const [searchs, setSearchs] = useState(defaultValues);
+
+
+  const [searchs, setSearchs] = useState({
+       ...defaultValues,
+       searchKeyword:   initialKeyword,
+       searchCategories: initialCategory,
+       searchLocation:   initialLocation,
+  });
 
 
   const { t } = useTranslation();
@@ -153,7 +168,9 @@ ServiceSearch.propTypes = {
 
   sx: PropTypes.object,
 
-
+  initialKeyword:  PropTypes.string,
+  initialCategory: PropTypes.string,
+  initialLocation: PropTypes.string,
   keywordCategoryMap: PropTypes.object.isRequired,
 
 };

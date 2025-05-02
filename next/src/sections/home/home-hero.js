@@ -32,11 +32,10 @@ const reorderTours = (tours, categoryy) => {
 
 
 
-export default function HomeHero({ tours, categoryy }) {
+export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);
-
 
 
   const reorderedTours = reorderTours(tours, categoryy);
@@ -65,7 +64,7 @@ export default function HomeHero({ tours, categoryy }) {
 
     setSelectedIndex(index);
 
-    handleCategoryClick(category);
+    handleCategoryClick(category, city);
   };
 
   return (
@@ -182,6 +181,8 @@ export default function HomeHero({ tours, categoryy }) {
 HomeHero.propTypes = {
   tours: PropTypes.array,
   categoryy: PropTypes.string.isRequired,
+  city: PropTypes.string,
+
 
 };
 

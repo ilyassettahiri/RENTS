@@ -81,7 +81,7 @@ export const AuthContext = createContext({
   handleCategoryClick: () => {},
 });
 
-const AuthContextProvider = ({ children, initialAuthState = false  }) => {
+const AuthContextProvider = ({ children, initialAuthState = false, city: cityProp = 'morocco',  }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [userId, setUserId] = useState(null); // Store userId here
@@ -144,19 +144,25 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
   }, [userId]);
 
 
-  const handleCategoryClick = useCallback(async (category) => {
-    setSelectedCategory(category);
+  const handleCategoryClick = useCallback(
+    async (category, overrideCity) => {
+      setSelectedCategory(category);
 
-    const slug = seoCategoryMap[category] || category;
-    const city = "morocco"; // Default city value
-    try {
+      const slug = seoCategoryMap[category] || category;
 
+      // 1) use overrideCity if supplied
+      // 2) otherwise use the provider’s cityProp
+      // 3) finally default to “morocco”
+      const city = (overrideCity || cityProp || 'morocco').toLowerCase();
 
-      await router.push(`/en/${city}/${slug}-rentals`);
-    } catch (error) {
-      console.error('Router push error:', error);
-    }
-  }, [router]);
+      try {
+        await router.push(`/en/${city}/${slug}-rentals`);
+      } catch (err) {
+        console.error('Router push error:', err);
+      }
+    },
+    [router, cityProp]   // overrideCity is a param, not a dependency
+  );
 
 
 
@@ -174,7 +180,7 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
 
     selectedCategory,
     handleCategoryClick,
-  }), [isAuthenticated, userId, emailVerified, login, logout, getRole, selectedCategory, handleCategoryClick]);
+  }), [isAuthenticated, userId, emailVerified, login, logout, getRole, selectedCategory, handleCategoryClick, cityProp]);
 
   return (
     <AuthContext.Provider value={contextValue}>
@@ -186,6 +192,7 @@ const AuthContextProvider = ({ children, initialAuthState = false  }) => {
 AuthContextProvider.propTypes = {
   children: PropTypes.node.isRequired,
   initialAuthState: PropTypes.bool,
+  city: PropTypes.string,
 };
 
 export { AuthContextProvider };

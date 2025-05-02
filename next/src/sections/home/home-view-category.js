@@ -375,6 +375,9 @@ export default function HomeViewCategory({listingData, params,category}) {
                                 onCategoryClick={handleCategoryClick}
                                 onSearch={handleSearch}
                                 categories={categories}
+
+                                initialCategory={category}
+                                initialKeyword={getsearchKeyword}
                                 keywordCategoryMap={keywordCategoryMap}
                                 sx={{
                                   color: { md: 'common.white' },
