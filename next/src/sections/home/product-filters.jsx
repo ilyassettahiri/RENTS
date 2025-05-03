@@ -1,7 +1,11 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, Fragment } from 'react';
 import Box from '@mui/material/Box';
+
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField    from '@mui/material/TextField';
+
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
@@ -76,7 +80,12 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
   const renderHead = (
     <>
       <Box display="flex" alignItems="center" sx={{ py: 2, pr: 1, pl: 2.5 }}>
-        <Typography sx={{ flexGrow: 1 }}/>
+
+
+
+        <IconButton onClick={onClose} aria-label="Close">
+          <Iconify icon="mingcute:close-line" />
+        </IconButton>
 
         <Tooltip title="Reset">
           <IconButton onClick={filters.onResetState} aria-label="Reset">
@@ -85,52 +94,13 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
             </Badge>
           </IconButton>
         </Tooltip>
-        <IconButton onClick={onClose} aria-label="Close">
-          <Iconify icon="mingcute:close-line" />
-        </IconButton>
       </Box>
-      <Divider sx={{ borderStyle: 'dashed' }} />
+      <Divider  />
     </>
   );
 
-  const renderGender = (
-    <Block title="Gender">
-      <Box display="flex" flexDirection="column">
-        {options.genders.map((option) => (
-          <FormControlLabel
-            key={option.value}
-            control={
-              <Checkbox
-                checked={filters.state.gender.includes(option.label)}
-                onClick={() => handleFilterGender(option.label)}
-              />
-            }
-            label={option.label}
-          />
-        ))}
-      </Box>
-    </Block>
-  );
 
-  const renderCategory = (
-    <Block title="Category">
-      <Box display="flex" flexDirection="column">
-        {options.categories.map((option) => (
-          <FormControlLabel
-            key={option}
-            control={
-              <Radio
-                checked={option === filters.state.category}
-                onClick={() => handleFilterCategory(option)}
-              />
-            }
-            label={option}
-            sx={{ ...(option === 'all' && { textTransform: 'capitalize' }) }}
-          />
-        ))}
-      </Box>
-    </Block>
-  );
+
 
   const renderPrice = (
     <Block title="Price">
@@ -184,6 +154,120 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     </Block>
   );
 
+
+
+
+
+  const renderers = {
+    modelSearch: (
+      <Block title="Model">
+        <Autocomplete
+          freeSolo
+          options={options.models || []}
+          inputValue={filters.state.model}
+          onInputChange={(_, v) => filters.setState({ model: v })}
+          renderInput={params => (
+            <TextField {...params} placeholder="Search model…" size="small" fullWidth />
+          )}
+        />
+      </Block>
+    ),
+
+    transmission: (
+      <Block title="Transmission">
+        <Box display="flex" flexDirection="column">
+          {(options.transmissions || []).map(tn => {
+            const checked = filters.state.transmission === tn;
+            return (
+              <FormControlLabel
+                key={tn}
+                control={
+                  <Radio
+                    checked={checked}
+                    onClick={() => filters.setState({ transmission: tn })}
+                  />
+                }
+                label={tn}
+              />
+            );
+          })}
+        </Box>
+      </Block>
+    ),
+
+    fuelType: (
+      <Block title="Fuel Type">
+        <Box display="flex" flexDirection="column">
+          {(options.fuelTypes || []).map(ft => {
+            const checked = filters.state.fuelType === ft;
+            return (
+              <FormControlLabel
+                key={ft}
+                control={
+                  <Radio
+                    checked={checked}
+                    onClick={() => filters.setState({ fuelType: ft })}
+                  />
+                }
+                label={ft}
+              />
+            );
+          })}
+        </Box>
+      </Block>
+    ),
+
+    doors: (
+      <Block title="Number Of Doors">
+        <Box display="flex" flexDirection="column">
+          {(options.doorCounts || []).map(dc => {
+
+            const checked = filters.state.doors === dc;
+            return (
+              <FormControlLabel
+                key={dc}
+                control={
+                  <Radio
+                    checked={checked}
+                    onClick={() => filters.setState({ doors: dc })}
+                  />
+                }
+                label={dc}
+              />
+            );
+          })}
+        </Box>
+      </Block>
+    ),
+
+    seats: (
+      <Block title="Seats">
+        <Box display="flex" flexDirection="column">
+          {(options.seatCounts || []).map(sc => {
+            const checked = filters.state.seats === sc;
+            return (
+              <FormControlLabel
+                key={sc}
+                control={
+                  <Radio
+                    checked={checked}
+                    onClick={() => filters.setState({ seats: sc })}
+                  />
+                }
+                label={sc}
+              />
+            );
+          })}
+        </Box>
+      </Block>
+    ),
+
+    price: renderPrice,     // your existing renderPrice block
+    ratings: renderRating,  // your existing renderRating block
+  };
+
+
+
   return (
     <>
       <Button
@@ -206,15 +290,26 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
         open={open}
         onClose={onClose}
         slotProps={{ backdrop: { invisible: true } }}
-        PaperProps={{ sx: { width: 320 } }}
+        PaperProps={{
+          sx: {
+            width: { xs: '90%', md: '50%' },
+            maxWidth: 660,
+          },
+        }}
       >
         {renderHead}
         <Scrollbar sx={{ px: 2.5, py: 3 }}>
           <Stack spacing={3}>
-            {renderGender}
-            {renderCategory}
-            {renderPrice}
-            {renderRating}
+
+
+          {options.filters.map((key) => (
+             <Fragment key={key}>
+               {renderers[key]}
+               <Divider sx={{ borderStyle: 'dashed' }} />
+             </Fragment>
+           ))}
+
+
           </Stack>
         </Scrollbar>
       </Drawer>
@@ -237,16 +332,19 @@ ProductFilters.propTypes = {
     setState: PropTypes.func.isRequired,
     onResetState: PropTypes.func.isRequired,
   }).isRequired,
+
   options: PropTypes.shape({
-    genders: PropTypes.arrayOf(
-      PropTypes.shape({
-        value: PropTypes.string.isRequired,
-        label: PropTypes.string.isRequired,
-      })
-    ).isRequired,
-    categories: PropTypes.arrayOf(PropTypes.string).isRequired,
-    ratings: PropTypes.arrayOf(PropTypes.string).isRequired,
+    filters: PropTypes.arrayOf(PropTypes.string).isRequired,
+    models: PropTypes.arrayOf(PropTypes.string),
+    transmissions: PropTypes.arrayOf(PropTypes.string),
+    fuelTypes: PropTypes.arrayOf(PropTypes.string),
+    doorCounts: PropTypes.arrayOf(PropTypes.string),
+    seatCounts: PropTypes.arrayOf(PropTypes.string),
+    price: PropTypes.bool,
+    ratings: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
+
+
 };
 
 function Block({ title, children, ...other }) {

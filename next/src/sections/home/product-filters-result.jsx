@@ -44,15 +44,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
 
   return (
     <FiltersResult totalResults={totalResults} onReset={filters.onResetState} sx={sx}>
-      <FiltersBlock label="Gender:" isShow={!!filters.state.gender.length}>
-        {filters.state.gender.map((item) => (
-          <Chip {...chipProps} key={item} label={item} onDelete={() => handleRemoveGender(item)} />
-        ))}
-      </FiltersBlock>
 
-      <FiltersBlock label="Category:" isShow={filters.state.category !== 'all'}>
-        <Chip {...chipProps} label={filters.state.category} onDelete={handleRemoveCategory} />
-      </FiltersBlock>
 
       <FiltersBlock
         label="Price:"

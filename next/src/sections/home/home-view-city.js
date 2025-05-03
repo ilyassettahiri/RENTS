@@ -34,10 +34,6 @@ import { EmptyContent } from 'src/components/empty-content';
 
 
 
-import { ProductSort } from 'src/sections/home/product-sort';
-
-import { ProductFilters } from 'src/sections/home/product-filters';
-
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 import HomeHero from './home-hero';
@@ -191,26 +187,6 @@ const keywordCategoryMap = {
 };
 
 
-const PRODUCT_SORT_OPTIONS = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'featured', label: 'Featured' },
-
-  { value: 'priceDesc', label: 'Price: High - Low' },
-  { value: 'priceAsc', label: 'Price: Low - High' },
-];
-
-
-
-const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-];
-
-const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
-
-const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
-
 
 
 export default function HomeViewCity({listingData, params }) {
@@ -288,25 +264,6 @@ export default function HomeViewCity({listingData, params }) {
 
 
 
-    const memoizedHomeData = useMemo(() => {
-
-      const apartments = homeData?.data.filter(item => item.type === 'apartments') || [];
-
-
-      const listingsEmpty = !isLoading && !InitialListings.length;
-
-      return {
-
-
-        apartments,
-
-        favorites: homeData?.favorites || [],
-        homeLoading: isLoading,
-        homeError,
-        listingsEmpty,
-      };
-    }, [homeData, isLoading, homeError, InitialListings]);
-
 
 
 
@@ -325,57 +282,6 @@ export default function HomeViewCity({listingData, params }) {
 
 
 
-
-
-
-
-
-
-  const openFilters = useBoolean();
-
-  const [sortBy, setSortBy] = useState('newest');
-
-
-
-  const filters = useSetState({
-    gender: [],
-
-    rating: '',
-    category: 'all',
-
-    priceRange: { start: 0, end: 0 },
-
-  });
-
-  // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: InitialListings, filters: filters.state, sortBy });
-
-
-  const canReset =
-    filters.state.gender.length > 0 ||
-
-    filters.state.rating !== '' ||
-    filters.state.category !== 'all' ||
-    filters.state.priceRange.start !== 0 || // Updated check
-    filters.state.priceRange.end !== 0;   // Updated check
-
-    const notFound = !dataFiltered.length && canReset;
-
-  const handleSortBy = useCallback((newValue) => {
-    setSortBy(newValue);
-  }, []);
-
-
-
-  const productsEmpty = !InitialListings.length;
-
-
-
-  const renderResults = (
-    <ProductFiltersResult filters={filters} totalResults={dataFiltered.length} />
-  );
-
-  const renderNotFound = <EmptyContent filled sx={{ py: 10 }} />;
 
 
 
@@ -502,7 +408,7 @@ export default function HomeViewCity({listingData, params }) {
 
 
 
-        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+        <ListingList tours={InitialListings} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
           pagination={homeData?.pagination}
           onPageChange={setCurrentPage}
@@ -538,70 +444,6 @@ HomeViewCity.propTypes = {
 
 
 };
-
-
-
-function applyFilter({ inputData, filters, sortBy }) {
-  const { gender, category, priceRange, rating } = filters;
-
-  const min = priceRange.start;
-  const max = priceRange.end;
-
-
-
-
-  // Sort by
-  if (sortBy === 'featured') {
-    inputData = orderBy(inputData, ['totalSold'], ['desc']);
-  }
-
-  if (sortBy === 'newest') {
-    inputData = orderBy(inputData, [(item) => new Date(item.attributes.created_at)], ['desc']);
-  }
-
-  if (sortBy === 'priceDesc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['desc']);
-  }
-
-  if (sortBy === 'priceAsc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
-  }
-  // filters
-  if (gender.length) {
-    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
-  }
-
-  if (category !== 'all') {
-    inputData = inputData.filter((product) => product.category === category);
-  }
-
-
-  // Apply price filter based on user input only
-  if (min !== 0 || max !== 0) {
-    inputData = inputData.filter((product) => {
-      const price = Number(product.attributes.price);
-      // Filter based on the existence of min and/or max
-      return (min === 0 || price >= min) && (max === 0 || price <= max);
-    });
-  }
-
-
-  if (rating) {
-    inputData = inputData.filter((product) => {
-      const convertRating = (value) => {
-        if (value === 'up4Star') return 4;
-        if (value === 'up3Star') return 3;
-        if (value === 'up2Star') return 2;
-        return 1;
-      };
-      return product.totalRatings > convertRating(rating);
-    });
-  }
-
-
-
-  return inputData;
-}
 
 
 

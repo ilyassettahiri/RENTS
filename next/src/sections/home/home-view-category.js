@@ -28,8 +28,11 @@ import { EmptyContent } from 'src/components/empty-content';
 
 
 
-
-
+import {
+  defaultState,
+  stateOverrides,
+  categoryFilterOptions
+} from 'src/sections/home/categoryFilters';
 
 
 import { ProductSort } from 'src/sections/home/product-sort';
@@ -41,7 +44,6 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 import ServicesHero from 'src/sections/services-list/services-hero';
 
 
-import HomeHero from './home-hero';
 
 
 
@@ -182,15 +184,6 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-];
-
-const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
-
-const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 
 
@@ -222,7 +215,15 @@ export default function HomeViewCategory({listingData, params,category}) {
 
   const { selectedCategory, handleCategoryClick } = useContext(AuthContext);
 
+    // build initial filter state
+    const initialState = {
+      ...defaultState,
+      ...(stateOverrides[category] || {}),
+    };
+    const filters = useSetState(initialState);
 
+    // pick UI options
+    const opts = categoryFilterOptions[category] || categoryFilterOptions.default;
 
 
     const { data: homeData, isLoading: isHomeLoading, error: homeError } = useQuery({
@@ -314,25 +315,15 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
 
-  const filters = useSetState({
-    gender: [],
 
-    rating: '',
-    category: 'all',
-
-    priceRange: { start: 0, end: 0 },
-
-  });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: InitialListings, filters: filters.state, sortBy });
+  const dataFiltered = applyFilter({ inputData: InitialListings, filters, sortBy });
 
 
   const canReset =
-    filters.state.gender.length > 0 ||
 
     filters.state.rating !== '' ||
-    filters.state.category !== 'all' ||
     filters.state.priceRange.start !== 0 || // Updated check
     filters.state.priceRange.end !== 0;   // Updated check
 
@@ -510,11 +501,8 @@ export default function HomeViewCategory({listingData, params,category}) {
                           open={openFilters.value}
                           onOpen={openFilters.onTrue}
                           onClose={openFilters.onFalse}
-                          options={{
-                            ratings: PRODUCT_RATING_OPTIONS,
-                            genders: PRODUCT_GENDER_OPTIONS,
-                            categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-                          }}
+                          options={opts}
+
                         />
 
                       </Stack>
@@ -593,7 +581,20 @@ HomeViewCategory.propTypes = {
 
 
 function applyFilter({ inputData, filters, sortBy }) {
-  const { gender, category, priceRange, rating } = filters;
+
+
+  const {
+    // general filters
+    priceRange = { start: 0, end: 0 },
+    rating     = '',
+    // cars-specific filters
+    model       = '',
+    transmission = '',
+    fuelType     = '',
+    doors        = '',
+    seats        = '',
+
+  } = filters.state;
 
   const min = priceRange.start;
   const max = priceRange.end;
@@ -617,13 +618,42 @@ function applyFilter({ inputData, filters, sortBy }) {
   if (sortBy === 'priceAsc') {
     inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
   }
-  // filters
-  if (gender.length) {
-    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
+
+
+  // ─── Model (free-text contains) ────────────────────────────
+  if (model) {
+    const lower = model.toLowerCase();
+    inputData = inputData.filter(item =>
+      item.attributes.model?.toLowerCase().includes(lower)
+    );
   }
 
-  if (category !== 'all') {
-    inputData = inputData.filter((product) => product.category === category);
+  // ─── Transmission (exact match) ────────────────────────────
+  if (transmission) {
+    inputData = inputData.filter(item =>
+      item.attributes.transmission === transmission
+    );
+  }
+
+  // ─── Fuel Type (exact match) ───────────────────────────────
+  if (fuelType) {
+    inputData = inputData.filter(item =>
+      item.attributes.fuelType === fuelType
+    );
+  }
+
+  // ─── Number of Doors (exact match) ────────────────────────
+  if (doors) {
+    inputData = inputData.filter(item =>
+      String(item.attributes.doors) === String(doors)
+    );
+  }
+
+  // ─── Seats (exact match) ───────────────────────────────────
+  if (seats) {
+    inputData = inputData.filter(item =>
+      String(item.attributes.seats) === String(seats)
+    );
   }
 
 

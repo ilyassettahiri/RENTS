@@ -21,6 +21,13 @@ import Typography from '@mui/material/Typography';
 import CrudService from 'src/services/cruds-service';
 
 
+import {
+  defaultState,
+  stateOverrides,
+  categoryFilterOptions
+} from 'src/sections/home/categoryFilters';
+
+
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
@@ -79,28 +86,6 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-];
-
-const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
-
-const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
-
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
-
 export default function ActivitiesListViewType({listingData, params}) {
 
 
@@ -121,6 +106,17 @@ export default function ActivitiesListViewType({listingData, params}) {
 
   const [favorites, setFavorites] = useState([]);
 
+
+
+      // build initial filter state
+      const initialState = {
+        ...defaultState,
+        ...(stateOverrides["activities"] || {}),
+      };
+      const filters = useSetState(initialState);
+
+      // pick UI options
+      const opts = categoryFilterOptions["activities"] || categoryFilterOptions.default;
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
@@ -191,33 +187,24 @@ export default function ActivitiesListViewType({listingData, params}) {
 
 
 
-  const filters = useSetState({
-    gender: [],
-
-    rating: '',
-    category: 'all',
-
-    priceRange: { start: 0, end: 0 },
-
-  });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: services, filters: filters.state, sortBy });
+  const dataFiltered = applyFilter({ inputData: services, filters, sortBy });
+
 
 
   const canReset =
-    filters.state.gender.length > 0 ||
 
     filters.state.rating !== '' ||
-    filters.state.category !== 'all' ||
     filters.state.priceRange.start !== 0 || // Updated check
     filters.state.priceRange.end !== 0;   // Updated check
 
     const notFound = !dataFiltered.length && canReset;
 
-  const handleSortBy = useCallback((newValue) => {
+    const handleSortBy = useCallback((newValue) => {
     setSortBy(newValue);
   }, []);
+
 
 
   const productsEmpty = !services.length;
@@ -330,11 +317,7 @@ export default function ActivitiesListViewType({listingData, params}) {
                                   open={openFilters.value}
                                   onOpen={openFilters.onTrue}
                                   onClose={openFilters.onFalse}
-                                  options={{
-                                    ratings: PRODUCT_RATING_OPTIONS,
-                                    genders: PRODUCT_GENDER_OPTIONS,
-                                    categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-                                  }}
+                                  options={opts}
                                 />
 
                               </Stack>
@@ -395,8 +378,17 @@ ActivitiesListViewType.propTypes = {
 
 
 
+
 function applyFilter({ inputData, filters, sortBy }) {
-  const { gender, category, priceRange, rating } = filters;
+
+
+  const {
+    // general filters
+    priceRange = { start: 0, end: 0 },
+    rating     = '',
+
+
+  } = filters.state;
 
   const min = priceRange.start;
   const max = priceRange.end;
@@ -420,14 +412,7 @@ function applyFilter({ inputData, filters, sortBy }) {
   if (sortBy === 'priceAsc') {
     inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
   }
-  // filters
-  if (gender.length) {
-    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
-  }
 
-  if (category !== 'all') {
-    inputData = inputData.filter((product) => product.category === category);
-  }
 
 
   // Apply price filter based on user input only
