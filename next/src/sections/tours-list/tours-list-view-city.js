@@ -114,12 +114,12 @@ export default function ToursListViewCity({listingData, params }) {
     // build initial filter state
     const initialState = {
       ...defaultState,
-      ...(stateOverrides["tours"] || {}),
+      ...(stateOverrides.tours  || {}),
     };
     const filters = useSetState(initialState);
 
     // pick UI options
-    const opts = categoryFilterOptions["tours"] || categoryFilterOptions.default;
+    const opts = categoryFilterOptions.tours  || categoryFilterOptions.default;
 
 
 

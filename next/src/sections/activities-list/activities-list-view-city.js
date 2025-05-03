@@ -117,12 +117,12 @@ export default function ActivitiesListViewCity({listingData, params }) {
     // build initial filter state
     const initialState = {
       ...defaultState,
-      ...(stateOverrides["activities"] || {}),
+      ...(stateOverrides.activities || {}),
     };
     const filters = useSetState(initialState);
 
     // pick UI options
-    const opts = categoryFilterOptions["activities"] || categoryFilterOptions.default;
+    const opts = categoryFilterOptions.activities || categoryFilterOptions.default;
 
 
 

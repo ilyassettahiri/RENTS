@@ -140,12 +140,12 @@ export default function JobsListViewCity({listingData, params }) {
       // build initial filter state
       const initialState = {
         ...defaultState,
-        ...(stateOverrides["jobs"] || {}),
+        ...(stateOverrides.jobs  || {}),
       };
       const filters = useSetState(initialState);
 
       // pick UI options
-      const opts = categoryFilterOptions["jobs"] || categoryFilterOptions.default;
+      const opts = categoryFilterOptions.jobs  || categoryFilterOptions.default;
 
 
 

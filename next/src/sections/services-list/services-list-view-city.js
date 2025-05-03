@@ -145,12 +145,12 @@ export default function ServicesListViewCity({listingData, params }) {
     // build initial filter state
     const initialState = {
       ...defaultState,
-      ...(stateOverrides["services"] || {}),
+      ...(stateOverrides.services || {}),
     };
     const filters = useSetState(initialState);
 
     // pick UI options
-    const opts = categoryFilterOptions["services"] || categoryFilterOptions.default;
+    const opts = categoryFilterOptions.services || categoryFilterOptions.default;
 
 
 

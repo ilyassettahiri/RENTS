@@ -111,12 +111,12 @@ export default function RestaurantsListViewType({listingData, params }) {
       // build initial filter state
       const initialState = {
         ...defaultState,
-        ...(stateOverrides["restaurants"] || {}),
+        ...(stateOverrides.restaurants || {}),
       };
       const filters = useSetState(initialState);
 
       // pick UI options
-      const opts = categoryFilterOptions["restaurants"] || categoryFilterOptions.default;
+      const opts = categoryFilterOptions.restaurants || categoryFilterOptions.default;
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
