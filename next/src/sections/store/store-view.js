@@ -24,6 +24,17 @@ import Iconify from 'src/components/iconify';
 
 import { ProductSort } from 'src/sections/home/product-sort';
 
+
+
+import {
+  categoryFilterOptions,
+  defaultState
+} from 'src/sections/business-list/storeFilters';
+
+
+
+
+
 import  ProductFilters  from 'src/sections/store/product/filters/product-filters';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
@@ -58,13 +69,6 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
-
-const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
-
-
-
-
 
 
 export default function StoreView({ params }) {
@@ -75,6 +79,17 @@ export default function StoreView({ params }) {
   const [favorites, setFavorites] = useState([]);
 
   const [favoritestore, setFavoritestore] = useState([]);
+
+
+
+
+  const storeKey = 'detail';
+
+  // Initialize the exact shape of { category, rating, priceRange }
+  const filters = useSetState(defaultState[storeKey]);
+
+  // Pull in panels: ['category','price','ratings']
+  const opts = categoryFilterOptions[storeKey];
 
 
   const { data: storeData, isLoading: isStoreLoading, error: storeError } = useQuery({
@@ -99,7 +114,6 @@ export default function StoreView({ params }) {
   useEffect(() => {
     if (storeData?.favoritestore) {
 
-      console.log('Favoritestore:', storeData.favoritestore); // Log favoritestore from storeData
 
       setFavoritestore(storeData.favoritestore);
     }
@@ -169,18 +183,9 @@ export default function StoreView({ params }) {
 
 
 
-  const filters = useSetState({
-
-
-    rating: '',
-    category: 'all',
-
-    priceRange: { start: 0, end: 0 },
-
-  });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: extractedListings, filters: filters.state, sortBy });
+  const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy });
 
 
   const canReset =
@@ -271,11 +276,7 @@ export default function StoreView({ params }) {
                   canReset={canReset}
                   open={mobileOpen.value}
                   onClose={mobileOpen.onFalse}
-                  options={{
-                    ratings: PRODUCT_RATING_OPTIONS,
-
-                    categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-                  }}
+                  options={opts}
                 />
 
 
@@ -343,7 +344,13 @@ StoreView.propTypes = {
 
 
 function applyFilter({ inputData, filters, sortBy }) {
-  const { category, priceRange, rating } = filters;
+
+  const {
+    category,
+    priceRange = { start: 0, end: 0 },
+    rating = ''
+  } = filters.state;
+
 
   const min = priceRange.start;
   const max = priceRange.end;

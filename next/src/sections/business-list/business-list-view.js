@@ -20,6 +20,11 @@ import ServiceSearch from 'src/sections/components/services/filters/services-sea
 import Iconify from 'src/components/iconify';
 
 
+import {
+  categoryFilterOptions,
+  defaultState
+} from 'src/sections/business-list/storeFilters';
+
 import { ProductSort } from 'src/sections/home/product-sort';
 import ProductFiltersSkeleton from 'src/sections/business-list/product-filters-skeleton';
 
@@ -116,12 +121,6 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
-
-const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
-
-
-
 
 export default function BusinessListView() {
   const mobileOpen = useBoolean();
@@ -139,6 +138,20 @@ export default function BusinessListView() {
 
   const [searchParamsState, setSearchParamsState] = useState({});
 
+
+  const storeCategory = searchParamsState.searchCategories || 'default';
+
+
+
+
+  const storeKey = 'list';
+
+  const filters = useSetState({
+
+        ...defaultState[storeKey],
+  });
+
+  const opts = categoryFilterOptions[storeKey];
 
 
   // Query for initial services
@@ -206,29 +219,25 @@ export default function BusinessListView() {
 
 
 
-  const filters = useSetState({
 
-
-    rating: '',
-    category: 'all',
-
-    priceRange: { start: 0, end: 0 },
-
-  });
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = useMemo(() =>
-    applyFilter({ inputData: business, filters: filters.state, sortBy, searchParams: searchParamsState })
-  , [business, filters.state, sortBy, searchParamsState]);
-
+  const dataFiltered = useMemo(
+    () =>
+      applyFilter({
+        inputData: business,
+        filters,
+        sortBy,
+        searchParams: searchParamsState,
+      }),
+    [business, filters, sortBy, searchParamsState]
+  );
 
   const canReset =
 
 
-    filters.state.rating !== '' ||
-    filters.state.category !== 'all' ||
-    filters.state.priceRange.start !== 0 || // Updated check
-    filters.state.priceRange.end !== 0;   // Updated check
+     filters.state.rating   !== '' ||
+     filters.state.category !== 'all';
 
     const notFound = !dataFiltered.length && canReset;
 
@@ -363,11 +372,7 @@ export default function BusinessListView() {
               canReset={canReset}
               open={mobileOpen.value}
               onClose={mobileOpen.onFalse}
-              options={{
-                ratings: PRODUCT_RATING_OPTIONS,
-
-                categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
-              }}
+              options={opts}
             />
 
           )}
@@ -412,7 +417,13 @@ export default function BusinessListView() {
 function applyFilter({ inputData, filters, sortBy, searchParams }) {
 
 
-  const {  category, priceRange, rating } = filters;
+  const {
+    category,
+    priceRange = { start: 0, end: 0 },
+    rating = ''
+  } = filters.state;
+
+
   const { searchLocation, searchCategories, searchKeyword } = searchParams;
 
   const min = priceRange.start;

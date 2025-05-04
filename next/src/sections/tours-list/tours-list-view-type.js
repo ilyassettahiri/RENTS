@@ -290,7 +290,7 @@ export default function ToursListViewType({listingData, params}) {
                                             zIndex: 1,
                                             borderRadius: '20px',
 
-                                            mt: { xs: -8, md: -8 },
+                                            mt: { xs: -8, md: -20 },
 
                                             paddingLeft: {xs: '8px', lg: '50px' },
                                             paddingRight: {xs: '8px', lg: '50px' },

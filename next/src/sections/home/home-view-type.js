@@ -495,7 +495,12 @@ export default function HomeViewType({listingData, params, }) {
           zIndex: 1,
           borderRadius: '20px',
 
-          mt: { xs: -10, md: -8 },
+          mt: { xs: -10,
+
+            md: city === 'morocco' ? -8 : -20,
+
+
+          },
 
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },
