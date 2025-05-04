@@ -109,17 +109,12 @@ const PRODUCT_SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
   { value: 'featured', label: 'Featured' },
 
-  { value: 'priceDesc', label: 'Price: High - Low' },
-  { value: 'priceAsc', label: 'Price: Low - High' },
+
 ];
 
 
 
-const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-];
+
 
 const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
 
@@ -212,7 +207,7 @@ export default function BusinessListView() {
 
 
   const filters = useSetState({
-    gender: [],
+
 
     rating: '',
     category: 'all',
@@ -228,7 +223,7 @@ export default function BusinessListView() {
 
 
   const canReset =
-    filters.state.gender.length > 0 ||
+
 
     filters.state.rating !== '' ||
     filters.state.category !== 'all' ||
@@ -370,7 +365,7 @@ export default function BusinessListView() {
               onClose={mobileOpen.onFalse}
               options={{
                 ratings: PRODUCT_RATING_OPTIONS,
-                genders: PRODUCT_GENDER_OPTIONS,
+
                 categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
               }}
             />
@@ -417,7 +412,7 @@ export default function BusinessListView() {
 function applyFilter({ inputData, filters, sortBy, searchParams }) {
 
 
-  const { gender, category, priceRange, rating } = filters;
+  const {  category, priceRange, rating } = filters;
   const { searchLocation, searchCategories, searchKeyword } = searchParams;
 
   const min = priceRange.start;
@@ -435,23 +430,9 @@ function applyFilter({ inputData, filters, sortBy, searchParams }) {
     inputData = orderBy(inputData, [(item) => new Date(item.attributes.created_at)], ['desc']);
   }
 
-  if (sortBy === 'priceDesc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['desc']);
-  }
-
-  if (sortBy === 'priceAsc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
-  }
 
 
-  // Apply price filter based on user input only
-  if (min !== 0 || max !== 0) {
-    inputData = inputData.filter((product) => {
-      const price = Number(product.attributes.price);
-      // Filter based on the existence of min and/or max
-      return (min === 0 || price >= min) && (max === 0 || price <= max);
-    });
-  }
+
 
 
   if (rating) {

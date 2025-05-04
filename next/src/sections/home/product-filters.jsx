@@ -324,28 +324,45 @@ ProductFilters.propTypes = {
   canReset: PropTypes.bool.isRequired,
   filters: PropTypes.shape({
     state: PropTypes.shape({
-      gender: PropTypes.arrayOf(PropTypes.string).isRequired,
-      category: PropTypes.string.isRequired,
-      priceRange: PropTypes.arrayOf(PropTypes.number).isRequired,
-      rating: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      // common filters
+      gender:     PropTypes.arrayOf(PropTypes.string).isRequired,
+      category:   PropTypes.string.isRequired,
+      priceRange: PropTypes.shape({
+        start: PropTypes.number.isRequired,
+        end:   PropTypes.number.isRequired,
+      }).isRequired,
+      rating:     PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      // cars-specific
+      model:        PropTypes.string,
+      transmission: PropTypes.string,
+      fuelType:     PropTypes.string,
+      doors:        PropTypes.string,
+      seats:        PropTypes.string,
+      // villas-specific
+      rooms:     PropTypes.arrayOf(PropTypes.string),
+      amenities: PropTypes.arrayOf(PropTypes.string),
     }).isRequired,
-    setState: PropTypes.func.isRequired,
+    setState:     PropTypes.func.isRequired,
     onResetState: PropTypes.func.isRequired,
   }).isRequired,
 
   options: PropTypes.shape({
-    filters: PropTypes.arrayOf(PropTypes.string).isRequired,
-    models: PropTypes.arrayOf(PropTypes.string),
+    filters:       PropTypes.arrayOf(PropTypes.string).isRequired,
+    // cars UI options
+    models:        PropTypes.arrayOf(PropTypes.string),
     transmissions: PropTypes.arrayOf(PropTypes.string),
-    fuelTypes: PropTypes.arrayOf(PropTypes.string),
-    doorCounts: PropTypes.arrayOf(PropTypes.string),
-    seatCounts: PropTypes.arrayOf(PropTypes.string),
-    price: PropTypes.bool,
-    ratings: PropTypes.arrayOf(PropTypes.string),
+    fuelTypes:     PropTypes.arrayOf(PropTypes.string),
+    doorCounts:    PropTypes.arrayOf(PropTypes.string),
+    seatCounts:    PropTypes.arrayOf(PropTypes.string),
+    // default UI options
+    price:         PropTypes.bool,
+    ratings:       PropTypes.arrayOf(PropTypes.string),
+    // villas UI options
+    rooms:         PropTypes.arrayOf(PropTypes.string),
+    amenities:     PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
-
-
 };
+
 
 function Block({ title, children, ...other }) {
   const contentOpen = useBoolean(true);

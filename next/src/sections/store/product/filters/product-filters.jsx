@@ -26,15 +26,7 @@ import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 export default function ProductFilters({ open, onClose, canReset, filters, options }) {
   const mdUp = useResponsive('up', 'md');
 
-  const handleFilterGender = useCallback(
-    (newValue) => {
-      const checked = filters.state.gender.includes(newValue)
-        ? filters.state.gender.filter((value) => value !== newValue)
-        : [...filters.state.gender, newValue];
-      filters.setState({ gender: checked });
-    },
-    [filters]
-  );
+
 
   const handleFilterCategory = useCallback(
     (newValue) => {
@@ -100,22 +92,6 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
         width: { xs: 1, md: 280 },
       }}
     >
-      <Block title="Gender">
-        <Box display="flex" flexDirection="column">
-          {options.genders.map((option) => (
-            <FormControlLabel
-              key={option.value}
-              control={
-                <Checkbox
-                  checked={filters.state.gender.includes(option.label)}
-                  onClick={() => handleFilterGender(option.label)}
-                />
-              }
-              label={option.label}
-            />
-          ))}
-        </Box>
-      </Block>
 
       <Block title="Category">
         <Box display="flex" flexDirection="column">
@@ -217,7 +193,7 @@ ProductFilters.propTypes = {
   canReset: PropTypes.bool.isRequired,
   filters: PropTypes.shape({
     state: PropTypes.shape({
-      gender: PropTypes.arrayOf(PropTypes.string).isRequired,
+
       category: PropTypes.string.isRequired,
       priceRange: PropTypes.shape({
         start: PropTypes.number.isRequired,
@@ -229,12 +205,7 @@ ProductFilters.propTypes = {
     onResetState: PropTypes.func.isRequired,
   }).isRequired,
   options: PropTypes.shape({
-    genders: PropTypes.arrayOf(
-      PropTypes.shape({
-        value: PropTypes.string.isRequired,
-        label: PropTypes.string.isRequired,
-      })
-    ).isRequired,
+
     categories: PropTypes.arrayOf(PropTypes.string).isRequired,
     ratings: PropTypes.arrayOf(PropTypes.string).isRequired,
   }).isRequired,

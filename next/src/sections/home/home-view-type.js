@@ -331,7 +331,7 @@ export default function HomeViewType({listingData, params, }) {
 
 
   // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: InitialListings, filters: filters, sortBy });
+  const dataFiltered = applyFilter({ inputData: InitialListings, filters, sortBy });
 
 
   const canReset =

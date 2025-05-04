@@ -56,11 +56,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-];
+
 
 const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
 
@@ -174,7 +170,7 @@ export default function StoreView({ params }) {
 
 
   const filters = useSetState({
-    gender: [],
+
 
     rating: '',
     category: 'all',
@@ -188,7 +184,7 @@ export default function StoreView({ params }) {
 
 
   const canReset =
-    filters.state.gender.length > 0 ||
+
 
     filters.state.rating !== '' ||
     filters.state.category !== 'all' ||
@@ -277,7 +273,7 @@ export default function StoreView({ params }) {
                   onClose={mobileOpen.onFalse}
                   options={{
                     ratings: PRODUCT_RATING_OPTIONS,
-                    genders: PRODUCT_GENDER_OPTIONS,
+
                     categories: ['all', ...PRODUCT_CATEGORY_OPTIONS],
                   }}
                 />
@@ -347,7 +343,7 @@ StoreView.propTypes = {
 
 
 function applyFilter({ inputData, filters, sortBy }) {
-  const { gender, category, priceRange, rating } = filters;
+  const { category, priceRange, rating } = filters;
 
   const min = priceRange.start;
   const max = priceRange.end;
@@ -371,10 +367,7 @@ function applyFilter({ inputData, filters, sortBy }) {
   if (sortBy === 'priceAsc') {
     inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
   }
-  // filters
-  if (gender.length) {
-    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
-  }
+
 
   if (category !== 'all') {
     inputData = inputData.filter((product) => product.category === category);
