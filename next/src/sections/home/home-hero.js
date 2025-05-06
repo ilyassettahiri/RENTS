@@ -202,7 +202,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
       spacing={1}
       onClick={onClick}
       sx={{
-        px: { xs: 2, md: 1.5 },
+        px: { xs: 3, md: 2 },
         py: { xs: 1, md: 1 },
         cursor: 'pointer',
         color: 'common.white',
@@ -213,7 +213,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
       }}
     >
       <Avatar src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
-      sx={{ width: 43, height: 43 }}
+      sx={{ width: 45, height: 45 }}
       alt={`${tour.label} icon`}
       />
 

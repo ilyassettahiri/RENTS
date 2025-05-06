@@ -33,7 +33,7 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
         sx={{
           columnGap: 4,
           display: 'grid',
-          rowGap: { xs: 4, md: 5 },
+          rowGap: { xs: 8, md: 8 },
           gridTemplateColumns: {
             xs: 'repeat(1, 1fr)',
             sm: 'repeat(2, 1fr)',

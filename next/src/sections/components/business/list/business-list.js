@@ -32,7 +32,7 @@ export default function BusinessList({ businesses, loading, favorites, onFavorit
     <>
 
 
-      <Stack spacing={4}>
+      <Stack spacing={8}>
         {(loading ? [...Array(ITEMS_PER_PAGE)] : businesses).map((business, index) =>
           business ? (
             <BusinessItem key={business.id} business={business} favorites={favorites} onFavoriteToggle={onFavoriteToggle} />
