@@ -136,7 +136,7 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 1.5 }} />
+            <Divider sx={{ borderStyle: 'dashed', mb: 1.5 }} />
 
 
             <Stack spacing={1.5}>

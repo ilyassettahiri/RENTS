@@ -62,20 +62,12 @@ export default function ListingImage({ images, params }) {
           overflow: 'hidden',
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },
-          mt: 10,
+          mt: 12,
           display: { xs: 'none', md: 'block' }
 
         }}
         >
 
-            <CustomBreadcrumbs
-              links={[
-                { name: 'Home', href: '/' },
-                { name: params.category, href: paths.travel.tour },
-                { name: params.url },
-              ]}
-              sx={{ mt: 1, mb: 3 }}
-            />
 
 
             <Box

@@ -178,7 +178,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                <Box sx={{ my: 7, display: { xs: 'block', md: 'none' }, }}>
+                <Box sx={{ my: 10, display: { xs: 'block', md: 'none' }, }}>
 
 
 
@@ -205,7 +205,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                <Divider sx={{borderStyle: 'dashed', my: 8 }} />
+                <Divider sx={{borderStyle: 'dashed', my: 9 }} />
 
 
 

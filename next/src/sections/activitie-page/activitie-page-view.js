@@ -173,7 +173,7 @@ export default function ActivitiePageView({ params, serviceData}) {
                     category="activities"
                   />
 
-                  <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 3 }} />
+                  <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 4 }} />
 
 
               </Grid>
@@ -187,7 +187,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-              <Box sx={{ my: 5, display: { xs: 'block', md: 'none' }, }}>
+              <Box sx={{ my: 10, display: { xs: 'block', md: 'none' }, }}>
 
                   <ListingForm tour={serviceData.data} />
 
@@ -196,7 +196,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 8 }} />
+            <Divider sx={{ borderStyle: 'dashed', my: 9 }} />
 
 
               <Review
@@ -208,7 +208,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 8 }} />
+            <Divider sx={{ borderStyle: 'dashed', my: 9 }} />
 
 
             <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> Similar Activities  </Typography>
