@@ -162,7 +162,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-                <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+                <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
 
 
 
@@ -196,7 +196,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 9 }} />
+            <Divider sx={{ borderStyle: 'dashed', my: 11 }} />
 
 
               <Review
