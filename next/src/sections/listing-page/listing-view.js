@@ -116,7 +116,7 @@ export default function ListingView({ params, listingData}) {
           }}
         >
 
-          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 0,  md: 3 } }}>
+          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 1,  md: 3 } }}>
 
 
 
@@ -205,7 +205,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                <Divider sx={{borderStyle: 'dashed', my: 9 }} />
+                <Divider sx={{borderStyle: 'dashed', my: 10 }} />
 
 
 
@@ -220,7 +220,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                  <Stack sx={{ my: 3 }} />
+                  <Stack sx={{ my: 5 }} />
 
 
 

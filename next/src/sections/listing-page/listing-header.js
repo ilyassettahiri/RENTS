@@ -179,7 +179,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   return (
     <>
 
-        <Typography variant="h1" component="h1" sx={{ mb: 2, }}>
+        <Typography variant="h1" component="h1" sx={{ mb: 3, }}>
 
           {capitalizeFirstLetter(title)}
         </Typography>
