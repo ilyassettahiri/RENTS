@@ -191,7 +191,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-          <Divider sx={{ borderStyle: 'dashed', my: 8 }} />
+          <Divider sx={{ borderStyle: 'dashed', my: 10 }} />
 
 
                   <Review

@@ -83,7 +83,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
   const renderSearchs = (
     <>
-      <Grid container spacing={4} alignItems="center" >
+      <Grid container spacing={5} alignItems="center" >
         <Grid item xs={12} md={5}>
           <SearchKeyword searchKeyword={searchs.searchKeyword}
           onChangeKeyword={handleChangeKeyword}
@@ -121,7 +121,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
       </Grid>
 
 
-      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={35} height={35} color="white"  />} sx={{py:3, mt: 8, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
+      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={35} height={35} color="white"  />} sx={{py:3.2, mt: 8, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
           Search
       </Button>
 
@@ -138,7 +138,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
       </Box>
       <Box  sx={{ mx: 4, display: { xs: 'block', md: 'none' }}}>
-        <Button size="large" sx={{py:3, ...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={35} height={35} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
+        <Button size="large" sx={{py:3.2, ...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={35} height={35} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
           Search
         </Button>
 

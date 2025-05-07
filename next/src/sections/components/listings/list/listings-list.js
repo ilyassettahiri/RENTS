@@ -14,7 +14,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
 
   pagination,
   onPageChange,
-  columns = 4 }) {
+  columns = 3 }) {
 
 
    const handlePageChange = (event, value) => {
@@ -28,7 +28,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
     <>
       <Box
         sx={{
-          columnGap: { xs: 2, md: 3 },
+          columnGap: { xs: 3, md: 5 },
           display: 'grid',
           rowGap: { xs: 8, md: 8 },
           gridTemplateColumns: {
