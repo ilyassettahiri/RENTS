@@ -62,7 +62,7 @@ export default function ListingImage({ images, params }) {
           overflow: 'hidden',
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },
-          mt: 12,
+          mt: 13,
           display: { xs: 'none', md: 'block' }
 
         }}

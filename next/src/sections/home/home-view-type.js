@@ -419,7 +419,7 @@ export default function HomeViewType({listingData, params, }) {
                       maxWidth={false}
 
                       sx={{
-                        mb: { xs: 18, md: 18 },
+                        mb: { xs: 18, md: 16 },
                         mt: { xs: -20, md: -14 },
 
                         left: { md: 0 },

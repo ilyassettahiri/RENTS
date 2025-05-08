@@ -225,7 +225,7 @@ export default function ServicesListView({ listingData }) {
                 maxWidth={false}
 
                 sx={{
-                mb: { xs: 17, md: 18 },
+                mb: { xs: 17, md: 16 },
                 mt: { xs: -20, md: -10 },
 
                 left: { md: 0 },

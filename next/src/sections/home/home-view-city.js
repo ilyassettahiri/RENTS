@@ -335,7 +335,7 @@ export default function HomeViewCity({listingData, params }) {
           maxWidth={false}
 
           sx={{
-            mb: { xs: 18, md: 14 },
+            mb: { xs: 18, md: 12 },
             mt: { xs: -20, md: -14 },
             left: { md: 0 },
             right: { md: 0 },

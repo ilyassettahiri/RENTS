@@ -220,7 +220,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                  <Stack sx={{ my: 5 }} />
+                  <Stack sx={{ my: 6 }} />
 
 
 

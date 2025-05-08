@@ -63,12 +63,26 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
               mt: { xs: -6, md: -10 } ,
             }}
           >
-              <Typography variant="homeH1" component="h4" >
+              <Typography variant="homeH1" component="h4"
+
+              sx={{
+                position: 'relative',
+                width: '100%',
+                textAlign: 'center',
+                color: 'common.white',
+              }}
+
+              >
               {htitle}
               </Typography>
 
 
-                    <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1 }}>
+                    <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1,
+                      position: 'relative',
+                      width: '100%',
+                      textAlign: 'center',
+
+                    }}>
                       {resultsCount !== totalCount ? (
                         <>
 
