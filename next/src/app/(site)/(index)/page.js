@@ -120,7 +120,7 @@ export default async function HomePage() {
             logo: 'https://rents.ma/favicon/android-chrome-512x512.png',
             sameAs: [
               'https://www.facebook.com/people/Rentsma/61556972157814/',
-              'https://www.instagram.com/rents.ma1',
+              'https://www.instagram.com/rents.ma',
               'https://x.com/rents0ma',
             ],
             contactPoint: [

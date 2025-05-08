@@ -93,7 +93,7 @@ export default function RootLayout({ children }) {
     description: 'Le plus grand marché de location au Maroc : voitures, motos, propriétés, et plus.',
     sameAs: [
       "https://facebook.com/profile.php?id=61556972157814",
-      "https://instagram.com/rents.ma1",
+      "https://instagram.com/rents.ma",
       "https://x.com/rents0ma",
       "https://pinterest.com/rents025",
       "https://www.youtube.com/@RENTS-ma",

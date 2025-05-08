@@ -161,7 +161,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
     <>
         <Card
 
-          sx={{ px: 1, py: 2 , position: 'relative'}}
+          sx={{ px: 1, py: 2 , position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}
 
         >
                         <Checkbox

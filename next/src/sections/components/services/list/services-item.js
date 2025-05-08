@@ -184,12 +184,12 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
     <>
         <Card
-
+          sx={{  boxShadow: (theme) => theme.customShadows.z4 }}
         >
           {/* Carousel of Images */}
 
 
-          <Box sx={{ position: 'relative' }}>
+          <Box sx={{ position: 'relative',  }}>
             <CarouselBasic1 data={images} category={category} url={url} city={city} type={type} title={title} paths={paths}/>
 
             {/* Price and Favorite at the Top */}

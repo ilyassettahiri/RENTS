@@ -23,7 +23,7 @@ const SocialMediaIcons = () => {
       </a>
 
       <a
-        href="https://www.instagram.com/rents.ma1"
+        href="https://www.instagram.com/rents.ma"
         target="_blank"
         rel="noopener noreferrer"
       >

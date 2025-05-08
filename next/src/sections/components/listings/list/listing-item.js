@@ -142,7 +142,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
   return (
       <>
-        <Card sx={{ position: 'relative' }}>
+        <Card sx={{ position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}>
           {/* Carousel of Images */}
           <Box sx={{ position: 'relative' }}>
             <CarouselBasic1 data={images} category={category} title={title} url={url} city={city} type={type} paths={paths}/>
@@ -160,6 +160,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 width: 1,
                 zIndex: 9,
                 position: 'absolute',
+                boxShadow: (theme) => theme.customShadows.z4
               }}
             >
 

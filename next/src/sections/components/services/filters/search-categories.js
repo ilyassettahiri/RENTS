@@ -31,6 +31,10 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
     <Autocomplete
       sx={{ width: 1,
 
+        [`& .${filledInputClasses.root}`]: {
+                  borderRadius: '50px',
+        },
+
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {

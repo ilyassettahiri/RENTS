@@ -49,6 +49,13 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
       ref={autocompleteRef}
       sx={{ width: 1,
 
+        borderRadius: '50px',
+        [`& .${filledInputClasses.root}`]: {
+          borderRadius: '50px',
+        },
+
+
+
         [`& .${filledInputClasses.input}`]: {
           typography: 'body1',
 
@@ -58,7 +65,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
               xs: sx.placeholderColor.xs, // Mobile placeholder color
               md: sx.placeholderColor.md, // Desktop placeholder color
             },
-              opacity: 1, // Ensure full visibility of the placeholder
+              opacity: 1,
           },
 
           },
@@ -97,6 +104,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             endAdornment: null,
             sx: {
               pb: 1,
+
               color: { xs: 'black', md: sx.colorr },
               ...(sx.colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }),
             },
