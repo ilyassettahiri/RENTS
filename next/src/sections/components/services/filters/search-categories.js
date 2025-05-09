@@ -43,6 +43,15 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         },
         },
 
+        [`& .MuiAutocomplete-endAdornment`]: {
+          color: 'white',
+          [`& .MuiIconButton-root`]: {
+            color: 'white',
+          },
+          [`& .MuiSvgIcon-root`]: {
+            color: 'white',
+          },
+        },
 
      }}
       options={categories.map((category) => category.label)}

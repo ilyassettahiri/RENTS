@@ -230,10 +230,7 @@ export default function RestaurantsListView({ listingData }) {
                             md: '#F4F6F8',
                           },
 
-                          bgcolor: (theme) => ({
 
-                            md: alpha(theme.palette.common.white, 0.08),
-                          }),
                           }}
                       />
 

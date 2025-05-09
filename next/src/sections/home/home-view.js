@@ -344,10 +344,7 @@ export default function HomeView({ homeData }) {
                         md: 'white',
                       },
 
-                      bgcolor: (theme) => ({
 
-                        md: alpha(theme.palette.common.white, 0.3),
-                      }),
                       }}
                   />
 
