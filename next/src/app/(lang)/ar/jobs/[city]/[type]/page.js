@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 
 import axios from 'axios';
 
@@ -178,7 +180,7 @@ export default async function JobsPageType  ({ params })  {
 
 
       return (
-        <>
+        <MainLayout headerOnDark headerColor="white">
           {/* بيانات منظمة خاصة بالوظائف */}
           <Script
             type="application/ld+json"
@@ -211,7 +213,7 @@ export default async function JobsPageType  ({ params })  {
 
           {/* عرض محتوى الوظائف حسب النوع */}
           <JobsListViewType listingData={listingData} params={params}   />
-        </>
+        </MainLayout>
       );
 
 

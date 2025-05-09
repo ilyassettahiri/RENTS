@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import JobsListViewCity from 'src/sections/jobs-list/jobs-list-view-city';
 
 
@@ -196,7 +199,7 @@ export default async function JobsPageCity  ({ params })  {
 
 
         return (
-          <>
+          <MainLayout headerOnDark headerColor="white">
             {/* Page-Specific Structured Data */}
             <Script
               type="application/ld+json"
@@ -236,7 +239,7 @@ export default async function JobsPageCity  ({ params })  {
 
             {/* Render City-Specific Jobs Content */}
             <JobsListViewCity listingData={listingData} params={params}   />
-          </>
+          </MainLayout>
         );
 
 

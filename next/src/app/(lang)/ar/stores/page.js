@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import BusinessListView from 'src/sections/business-list/business-list-view';
 import Script from 'next/script';
 
@@ -45,7 +48,7 @@ export async function generateMetadata() {
 
 export default function BusinessListPage() {
   return (
-    <>
+    <MainLayout headerOnDark headerColor="white">
       {/* بيانات منظمة خاصة بالصفحة */}
       <Script
         type="application/ld+json"
@@ -85,6 +88,6 @@ export default function BusinessListPage() {
       />
       {/* عرض محتوى المتاجر */}
       <BusinessListView />
-    </>
+    </MainLayout>
   );
 }

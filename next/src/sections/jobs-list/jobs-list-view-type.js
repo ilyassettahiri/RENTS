@@ -16,6 +16,7 @@ import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 import { useRouter, useSearchParams} from 'src/routes/hooks';
 
@@ -41,7 +42,7 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 
 
-import ServiceList from '../components/services/list/services-list';
+import JobList from '../components/services/list/job-list';
 
 
 
@@ -276,104 +277,16 @@ export default function JobsListViewType({listingData, params }) {
 
 
   return (
-    <Container
-      maxWidth={false}
-      sx={{
-        mt: 7,
 
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
-      }}
-    >
+
+
+      <>
 
 
 
 
 
-
-
-
-
-
-                    <ServiceSearch
-
-                      categories={categories}
-                      keywordCategoryMap={keywordCategoryMap}
-
-                      onSearch={handleSearch}
-                      sx={{
-                        color: { md: 'common.white' },
-                        colorr: "black",
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#919EAB',
-                        },
-                        my: { xs: 4, md: 0 },
-                        bgcolor: (theme) => ({
-
-                          md: theme.palette.common.white, // Adjusted as `alpha` was not defined
-                        }),
-                      }}
-                    />
-
-
-
-
-        <Stack  sx={{ my: 5 }}/>
-
-
-
-
-                    <Stack direction="row" justifyContent="space-between" sx={{ my: 1 }}>
-                      {/* left side: filter button + counts */}
-                      <Stack direction="row" alignItems="center" spacing={2}>
-                        <ProductFilters
-                          filters={filters}
-                          canReset={canReset}
-                          open={openFilters.value}
-                          onOpen={openFilters.onTrue}
-                          onClose={openFilters.onFalse}
-                          options={opts}
-                        />
-                        <Typography variant="body1" component="div">
-                          {canReset ? (
-                            <Box>
-                              <strong>{dataFiltered.length}</strong>
-                              <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                of {initialData?.pagination?.total ?? 0} results found
-                              </Box>
-                            </Box>
-                          ) : (
-                            <Box>
-                              <strong>{initialData?.pagination?.total ?? 0}</strong>
-                              <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                                  results found
-                              </Box>
-                            </Box>
-                          )}
-                        </Typography>
-                      </Stack>
-
-                      {/* right side: sort dropdown */}
-                      <Stack alignItems="flex-end" spacing={2}>
-                        <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-                      </Stack>
-                    </Stack>
-
-
-
-        <Stack direction="row" justifyContent="space-between" >
-          <Stack spacing={2.5} sx={{ my: 3 }}>
-            {canReset && renderResults}
-          </Stack>
-
-
-        </Stack>
-
-
-
-
-        {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+            <Box sx={{ position: 'relative' }}>
 
 
 
@@ -382,13 +295,111 @@ export default function JobsListViewType({listingData, params }) {
 
 
 
-      <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+                               <ServicesHero categoryy="jobs" htitle={`Jobs in ${city}`}
 
-          pagination={initialData?.pagination}
-          onPageChange={setCurrentPage}
-      />
 
-    </Container>
+                               resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
+                               totalCount={initialData?.pagination?.total ?? 0}
+
+
+
+                               />
+
+
+
+
+
+
+
+            </Box>
+
+
+
+
+
+
+
+          <Container
+            maxWidth={false}
+            sx={{
+              position: 'relative',
+              zIndex: 1,
+              borderRadius: '20px',
+
+              mt: { xs: -8, md: -20 },
+
+              paddingLeft: {xs: '8px', lg: '50px' },
+              paddingRight: {xs: '8px', lg: '50px' },
+              backgroundColor: 'white',
+            }}
+          >
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          <Stack direction="row" justifyContent="space-between" sx={{  py: 5 }}>
+                            {/* left side: filter button + counts */}
+                            <Stack direction="row" alignItems="center" spacing={2}>
+                              <ProductFilters
+                                filters={filters}
+                                canReset={canReset}
+                                open={openFilters.value}
+                                onOpen={openFilters.onTrue}
+                                onClose={openFilters.onFalse}
+                                options={opts}
+                              />
+
+                            </Stack>
+
+                            {/* right side: sort dropdown */}
+                            <Stack alignItems="flex-end" spacing={2}>
+                              <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
+                            </Stack>
+                          </Stack>
+
+
+
+              <Stack direction="row" justifyContent="space-between" >
+                <Stack spacing={2.5} sx={{ mb: 2  }}>
+                  {canReset && renderResults}
+                </Stack>
+
+
+              </Stack>
+
+
+
+
+              {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+
+
+
+
+
+
+
+
+            <JobList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+                pagination={initialData?.pagination}
+                onPageChange={setCurrentPage}
+            />
+
+          </Container>
+
+
+      </>
+
+
   );
 }
 

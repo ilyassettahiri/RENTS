@@ -335,18 +335,18 @@ export default function HomeView({ homeData }) {
                     categories={categories}
                     keywordCategoryMap={keywordCategoryMap}
                     sx={{
-                      color: { md: 'common.white' },
+                      color: { md: 'white' },
 
                       colorr: "white",
 
                       placeholderColor: {
-                        xs: '#919EAB',
-                        md: '#F4F6F8',
+                        xs: 'white',
+                        md: 'white',
                       },
 
                       bgcolor: (theme) => ({
 
-                        md: alpha(theme.palette.common.white, 0.08),
+                        md: alpha(theme.palette.common.white, 0.3),
                       }),
                       }}
                   />

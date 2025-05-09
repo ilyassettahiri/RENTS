@@ -1,3 +1,7 @@
+import MainLayout from 'src/layouts/main';
+
+
+
 import BusinessListView from 'src/sections/business-list/business-list-view';
 import Script from 'next/script';
 
@@ -47,7 +51,7 @@ export default function BusinessListPage() {
 
 
   return (
-    <>
+    <MainLayout headerOnDark headerColor="white">
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -87,7 +91,7 @@ export default function BusinessListPage() {
       />
       {/* Render Stores Content */}
       <BusinessListView />
-    </>
+    </MainLayout>
   );
 
 

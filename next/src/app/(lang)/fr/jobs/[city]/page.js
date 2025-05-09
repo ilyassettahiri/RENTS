@@ -1,3 +1,4 @@
+import MainLayout from 'src/layouts/main';
 
 
 import axios from 'axios';
@@ -198,7 +199,7 @@ export default async function JobsPageCity  ({ params })  {
     const jobItemListStructuredData = generateJobItemListStructuredData(listingData, city);
 
         return (
-          <>
+          <MainLayout headerOnDark headerColor="white">
             {/* Page-Specific Structured Data */}
             <Script
               type="application/ld+json"
@@ -240,7 +241,7 @@ export default async function JobsPageCity  ({ params })  {
 
             {/* Render City-Specific Jobs Content */}
             <JobsListViewCity listingData={listingData} params={params}   />
-          </>
+          </MainLayout>
         );
 
 

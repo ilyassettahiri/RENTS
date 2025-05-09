@@ -1,3 +1,4 @@
+import MainLayout from 'src/layouts/main';
 
 import axios from 'axios';
 
@@ -120,7 +121,7 @@ export default async function JobsPage() {
 
 
         return (
-          <>
+          <MainLayout headerOnDark headerColor="white">
             {/* Page-Specific Structured Data */}
             <Script
               type="application/ld+json"
@@ -159,7 +160,7 @@ export default async function JobsPage() {
 
             {/* Render Jobs Content */}
             <JobsView listingData={listingData}/>
-          </>
+          </MainLayout>
         );
 
 

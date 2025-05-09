@@ -148,7 +148,19 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
         open={mobileOpen.value}
         onClose={mobileOpen.onFalse}
         PaperProps={{
-          sx: { pt: 5, px: 3, width: 320 },
+          sx: { pt: 5, px: 3, width: '90%',
+
+            opacity: 0.7,
+
+          },
+        }}
+
+
+        sx={{
+          '& .MuiDrawer-paper': {
+            bgcolor: '#000',           // or 'common.black'
+
+          },
         }}
       >
         {renderSearchs}

@@ -38,23 +38,12 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {
-          color: {
-            xs: sx.placeholderColor.xs, // Mobile placeholder color
-            md: sx.placeholderColor.md, // Desktop placeholder color
-          },
-          opacity: 1, // Ensure full visibility of the placeholder
+          color: 'white',
+          opacity: 1,
         },
         },
 
-        [`& .MuiAutocomplete-endAdornment`]: {
-          color: { xs: 'black', md: sx.colorr },
-          [`& .MuiIconButton-root`]: {
-            color: { xs: 'black', md: sx.colorr },
-          },
-          [`& .MuiSvgIcon-root`]: {
-            color: { xs: 'black', md: sx.colorr },
-          },
-        },
+
      }}
       options={categories.map((category) => category.label)}
       getOptionLabel={(option) => option}
@@ -76,12 +65,12 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
                 <SelectedIcon
                   width={24}
                   icon={icon}
-                  color={sx.placeholderColor.xs}
+                  color='white'
                 />
               </InputAdornment>
             ),
-            sx: { pb: 1, color: { xs: 'black', md: sx.colorr },
-              ...(sx.colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }), // Apply background color only if 'colorr' is white
+            sx: { pb: 1, color: 'white',
+              backgroundColor: 'rgba(255, 255, 255, 0.3)'
 
              },
           }}

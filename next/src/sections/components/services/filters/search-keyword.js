@@ -61,10 +61,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
 
 
           '&::placeholder': {
-            color: {
-              xs: sx.placeholderColor.xs, // Mobile placeholder color
-              md: sx.placeholderColor.md, // Desktop placeholder color
-            },
+            color: 'white',
               opacity: 1,
           },
 
@@ -98,16 +95,17 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             autoComplete: 'search',
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon width={28} height={28} color={sx.placeholderColor.xs} />
+                <SearchIcon width={28} height={28} color='white'
+
+
+                />
               </InputAdornment>
             ),
             endAdornment: null,
-            sx: {
-              pb: 1,
+            sx: { pb: 1, color: 'white',
+              backgroundColor: 'rgba(255, 255, 255, 0.3)'
 
-              color: { xs: 'black', md: sx.colorr },
-              ...(sx.colorr === 'white' && { backgroundColor: 'rgba(255, 255, 255, 0.3)' }),
-            },
+             },
           }}
         />
       )}

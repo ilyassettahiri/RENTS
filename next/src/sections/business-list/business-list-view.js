@@ -13,6 +13,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 import { useQuery } from '@tanstack/react-query';
 
@@ -270,142 +271,206 @@ export default function BusinessListView() {
 
 
   return (
-    <Container
-      maxWidth={false}
-      sx={{
-        mt: 7,
 
 
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
-      }}
-    >
+
+        <>
 
 
 
 
-                    <ServiceSearch
+                    <Box sx={{ position: 'relative' }}>
 
-                      categories={categories}
-                      keywordCategoryMap={keywordCategoryMap}
 
-                      onSearch={handleSearch}
+
+
+
+
+
+                        <ServicesHero categoryy="stores" htitle="Stores in morocco"
+
+                        resultsCount={initialData?.pagination?.total ?? 0}
+                        totalCount={initialData?.pagination?.total ?? 0}
+
+                        />
+
+
+
+
+
+
+
+                        <Container
+
+                        maxWidth={false}
+
+                        sx={{
+                        mb: { xs: 17, md: 16 },
+                        mt: { xs: -20, },
+
+                        left: { md: 0 },
+                        right: { md: 0 },
+                        bottom: { md: 0 },
+                        mx: { md: 'auto' },
+                        paddingLeft: {xs: '8px', lg: '50px' },
+                        paddingRight: {xs: '8px', lg: '50px' },
+
+                        position: { md: 'absolute' },
+                        }}
+                        >
+
+
+
+
+
+
+                              <ServiceSearch
+
+                                categories={categories}
+                                keywordCategoryMap={keywordCategoryMap}
+
+                                onSearch={handleSearch}
+                                sx={{
+                                  color: { md: 'common.white' },
+
+                                  colorr: "white",
+
+                                  placeholderColor: {
+                                    xs: '#919EAB',
+                                    md: '#F4F6F8',
+                                  },
+
+                                  }}
+                              />
+
+
+
+
+
+
+
+
+
+
+
+
+                        </Container>
+
+
+                    </Box>
+
+
+
+                    <Container
+                      maxWidth={false}
                       sx={{
-                        color: { md: 'common.white' },
-                        colorr: "black",
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#919EAB',
-                        },
-                        bgcolor: (theme) => ({
+                        position: 'relative',
+                        zIndex: 1,
+                        borderRadius: '20px',
 
-                          md: theme.palette.common.white, // Adjusted as `alpha` was not defined
-                        }),
+                        mt: { xs: -8, md: -12 },
+
+                        paddingLeft: {xs: '8px', lg: '50px' },
+                        paddingRight: {xs: '8px', lg: '50px' },
+                        backgroundColor: 'white',
                       }}
-                    />
+                    >
 
 
 
 
-      <Stack  sx={{ my: 5 }}/>
 
 
 
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ pb: 4 }}
-      >
-        {/* Left group: Filters + Count */}
-        <Stack direction="row" alignItems="center">
-          <Button
-            color="primary"
-            variant="contained"
-            startIcon={<Iconify icon="carbon:filter" width={18} />}
-            onClick={mobileOpen.onTrue}
-            sx={{ display: { xs: 'flex', md: 'none' } }}
-          >
-            Filters
-          </Button>
 
-          <Typography
-            variant="body1"
-            component="div"
-            sx={{
-              ml: 2 // always 2 units to the right of whatever precedes it
-            }}
-          >
-            {canReset ? (
-              <>
-                <strong>{dataFiltered.length}</strong>
-                <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                  of {initialData?.pagination?.total ?? 0} results found
-                </Box>
-              </>
-            ) : (
-              <>
-                <strong>{initialData?.pagination?.total ?? 0}</strong>
-                <Box component="span" sx={{ color: 'text.secondary', ml: 0.5 }}>
-                  results found
-                </Box>
-              </>
-            )}
-          </Typography>
-        </Stack>
-
-        {/* Right: Sort dropdown */}
-        <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-      </Stack>
+                      <Stack  sx={{ my: 4 }}/>
 
 
 
-      <Stack direction={{ xs: 'column', md: 'row' }}>
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        justifyContent="space-between"
+                        sx={{ pb: 4 }}
+                      >
+                        {/* Left group: Filters + Count */}
+                        <Stack direction="row" alignItems="center">
+                          <Button
+                            color="primary"
+                            variant="contained"
+                            startIcon={<Iconify icon="carbon:filter" width={18} />}
+                            onClick={mobileOpen.onTrue}
+                            sx={{ display: { xs: 'flex', md: 'none' } }}
+                          >
+                            Filters
+                          </Button>
+                          <Typography
+
+                            sx={{
+                              display: { xs: 'none', sm: 'block' }
+                            }}
+                          >
+                            Filter by:
+                          </Typography>
+
+                        </Stack>
+
+                        {/* Right: Sort dropdown */}
+                        <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
+                      </Stack>
 
 
 
-          {isLoading ? (
-              <ProductFiltersSkeleton />
-          ) : (
-            <ProductFilters
-              filters={filters}
-              canReset={canReset}
-              open={mobileOpen.value}
-              onClose={mobileOpen.onFalse}
-              options={opts}
-            />
-
-          )}
+                      <Stack direction={{ xs: 'column', md: 'row' }}>
 
 
-        <Box
-          sx={{
-            flexGrow: 1,
-            pl: { md: 8 },
-            width: { md: `calc(100% - ${280}px)` },
-          }}
-        >
 
-            <Stack direction="row" justifyContent="space-between" >
-                <Stack spacing={2.5} sx={{ mb: 2 }}>
-                      {canReset && renderResults}
-                </Stack>
-            </Stack>
+                          {isLoading ? (
+                              <ProductFiltersSkeleton />
+                          ) : (
+                            <ProductFilters
+                              filters={filters}
+                              canReset={canReset}
+                              open={mobileOpen.value}
+                              onClose={mobileOpen.onFalse}
+                              options={opts}
+                            />
 
-
-            {!isLoading  && (notFound || productsEmpty) && renderNotFound}
+                          )}
 
 
-          <BusinessList businesses={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+                        <Box
+                          sx={{
+                            flexGrow: 1,
+                            pl: { md: 8 },
+                            width: { md: `calc(100% - ${280}px)` },
+                          }}
+                        >
+
+                            <Stack direction="row" justifyContent="space-between" >
+                                <Stack spacing={2.5} sx={{ mb: 2 }}>
+                                      {canReset && renderResults}
+                                </Stack>
+                            </Stack>
 
 
-          pagination={initialData?.pagination}
-          onPageChange={setCurrentPage}
+                            {!isLoading  && (notFound || productsEmpty) && renderNotFound}
 
-          />
-        </Box>
-      </Stack>
-    </Container>
+
+                          <BusinessList businesses={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+
+                          pagination={initialData?.pagination}
+                          onPageChange={setCurrentPage}
+
+                          />
+                        </Box>
+                      </Stack>
+                    </Container>
+
+
+
+        </>
   );
 }
 

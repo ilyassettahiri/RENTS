@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 
 import { useRouter, useSearchParams} from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
+import Box from '@mui/material/Box';
 
 import { paths as getPaths } from 'src/routes/paths';
 
@@ -14,6 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
 
 import CrudService from 'src/services/cruds-service';
+import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
@@ -195,24 +197,53 @@ export default function JobsListView({ listingData }) {
 
 
   return (
-    <Container
-      maxWidth={false}
-      sx={{
-        mt: 7,
-
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
-      }}
-    >
 
 
-              <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-                Find Your Next Job Opportunity in Morocco
-                Explore a wide range of job openings across industries and locations. Discover full-time, part-time, and freelance opportunities on RENTS.ma and take the next step in your career.
+        <>
 
 
 
-              </Typography>
+
+            <Box sx={{ position: 'relative' }}>
+
+
+
+
+
+
+
+                <ServicesHero categoryy="jobs" htitle="Jobs in morocco"
+
+                resultsCount={initialData?.pagination?.total ?? 0}
+                totalCount={initialData?.pagination?.total ?? 0}
+
+                />
+
+
+
+
+
+
+
+                <Container
+
+                maxWidth={false}
+
+                sx={{
+                mb: { xs: 17, md: 16 },
+                mt: { xs: -20, md: -10 },
+
+                left: { md: 0 },
+                right: { md: 0 },
+                bottom: { md: 0 },
+                mx: { md: 'auto' },
+                paddingLeft: {xs: '8px', lg: '50px' },
+                paddingRight: {xs: '8px', lg: '50px' },
+
+                position: { md: 'absolute' },
+                }}
+                >
+
 
 
 
@@ -220,30 +251,22 @@ export default function JobsListView({ listingData }) {
 
                       <ServiceSearch
 
-                      categories={categories}
-                      keywordCategoryMap={keywordCategoryMap}
+                        categories={categories}
+                        keywordCategoryMap={keywordCategoryMap}
 
-                      onSearch={handleSearch}
-                      sx={{
-                        color: { md: 'common.white' },
-                        colorr: "black",
+                        onSearch={handleSearch}
+                        sx={{
+                          color: { md: 'common.white' },
 
-                        placeholderColor: {
-                          xs: '#919EAB',
-                          md: '#919EAB',
-                        },
+                          colorr: "white",
 
+                          placeholderColor: {
+                            xs: '#919EAB',
+                            md: '#F4F6F8',
+                          },
 
-                        bgcolor: (theme) => ({
-
-                          md: theme.palette.common.white, // Adjusted as `alpha` was not defined
-                        }),
-                      }}
-                    />
-
-
-
-        <Stack  sx={{ my: 5 }}/>
+                          }}
+                      />
 
 
 
@@ -256,21 +279,79 @@ export default function JobsListView({ listingData }) {
 
 
 
+                </Container>
+
+
+            </Box>
+
+
+
+
+            <Container
+               maxWidth={false}
+               sx={{
+                 position: 'relative',
+                 zIndex: 1,
+                 borderRadius: '20px',
+
+                 mt: { xs: -8, md: -8 },
+
+                 paddingLeft: {xs: '8px', lg: '50px' },
+                 paddingRight: {xs: '8px', lg: '50px' },
+                 backgroundColor: 'white',
+               }}
+            >
+                    <Stack sx={{ py: 4,   }}/>
+
+
+                      <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
+                        Find Your Next Job Opportunity in Morocco
+                        Explore a wide range of job openings across industries and locations. Discover full-time, part-time, and freelance opportunities on RENTS.ma and take the next step in your career.
+
+
+
+                      </Typography>
 
 
 
 
 
 
-      <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
-
-          pagination={initialData?.pagination}
-          onPageChange={setCurrentPage}
-      />
 
 
 
-    </Container>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              <JobList jobs={jobs} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+                  pagination={initialData?.pagination}
+                  onPageChange={setCurrentPage}
+              />
+
+
+
+            </Container>
+
+
+
+
+        </>
+
   );
 }
 

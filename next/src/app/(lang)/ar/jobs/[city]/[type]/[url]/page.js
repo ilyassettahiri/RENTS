@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -243,7 +245,7 @@ export default async function JobPage({ params }) {
 
 
     return (
-      <>
+      <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
         {/* Page-Specific Structured Data */}
         <Script
           type="application/ld+json"
@@ -301,7 +303,7 @@ export default async function JobPage({ params }) {
 
 
         <JobPageView params={params} jobData={jobData} />
-      </>
+      </MainLayout>
     );
 
   } catch (error) {
