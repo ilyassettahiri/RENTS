@@ -32,7 +32,7 @@ export default function Map({ offices, sx, ...other }) {
         sx={{
           height: 500,
           position: 'relative',
-          backgroundColor: 'grey.300', // or use a static image if available
+          backgroundColor: '#E8E8E8', // or use a static image if available
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

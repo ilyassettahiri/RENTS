@@ -4,12 +4,16 @@
 import PropTypes from 'prop-types';
 import { useContext } from 'react';
 import { useTranslate } from 'src/locales/use-locales';
+import Logo from 'src/components/logo/logo';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
+import { alpha, styled } from '@mui/material/styles';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
+import Button, { buttonClasses } from '@mui/material/Button';
+import Iconify from 'src/components/iconify';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Box from '@mui/material/Box';
@@ -22,7 +26,16 @@ import Typography from '@mui/material/Typography';
 import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 
-
+const StyledAppStoreButton = styled(Button)(({ theme }) => ({
+  flexShrink: 0,
+  padding: '5px 12px',
+  color: theme.palette.common.white,
+  border: `solid 1px ${alpha(theme.palette.common.black, 0.24)}`,
+  background: `linear-gradient(180deg, ${theme.palette.grey[900]} 0%, ${theme.palette.common.black} 100%)`,
+  [`& .${buttonClasses.startIcon}`]: {
+    marginLeft: 0,
+  },
+}));
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +52,7 @@ const pageLinks = [
       { value: 'riads', title: 'Riads',  },
       { value: 'lands', title: 'Lands',  },
       { value: 'villas', title: 'Villas',  },
-      { value: 'tents', title: 'Tents',  },
+
 
     ],
   },
@@ -71,7 +84,7 @@ const pageLinks = [
       { value: 'jewelry', title: 'Jewelry',  },
       { value: 'furniture', title: 'Furniture',  },
       { value: 'home-appliances', title: 'Home Appliances',  },
-
+      { value: 'tents', title: 'Tents',  },
     ],
   },
 
@@ -106,7 +119,7 @@ const pageLinks = [
       { value: 'scooters', title: 'Scooters',  },
 
       { value: 'transportation', title: 'Transportation',  },
-      { value: 'bicycles', title: 'Bicycles',  },
+
     ],
   },
 
@@ -123,7 +136,7 @@ const pageLinks = [
       { value: 'laptops', title: 'Laptops',  },
       { value: 'lighting', title: 'Lighting',  },
       { value: 'printers', title: 'Printers',  },
-      { value: 'sound-systems', title: 'Sound Systems',  },
+
 
     ],
   },
@@ -150,12 +163,21 @@ const pageLinks = [
 
 ];
 
+
+
 export default function Footer() {
 
+  const {t } = useTranslate();
 
+  const links = [
+    { href: '/contact-us', label: t('contactUs') },
+    { href: '/faqs',      label: t('helpCenter') },
+    { href: '/blog',      label: t('blog') },
+    { href: '/privacy-policy',    label: t('privacyPolicy') },
+    { href: '/terms-of-service',  label: t('termsOfService') },
+    { href: '/about',     label: t('about') },
+  ];
 
-
-    const {t } = useTranslate();
 
 
 
@@ -168,136 +190,211 @@ export default function Footer() {
   const mainFooter = (
 
 
-      <Container maxWidth={false}
-        sx={{
-          overflow: 'hidden',
-          py: 2 ,
-          paddingLeft: {xs: '8px', lg: '50px' },
-          paddingRight: {xs: '8px', lg: '50px' },
-          bgcolor: 'black',
-          color: 'white',
-          borderTopLeftRadius: '20px',
-          borderTopRightRadius: '20px',
+        <>
 
-        }}
-      >
-        <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
-          <Grid xs={12} md={3}>
-            <Stack spacing={{ xs: 5, md: 5 }} alignItems={{ xs: 'center', md: 'flex-start' }}>
+          <Container maxWidth={false}
+            sx={{
+              overflow: 'hidden',
+              py: 5 ,
+              paddingLeft: {xs: '12px', lg: '50px' },
+              paddingRight: {xs: '12px', lg: '50px' },
+              bgcolor: '#E8E8E8	',
+              color: 'black',
+              borderTopLeftRadius: '20px',
+              borderTopRightRadius: '20px',
 
-
+            }}
+          >
+            <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
 
 
 
 
-
-
-              <Stack spacing={2} alignItems={{ xs: 'center', md: 'flex-start' }}>
-
-                <Typography variant="bodyh6">{t('importantLinks')}</Typography>
-
-
-                <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-
-                href="/contact-us"
+              <Grid xs={12} md={12} sx={{ display: { xs: 'none', md: 'block' } }}>
+                <Box
+                  sx={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(7, 1fr)', // Adjust number of columns
+                    gap: 1, // Spacing between items
+                  }}
                 >
-                  {t('contactUs')}
-                </Link>
-
-
-                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-
-                  href="/faqs"
-                  >
-                    {t('helpCenter')}
-                  </Link>
-
-
-                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-
-                  href="/blog"
-                  >
-                    {t('blog')}
-                  </Link>
-
-
-                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-                  href="/privacy-policy"
-                  >
-                  {t('privacyPolicy')}
-                  </Link>
-
-                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-                  href="/terms-of-service"
-                  >
-                  {t('termsOfService')}
-                  </Link>
-
-                  <Link variant="subtitle2" sx={{ color: '#C4CDD5' }}
-
-                  href="/about"
-                  >
-                  {t('about')}
-                  </Link>
+                  {pageLinks.map((list) => (
+                    <ListDesktop key={list.subheader} list={list} />
+                  ))}
+                </Box>
+              </Grid>
 
 
 
 
-              </Stack>
+            </Grid>
 
 
 
+
+
+            <Divider
+              sx={{
+                my: 6,
+                borderColor: 'E8E8E8',
+                width: '98%',                // 50% width on md+ (and below as well, but it’s hidden)
+                mx: 'auto',                  // center it
+                display: { xs: 'none', md: 'block' }  // hide on xs, show on md+
+              }}
+            />
+
+
+                <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                  <Stack direction="row" spacing={8} alignItems="flex-start">
+
+
+                    <Box sx={{ width: '30%' }}>
+                      <Logo sx={{ width: 120, mb: 2 }} />
+
+                      <Typography variant="h6" gutterBottom>
+                        Social
+                      </Typography>
+                      <SocialMediaIcons />
+
+                      <Typography variant="h6" gutterBottom sx={{ mt: 4 }}>
+                        Apps
+                      </Typography>
+                      <AppStoreButton />
+                    </Box>
+
+
+                    <Box sx={{ width: '30%' }}>
+                      <Typography variant="h6" gutterBottom>
+                        Important Links
+                      </Typography>
+                      <Stack spacing={1}>
+                        {links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            variant="body2"
+
+                            sx={{
+                              color: 'text.secondary',
+                              cursor: 'pointer',
+                              '&:hover': {
+                                color: '#000',
+                              },
+                            }}
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </Stack>
+                    </Box>
+
+                    <Box sx={{ width: '30%' }}>
+                      <Typography variant="h6" gutterBottom>
+                        Company Information
+                      </Typography>
+                      <Stack spacing={0.5}>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                          Company: RENTS S.A.R.L
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                          Address: Plateau Bureau N°53, 4ème Étage, Galeries Mamounia,
+                          Avenue Hassan Bounaamani Fh 500-cite Dakhla Agadir, Maroc
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                          Phone: +212 631-724613
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                          Email: contact@rents.ma
+                        </Typography>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                </Box>
+
+                  {/* MOBILE: accordion dropdown for each section */}
+
+                  <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+                    <Stack spacing={4}>
+                      {/* First section: Logo / Social / Apps */}
+                      <Box>
+                        <Logo sx={{ width: 120, mb: 2 }} />
+                        <Typography variant="h6" sx={{ color: 'black' }}>
+                          Social
+                        </Typography>
+                        <SocialMediaIcons />
+                        <Typography variant="h6" sx={{ color: 'black', mt: 3 }}>
+                          Apps
+                        </Typography>
+                        <AppStoreButton />
+                      </Box>
+
+                      {/* Second section: Important Links */}
+                      <Box>
+                        <Typography variant="h6" sx={{ color: 'black', mb: 1 }}>
+                          Important Links
+                        </Typography>
+                        <Stack spacing={1}>
+                          {links.map((link) => (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              variant="body2"
+                              sx={{ color: 'black' }}
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
+                        </Stack>
+                      </Box>
+
+                      {/* Third section: Company Information */}
+                      <Box>
+                        <Typography variant="h6" sx={{  mb: 1 }}>
+                          Company Information
+                        </Typography>
+                        <Stack spacing={0.5}>
+                          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                            Company: RENTS S.A.R.L
+                          </Typography>
+                          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                            Address: Plateau Bureau N°53, 4ème Étage, Galeries Mamounia,
+                            Avenue Hassan Bounaamani Fh 500-cite Dakhla Agadir, Maroc
+                          </Typography>
+                          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                            Phone: +212 631-724613
+                          </Typography>
+                          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                            Email: contact@rents.ma
+                          </Typography>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                  </Box>
+
+
+
+
+
+
+
+
+          </Container>
+
+
+
+            <Stack
+
+            alignItems="center"
+            sx={{  py: 3, textAlign: 'center',bgcolor: '#E8E8E8',  }}
+            >
+            <Typography variant="caption" >
+              © 2025 RENTS, Rental Marketplace in Morocco. {t('allRightsReserved')}
+            </Typography>
 
 
             </Stack>
-          </Grid>
 
-
-
-          <Grid xs={12} md={9} sx={{ display: { xs: 'none', md: 'block' } }}>
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(7, 1fr)', // Adjust number of columns
-                gap: 1, // Spacing between items
-              }}
-            >
-              {pageLinks.map((list) => (
-                <ListDesktop key={list.subheader} list={list} />
-              ))}
-            </Box>
-          </Grid>
-
-
-
-
-        </Grid>
-
-
-
-
-
-
-
-
-              <Stack spacing={2} alignItems="center" sx={{ py: 1, textAlign: 'center' }} >
-                  <SocialMediaIcons/>
-              </Stack>
-
-          <Divider />
-        <Stack
-
-          alignItems="center"
-          sx={{ py: 2, textAlign: 'center' }}
-        >
-          <Typography variant="caption" sx={{ color: '#C4CDD5' }}>
-            © 2025 RENTS, Leading Rental Marketplace in Morocco. {t('allRightsReserved')}
-          </Typography>
-
-
-        </Stack>
-      </Container>
-
+        </>
 
   );
 
@@ -315,25 +412,25 @@ export function ListDesktop({ list }) {
   };
 
   return (
-    <Stack spacing={1.5} alignItems="flex-start">
-      <Typography variant="bodyh6"> {t(list.subheader)}</Typography>
+    <Stack spacing={1} alignItems="flex-start">
+
       {list.items?.map((link) => (
-        <Typography
+        <Link
           key={link.title}
-          variant="caption"
+          variant="body2"
           onClick={() => handleClick(link.value)}
           sx={{
-            color: '#C4CDD5',
+            color: 'text.secondary',
             cursor: 'pointer',
             '&:hover': {
-              color: '#FFFFFF',
+              color: '#000',
             },
           }}
         >
 
 
           {t(link.title)}
-        </Typography>
+        </Link>
       ))}
     </Stack>
   );
@@ -356,3 +453,32 @@ ListDesktop.propTypes = {
 
 
 
+function AppStoreButton({ ...other }) {
+  return (
+    <Stack direction="row" flexWrap="wrap" spacing={2} {...other}>
+      <StyledAppStoreButton startIcon={<Iconify icon="ri:apple-fill" width={28} />}>
+        <Stack alignItems="flex-start">
+          <Typography variant="caption" sx={{ opacity: 0.72 }}>
+            Download on the
+          </Typography>
+
+          <Typography variant="h6" sx={{ mt: -0.5 }}>
+            Apple Store
+          </Typography>
+        </Stack>
+      </StyledAppStoreButton>
+
+      <StyledAppStoreButton startIcon={<Iconify icon="logos:google-play-icon" width={28} />}>
+        <Stack alignItems="flex-start">
+          <Typography variant="caption" sx={{ opacity: 0.72 }}>
+            Download from
+          </Typography>
+
+          <Typography variant="h6" sx={{ mt: -0.5 }}>
+            Google Play
+          </Typography>
+        </Stack>
+      </StyledAppStoreButton>
+    </Stack>
+  );
+}

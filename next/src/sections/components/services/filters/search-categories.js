@@ -79,7 +79,10 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
               </InputAdornment>
             ),
             sx: { pb: 1, color: 'white',
-              backgroundColor: 'rgba(255, 255, 255, 0.3)'
+              backgroundColor: {
+                xs: 'rgba(232,232,232, 1)',    // mobile
+                md: 'rgba(255, 255, 255, 0.4)' // desktop
+              },
 
              },
           }}

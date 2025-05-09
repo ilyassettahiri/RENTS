@@ -121,7 +121,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
       </Grid>
 
 
-      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={35} height={35} color="white"  />} sx={{py:3.2, mt: 8, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
+      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={35} height={35} color="white"  />} sx={{py:3.5, mt: 8, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
           Search
       </Button>
 
@@ -148,9 +148,9 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
         open={mobileOpen.value}
         onClose={mobileOpen.onFalse}
         PaperProps={{
-          sx: { pt: 5, px: 3, width: '90%',
+          sx: { pt: 5, px: 3, width: '80%',
 
-            opacity: 0.7,
+
 
           },
         }}
@@ -158,7 +158,7 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
 
         sx={{
           '& .MuiDrawer-paper': {
-            bgcolor: '#000',           // or 'common.black'
+            bgcolor: '#fff',           // or 'common.black'
 
           },
         }}

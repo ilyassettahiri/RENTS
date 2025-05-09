@@ -252,9 +252,9 @@ function CarouselItem({ categoryy }) {
       sx={{
         ...bgGradient({
           startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-          endColor: `${theme.palette.common.black} 100%`,
+          endColor: `${alpha(theme.palette.common.black, 0.9)} 100%`,
         }),
-        backgroundColor: alpha(theme.palette.common.black, 0.24),
+        backgroundColor: alpha(theme.palette.common.black, 0.1),
         top: 0,
         left: 0,
         zIndex: 8,

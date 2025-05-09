@@ -103,7 +103,10 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
             ),
             endAdornment: null,
             sx: { pb: 1, color: 'white',
-              backgroundColor: 'rgba(255, 255, 255, 0.3)'
+              backgroundColor: {
+                xs: 'rgba(232,232,232, 1)',    // mobile
+                md: 'rgba(255, 255, 255, 0.4)'
+              },
 
              },
           }}
