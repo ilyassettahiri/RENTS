@@ -40,7 +40,7 @@ export default function Map({ offices, sx, ...other }) {
         }}
         {...other}
       >
-        <Button variant="contained" onClick={() => setShowMap(true)}>
+        <Button variant="contained" color="primary" onClick={() => setShowMap(true)}>
           View Map
         </Button>
       </Box>

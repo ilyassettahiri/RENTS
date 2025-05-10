@@ -100,8 +100,9 @@ export default function ContactForm() {
   return (
     <Box
       sx={{
-        bgcolor: 'background.neutral',
+
         py: { xs: 5, md: 5 },
+
       }}
     >
       <Container>
@@ -116,7 +117,7 @@ export default function ContactForm() {
                 textAlign: { xs: 'center', md: 'center' },
               }}
             >
-              <Typography variant="h3">Drop Us A Line</Typography>
+              <Typography variant="h1">Get in touch with us </Typography>
 
 
             </Stack>
@@ -144,11 +145,12 @@ export default function ContactForm() {
                 <LoadingButton
                   size="large"
                   type="submit"
+                  color="primary"
                   variant="contained"
                   loading={isSubmitting}
-                  sx={{
-                    mx: { xs: 'auto !important', md: 'unset !important' },
-                  }}
+                  alignItems="center"
+                  sx={{ alignSelf: 'center', px: 8 }}
+
                 >
                   Send Request
                 </LoadingButton>

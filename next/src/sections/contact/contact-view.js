@@ -23,9 +23,9 @@ export default function ContactView() {
 
   return (
     <>
-      <ContactInfo />
+
       <ContactForm />
-      <Divider sx={{ mb: { xs: 6, md: 20 } }} />
+      <ContactInfo />
     </>
   );
 }

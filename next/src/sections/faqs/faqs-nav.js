@@ -106,7 +106,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
             <Typography variant="subtitle2">
               {`Call `}
               <Box component="span" sx={{ color: 'primary.main' }}>
-                0623228392
+                +212 631-724613
               </Box>
             </Typography>
           </StyledButton>

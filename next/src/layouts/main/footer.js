@@ -290,15 +290,15 @@ export default function Footer() {
 
                     <Box sx={{ width: '30%' }}>
                       <Typography variant="h6" gutterBottom>
-                        Company Information
+                        Contact Information
                       </Typography>
                       <Stack spacing={0.5}>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           Company: RENTS S.A.R.L
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                          Address: Plateau Bureau N°53, 4ème Étage, Galeries Mamounia,
-                          Avenue Hassan Bounaamani Fh 500-cite Dakhla Agadir, Maroc
+                            Address: Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue,
+                            Fh 500 – Dakhla District, Agadir 80000, Morocco
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           Phone: +212 631-724613
@@ -350,15 +350,16 @@ export default function Footer() {
                       {/* Third section: Company Information */}
                       <Box>
                         <Typography variant="h6" sx={{  mb: 1 }}>
-                          Company Information
+                          Contact Information
                         </Typography>
                         <Stack spacing={0.5}>
                           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                             Company: RENTS S.A.R.L
                           </Typography>
                           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Address: Plateau Bureau N°53, 4ème Étage, Galeries Mamounia,
-                            Avenue Hassan Bounaamani Fh 500-cite Dakhla Agadir, Maroc
+                            Address: Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue,
+                            Fh 500 – Dakhla District, Agadir 80000, Morocco
+
                           </Typography>
                           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                             Phone: +212 631-724613

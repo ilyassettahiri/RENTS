@@ -31,9 +31,9 @@ export default function ContactInfo() {
     <Container  maxWidth={false}
       sx={{
         pt: { xs: 5, md: 5 },
-        pb: { xs: 10, md: 15 },
-                paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
+        pb: { xs: 15, md: 15 },
+                paddingLeft: {xs: '12px', lg: '100px' },
+        paddingRight: {xs: '12px', lg: '100px' },
       }}
     >
       <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
@@ -42,16 +42,16 @@ export default function ContactInfo() {
             variant="h2"
             sx={{
               mb: 5,
-              textAlign: { xs: 'center', md: 'left' },
+
             }}
           >
-            Get In Touch
+            Contact Information
           </Typography>
 
-          <Stack spacing={3} alignItems={{ xs: 'center', md: 'flex-start' }}>
+          <Stack spacing={3} >
             <Stack spacing={1}>
-              <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-                <Iconify icon="carbon:email" width={24} sx={{ mr: 1 }} /> Email
+              <Stack direction="row" spacing={1} sx={{ typography: 'subtitle2' }}>
+                <Iconify icon="carbon:email" width={24}  /> Email
               </Stack>
 
               <Link color="inherit" variant="body2" href="mailto:contact@rents.ma">
@@ -59,28 +59,38 @@ export default function ContactInfo() {
               </Link>
             </Stack>
 
-            <Stack spacing={1}>
-              <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-                <Iconify icon="carbon:mobile" width={24} sx={{ mr: 1 }} /> Phone
+            <Stack spacing={1} >
+              <Stack direction="row" spacing={1}  sx={{ typography: 'subtitle2' }}>
+                <Iconify icon="carbon:mobile" width={24}  /> Phone
               </Stack>
 
-              <Typography variant="body2">+212 623228392</Typography>
+              <Typography variant="body2">+212 631-724613</Typography>
             </Stack>
 
-            <Stack spacing={1}>
-              <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-                <LocationIcon width={17} height={15} color="#637381"  sx={{ mr: 1 }} /> Address
+            <Stack spacing={1} >
+              <Stack direction="row" spacing={1}  sx={{ typography: 'subtitle2' }}>
+                <LocationIcon width={22} height={22} color="#637381"   />  Address
               </Stack>
 
               <Typography variant="body2">
-                City centre, Casablanca 45000
+
+
+              Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue, Fh 500 – Dakhla District, Agadir 80000, Morocco
+
+
+
+
+
+
+
+
               </Typography>
             </Stack>
 
-            <Divider sx={{ borderStyle: 'dashed', width: 1 }} />
 
-            <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
-              <Typography variant="overline">Follow Us</Typography>
+
+            <Stack spacing={1} >
+              <Typography variant='subtitle1'>Social</Typography>
                   <SocialMediaIcons/>
             </Stack>
           </Stack>
