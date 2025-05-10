@@ -38,18 +38,18 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
         [`& .${filledInputClasses.input}`]: {
         typography: 'body1',
         '&::placeholder': {
-          color: 'white',
+          color: { xs: 'text.secondary', md: 'white' },
           opacity: 1,
         },
         },
 
         [`& .MuiAutocomplete-endAdornment`]: {
-          color: 'white',
+          color: { xs: 'text.secondary', md: 'white' },
           [`& .MuiIconButton-root`]: {
-            color: 'white',
+            color: { xs: 'text.secondary', md: 'white' }
           },
           [`& .MuiSvgIcon-root`]: {
-            color: 'white',
+            color: { xs: 'text.secondary', md: 'white' }
           },
         },
 
@@ -78,7 +78,7 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
                 />
               </InputAdornment>
             ),
-            sx: { pb: 1, color: 'white',
+            sx: { pb: 1, color: { xs: 'text.secondary', md: 'white' },
               backgroundColor: {
                 xs: 'rgba(232,232,232, 1)',    // mobile
                 md: 'rgba(255, 255, 255, 0.4)' // desktop

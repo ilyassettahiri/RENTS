@@ -61,9 +61,9 @@ const StyledButton = styled((props) => (
   </CardActionArea>
 ))(({ theme }) => ({
   ...theme.typography.body0,
-  padding: `${theme.spacing(0.5)} ${theme.spacing(1.5)}`,
+  padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
   borderRadius: theme.shape.borderRadius,
-  border: `solid 1px ${theme.palette.divider}`,
+  backgroundColor: '#f1f1f2',
 }));
 
 
@@ -260,7 +260,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
       <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
 
-      <Stack spacing={{ xs: 3, lg: 0 }} direction={{ xs: 'column', md: 'row' }}>
+      <Stack spacing={{ xs: 7, lg: 0 }} direction={{ xs: 'column', md: 'row' }}>
 
 
 
@@ -281,15 +281,15 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-            <Stack spacing={1} direction="row" alignItems="center">
+            <Stack spacing={1.5} direction="row" alignItems="center">
               <Avatar
                 variant="rounded"
                 alt={title}
                 src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
-                sx={{ width: 60, height: 60 }}
+                sx={{ width: 70, height: 70 }}
               />
 
-              <Stack spacing={0.5}>
+              <Stack spacing={1}>
 
 
 
@@ -336,7 +336,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
                             alignItems="center"
                             sx={{ typography: 'body2', color: 'text.secondary' }}
                             >
-                              <StoreIcon  color="#637381" width={20}/>
+                              <StoreIcon  color="#637381" width={18}/>
                               <Link component={RouterLink}
 
                               href={`${paths.eCommerce.stores}/${sellerUrl}`}
@@ -386,7 +386,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           </Box>
 
 
-        <Stack direction="row" alignItems="center" flexShrink={0}>
+        <Stack direction="row" alignItems="center" flexShrink={1}>
 
           <StyledButton
 
@@ -403,19 +403,19 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           >
             <WhatsappIcon width={26} />
-            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Whatsapp')}</Typography>
+            <Typography variant="body0" > {t('Whatsapp')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleChatClick} aria-label="facen">
             <ChatIcon width={24} height={24}/>
-            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Chat')}</Typography>
+            <Typography variant="body0" > {t('Chat')}</Typography>
 
           </StyledButton>
 
           <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'} aria-label="fk icon">
             <PhoneIcon width={26} />
-            <Typography variant="body0" sx={{ ml:-1.3 }}> {t('Call')}</Typography>
+            <Typography variant="body0" > {t('Call')}</Typography>
 
           </StyledButton>
 

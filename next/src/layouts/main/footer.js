@@ -198,7 +198,7 @@ export default function Footer() {
               py: 5 ,
               paddingLeft: {xs: '12px', lg: '50px' },
               paddingRight: {xs: '12px', lg: '50px' },
-              bgcolor: '#E8E8E8	',
+              bgcolor: '#f1f1f2',
               color: 'black',
               borderTopLeftRadius: '20px',
               borderTopRightRadius: '20px',
@@ -386,7 +386,7 @@ export default function Footer() {
             <Stack
 
             alignItems="center"
-            sx={{  py: 3, textAlign: 'center',bgcolor: '#E8E8E8',  }}
+            sx={{  py: 3, textAlign: 'center',bgcolor: '#f1f1f2',  }}
             >
             <Typography variant="caption" >
               © 2025 RENTS, Rental Marketplace in Morocco. {t('allRightsReserved')}

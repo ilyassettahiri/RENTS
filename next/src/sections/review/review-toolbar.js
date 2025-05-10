@@ -81,9 +81,12 @@ export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChan
 
               <Button
                 size="large"
-                variant="contained"
+                variant="text"
                 onClick={handleSummaryOpen}
                 endIcon={<ChevronDownIcon />}
+                sx={{
+                  display: { md: 'none' }
+                }}
               >
                 {t('Summary')}
               </Button>

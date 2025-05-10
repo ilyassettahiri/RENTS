@@ -61,7 +61,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
 
 
           '&::placeholder': {
-            color: 'white',
+            color: { xs: 'text.secondary', md: 'white' },
               opacity: 1,
           },
 
@@ -102,7 +102,7 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
               </InputAdornment>
             ),
             endAdornment: null,
-            sx: { pb: 1, color: 'white',
+            sx: { pb: 1, color: { xs: 'text.secondary', md: 'white' },
               backgroundColor: {
                 xs: 'rgba(232,232,232, 1)',    // mobile
                 md: 'rgba(255, 255, 255, 0.4)'
