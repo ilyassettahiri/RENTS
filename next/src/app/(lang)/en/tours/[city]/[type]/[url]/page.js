@@ -1,5 +1,8 @@
 import MainLayout from 'src/layouts/main';
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -103,6 +106,12 @@ export default async function TourPage({ params }) {
     });
 
     const serviceData = response.data;
+
+
+    if (!serviceData) {
+      notFound();
+    }
+
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Looking for the best ${type} tour in ${displayCity}? Discover top-rated travel experiences on Rents.ma and book your next journey with trusted listings.`;
 

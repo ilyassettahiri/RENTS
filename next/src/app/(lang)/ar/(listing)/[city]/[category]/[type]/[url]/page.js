@@ -1,6 +1,9 @@
 import MainLayout from 'src/layouts/main';
 
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -246,6 +249,12 @@ export default async function ListingPage({ params }) {
     });
 
     const listingData = response.data;
+
+
+    if (!listingData) {
+      notFound();
+    }
+
     const attributes = listingData?.data?.attributes || {};
 
     // Extract the necessary fields from the API response

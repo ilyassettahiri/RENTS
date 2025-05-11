@@ -11,6 +11,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import axios from 'axios';
+import Typography from '@mui/material/Typography';
 
 import Image from 'src/components/image';
 import LocationIcon from 'src/assets/icons/LocationIcon';
@@ -41,7 +42,9 @@ export default function Map({ offices, sx, ...other }) {
         {...other}
       >
         <Button variant="contained" color="primary" onClick={() => setShowMap(true)}>
-          View Map
+         <LocationIcon width={20} height={20} color="white"   />
+
+         <Typography variant="body1" sx={{ ml: 0.8 }}>View map</Typography>
         </Button>
       </Box>
     );

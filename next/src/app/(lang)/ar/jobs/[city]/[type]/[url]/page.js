@@ -1,5 +1,8 @@
 import MainLayout from 'src/layouts/main';
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -173,6 +176,12 @@ export default async function JobPage({ params }) {
     });
 
     const jobData = response.data;
+
+
+    if (!jobData) {
+      notFound();
+    }
+
     const attributes = jobData?.data?.attributes || {};
     const listingTitle = attributes.title;
 

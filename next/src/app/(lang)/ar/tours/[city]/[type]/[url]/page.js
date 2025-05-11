@@ -1,6 +1,9 @@
 import MainLayout from 'src/layouts/main';
 
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -164,6 +167,11 @@ export default async function TourPage({ params }) {
     });
 
     const serviceData = response.data;
+
+    if (!serviceData) {
+      notFound();
+    }
+
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `اكتشف جولات ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة سفر فريدة مع رحلات مميزة وخدمة ممتازة.`;
 

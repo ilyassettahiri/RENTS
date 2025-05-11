@@ -1,5 +1,8 @@
 import MainLayout from 'src/layouts/main';
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -104,6 +107,11 @@ export default async function ActivitiePage({ params }) {
     });
 
     const serviceData = response.data;
+
+    if (!serviceData) {
+      notFound();
+    }
+
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Looking for the best ${type} activity in ${displayCity}? Discover top-rated experiences on Rents.ma and book your next adventure with trusted listings.`;
 

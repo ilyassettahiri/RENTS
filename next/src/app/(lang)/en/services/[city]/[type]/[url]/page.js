@@ -1,6 +1,9 @@
 import MainLayout from 'src/layouts/main';
 
 
+import { notFound } from 'next/navigation';
+
+
 import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
@@ -127,6 +130,12 @@ export default async function ServicePage({ params }) {
     });
 
     const serviceData = response.data;
+
+
+    if (!serviceData) {
+      notFound();
+    }
+
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Looking to hire the best ${type} services in ${displayCity}?
     Explore professional and trusted service listings like "${listingTitle}" exclusively on Rents.ma,
