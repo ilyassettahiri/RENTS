@@ -1,4 +1,4 @@
-import {  Public_Sans } from 'next/font/google';
+import {  Poppins } from 'next/font/google';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ export function responsiveFontSizes({ sm, md, lg }) {
   };
 }
 
-export const primaryFont = Public_Sans({
+export const primaryFont = Poppins({
   weight: ['500','700','900'],
   subsets: ['latin'],
   display: 'swap',

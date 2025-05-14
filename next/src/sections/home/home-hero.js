@@ -219,7 +219,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
 
 
         <Stack spacing={0.5}   >
-          <TextMaxLine variant="subtitle1" line={1}>
+          <TextMaxLine variant="subtitle2" line={1}>
 
 
 

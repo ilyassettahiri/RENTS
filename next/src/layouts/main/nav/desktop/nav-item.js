@@ -116,7 +116,7 @@ const StyledNavItem = styled(ListItemButton, {
       padding: 0,
       fontSize: 16,
       minHeight: '100%',
-      fontWeight: 700,
+      fontWeight: 500,
       fontFamily: theme.typography.fontSecondaryFamily,
       '&:hover': {
         backgroundColor: 'transparent',

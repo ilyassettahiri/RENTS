@@ -249,14 +249,14 @@ export default function Footer() {
 
 
                     <Box sx={{ width: '30%' }}>
-                      <Logo sx={{ width: 120, mb: 2 }} />
+                      <Logo sx={{ width: 120,  }} />
 
-                      <Typography variant="h6" gutterBottom>
+                      <Typography variant="h6" gutterBottom sx={{ my: 2 }}>
                         Social
                       </Typography>
                       <SocialMediaIcons />
 
-                      <Typography variant="h6" gutterBottom sx={{ mt: 4 }}>
+                      <Typography variant="h6" gutterBottom sx={{ my:2 }}>
                         Apps
                       </Typography>
                       <AppStoreButton />
@@ -317,12 +317,12 @@ export default function Footer() {
                     <Stack spacing={4}>
                       {/* First section: Logo / Social / Apps */}
                       <Box>
-                        <Logo sx={{ width: 120, mb: 2 }} />
-                        <Typography variant="h6" sx={{ color: 'black' }}>
+                        <Logo sx={{ width: 120, }} />
+                        <Typography variant="h6" sx={{ color: 'black',my:2 }}>
                           Social
                         </Typography>
                         <SocialMediaIcons />
-                        <Typography variant="h6" sx={{ color: 'black', mt: 3 }}>
+                        <Typography variant="h6" sx={{ color: 'black', my: 2, }}>
                           Apps
                         </Typography>
                         <AppStoreButton />

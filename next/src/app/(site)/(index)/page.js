@@ -31,7 +31,7 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://rents.ma/',
-    title: 'RENTS.ma - Morocco’s Best Marketplace for Rentals',
+    title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Find trusted rental options for cars, bikes, properties, and equipment in Morocco.',
     images: [
       {
@@ -44,7 +44,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Morocco’s Best Marketplace for Rentals',
+    title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Discover Rents.ma, your one-stop destination for trusted rental services in Morocco.',
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },
