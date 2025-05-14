@@ -28,7 +28,7 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
       <Stack spacing={3}>
         <Stack spacing={3} direction="row" alignItems="center">
           {/* Display the average rating number */}
-          <Typography variant="body1">{ratingNumber.toFixed(1)}</Typography>
+          <Typography >{ratingNumber.toFixed(1)}</Typography>
 
           {/* Replace <Rating> with a row of 5 StarFilledIcon components */}
           <Stack direction="row" spacing={0.5}>

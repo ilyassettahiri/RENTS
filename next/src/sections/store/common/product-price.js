@@ -47,7 +47,7 @@ export default function ProductPrice({ price,per, priceSale = 0, fromCurrency = 
 
 
   return (
-    <Stack direction="row" sx={{ typography: 'subtitle2', ...sx }} {...other}>
+    <Stack direction="row" sx={{ typography: 'caption', ...sx }} {...other}>
       {`${fCurrency(convertedPrice)} / ${t(per || 'Day')}`}
 
       <Box

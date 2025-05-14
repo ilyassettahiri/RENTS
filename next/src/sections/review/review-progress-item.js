@@ -31,7 +31,7 @@ export default function ReviewProgressItem({ rating, totals, index }) {
             <Box
               sx={{
                 width: 12,
-                typography: 'body1',
+                typography: 'body',
                 textAlign: 'center',
                 mr: 0.5,
               }}

@@ -12,7 +12,7 @@ const StyledMarkdown = styled('div', {
   h4: { marginBottom: 30,marginTop: 4, ...theme.typography.h4 },
   h5: { marginBottom: 30,marginTop: 4, ...theme.typography.h5 },
   h6: { marginBottom: 30,marginTop: 4, ...theme.typography.h6 },
-  p: { marginBottom: 20,marginTop: 4, ...theme.typography.body1 },
+  p: { marginBottom: 30,marginTop: 4, ...theme.typography.body1 },
 
   br: {
     display: 'grid',
@@ -64,7 +64,7 @@ const StyledMarkdown = styled('div', {
       width: '80%',
     },
     '& p, & span': {
-      marginBottom: 3,
+      marginBottom: 4,
       fontSize: 'inherit',
       fontFamily: 'inherit',
     },

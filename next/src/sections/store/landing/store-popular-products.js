@@ -95,7 +95,10 @@ export default function StorePopularProducts({
               textAlign: 'center',
             }}
           >
-            {city}
+
+            <Typography >
+              {city}
+            </Typography>
           </Box>
         ))}
       </Box>
