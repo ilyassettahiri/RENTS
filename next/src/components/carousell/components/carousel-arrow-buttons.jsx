@@ -127,7 +127,7 @@ export function CarouselArrowNumberButtons({
       <Box
         component="span"
         className={carouselClasses.arrowsLabel}
-        sx={{ mx: 0.5, typography: 'subtitle2' }}
+        sx={{ mx: 0.5, typography: 'caption' }}
       >
         {selectedIndex}/{totalSlides}
       </Box>

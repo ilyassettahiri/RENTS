@@ -54,6 +54,7 @@ import {
 
 
 import LoginDialog from 'src/sections/auth/login-dialog';
+import { fontSize, fontWeight } from '@mui/system';
 
 dayjs.extend(relativeTime);
 
@@ -541,6 +542,7 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
             position: 'absolute',
             bottom: 16,
             right: 16,
+
           }}
         />
 
