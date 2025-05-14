@@ -148,7 +148,7 @@ export const navConfig = (lang = 'en') => {
 
 
 
-    { title: 'Service Providers', path: langPaths.career.jobs },
+    { title: 'Service providers', path: langPaths.career.jobs },
     { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Stores', path: langPaths.eLearning.courses },
     {
