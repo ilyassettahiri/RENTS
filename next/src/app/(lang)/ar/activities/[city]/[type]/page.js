@@ -131,7 +131,7 @@ export default async function ActivitiesPageType ({ params }) {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": "home",
         "item": "https://rents.ma/ar"
       },
       {

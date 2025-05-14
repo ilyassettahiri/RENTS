@@ -156,7 +156,7 @@ export default async function JobsPageCity  ({ params })  {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": "home",
         "item": "https://rents.ma/en"
       },
       {

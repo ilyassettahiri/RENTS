@@ -14,8 +14,8 @@ export function autocomplete(theme) {
       styleOverrides: {
         root: {
           [`& .${inputBaseClasses.root}.${filledInputClasses.root}`]: {
-            paddingTop: theme.spacing(1), // Add padding top
-            paddingBottom: theme.spacing(1), // Add padding bottom
+            paddingTop: theme.spacing(0.8), // Add padding top
+            paddingBottom: theme.spacing(0.8), // Add padding bottom
           },
           [`& span.${autocompleteClasses.tag}`]: {
             ...theme.typography.subtitle2,

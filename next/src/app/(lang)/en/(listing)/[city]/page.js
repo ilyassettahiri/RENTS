@@ -149,7 +149,7 @@ export default async function HomeCityPage({ params }) {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": "home",
         "item": "https://rents.ma/en"
       },
       {

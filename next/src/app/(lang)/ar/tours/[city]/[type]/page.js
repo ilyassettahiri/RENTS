@@ -132,7 +132,7 @@ export default async function ToursPageType ({ params }) {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": "home",
         "item": "https://rents.ma/ar"
       },
       {

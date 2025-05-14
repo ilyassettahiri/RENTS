@@ -49,6 +49,15 @@ export const metadata = {
     image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
   },
 
+   alternates: {
+    canonical: '/',
+    languages: {
+      en: '/en',
+      ar: '/ar/',
+      fr: '/fr/',
+    },
+  },
+
 
 };
 

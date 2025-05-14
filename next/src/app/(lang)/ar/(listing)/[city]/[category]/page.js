@@ -355,7 +355,7 @@ export default async function HomeCategoryPage ({ params })  {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": "home",
         "item": "https://rents.ma/ar"
       },
       {

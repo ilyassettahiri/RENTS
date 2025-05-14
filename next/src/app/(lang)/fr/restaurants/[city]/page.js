@@ -113,7 +113,7 @@ export default async function RestaurantsPageCity  ({ params })  {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Accueil",
+        "name": "accueil",
         "item": "https://rents.ma/fr"
       },
       {

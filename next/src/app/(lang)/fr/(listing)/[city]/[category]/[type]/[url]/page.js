@@ -237,7 +237,7 @@ export default async function ListingPage({ params }) {
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Accueil",
+          "name": "accueil",
           "item": "https://rents.ma/fr"
         },
         {
