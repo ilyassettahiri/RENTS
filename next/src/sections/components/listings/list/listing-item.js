@@ -173,8 +173,9 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                   sx={{
                     px: 1,
                     borderRadius: 0.75,
-                    typography: 'subtitle2',
-                    bgcolor: 'text.primary',
+
+                    typography: 'body2',
+                    bgcolor: 'rgba(16, 16, 16, 0.8)',
                     color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
                   }}
 

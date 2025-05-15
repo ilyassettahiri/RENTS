@@ -304,7 +304,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                            <TextMaxLine variant="subtitle0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <TextMaxLine variant="body1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {capitalizeFirstLetter(name)}
                             </TextMaxLine>
                             <Verified />
@@ -316,7 +316,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <TextMaxLine variant="subtitle0" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <TextMaxLine variant="body1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                 {capitalizeFirstLetter(name)}
                               </TextMaxLine>
                               <Verified />

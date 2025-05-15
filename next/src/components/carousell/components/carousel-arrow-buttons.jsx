@@ -105,10 +105,10 @@ export function CarouselArrowNumberButtons({
       display="inline-flex"
       className={carouselClasses.arrows}
       sx={{
-        p: 0.2,
-        gap: 0.25,
+        p: 0,
+        gap: 0,
         zIndex: 999,
-        borderRadius: 1,
+        borderRadius: 0.8,
         color: 'common.white',
         bgcolor: 'rgba(16, 16, 16, 0.7)',
         ...sx,
@@ -120,14 +120,14 @@ export function CarouselArrowNumberButtons({
         options={options}
         disabled={disablePrev}
         onClick={onClickPrev}
-        sx={{ p: 0.75, borderRadius: 'inherit', ...slotProps?.prevBtn?.sx }}
+        sx={{ p: 0.7, borderRadius: 'inherit', ...slotProps?.prevBtn?.sx }}
         svgIcon={slotProps?.prevBtn?.svgIcon}
         svgSize={slotProps?.prevBtn?.svgSize ?? 16}
       />
       <Box
         component="span"
         className={carouselClasses.arrowsLabel}
-        sx={{ mx: 0.5, typography: 'caption' }}
+        sx={{ mx: 0.2, typography: 'caption' }}
       >
         {selectedIndex}/{totalSlides}
       </Box>
@@ -136,7 +136,7 @@ export function CarouselArrowNumberButtons({
         options={options}
         disabled={disableNext}
         onClick={onClickNext}
-        sx={{ p: 0.75, borderRadius: 'inherit', ...slotProps?.nextBtn?.sx }}
+        sx={{ p: 0.7, borderRadius: 'inherit', ...slotProps?.nextBtn?.sx }}
         svgIcon={slotProps?.nextBtn?.svgIcon}
         svgSize={slotProps?.prevBtn?.svgSize ?? 16}
       />
