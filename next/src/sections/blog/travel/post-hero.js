@@ -21,31 +21,20 @@ export default function PostHero({ post }) {
   const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${post.attributes.thumb}`;
 
   return (
-    <Box
-      sx={{
-        py: 20,
-        position: 'relative',
-        ...bgGradient({
-          startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-          endColor: `${theme.palette.common.black} 75%`,
-          imgUrl: imageUrl,
-        }),
-      }}
-    >
+
       <Container>
         <Grid container spacing={3}>
           <Grid xs={12} md={12}>
             <Stack
               spacing={3}
-              alignItems={{
-                xs: 'center',
-                md: 'flex-start',
-              }}
+
               sx={{
-                color: 'common.white',
+                color: 'common.black',
+                my: 10,
+
                 textAlign: {
                   xs: 'center',
-                  md: 'left',
+                  md: 'center',
                 },
               }}
             >
@@ -64,7 +53,7 @@ export default function PostHero({ post }) {
           </Grid>
         </Grid>
       </Container>
-    </Box>
+
   );
 }
 

@@ -298,7 +298,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
           {/* Seller */}
 
-          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ py: 1, px: 1 }}>
+          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 2, px: 1 }}>
 
 
 

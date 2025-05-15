@@ -348,7 +348,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }}>
+            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 1,  }}>
 
 
 

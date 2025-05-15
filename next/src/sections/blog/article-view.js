@@ -57,20 +57,16 @@ export default function ArticleView({ params, articleData }) {
           <Container maxWidth={false} sx={{
 
 
-            py: 2,
+            pb: 10,
 
-            paddingLeft: {xs: '8px', lg: '80px' },
-            paddingRight: {xs: '8px', lg: '80px' },
+            paddingLeft: {xs: '10px', lg: '200px' },
+            paddingRight: {xs: '10px', lg: '200px' },
             position: 'relative',
-            zIndex: 1,
-            borderRadius: '20px',
-            backgroundColor: 'white',
 
-            mt: { xs: -3, md: -3 },
 
           }}>
-            <Grid container spacing={{ md: 12 }}>
-              <Grid xs={12} md={8}>
+            <Grid container >
+              <Grid xs={12} md={12}>
                 <Markdown content={article.attributes.content}  />
                 <PostTags tags={article.attributes.tag} />
                 <PostSocialsShare />
@@ -78,7 +74,13 @@ export default function ArticleView({ params, articleData }) {
                 <PostAuthor author={article.attributes.author}/>
               </Grid>
 
-              <Grid xs={12} md={4}>
+
+            </Grid>
+
+
+
+
+              <Grid xs={12} md={12}>
                 <PostSidebar
                   popularTags={article.attributes.tag}
                   author={{
@@ -92,11 +94,6 @@ export default function ArticleView({ params, articleData }) {
                   recentPosts={{ list: recentArticles }}
                 />
               </Grid>
-            </Grid>
-
-
-
-
 
 
 

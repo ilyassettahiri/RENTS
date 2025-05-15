@@ -63,7 +63,8 @@ const StyledButton = styled((props) => (
   ...theme.typography.body0,
   padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: '#f1f1f2',
+
+  border: '1px solid #ddd',
 }));
 
 
