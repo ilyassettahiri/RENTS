@@ -28,7 +28,7 @@ import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 const StyledAppStoreButton = styled(Button)(({ theme }) => ({
   flexShrink: 0,
-  padding: '3px 12px',
+  padding: '2px 12px',
   color: theme.palette.common.white,
   border: `solid 1px ${alpha(theme.palette.common.black, 0.24)}`,
   background: `linear-gradient(180deg, ${theme.palette.grey[900]} 0%, ${theme.palette.common.black} 100%)`,
@@ -463,7 +463,7 @@ function AppStoreButton({ ...other }) {
             Download on the
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="subtitle1" sx={{ mt: -0.5 }}>
             Apple Store
           </Typography>
         </Stack>
@@ -475,7 +475,7 @@ function AppStoreButton({ ...other }) {
             Download from
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="subtitle1" sx={{ mt: -0.5 }}>
             Google Play
           </Typography>
         </Stack>
