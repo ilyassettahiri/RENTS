@@ -58,9 +58,9 @@ export default function ArticleView({ params, articleData }) {
 
 
             pb: 10,
+            width: { xs: '98%', lg: '70%' },
 
-            paddingLeft: {xs: '10px', lg: '200px' },
-            paddingRight: {xs: '10px', lg: '200px' },
+
             position: 'relative',
 
 

@@ -28,7 +28,7 @@ import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 const StyledAppStoreButton = styled(Button)(({ theme }) => ({
   flexShrink: 0,
-  padding: '5px 12px',
+  padding: '3px 12px',
   color: theme.palette.common.white,
   border: `solid 1px ${alpha(theme.palette.common.black, 0.24)}`,
   background: `linear-gradient(180deg, ${theme.palette.grey[900]} 0%, ${theme.palette.common.black} 100%)`,

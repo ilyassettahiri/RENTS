@@ -3,6 +3,7 @@
 
 
 import PropTypes from 'prop-types';
+import Typography from '@mui/material/Typography';
 
 
 
@@ -25,10 +26,13 @@ export default function TermconditionView({ termData }) {
         maxWidth={false}
         sx={{
           mt: { xs: 4, md: 10 },
-          paddingLeft: {xs: '8px', lg: '50px' },
-          paddingRight: {xs: '8px', lg: '50px' },
+           width: { xs: '98%', lg: '70%' },
         }}
       >
+
+           <Typography variant="h1" component="h1"  sx={{my: 10,textAlign: 'center' }}>
+                        Terms of Service
+            </Typography>
 
           <Markdown content={privacyContent}  />
 

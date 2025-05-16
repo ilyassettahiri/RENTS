@@ -348,7 +348,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 1,  }}>
+            <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 0.5,  }}>
 
 
 
@@ -374,7 +374,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
                       variant="rounded"
                       alt={title}
                       src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
-                      sx={{ width: 40, height: 40 }}
+                      sx={{ width: 45, height: 45 }}
                     />
 
                     <Stack spacing={0}>

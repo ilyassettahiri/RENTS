@@ -6,6 +6,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+import Avatar from '@mui/material/Avatar';
 
 import { fDate } from 'src/utils/format-time';
 
@@ -39,6 +40,21 @@ export default function PostHero({ post }) {
               }}
             >
 
+
+              <Stack spacing={1} direction="row" sx={{ typography: 'body2', justifyContent: 'center', alignItems: 'center' }}>
+
+                                      <Avatar
+                                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/authorimg/${post.attributes.author.picture}`}
+                                        sx={{
+
+                                          width: 32,
+                                          height: 32,
+
+                                        }}
+                                      />
+                                      {post.attributes.author.name}
+
+              </Stack>
 
               <Typography variant="articleH1" component="h1">
                 {post.attributes.title}

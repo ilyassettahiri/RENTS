@@ -7,6 +7,7 @@ import Markdown from 'src/components/markdown';
 
 import Container from '@mui/material/Container';
 
+import Typography from '@mui/material/Typography';
 
 import ContactInfo from 'src/sections/contact/contact-info';
 
@@ -25,10 +26,12 @@ export default function PrivacyView({ termData }) {
         maxWidth={false}
         sx={{
           mt: { xs: 4, md: 10 },
-          paddingLeft: {xs: '8px', lg: '50px' },
-          paddingRight: {xs: '8px', lg: '50px' },
+           width: { xs: '98%', lg: '70%' },
         }}
       >
+              <Typography variant="h1" component="h1" sx={{my: 10,textAlign: 'center' }}>
+                Privacy Policy
+              </Typography>
 
           <Markdown content={privacyContent}  />
 

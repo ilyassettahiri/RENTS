@@ -298,7 +298,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
           {/* Seller */}
 
-          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 2, px: 1 }}>
+          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 1.5, px: 1 }}>
 
 
 
@@ -327,7 +327,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                     src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
 
-                    sx={{ width: 40, height: 40 }}
+                    sx={{ width: 45, height: 45 }}
                   />
 
                   <Stack spacing={0}>
