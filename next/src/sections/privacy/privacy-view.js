@@ -29,7 +29,7 @@ export default function PrivacyView({ termData }) {
            width: { xs: '98%', lg: '70%' },
         }}
       >
-              <Typography variant="h1" component="h1" sx={{my: 10,textAlign: 'center' }}>
+              <Typography variant="articleH1" component="h1" sx={{my: 10,textAlign: 'center' }}>
                 Privacy Policy
               </Typography>
 

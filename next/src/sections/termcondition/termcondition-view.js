@@ -30,7 +30,7 @@ export default function TermconditionView({ termData }) {
         }}
       >
 
-           <Typography variant="h1" component="h1"  sx={{my: 10,textAlign: 'center' }}>
+           <Typography variant="articleH1" component="h1"  sx={{my: 10,textAlign: 'center' }}>
                         Terms of Service
             </Typography>
 

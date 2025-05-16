@@ -8,7 +8,7 @@ const SocialMediaIcons = () => {
   const staticImageBaseUrl = process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL;
 
   return (
-    <Stack direction="row" alignItems="center" spacing={2} sx={{py: 2 }}>
+    <Stack direction="row" alignItems="center" spacing={2} >
       <a
         href="https://www.facebook.com/profile.php?id=61556972157814"
         target="_blank"

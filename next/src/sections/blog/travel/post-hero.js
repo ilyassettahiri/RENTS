@@ -80,6 +80,10 @@ PostHero.propTypes = {
       thumb: PropTypes.string,
       actor: PropTypes.string,
       created_at: PropTypes.string,
+       author: PropTypes.shape({
+        name: PropTypes.string,
+        picture: PropTypes.string,
+      }),
     }),
   }),
 };

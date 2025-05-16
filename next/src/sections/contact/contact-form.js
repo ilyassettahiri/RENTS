@@ -117,7 +117,7 @@ export default function ContactForm() {
                 textAlign: { xs: 'center', md: 'center' },
               }}
             >
-              <Typography variant="h1">Get in touch with us </Typography>
+              <Typography variant="articleH1">Get in touch with us </Typography>
 
 
             </Stack>
