@@ -26,12 +26,12 @@ export default function SupportHero() {
         alignItems: 'center',
       }}
     >
-      <Typography variant="h2" sx={{ textAlign: 'center', color: 'common.white', mb: 5 }}>
-        Welcome to <br />
-        <Box component="span" sx={{ color: 'primary.main' }}>
-          {`RENTS `}
-        </Box>
-        Support
+      <Typography variant="homeH1" sx={{ textAlign: 'center', color: 'common.white', my: 5 }}>
+
+
+            Frequently Asked Questions
+
+
       </Typography>
 
       <TextField
@@ -41,13 +41,34 @@ export default function SupportHero() {
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              <Iconify icon="carbon:search" width={24} sx={{ color: 'text.disabled' }} />
+              <Iconify icon="carbon:search" width={24} sx={{ color: 'common.white' }} />
             </InputAdornment>
           ),
-          sx: { color: 'common.white' },
+          sx: {
+            color: 'common.white',
+            backgroundColor: alpha(theme.palette.common.white, 0.50), // semi-transparent white bg
+            borderRadius: 2,
+            px: 1.5,
+            py: 0.5,
+            '& input::placeholder': {
+              color: alpha(theme.palette.common.white, 0.7),
+            },
+            '& .MuiOutlinedInput-notchedOutline': {
+              borderColor: alpha(theme.palette.common.white, 0.4),
+            },
+            '&:hover .MuiOutlinedInput-notchedOutline': {
+              borderColor: theme.palette.primary.main,
+            },
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+              borderColor: theme.palette.primary.main,
+              boxShadow: `0 0 8px ${alpha(theme.palette.primary.main, 0.4)}`,
+            },
+          },
         }}
-        sx={{ maxWidth: 366 }}
+        variant="outlined"
+        sx={{ maxWidth: 600 }}
       />
+
     </Stack>
   );
 }

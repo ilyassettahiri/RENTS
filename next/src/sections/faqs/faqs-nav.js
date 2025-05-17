@@ -59,7 +59,8 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
               <Image
                 disabledEffect
                 alt={item.icon}
-                src={item.icon}
+
+                src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/icons/faq/${item.icon}`}
                 sx={{ width: 28, height: 28, mr: `20px !important` }}
               />
             }

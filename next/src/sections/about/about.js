@@ -77,12 +77,10 @@ export default function About({ about }) {
         paddingRight: {xs: '8px', lg: '50px' },
       }}
     >
-      <Typography
-        paragraph
-        variant="overline"
-        sx={{ color: 'primary.main', textAlign: { xs: 'center', md: 'left' } }}
-      >
-        About us
+
+
+      <Typography variant="articleH1" component="h1"  sx={{my: 5,textAlign: 'center' }}>
+                             About us
       </Typography>
 
       <Grid

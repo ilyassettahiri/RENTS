@@ -161,7 +161,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 width: 1,
                 zIndex: 9,
                 position: 'absolute',
-                boxShadow: (theme) => theme.customShadows.z4
+
               }}
             >
 
