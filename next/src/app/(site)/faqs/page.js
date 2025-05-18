@@ -8,9 +8,11 @@ import FaqsView from 'src/sections/faqs/faqs-view';
 
 export async function generateMetadata() {
   return {
-    title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
-    description: 'Find answers to common questions about Rents.ma. Get help with rentals, listings, and more in Morocco.',
-    keywords: 'FAQs, Rents.ma help, Rental FAQs, Frequently Asked Questions, Morocco rental platform',
+    title: 'FAQs - RENTS.ma | Your Trusted Rental Marketplace in Morocco',
+    description:
+      'Find answers to frequently asked questions about car rentals, property rentals, scooter rentals, airport transfers, and more with RENTS.ma, Morocco’s trusted rental platform.',
+    keywords:
+      'car rentals Morocco, property rental Morocco, scooter rental Marrakech, airport transfers Morocco, RENTS.ma FAQs, rental help Morocco, Morocco rental platform, rental support Morocco, rental questions Morocco, trusted rental marketplace',
     openGraph: {
       type: 'website',
       locale: 'en_US',
@@ -57,9 +59,30 @@ export default async function FaqsPage() {
     const faqData = response.data;
 
 
+    // Flatten all Q&A into schema format
+    const faqs = faqData?.faqs || [];
+
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.attributes.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.attributes.answer,
+        }
+      }))
+    };
+
     return (
       <>
 
+        <Script
+          id="faq-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
 
         <FaqsView faqData={faqData} />
       </>

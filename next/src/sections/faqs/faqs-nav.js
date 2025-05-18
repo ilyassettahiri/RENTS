@@ -58,10 +58,10 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
             icon={
               <Image
                 disabledEffect
-                alt={item.icon}
+                alt={item.title}
 
                 src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/icons/faq/${item.icon}`}
-                sx={{ width: 28, height: 28, mr: `20px !important` }}
+                sx={{ width: 40, height: 40, mr: `20px !important` }}
               />
             }
             sx={{
@@ -105,10 +105,8 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
           <StyledButton>
             <PhoneIcon width={24} />
             <Typography variant="subtitle2">
-              {`Call `}
-              <Box component="span" sx={{ color: 'primary.main' }}>
-                +212 631-724613
-              </Box>
+              Call
+
             </Typography>
           </StyledButton>
         </Stack>

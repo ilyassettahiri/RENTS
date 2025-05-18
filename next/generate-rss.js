@@ -4,7 +4,7 @@ const axios = require('axios');
 
 // Define your API endpoint and base URL for images.
 const API_URL = "https://rentapi.rents.ma/api/v2";
-const IMAGE_BASE_URL = "https://rents.fra1.cdn.digitaloceanspaces.com/storage/listingsmall/";
+const IMAGE_BASE_URL = "https://cdn.rents.ma/storage/listingsmall/";
 
 /**
  * Generates a simple description from listing attributes.

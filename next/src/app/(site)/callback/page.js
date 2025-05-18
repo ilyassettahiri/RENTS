@@ -55,7 +55,7 @@ export default async function CallbackPage() {
 
 
 
-    const IMAGE_BASE_URL = "https://rents.fra1.cdn.digitaloceanspaces.com/storage/listingsmall/";
+    const IMAGE_BASE_URL = "https://cdn.rents.ma/storage/listingsmall/";
 
     const listingsData = twitterResponse.data;
 
