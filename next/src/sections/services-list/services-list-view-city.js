@@ -300,7 +300,7 @@ export default function ServicesListViewCity({listingData, params }) {
 
 
 
-                <ServicesHero categoryy="services" htitle="Service Providers "
+                <ServicesHero categoryy="services" htitle={`Services in ${city}`}
 
                 resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
