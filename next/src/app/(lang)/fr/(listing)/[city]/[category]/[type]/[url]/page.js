@@ -383,7 +383,7 @@ export default async function ListingPage({ params }) {
 
         {/* Server-rendered hero & Q&A */}
         <article style={visuallyHidden}>
-          <h1>{listingTitle}</h1>
+          <h1 style={{ fontSize: '1rem' }}>{listingTitle}</h1>
           <h2>{seoTitleH2}</h2>
           <h3>{seoH3}</h3>
           <p className="description">{stripHtmlTags(description)}</p>

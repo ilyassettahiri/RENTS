@@ -251,12 +251,12 @@ export default function Footer() {
                     <Box sx={{ width: '30%' }}>
                       <Logo sx={{ width: 120,  }} />
 
-                      <Typography variant="h6" gutterBottom sx={{ my: 2 }}>
+                      <Typography  gutterBottom sx={{ my: 2, typography: 'h6' }}>
                         Social
                       </Typography>
                       <SocialMediaIcons />
 
-                      <Typography variant="h6" gutterBottom sx={{ my:2 }}>
+                      <Typography  gutterBottom sx={{ my:2, typography: 'h6' }}>
                         Apps
                       </Typography>
                       <AppStoreButton />
@@ -264,7 +264,7 @@ export default function Footer() {
 
 
                     <Box sx={{ width: '30%' }}>
-                      <Typography variant="h6" gutterBottom>
+                      <Typography gutterBottom sx={{ typography: 'h6' }}>
                         Important Links
                       </Typography>
                       <Stack spacing={1}>
@@ -289,7 +289,7 @@ export default function Footer() {
                     </Box>
 
                     <Box sx={{ width: '30%' }}>
-                      <Typography variant="h6" gutterBottom>
+                      <Typography  gutterBottom sx={{ typography: 'h6' }}>
                         Contact Information
                       </Typography>
                       <Stack spacing={0.5}>
@@ -318,11 +318,11 @@ export default function Footer() {
                       {/* First section: Logo / Social / Apps */}
                       <Box>
                         <Logo sx={{ width: 120, }} />
-                        <Typography variant="h6" sx={{ color: 'black',my:2 }}>
+                        <Typography  sx={{ color: 'black',my:2, typography: 'h6' }}>
                           Social
                         </Typography>
                         <SocialMediaIcons />
-                        <Typography variant="h6" sx={{ color: 'black', my: 2, }}>
+                        <Typography  sx={{ color: 'black', my: 2,typography: 'h6' }}>
                           Apps
                         </Typography>
                         <AppStoreButton />
@@ -330,7 +330,7 @@ export default function Footer() {
 
                       {/* Second section: Important Links */}
                       <Box>
-                        <Typography variant="h6" sx={{ color: 'black', mb: 1 }}>
+                        <Typography  sx={{ color: 'black', mb: 1, typography: 'h6' }}>
                           Important Links
                         </Typography>
                         <Stack spacing={1}>
@@ -349,7 +349,7 @@ export default function Footer() {
 
                       {/* Third section: Company Information */}
                       <Box>
-                        <Typography variant="h6" sx={{  mb: 1 }}>
+                        <Typography  sx={{  mb: 1, typography: 'h6' }}>
                           Contact Information
                         </Typography>
                         <Stack spacing={0.5}>
@@ -416,7 +416,7 @@ export function ListDesktop({ list }) {
     <Stack spacing={1} alignItems="flex-start">
 
       {list.items?.map((link) => (
-        <Link
+        <Typography
           key={link.title}
           variant="body2"
           onClick={() => handleClick(link.value)}
@@ -431,7 +431,7 @@ export function ListDesktop({ list }) {
 
 
           {t(link.title)}
-        </Link>
+        </Typography>
       ))}
     </Stack>
   );
