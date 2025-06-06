@@ -143,7 +143,20 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
   return (
       <>
-        <Card sx={{ position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}>
+        <Card sx={{ position: 'relative', boxShadow: (theme) => theme.customShadows.z4,
+
+
+          '&:hover': {
+                boxShadow: (theme) => theme.customShadows.z8,
+                // reveal the checkbox only while the card is hovered
+                '& .favorite-toggle': {
+                  opacity: 1,
+                  visibility: 'visible',
+                  pointerEvents: 'auto',
+                },
+              },
+
+        }}>
           {/* Carousel of Images */}
           <Box sx={{ position: 'relative' }}>
             <CarouselBasic1 data={images} category={category} title={title} url={url} city={city} type={type} paths={paths}/>
@@ -184,13 +197,22 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
               <Checkbox
+                className="favorite-toggle"
+
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
                 checkedIcon={<FavoriteFilledIcon color="red"/>}
-                sx={{ color: 'common.white' }}
+
                 inputProps={{ 'aria-label': 'Mark as favorite' }}
+                sx={{
+                  color: 'common.white',
+                  opacity: 0,
+                  visibility: 'hidden',
+                  pointerEvents: 'none',
+                  transition: 'opacity 0.2s',
+                }}
               />
             </Stack>
 
@@ -210,24 +232,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
               }}
             >
 
-            {/* <Stack
-                spacing={0.5}
-                direction="row"
-                sx={{
-                  px: 1,
-                  borderRadius: 0.75,
 
-                  typography: 'body2',
-                  bgcolor: 'text.primary',
-                  color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
-
-                }}
-              >
-
-                <TimeIcon color="white" sx={{ mr: 0.2 }} width={14} />
-
-                 {formattedDuration}
-            </Stack> */}
 
             </Stack>
           </Box>
@@ -433,13 +438,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
               },
             }}
           >
-                <Typography variant="subtitle2" >
 
-                  Don&apos;t forget to mention the property reference when you call.
-
-                </Typography>
-
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
               <StyledButton aria-label="facebookon">
 

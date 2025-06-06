@@ -386,13 +386,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
                 },
               }}
             >
-                  <Typography variant="subtitle2" >
 
-                    Don&apos;t forget to mention the property reference when you call.
-
-                  </Typography>
-
-                <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
                 <StyledButton aria-label="faok con">
 

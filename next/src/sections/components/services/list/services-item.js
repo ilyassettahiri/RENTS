@@ -184,7 +184,20 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
     <>
         <Card
-          sx={{  boxShadow: (theme) => theme.customShadows.z4 }}
+          sx={{  boxShadow: (theme) => theme.customShadows.z4,
+
+              '&:hover': {
+                boxShadow: (theme) => theme.customShadows.z8,
+                // reveal the checkbox only while the card is hovered
+                '& .favorite-toggle': {
+                  opacity: 1,
+                  visibility: 'visible',
+                  pointerEvents: 'auto',
+                },
+              },
+
+
+          }}
         >
           {/* Carousel of Images */}
 
@@ -225,13 +238,20 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
               />
 
               <Checkbox
+                className="favorite-toggle"
                 color="error"
                 checked={favorite}
                 onChange={handleChangeFavorite}
                 icon={<FavoriteIcon color="white"/>}
                 inputProps={{ 'aria-label': 'Mark as favorite' }}
                 checkedIcon={<FavoriteFilledIcon color="red"/>}
-                sx={{ color: 'common.white' }}
+                sx={{
+                  color: 'common.white',
+                  opacity: 0,
+                  visibility: 'hidden',
+                  pointerEvents: 'none',
+                  transition: 'opacity 0.2s',
+                }}
               />
             </Stack>
 
@@ -497,13 +517,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
               },
             }}
           >
-                <Typography variant="subtitle2" >
 
-                  Don&apos;t forget to mention the property reference when you call.
-
-                </Typography>
-
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
               <StyledButton aria-label="faok eicon">
 

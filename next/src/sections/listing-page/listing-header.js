@@ -445,12 +445,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           },
         }}
       >
-            <Typography variant="body0" >
 
-              {t('reference')}
-            </Typography>
-
-          <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
 
           <StyledButton aria-label="faook icon">

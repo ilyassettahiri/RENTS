@@ -13,7 +13,6 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Button, { buttonClasses } from '@mui/material/Button';
-import Iconify from 'src/components/iconify';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Box from '@mui/material/Box';
@@ -21,6 +20,8 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
+import AppleIcon from 'src/assets/icons/AppleIcon';
+import GooglePlayIcon from 'src/assets/icons/GooglePlayIcon';
 
 
 import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
@@ -457,25 +458,25 @@ ListDesktop.propTypes = {
 function AppStoreButton({ ...other }) {
   return (
     <Stack direction="row" flexWrap="wrap" spacing={2} {...other}>
-      <StyledAppStoreButton startIcon={<Iconify icon="ri:apple-fill" width={28} />}>
+      <StyledAppStoreButton startIcon={<AppleIcon width={28} />}>
         <Stack alignItems="flex-start">
           <Typography variant="caption" sx={{ opacity: 0.72 }}>
             Download on the
           </Typography>
 
-          <Typography variant="subtitle1" sx={{ mt: -0.5 }}>
+          <Typography  sx={{ mt: -0.5, typography: 'subtitle1' }}>
             Apple Store
           </Typography>
         </Stack>
       </StyledAppStoreButton>
 
-      <StyledAppStoreButton startIcon={<Iconify icon="logos:google-play-icon" width={28} />}>
+      <StyledAppStoreButton startIcon={<GooglePlayIcon width={28} />}>
         <Stack alignItems="flex-start">
           <Typography variant="caption" sx={{ opacity: 0.72 }}>
             Download from
           </Typography>
 
-          <Typography variant="subtitle1" sx={{ mt: -0.5 }}>
+          <Typography  sx={{ mt: -0.5,typography: 'subtitle1' }}>
             Google Play
           </Typography>
         </Stack>

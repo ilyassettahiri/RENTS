@@ -161,10 +161,27 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
     <>
         <Card
 
-          sx={{ px: 1, py: 2 , position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}
+          sx={{ px: 1, py: 2 , position: 'relative', boxShadow: (theme) => theme.customShadows.z4,
+
+
+            '&:hover': {
+                boxShadow: (theme) => theme.customShadows.z8,
+
+                '& .favorite-toggle': {
+                  opacity: 1,
+                  visibility: 'visible',
+                  pointerEvents: 'auto',
+                },
+
+              },
+
+
+           }}
 
         >
                         <Checkbox
+
+                          className="favorite-toggle"
                           color="error"
                           checked={favorite}
                           onChange={handleChangeFavorite}
@@ -172,7 +189,8 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                           checkedIcon={<FavoriteFilledIcon color="red"/>}
 
                           inputProps={{ 'aria-label': 'Mark as favorite' }}
-                          sx={{ position: 'absolute', right: 16, top: 16 }}
+                          sx={{ position: 'absolute', right: 16, top: 16, visibility: 'hidden', }}
+
                         />
 
 
@@ -407,18 +425,12 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
               },
             }}
           >
-                <Typography variant="subtitle2" >
 
-                  Don&apos;t forget to mention the property reference when you call.
-
-                </Typography>
-
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
               <StyledButton aria-label="faok iconr">
 
                 <PhoneIcon width={24} />
-                <Typography variant="subtitle2">
+                <Typography variant="body1">
 
                   <Box component="span" sx={{ color: 'primary.main' }}>
 
