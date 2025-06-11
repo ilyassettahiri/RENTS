@@ -146,15 +146,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
         <Card sx={{ position: 'relative', boxShadow: (theme) => theme.customShadows.z4,
 
 
-          '&:hover': {
-                boxShadow: (theme) => theme.customShadows.z8,
-                // reveal the checkbox only while the card is hovered
-                '& .favorite-toggle': {
-                  opacity: 1,
-                  visibility: 'visible',
-                  pointerEvents: 'auto',
-                },
-              },
+
 
         }}>
           {/* Carousel of Images */}
@@ -197,7 +189,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
               <Checkbox
-                className="favorite-toggle"
+
 
                 color="error"
                 checked={favorite}
@@ -206,35 +198,11 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
                 checkedIcon={<FavoriteFilledIcon color="red"/>}
 
                 inputProps={{ 'aria-label': 'Mark as favorite' }}
-                sx={{
-                  color: 'common.white',
-                  opacity: 0,
-                  visibility: 'hidden',
-                  pointerEvents: 'none',
-                  transition: 'opacity 0.2s',
-                }}
+                sx={{ color: 'common.white' }}
               />
             </Stack>
 
-            {/* City and Duration at the Bottom */}
-            <Stack
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{
-                pb: 1.5,
-                pl: 2,
-                pr: 1.5,
-                bottom: 0,
-                width: 1,
-                zIndex: 9,
-                position: 'absolute',
-              }}
-            >
 
-
-
-            </Stack>
           </Box>
 
 

@@ -31,8 +31,23 @@ export default function SearchCategories({ searchCategories, onChangeCategory,sx
     <Autocomplete
       sx={{ width: 1,
 
+
+
         [`& .${filledInputClasses.root}`]: {
                   borderRadius: '50px',
+
+                  bgcolor: {
+                    xs: 'rgba(232,232,232,1)',
+                    md: 'rgba(255,255,255,0.4)',
+                  },
+
+
+                  '&:hover, &.Mui-focused': {
+                    bgcolor: {
+                      xs: 'rgba(232,232,232,1)',
+                      md: 'rgba(255,255,255,0.4)',
+                    },
+                  },
         },
 
         [`& .${filledInputClasses.input}`]: {

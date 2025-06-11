@@ -107,9 +107,9 @@ export default function RestaurantPageView({ params, serviceData}) {
             paddingRight: {xs: '8px', lg: '50px' },
             position: 'relative',
             zIndex: 1,
-            borderRadius: '10px',
+            borderRadius: '20px',
 
-            mt: { xs: -3,md: 0 },
+            mt: { xs: -4,md: 0 },
             backgroundColor: 'white',
 
 

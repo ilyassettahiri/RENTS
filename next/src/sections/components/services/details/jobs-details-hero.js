@@ -45,7 +45,7 @@ export default function ServicesDetailsHero({ job, favorites, onFavoriteToggle }
       }}
       sx={{
         alignItems: 'flex-start',
-        mt: { md: 3 },
+        mt: { md: 13 },
       }}
     >
       <CarouselBasic3 data={images} jobUrl={job.attributes.url}/>

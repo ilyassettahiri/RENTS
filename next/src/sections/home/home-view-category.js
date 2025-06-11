@@ -191,12 +191,7 @@ const PRODUCT_SORT_OPTIONS = [
 export default function HomeViewCategory({listingData, params,category}) {
 
 
-  useEffect(() => {
-    const slimData = listingData.data.map(
-      ({ attributes: { title, picture, url } }) => ({ title, picture, url })
-    )
-    console.log('listingData (title, picture, url):', slimData)
-  }, [listingData])
+
 
   const searchParams = useSearchParams();
   const router = useRouter();

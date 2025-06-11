@@ -49,9 +49,24 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
       ref={autocompleteRef}
       sx={{ width: 1,
 
-        borderRadius: '50px',
+
         [`& .${filledInputClasses.root}`]: {
           borderRadius: '50px',
+
+
+                  bgcolor: {
+                    xs: 'rgba(232,232,232,1)',
+                    md: 'rgba(255,255,255,0.4)',
+                  },
+
+
+                  '&:hover, &.Mui-focused': {
+                    bgcolor: {
+                      xs: 'rgba(232,232,232,1)',
+                      md: 'rgba(255,255,255,0.4)',
+                    },
+                  },
+
         },
 
 

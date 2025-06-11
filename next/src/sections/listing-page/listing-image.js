@@ -314,7 +314,7 @@ function CarouselThumbnail({ data , params }) {
           selectedIndex={carouselLarge.dots.selectedIndex + 1}
           sx={{
             position: 'absolute',
-            bottom: 30,
+            bottom: 50,
             right: 10,
           }}
         />
