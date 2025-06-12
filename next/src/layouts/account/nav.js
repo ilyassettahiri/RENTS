@@ -271,7 +271,7 @@ export default function Nav({ open, onClose }) {
       }}
     >
       {renderContent}
-      <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+      <Divider sx={{  my: 1 }} />
 
       {renderMode}
     </Drawer>

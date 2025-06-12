@@ -75,7 +75,7 @@ export default function ContactInfo() {
               </Typography>
             </Stack>
 
-            <Divider sx={{ borderStyle: 'dashed', width: 1 }} />
+            <Divider sx={{  width: 1 }} />
 
             <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
               <Typography variant="overline">Follow Us</Typography>

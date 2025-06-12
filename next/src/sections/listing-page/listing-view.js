@@ -150,7 +150,7 @@ export default function ListingView({ params, listingData}) {
                 />
 
 
-                <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+                <Divider sx={{  my: 7 }} />
 
 
 
@@ -191,7 +191,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-          <Divider sx={{ borderStyle: 'dashed', my: 11 }} />
+          <Divider sx={{  my: 11 }} />
 
 
                   <Review
@@ -205,7 +205,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                <Divider sx={{borderStyle: 'dashed', my: 10 }} />
+                <Divider sx={{ my: 10 }} />
 
 
 

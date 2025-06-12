@@ -43,7 +43,7 @@ export function ComponentsView() {
         <Stack direction={{ xs: 'column', md: 'row' }} alignItems={{ md: 'flex-start' }}>
           <ComponentNav />
 
-          <Stack divider={<Divider sx={{ borderStyle: 'dashed', my: 8 }} />}>
+          <Stack divider={<Divider sx={{  my: 8 }} />}>
             <Stack spacing={3}>
               <Stack spacing={1}>
                 <Typography variant="h5">Foundation</Typography>

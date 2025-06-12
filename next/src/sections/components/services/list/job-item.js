@@ -240,7 +240,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                         </Stack>
 
-                        <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+                        <Divider sx={{  my: 1 }} />
 
 
 
@@ -413,7 +413,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                 </Typography>
 
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+              <Divider sx={{  my: 3 }} />
 
               <StyledButton aria-label="faok iconr">
 

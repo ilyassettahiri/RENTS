@@ -250,7 +250,7 @@ export default function CheckOutSummarySkeleton({category}) {
         </Stack>
       </Box>
 
-      <Divider sx={{ borderStyle: 'dashed', mt: 2.5 }} />
+      <Divider sx={{  mt: 2.5 }} />
 
 
         {content}

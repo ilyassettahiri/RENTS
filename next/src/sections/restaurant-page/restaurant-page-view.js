@@ -160,7 +160,7 @@ export default function RestaurantPageView({ params, serviceData}) {
 
 
 
-                <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+                <Divider sx={{  my: 7 }} />
 
 
 
@@ -194,7 +194,7 @@ export default function RestaurantPageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 11 }} />
+            <Divider sx={{  my: 11 }} />
 
 
               <Review
@@ -206,7 +206,7 @@ export default function RestaurantPageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 9 }} />
+            <Divider sx={{  my: 9 }} />
 
 
             <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> Similar Restaurants  </Typography>

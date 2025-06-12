@@ -159,7 +159,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-                <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+                <Divider sx={{  my: 7 }} />
 
 
 
@@ -193,7 +193,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{borderStyle: 'dashed', my: 11 }} />
+            <Divider sx={{ my: 11 }} />
 
 
               <Review
@@ -205,7 +205,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{borderStyle: 'dashed', my: 9 }} />
+            <Divider sx={{ my: 9 }} />
 
 
 

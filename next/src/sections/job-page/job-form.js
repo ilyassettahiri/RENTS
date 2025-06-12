@@ -111,7 +111,7 @@ export default function JobForm({ tour, action = 'Reserve' }) {
 
               <Stack spacing={3} >
 
-                  <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+                  <Divider sx={{  my: 1 }} />
 
                   <Button
                     // href={`${paths.travel.checkout}/${category}/${url}`}

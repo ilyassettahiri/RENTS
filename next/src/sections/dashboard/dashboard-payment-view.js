@@ -96,7 +96,7 @@ export default function DashboardPaymentView() {
         </Box>
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+      <Divider sx={{  my: 5 }} />
 
       <Stack spacing={3}>
         <Typography variant="h5">{t('AddCard')}</Typography>

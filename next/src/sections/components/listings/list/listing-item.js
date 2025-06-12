@@ -267,11 +267,11 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
 
-          <Divider sx={{ borderStyle: 'dashed' }} />
+
 
           {/* Seller */}
 
-          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ my: 1.5, px: 1 }}>
+          <Stack spacing={4} direction={{ xs: 'row', md: 'row' }} sx={{ mt: 5,mb:1, px: 1 }}>
 
 
 

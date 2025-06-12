@@ -38,7 +38,7 @@ export default function ListingSummary({ specifications, description, category }
         </Box>
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+      <Divider sx={{  my: 3 }} />
 
       <Stack spacing={2}>
 

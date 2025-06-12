@@ -339,14 +339,14 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-          <Divider sx={{ borderStyle: 'dashed',  }} />
 
 
 
 
 
 
-            <Stack sx={{ px: 1, py: 1 }}>
+
+            <Stack sx={{ px: 1, mt: 3, mb:1, }}>
 
 
 

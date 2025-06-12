@@ -425,7 +425,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                   </Typography>
 
-                <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+                <Divider sx={{  my: 3 }} />
 
 
 

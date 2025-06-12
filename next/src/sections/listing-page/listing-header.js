@@ -180,7 +180,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   return (
     <>
 
-        <Typography variant="h1" component="h1" sx={{ mb: 3, }}>
+        <Typography variant="h1" component="h1" sx={{ mb: 3,textAlign: { xs: 'center', md: 'left' }, }}>
 
           {capitalizeFirstLetter(title)}
         </Typography>
@@ -188,60 +188,56 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-      <Stack spacing={3} direction={{ xs: 'row', md: 'row' }}>
+      <Stack spacing={3} direction="row"
+
+        justifyContent={{ xs: 'center', md: 'flex-start' }}
+        flexWrap={{ xs: 'wrap', md: 'nowrap' }}
+      >
 
 
 
-        <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <LocationIcon width={20} height={20} color="black"   />
+            <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
+                              <LocationIcon width={20} height={20} color="black"   />
 
 
 
-                          <TextMaxLine variant="body2" line={1} sx={{ ml: 0.4 }}>
-                            {capitalizeFirstLetter(city)}
-                          </TextMaxLine>
+                              <TextMaxLine variant="body2" line={1} sx={{ ml: 0.4 }}>
+                                {capitalizeFirstLetter(city)}
+                              </TextMaxLine>
 
 
-        </Stack>
-
-        <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <TimeIcon color="black" width={17} height={17}  />
+            </Stack>
 
 
-                        <TextMaxLine variant="body2"  sx={{ ml: 0.4 }}>
-                            {formattedDuration}
-                          </TextMaxLine>
-
-        </Stack>
 
 
-        <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
+            <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
 
-            <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-              {category === 'jobs' ? (
-                <Stack spacing={0.5} direction="row" alignItems="center">
-                  <ViewIcon />
-                  <Box sx={{ typography: 'body2' }}>
-                    4600 {t('views')}
-                  </Box>
-                </Stack>
-              ) : (
-                <Stack spacing={0.5} direction="row" alignItems="center">
-                  <StarFilledIcon color= '#FFAB00'  />
-                  <Box >
-                    {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
-                  </Box>
-                  <Box variant="body2" sx={{ color: 'text.secondary' }}>
-                    ({fShortenNumber(total_reviews)} {t('Reviews')})
-                  </Box>
-                </Stack>
-              )}
-            </Box>
+                <Box sx={{ display: { xs: 'block', md: 'block' } }}>
+                  {category === 'jobs' ? (
+                    <Stack spacing={0.5} direction="row" alignItems="center">
+                      <ViewIcon />
+                      <Box sx={{ typography: 'body2' }}>
+                        4600 {t('views')}
+                      </Box>
+                    </Stack>
+                  ) : (
+                    <Stack spacing={0.5} direction="row" alignItems="center">
+                      <StarFilledIcon color= '#FFAB00'  />
+                      <Box >
+                        {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
+                      </Box>
+                      <Box variant="body2" sx={{ color: 'text.secondary' }}>
+                        ({fShortenNumber(total_reviews)} {t('Reviews')})
+                      </Box>
+                    </Stack>
+                  )}
+                </Box>
 
-        </Stack>
+            </Stack>
 
 
-            <Stack direction="row" alignItems="center" flexShrink={0} ml="auto">
+            <Stack direction="row" alignItems="center" flexShrink={0} sx={{ ml: { xs: 0, md: 'auto' } }} >
 
 
               <Checkbox
@@ -259,7 +255,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
       </Stack>
 
 
-      <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+      <Divider sx={{  my: 7 }} />
 
       <Stack spacing={{ xs: 7, lg: 0 }} direction={{ xs: 'column', md: 'row' }}>
 
@@ -282,7 +278,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-            <Stack spacing={1.5} direction="row" alignItems="center">
+            <Stack spacing={1.5} direction="row" alignItems="center" justifyContent={{ xs: 'center', md: 'flex-start' }}>
               <Avatar
                 variant="rounded"
                 alt={title}
@@ -387,7 +383,22 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           </Box>
 
 
-        <Stack direction="row" alignItems="center" flexShrink={1}>
+        <Stack direction="row" alignItems="center"
+
+
+          spacing={1}
+          sx={{
+            // take full line on phones, keep original flow on desktop
+            width: { xs: '100%', md: 'auto' },
+
+            // centre only on phones
+            justifyContent: { xs: 'center', md: 'flex-start' },
+
+            // optional top margin to breathe on phones
+            mt: { xs: 2, md: 0 },
+          }}
+
+        >
 
           <StyledButton
 

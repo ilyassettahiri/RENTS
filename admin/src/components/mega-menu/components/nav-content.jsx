@@ -44,7 +44,7 @@ export function NavContent({ data, slotProps, singleList }) {
 
           {!!data.slides && (
             <>
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+              <Divider sx={{  my: 3 }} />
               <MenuCarousel
                 slides={data.slides}
                 displayCount={slotProps?.carousel?.displayCount}
@@ -55,7 +55,7 @@ export function NavContent({ data, slotProps, singleList }) {
 
           {!!data.tags && (
             <>
-              <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
+              <Divider sx={{  my: 3 }} />
               <MenuTags tags={data.tags} sx={slotProps?.tags} />
             </>
           )}

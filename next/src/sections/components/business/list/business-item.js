@@ -271,7 +271,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
             <Divider
               sx={{
-                borderStyle: 'dashed',
+
 
                 ...(vertical && {
                   display: 'block',

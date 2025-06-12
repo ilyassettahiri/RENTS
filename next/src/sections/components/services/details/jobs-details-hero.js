@@ -70,7 +70,7 @@ export default function ServicesDetailsHero({ job, favorites, onFavoriteToggle }
             />
           )}
 
-          <Divider sx={{ borderStyle: 'dashed', mt: 3 }} />
+          <Divider sx={{  mt: 3 }} />
 
         </Box>
       </Container>

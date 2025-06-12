@@ -155,7 +155,7 @@ export default function JobPageView({ params, jobData}) {
 
 
 
-            <Divider sx={{ borderStyle: 'dashed', my: 8 }} />
+            <Divider sx={{  my: 8 }} />
 
 
 

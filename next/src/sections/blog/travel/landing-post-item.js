@@ -53,7 +53,7 @@ export default function LandingPostItem({ post }) {
         dangerouslySetInnerHTML={{ __html: getFirstParagraph(post.attributes.content) }}
       />
 
-      <Divider sx={{ borderStyle: 'dashed', mt: 3 }} />
+      <Divider sx={{  mt: 3 }} />
     </div>
   );
 }

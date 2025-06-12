@@ -113,7 +113,7 @@ export default function EcommerceAccountPaymentCard({ card }) {
           <Iconify icon="carbon:edit" sx={{ mr: 1 }} /> {t('Edit')}
         </MenuItem>
 
-        <Divider sx={{ borderStyle: 'dashed', mt: 0.5 }} />
+        <Divider sx={{  mt: 0.5 }} />
 
         <MenuItem onClick={handleClose} sx={{ color: 'error.main' }}>
           <Iconify icon="carbon:trash-can" sx={{ mr: 1 }} /> {t('Delete')}
