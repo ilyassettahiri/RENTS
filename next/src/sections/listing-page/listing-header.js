@@ -56,16 +56,21 @@ dayjs.extend(relativeTime);
 
 
 const StyledButton = styled((props) => (
-  <CardActionArea sx={{ borderRadius: 0.5, mr: 1 }}>
-    <Stack direction="row" alignItems="center" spacing={2} {...props} />
-  </CardActionArea>
+  <CardActionArea sx={{ borderRadius: 0.5 }} {...props} />
 ))(({ theme }) => ({
   ...theme.typography.body0,
-  padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
+  padding: `${theme.spacing(1)} `,
+  border: '1px solid #ddd',
   borderRadius: theme.shape.borderRadius,
 
-  border: '1px solid #ddd',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: theme.spacing(1),
+
+
 }));
+
 
 
 export default function ListingHeader({ tour, seller, favorites = [], onFavoriteToggle }) {
@@ -255,9 +260,9 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
       </Stack>
 
 
-      <Divider sx={{  my: 7 }} />
 
-      <Stack spacing={{ xs: 7, lg: 0 }} direction={{ xs: 'column', md: 'row' }}>
+
+      <Stack spacing={{ xs: 7, lg: 0 }} direction={{ xs: 'column', md: 'row' }} sx={{ my: 7 }}>
 
 
 
@@ -267,6 +272,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
               flexGrow:  1,
               gap: 1,
               display: 'grid',
+              width: { xs: '100%', md: '100%' },
               gridTemplateColumns: {
                 xs: 'repeat(1, 1fr)',
                 sm: 'repeat(1, 1fr)',
@@ -383,24 +389,45 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
           </Box>
 
 
-        <Stack direction="row" alignItems="center"
+        <Stack direction="row" alignItems="center" spacing={2}
 
 
-          spacing={1}
-          sx={{
-            // take full line on phones, keep original flow on desktop
-            width: { xs: '100%', md: 'auto' },
 
-            // centre only on phones
-            justifyContent: { xs: 'center', md: 'flex-start' },
+           sx={{
+            // ▸ mobile: sticky full-width bar   ▸ desktop: original inline row
+            display: { xs: 'flex', md: 'flex' },
+            position: { xs: 'fixed', md: 'static' },
+            bottom: { xs: 0, md: 'auto' },
+            left: { xs: 0, md: 'auto' },
+            width: { xs: '100%', md: '100%' },
+            pb: { xs: 3, md: 0 },
+            pt: { xs: 1, md: 0 },
+            px: { xs: 2, md: 0 },
+            bgcolor: { xs: 'white', md: 'transparent' },
 
-            // optional top margin to breathe on phones
-            mt: { xs: 2, md: 0 },
+
+            justifyContent: { xs: 'space-between', md: 'flex-start' },
+            zIndex: { xs: 1200, md: 'auto' },      // keep above page content
+            ml: { md: 'auto' },                    // stay right-aligned on desktop
           }}
 
         >
 
-          <StyledButton
+
+
+          {/* <StyledButton onClick={handleChatClick} aria-label="facen">
+            <ChatIcon width={24} height={24}/>
+            <Typography variant="body0" > {t('Chat')}</Typography>
+
+          </StyledButton> */}
+
+          <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'} aria-label="fk icon">
+            <PhoneIcon width={26} />
+            <Typography variant="body0" > Call</Typography>
+
+          </StyledButton>
+
+            <StyledButton
 
           aria-label="faon"
 
@@ -415,24 +442,13 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
           >
             <WhatsappIcon width={26} />
-            <Typography variant="body0" > {t('Whatsapp')}</Typography>
-
-          </StyledButton>
-
-          <StyledButton onClick={handleChatClick} aria-label="facen">
-            <ChatIcon width={24} height={24}/>
-            <Typography variant="body0" > {t('Chat')}</Typography>
-
-          </StyledButton>
-
-          <StyledButton onClick={handleOpenCall} color={opencall ? 'primary' : 'default'} aria-label="fk icon">
-            <PhoneIcon width={26} />
-            <Typography variant="body0" > {t('Call')}</Typography>
+            <Typography variant="body0" > Live Chat</Typography>
 
           </StyledButton>
 
 
         </Stack>
+
 
 
 

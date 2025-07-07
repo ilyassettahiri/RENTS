@@ -4815,6 +4815,8 @@ class ListingController extends JsonApiController
 
             $listing->save();
 
+            $thumb = $imagePathssmall[0];
+
 
         foreach ($imagePathslarge as $index => $largePath) {
 

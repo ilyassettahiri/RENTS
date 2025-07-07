@@ -161,7 +161,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
     <>
         <Card
 
-          sx={{ px: 1, py: 2 , position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}
+          sx={{ px: 1, py: 1 , position: 'relative', boxShadow: (theme) => theme.customShadows.z4 }}
 
         >
                         <Checkbox
@@ -240,7 +240,28 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                         </Stack>
 
-                        <Divider sx={{  my: 1 }} />
+                        <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+
+
+
+
+
+
+
+
+
+          <Stack spacing={4} direction="row"
+
+          sx={{py: 1, justifyContent: 'space-between' }}
+          >
+
+
+
+
+
+
+
+                <Stack spacing={0.8} direction="row" alignItems="center">
 
 
 
@@ -251,104 +272,42 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-              <Stack spacing={4} direction={{ xs: 'row', md: 'row' }}>
 
 
 
-
-                  <Box
-                    sx={{
-                      flexGrow:  1,
-                      gap: 1,
-                      display: 'grid',
-                      gridTemplateColumns: {
-                        xs: 'repeat(1, 1fr)',
-                        sm: 'repeat(1, 1fr)',
-                        md: 'repeat(1, 1fr)',
-                        lg: 'repeat(1, 1fr)',
-                      },
-                    }}
-                  >
+                        <LocationIcon width={22} height={22} color="#000"  />
 
 
 
-                    <Stack spacing={1} direction="row" alignItems="center">
-                      <Avatar
-                        variant="rounded"
-                        alt={`${title} - find a job in ${city}`}
+                           <TextMaxLine variant="body2" line={1}>
 
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${seller.profile_image}`}
-                        sx={{ width: 40, height: 40 }}
-                      />
-
-                      <Stack spacing={0}>
-
-
-
-
-
-
-
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                            <TextMaxLine variant="body2" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                              {capitalizeFirstLetter(seller.name)}
+                            {capitalizeFirstLetter(city)}
                             </TextMaxLine>
-                            <Verified />
-                          </Box>
-
-
-
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              sx={{ typography: 'body2', color: 'text.secondary' }}
-                            >
-                                <LocationIcon width={17} height={15} color="#637381"   />
-
-
-                                  <Box sx={{ ml: 0.3, typography: 'caption' }}>
-
-
-                                    <TextMaxLine variant="caption" line={1}>
-
-                                      {capitalizeFirstLetter(city)}
-                                    </TextMaxLine>
-
-                                  </Box>
-
-
-
-                            </Stack>
-
-
-                      </Stack>
-
-                    </Stack>
-
-                  </Box>
 
 
 
 
-                  <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
 
 
 
-                    <StyledButton aria-label="faok iconh">
-
-                      <ChatIcon width={21} onClick={handleChatClick}/>
-
-                    </StyledButton>
+                </Stack>
 
 
 
-                    <StyledButton aria-label="faok iconz">
 
-                      <WhatsappIcon width={21}
+              <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
+
+                <StyledButton aria-label="facon">
+
+                  <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
+                </StyledButton>
 
 
+                <StyledButton aria-label="faok icon">
 
-                      onClick={() => {
+                  <WhatsappIcon width={22}
+
+                    onClick={() => {
                         const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
                         const message = encodeURIComponent(`Hello, I'm contacting you about this job on RENTS.ma : "${title}" - https://rents.ma${paths.job.root}/${city}/${type}/${url}`);
 
@@ -356,23 +315,18 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                       }}
 
-                      />
-                    </StyledButton>
+                  />
+                </StyledButton>
 
 
 
-                    <StyledButton aria-label="faok icon">
+                <StyledButton aria-label="faceboon">
 
-                      <PhoneIcon width={21} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
-                    </StyledButton>
+                  <ChatIcon width={22} onClick={handleChatClick}/>
 
-
-
+                </StyledButton>
 
 
-
-
-                  </Stack>
 
 
 
@@ -382,6 +336,13 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
               </Stack>
 
+
+
+
+
+
+
+          </Stack>
 
 
 
@@ -407,13 +368,6 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
               },
             }}
           >
-                <Typography variant="subtitle2" >
-
-                  Don&apos;t forget to mention the property reference when you call.
-
-                </Typography>
-
-              <Divider sx={{  my: 3 }} />
 
               <StyledButton aria-label="faok iconr">
 

@@ -36,12 +36,13 @@ import HomeHero from './home-hero';
 
 const categories = [
 
+  { value: 'motorcycles', label: 'Motorcycles' },
   { value: 'villas', label: 'Villas' },
   { value: 'cars', label: 'Cars' },
   { value: 'apartments', label: 'Apartments' },
 
 
-  { value: 'motorcycles', label: 'Motorcycles' },
+
 
   { value: 'surf', label: 'Surf' },
 
@@ -116,13 +117,14 @@ const categories = [
 
 // Plural-to-singular map for SEO slugs
 const seoCategoryMap = {
+  motorcycles:       'motorcycle',
 
   cars:              'car',
   villas:            'villa',
   apartments:        'apartment',
   houses:            'house',
   offices:           'office',
-  motorcycles:       'motorcycle',
+
   surf:              'surf',
   transportation:    'transportation',
   bicycles:          'bicycle',
@@ -296,7 +298,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="villas"/>
+            <HomeHero tours={categories} categoryy="motorcycles"/>
 
 
 
@@ -362,30 +364,28 @@ export default function HomeView({ homeData }) {
         </Container>
       </Box>
 
-      <Container
-        maxWidth={false}
-        sx={{
-          position: 'relative',
-          zIndex: 1,
-          borderRadius: '20px',
-
-          mt: { xs: -9, md: -4 },
-
-          paddingLeft: {xs: '8px', lg: '50px' },
-          paddingRight: {xs: '8px', lg: '50px' },
-          backgroundColor: 'white',
-        }}
-      >
-
-
-        <Stack sx={{ py: 4,   }}/>
 
 
 
+      {(activities.length || billiards.length || velos.length || apartments.length) > 0 && (
+
+            <Container
+              maxWidth={false}
+              sx={{
+                position: 'relative',
+                zIndex: 1,
+                borderRadius: '20px',
+
+                mt: { xs: -9, md: -4 },
+
+                paddingLeft: {xs: '8px', lg: '50px' },
+                paddingRight: {xs: '8px', lg: '50px' },
+                backgroundColor: 'white',
+              }}
+            >
 
 
-
-
+              <Stack sx={{ py: 4,   }}/>
 
 
 
@@ -394,34 +394,41 @@ export default function HomeView({ homeData }) {
 
 
 
-        <ListingList tours={activities} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
 
 
 
 
-        <Stack sx={{ my: 8 }} >
-           <ListingsCarousel tours={billiards} title={t('newCarsListings')} />
-
-        </Stack>
-
-
-        <Stack sx={{ my: 8 }} >
-        <ListingsCarousel tours={velos} title={t('New Motorcycles Listings')} />
-
-        </Stack>
 
 
 
-        <Stack sx={{ my: 8 }} >
-        <ListingsCarousel tours={apartments} title={t('newApartmentListings')} />
-
-        </Stack>
-
-
-      </Container>
+              <ListingList tours={velos} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
 
 
 
+
+              <Stack sx={{ my: 8 }} >
+                <ListingsCarousel tours={billiards} title={t('newCarsListings')} />
+
+              </Stack>
+
+
+              <Stack sx={{ my: 8 }} >
+              <ListingsCarousel tours={activities} title={t('New Villa Listings')} />
+
+              </Stack>
+
+
+
+              <Stack sx={{ my: 8 }} >
+              <ListingsCarousel tours={apartments} title={t('New Surf Listings')} />
+
+              </Stack>
+
+
+            </Container>
+
+
+      )}
 
     </>
   );

@@ -27,6 +27,10 @@ use App\Models\Onlinestore;
 use App\Models\Apartment  ;
 use App\Models\Apartmentsimg  ;
 
+use App\Models\Surf  ;
+use App\Models\Surfsimg;
+
+
 use App\Models\Activity  ;
 use App\Models\Activitiesimg;
 
@@ -56,7 +60,7 @@ class HomeController extends JsonApiController
 
         $velos = Moto::orderBy('created_at', 'desc')->take(8)->get();
 
-        $apartments = Apartment::orderBy('created_at', 'desc')->take(8)->get();
+        $apartments = Surf::orderBy('created_at', 'desc')->take(8)->get();
 
 
         $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();
@@ -181,7 +185,7 @@ class HomeController extends JsonApiController
 
 
 
-                    'category' => 'apartments',
+                    'category' => 'surf',
                     'url' => $apartment->url,
                     'created_at' => $apartment->created_at,
                     'picture' => $apartment->picture,

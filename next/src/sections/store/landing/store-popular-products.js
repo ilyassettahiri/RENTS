@@ -27,7 +27,7 @@ export default function StorePopularProducts({
   const listingsMap = {
     Marrakech: recentListingsMarrakech,
     Casablanca: recentListingsCasablanca,
-    Tanger: recentListingsTanger,
+    Tangier: recentListingsTanger,
     Rabat: recentListingsRabat,
     Fes: recentListingsFes,
     Agadir: recentListingsAgadir,

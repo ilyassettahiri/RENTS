@@ -1051,7 +1051,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Billiard::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Billiard::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -1538,7 +1538,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Boxing::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Boxing::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -2026,7 +2026,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Diving::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Diving::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -2516,7 +2516,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Football::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Football::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -3000,7 +3000,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Golf::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Golf::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -3493,7 +3493,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Hunting::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Hunting::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -3989,7 +3989,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Musculation::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Musculation::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -4481,7 +4481,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Surf::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Surf::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -4967,7 +4967,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Tennis::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Tennis::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -5458,7 +5458,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Audio::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Audio::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -5954,7 +5954,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Camera::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Camera::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -6447,7 +6447,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Charger::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Charger::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -6943,7 +6943,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Drone::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Drone::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -7438,7 +7438,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Gaming::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Gaming::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -7936,7 +7936,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Laptop::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Laptop::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -8427,7 +8427,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Lighting::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Lighting::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -8919,7 +8919,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Printer::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Printer::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -9407,7 +9407,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Router::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Router::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -9896,7 +9896,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Tablette::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Tablette::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -10392,7 +10392,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Eclairage::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Eclairage::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -10893,7 +10893,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Sonorisation::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Sonorisation::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -11382,7 +11382,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Tente::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Tente::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -11867,7 +11867,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Clothes::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Clothes::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -12356,7 +12356,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Jewelry::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Jewelry::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -12843,7 +12843,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Apartment::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Apartment::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -13338,7 +13338,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Bureaux::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Bureaux::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -13831,7 +13831,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Magasin::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Magasin::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -14313,7 +14313,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Maison::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Maison::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -14831,7 +14831,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Riad::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Riad::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -15322,7 +15322,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Terrain::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Terrain::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -15809,7 +15809,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Villa::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Villa::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -16289,7 +16289,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Livre::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Livre::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -16768,7 +16768,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Musical::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Musical::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -17246,7 +17246,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Furniture::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Furniture::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -17729,7 +17729,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Houseappliance::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Houseappliance::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -18220,7 +18220,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Electricaltool::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Electricaltool::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -18708,7 +18708,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Ladder::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Ladder::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -19191,7 +19191,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Mechanicaltool::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Mechanicaltool::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -19678,7 +19678,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Powertool::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Powertool::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -20169,7 +20169,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Pressurewasher::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Pressurewasher::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -20654,7 +20654,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Boat::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Boat::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -21136,7 +21136,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Camion::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Camion::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -21623,7 +21623,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Caravan::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Caravan::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -22107,7 +22107,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Car::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Car::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -22593,7 +22593,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Engin::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Engin::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -23081,7 +23081,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Moto::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Moto::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -23562,7 +23562,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Scooter::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Scooter::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -24049,7 +24049,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Taxiaeroport::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Taxiaeroport::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -24533,7 +24533,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Transportation::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Transportation::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();
@@ -25010,7 +25010,7 @@ class ListingFrontController extends JsonApiController
                                         ];
                                     }),
 
-                                    'recentlistingstanger' => Velo::where('city', 'Tanger')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
+                                    'recentlistingstanger' => Velo::where('city', 'Tangier')->orderBy('created_at', 'desc')->take(12)->get()->map(function ($recentlisting) {
 
                                         $reviews = $recentlisting->review()->orderBy('created_at')->get();
                                         $totalReviews = $reviews->count();

@@ -120,7 +120,7 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
     <Card>
 
 
-        <Stack spacing={3} sx={{ px: 2, py: 3 }}>
+        <Stack spacing={5} sx={{ px: 2, py: 3 }}>
 
 
 
@@ -136,7 +136,6 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
 
 
 
-            <Divider sx={{  mb: 1.5 }} />
 
 
             <Stack spacing={1.5}>
