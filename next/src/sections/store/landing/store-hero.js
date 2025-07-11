@@ -327,11 +327,11 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
 
-                      <StyledButton aria-label="faaok icon">
+                      {/* <StyledButton aria-label="faaok icon">
 
                         <ChatIcon width={22} onClick={handleChatClick}/>
 
-                      </StyledButton>
+                      </StyledButton> */}
 
 
                       <StyledButton aria-label="aok icon">

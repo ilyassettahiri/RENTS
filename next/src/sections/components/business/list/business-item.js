@@ -388,11 +388,11 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
 
 
-                    <StyledButton aria-label="feaok icon">
+                    {/* <StyledButton aria-label="feaok icon">
 
                       <ChatIcon width={26} onClick={handleChatClick} color="black"/>
 
-                    </StyledButton>
+                    </StyledButton> */}
 
 
 

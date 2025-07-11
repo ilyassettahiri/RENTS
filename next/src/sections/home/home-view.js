@@ -404,7 +404,10 @@ export default function HomeView({ homeData }) {
               <ListingList tours={velos} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
 
 
+              <Stack sx={{ my: 8 }} >
+                <ListingsCarousel tours={apartments} title={t('New Surf Listings')} />
 
+              </Stack>
 
               <Stack sx={{ my: 8 }} >
                 <ListingsCarousel tours={billiards} title={t('newCarsListings')} />
@@ -419,10 +422,7 @@ export default function HomeView({ homeData }) {
 
 
 
-              <Stack sx={{ my: 8 }} >
-              <ListingsCarousel tours={apartments} title={t('New Surf Listings')} />
 
-              </Stack>
 
 
             </Container>

@@ -188,11 +188,11 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
           <LanguagePopover data-slot="localization" />
 
 
-            <Badge badgeContent={unreadCount} color="error">
+            {/* <Badge badgeContent={unreadCount} color="error">
               <IconButton onClick={handleChatClick} size="small" color="inherit" aria-label="Open chat">
                 <ChatIcon width={24} height={24}/>
               </IconButton>
-            </Badge>
+            </Badge> */}
 
 
                 <IconButton

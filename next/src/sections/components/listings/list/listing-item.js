@@ -341,11 +341,11 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
 
 
-                <StyledButton aria-label="faceboon">
+                {/* <StyledButton aria-label="faceboon">
 
                   <ChatIcon width={22} onClick={handleChatClick}/>
 
-                </StyledButton>
+                </StyledButton> */}
 
 
 
