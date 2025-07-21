@@ -58,9 +58,9 @@ class HomeController extends JsonApiController
     {
 
 
-        $velos = Moto::orderBy('created_at', 'desc')->take(8)->get();
+        $velos = Surf::orderBy('created_at', 'desc')->take(8)->get();
 
-        $apartments = Surf::orderBy('created_at', 'desc')->take(8)->get();
+        $apartments = Moto::orderBy('created_at', 'desc')->take(8)->get();
 
 
         $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();

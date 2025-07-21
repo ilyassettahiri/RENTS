@@ -36,15 +36,18 @@ import HomeHero from './home-hero';
 
 const categories = [
 
+  { value: 'surf', label: 'Surf' },
+
   { value: 'motorcycles', label: 'Motorcycles' },
-  { value: 'villas', label: 'Villas' },
+
   { value: 'cars', label: 'Cars' },
+  { value: 'villas', label: 'Villas' },
   { value: 'apartments', label: 'Apartments' },
 
 
 
 
-  { value: 'surf', label: 'Surf' },
+
 
   { value: 'transportation', label: 'Transportation' },
 
@@ -117,6 +120,7 @@ const categories = [
 
 // Plural-to-singular map for SEO slugs
 const seoCategoryMap = {
+  surf:              'surf',
   motorcycles:       'motorcycle',
 
   cars:              'car',
@@ -125,7 +129,7 @@ const seoCategoryMap = {
   houses:            'house',
   offices:           'office',
 
-  surf:              'surf',
+
   transportation:    'transportation',
   bicycles:          'bicycle',
   boats:             'boat',
@@ -298,7 +302,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="motorcycles"/>
+            <HomeHero tours={categories} categoryy="surf"/>
 
 
 
@@ -405,7 +409,7 @@ export default function HomeView({ homeData }) {
 
 
               <Stack sx={{ my: 8 }} >
-                <ListingsCarousel tours={apartments} title={t('New Surf Listings')} />
+                <ListingsCarousel tours={apartments} title={t('New Motorcycles Listings')} />
 
               </Stack>
 
