@@ -85,12 +85,15 @@ function Pricing({ pricing, onPricingChange }) {
             <SoftSelect
               value={{ value: pricing.per.value, label: t(pricing.per.value) }}
               options={[
-                { value: "Day", label: t("Day") },
                 { value: "Hour", label: t("Hour") },
+                { value: "Day", label: t("Day") },
+                { value: "Night", label: t("Night") },
                 { value: "Week", label: t("Week") },
                 { value: "Month", label: t("Month") },
                 { value: "Year", label: t("Year") },
                 { value: "Meal", label: t("Meal") },
+                { value: "Trip", label: t("Trip") },
+                { value: "Tour", label: t("Tour") },
               ]}
               onChange={(option) => onPricingChange(null, "per", option.value)}
             />

@@ -102,6 +102,8 @@ export default function StoreView({ params }) {
 
   // Update favorites from storeData
   useEffect(() => {
+
+    console.log('storeData:', storeData);
     if (storeData?.favorites) {
 
 

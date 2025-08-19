@@ -118,7 +118,10 @@ const PersonalTransportationCondition = [
 const PersonalTransportationDuration = [
   { value: 'Hourly', label: 'Hourly' },
   { value: 'Daily', label: 'Daily' },
-  { value: 'one-way trip', label: 'one-way trip' }
+  { value: 'one-way trip', label: 'one-way trip' },
+  { value: 'Round Trip', label: 'Round Trip' },
+  { value: 'Multiple Days', label: 'Multiple Days' },
+  { value: 'Weekly', label: 'Weekly' },
 ];
 
 const PersonalTransportationGearbox = [

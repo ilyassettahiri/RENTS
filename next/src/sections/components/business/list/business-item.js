@@ -159,7 +159,12 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
             >
                       <Image
                         alt={`${name} - ${name} store on RENTS.ma`}
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${picture}`}
+                        src={
+                              picture
+                                ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${picture}`
+                                : `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/storenull.avif`
+                            }
+
 
 
                         sx={{

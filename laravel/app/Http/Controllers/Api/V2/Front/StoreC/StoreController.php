@@ -843,6 +843,8 @@ class StoreController extends JsonApiController
 
                                 $idResult = $getIdOnly($listing);
 
+
+
                                 $getJobOrServiceType = function ($listing) {
                                     if ($listing->category === 'jobs') {
                                         $job = Job::where('url', $listing->url)->first();
@@ -850,9 +852,18 @@ class StoreController extends JsonApiController
                                     } elseif ($listing->category === 'services') {
                                         $service = Service::where('url', $listing->url)->first();
                                         return $service ? $service->type_service : null;
+                                    } elseif ($listing->category === 'activities') {
+                                        $activity = Activity::where('url', $listing->url)->first();
+                                        return $activity ? $activity->type : null;
+                                    } elseif ($listing->category === 'restaurants') {
+                                        $restaurant = Mobilier::where('url', $listing->url)->first();
+                                        return $restaurant ? $restaurant->theme : null;
                                     }
-                                    return null; // Return null if not jobs or services
+
+                                    return null; // Return null if category is not handled
                                 };
+
+
 
                                 $jobtype = $getJobOrServiceType($listing);
 

@@ -156,13 +156,16 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   };
 
 
-  const type = category === 'services' || category === 'jobs' || category === 'restaurants'
+  const type = category === 'activities' || category === 'services' || category === 'jobs' || category === 'restaurants'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
   const getHref = () => {
     if (category === 'services') {
       return `${paths.career.root}/${city}/${type}/${url}`;
+    }
+    if (category === 'activities') {
+      return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
     }
     if (category === 'jobs') {
       return `${paths.job.root}/${city}/${type}/${url}`;

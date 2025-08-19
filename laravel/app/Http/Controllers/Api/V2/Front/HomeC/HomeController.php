@@ -185,7 +185,7 @@ class HomeController extends JsonApiController
 
 
 
-                    'category' => 'surf',
+                    'category' => 'motorcycles',
                     'url' => $apartment->url,
                     'created_at' => $apartment->created_at,
                     'picture' => $apartment->picture,
@@ -309,7 +309,7 @@ class HomeController extends JsonApiController
 
 
 
-                    'category' => 'motorcycles',
+                    'category' => 'surf',
                     'url' => $velo->url,
                     'created_at' => $velo->created_at,
                     'picture' => $velo->picture,

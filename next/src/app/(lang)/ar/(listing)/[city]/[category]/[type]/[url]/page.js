@@ -447,7 +447,7 @@ export default async function ListingPage({ params }) {
           <p className="description">{stripHtmlTags(description)}</p>
         </article>
 
-        <section >
+        <section style={visuallyHidden}>
           <h4>الأسئلة الشائعة</h4>
           <div>
             <h5>كم السعر؟</h5>

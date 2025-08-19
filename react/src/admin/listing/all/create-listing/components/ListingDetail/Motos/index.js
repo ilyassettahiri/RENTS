@@ -29,7 +29,7 @@ const icon7 = `${imagePath}/categoryicons/motos/power_in_watts.svg`;
 const icon8 = `${imagePath}/categoryicons/motos/toolkit.svg`;
 const icon9 = `${imagePath}/categoryicons/motos/transmission.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
-const icon12 = `${imagePath}/categoryicons/photographies/brand.svg`;
+const icon12 = `${imagePath}/categoryicons/mobiliers/brand.svg`;
 const icon13 = `${imagePath}/categoryicons/motos/motocycle.svg`;
 
 
