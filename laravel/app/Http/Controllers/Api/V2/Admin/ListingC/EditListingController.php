@@ -1552,6 +1552,9 @@ class EditListingController extends Controller
 
 
 
+
+
+
             case 'sound-systems':
 
 
@@ -2658,7 +2661,7 @@ class EditListingController extends Controller
 
 
 
-            case 'ladders':
+            case 'excurtions':
 
 
 
@@ -2686,7 +2689,7 @@ class EditListingController extends Controller
                                             'created_at' => $this->listingcategory->created_at,
 
 
-                                            'ladders' => [
+                                            'excurtions' => [
                                                 'toolType' => $this->listingcategory->tool_type,
                                                 'condition' => $this->listingcategory->condition,
                                                 'powerSource' => $this->listingcategory->power_source,

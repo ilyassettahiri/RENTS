@@ -66,7 +66,9 @@ const MusicalsIcon = `${imagePath}/categories/Musicals.svg`;
 const FurnituresIcon = `${imagePath}/categories/Furnitures.svg`;
 const HouseappliancesIcon = `${imagePath}/categories/Houseappliances.svg`;
 const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
-const LaddersIcon = `${imagePath}/categories/Ladders.svg`;
+const ExcurtionsIcon = `${imagePath}/categories/Excurtions.svg`;
+
+
 const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
 const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
@@ -124,7 +126,7 @@ export {
   FurnituresIcon,
   HouseappliancesIcon,
   ElectricaltoolsIcon,
-  LaddersIcon,
+  ExcurtionsIcon,
   MechanicaltoolsIcon,
   PowertoolsIcon,
   PressurewashersIcon,
@@ -637,7 +639,7 @@ function CreateStore() {
                               { value: "routers", label: t("Routers"), icon: RoutersIcon },
                               { value: "tablets", label: t("Tablets"), icon: TablettesIcon },
                               { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
-                              { value: "ladders", label: t("Ladders"), icon: LaddersIcon },
+                              { value: "excurtions", label: t("Excurtions"), icon: ExcurtionsIcon },
                               { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                               { value: "power-tools", label: t("Power Tools"), icon: PowertoolsIcon },
                               { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },

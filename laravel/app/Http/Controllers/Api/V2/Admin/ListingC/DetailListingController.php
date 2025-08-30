@@ -1525,6 +1525,13 @@ class DetailListingController extends Controller
 
 
 
+
+
+
+
+
+
+
             case 'sound-systems':
 
 
@@ -2515,7 +2522,7 @@ class DetailListingController extends Controller
 
 
 
-            case 'ladders':
+            case 'excurtions':
 
                 $this->listingcategory = Ladder::where('url', $url)->first();
                             $this->reservations = $this->listingcategory->reservation()->orderBy('reservationstart')->get();

@@ -215,7 +215,11 @@ class ListingController extends JsonApiController
             } elseif ($listing->category === 'tours') {
                 $tour = Photographie::where('url', $listing->url)->first();
                 return $tour ? $tour->brand_name : null;
+            } elseif ($listing->category === 'excurtions') {
+                $excurtion = Ladder::where('url', $listing->url)->first();
+                return $excurtion ? $excurtion->tool_type : null;
             }
+
 
             return null; // Return null if not jobs or services
         };
@@ -2132,6 +2136,7 @@ class ListingController extends JsonApiController
 
 
 
+
             case 'sound-systems':
 
 
@@ -3445,7 +3450,7 @@ class ListingController extends JsonApiController
 
 
 
-            case 'ladders':
+            case 'excurtions':
 
 
 
@@ -6494,6 +6499,8 @@ class ListingController extends JsonApiController
 
 
 
+
+
             case 'sound-systems':
 
 
@@ -7819,7 +7826,7 @@ class ListingController extends JsonApiController
 
 
 
-            case 'ladders':
+            case 'excurtions':
 
 
 
@@ -9158,6 +9165,11 @@ class ListingController extends JsonApiController
                 case 'tours':
                     $listingcategory = Photographie::where('url', $url)->first();
                     break;
+                case 'excurtions':
+                    $listingcategory = Ladder::where('url', $url)->first();
+                    break;
+
+
                 case 'sound-systems':
                     $listingcategory = Sonorisation::where('url', $url)->first();
                     break;
@@ -9212,9 +9224,7 @@ class ListingController extends JsonApiController
                 case 'electrical-tools':
                     $listingcategory = Electricaltool::where('url', $url)->first();
                     break;
-                case 'ladders':
-                    $listingcategory = Ladder::where('url', $url)->first();
-                    break;
+
                 case 'mechanical-tools':
                     $listingcategory = Mechanicaltool::where('url', $url)->first();
                     break;

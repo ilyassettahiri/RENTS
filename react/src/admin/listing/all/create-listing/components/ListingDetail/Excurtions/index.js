@@ -20,20 +20,20 @@ import MultSelect from "admin/components/MultSelect";
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 // Define the dynamic paths for each image
-const icon1 = `${imagePath}/categoryicons/ladders/assembly_required.svg`;
-const icon2 = `${imagePath}/categoryicons/ladders/battery_life.svg`;
-const icon3 = `${imagePath}/categoryicons/ladders/condition.svg`;
-const icon4 = `${imagePath}/categoryicons/ladders/dimensions.svg`;
-const icon5 = `${imagePath}/categoryicons/ladders/height.svg`;
-const icon6 = `${imagePath}/categoryicons/ladders/instructions.svg`;
-const icon7 = `${imagePath}/categoryicons/ladders/load_capacity.svg`;
-const icon8 = `${imagePath}/categoryicons/ladders/material.svg`;
-const icon9 = `${imagePath}/categoryicons/ladders/number_of_steps.svg`;
-const icon10 = `${imagePath}/categoryicons/ladders/power_source.svg`;
-const icon11 = `${imagePath}/categoryicons/ladders/style.svg`;
-const icon12 = `${imagePath}/categoryicons/ladders/weight.svg`;
-const icon13 = `${imagePath}/categoryicons/ladders/wheel_size.svg`;
-const icon14 = `${imagePath}/categoryicons/ladders/tool_type.svg`;
+const icon1 = `${imagePath}/categoryicons/excurtions/assembly_required.svg`;
+const icon2 = `${imagePath}/categoryicons/excurtions/battery_life.svg`;
+const icon3 = `${imagePath}/categoryicons/excurtions/condition.svg`;
+const icon4 = `${imagePath}/categoryicons/excurtions/dimensions.svg`;
+const icon5 = `${imagePath}/categoryicons/excurtions/height.svg`;
+const icon6 = `${imagePath}/categoryicons/excurtions/instructions.svg`;
+const icon7 = `${imagePath}/categoryicons/excurtions/load_capacity.svg`;
+const icon8 = `${imagePath}/categoryicons/excurtions/material.svg`;
+const icon9 = `${imagePath}/categoryicons/excurtions/number_of_steps.svg`;
+const icon10 = `${imagePath}/categoryicons/excurtions/power_source.svg`;
+const icon11 = `${imagePath}/categoryicons/excurtions/style.svg`;
+const icon12 = `${imagePath}/categoryicons/excurtions/weight.svg`;
+const icon13 = `${imagePath}/categoryicons/excurtions/wheel_size.svg`;
+const icon14 = `${imagePath}/categoryicons/excurtions/tool_type.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
 export {
@@ -195,7 +195,7 @@ const LaddersandScaffoldingWheelSize = [
   { value: '12 inches', label: '12 inches' }
 ];
 
-function Ladders({ onDataChange, initialState, isOpen }) {
+function Excurtions({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   
@@ -491,13 +491,13 @@ function Ladders({ onDataChange, initialState, isOpen }) {
   );
 }
 
-Ladders.propTypes = {
+Excurtions.propTypes = {
   onDataChange: PropTypes.func.isRequired,
   initialState: PropTypes.object,
   isOpen: PropTypes.bool,
 };
 
-Ladders.defaultProps = {
+Excurtions.defaultProps = {
   
   isOpen: false,
 };

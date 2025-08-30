@@ -372,7 +372,7 @@ class TourPageController extends JsonApiController
 
                     'category' => "tours",
 
-                    'jobtype' => $service->theme,
+                    'jobtype' => $service->brand_name,
 
 
 
@@ -493,9 +493,9 @@ class TourPageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->theme,
 
 
+                            'jobtype' => $recentlisting->brand_name,
                             'images' => $recentlisting->servicesimg->map(function ($image) {
                                 return [
 

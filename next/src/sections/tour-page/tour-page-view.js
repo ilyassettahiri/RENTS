@@ -168,7 +168,7 @@ export default function TourPageView({ params, serviceData}) {
                   <ListingSummary
                     specifications={memoizedserviceData.specifications}
                     description={memoizedserviceData.description}
-                    category="activities"
+                    category="tours"
                   />
 
                   <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 4 }} />
@@ -198,7 +198,7 @@ export default function TourPageView({ params, serviceData}) {
 
 
               <Review
-                category="activities"
+                category="tours"
                 url={url}
                 reviews={memoizedserviceData.reviewsListings}
                 seller={memoizedserviceData.seller}
