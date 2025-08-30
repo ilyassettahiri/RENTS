@@ -3455,7 +3455,7 @@ class ListingController extends JsonApiController
 
 
 
-                $laddersData = $request->input('data.attributes.ladders');
+                $laddersData = $request->input('data.attributes.excurtions');
 
 
 
@@ -3481,17 +3481,23 @@ class ListingController extends JsonApiController
                                 $ladder->startdate  = $startdate ;
                                 $ladder->enddate = $enddate;
                                 // Storing additional data from laddersData
-                                $ladder->tool_type = $laddersData['toolType'] ?? null;
-                                $ladder->condition = $laddersData['condition'] ?? null;
-                                $ladder->power_source = $laddersData['powerSource'] ?? null;
-                                $ladder->material = $laddersData['material'] ?? null;
-                                $ladder->height = $laddersData['height'] ?? null;
-                                $ladder->weight = $laddersData['weight'] ?? null;
-                                $ladder->number_of_steps = $laddersData['numberOfSteps'] ?? null;
-                                $ladder->load_capacity = $laddersData['loadCapacity'] ?? null;
-                                $ladder->battery_life = $laddersData['batteryLife'] ?? null;
-                                $ladder->style = is_array($laddersData['style']) ? implode(', ', $laddersData['style']) : $laddersData['style'];
-                                $ladder->wheel_size = $laddersData['wheelSize'] ?? null;
+                                $ladder->tool_type = $laddersData['excursionType'] ?? null;
+                                $ladder->condition = $laddersData['duration'] ?? null;
+                                $ladder->power_source = $laddersData['meetingPoint'] ?? null;
+
+                                $ladder->material = is_array($laddersData['includes']) ? implode(', ', $laddersData['includes']) : $laddersData['includes'];
+
+                                $ladder->height = is_array($laddersData['notIncluded']) ? implode(', ', $laddersData['notIncluded']) : $laddersData['notIncluded'];
+
+
+                                $ladder->weight = $laddersData['groupSize'] ?? null;
+
+                                $ladder->number_of_steps = is_array($laddersData['languages']) ? implode(', ', $laddersData['languages']) : $laddersData['languages'];
+
+
+
+                                $ladder->load_capacity = $laddersData['accessibility'] ?? null;
+
 
 
                                 $ladder->more_details = is_array($laddersData['moreDetails']) ? implode(', ', $laddersData['moreDetails']) : $laddersData['moreDetails'];
@@ -7831,7 +7837,7 @@ class ListingController extends JsonApiController
 
 
 
-                $laddersData = $request->input('attributes.ladders');
+                $laddersData = $request->input('attributes.excurtions');
 
 
 
@@ -7857,20 +7863,29 @@ class ListingController extends JsonApiController
                                 $ladder->startdate  = $startdate ;
                                 $ladder->enddate = $enddate;
                                 // Storing additional data from laddersData
-                                $ladder->tool_type = $laddersData['toolType'] ?? null;
-                                $ladder->condition = $laddersData['condition'] ?? null;
-                                $ladder->power_source = $laddersData['powerSource'] ?? null;
-                                $ladder->material = $laddersData['material'] ?? null;
-                                $ladder->height = $laddersData['height'] ?? null;
-                                $ladder->weight = $laddersData['weight'] ?? null;
-                                $ladder->number_of_steps = $laddersData['numberOfSteps'] ?? null;
-                                $ladder->load_capacity = $laddersData['loadCapacity'] ?? null;
-                                $ladder->battery_life = $laddersData['batteryLife'] ?? null;
-                                $ladder->style = is_array($laddersData['style']) ? implode(', ', $laddersData['style']) : $laddersData['style'];
-                                $ladder->wheel_size = $laddersData['wheelSize'] ?? null;
+
+                                  // Storing additional data from laddersData
+                                $ladder->tool_type = $laddersData['excursionType'] ?? null;
+                                $ladder->condition = $laddersData['duration'] ?? null;
+                                $ladder->power_source = $laddersData['meetingPoint'] ?? null;
+
+                                $ladder->material = is_array($laddersData['includes']) ? implode(', ', $laddersData['includes']) : $laddersData['includes'];
+
+                                $ladder->height = is_array($laddersData['notIncluded']) ? implode(', ', $laddersData['notIncluded']) : $laddersData['notIncluded'];
+
+
+                                $ladder->weight = $laddersData['groupSize'] ?? null;
+
+                                $ladder->number_of_steps = is_array($laddersData['languages']) ? implode(', ', $laddersData['languages']) : $laddersData['languages'];
+
+
+
+                                $ladder->load_capacity = $laddersData['accessibility'] ?? null;
+
 
 
                                 $ladder->more_details = is_array($laddersData['moreDetails']) ? implode(', ', $laddersData['moreDetails']) : $laddersData['moreDetails'];
+
 
 
 

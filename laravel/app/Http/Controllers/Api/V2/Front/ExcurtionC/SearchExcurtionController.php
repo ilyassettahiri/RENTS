@@ -207,10 +207,10 @@ class SearchExcurtionController extends JsonApiController
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            // Create an array of objects containing the category 'services' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+            // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+            $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                 return [
-                    'category' => 'services', // Hardcode 'services' as the category
+                    'category' => 'excurtions', // Hardcode 'excurtions' as the category
                     'id' => $serviceId,       // The ID of the service
                 ];
             })->values()->toArray(); // Use values() to reindex the array correctly
@@ -232,7 +232,7 @@ class SearchExcurtionController extends JsonApiController
 
 
 
-            $query = Service::query();
+            $query = Ladder::query();
 
 
 
@@ -262,7 +262,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'services',
+                    'type' => 'excurtions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -279,12 +279,12 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'services',
+                        'category' => 'excurtions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,
@@ -336,7 +336,7 @@ class SearchExcurtionController extends JsonApiController
         } else {
 
 
-            $query = Service::query();
+            $query = Ladder::query();
 
             if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
 
@@ -368,7 +368,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'services',
+                    'type' => 'excurtions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -385,7 +385,7 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'services',
+                        'category' => 'excurtions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
@@ -472,10 +472,10 @@ class SearchExcurtionController extends JsonApiController
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-                // Create an array of objects containing the category 'services' and the corresponding service IDs
-                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+                // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+                $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                     return [
-                        'category' => 'services', // Hardcode 'services' as the category
+                        'category' => 'excurtions', // Hardcode 'excurtions' as the category
                         'id' => $serviceId,       // The ID of the service
                     ];
                 })->values()->toArray(); // Use values() to reindex the array correctly
@@ -484,7 +484,7 @@ class SearchExcurtionController extends JsonApiController
 
 
 
-            $query = Service::query();
+            $query = Ladder::query();
 
             if ($city === 'morocco') {
 
@@ -536,7 +536,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'services',
+                    'type' => 'excurtions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -553,12 +553,12 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'services',
+                        'category' => 'excurtions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,
@@ -642,10 +642,10 @@ class SearchExcurtionController extends JsonApiController
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-                // Create an array of objects containing the category 'services' and the corresponding service IDs
-                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+                // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+                $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                     return [
-                        'category' => 'services', // Hardcode 'services' as the category
+                        'category' => 'excurtions', // Hardcode 'excurtions' as the category
                         'id' => $serviceId,       // The ID of the service
                     ];
                 })->values()->toArray(); // Use values() to reindex the array correctly
@@ -706,7 +706,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'services',
+                    'type' => 'excurtions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -723,12 +723,12 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'services',
+                        'category' => 'excurtions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,

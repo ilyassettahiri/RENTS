@@ -831,17 +831,15 @@ function CreateListing() {
     });
 
     const [excurtionsData, setExcurtionsData] = useState({
-      toolType: '',
-      condition: '',
-      powerSource: '',
-      material: '',
-      height: '',
-      weight: '',
-      numberOfSteps: '',
-      loadCapacity: '',
-      batteryLife: '',
-      style: [],
-      wheelSize: '',
+      excursionType: '',
+      duration: '',
+      meetingPoint: '',
+      includes: [],
+      notIncluded: [],
+      groupSize: '',
+      languages: [],
+      accessibility: '',
+      
       moreDetails: [],
 
     });

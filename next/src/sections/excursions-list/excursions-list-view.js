@@ -111,8 +111,8 @@ export default function ExcursionsListView({ listingData }) {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services',getsearchKeyword, currentPage],
-    queryFn: () => CrudService.getSearchServiceListings(getsearchKeyword, currentPage),
+    queryKey: ['excurtions',getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchExcurtionListings(getsearchKeyword, currentPage),
     initialData: currentPage === 1 ? listingData : undefined,
 
 

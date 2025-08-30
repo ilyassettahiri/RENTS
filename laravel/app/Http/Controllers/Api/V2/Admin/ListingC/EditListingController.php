@@ -2690,17 +2690,15 @@ class EditListingController extends Controller
 
 
                                             'excurtions' => [
-                                                'toolType' => $this->listingcategory->tool_type,
-                                                'condition' => $this->listingcategory->condition,
-                                                'powerSource' => $this->listingcategory->power_source,
-                                                'material' => $this->listingcategory->material,
-                                                'height' => $this->listingcategory->height,
-                                                'weight' => $this->listingcategory->weight,
-                                                'numberOfSteps' => $this->listingcategory->number_of_steps,
-                                                'loadCapacity' => $this->listingcategory->load_capacity,
-                                                'batteryLife' => $this->listingcategory->battery_life,
-                                                'style' => explode(', ', $this->listingcategory->style),
-                                                'wheelSize' => $this->listingcategory->wheel_size,
+                                                'excursionType' => $this->listingcategory->tool_type,
+                                                'duration' => $this->listingcategory->condition,
+                                                'meetingPoint' => $this->listingcategory->power_source,
+                                                'includes' => explode(', ', $this->listingcategory->material),
+                                                'notIncluded' => explode(', ', $this->listingcategory->height),
+                                                'groupSize' => $this->listingcategory->weight,
+                                                'languages' => explode(', ', $this->listingcategory->number_of_steps),
+                                                'accessibility' => $this->listingcategory->load_capacity,
+
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

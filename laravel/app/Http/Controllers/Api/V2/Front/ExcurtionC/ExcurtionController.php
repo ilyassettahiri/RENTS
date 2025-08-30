@@ -21,6 +21,8 @@ use App\Models\Onlinestore;
 use App\Models\Listing;
 
 use App\Models\User;
+use App\Models\Ladder  ;
+use App\Models\Laddersimg  ;
 
 
 use App\Models\Favorite;
@@ -47,7 +49,7 @@ class ExcurtionController extends JsonApiController
 
 
 
-        $services = Service::orderBy('created_at', 'desc')->get();
+        $services = Ladder::orderBy('created_at', 'desc')->get();
 
 
         $authuser = Auth::user();
@@ -59,10 +61,10 @@ class ExcurtionController extends JsonApiController
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            // Create an array of objects containing the category 'services' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
+            // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+            $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                 return [
-                    'category' => 'services', // Hardcode 'services' as the category
+                    'category' => 'excurtion', // Hardcode 'excurtions' as the category
                     'id' => $serviceId,       // The ID of the service
                 ];
             })->values()->toArray(); // Use values() to reindex the array correctly
@@ -85,7 +87,7 @@ class ExcurtionController extends JsonApiController
             $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0;
 
             return [
-                'type' => 'services',
+                'type' => 'excurtions',
                 'id' => $service->id,
                 'attributes' => [
                     'title' => $service->title,
@@ -99,9 +101,9 @@ class ExcurtionController extends JsonApiController
 
                     'averageRating' => $averageRating, // Include average rating
 
-                    'jobtype' => $service->type_service,
+                    'jobtype' => $service->brand_name,
 
-                    'category' => 'services',
+                    'category' => 'tours',
                     'url' => $service->url,
                     'created_at' => $service->created_at,
                     'picture' => $service->picture,

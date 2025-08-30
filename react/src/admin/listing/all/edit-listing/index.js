@@ -662,21 +662,19 @@ function EditListing() {
   });
       
 
-  const [excurtionsData, setExcurtionsData] = useState({
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    material: '',
-    height: '',
-    weight: '',
-    numberOfSteps: '',
-    loadCapacity: '',
-    batteryLife: '',
-    style: [],
-    wheelSize: '',
-    moreDetails: [],
+    const [excurtionsData, setExcurtionsData] = useState({
+      excursionType: '',
+      duration: '',
+      meetingPoint: '',
+      includes: [],
+      notIncluded: [],
+      groupSize: '',
+      languages: [],
+      accessibility: '',
+      
+      moreDetails: [],
 
-  });
+    });
 
   const [laptopsData, setLaptopsData] = useState({
     ram: '',
@@ -2131,17 +2129,15 @@ function EditListing() {
             
 
             setExcurtionsData({
-              toolType: fetchedData.excurtions.toolType || '',
-              condition: fetchedData.excurtions.condition || '',
-              powerSource: fetchedData.excurtions.powerSource || '',
-              material: fetchedData.excurtions.material || '',
-              height: fetchedData.excurtions.height || '',
-              weight: fetchedData.excurtions.weight || '',
-              numberOfSteps: fetchedData.excurtions.numberOfSteps || '',
-              loadCapacity: fetchedData.excurtions.loadCapacity || '',
-              batteryLife: fetchedData.excurtions.batteryLife || '',
-              style: fetchedData.excurtions.style || [],
-              wheelSize: fetchedData.excurtions.wheelSize || '',
+              excursionType: fetchedData.excurtions.excursionType || '',
+              duration: fetchedData.excurtions.duration || '',
+              meetingPoint: fetchedData.excurtions.meetingPoint || '',
+              includes: fetchedData.excurtions.includes || [],
+              notIncluded: fetchedData.excurtions.notIncluded || [],
+              groupSize: fetchedData.excurtions.groupSize || '',
+              languages: fetchedData.excurtions.languages || [],
+              accessibility: fetchedData.excurtions.accessibility || '',
+              
               moreDetails: fetchedData.excurtions.moreDetails || [],
             });
 

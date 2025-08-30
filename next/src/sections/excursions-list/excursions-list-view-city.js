@@ -156,8 +156,8 @@ export default function ExcursionsListViewCity({listingData, params }) {
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['services', city, getsearchKeyword, currentPage],
-    queryFn: () => CrudService.getSearchServiceCity(city, getsearchKeyword, currentPage),
+    queryKey: ['excurtions', city, getsearchKeyword, currentPage],
+    queryFn: () => CrudService.getSearchExcurtionCity(city, getsearchKeyword, currentPage),
     initialData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {

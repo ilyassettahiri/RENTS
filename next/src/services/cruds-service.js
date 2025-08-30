@@ -280,6 +280,23 @@ class CrudService {
   };
 
 
+
+
+  getSearchExcurtionCity = async (city, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchexcurtion/${city}`;
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
   getSearchRestaurantType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchrestaurant/${city}/${type}`;
 
@@ -315,6 +332,25 @@ class CrudService {
 
   getSearchTourType = async (city, type, searchKeyword = '', currentPage) => {
     const searchjobcityEndpoint = `searchtour/${city}/${type}`;
+
+
+    let queryParams = `?page=${currentPage}`;
+
+    if (searchKeyword) {
+      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+    }
+
+    const url = `${searchjobcityEndpoint}${queryParams}`;
+
+    return HttpService.get(url);
+  };
+
+
+
+
+
+  getSearchExcurtionType = async (city, type, searchKeyword = '', currentPage) => {
+    const searchjobcityEndpoint = `searchexcurtion/${city}/${type}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -447,6 +483,25 @@ class CrudService {
 
 
 
+
+    getSearchExcurtionListings = async (searchKeyword = '', currentPage) => {
+      const searchservicelistingsEndpoint = "excurtion/search";
+
+
+      let queryParams = `?page=${currentPage}`;
+
+      if (searchKeyword) {
+        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
+      }
+
+      const url = `${searchservicelistingsEndpoint}${queryParams}`;
+
+      return HttpService.get(url);
+    };
+
+
+
+
         // Search Business
         getSearchBusinessListings = async (searchParams = {}, currentPage) => {
           const searchBusinessListingsEndpoint = "business/search";
@@ -495,6 +550,11 @@ class CrudService {
 
         getTour = async () => {
           const serviceEndpoint = "tour";
+          return HttpService.get(serviceEndpoint);
+        };
+
+        getExcurtion = async () => {
+          const serviceEndpoint = "excurtion";
           return HttpService.get(serviceEndpoint);
         };
 

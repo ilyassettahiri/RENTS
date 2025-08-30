@@ -55,16 +55,7 @@ export {
 };
 
 
-const MoreDetails = [
-  { value: 'Safety Features', label: 'Safety Features' },
-  { value: 'Weight Capacity', label: 'Weight Capacity' },
-  { value: 'Versatility', label: 'Versatility' },
-  { value: 'Portability', label: 'Portability' },
-  { value: 'Durability', label: 'Durability' },
-  { value: 'Easy Setup', label: 'Easy Setup' },
-  { value: 'Adjustable Height', label: 'Adjustable Height' },
-  { value: 'Maintenance Requirements', label: 'Maintenance Requirements' }
-];
+
 
 
 
@@ -195,6 +186,52 @@ const LaddersandScaffoldingWheelSize = [
   { value: '12 inches', label: '12 inches' }
 ];
 
+export const ExcursionsAccessibility = [
+  { value: 'Wheelchair Accessible', label: 'Wheelchair Accessible' },
+  { value: 'Not Wheelchair Accessible', label: 'Not Wheelchair Accessible' },
+  { value: 'Stroller Accessible', label: 'Stroller Accessible' },
+  { value: 'Not Recommended for Pregnant Travelers', label: 'Not Recommended for Pregnant Travelers' },
+  { value: 'Not Recommended for Travelers with Medical Conditions', label: 'Not Recommended for Travelers with Medical Conditions' },
+];
+
+export const MoreDetails = [
+  { value: 'Free Cancellation Available', label: 'Free Cancellation Available' },
+  { value: 'Instant Confirmation', label: 'Instant Confirmation' },
+  { value: 'Private Tour Available', label: 'Private Tour Available' },
+  { value: 'Small Group Experience', label: 'Small Group Experience' },
+  { value: 'Hotel Pickup & Drop-off', label: 'Hotel Pickup & Drop-off' },
+  { value: 'Flexible Schedule', label: 'Flexible Schedule' },
+  { value: 'Local Guide Included', label: 'Local Guide Included' },
+];
+
+export const ExcursionsLanguages = [
+  { value: 'English', label: 'English' },
+  { value: 'French', label: 'French' },
+  { value: 'Arabic', label: 'Arabic' },
+  { value: 'Spanish', label: 'Spanish' },
+  { value: 'German', label: 'German' },
+  { value: 'Italian', label: 'Italian' },
+];
+
+export const ExcursionsNotIncluded = [
+  { value: 'Drinks', label: 'Drinks' },
+  { value: 'Tips/Gratuities', label: 'Tips/Gratuities' },
+  { value: 'Personal Expenses', label: 'Personal Expenses' },
+  { value: 'Travel Insurance', label: 'Travel Insurance' },
+  { value: 'Entrance Fees', label: 'Entrance Fees' },
+];
+
+export const ExcursionsIncludes = [
+  { value: 'Transportation', label: 'Transportation' },
+  { value: 'Meals Included', label: 'Meals Included' },
+  { value: 'Professional Guide', label: 'Professional Guide' },
+  { value: 'Attraction Tickets', label: 'Attraction Tickets' },
+  { value: 'Equipment Provided', label: 'Equipment Provided' },
+  { value: 'Snacks', label: 'Snacks' },
+  { value: 'Bottled Water', label: 'Bottled Water' },
+];
+
+
 function Excurtions({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
@@ -227,7 +264,7 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
       <CollapseList
         image={<img src={icon14} style={{ width: '40px' }} />}
-        title="Tool Type"
+        title="Excursion Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -237,10 +274,10 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="toolType"
-            placeholder="Eg: Extension Ladder"
-            value={initiallistingsData.toolType}
-            onChange={(e) => handleSelectChange("toolType", e.target.value)}
+            name="excursionType"
+            placeholder="Eg: Desert Safari, City Tour"
+            value={initiallistingsData.excursionType}
+            onChange={(e) => handleSelectChange("excursionType", e.target.value)}
           />
 
 
@@ -250,17 +287,21 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Condition"
+        title="Duration"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >
-        <OneSelect
-          name="condition"
-          options={LaddersandScaffoldingCondition}
-          value={initiallistingsData.condition}
-          onChange={(option) => handleSelectChange("condition", option.value)}
-        />
+        
 
+
+          <FormField
+            
+            type="text"
+            name="condition"
+            placeholder="Eg: 4 hours, 1 day"
+            value={initiallistingsData.condition}
+            onChange={(e) => handleSelectChange("condition", e.target.value)}
+          />
 
 
 
@@ -269,7 +310,7 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon10} style={{ width: '40px' }} />}
-        title="Power Source"
+        title="Meeting Point"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
@@ -277,21 +318,20 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="powerSource"
-            placeholder="Eg: Electric"
-            value={initiallistingsData.powerSource}
-            onChange={(e) => handleSelectChange("powerSource", e.target.value)}
-          />
+            <FormField
+              type="text"
+              name="meetingPoint"
+              placeholder="Eg: Marrakech City Center"
+              value={initiallistingsData.meetingPoint}
+              onChange={(e) => handleSelectChange("meetingPoint", e.target.value)}
+            />
 
 
 
       </CollapseList>
       <CollapseList
         image={<img src={icon8} style={{ width: '40px' }} />}
-        title="Material"
+        title="Includes"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
@@ -299,13 +339,11 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="material"
-            placeholder="Eg: Aluminum"
-            value={initiallistingsData.material}
-            onChange={(e) => handleSelectChange("material", e.target.value)}
+          <MultSelect
+            name="includes"
+            options={ExcursionsIncludes} // e.g. Transport, Meals, Guide, Tickets
+            value={initiallistingsData.includes}
+            onChange={(options) => handleSelectChange("includes", options)}
           />
 
 
@@ -314,7 +352,7 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Height"
+        title="Not Included"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
@@ -322,13 +360,11 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="height"
-            placeholder="Eg: 10 cm"
-            value={initiallistingsData.height}
-            onChange={(e) => handleSelectChange("height", e.target.value)}
+          <MultSelect
+            name="notIncluded"
+            options={ExcursionsNotIncluded} // e.g. Drinks, Tips, Personal Expenses
+            value={initiallistingsData.notIncluded}
+            onChange={(options) => handleSelectChange("notIncluded", options)}
           />
 
 
@@ -336,7 +372,7 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon12} style={{ width: '40px' }} />}
-        title="Weight"
+        title="Group Size"
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
       >
@@ -345,36 +381,30 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
           <FormField
-            
             type="text"
-            name="weight"
-            placeholder="Eg: 50 kg"
-            value={initiallistingsData.weight}
-            onChange={(e) => handleSelectChange("weight", e.target.value)}
+            name="groupSize"
+            placeholder="Eg: Max 15 people"
+            value={initiallistingsData.groupSize}
+            onChange={(e) => handleSelectChange("groupSize", e.target.value)}
           />
-
-
 
 
       </CollapseList>
       <CollapseList
         image={<img src={icon9} style={{ width: '40px' }} />}
-        title="Number of Steps"
+        title="Languages"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
         
 
 
-          <FormField
-            
-            type="text"
-            name="numberOfSteps"
-            placeholder="Eg: 5"
-            value={initiallistingsData.numberOfSteps}
-            onChange={(e) => handleSelectChange("numberOfSteps", e.target.value)}
+          <MultSelect
+            name="languages"
+            options={ExcursionsLanguages} // e.g. English, French, Arabic, Spanish
+            value={initiallistingsData.languages}
+            onChange={(options) => handleSelectChange("languages", options)}
           />
-
 
 
 
@@ -383,7 +413,8 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Load Capacity"
+        title="Accessibility"
+
         open={collapse8}
         onClick={() => setCollapse8(!collapse8)}
       >
@@ -392,37 +423,11 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            
-            type="text"
-            name="loadCapacity"
-            placeholder="Eg: 300 kg"
-            value={initiallistingsData.loadCapacity}
-            onChange={(e) => handleSelectChange("loadCapacity", e.target.value)}
-          />
-
-
-
-
-
-
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
-        title="Battery Life"
-        open={collapse9}
-        onClick={() => setCollapse9(!collapse9)}
-      >
-        
-
-
-          <FormField
-            
-            type="text"
-            name="batteryLife"
-            placeholder="Eg: 2 hrs"
-            value={initiallistingsData.batteryLife}
-            onChange={(e) => handleSelectChange("batteryLife", e.target.value)}
+          <OneSelect
+            name="accessibility"
+            options={ExcursionsAccessibility} // e.g. Wheelchair Accessible: Yes/No
+            value={initiallistingsData.accessibility}
+            onChange={(option) => handleSelectChange("accessibility", option.value)}
           />
 
 
@@ -430,50 +435,7 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
-      <CollapseList
-        image={<img src={icon11} style={{ width: '40px' }} />}
-        title="Style"
-        open={collapse10}
-        onClick={() => setCollapse10(!collapse10)}
-      >
-        <MultSelect
-          name="style"
-          options={LaddersandScaffoldingStyle}
-          value={initiallistingsData.style}
-          onChange={(options) => handleSelectChange("style", options)}
-        />
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon13} style={{ width: '40px' }} />}
-        title="Wheel Size"
-        open={collapse11}
-        onClick={() => setCollapse11(!collapse11)}
-      >
-        <OneSelect
-          name="wheelSize"
-          options={LaddersandScaffoldingWheelSize}
-          value={initiallistingsData.wheelSize}
-          onChange={(option) => handleSelectChange("wheelSize", option.value)}
-        />
-
-
-
-
-          <FormField
-            
-            type="text"
-            name="wheelSize"
-            placeholder="Eg: 20 cm"
-            value={initiallistingsData.wheelSize}
-            onChange={(e) => handleSelectChange("wheelSize", e.target.value)}
-          />
-
-
-
-
-
-      </CollapseList>
-
+      
       <CollapseList
         image={<img src={icon30} style={{ width: "40px" }} />}
         title="More Details"
@@ -504,4 +466,4 @@ Excurtions.defaultProps = {
 
 
 
-export default Ladders;
+export default Excurtions;

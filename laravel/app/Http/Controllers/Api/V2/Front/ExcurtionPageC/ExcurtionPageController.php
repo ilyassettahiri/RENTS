@@ -250,7 +250,7 @@ class ExcurtionPageController extends JsonApiController
             $mechanicaltool_ids = array_filter($favorites->pluck('mechanicaltool_id')->toArray());
             $powertool_ids = array_filter($favorites->pluck('powertool_id')->toArray());
             $pressurewasher_ids = array_filter($favorites->pluck('pressurewasher_id')->toArray());
-            $service_ids = array_filter($favorites->pluck('service_id')->toArray());
+            $ladder_ids = array_filter($favorites->pluck('ladder_id')->toArray());
             $boat_ids = array_filter($favorites->pluck('boat_id')->toArray());
             $camion_ids = array_filter($favorites->pluck('camion_id')->toArray());
             $caravan_ids = array_filter($favorites->pluck('caravan_id')->toArray());
@@ -309,7 +309,7 @@ class ExcurtionPageController extends JsonApiController
                 $mechanicaltool_ids,
                 $powertool_ids,
                 $pressurewasher_ids,
-                $service_ids,
+                $ladder_ids,
                 $boat_ids,
                 $camion_ids,
                 $caravan_ids,
@@ -440,7 +440,7 @@ class ExcurtionPageController extends JsonApiController
 
 
 
-                    'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
+                    'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
 
 
                         return [
@@ -489,7 +489,7 @@ class ExcurtionPageController extends JsonApiController
 
 
                             'id' => $recentlisting->id,
-                            'category' => 'services',
+                            'category' => 'excurtions',
                             'url' => $recentlisting->url,
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
