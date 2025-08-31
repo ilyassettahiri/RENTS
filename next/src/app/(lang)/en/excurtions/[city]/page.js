@@ -143,7 +143,7 @@ export default async function ExcursionsPageCity ({ params }) {
 
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/searchexcurtion/${city}?page=1`;
+  const listingEndpoint = `${API_URL}/searchexcursion/${city}?page=1`;
 
   const authToken = cookies().get('authToken')?.value;
 

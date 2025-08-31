@@ -88,7 +88,7 @@ import Furnitures from 'admin/listing/all/create-listing/components/ListingDetai
 import Houseappliances from 'admin/listing/all/create-listing/components/ListingDetail/Houseappliances';
 
 import Electricaltools from 'admin/listing/all/create-listing/components/ListingDetail/Electricaltools';
-import Excurtions from 'admin/listing/all/create-listing/components/ListingDetail/Excurtions';
+import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 import Mechanicaltools from 'admin/listing/all/create-listing/components/ListingDetail/Mechanicaltools';
 import Powertools from 'admin/listing/all/create-listing/components/ListingDetail/Powertools';
 import Pressurewashers from 'admin/listing/all/create-listing/components/ListingDetail/Pressurewashers';
@@ -150,7 +150,7 @@ const MusicalsIcon = `${imagePath}/categories/Musicals.svg`;
 const FurnituresIcon = `${imagePath}/categories/Furnitures.svg`;
 const HouseappliancesIcon = `${imagePath}/categories/Houseappliances.svg`;
 const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
-const ExcurtionsIcon = `${imagePath}/categories/Excurtions.svg`;
+const ExcursionsIcon = `${imagePath}/categories/excursions.svg`;
 const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
 const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
@@ -208,7 +208,7 @@ export {
   FurnituresIcon,
   HouseappliancesIcon,
   ElectricaltoolsIcon,
-  ExcurtionsIcon,
+  ExcursionsIcon,
   MechanicaltoolsIcon,
   PowertoolsIcon,
   PressurewashersIcon,
@@ -662,7 +662,7 @@ function EditListing() {
   });
       
 
-    const [excurtionsData, setExcurtionsData] = useState({
+    const [excursionsData, setExcursionsData] = useState({
       excursionType: '',
       duration: '',
       meetingPoint: '',
@@ -2125,20 +2125,20 @@ function EditListing() {
 
             break;
           }
-          case 'excurtions': {
+          case 'excursions': {
             
 
-            setExcurtionsData({
-              excursionType: fetchedData.excurtions.excursionType || '',
-              duration: fetchedData.excurtions.duration || '',
-              meetingPoint: fetchedData.excurtions.meetingPoint || '',
-              includes: fetchedData.excurtions.includes || [],
-              notIncluded: fetchedData.excurtions.notIncluded || [],
-              groupSize: fetchedData.excurtions.groupSize || '',
-              languages: fetchedData.excurtions.languages || [],
-              accessibility: fetchedData.excurtions.accessibility || '',
+            setExcursionsData({
+              excursionType: fetchedData.excursions.excursionType || '',
+              duration: fetchedData.excursions.duration || '',
+              meetingPoint: fetchedData.excursions.meetingPoint || '',
+              includes: fetchedData.excursions.includes || [],
+              notIncluded: fetchedData.excursions.notIncluded || [],
+              groupSize: fetchedData.excursions.groupSize || '',
+              languages: fetchedData.excursions.languages || [],
+              accessibility: fetchedData.excursions.accessibility || '',
               
-              moreDetails: fetchedData.excurtions.moreDetails || [],
+              moreDetails: fetchedData.excursions.moreDetails || [],
             });
 
             break;
@@ -2708,8 +2708,8 @@ function EditListing() {
     }));
   };
   
-  const updateExcurtionsData = (field, value) => {
-    setExcurtionsData(prevData => ({
+  const updateExcursionsData = (field, value) => {
+    setExcursionsData(prevData => ({
       ...prevData,
       [field]: value
     }));
@@ -2905,8 +2905,8 @@ function EditListing() {
         return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={true}/>;
       case 'electrical-tools':
         return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={true}/>;
-      case 'excurtions':
-        return <Excurtions onDataChange={updateExcurtionsData} initialState={excurtionsData} isOpen={true}/>;
+      case 'excursions':
+        return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={true}/>;
       case 'mechanical-tools':
         return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={true}/>;
       case 'power-tools':
@@ -3246,7 +3246,7 @@ function EditListing() {
             ...(selectedCategory.value === 'furniture' && { furnitures: furnituresData }),
             ...(selectedCategory.value === 'home-appliances' && { houseappliances: houseappliancesData }),
             ...(selectedCategory.value === 'electrical-tools' && { electricaltools: electricaltoolsData }),
-            ...(selectedCategory.value === 'excurtions' && { excurtions: excurtionsData }),
+            ...(selectedCategory.value === 'excursions' && { excursions: excursionsData }),
             ...(selectedCategory.value === 'mechanical-tools' && { mechanicaltools: mechanicaltoolsData }),
             ...(selectedCategory.value === 'power-tools' && { powertools: powertoolsData }),
             ...(selectedCategory.value === 'pressure-washers' && { pressurewashers: pressurewashersData }),
@@ -3439,7 +3439,7 @@ function EditListing() {
                                         { value: "routers", label: t("Routers"), icon: RoutersIcon },
                                         { value: "tablets", label: t("Tablets"), icon: TablettesIcon },
                                         { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
-                                        { value: "excurtions", label: t("Excurtions"), icon: ExcurtionsIcon },
+                                        { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                                         { value: "power-tools", label: t("Power Tools"), icon: PowertoolsIcon },
                                         { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },

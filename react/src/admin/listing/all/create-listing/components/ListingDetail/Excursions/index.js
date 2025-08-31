@@ -20,20 +20,20 @@ import MultSelect from "admin/components/MultSelect";
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 // Define the dynamic paths for each image
-const icon1 = `${imagePath}/categoryicons/excurtions/assembly_required.svg`;
-const icon2 = `${imagePath}/categoryicons/excurtions/battery_life.svg`;
-const icon3 = `${imagePath}/categoryicons/excurtions/condition.svg`;
-const icon4 = `${imagePath}/categoryicons/excurtions/dimensions.svg`;
-const icon5 = `${imagePath}/categoryicons/excurtions/height.svg`;
-const icon6 = `${imagePath}/categoryicons/excurtions/instructions.svg`;
-const icon7 = `${imagePath}/categoryicons/excurtions/load_capacity.svg`;
-const icon8 = `${imagePath}/categoryicons/excurtions/material.svg`;
-const icon9 = `${imagePath}/categoryicons/excurtions/number_of_steps.svg`;
-const icon10 = `${imagePath}/categoryicons/excurtions/power_source.svg`;
-const icon11 = `${imagePath}/categoryicons/excurtions/style.svg`;
-const icon12 = `${imagePath}/categoryicons/excurtions/weight.svg`;
-const icon13 = `${imagePath}/categoryicons/excurtions/wheel_size.svg`;
-const icon14 = `${imagePath}/categoryicons/excurtions/tool_type.svg`;
+const icon1 = `${imagePath}/categoryicons/excursions/assembly_required.svg`;
+const icon2 = `${imagePath}/categoryicons/excursions/battery_life.svg`;
+const icon3 = `${imagePath}/categoryicons/excursions/condition.svg`;
+const icon4 = `${imagePath}/categoryicons/excursions/dimensions.svg`;
+const icon5 = `${imagePath}/categoryicons/excursions/height.svg`;
+const icon6 = `${imagePath}/categoryicons/excursions/instructions.svg`;
+const icon7 = `${imagePath}/categoryicons/excursions/load_capacity.svg`;
+const icon8 = `${imagePath}/categoryicons/excursions/material.svg`;
+const icon9 = `${imagePath}/categoryicons/excursions/number_of_steps.svg`;
+const icon10 = `${imagePath}/categoryicons/excursions/power_source.svg`;
+const icon11 = `${imagePath}/categoryicons/excursions/style.svg`;
+const icon12 = `${imagePath}/categoryicons/excursions/weight.svg`;
+const icon13 = `${imagePath}/categoryicons/excursions/wheel_size.svg`;
+const icon14 = `${imagePath}/categoryicons/excursions/tool_type.svg`;
 const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
 export {
@@ -232,7 +232,7 @@ export const ExcursionsIncludes = [
 ];
 
 
-function Excurtions({ onDataChange, initialState, isOpen }) {
+function Excursions({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   
@@ -453,17 +453,17 @@ function Excurtions({ onDataChange, initialState, isOpen }) {
   );
 }
 
-Excurtions.propTypes = {
+Excursions.propTypes = {
   onDataChange: PropTypes.func.isRequired,
   initialState: PropTypes.object,
   isOpen: PropTypes.bool,
 };
 
-Excurtions.defaultProps = {
+Excursions.defaultProps = {
   
   isOpen: false,
 };
 
 
 
-export default Excurtions;
+export default Excursions;

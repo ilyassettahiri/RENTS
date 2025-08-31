@@ -2522,7 +2522,7 @@ class DetailListingController extends Controller
 
 
 
-            case 'excurtions':
+            case 'excursions':
 
                 $this->listingcategory = Ladder::where('url', $url)->first();
                             $this->reservations = $this->listingcategory->reservation()->orderBy('reservationstart')->get();

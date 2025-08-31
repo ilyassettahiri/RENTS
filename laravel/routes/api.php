@@ -168,11 +168,11 @@ use App\Http\Controllers\Api\V2\Front\TourPageC\DetailTourPageController;
 use App\Http\Controllers\Api\V2\Front\TourPageC\TourPageController;
 
 
-use App\Http\Controllers\Api\V2\Front\ExcurtionC\DetailExcurtionController;
-use App\Http\Controllers\Api\V2\Front\ExcurtionC\SearchExcurtionController;
-use App\Http\Controllers\Api\V2\Front\ExcurtionC\ExcurtionController;
-use App\Http\Controllers\Api\V2\Front\ExcurtionPageC\DetailExcurtionPageController;
-use App\Http\Controllers\Api\V2\Front\ExcurtionPageC\ExcurtionPageController;
+use App\Http\Controllers\Api\V2\Front\ExcursionC\DetailExcursionController;
+use App\Http\Controllers\Api\V2\Front\ExcursionC\SearchExcursionController;
+use App\Http\Controllers\Api\V2\Front\ExcursionC\ExcursionController;
+use App\Http\Controllers\Api\V2\Front\ExcursionPageC\DetailExcursionPageController;
+use App\Http\Controllers\Api\V2\Front\ExcursionPageC\ExcursionPageController;
 
 
 
@@ -434,7 +434,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
 
-    Route::get('excurtion/search', [SearchExcurtionController::class, 'getSearchExcurtionListings']);
+    Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
 
 
     Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
@@ -449,7 +449,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('tour', [TourController::class, 'index']);
 
-    Route::get('excurtion', [ExcurtionController::class, 'index']);
+    Route::get('excursion', [ExcursionController::class, 'index']);
 
 
     Route::get('business', [BusinessController::class, 'index']);
@@ -479,8 +479,8 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
 
 
-    Route::get('searchexcurtion/{city}', [SearchExcurtionController::class, 'getSearchExcurtionCity']);
-    Route::get('searchexcurtion/{city}/{type}', [SearchExcurtionController::class, 'getSearchExcurtionType']);
+    Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
+    Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
 
 
     Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
@@ -563,9 +563,9 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
     Route::get('tourpic/{url}', [TourpageController::class, 'getTourpic']);
 
 
-    Route::get('excurtions/{url}', [ExcurtionpageController::class, 'getExcurtion']);
+    Route::get('excursions/{url}', [ExcursionpageController::class, 'getExcursion']);
 
-    Route::get('excurtionpic/{url}', [ExcurtionpageController::class, 'getExcurtionpic']);
+    Route::get('excursionpic/{url}', [ExcursionpageController::class, 'getExcursionpic']);
 
 
     // Job page

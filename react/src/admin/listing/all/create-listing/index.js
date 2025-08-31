@@ -50,7 +50,7 @@ import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail
 import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
 import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
-import Excurtions from 'admin/listing/all/create-listing/components/ListingDetail/Excurtions';
+import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 
 import Sonorisations from 'admin/listing/all/create-listing/components/ListingDetail/Sonorisations';
 import Tentes from 'admin/listing/all/create-listing/components/ListingDetail/Tentes';
@@ -119,7 +119,7 @@ const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
 const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
-const ExcurtionsIcon = `${imagePath}/categories/Excurtions.svg`;
+const ExcursionsIcon = `${imagePath}/categories/excursions.svg`;
 
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
 const TentesIcon = `${imagePath}/categories/Tentes.svg`;
@@ -178,7 +178,7 @@ export {
   EclairagesIcon,
   MobiliersIcon,
   ToursIcon,
-  ExcurtionsIcon,
+  ExcursionsIcon,
   SonorisationsIcon,
   TentesIcon,
   ClothesIcon,
@@ -830,7 +830,7 @@ function CreateListing() {
 
     });
 
-    const [excurtionsData, setExcurtionsData] = useState({
+    const [excursionsData, setExcursionsData] = useState({
       excursionType: '',
       duration: '',
       meetingPoint: '',
@@ -1467,8 +1467,8 @@ function CreateListing() {
     }));
   };
 
-   const updateExcurtionsData = (field, value) => {
-    setExcurtionsData(prevData => ({
+   const updateExcursionsData = (field, value) => {
+    setExcursionsData(prevData => ({
       ...prevData,
       [field]: value
     }));
@@ -1788,8 +1788,8 @@ function CreateListing() {
             return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={false}/>;
           case 'electrical-tools':
             return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={false}/>;
-          case 'excurtions':
-            return <Excurtions onDataChange={updateExcurtionsData} initialState={excurtionsData} isOpen={false}/>;
+          case 'excursions':
+            return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={false}/>;
           case 'mechanical-tools':
             return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={false}/>;
           case 'power-tools':
@@ -2250,9 +2250,9 @@ function CreateListing() {
           formData.append(`data[attributes][electricaltools][${key}]`, electricaltoolsData[key]);
         });
         break;
-      case 'excurtions':
-        Object.keys(excurtionsData).forEach(key => {
-          formData.append(`data[attributes][excurtions][${key}]`, excurtionsData[key]);
+      case 'excursions':
+        Object.keys(excursionsData).forEach(key => {
+          formData.append(`data[attributes][excursions][${key}]`, excursionsData[key]);
         });
         break;
       case 'mechanical-tools':
@@ -2424,7 +2424,7 @@ function CreateListing() {
                             { value: "routers", label: t("Routers"), icon: RoutersIcon },
                             { value: "tablets", label: t("Tablets"), icon: TablettesIcon },
                             { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
-                            { value: "excurtions", label: t("Excurtions"), icon: ExcurtionsIcon },
+                            { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                             { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                             { value: "power-tools", label: t("Power Tools"), icon: PowertoolsIcon },
                             { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V2\Front\ExcurtionC;
+namespace App\Http\Controllers\Api\V2\Front\ExcursionC;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -178,12 +178,12 @@ use App\Models\Velosimg;
 
 
 
-class SearchExcurtionController extends JsonApiController
+class SearchExcursionController extends JsonApiController
 {
 
 
 
-    public function getSearchExcurtionListings(Request $request)
+    public function getSearchExcursionListings(Request $request)
     {
 
 
@@ -207,10 +207,10 @@ class SearchExcurtionController extends JsonApiController
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+            // Create an array of objects containing the category 'excursions' and the corresponding service IDs
             $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                 return [
-                    'category' => 'excurtions', // Hardcode 'excurtions' as the category
+                    'category' => 'excursions', // Hardcode 'excursions' as the category
                     'id' => $serviceId,       // The ID of the service
                 ];
             })->values()->toArray(); // Use values() to reindex the array correctly
@@ -262,7 +262,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'excurtions',
+                    'type' => 'excursions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -279,7 +279,7 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'excurtions',
+                        'category' => 'excursions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
@@ -368,7 +368,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'excurtions',
+                    'type' => 'excursions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -385,7 +385,7 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'excurtions',
+                        'category' => 'excursions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
@@ -450,7 +450,7 @@ class SearchExcurtionController extends JsonApiController
 
 
 
-    public function getSearchExcurtionCity(Request $request, $city)
+    public function getSearchExcursionCity(Request $request, $city)
     {
 
 
@@ -472,10 +472,10 @@ class SearchExcurtionController extends JsonApiController
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-                // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+                // Create an array of objects containing the category 'excursions' and the corresponding service IDs
                 $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                     return [
-                        'category' => 'excurtions', // Hardcode 'excurtions' as the category
+                        'category' => 'excursions', // Hardcode 'excursions' as the category
                         'id' => $serviceId,       // The ID of the service
                     ];
                 })->values()->toArray(); // Use values() to reindex the array correctly
@@ -536,7 +536,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'excurtions',
+                    'type' => 'excursions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -553,7 +553,7 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'excurtions',
+                        'category' => 'excursions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
@@ -620,7 +620,7 @@ class SearchExcurtionController extends JsonApiController
 
 
 
-    public function getSearchExcurtionType(Request $request, $city, $type)
+    public function getSearchExcursionType(Request $request, $city, $type)
     {
 
 
@@ -642,10 +642,10 @@ class SearchExcurtionController extends JsonApiController
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-                // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+                // Create an array of objects containing the category 'excursions' and the corresponding service IDs
                 $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                     return [
-                        'category' => 'excurtions', // Hardcode 'excurtions' as the category
+                        'category' => 'excursions', // Hardcode 'excursions' as the category
                         'id' => $serviceId,       // The ID of the service
                     ];
                 })->values()->toArray(); // Use values() to reindex the array correctly
@@ -706,7 +706,7 @@ class SearchExcurtionController extends JsonApiController
 
 
                 return [
-                    'type' => 'excurtions',
+                    'type' => 'excursions',
                     'id' => $service->id,
                     'attributes' => [
                         'title' => $service->title,
@@ -723,7 +723,7 @@ class SearchExcurtionController extends JsonApiController
                         'jobtype' => $service->type_service,
 
 
-                        'category' => 'excurtions',
+                        'category' => 'excursions',
                         'url' => $service->url,
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,

@@ -2661,7 +2661,7 @@ class EditListingController extends Controller
 
 
 
-            case 'excurtions':
+            case 'excursions':
 
 
 
@@ -2689,7 +2689,7 @@ class EditListingController extends Controller
                                             'created_at' => $this->listingcategory->created_at,
 
 
-                                            'excurtions' => [
+                                            'excursions' => [
                                                 'excursionType' => $this->listingcategory->tool_type,
                                                 'duration' => $this->listingcategory->condition,
                                                 'meetingPoint' => $this->listingcategory->power_source,

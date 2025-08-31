@@ -143,7 +143,7 @@ export const navConfig = (lang = 'en') => {
 
     { title: 'Activities', path: langPaths.activitie.activities },
 
-    { title: 'Excurtions', path: langPaths.excurtion.excurtions },
+    { title: 'Excursions', path: langPaths.excursion.excursions },
     { title: 'Tours', path: langPaths.tour.tours },
     { title: 'Restaurants', path: langPaths.restaurant.restaurants },
 

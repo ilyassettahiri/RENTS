@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V2\Front\ExcurtionPageC;
+namespace App\Http\Controllers\Api\V2\Front\ExcursionPageC;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -28,7 +28,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-class DetailExcurtionPageController extends JsonApiController
+class DetailExcursionPageController extends JsonApiController
 {
 
 

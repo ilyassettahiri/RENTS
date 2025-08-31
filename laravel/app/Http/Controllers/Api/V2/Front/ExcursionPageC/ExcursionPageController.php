@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V2\Front\ExcurtionPageC;
+namespace App\Http\Controllers\Api\V2\Front\ExcursionPageC;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -186,11 +186,11 @@ use App\Models\Velosimg;
 
 
 
-class ExcurtionPageController extends JsonApiController
+class ExcursionPageController extends JsonApiController
 {
 
 
-    public function getExcurtion(Request $request, $url)
+    public function getExcursion(Request $request, $url)
     {
 
         $authuser = Auth::user();
@@ -489,7 +489,7 @@ class ExcurtionPageController extends JsonApiController
 
 
                             'id' => $recentlisting->id,
-                            'category' => 'excurtions',
+                            'category' => 'excursions',
                             'url' => $recentlisting->url,
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
@@ -552,7 +552,7 @@ class ExcurtionPageController extends JsonApiController
     }
 
 
-    public function getExcurtionpic(Request $request, $url)
+    public function getExcursionpic(Request $request, $url)
     {
 
         $listingCategory = Service::where('url', $url)->first();

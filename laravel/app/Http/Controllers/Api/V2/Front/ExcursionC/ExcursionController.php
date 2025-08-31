@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V2\Front\ExcurtionC;
+namespace App\Http\Controllers\Api\V2\Front\ExcursionC;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -40,7 +40,7 @@ use App\Models\Service;
 
 
 
-class ExcurtionController extends JsonApiController
+class ExcursionController extends JsonApiController
 {
 
 
@@ -61,10 +61,10 @@ class ExcurtionController extends JsonApiController
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            // Create an array of objects containing the category 'excurtions' and the corresponding service IDs
+            // Create an array of objects containing the category 'excursions' and the corresponding service IDs
             $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
                 return [
-                    'category' => 'excurtion', // Hardcode 'excurtions' as the category
+                    'category' => 'excursions', // Hardcode 'excursions' as the category
                     'id' => $serviceId,       // The ID of the service
                 ];
             })->values()->toArray(); // Use values() to reindex the array correctly
@@ -87,7 +87,7 @@ class ExcurtionController extends JsonApiController
             $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0;
 
             return [
-                'type' => 'excurtions',
+                'type' => 'excursions',
                 'id' => $service->id,
                 'attributes' => [
                     'title' => $service->title,

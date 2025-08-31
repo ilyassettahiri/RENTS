@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-  const listingEndpoint = `${API_URL}/excurtions/${params.url}`;
+  const listingEndpoint = `${API_URL}/excursions/${params.url}`;
 
   let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
   let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`; // Default title
@@ -106,7 +106,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ExcursionPage({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/excurtions/${params.url}`;
+  const serviceEndpoint = `${API_URL}/excursions/${params.url}`;
   const { city, type, url } = params;
   const authToken = cookies().get('authToken')?.value;
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;

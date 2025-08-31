@@ -215,9 +215,9 @@ class ListingController extends JsonApiController
             } elseif ($listing->category === 'tours') {
                 $tour = Photographie::where('url', $listing->url)->first();
                 return $tour ? $tour->brand_name : null;
-            } elseif ($listing->category === 'excurtions') {
-                $excurtion = Ladder::where('url', $listing->url)->first();
-                return $excurtion ? $excurtion->tool_type : null;
+            } elseif ($listing->category === 'excursions') {
+                $excursion = Ladder::where('url', $listing->url)->first();
+                return $excursion ? $excursion->tool_type : null;
             }
 
 
@@ -3450,12 +3450,12 @@ class ListingController extends JsonApiController
 
 
 
-            case 'excurtions':
+            case 'excursions':
 
 
 
 
-                $laddersData = $request->input('data.attributes.excurtions');
+                $laddersData = $request->input('data.attributes.excursions');
 
 
 
@@ -7832,12 +7832,12 @@ class ListingController extends JsonApiController
 
 
 
-            case 'excurtions':
+            case 'excursions':
 
 
 
 
-                $laddersData = $request->input('attributes.excurtions');
+                $laddersData = $request->input('attributes.excursions');
 
 
 
@@ -9180,7 +9180,7 @@ class ListingController extends JsonApiController
                 case 'tours':
                     $listingcategory = Photographie::where('url', $url)->first();
                     break;
-                case 'excurtions':
+                case 'excursions':
                     $listingcategory = Ladder::where('url', $url)->first();
                     break;
 

@@ -42,10 +42,10 @@ export const paths = (lang = 'en') => ({
     tours: `/${lang}/tours`,
   },
 
-  excurtion: {
-    root: `/${lang}/excurtions`,
-    excurtion: `/${lang}/excurtion`,
-    excurtions: `/${lang}/excurtions`,
+  excursion: {
+    root: `/${lang}/excursions`,
+    excursion: `/${lang}/excursion`,
+    excursions: `/${lang}/excursions`,
   },
 
 
