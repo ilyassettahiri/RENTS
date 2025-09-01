@@ -81,7 +81,8 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
   };
 
 
-  const type = category === 'activities' || category === 'services' || category === 'jobs' || category === 'restaurants'
+
+  const type = category === 'tours' || category === 'excursions' || category === 'activities' || category === 'services' || category === 'jobs' || category === 'restaurants'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
@@ -100,6 +101,15 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
     if (category === 'activities') {
       return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    }
+
+
+    if (category === 'tours') {
+      return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    }
+
+    if (category === 'excursions') {
+      return `${paths.excursion.excursions}/${city}/${type}/${url}`;  // Correct URL for jobs category
     }
 
     return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
@@ -288,6 +298,15 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
     if (category === 'activities') {
       return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    }
+
+
+    if (category === 'tours') {
+      return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
+    }
+
+    if (category === 'excursions') {
+      return `${paths.excursion.excursions}/${city}/${type}/${url}`;  // Correct URL for jobs category
     }
 
     return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;

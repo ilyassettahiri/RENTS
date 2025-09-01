@@ -276,7 +276,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->tool_type,
 
 
                         'category' => 'excursions',
@@ -284,7 +284,7 @@ class SearchExcursionController extends JsonApiController
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
+                        'images' => Laddersimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,
@@ -382,7 +382,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->tool_type,
 
 
                         'category' => 'excursions',
@@ -550,7 +550,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->tool_type,
 
 
                         'category' => 'excursions',
@@ -558,7 +558,7 @@ class SearchExcursionController extends JsonApiController
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
+                        'images' => Laddersimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,
@@ -720,7 +720,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type_service,
+                        'jobtype' => $service->tool_type,
 
 
                         'category' => 'excursions',
@@ -728,7 +728,7 @@ class SearchExcursionController extends JsonApiController
                         'created_at' => $service->created_at,
                         'picture' => $service->picture,
 
-                        'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
+                        'images' => Laddersimg::where('ladder_id', $service->id)->get()->map(function ($image) {
                             return [
 
                                 'picturesmall' => $image->picturesmall,

@@ -101,7 +101,7 @@ class ExcursionController extends JsonApiController
 
                     'averageRating' => $averageRating, // Include average rating
 
-                    'jobtype' => $service->brand_name,
+                    'jobtype' => $service->tool_type,
 
                     'category' => 'tours',
                     'url' => $service->url,

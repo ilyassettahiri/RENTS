@@ -328,7 +328,7 @@ class ExcursionPageController extends JsonApiController
 
 
 
-        $service = Service::where('url', $url)->first();
+        $service = Ladder::where('url', $url)->first();
 
         $reservations = $service->reservation()->orderBy('reservationstart')->get();
         $reviewslistings = $service->review()->orderBy('created_at')->get();
@@ -372,9 +372,9 @@ class ExcursionPageController extends JsonApiController
 
                     'id' => $service->id,
 
-                    'category' => "services",
+                    'category' => "excursions",
 
-                    'jobtype' => $service->type_service,
+                    'jobtype' => $service->tool_type,
 
 
 
@@ -388,15 +388,24 @@ class ExcursionPageController extends JsonApiController
 
                     'specifications' => [
 
-                        'type_service' => $service->type_service,
+                        'excursion_type' => $service->tool_type,
 
-                        'languages' => $service->languages,
-                        'experience' => $service->experience,
+                        'duration' => $service->condition,
+                        'meeting_point' => $service->power_source,
 
 
-                        'education' => $service->education,
+                        'includes' => $service->material,
 
-                        'delivery_time' => $service->delivery_time,
+                        'not_included' => $service->height,
+
+
+                        'group_size' => $service->weight,
+
+                        'languages' => $service->number_of_steps,
+
+                        'accessibility' => $service->load_capacity,
+
+
                         'more_details' => $service->more_details,
 
                     ],
@@ -440,7 +449,7 @@ class ExcursionPageController extends JsonApiController
 
 
 
-                    'images' => Servicesimg::where('ladder_id', $service->id)->get()->map(function ($image) {
+                    'images' => Laddersimg::where('ladder_id', $service->id)->get()->map(function ($image) {
 
 
                         return [
@@ -470,7 +479,7 @@ class ExcursionPageController extends JsonApiController
 
 
 
-                    'recentlistings' => Service::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
+                    'recentlistings' => Ladder::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
 
                         $user = User::where('id', $recentlisting->user_id)->first();
 
@@ -494,7 +503,7 @@ class ExcursionPageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->type_service,
+                            'jobtype' => $recentlisting->tool_type,
 
 
                             'images' => $recentlisting->servicesimg->map(function ($image) {
@@ -555,7 +564,7 @@ class ExcursionPageController extends JsonApiController
     public function getExcursionpic(Request $request, $url)
     {
 
-        $listingCategory = Service::where('url', $url)->first();
+        $listingCategory = Ladder::where('url', $url)->first();
 
         $images = $listingCategory->servicesimg->map(function ($image) {
 
