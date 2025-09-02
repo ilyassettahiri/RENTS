@@ -119,7 +119,7 @@ const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
 const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
 const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
-const ExcursionsIcon = `${imagePath}/categories/excursions.svg`;
+const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 
 const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
 const TentesIcon = `${imagePath}/categories/Tentes.svg`;

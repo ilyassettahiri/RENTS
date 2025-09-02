@@ -438,6 +438,16 @@ function renderSpecificationsByCategory(category, specifications) {
         />
       ));
 
+    case 'excursions':
+      return validSpecifications.map(([key, value]) => (
+        <OverviewItem
+          key={key}
+          icon={`${imageBaseUrl}/categoryicons/excursions/${key}.svg`}
+          label={formatLabel(key)}
+          text={formatLabel(value)}
+        />
+      ));
+
     case 'power-tools':
       return validSpecifications.map(([key, value]) => (
         <OverviewItem

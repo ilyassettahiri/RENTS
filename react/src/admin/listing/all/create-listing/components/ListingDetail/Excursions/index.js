@@ -20,21 +20,16 @@ import MultSelect from "admin/components/MultSelect";
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 // Define the dynamic paths for each image
-const icon1 = `${imagePath}/categoryicons/excursions/assembly_required.svg`;
-const icon2 = `${imagePath}/categoryicons/excursions/battery_life.svg`;
-const icon3 = `${imagePath}/categoryicons/excursions/condition.svg`;
-const icon4 = `${imagePath}/categoryicons/excursions/dimensions.svg`;
-const icon5 = `${imagePath}/categoryicons/excursions/height.svg`;
-const icon6 = `${imagePath}/categoryicons/excursions/instructions.svg`;
-const icon7 = `${imagePath}/categoryicons/excursions/load_capacity.svg`;
-const icon8 = `${imagePath}/categoryicons/excursions/material.svg`;
-const icon9 = `${imagePath}/categoryicons/excursions/number_of_steps.svg`;
-const icon10 = `${imagePath}/categoryicons/excursions/power_source.svg`;
-const icon11 = `${imagePath}/categoryicons/excursions/style.svg`;
-const icon12 = `${imagePath}/categoryicons/excursions/weight.svg`;
-const icon13 = `${imagePath}/categoryicons/excursions/wheel_size.svg`;
-const icon14 = `${imagePath}/categoryicons/excursions/tool_type.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon1 = `${imagePath}/categoryicons/excursions/excursion_type.svg`;
+const icon2 = `${imagePath}/categoryicons/excursions/duration.svg`;
+const icon3 = `${imagePath}/categoryicons/excursions/meeting_point.svg`;
+const icon4 = `${imagePath}/categoryicons/excursions/includes.svg`;
+const icon5 = `${imagePath}/categoryicons/excursions/not_included.svg`;
+const icon6 = `${imagePath}/categoryicons/excursions/group_size.svg`;
+const icon7 = `${imagePath}/categoryicons/excursions/language.svg`;
+const icon8 = `${imagePath}/categoryicons/excursions/accessibility.svg`;
+
+const icon30 = `${imagePath}/categoryicons/excursions/more_details.svg`;
 
 export {
   icon1,
@@ -45,12 +40,7 @@ export {
   icon6,
   icon7,
   icon8,
-  icon9,
-  icon10,
-  icon11,
-  icon12,
-  icon13,
-  icon14,
+ 
   icon30
 };
 
@@ -244,9 +234,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse7, setCollapse7] = useState(isOpen);
   const [collapse8, setCollapse8] = useState(isOpen);
-  const [collapse9, setCollapse9] = useState(isOpen);
-  const [collapse10, setCollapse10] = useState(isOpen);
-  const [collapse11, setCollapse11] = useState(isOpen);
+ 
   const [collapse30, setCollapse30] = useState(isOpen);
 
 
@@ -263,7 +251,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
   return (
     <SoftBox mt={3}>
       <CollapseList
-        image={<img src={icon14} style={{ width: '40px' }} />}
+        image={<img src={icon1} style={{ width: '40px' }} />}
         title="Excursion Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
@@ -286,7 +274,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
+        image={<img src={icon2} style={{ width: '40px' }} />}
         title="Duration"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
@@ -309,7 +297,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon10} style={{ width: '40px' }} />}
+        image={<img src={icon3} style={{ width: '40px' }} />}
         title="Meeting Point"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
@@ -330,7 +318,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon8} style={{ width: '40px' }} />}
+        image={<img src={icon4} style={{ width: '40px' }} />}
         title="Includes"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
@@ -371,7 +359,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon12} style={{ width: '40px' }} />}
+        image={<img src={icon6} style={{ width: '40px' }} />}
         title="Group Size"
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
@@ -391,7 +379,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon9} style={{ width: '40px' }} />}
+        image={<img src={icon7} style={{ width: '40px' }} />}
         title="Languages"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
@@ -412,7 +400,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       <CollapseList
-        image={<img src={icon7} style={{ width: '40px' }} />}
+        image={<img src={icon8} style={{ width: '40px' }} />}
         title="Accessibility"
 
         open={collapse8}

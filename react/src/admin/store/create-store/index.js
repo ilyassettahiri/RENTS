@@ -66,7 +66,7 @@ const MusicalsIcon = `${imagePath}/categories/Musicals.svg`;
 const FurnituresIcon = `${imagePath}/categories/Furnitures.svg`;
 const HouseappliancesIcon = `${imagePath}/categories/Houseappliances.svg`;
 const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
-const ExcursionsIcon = `${imagePath}/categories/excursions.svg`;
+const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 
 
 const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
