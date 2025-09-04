@@ -28,7 +28,7 @@ const seoCategoryMap = {
   golf:              'golf',
   'home-appliances':'home-appliance',
   jewelry:           'jewelry',
-  ladders:           'ladder',
+
   lighting:          'lighting',
   books:             'book',
   shops:             'shop',

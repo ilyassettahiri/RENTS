@@ -225,6 +225,9 @@ class CancelledController extends JsonApiController
             } elseif ($listing->category === 'tours') {
                 $tour = Photographie::where('url', $listing->url)->first();
                 return $tour ? $removeSpecialCharacters($tour->brand_name) : null;
+            } elseif ($listing->category === 'excursions') {
+                $excursion = Ladder::where('url', $listing->url)->first();
+                return $excursion ? $removeSpecialCharacters($excursion->tool_type) : null;
             }
 
             return null; // Return null if not jobs or services

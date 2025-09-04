@@ -87,6 +87,7 @@ function Pricing({ pricing, onPricingChange }) {
               options={[
                 { value: "Hour", label: t("Hour") },
                 { value: "Day", label: t("Day") },
+                { value: "Half Day", label: t("Half Day") },
                 { value: "Night", label: t("Night") },
                 { value: "Week", label: t("Week") },
                 { value: "Month", label: t("Month") },
@@ -94,6 +95,7 @@ function Pricing({ pricing, onPricingChange }) {
                 { value: "Meal", label: t("Meal") },
                 { value: "Trip", label: t("Trip") },
                 { value: "Tour", label: t("Tour") },
+                { value: "Excursion", label: t("Excursion") },
               ]}
               onChange={(option) => onPricingChange(null, "per", option.value)}
             />

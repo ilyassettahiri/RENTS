@@ -6,11 +6,7 @@ const axios = require('axios');
 const API_URL = "https://rentapi.rents.ma/api/v2";
 const IMAGE_BASE_URL = "https://cdn.rents.ma/storage/listingsmall/";
 
-/**
- * Generates a simple description from listing attributes.
- * @param {Object} listing - The listing attributes.
- * @returns {string} - The description text.
- */
+
 function generateDescription({ category, city, title, type,  }) {
   return `${title}, ${category} in ${city} morocco`;
 }
@@ -58,6 +54,8 @@ async function generateListingRSS() {
           link = `https://rents.ma/en/restaurants/${city}/${type}/${url}`;
         } else if (category === 'tours') {
           link = `https://rents.ma/en/tours/${city}/${type}/${url}`;
+        } else if (category === 'excursions') {
+          link = `https://rents.ma/en/excursions/${city}/${type}/${url}`;
         } else {
           link = `https://rents.ma/en/${city}/${category}/${category}-for-rent/${url}`;
         }

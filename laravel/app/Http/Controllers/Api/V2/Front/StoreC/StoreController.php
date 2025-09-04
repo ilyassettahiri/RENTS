@@ -259,7 +259,7 @@ class StoreController extends JsonApiController
                     'furniture' => array_filter($favorites->pluck('furniture_id')->toArray()),
                     'home-appliances' => array_filter($favorites->pluck('houseappliance_id')->toArray()),
                     'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                    'ladders' => array_filter($favorites->pluck('ladder_id')->toArray()),
+                    'excursions' => array_filter($favorites->pluck('ladder_id')->toArray()),
                     'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'power-tools' => array_filter($favorites->pluck('powertool_id')->toArray()),
                     'pressure-washers' => array_filter($favorites->pluck('pressurewasher_id')->toArray()),
@@ -706,7 +706,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'ladders':
+                                        case 'excursions':
                                             $ladder = Ladder::where('url', $listing->url)->first();
                                             if ($ladder) {
                                                 $listing->ladder_id = $ladder->id;
@@ -858,8 +858,13 @@ class StoreController extends JsonApiController
                                     } elseif ($listing->category === 'restaurants') {
                                         $restaurant = Mobilier::where('url', $listing->url)->first();
                                         return $restaurant ? $restaurant->theme : null;
+                                    } elseif ($listing->category === 'excursions') {
+                                        $excursion = Ladder::where('url', $listing->url)->first();
+                                        return $excursion ? $excursion->tool_type : null;
+                                    } elseif ($listing->category === 'tours') {
+                                        $tour = Photographie::where('url', $listing->url)->first();
+                                        return $tour ? $tour->brand_name : null;
                                     }
-
                                     return null; // Return null if category is not handled
                                 };
 

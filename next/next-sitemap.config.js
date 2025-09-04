@@ -75,7 +75,7 @@ const config = {
         { value: 'home-appliances', label: 'Home Appliances' },
 
         { value: 'jewelry', label: 'Jewelry' },
-        { value: 'ladders', label: 'Ladders' },
+
 
         { value: 'lighting', label: 'Lighting' },
         { value: 'books', label: 'Books' },
@@ -135,7 +135,7 @@ const config = {
         golf:              'golf',
         'home-appliances':'home-appliance',
         jewelry:           'jewelry',
-        ladders:           'ladder',
+
         lighting:          'lighting',
         books:             'book',
         shops:             'shop',
@@ -242,6 +242,18 @@ const config = {
                   priority: 1,
 
               });
+            } else if (listing.attributes.category === 'excursions') {
+              paths.push({
+                  loc: `/${lang}/excursions/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  changefreq: 'daily',
+                  priority: 1,
+
+              });
+
+
+
+
+
             } else {
               paths.push({
                 loc: `/${lang}/${listing.attributes.city}/${listing.attributes.category}/${categoryForRent}/${listing.attributes.url}`,
@@ -322,6 +334,12 @@ const config = {
         { loc: '/ar/tours', changefreq: 'weekly', priority: 0.6 },
 
 
+        { loc: '/en/excursions', changefreq: 'weekly', priority: 0.6 },
+        { loc: '/fr/excursions', changefreq: 'weekly', priority: 0.6 },
+
+        { loc: '/ar/excursions', changefreq: 'weekly', priority: 0.6 },
+
+
         { loc: '/ar', changefreq: 'weekly', priority: 0.6 },
 
         // Homepage (default)
@@ -394,6 +412,12 @@ const config = {
 
           {
             loc: `/${lang}/tours/${city.value}`,
+
+
+          },
+
+          {
+            loc: `/${lang}/excursions/${city.value}`,
 
 
           },

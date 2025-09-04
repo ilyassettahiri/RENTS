@@ -21,6 +21,10 @@ export function EmptyContent({
   title = 'No data',
   ...other
 }) {
+
+
+    const imageUrl = `${process.env.REACT_APP_IMAGE_BASE_URL}/ic-file.svg`;
+
   return (
     <Stack
       flexGrow={1}
@@ -38,11 +42,11 @@ export function EmptyContent({
       }}
       {...other}
     >
-      <Box
+       <Box
         component="img"
         alt="empty content"
-        
-        sx={{ width: 1, maxWidth: 160, ...slotProps?.img }}
+        src={imageUrl}   // 👈 display the image here
+        sx={{ width: 1, maxWidth: 60, ...slotProps?.img }}
       />
 
       {title && (
