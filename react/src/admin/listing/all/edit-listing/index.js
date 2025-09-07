@@ -62,6 +62,7 @@ import Lightings from 'admin/listing/all/create-listing/components/ListingDetail
 import Printers from 'admin/listing/all/create-listing/components/ListingDetail/Printers';
 import Routers from 'admin/listing/all/create-listing/components/ListingDetail/Routers';
 import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail/Tablettes';
+import HighLight from "admin/listing/all/create-listing/components/HighLight";
 
 import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
 import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
@@ -1160,6 +1161,24 @@ function EditListing() {
   });
   
 
+
+  const [highlight, setHighlight] = useState({
+      titlea: { value: "", error: false, textError: "" },
+      answera: { value: "", error: false, textError: "" },
+  
+      titleb: { value: "", error: false, textError: "" },
+      answerb: { value: "", error: false, textError: "" },
+  
+      titlec: { value: "", error: false, textError: "" },
+      answerc: { value: "", error: false, textError: "" },
+  
+      titled: { value: "", error: false, textError: "" },
+      answerd: { value: "", error: false, textError: "" },
+  
+      titlee: { value: "", error: false, textError: "" },
+      answere: { value: "", error: false, textError: "" },
+    });
+  
   
 
 
@@ -1221,6 +1240,43 @@ function EditListing() {
       },
     }));
   };
+
+
+
+
+  const handleHighlightChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    
+
+    // Validation rules
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length === 0) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
+    } else if (value.length > 255) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+    } else if (urlPattern.test(value)) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    }
+
+    setHighlight((prevHighlight) => ({
+      ...prevHighlight,
+      [name]: {
+        ...prevHighlight[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+
 
 
 
@@ -3085,6 +3141,34 @@ function EditListing() {
         return;
       }
 
+
+
+
+      for (const key in highlight) {
+        const field = highlight[key];
+
+        if (
+          field.value.trim().length < 1 ||
+          field.value.length > 255 ||
+          urlPattern.test(field.value)
+        ) {
+          setIsSubmitting(false);
+          setHighlight((prevHighlight) => ({
+            ...prevHighlight,
+            [key]: {
+              ...prevHighlight[key],
+              error: true,
+              textError:
+                field.value.trim().length < 1
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
+                  : field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
 
 
 

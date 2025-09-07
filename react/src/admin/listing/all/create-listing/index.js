@@ -14,6 +14,14 @@ import SoftButton from "components/SoftButton";
 import Pricing from "admin/listing/all/create-listing/components/Pricing";
 import HighLight from "admin/listing/all/create-listing/components/HighLight";
 
+import QA from "admin/listing/all/create-listing/components/QA";
+
+import Itinerary from "admin/listing/all/create-listing/components/Itinerary";
+
+
+import Policy from "admin/listing/all/create-listing/components/Policy";
+
+
 import Address from "components/Address";
 import CustomFileInput from "admin/listing/all/create-listing/components/CustomFileInput";
 import SoftEditor from "components/MDEditor";
@@ -1133,6 +1141,48 @@ function CreateListing() {
     answere: { value: "", error: false, textError: "" },
   });
 
+  const [qa, setQa] = useState({
+    questiona: { value: "", error: false, textError: "" },
+    answera: { value: "", error: false, textError: "" },
+
+    questionb: { value: "", error: false, textError: "" },
+    answerb: { value: "", error: false, textError: "" },
+
+    questionc: { value: "", error: false, textError: "" },
+    answerc: { value: "", error: false, textError: "" },
+  });
+
+  const [policy, setPolicy] = useState({
+    policiea: { value: "", error: false, textError: "" },
+    policieb: { value: "", error: false, textError: "" },
+    policiec: { value: "", error: false, textError: "" },
+    policied: { value: "", error: false, textError: "" },
+  });
+
+
+  const [itinerary, setItinerary] = useState({
+    day1title: { value: "", error: false, textError: "" },
+    day1desc: { value: "", error: false, textError: "" },
+
+    day2title: { value: "", error: false, textError: "" },
+    day2desc: { value: "", error: false, textError: "" },
+
+    day3title: { value: "", error: false, textError: "" },
+    day3desc: { value: "", error: false, textError: "" },
+
+    day4title: { value: "", error: false, textError: "" },
+    day4desc: { value: "", error: false, textError: "" },
+
+    day5title: { value: "", error: false, textError: "" },
+    day5desc: { value: "", error: false, textError: "" },
+
+    day6title: { value: "", error: false, textError: "" },
+    day6desc: { value: "", error: false, textError: "" },
+
+    day7title: { value: "", error: false, textError: "" },
+    day7desc: { value: "", error: false, textError: "" },
+  });
+
 
   
 
@@ -1197,7 +1247,7 @@ function CreateListing() {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
 
-    
+
 
     // Validation rules
     let error = false;
@@ -1226,6 +1276,97 @@ function CreateListing() {
   };
 
 
+  const handleQaChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    // Validation rules
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length === 0) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
+    } else if (value.length > 255) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+    } else if (urlPattern.test(value)) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    }
+
+    setQa((prevQa) => ({
+      ...prevQa,
+      [name]: {
+        ...prevQa[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+
+  const handleItineraryChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    // Validation rules
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length === 0) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
+    } else if (value.length > 255) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+    } else if (urlPattern.test(value)) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    }
+
+    setItinerary((prevItinerary) => ({
+      ...prevItinerary,
+      [name]: {
+        ...prevItinerary[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+
+  const handlePolicyChange = (e, nameOverride, valueOverride) => {
+      const name = nameOverride || e.target.name;
+      const value = valueOverride || e.target.value;
+
+      // Validation rules
+      let error = false;
+      let textError = "";
+
+      if (value.trim().length === 0) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
+      } else if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
+
+      setPolicy((prevPolicy) => ({
+        ...prevPolicy,
+        [name]: {
+          ...prevPolicy[name],
+          value,
+          error,
+          textError,
+        },
+      }));
+  };
 
 
   
@@ -2056,7 +2197,87 @@ function CreateListing() {
       }
 
 
-    
+      for (const key in qa) {
+        const field = qa[key];
+
+        if (
+          field.value.trim().length < 1 ||
+          field.value.length > 255 ||
+          urlPattern.test(field.value)
+        ) {
+          setIsSubmitting(false);
+          setQa((prevQa) => ({
+            ...prevQa,
+            [key]: {
+              ...prevQa[key],
+              error: true,
+              textError:
+                field.value.trim().length < 1
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
+                  : field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
+
+
+
+      for (const key in policy) {
+        const field = policy[key];
+
+        if (
+          field.value.trim().length < 1 ||
+          field.value.length > 255 ||
+          urlPattern.test(field.value)
+        ) {
+          setIsSubmitting(false);
+          setPolicy((prevPolicy) => ({
+            ...prevPolicy,
+            [key]: {
+              ...prevPolicy[key],
+              error: true,
+              textError:
+                field.value.trim().length < 1
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
+                  : field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
+
+
+    for (const key in itinerary) {
+      const field = itinerary[key];
+
+      if (
+        field.value.trim().length < 1 ||
+        field.value.length > 255 ||
+        urlPattern.test(field.value)
+      ) {
+        setIsSubmitting(false);
+        setItinerary((prevItinerary) => ({
+          ...prevItinerary,
+          [key]: {
+            ...prevItinerary[key],
+            error: true,
+            textError:
+              field.value.trim().length < 1
+                ? `${key.charAt(0).toUpperCase() + name.slice(1)} is required.`
+                : field.value.length > 255
+                ? `${key.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
+                : `${key.charAt(0).toUpperCase() + name.slice(1)} cannot contain URLs.`,
+          },
+        }));
+        return; // stop submission if any field is invalid
+      }
+    }
+
 
     if (pricing.price.value.trim().length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
       setIsSubmitting(false);
@@ -2141,7 +2362,47 @@ function CreateListing() {
     formData.append('data[attributes][titlee]', highlight.titlee.value);
     formData.append('data[attributes][answere]', highlight.answere.value);
 
+
+    // QA fields
+    formData.append('data[attributes][questiona]', qa.questiona.value);
+    formData.append('data[attributes][answera]', qa.answera.value);
+
+    formData.append('data[attributes][questionb]', qa.questionb.value);
+    formData.append('data[attributes][answerb]', qa.answerb.value);
+
+    formData.append('data[attributes][questionc]', qa.questionc.value);
+    formData.append('data[attributes][answerc]', qa.answerc.value);
+
+
+    // Policy fields
+    formData.append('data[attributes][policiea]', policy.policiea.value);
+    formData.append('data[attributes][policieb]', policy.policieb.value);
+    formData.append('data[attributes][policiec]', policy.policiec.value);
+    formData.append('data[attributes][policied]', policy.policied.value);
+
     
+
+    // Itinerary fields
+    formData.append('data[attributes][day1title]', itinerary.day1title.value);
+    formData.append('data[attributes][day1desc]', itinerary.day1desc.value);
+
+    formData.append('data[attributes][day2title]', itinerary.day2title.value);
+    formData.append('data[attributes][day2desc]', itinerary.day2desc.value);
+
+    formData.append('data[attributes][day3title]', itinerary.day3title.value);
+    formData.append('data[attributes][day3desc]', itinerary.day3desc.value);
+
+    formData.append('data[attributes][day4title]', itinerary.day4title.value);
+    formData.append('data[attributes][day4desc]', itinerary.day4desc.value);
+
+    formData.append('data[attributes][day5title]', itinerary.day5title.value);
+    formData.append('data[attributes][day5desc]', itinerary.day5desc.value);
+
+    formData.append('data[attributes][day6title]', itinerary.day6title.value);
+    formData.append('data[attributes][day6desc]', itinerary.day6desc.value);
+
+    formData.append('data[attributes][day7title]', itinerary.day7title.value);
+    formData.append('data[attributes][day7desc]', itinerary.day7desc.value);
 
 
     selectedFiles.forEach((file, index) => {
@@ -2660,7 +2921,7 @@ function CreateListing() {
 
 
 
-            {["excursions", "activities", "tours"].includes(selectedCategory?.value) && (
+            {["excursions", "activities"].includes(selectedCategory?.value) && (
               <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
                 <SoftBox p={3}>
                   <HighLight 
@@ -2672,7 +2933,39 @@ function CreateListing() {
             )}
 
 
+            {["tours"].includes(selectedCategory?.value) && (
+              <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                <SoftBox p={3}>
+                  <Itinerary 
+                    itinerary={itinerary} 
+                    onItineraryChange={handleItineraryChange}  
+                  />
+                </SoftBox>
+              </Card>
+            )}
 
+
+            
+              <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                <SoftBox p={3}>
+                  <QA 
+                    qa={qa} 
+                    onQaChange={handleQaChange}  
+                  />
+                </SoftBox>
+              </Card>
+          
+
+
+              <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                <SoftBox p={3}>
+                  <Policy 
+                    policy={policy} 
+                    onPolicyChange={handlePolicyChange}  
+                  />
+                </SoftBox>
+              </Card>
+          
 
 
 
