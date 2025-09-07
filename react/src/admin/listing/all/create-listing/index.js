@@ -12,6 +12,8 @@ import SoftBox from "components/SoftBox";
 import { useTranslation } from 'react-i18next';
 import SoftButton from "components/SoftButton";
 import Pricing from "admin/listing/all/create-listing/components/Pricing";
+import HighLight from "admin/listing/all/create-listing/components/HighLight";
+
 import Address from "components/Address";
 import CustomFileInput from "admin/listing/all/create-listing/components/CustomFileInput";
 import SoftEditor from "components/MDEditor";
@@ -1114,6 +1116,23 @@ function CreateListing() {
   });
   
 
+  const [highlight, setHighlight] = useState({
+    titlea: { value: "", error: false, textError: "" },
+    answera: { value: "", error: false, textError: "" },
+
+    titleb: { value: "", error: false, textError: "" },
+    answerb: { value: "", error: false, textError: "" },
+
+    titlec: { value: "", error: false, textError: "" },
+    answerc: { value: "", error: false, textError: "" },
+
+    titled: { value: "", error: false, textError: "" },
+    answerd: { value: "", error: false, textError: "" },
+
+    titlee: { value: "", error: false, textError: "" },
+    answere: { value: "", error: false, textError: "" },
+  });
+
 
   
 
@@ -1172,6 +1191,41 @@ function CreateListing() {
     }));
   };
   
+
+
+  const handleHighlightChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    
+
+    // Validation rules
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length === 0) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
+    } else if (value.length > 255) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+    } else if (urlPattern.test(value)) {
+      error = true;
+      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    }
+
+    setHighlight((prevHighlight) => ({
+      ...prevHighlight,
+      [name]: {
+        ...prevHighlight[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+
 
 
   
@@ -1974,6 +2028,34 @@ function CreateListing() {
       }
 
 
+
+      for (const key in highlight) {
+        const field = highlight[key];
+
+        if (
+          field.value.trim().length < 1 ||
+          field.value.length > 255 ||
+          urlPattern.test(field.value)
+        ) {
+          setIsSubmitting(false);
+          setHighlight((prevHighlight) => ({
+            ...prevHighlight,
+            [key]: {
+              ...prevHighlight[key],
+              error: true,
+              textError:
+                field.value.trim().length < 1
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
+                  : field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
+
+
     
 
     if (pricing.price.value.trim().length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
@@ -2042,6 +2124,23 @@ function CreateListing() {
     formData.append('data[attributes][per]', pricing.per.value);
 
     formData.append('data[attributes][phone]', pricing.phone.value);
+
+    // Highlight fields
+    formData.append('data[attributes][titlea]', highlight.titlea.value);
+    formData.append('data[attributes][answera]', highlight.answera.value);
+
+    formData.append('data[attributes][titleb]', highlight.titleb.value);
+    formData.append('data[attributes][answerb]', highlight.answerb.value);
+
+    formData.append('data[attributes][titlec]', highlight.titlec.value);
+    formData.append('data[attributes][answerc]', highlight.answerc.value);
+
+    formData.append('data[attributes][titled]', highlight.titled.value);
+    formData.append('data[attributes][answerd]', highlight.answerd.value);
+
+    formData.append('data[attributes][titlee]', highlight.titlee.value);
+    formData.append('data[attributes][answere]', highlight.answere.value);
+
     
 
 
@@ -2555,6 +2654,23 @@ function CreateListing() {
 
               </SoftBox>
             </Card>
+
+
+
+
+
+
+            {["excursions", "activities", "tours"].includes(selectedCategory?.value) && (
+              <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                <SoftBox p={3}>
+                  <HighLight 
+                    highlight={highlight} 
+                    onHighlightChange={handleHighlightChange}  
+                  />
+                </SoftBox>
+              </Card>
+            )}
+
 
 
 
