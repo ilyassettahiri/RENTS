@@ -382,6 +382,30 @@ class TourPageController extends JsonApiController
                                     'policiec'    => $service->policiec,
                                     'policied'    => $service->policied,
 
+                    // Itinerary fields
+                    'detaila'       => $service->detaila,
+                    'answerdetaila' => $service->answerdetaila,
+
+                    'detailb'       => $service->detailb,
+                    'answerdetailb' => $service->answerdetailb,
+
+                    'detailc'       => $service->detailc,
+                    'answerdetailc' => $service->answerdetailc,
+
+                    'detaild'       => $service->lenses,
+                    'answerdetaild' => $service->bag,
+
+                    'detaile'       => $service->backdrop,
+                    'answerdetaile' => $service->softbox,
+
+                    'detailf'       => $service->memory_card,
+                    'answerdetailf' => $service->burst_shooting,
+
+                    'detailg'       => $service->wifi_connectivity,
+                    'answerdetailg' => $service->flashes,
+
+
+
 
                     'id' => $service->id,
 

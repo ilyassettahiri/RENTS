@@ -16,6 +16,12 @@ import Review from 'src/sections/review/review';
 import ListingImage from 'src/sections/listing-page/listing-image';
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
+
+import Qa from 'src/sections/listing-page/qa';
+
+import Itenirary from 'src/sections/listing-page/itenirary';
+
+
 import ListingForm from 'src/sections/listing-page/listing-form';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
@@ -169,6 +175,23 @@ export default function ExcursionPageView({ params, serviceData}) {
                     description={memoizedserviceData.description}
                     category="excursions"
                   />
+
+
+                  <Itenirary
+
+                    iteniraries={serviceData.data}
+                    title="What to expect"
+                  />
+
+
+
+                  <Qa
+
+                    qas={serviceData.data}
+                  />
+
+
+
                   <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 4 }} />
 
 

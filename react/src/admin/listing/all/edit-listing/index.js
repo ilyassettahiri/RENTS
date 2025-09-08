@@ -1171,19 +1171,15 @@ function EditListing() {
 
   const [highlight, setHighlight] = useState({
     titlea: { value: "", error: false, textError: "" },
-    answera: { value: "", error: false, textError: "" },
+    desca: { value: "", error: false, textError: "" },
 
     titleb: { value: "", error: false, textError: "" },
-    answerb: { value: "", error: false, textError: "" },
+    descb: { value: "", error: false, textError: "" },
 
     titlec: { value: "", error: false, textError: "" },
-    answerc: { value: "", error: false, textError: "" },
+    descc: { value: "", error: false, textError: "" },
 
-    titled: { value: "", error: false, textError: "" },
-    answerd: { value: "", error: false, textError: "" },
-
-    titlee: { value: "", error: false, textError: "" },
-    answere: { value: "", error: false, textError: "" },
+    
   });
 
   const [qa, setQa] = useState({
@@ -1622,19 +1618,15 @@ function EditListing() {
 
         setHighlight({
           titlea:   { value: titlea,   error: false, textError: "" },
-          answera:  { value: answera,  error: false, textError: "" },
+          desca:  { value: desca,  error: false, textError: "" },
 
           titleb:   { value: titleb,   error: false, textError: "" },
-          answerb:  { value: answerb,  error: false, textError: "" },
+          descb:  { value: descb,  error: false, textError: "" },
 
           titlec:   { value: titlec,   error: false, textError: "" },
-          answerc:  { value: answerc,  error: false, textError: "" },
+          descc:  { value: descc,  error: false, textError: "" },
 
-          titled:   { value: titled,   error: false, textError: "" },
-          answerd:  { value: answerd,  error: false, textError: "" },
-
-          titlee:   { value: titlee,   error: false, textError: "" },
-          answere:  { value: answere,  error: false, textError: "" },
+         
         });
 
         setQa({
@@ -3566,15 +3558,12 @@ function EditListing() {
 
               // Highlight
               titlea: highlight.titlea.value,
-              answera: highlight.answera.value,
+              desca: highlight.desca.value,
               titleb: highlight.titleb.value,
-              answerb: highlight.answerb.value,
+              descb: highlight.descb.value,
               titlec: highlight.titlec.value,
-              answerc: highlight.answerc.value,
-              titled: highlight.titled.value,
-              answerd: highlight.answerd.value,
-              titlee: highlight.titlee.value,
-              answere: highlight.answere.value,
+              descc: highlight.descc.value,
+              
 
               // QA
               questiona: qa.questiona.value,

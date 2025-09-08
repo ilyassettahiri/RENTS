@@ -1126,19 +1126,14 @@ function CreateListing() {
 
   const [highlight, setHighlight] = useState({
     titlea: { value: "", error: false, textError: "" },
-    answera: { value: "", error: false, textError: "" },
+    desca: { value: "", error: false, textError: "" },
 
     titleb: { value: "", error: false, textError: "" },
-    answerb: { value: "", error: false, textError: "" },
+    descb: { value: "", error: false, textError: "" },
 
     titlec: { value: "", error: false, textError: "" },
-    answerc: { value: "", error: false, textError: "" },
+    descc: { value: "", error: false, textError: "" },
 
-    titled: { value: "", error: false, textError: "" },
-    answerd: { value: "", error: false, textError: "" },
-
-    titlee: { value: "", error: false, textError: "" },
-    answere: { value: "", error: false, textError: "" },
   });
 
   const [qa, setQa] = useState({
@@ -2333,20 +2328,15 @@ function CreateListing() {
 
     // Highlight fields
     formData.append('data[attributes][titlea]', highlight.titlea.value);
-    formData.append('data[attributes][answera]', highlight.answera.value);
+    formData.append('data[attributes][desca]', highlight.desca.value);
 
     formData.append('data[attributes][titleb]', highlight.titleb.value);
-    formData.append('data[attributes][answerb]', highlight.answerb.value);
+    formData.append('data[attributes][descb]', highlight.descb.value);
 
     formData.append('data[attributes][titlec]', highlight.titlec.value);
-    formData.append('data[attributes][answerc]', highlight.answerc.value);
+    formData.append('data[attributes][descc]', highlight.descc.value);
 
-    formData.append('data[attributes][titled]', highlight.titled.value);
-    formData.append('data[attributes][answerd]', highlight.answerd.value);
-
-    formData.append('data[attributes][titlee]', highlight.titlee.value);
-    formData.append('data[attributes][answere]', highlight.answere.value);
-
+    
 
     // QA fields
     formData.append('data[attributes][questiona]', qa.questiona.value);

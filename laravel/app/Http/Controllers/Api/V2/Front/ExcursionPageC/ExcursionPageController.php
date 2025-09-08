@@ -385,6 +385,16 @@ class ExcursionPageController extends JsonApiController
                                     'policiec'    => $service->policiec,
                                     'policied'    => $service->policied,
 
+                                    // Highlight fields
+                    'detaila'        => $service->detaila,
+                    'answerdetaila'  => $service->answerdetaila,
+
+                    'detailb'        => $service->detailb,
+                    'answerdetailb'  => $service->answerdetailb,
+
+                    'detailc'        => $service->detailc,
+                    'answerdetailc'  => $service->answerdetailc,
+
 
                     'id' => $service->id,
 

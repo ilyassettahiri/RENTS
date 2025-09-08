@@ -478,6 +478,42 @@ class ListingController extends JsonApiController
         $policiec    = $request->input('data.attributes.policiec');
         $policied    = $request->input('data.attributes.policied');
 
+        // Highlight fields
+        $titlea = $request->input('data.attributes.titlea');
+        $desca  = $request->input('data.attributes.desca');
+
+        $titleb = $request->input('data.attributes.titleb');
+        $descb  = $request->input('data.attributes.descb');
+
+        $titlec = $request->input('data.attributes.titlec');
+        $descc  = $request->input('data.attributes.descc');
+
+
+
+        // Itinerary fields
+        $day1title = $request->input('data.attributes.day1title');
+        $day1desc  = $request->input('data.attributes.day1desc');
+
+        $day2title = $request->input('data.attributes.day2title');
+        $day2desc  = $request->input('data.attributes.day2desc');
+
+        $day3title = $request->input('data.attributes.day3title');
+        $day3desc  = $request->input('data.attributes.day3desc');
+
+        $day4title = $request->input('data.attributes.day4title');
+        $day4desc  = $request->input('data.attributes.day4desc');
+
+        $day5title = $request->input('data.attributes.day5title');
+        $day5desc  = $request->input('data.attributes.day5desc');
+
+        $day6title = $request->input('data.attributes.day6title');
+        $day6desc  = $request->input('data.attributes.day6desc');
+
+        $day7title = $request->input('data.attributes.day7title');
+        $day7desc  = $request->input('data.attributes.day7desc');
+
+
+
         $startdate = $request->input('data.attributes.startdate');
         $enddate = $request->input('data.attributes.enddate');
         $price = $request->input('data.attributes.price');
@@ -2509,6 +2545,28 @@ class ListingController extends JsonApiController
                                 $photographie->policiec    = $policiec;
                                 $photographie->policied    = $policied;
 
+                                // Itinerary fields
+                                $photographie->detaila = $day1title;
+                                $photographie->answerdetaila  = $day1desc;
+
+                                $photographie->detailb = $day2title;
+                                $photographie->answerdetailb  = $day2desc;
+
+                                $photographie->detailc = $day3title;
+                                $photographie->answerdetailc  = $day3desc;
+
+                                $photographie->lenses = $day4title;
+                                $photographie->bag  = $day4desc;
+
+                                $photographie->backdrop = $day5title;
+                                $photographie->softbox  = $day5desc;
+
+                                $photographie->memory_card = $day6title;
+                                $photographie->burst_shooting  = $day6desc;
+
+                                $photographie->wifi_connectivity = $day7title;
+                                $photographie->flashes  = $day7desc;
+
 
                                 // Storing additional data from photographiesData
                                 $photographie->size = $photographiesData['duration'] ?? null;
@@ -3673,6 +3731,18 @@ class ListingController extends JsonApiController
                                 $activity->policiec    = $policiec;
                                 $activity->policied    = $policied;
 
+                                // Highlight fields
+                                $activity->detaila = $titlea;
+                                $activity->answerdetaila  = $desca;
+
+                                $activity->detailb = $titleb;
+                                $activity->answerdetailb  = $descb;
+
+                                $activity->detailc = $titlec;
+                                $activity->answerdetailc  = $descc;
+
+
+
 
 
                                 $activity->type = $activitiesData['type'] ?? null;
@@ -4239,6 +4309,16 @@ class ListingController extends JsonApiController
                                 $ladder->policieb    = $policieb;
                                 $ladder->policiec    = $policiec;
                                 $ladder->policied    = $policied;
+
+                                  // Highlight fields
+                                $ladder->detaila = $titlea;
+                                $ladder->answerdetaila  = $desca;
+
+                                $ladder->detailb = $titleb;
+                                $ladder->answerdetailb  = $descb;
+
+                                $ladder->detailc = $titlec;
+                                $ladder->answerdetailc  = $descc;
 
 
                                 // Storing additional data from laddersData
@@ -7924,6 +8004,29 @@ class ListingController extends JsonApiController
                                 $photographie->policied    = $policied;
 
 
+                                // Itinerary fields
+                                $photographie->detaila = $day1title;
+                                $photographie->answerdetaila  = $day1desc;
+
+                                $photographie->detailb = $day2title;
+                                $photographie->answerdetailb  = $day2desc;
+
+                                $photographie->detailc = $day3title;
+                                $photographie->answerdetailc  = $day3desc;
+
+                                $photographie->lenses = $day4title;
+                                $photographie->bag  = $day4desc;
+
+                                $photographie->backdrop = $day5title;
+                                $photographie->softbox  = $day5desc;
+
+                                $photographie->memory_card = $day6title;
+                                $photographie->burst_shooting  = $day6desc;
+
+                                $photographie->wifi_connectivity = $day7title;
+                                $photographie->flashes  = $day7desc;
+
+
 
                                 // Storing additional data from photographiesData
 
@@ -9117,6 +9220,17 @@ class ListingController extends JsonApiController
                                 $activity->policiec    = $policiec;
                                 $activity->policied    = $policied;
 
+                                // Highlight fields
+                                $activity->detaila = $titlea;
+                                $activity->answerdetaila  = $desca;
+
+                                $activity->detailb = $titleb;
+                                $activity->answerdetailb  = $descb;
+
+                                $activity->detailc = $titlec;
+                                $activity->answerdetailc  = $descc;
+
+
 
 
                                 $activity->type = $activitiesData['type'] ?? null;
@@ -9693,6 +9807,16 @@ class ListingController extends JsonApiController
                                 $ladder->policieb    = $policieb;
                                 $ladder->policiec    = $policiec;
                                 $ladder->policied    = $policied;
+
+                                 // Highlight fields
+                                $ladder->detaila = $titlea;
+                                $ladder->answerdetaila  = $desca;
+
+                                $ladder->detailb = $titleb;
+                                $ladder->answerdetailb  = $descb;
+
+                                $ladder->detailc = $titlec;
+                                $ladder->answerdetailc  = $descc;
 
 
 

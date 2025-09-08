@@ -44,14 +44,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Stunning panoramic scenery"
-            name="answera"
-            value={highlight.answera.value}
+            name="desca"
+            value={highlight.desca.value}
             onChange={onHighlightChange}
-            error={highlight.answera.error}
+            error={highlight.desca.error}
           />
-          {highlight.answera.error && (
+          {highlight.desca.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answera.textError || "Description is required"}
+              {highlight.desca.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -79,14 +79,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Learn about Berber culture and traditions"
-            name="answerb"
-            value={highlight.answerb.value}
+            name="descb"
+            value={highlight.descb.value}
             onChange={onHighlightChange}
-            error={highlight.answerb.error}
+            error={highlight.descb.error}
           />
-          {highlight.answerb.error && (
+          {highlight.descb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerb.textError || "Description is required"}
+              {highlight.descb.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -114,87 +114,21 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Enjoy a peaceful camel ride through the desert"
-            name="answerc"
-            value={highlight.answerc.value}
+            name="descc"
+            value={highlight.descc.value}
             onChange={onHighlightChange}
-            error={highlight.answerc.error}
+            error={highlight.descc.error}
           />
-          {highlight.answerc.error && (
+          {highlight.descc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerc.textError || "Description is required"}
+              {highlight.descc.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>
 
-        {/* Expectation 4 */}
-        <Grid item xs={12} sm={12}>
-          <FormField
-            type="text"
-            label={t("What To Expect 4 (Title)")}
-            placeholder="Eg: Local Cuisine Experience"
-            name="titled"
-            value={highlight.titled.value}
-            onChange={onHighlightChange}
-            error={highlight.titled.error}
-          />
-          {highlight.titled.error && (
-            <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.titled.textError || "Title is required"}
-            </SoftTypography>
-          )}
-        </Grid>
+        
 
-        <Grid item xs={12} sm={12}>
-          <FormField
-            type="text"
-            label={t("Description")}
-            placeholder="Eg: Taste authentic Moroccan dishes"
-            name="answerd"
-            value={highlight.answerd.value}
-            onChange={onHighlightChange}
-            error={highlight.answerd.error}
-          />
-          {highlight.answerd.error && (
-            <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerd.textError || "Description is required"}
-            </SoftTypography>
-          )}
-        </Grid>
-
-        {/* Expectation 5 */}
-        <Grid item xs={12} sm={12}>
-          <FormField
-            type="text"
-            label={t("What To Expect 5 (Title)")}
-            placeholder="Eg: Sunset Viewpoint"
-            name="titlee"
-            value={highlight.titlee.value}
-            onChange={onHighlightChange}
-            error={highlight.titlee.error}
-          />
-          {highlight.titlee.error && (
-            <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.titlee.textError || "Title is required"}
-            </SoftTypography>
-          )}
-        </Grid>
-
-        <Grid item xs={12} sm={12}>
-          <FormField
-            type="text"
-            label={t("Description")}
-            placeholder="Eg: Capture breathtaking sunset moments"
-            name="answere"
-            value={highlight.answere.value}
-            onChange={onHighlightChange}
-            error={highlight.answere.error}
-          />
-          {highlight.answere.error && (
-            <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answere.textError || "Description is required"}
-            </SoftTypography>
-          )}
-        </Grid>
+        
       </Grid>
     </SoftBox>
   </SoftBox>

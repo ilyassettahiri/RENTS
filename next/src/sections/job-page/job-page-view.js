@@ -14,6 +14,10 @@ import Typography from '@mui/material/Typography';
 
 
 import ListingSummary from 'src/sections/listing-page/listing-summary';
+
+import Qa from 'src/sections/listing-page/qa';
+
+
 import JobForm from 'src/sections/job-page/job-form';
 import Map from 'src/components/map';
 
@@ -131,6 +135,11 @@ export default function JobPageView({ params, jobData}) {
                   description={jobData?.data?.attributes?.description}
                   category="jobs"
                   />
+
+                                    <Qa
+
+                                      qas={jobData.data}
+                                    />
 
                   <Map offices={jobData.data} sx={{ borderRadius: 2, mt: 3 }} />
 
