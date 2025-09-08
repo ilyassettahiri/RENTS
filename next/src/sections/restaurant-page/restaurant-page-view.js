@@ -184,7 +184,7 @@ export default function RestaurantPageView({ params, serviceData}) {
                   <Itenirary
 
                     iteniraries={serviceData.data}
-                    title="What to expect"
+                    titleb="What to expect"
                   />
 
 

@@ -183,7 +183,7 @@ export default function TourPageView({ params, serviceData}) {
                   <Itenirary
 
                     iteniraries={serviceData.data}
-                    title="Itinerary"
+                    titleb="Itinerary"
                   />
 
 

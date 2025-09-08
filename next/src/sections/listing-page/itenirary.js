@@ -7,7 +7,7 @@ import IteniraryItem from 'src/sections/listing-page/itenirary-item';
 
 // ----------------------------------------------------------------------
 
-export default function Itenirary({ iteniraries, title }) {
+export default function Itenirary({ iteniraries, titleb }) {
   const attributes = iteniraries?.attributes || {};
 
   // ✅ automatically build highlight items
@@ -46,9 +46,9 @@ export default function Itenirary({ iteniraries, title }) {
 
   return (
     <div>
-      {title && (
+      {titleb && (
         <Typography variant="h4" sx={{ mb: 3 }}>
-          {title}
+          {titleb}
         </Typography>
       )}
 
@@ -70,5 +70,5 @@ Itenirary.propTypes = {
   iteniraries: PropTypes.shape({
     attributes: PropTypes.object, // attributes with detail/answerdetail fields
   }),
-  title: PropTypes.string, // section title
+  titleb: PropTypes.string, // section title
 };

@@ -180,7 +180,7 @@ export default function ExcursionPageView({ params, serviceData}) {
                   <Itenirary
 
                     iteniraries={serviceData.data}
-                    title="What to expect"
+                    titleb="What to expect"
                   />
 
 
