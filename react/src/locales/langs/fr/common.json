@@ -75,6 +75,17 @@
     "Excursion": "Excursion",
     "Excursions": "Excursions",
 
+      "Question A": "Question A",
+    "Answer A": "Réponse A",
+    "Question B": "Question B",
+    "Answer B": "Réponse B",
+    "Question C": "Question C",
+    "Answer C": "Réponse C",
+    "Policy 1": "Politique 1",
+    "Policy 2": "Politique 2",
+    "Policy 3": "Politique 3",
+    "Policy 4": "Politique 4",
+
     "boats": "Bateaux",
     "Services": "Services",
     "Jobs": "Emplois",

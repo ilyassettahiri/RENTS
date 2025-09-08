@@ -462,6 +462,22 @@ class ListingController extends JsonApiController
 
         $per = $request->input('data.attributes.per');
 
+        // QA fields
+        $questiona   = $request->input('data.attributes.questiona');
+        $answera     = $request->input('data.attributes.answera');
+
+        $questionb   = $request->input('data.attributes.questionb');
+        $answerb     = $request->input('data.attributes.answerb');
+
+        $questionc   = $request->input('data.attributes.questionc');
+        $answerc     = $request->input('data.attributes.answerc');
+
+        // Policy fields
+        $policiea    = $request->input('data.attributes.policiea');
+        $policieb    = $request->input('data.attributes.policieb');
+        $policiec    = $request->input('data.attributes.policiec');
+        $policied    = $request->input('data.attributes.policied');
+
         $startdate = $request->input('data.attributes.startdate');
         $enddate = $request->input('data.attributes.enddate');
         $price = $request->input('data.attributes.price');
@@ -556,6 +572,23 @@ class ListingController extends JsonApiController
                 $billiard->picture = $thumb;
                 $billiard->startdate  = $startdate ;
                 $billiard->enddate = $enddate;
+
+                // QA fields
+                $billiard->questiona   = $questiona;
+                $billiard->answera     = $answera;
+
+                $billiard->questionb   = $questionb;
+                $billiard->answerb     = $answerb;
+
+                $billiard->questionc   = $questionc;
+                $billiard->answerc     = $answerc;
+
+                // Policy fields
+                $billiard->policiea    = $policiea;
+                $billiard->policieb    = $policieb;
+                $billiard->policiec    = $policiec;
+                $billiard->policied    = $policied;
+
                 $billiard->table_brand = $billiardsData['tableDetails'] ?? null;
                 $billiard->condition = $billiardsData['condition'] ?? null;
                 $billiard->balls_design = is_array($billiardsData['ballsDesign']) ? implode(', ', $billiardsData['ballsDesign']) : $billiardsData['ballsDesign'];
@@ -624,6 +657,25 @@ class ListingController extends JsonApiController
                                 $boxing->picture = $thumb;
                                 $boxing->startdate  = $startdate ;
                                 $boxing->enddate = $enddate;
+
+
+                                                // QA fields
+                                $boxing->questiona   = $questiona;
+                                $boxing->answera     = $answera;
+
+                                $boxing->questionb   = $questionb;
+                                $boxing->answerb     = $answerb;
+
+                                $boxing->questionc   = $questionc;
+                                $boxing->answerc     = $answerc;
+
+                                // Policy fields
+                                $boxing->policiea    = $policiea;
+                                $boxing->policieb    = $policieb;
+                                $boxing->policiec    = $policiec;
+                                $boxing->policied    = $policied;
+
+
                                 $boxing->brand_name = $boxingsData['brand'] ?? null;
                                 $boxing->ring_dimensions = $boxingsData['ringDimensions'] ?? null;
                                 $boxing->padding_thickness = $boxingsData['padding'] ?? null;
@@ -691,6 +743,24 @@ class ListingController extends JsonApiController
                                 $diving->picture = $thumb;
                                 $diving->startdate  = $startdate ;
                                 $diving->enddate = $enddate;
+
+                                                // QA fields
+                                $diving->questiona   = $questiona;
+                                $diving->answera     = $answera;
+
+                                $diving->questionb   = $questionb;
+                                $diving->answerb     = $answerb;
+
+                                $diving->questionc   = $questionc;
+                                $diving->answerc     = $answerc;
+
+                                // Policy fields
+                                $diving->policiea    = $policiea;
+                                $diving->policieb    = $policieb;
+                                $diving->policiec    = $policiec;
+                                $diving->policied    = $policied;
+
+
                                 // Storing additional data from divingsData
                                 $diving->brand_name = $divingsData['brandName'] ?? null;
                                 $diving->material = $divingsData['material'] ?? null;
@@ -761,6 +831,22 @@ class ListingController extends JsonApiController
                                 $football->startdate  = $startdate ;
                                 $football->enddate = $enddate;
 
+                                                // QA fields
+                                $football->questiona   = $questiona;
+                                $football->answera     = $answera;
+
+                                $football->questionb   = $questionb;
+                                $football->answerb     = $answerb;
+
+                                $football->questionc   = $questionc;
+                                $football->answerc     = $answerc;
+
+                                // Policy fields
+                                $football->policiea    = $policiea;
+                                $football->policieb    = $policieb;
+                                $football->policiec    = $policiec;
+                                $football->policied    = $policied;
+
                                 // Storing additional data from footballsData
                                 $football->type = $footballsData['type'] ?? null;
                                 $football->equipment = is_array($footballsData['equipment']) ? implode(', ', $footballsData['equipment']) : $footballsData['equipment'];
@@ -827,6 +913,24 @@ class ListingController extends JsonApiController
                                 $golf->picture = $thumb;
                                 $golf->startdate  = $startdate ;
                                 $golf->enddate = $enddate;
+
+
+                                                // QA fields
+                                $golf->questiona   = $questiona;
+                                $golf->answera     = $answera;
+
+                                $golf->questionb   = $questionb;
+                                $golf->answerb     = $answerb;
+
+                                $golf->questionc   = $questionc;
+                                $golf->answerc     = $answerc;
+
+                                // Policy fields
+                                $golf->policiea    = $policiea;
+                                $golf->policieb    = $policieb;
+                                $golf->policiec    = $policiec;
+                                $golf->policied    = $policied;
+
                                 // Storing additional data from golfsData
                                 $golf->clothing = is_array($golfsData['clothing']) ? implode(', ', $golfsData['clothing']) : $golfsData['clothing'];
                                 $golf->golf_cars = $golfsData['cars'] ?? null;
@@ -896,6 +1000,23 @@ class ListingController extends JsonApiController
                                 $hunting->picture = $thumb;
                                 $hunting->startdate  = $startdate ;
                                 $hunting->enddate = $enddate;
+
+                                                // QA fields
+                                $hunting->questiona   = $questiona;
+                                $hunting->answera     = $answera;
+
+                                $hunting->questionb   = $questionb;
+                                $hunting->answerb     = $answerb;
+
+                                $hunting->questionc   = $questionc;
+                                $hunting->answerc     = $answerc;
+
+                                // Policy fields
+                                $hunting->policiea    = $policiea;
+                                $hunting->policieb    = $policieb;
+                                $hunting->policiec    = $policiec;
+                                $hunting->policied    = $policied;
+
                                 // Storing additional data from huntingsData
                                 $hunting->bow_arrow = $huntingsData['bowArrow'] ?? null;
                                 $hunting->crossbow = $huntingsData['crossbow'] ?? null;
@@ -969,6 +1090,24 @@ class ListingController extends JsonApiController
                                 $musculation->picture = $thumb;
                                 $musculation->startdate  = $startdate ;
                                 $musculation->enddate = $enddate;
+
+                                                // QA fields
+                                $musculation->questiona   = $questiona;
+                                $musculation->answera     = $answera;
+
+                                $musculation->questionb   = $questionb;
+                                $musculation->answerb     = $answerb;
+
+                                $musculation->questionc   = $questionc;
+                                $musculation->answerc     = $answerc;
+
+                                // Policy fields
+                                $musculation->policiea    = $policiea;
+                                $musculation->policieb    = $policieb;
+                                $musculation->policiec    = $policiec;
+                                $musculation->policied    = $policied;
+
+
                                 // Storing additional data from musculationsData
                                 $musculation->brand_name = is_array($musculationsData['brand']) ? implode(', ', $musculationsData['brand']) : $musculationsData['brand'];
                                 $musculation->arms = is_array($musculationsData['arms']) ? implode(', ', $musculationsData['arms']) : $musculationsData['arms'];
@@ -1046,6 +1185,22 @@ class ListingController extends JsonApiController
                                 $surf->startdate  = $startdate ;
                                 $surf->enddate = $enddate;
 
+                                                // QA fields
+                                $surf->questiona   = $questiona;
+                                $surf->answera     = $answera;
+
+                                $surf->questionb   = $questionb;
+                                $surf->answerb     = $answerb;
+
+                                $surf->questionc   = $questionc;
+                                $surf->answerc     = $answerc;
+
+                                // Policy fields
+                                $surf->policiea    = $policiea;
+                                $surf->policieb    = $policieb;
+                                $surf->policiec    = $policiec;
+                                $surf->policied    = $policied;
+
                                 // Storing additional data from surfsData
                                 $surf->surf_category = $surfsData['surfCategory'] ?? null;
                                 $surf->board_types = $surfsData['surfTypes'] ?? null;
@@ -1116,6 +1271,24 @@ class ListingController extends JsonApiController
                                 $tennis->picture = $thumb;
                                 $tennis->startdate  = $startdate ;
                                 $tennis->enddate = $enddate;
+
+                                                // QA fields
+                                $tennis->questiona   = $questiona;
+                                $tennis->answera     = $answera;
+
+                                $tennis->questionb   = $questionb;
+                                $tennis->answerb     = $answerb;
+
+                                $tennis->questionc   = $questionc;
+                                $tennis->answerc     = $answerc;
+
+                                // Policy fields
+                                $tennis->policiea    = $policiea;
+                                $tennis->policieb    = $policieb;
+                                $tennis->policiec    = $policiec;
+                                $tennis->policied    = $policied;
+
+
                                 $tennis->terrain_dimensions = $tennisData['tennisTerrain'] ?? null;
                                 $tennis->brand = $tennisData['brandName'] ?? null;
                                 $tennis->clothing = is_array($tennisData['clothing']) ? implode(', ', $tennisData['clothing']) : $tennisData['clothing'];
@@ -1183,6 +1356,22 @@ class ListingController extends JsonApiController
                                 $audio->picture = $thumb;
                                 $audio->startdate  = $startdate ;
                                 $audio->enddate = $enddate;
+
+                                                // QA fields
+                                $audio->questiona   = $questiona;
+                                $audio->answera     = $answera;
+
+                                $audio->questionb   = $questionb;
+                                $audio->answerb     = $answerb;
+
+                                $audio->questionc   = $questionc;
+                                $audio->answerc     = $answerc;
+
+                                // Policy fields
+                                $audio->policiea    = $policiea;
+                                $audio->policieb    = $policieb;
+                                $audio->policiec    = $policiec;
+                                $audio->policied    = $policied;
 
 
                                 // Storing additional data from audiosData
@@ -1261,6 +1450,23 @@ class ListingController extends JsonApiController
                                 $camera->picture = $thumb;
                                 $camera->startdate  = $startdate ;
                                 $camera->enddate = $enddate;
+
+                                                // QA fields
+                                $camera->questiona   = $questiona;
+                                $camera->answera     = $answera;
+
+                                $camera->questionb   = $questionb;
+                                $camera->answerb     = $answerb;
+
+                                $camera->questionc   = $questionc;
+                                $camera->answerc     = $answerc;
+
+                                // Policy fields
+                                $camera->policiea    = $policiea;
+                                $camera->policieb    = $policieb;
+                                $camera->policiec    = $policiec;
+                                $camera->policied    = $policied;
+
                                 // Storing additional data from camerasData
                                 $camera->photo_size = $camerasData['photoSize'] ?? null;
                                 $camera->sensor_size = $camerasData['sensorSize'] ?? null;
@@ -1334,6 +1540,25 @@ class ListingController extends JsonApiController
                                 $charger->picture = $thumb;
                                 $charger->startdate  = $startdate ;
                                 $charger->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $charger->questiona   = $questiona;
+                                $charger->answera     = $answera;
+
+                                $charger->questionb   = $questionb;
+                                $charger->answerb     = $answerb;
+
+                                $charger->questionc   = $questionc;
+                                $charger->answerc     = $answerc;
+
+                                // Policy fields
+                                $charger->policiea    = $policiea;
+                                $charger->policieb    = $policieb;
+                                $charger->policiec    = $policiec;
+                                $charger->policied    = $policied;
+
+
                                 // Storing additional data from chargersData
                                 $charger->compatibility = is_array($chargersData['compatibility']) ? implode(', ', $chargersData['compatibility']) : $chargersData['compatibility'];
                                 $charger->number_of_ports = $chargersData['numberOfPorts'] ?? null;
@@ -1408,6 +1633,25 @@ class ListingController extends JsonApiController
                                 $drone->picture = $thumb;
                                 $drone->startdate  = $startdate ;
                                 $drone->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $drone->questiona   = $questiona;
+                                $drone->answera     = $answera;
+
+                                $drone->questionb   = $questionb;
+                                $drone->answerb     = $answerb;
+
+                                $drone->questionc   = $questionc;
+                                $drone->answerc     = $answerc;
+
+                                // Policy fields
+                                $drone->policiea    = $policiea;
+                                $drone->policieb    = $policieb;
+                                $drone->policiec    = $policiec;
+                                $drone->policied    = $policied;
+
+
                                 // Storing additional data from dronesData
                                 $drone->flight_time = $dronesData['flightTime'] ?? null;
                                 $drone->battery_life = $dronesData['batteryLife'] ?? null;
@@ -1487,6 +1731,26 @@ class ListingController extends JsonApiController
                                 $gaming->picture = $thumb;
                                 $gaming->startdate  = $startdate ;
                                 $gaming->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $gaming->questiona   = $questiona;
+                                $gaming->answera     = $answera;
+
+                                $gaming->questionb   = $questionb;
+                                $gaming->answerb     = $answerb;
+
+                                $gaming->questionc   = $questionc;
+                                $gaming->answerc     = $answerc;
+
+                                // Policy fields
+                                $gaming->policiea    = $policiea;
+                                $gaming->policieb    = $policieb;
+                                $gaming->policiec    = $policiec;
+                                $gaming->policied    = $policied;
+
+
+
                                 // Storing additional data from gamingsData
                                 $gaming->storage = $gamingsData['storage'] ?? null;
                                 $gaming->connectivity = is_array($gamingsData['connectivity']) ? implode(', ', $gamingsData['connectivity']) : $gamingsData['connectivity'];
@@ -1559,6 +1823,25 @@ class ListingController extends JsonApiController
                                 $laptop->picture = $thumb;
                                 $laptop->startdate  = $startdate ;
                                 $laptop->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $laptop->questiona   = $questiona;
+                                $laptop->answera     = $answera;
+
+                                $laptop->questionb   = $questionb;
+                                $laptop->answerb     = $answerb;
+
+                                $laptop->questionc   = $questionc;
+                                $laptop->answerc     = $answerc;
+
+                                // Policy fields
+                                $laptop->policiea    = $policiea;
+                                $laptop->policieb    = $policieb;
+                                $laptop->policiec    = $policiec;
+                                $laptop->policied    = $policied;
+
+
 
                                 // Storing additional data from laptopsData
                                 $laptop->ram = $laptopsData['ram'] ?? null;
@@ -1637,6 +1920,26 @@ class ListingController extends JsonApiController
                                 $lighting->picture = $thumb;
                                 $lighting->startdate  = $startdate ;
                                 $lighting->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $lighting->questiona   = $questiona;
+                                $lighting->answera     = $answera;
+
+                                $lighting->questionb   = $questionb;
+                                $lighting->answerb     = $answerb;
+
+                                $lighting->questionc   = $questionc;
+                                $lighting->answerc     = $answerc;
+
+                                // Policy fields
+                                $lighting->policiea    = $policiea;
+                                $lighting->policieb    = $policieb;
+                                $lighting->policiec    = $policiec;
+                                $lighting->policied    = $policied;
+
+
+
                                 // Storing additional data from lightingsData
 
                                 $lighting->brand_name = $lightingsData['brandName'] ?? null;
@@ -1713,6 +2016,26 @@ class ListingController extends JsonApiController
                                 $printer->picture = $thumb;
                                 $printer->startdate  = $startdate ;
                                 $printer->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $printer->questiona   = $questiona;
+                                $printer->answera     = $answera;
+
+                                $printer->questionb   = $questionb;
+                                $printer->answerb     = $answerb;
+
+                                $printer->questionc   = $questionc;
+                                $printer->answerc     = $answerc;
+
+                                // Policy fields
+                                $printer->policiea    = $policiea;
+                                $printer->policieb    = $policieb;
+                                $printer->policiec    = $policiec;
+                                $printer->policied    = $policied;
+
+
+
                                 // Storing additional data from printersData
                                 $printer->print_speed = $printersData['printSpeed'] ?? null;
                                 $printer->print_resolution = is_array($printersData['printResolution']) ? implode(', ', $printersData['printResolution']) : $printersData['printResolution'];
@@ -1785,6 +2108,26 @@ class ListingController extends JsonApiController
                                 $router->picture = $thumb;
                                 $router->startdate  = $startdate ;
                                 $router->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $router->questiona   = $questiona;
+                                $router->answera     = $answera;
+
+                                $router->questionb   = $questionb;
+                                $router->answerb     = $answerb;
+
+                                $router->questionc   = $questionc;
+                                $router->answerc     = $answerc;
+
+                                // Policy fields
+                                $router->policiea    = $policiea;
+                                $router->policieb    = $policieb;
+                                $router->policiec    = $policiec;
+                                $router->policied    = $policied;
+
+
+
                                 // Storing additional data from routersData
                                 $router->gbps_speed = $routersData['gbpsSpeed'] ?? null;
                                 $router->wireless = $routersData['wireless'] ?? null;
@@ -1861,6 +2204,25 @@ class ListingController extends JsonApiController
                                 $tablette->picture = $thumb;
                                 $tablette->startdate  = $startdate ;
                                 $tablette->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $tablette->questiona   = $questiona;
+                                $tablette->answera     = $answera;
+
+                                $tablette->questionb   = $questionb;
+                                $tablette->answerb     = $answerb;
+
+                                $tablette->questionc   = $questionc;
+                                $tablette->answerc     = $answerc;
+
+                                // Policy fields
+                                $tablette->policiea    = $policiea;
+                                $tablette->policieb    = $policieb;
+                                $tablette->policiec    = $policiec;
+                                $tablette->policied    = $policied;
+
+
                                 // Storing additional data from tablettesData
                                 $tablette->operating_system = $tablettesData['operatingSystem'] ?? null;
                                 $tablette->ram = $tablettesData['ram'] ?? null;
@@ -1935,6 +2297,25 @@ class ListingController extends JsonApiController
                                 $eclairage->picture = $thumb;
                                 $eclairage->startdate  = $startdate ;
                                 $eclairage->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $eclairage->questiona   = $questiona;
+                                $eclairage->answera     = $answera;
+
+                                $eclairage->questionb   = $questionb;
+                                $eclairage->answerb     = $answerb;
+
+                                $eclairage->questionc   = $questionc;
+                                $eclairage->answerc     = $answerc;
+
+                                // Policy fields
+                                $eclairage->policiea    = $policiea;
+                                $eclairage->policieb    = $policieb;
+                                $eclairage->policiec    = $policiec;
+                                $eclairage->policied    = $policied;
+
+
 
                                 // Storing additional data from eclairagesData
                                 $eclairage->brand_name = $eclairagesData['brandName'] ?? null;
@@ -2017,6 +2398,26 @@ class ListingController extends JsonApiController
                                 $mobilier->picture = $thumb;
                                 $mobilier->startdate  = $startdate ;
                                 $mobilier->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $mobilier->questiona   = $questiona;
+                                $mobilier->answera     = $answera;
+
+                                $mobilier->questionb   = $questionb;
+                                $mobilier->answerb     = $answerb;
+
+                                $mobilier->questionc   = $questionc;
+                                $mobilier->answerc     = $answerc;
+
+                                // Policy fields
+                                $mobilier->policiea    = $policiea;
+                                $mobilier->policieb    = $policieb;
+                                $mobilier->policiec    = $policiec;
+                                $mobilier->policied    = $policied;
+
+
+
                                 // Storing additional data from mobiliersData
                                 $mobilier->material = is_array($mobiliersData['material']) ? implode(', ', $mobiliersData['material']) : $mobiliersData['material'];
                                 $mobilier->theme = $mobiliersData['theme'] ?? null;
@@ -2090,6 +2491,25 @@ class ListingController extends JsonApiController
                                 $photographie->picture = $thumb;
                                 $photographie->startdate  = $startdate ;
                                 $photographie->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $photographie->questiona   = $questiona;
+                                $photographie->answera     = $answera;
+
+                                $photographie->questionb   = $questionb;
+                                $photographie->answerb     = $answerb;
+
+                                $photographie->questionc   = $questionc;
+                                $photographie->answerc     = $answerc;
+
+                                // Policy fields
+                                $photographie->policiea    = $policiea;
+                                $photographie->policieb    = $policieb;
+                                $photographie->policiec    = $policiec;
+                                $photographie->policied    = $policied;
+
+
                                 // Storing additional data from photographiesData
                                 $photographie->size = $photographiesData['duration'] ?? null;
                                 $photographie->battery = $photographiesData['departure'] ?? null;
@@ -2165,6 +2585,26 @@ class ListingController extends JsonApiController
                                 $sonorisation->picture = $thumb;
                                 $sonorisation->startdate  = $startdate ;
                                 $sonorisation->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $sonorisation->questiona   = $questiona;
+                                $sonorisation->answera     = $answera;
+
+                                $sonorisation->questionb   = $questionb;
+                                $sonorisation->answerb     = $answerb;
+
+                                $sonorisation->questionc   = $questionc;
+                                $sonorisation->answerc     = $answerc;
+
+                                // Policy fields
+                                $sonorisation->policiea    = $policiea;
+                                $sonorisation->policieb    = $policieb;
+                                $sonorisation->policiec    = $policiec;
+                                $sonorisation->policied    = $policied;
+
+
+
                                 // Storing additional data from sonorisationsData
                                 $sonorisation->brand_name = $sonorisationsData['brand'] ?? null;
                                 $sonorisation->size = $sonorisationsData['size'] ?? null;
@@ -2249,6 +2689,24 @@ class ListingController extends JsonApiController
                                 $tente->picture = $thumb;
                                 $tente->startdate  = $startdate ;
                                 $tente->enddate = $enddate;
+
+                                                                                // QA fields
+                                $tente->questiona   = $questiona;
+                                $tente->answera     = $answera;
+
+                                $tente->questionb   = $questionb;
+                                $tente->answerb     = $answerb;
+
+                                $tente->questionc   = $questionc;
+                                $tente->answerc     = $answerc;
+
+                                // Policy fields
+                                $tente->policiea    = $policiea;
+                                $tente->policieb    = $policieb;
+                                $tente->policiec    = $policiec;
+                                $tente->policied    = $policied;
+
+
                                 $tente->material = $tentesData['material'] ?? null;
                                 $tente->style = $tentesData['style'] ?? null;
                                 $tente->fabric_type = $tentesData['fabric'] ?? null;
@@ -2320,6 +2778,24 @@ class ListingController extends JsonApiController
                                 $clothes->picture = $thumb;
                                 $clothes->startdate  = $startdate ;
                                 $clothes->enddate = $enddate;
+
+                                                                                // QA fields
+                                $clothes->questiona   = $questiona;
+                                $clothes->answera     = $answera;
+
+                                $clothes->questionb   = $questionb;
+                                $clothes->answerb     = $answerb;
+
+                                $clothes->questionc   = $questionc;
+                                $clothes->answerc     = $answerc;
+
+                                // Policy fields
+                                $clothes->policiea    = $policiea;
+                                $clothes->policieb    = $policieb;
+                                $clothes->policiec    = $policiec;
+                                $clothes->policied    = $policied;
+
+
                                 // Storing additional data from clothesData
                                 $clothes->number_of_pieces = $clothesData['numberOfPieces'] ?? null;
                                 $clothes->closure_type = $clothesData['closureType'] ?? null;
@@ -2394,6 +2870,24 @@ class ListingController extends JsonApiController
                                 $jewelry->picture = $thumb;
                                 $jewelry->startdate  = $startdate ;
                                 $jewelry->enddate = $enddate;
+
+                                                                                // QA fields
+                                $jewelry->questiona   = $questiona;
+                                $jewelry->answera     = $answera;
+
+                                $jewelry->questionb   = $questionb;
+                                $jewelry->answerb     = $answerb;
+
+                                $jewelry->questionc   = $questionc;
+                                $jewelry->answerc     = $answerc;
+
+                                // Policy fields
+                                $jewelry->policiea    = $policiea;
+                                $jewelry->policieb    = $policieb;
+                                $jewelry->policiec    = $policiec;
+                                $jewelry->policied    = $policied;
+
+
                                 // Storing additional data from jewelrysData
                                 $jewelry->type = $jewelrysData['type'] ?? null;
                                 $jewelry->materials = $jewelrysData['material'] ?? null;
@@ -2468,6 +2962,24 @@ class ListingController extends JsonApiController
                                 $apartment->picture = $thumb;
                                 $apartment->startdate  = $startdate ;
                                 $apartment->enddate = $enddate;
+
+                                                                                // QA fields
+                                $apartment->questiona   = $questiona;
+                                $apartment->answera     = $answera;
+
+                                $apartment->questionb   = $questionb;
+                                $apartment->answerb     = $answerb;
+
+                                $apartment->questionc   = $questionc;
+                                $apartment->answerc     = $answerc;
+
+                                // Policy fields
+                                $apartment->policiea    = $policiea;
+                                $apartment->policieb    = $policieb;
+                                $apartment->policiec    = $policiec;
+                                $apartment->policied    = $policied;
+
+
 
                                                                 // Storing additional data from apartmentsData
 
@@ -2548,6 +3060,24 @@ class ListingController extends JsonApiController
                                 $bureaux->picture = $thumb;
                                 $bureaux->startdate  = $startdate ;
                                 $bureaux->enddate = $enddate;
+
+                                                                                // QA fields
+                                $bureaux->questiona   = $questiona;
+                                $bureaux->answera     = $answera;
+
+                                $bureaux->questionb   = $questionb;
+                                $bureaux->answerb     = $answerb;
+
+                                $bureaux->questionc   = $questionc;
+                                $bureaux->answerc     = $answerc;
+
+                                // Policy fields
+                                $bureaux->policiea    = $policiea;
+                                $bureaux->policieb    = $policieb;
+                                $bureaux->policiec    = $policiec;
+                                $bureaux->policied    = $policied;
+
+
                                 // Storing additional data from bureauxsData
                                 $bureaux->property_type = $bureauxsData['propertyType'] ?? null;
                                 $bureaux->surface = $bureauxsData['surface'] ?? null;
@@ -2628,6 +3158,24 @@ class ListingController extends JsonApiController
                                 $magasin->picture = $thumb;
                                 $magasin->startdate  = $startdate ;
                                 $magasin->enddate = $enddate;
+
+                                                                                // QA fields
+                                $magasin->questiona   = $questiona;
+                                $magasin->answera     = $answera;
+
+                                $magasin->questionb   = $questionb;
+                                $magasin->answerb     = $answerb;
+
+                                $magasin->questionc   = $questionc;
+                                $magasin->answerc     = $answerc;
+
+                                // Policy fields
+                                $magasin->policiea    = $policiea;
+                                $magasin->policieb    = $policieb;
+                                $magasin->policiec    = $policiec;
+                                $magasin->policied    = $policied;
+
+
                                 // Storing additional data from magasinsData
                                 $magasin->property_type = $magasinsData['propertyType'] ?? null;
                                 $magasin->surface_area = $magasinsData['surfaceArea'] ?? null;
@@ -2705,6 +3253,24 @@ class ListingController extends JsonApiController
                                 $maison->picture = $thumb;
                                 $maison->startdate  = $startdate ;
                                 $maison->enddate = $enddate;
+
+                                                                                // QA fields
+                                $maison->questiona   = $questiona;
+                                $maison->answera     = $answera;
+
+                                $maison->questionb   = $questionb;
+                                $maison->answerb     = $answerb;
+
+                                $maison->questionc   = $questionc;
+                                $maison->answerc     = $answerc;
+
+                                // Policy fields
+                                $maison->policiea    = $policiea;
+                                $maison->policieb    = $policieb;
+                                $maison->policiec    = $policiec;
+                                $maison->policied    = $policied;
+
+
                                 // Storing additional data from maisonsData
                                 $maison->security_system = is_array($maisonsData['securitySystem']) ? implode(', ', $maisonsData['securitySystem']) : $maisonsData['securitySystem'];
                                 $maison->rooms = $maisonsData['rooms'] ?? null;
@@ -2781,6 +3347,25 @@ class ListingController extends JsonApiController
                                 $riad->picture = $thumb;
                                 $riad->startdate  = $startdate ;
                                 $riad->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $riad->questiona   = $questiona;
+                                $riad->answera     = $answera;
+
+                                $riad->questionb   = $questionb;
+                                $riad->answerb     = $answerb;
+
+                                $riad->questionc   = $questionc;
+                                $riad->answerc     = $answerc;
+
+                                // Policy fields
+                                $riad->policiea    = $policiea;
+                                $riad->policieb    = $policieb;
+                                $riad->policiec    = $policiec;
+                                $riad->policied    = $policied;
+
+
                                 // Storing additional data from riadsData
                                 $riad->entire_home = $riadsData['entire_home'] ?? null;
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
@@ -2876,6 +3461,26 @@ class ListingController extends JsonApiController
                                 $terrain->picture = $thumb;
                                 $terrain->startdate  = $startdate ;
                                 $terrain->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $terrain->questiona   = $questiona;
+                                $terrain->answera     = $answera;
+
+                                $terrain->questionb   = $questionb;
+                                $terrain->answerb     = $answerb;
+
+                                $terrain->questionc   = $questionc;
+                                $terrain->answerc     = $answerc;
+
+                                // Policy fields
+                                $terrain->policiea    = $policiea;
+                                $terrain->policieb    = $policieb;
+                                $terrain->policiec    = $policiec;
+                                $terrain->policied    = $policied;
+
+
+
                                 $terrain->property_type = $terrainsData['propertyType'] ?? null;
                                 $terrain->property_subtype = $terrainsData['propertySubtype'] ?? null;
                                 $terrain->total_lot_size = $terrainsData['totalLotSize'] ?? null;
@@ -2955,6 +3560,26 @@ class ListingController extends JsonApiController
                                 $villa->picture = $thumb;
                                 $villa->startdate  = $startdate ;
                                 $villa->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $villa->questiona   = $questiona;
+                                $villa->answera     = $answera;
+
+                                $villa->questionb   = $questionb;
+                                $villa->answerb     = $answerb;
+
+                                $villa->questionc   = $questionc;
+                                $villa->answerc     = $answerc;
+
+                                // Policy fields
+                                $villa->policiea    = $policiea;
+                                $villa->policieb    = $policieb;
+                                $villa->policiec    = $policiec;
+                                $villa->policied    = $policied;
+
+
+
                                 $villa->rooms = $villasData['rooms'] ?? null;
 
                                 $villa->surface = $villasData['surface'] ?? null;
@@ -3030,6 +3655,26 @@ class ListingController extends JsonApiController
                                 $activity->picture = $thumb;
                                 $activity->startdate  = $startdate ;
                                 $activity->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $activity->questiona   = $questiona;
+                                $activity->answera     = $answera;
+
+                                $activity->questionb   = $questionb;
+                                $activity->answerb     = $answerb;
+
+                                $activity->questionc   = $questionc;
+                                $activity->answerc     = $answerc;
+
+                                // Policy fields
+                                $activity->policiea    = $policiea;
+                                $activity->policieb    = $policieb;
+                                $activity->policiec    = $policiec;
+                                $activity->policied    = $policied;
+
+
+
                                 $activity->type = $activitiesData['type'] ?? null;
                                 $activity->equipment = is_array($activitiesData['equipment']) ? implode(', ', $activitiesData['equipment']) : $activitiesData['equipment'];
                                 $activity->age_requirement = $activitiesData['ageRequirement'] ?? null;
@@ -3108,6 +3753,25 @@ class ListingController extends JsonApiController
                                 $livre->startdate  = $startdate ;
                                 $livre->enddate = $enddate;
 
+
+                                                                                // QA fields
+                                $livre->questiona   = $questiona;
+                                $livre->answera     = $answera;
+
+                                $livre->questionb   = $questionb;
+                                $livre->answerb     = $answerb;
+
+                                $livre->questionc   = $questionc;
+                                $livre->answerc     = $answerc;
+
+                                // Policy fields
+                                $livre->policiea    = $policiea;
+                                $livre->policieb    = $policieb;
+                                $livre->policiec    = $policiec;
+                                $livre->policied    = $policied;
+
+
+
                                 // Storing additional data from livresData
                                 $livre->genre = $livresData['genre'] ?? null;
                                 $livre->type = $livresData['type'] ?? null;
@@ -3176,6 +3840,26 @@ class ListingController extends JsonApiController
                                 $musical->picture = $thumb;
                                 $musical->startdate  = $startdate ;
                                 $musical->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $musical->questiona   = $questiona;
+                                $musical->answera     = $answera;
+
+                                $musical->questionb   = $questionb;
+                                $musical->answerb     = $answerb;
+
+                                $musical->questionc   = $questionc;
+                                $musical->answerc     = $answerc;
+
+                                // Policy fields
+                                $musical->policiea    = $policiea;
+                                $musical->policieb    = $policieb;
+                                $musical->policiec    = $policiec;
+                                $musical->policied    = $policied;
+
+
+
                                 // Storing additional data from musicalsData
                                 $musical->music_type = $musicalsData['musicType'] ?? null;
                                 $musical->material = $musicalsData['material'] ?? null;
@@ -3247,6 +3931,26 @@ class ListingController extends JsonApiController
                                 $furniture->picture = $thumb;
                                 $furniture->startdate  = $startdate ;
                                 $furniture->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $furniture->questiona   = $questiona;
+                                $furniture->answera     = $answera;
+
+                                $furniture->questionb   = $questionb;
+                                $furniture->answerb     = $answerb;
+
+                                $furniture->questionc   = $questionc;
+                                $furniture->answerc     = $answerc;
+
+                                // Policy fields
+                                $furniture->policiea    = $policiea;
+                                $furniture->policieb    = $policieb;
+                                $furniture->policiec    = $policiec;
+                                $furniture->policied    = $policied;
+
+
+
                                 // Storing additional data from furnituresData
                                 $furniture->furniture_type = $furnituresData['type'] ?? null;
                                 $furniture->material = $furnituresData['material'] ?? null;
@@ -3321,6 +4025,26 @@ class ListingController extends JsonApiController
                                 $houseappliance->picture = $thumb;
                                 $houseappliance->startdate  = $startdate ;
                                 $houseappliance->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $houseappliance->questiona   = $questiona;
+                                $houseappliance->answera     = $answera;
+
+                                $houseappliance->questionb   = $questionb;
+                                $houseappliance->answerb     = $answerb;
+
+                                $houseappliance->questionc   = $questionc;
+                                $houseappliance->answerc     = $answerc;
+
+                                // Policy fields
+                                $houseappliance->policiea    = $policiea;
+                                $houseappliance->policieb    = $policieb;
+                                $houseappliance->policiec    = $policiec;
+                                $houseappliance->policied    = $policied;
+
+
+
                                 // Storing additional data from houseappliancesData
                                 $houseappliance->access_location = $houseappliancesData['accessLocation'] ?? null;
                                 $houseappliance->finish_type = $houseappliancesData['finishType'] ?? null;
@@ -3395,6 +4119,25 @@ class ListingController extends JsonApiController
                                 $electricaltool->picture = $thumb;
                                 $electricaltool->startdate  = $startdate ;
                                 $electricaltool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $electricaltool->questiona   = $questiona;
+                                $electricaltool->answera     = $answera;
+
+                                $electricaltool->questionb   = $questionb;
+                                $electricaltool->answerb     = $answerb;
+
+                                $electricaltool->questionc   = $questionc;
+                                $electricaltool->answerc     = $answerc;
+
+                                // Policy fields
+                                $electricaltool->policiea    = $policiea;
+                                $electricaltool->policieb    = $policieb;
+                                $electricaltool->policiec    = $policiec;
+                                $electricaltool->policied    = $policied;
+
+
                                 // Storing additional data from electricaltoolsData
                                 $electricaltool->tool_type = $electricaltoolsData['toolType'] ?? null;
                                 $electricaltool->condition = $electricaltoolsData['condition'] ?? null;
@@ -3480,6 +4223,24 @@ class ListingController extends JsonApiController
                                 $ladder->picture = $thumb;
                                 $ladder->startdate  = $startdate ;
                                 $ladder->enddate = $enddate;
+
+                                                                                // QA fields
+                                $ladder->questiona   = $questiona;
+                                $ladder->answera     = $answera;
+
+                                $ladder->questionb   = $questionb;
+                                $ladder->answerb     = $answerb;
+
+                                $ladder->questionc   = $questionc;
+                                $ladder->answerc     = $answerc;
+
+                                // Policy fields
+                                $ladder->policiea    = $policiea;
+                                $ladder->policieb    = $policieb;
+                                $ladder->policiec    = $policiec;
+                                $ladder->policied    = $policied;
+
+
                                 // Storing additional data from laddersData
                                 $ladder->tool_type = $laddersData['excursionType'] ?? null;
                                 $ladder->condition = $laddersData['duration'] ?? null;
@@ -3563,6 +4324,26 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->picture = $thumb;
                                 $mechanicaltool->startdate  = $startdate ;
                                 $mechanicaltool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $mechanicaltool->questiona   = $questiona;
+                                $mechanicaltool->answera     = $answera;
+
+                                $mechanicaltool->questionb   = $questionb;
+                                $mechanicaltool->answerb     = $answerb;
+
+                                $mechanicaltool->questionc   = $questionc;
+                                $mechanicaltool->answerc     = $answerc;
+
+                                // Policy fields
+                                $mechanicaltool->policiea    = $policiea;
+                                $mechanicaltool->policieb    = $policieb;
+                                $mechanicaltool->policiec    = $policiec;
+                                $mechanicaltool->policied    = $policied;
+
+
+
                                 // Storing additional data from mechanicaltoolsData
                                 $mechanicaltool->tool_type = $mechanicaltoolsData['toolType'] ?? null;
                                 $mechanicaltool->condition = $mechanicaltoolsData['condition'] ?? null;
@@ -3637,6 +4418,26 @@ class ListingController extends JsonApiController
                                 $powertool->picture = $thumb;
                                 $powertool->startdate  = $startdate ;
                                 $powertool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $powertool->questiona   = $questiona;
+                                $powertool->answera     = $answera;
+
+                                $powertool->questionb   = $questionb;
+                                $powertool->answerb     = $answerb;
+
+                                $powertool->questionc   = $questionc;
+                                $powertool->answerc     = $answerc;
+
+                                // Policy fields
+                                $powertool->policiea    = $policiea;
+                                $powertool->policieb    = $policieb;
+                                $powertool->policiec    = $policiec;
+                                $powertool->policied    = $policied;
+
+
+
                                 // Storing additional data from powertoolsData
                                 $powertool->tool_type = $powertoolsData['toolType'] ?? null;
                                 $powertool->condition = $powertoolsData['condition'] ?? null;
@@ -3716,6 +4517,24 @@ class ListingController extends JsonApiController
                                 $pressurewasher->picture = $thumb;
                                 $pressurewasher->startdate  = $startdate ;
                                 $pressurewasher->enddate = $enddate;
+
+                                                                                // QA fields
+                                $pressurewasher->questiona   = $questiona;
+                                $pressurewasher->answera     = $answera;
+
+                                $pressurewasher->questionb   = $questionb;
+                                $pressurewasher->answerb     = $answerb;
+
+                                $pressurewasher->questionc   = $questionc;
+                                $pressurewasher->answerc     = $answerc;
+
+                                // Policy fields
+                                $pressurewasher->policiea    = $policiea;
+                                $pressurewasher->policieb    = $policieb;
+                                $pressurewasher->policiec    = $policiec;
+                                $pressurewasher->policied    = $policied;
+
+
                                 // Storing additional data from pressurewashersData
                                 $pressurewasher->tool_type = $pressurewashersData['toolType'] ?? null;
                                 $pressurewasher->condition = $pressurewashersData['condition'] ?? null;
@@ -3794,6 +4613,24 @@ class ListingController extends JsonApiController
                                 $service->picture = $thumb;
                                 $service->startdate  = $startdate ;
                                 $service->enddate = $enddate;
+
+                                                                                // QA fields
+                                $service->questiona   = $questiona;
+                                $service->answera     = $answera;
+
+                                $service->questionb   = $questionb;
+                                $service->answerb     = $answerb;
+
+                                $service->questionc   = $questionc;
+                                $service->answerc     = $answerc;
+
+                                // Policy fields
+                                $service->policiea    = $policiea;
+                                $service->policieb    = $policieb;
+                                $service->policiec    = $policiec;
+                                $service->policied    = $policied;
+
+
                                 // Storing additional data from servicesData
                                 $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
                                 $service->experience = $servicesData['experience'] ?? null;
@@ -3862,6 +4699,24 @@ class ListingController extends JsonApiController
                                     $service->picture = $thumb;
                                     $service->startdate  = $startdate ;
                                     $service->enddate = $enddate;
+
+                                                                                    // QA fields
+                                $service->questiona   = $questiona;
+                                $service->answera     = $answera;
+
+                                $service->questionb   = $questionb;
+                                $service->answerb     = $answerb;
+
+                                $service->questionc   = $questionc;
+                                $service->answerc     = $answerc;
+
+                                // Policy fields
+                                $service->policiea    = $policiea;
+                                $service->policieb    = $policieb;
+                                $service->policiec    = $policiec;
+                                $service->policied    = $policied;
+
+
                                     // Storing additional data from jobsData
                                     $service->language = is_array($jobsData['languages']) ? implode(', ', $jobsData['languages']) : $jobsData['languages'];
                                     $service->experience_level = $jobsData['experience'] ?? null;
@@ -3935,6 +4790,24 @@ class ListingController extends JsonApiController
                                 $boat->picture = $thumb;
                                 $boat->startdate  = $startdate ;
                                 $boat->enddate = $enddate;
+
+                                                                                // QA fields
+                                $boat->questiona   = $questiona;
+                                $boat->answera     = $answera;
+
+                                $boat->questionb   = $questionb;
+                                $boat->answerb     = $answerb;
+
+                                $boat->questionc   = $questionc;
+                                $boat->answerc     = $answerc;
+
+                                // Policy fields
+                                $boat->policiea    = $policiea;
+                                $boat->policieb    = $policieb;
+                                $boat->policiec    = $policiec;
+                                $boat->policied    = $policied;
+
+
                                 // Storing additional data from boatsData
                                 $boat->boat_type = $boatsData['boatsType'] ?? null;
                                 $boat->capacity = $boatsData['cruiseCapacity'] ?? null;
@@ -4008,6 +4881,25 @@ class ListingController extends JsonApiController
                                 $camion->picture = $thumb;
                                 $camion->startdate  = $startdate ;
                                 $camion->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $camion->questiona   = $questiona;
+                                $camion->answera     = $answera;
+
+                                $camion->questionb   = $questionb;
+                                $camion->answerb     = $answerb;
+
+                                $camion->questionc   = $questionc;
+                                $camion->answerc     = $answerc;
+
+                                // Policy fields
+                                $camion->policiea    = $policiea;
+                                $camion->policieb    = $policieb;
+                                $camion->policiec    = $policiec;
+                                $camion->policied    = $policied;
+
+
                                 // Storing additional data from camionsData
                                 $camion->type = $camionsData['type'] ?? null;
                                 $camion->model = $camionsData['model'] ?? null;
@@ -4077,6 +4969,25 @@ class ListingController extends JsonApiController
                                 $caravan->picture = $thumb;
                                 $caravan->startdate  = $startdate ;
                                 $caravan->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $caravan->questiona   = $questiona;
+                                $caravan->answera     = $answera;
+
+                                $caravan->questionb   = $questionb;
+                                $caravan->answerb     = $answerb;
+
+                                $caravan->questionc   = $questionc;
+                                $caravan->answerc     = $answerc;
+
+                                // Policy fields
+                                $caravan->policiea    = $policiea;
+                                $caravan->policieb    = $policieb;
+                                $caravan->policiec    = $policiec;
+                                $caravan->policied    = $policied;
+
+
                                 // Storing additional data from caravansData
                                 $caravan->gearbox = $caravansData['gearbox'] ?? null;
 
@@ -4155,6 +5066,26 @@ class ListingController extends JsonApiController
                                 $car->picture = $thumb;
                                 $car->startdate  = $startdate ;
                                 $car->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $car->questiona   = $questiona;
+                                $car->answera     = $answera;
+
+                                $car->questionb   = $questionb;
+                                $car->answerb     = $answerb;
+
+                                $car->questionc   = $questionc;
+                                $car->answerc     = $answerc;
+
+                                // Policy fields
+                                $car->policiea    = $policiea;
+                                $car->policieb    = $policieb;
+                                $car->policiec    = $policiec;
+                                $car->policied    = $policied;
+
+
+
                                 // Storing additional data from carsData
                                 $car->transmission = $carsData['transmission'] ?? null;
 
@@ -4229,6 +5160,24 @@ class ListingController extends JsonApiController
                                 $engin->picture = $thumb;
                                 $engin->startdate  = $startdate ;
                                 $engin->enddate = $enddate;
+
+                                                                                // QA fields
+                                $engin->questiona   = $questiona;
+                                $engin->answera     = $answera;
+
+                                $engin->questionb   = $questionb;
+                                $engin->answerb     = $answerb;
+
+                                $engin->questionc   = $questionc;
+                                $engin->answerc     = $answerc;
+
+                                // Policy fields
+                                $engin->policiea    = $policiea;
+                                $engin->policieb    = $policieb;
+                                $engin->policiec    = $policiec;
+                                $engin->policied    = $policied;
+
+
                                 // Storing additional data from enginsData
                                 $engin->type = $enginsData['type'] ?? null;
                                 $engin->brand_name = $enginsData['model'] ?? null;
@@ -4302,6 +5251,26 @@ class ListingController extends JsonApiController
                                 $moto->picture = $thumb;
                                 $moto->startdate  = $startdate ;
                                 $moto->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $moto->questiona   = $questiona;
+                                $moto->answera     = $answera;
+
+                                $moto->questionb   = $questionb;
+                                $moto->answerb     = $answerb;
+
+                                $moto->questionc   = $questionc;
+                                $moto->answerc     = $answerc;
+
+                                // Policy fields
+                                $moto->policiea    = $policiea;
+                                $moto->policieb    = $policieb;
+                                $moto->policiec    = $policiec;
+                                $moto->policied    = $policied;
+
+
+
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
                                 $moto->children_price = $motosData['motoTypes'] ?? null;
@@ -4378,6 +5347,26 @@ class ListingController extends JsonApiController
                                 $scooter->startdate  = $startdate ;
                                 $scooter->enddate = $enddate;
 
+
+                                                                                // QA fields
+                                $scooter->questiona   = $questiona;
+                                $scooter->answera     = $answera;
+
+                                $scooter->questionb   = $questionb;
+                                $scooter->answerb     = $answerb;
+
+                                $scooter->questionc   = $questionc;
+                                $scooter->answerc     = $answerc;
+
+                                // Policy fields
+                                $scooter->policiea    = $policiea;
+                                $scooter->policieb    = $policieb;
+                                $scooter->policiec    = $policiec;
+                                $scooter->policied    = $policied;
+
+
+
+
                                 // Storing additional data from scootersData
                                 $scooter->condition = $scootersData['condition'] ?? null;
 
@@ -4448,6 +5437,26 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->picture = $thumb;
                                 $taxiaeroport->startdate  = $startdate ;
                                 $taxiaeroport->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $taxiaeroport->questiona   = $questiona;
+                                $taxiaeroport->answera     = $answera;
+
+                                $taxiaeroport->questionb   = $questionb;
+                                $taxiaeroport->answerb     = $answerb;
+
+                                $taxiaeroport->questionc   = $questionc;
+                                $taxiaeroport->answerc     = $answerc;
+
+                                // Policy fields
+                                $taxiaeroport->policiea    = $policiea;
+                                $taxiaeroport->policieb    = $policieb;
+                                $taxiaeroport->policiec    = $policiec;
+                                $taxiaeroport->policied    = $policied;
+
+
+
                                 // Storing additional data from taxiaeroportsData
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
@@ -4522,6 +5531,25 @@ class ListingController extends JsonApiController
                                 $transportation->picture = $thumb;
                                 $transportation->startdate  = $startdate ;
                                 $transportation->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $transportation->questiona   = $questiona;
+                                $transportation->answera     = $answera;
+
+                                $transportation->questionb   = $questionb;
+                                $transportation->answerb     = $answerb;
+
+                                $transportation->questionc   = $questionc;
+                                $transportation->answerc     = $answerc;
+
+                                // Policy fields
+                                $transportation->policiea    = $policiea;
+                                $transportation->policieb    = $policieb;
+                                $transportation->policiec    = $policiec;
+                                $transportation->policied    = $policied;
+
+
 
 
                                 $transportation->model = $transportationsData['model'] ?? null;
@@ -4599,6 +5627,26 @@ class ListingController extends JsonApiController
                                 $velo->picture = $thumb;
                                 $velo->startdate  = $startdate ;
                                 $velo->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $velo->questiona   = $questiona;
+                                $velo->answera     = $answera;
+
+                                $velo->questionb   = $questionb;
+                                $velo->answerb     = $answerb;
+
+                                $velo->questionc   = $questionc;
+                                $velo->answerc     = $answerc;
+
+                                // Policy fields
+                                $velo->policiea    = $policiea;
+                                $velo->policieb    = $policieb;
+                                $velo->policiec    = $policiec;
+                                $velo->policied    = $policied;
+
+
+
                                 $velo->bike_type = $velosData['bikeType'] ?? null;
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
                                 $velo->condition = $velosData['condition'] ?? null;
@@ -4881,6 +5929,25 @@ class ListingController extends JsonApiController
                 $billiard->picture = $thumb;
                 $billiard->startdate  = $startdate ;
                 $billiard->enddate = $enddate;
+
+
+                                                                // QA fields
+                                $billiard->questiona   = $questiona;
+                                $billiard->answera     = $answera;
+
+                                $billiard->questionb   = $questionb;
+                                $billiard->answerb     = $answerb;
+
+                                $billiard->questionc   = $questionc;
+                                $billiard->answerc     = $answerc;
+
+                                // Policy fields
+                                $billiard->policiea    = $policiea;
+                                $billiard->policieb    = $policieb;
+                                $billiard->policiec    = $policiec;
+                                $billiard->policied    = $policied;
+
+
                 $billiard->table_brand = $billiardsData['tableDetails'] ?? null;
                 $billiard->condition = $billiardsData['condition'] ?? null;
                 $billiard->balls_design = is_array($billiardsData['ballsDesign']) ? implode(', ', $billiardsData['ballsDesign']) : $billiardsData['ballsDesign'];
@@ -4949,6 +6016,26 @@ class ListingController extends JsonApiController
                                 $boxing->picture = $thumb;
                                 $boxing->startdate  = $startdate ;
                                 $boxing->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $boxing->questiona   = $questiona;
+                                $boxing->answera     = $answera;
+
+                                $boxing->questionb   = $questionb;
+                                $boxing->answerb     = $answerb;
+
+                                $boxing->questionc   = $questionc;
+                                $boxing->answerc     = $answerc;
+
+                                // Policy fields
+                                $boxing->policiea    = $policiea;
+                                $boxing->policieb    = $policieb;
+                                $boxing->policiec    = $policiec;
+                                $boxing->policied    = $policied;
+
+
+
                                 $boxing->brand_name = $boxingsData['brand'] ?? null;
                                 $boxing->ring_dimensions = $boxingsData['ringDimensions'] ?? null;
                                 $boxing->padding_thickness = $boxingsData['padding'] ?? null;
@@ -5018,6 +6105,26 @@ class ListingController extends JsonApiController
                                 $diving->picture = $thumb;
                                 $diving->startdate  = $startdate ;
                                 $diving->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $diving->questiona   = $questiona;
+                                $diving->answera     = $answera;
+
+                                $diving->questionb   = $questionb;
+                                $diving->answerb     = $answerb;
+
+                                $diving->questionc   = $questionc;
+                                $diving->answerc     = $answerc;
+
+                                // Policy fields
+                                $diving->policiea    = $policiea;
+                                $diving->policieb    = $policieb;
+                                $diving->policiec    = $policiec;
+                                $diving->policied    = $policied;
+
+
+
                                 // Storing additional data from divingsData
                                 $diving->brand_name = $divingsData['brandName'] ?? null;
                                 $diving->material = $divingsData['material'] ?? null;
@@ -5090,6 +6197,26 @@ class ListingController extends JsonApiController
                                 $football->startdate  = $startdate ;
                                 $football->enddate = $enddate;
 
+
+                                                                                // QA fields
+                                $football->questiona   = $questiona;
+                                $football->answera     = $answera;
+
+                                $football->questionb   = $questionb;
+                                $football->answerb     = $answerb;
+
+                                $football->questionc   = $questionc;
+                                $football->answerc     = $answerc;
+
+                                // Policy fields
+                                $football->policiea    = $policiea;
+                                $football->policieb    = $policieb;
+                                $football->policiec    = $policiec;
+                                $football->policied    = $policied;
+
+
+
+
                                 // Storing additional data from footballsData
                                 $football->type = $footballsData['type'] ?? null;
                                 $football->equipment = is_array($footballsData['equipment']) ? implode(', ', $footballsData['equipment']) : $footballsData['equipment'];
@@ -5158,6 +6285,26 @@ class ListingController extends JsonApiController
                                 $golf->picture = $thumb;
                                 $golf->startdate  = $startdate ;
                                 $golf->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $golf->questiona   = $questiona;
+                                $golf->answera     = $answera;
+
+                                $golf->questionb   = $questionb;
+                                $golf->answerb     = $answerb;
+
+                                $golf->questionc   = $questionc;
+                                $golf->answerc     = $answerc;
+
+                                // Policy fields
+                                $golf->policiea    = $policiea;
+                                $golf->policieb    = $policieb;
+                                $golf->policiec    = $policiec;
+                                $golf->policied    = $policied;
+
+
+
                                 // Storing additional data from golfsData
                                 $golf->clothing = is_array($golfsData['clothing']) ? implode(', ', $golfsData['clothing']) : $golfsData['clothing'];
                                 $golf->golf_cars = $golfsData['cars'] ?? null;
@@ -5230,6 +6377,26 @@ class ListingController extends JsonApiController
                                 $hunting->picture = $thumb;
                                 $hunting->startdate  = $startdate ;
                                 $hunting->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $hunting->questiona   = $questiona;
+                                $hunting->answera     = $answera;
+
+                                $hunting->questionb   = $questionb;
+                                $hunting->answerb     = $answerb;
+
+                                $hunting->questionc   = $questionc;
+                                $hunting->answerc     = $answerc;
+
+                                // Policy fields
+                                $hunting->policiea    = $policiea;
+                                $hunting->policieb    = $policieb;
+                                $hunting->policiec    = $policiec;
+                                $hunting->policied    = $policied;
+
+
+
                                 // Storing additional data from huntingsData
                                 $hunting->bow_arrow = $huntingsData['bowArrow'] ?? null;
                                 $hunting->crossbow = $huntingsData['crossbow'] ?? null;
@@ -5304,6 +6471,26 @@ class ListingController extends JsonApiController
                                 $musculation->picture = $thumb;
                                 $musculation->startdate  = $startdate ;
                                 $musculation->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $musculation->questiona   = $questiona;
+                                $musculation->answera     = $answera;
+
+                                $musculation->questionb   = $questionb;
+                                $musculation->answerb     = $answerb;
+
+                                $musculation->questionc   = $questionc;
+                                $musculation->answerc     = $answerc;
+
+                                // Policy fields
+                                $musculation->policiea    = $policiea;
+                                $musculation->policieb    = $policieb;
+                                $musculation->policiec    = $policiec;
+                                $musculation->policied    = $policied;
+
+
+
                                 // Storing additional data from musculationsData
                                 $musculation->brand_name = is_array($musculationsData['brand']) ? implode(', ', $musculationsData['brand']) : $musculationsData['brand'];
                                 $musculation->arms = is_array($musculationsData['arms']) ? implode(', ', $musculationsData['arms']) : $musculationsData['arms'];
@@ -5384,6 +6571,25 @@ class ListingController extends JsonApiController
                                 $surf->startdate  = $startdate ;
                                 $surf->enddate = $enddate;
 
+
+                                                                                // QA fields
+                                $surf->questiona   = $questiona;
+                                $surf->answera     = $answera;
+
+                                $surf->questionb   = $questionb;
+                                $surf->answerb     = $answerb;
+
+                                $surf->questionc   = $questionc;
+                                $surf->answerc     = $answerc;
+
+                                // Policy fields
+                                $surf->policiea    = $policiea;
+                                $surf->policieb    = $policieb;
+                                $surf->policiec    = $policiec;
+                                $surf->policied    = $policied;
+
+
+
                                 // Storing additional data from surfsData
                                 $surf->surf_category = $surfsData['surfCategory'] ?? null;
                                 $surf->board_types = $surfsData['surfTypes'] ?? null;
@@ -5457,6 +6663,26 @@ class ListingController extends JsonApiController
                                 $tennis->picture = $thumb;
                                 $tennis->startdate  = $startdate ;
                                 $tennis->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $tennis->questiona   = $questiona;
+                                $tennis->answera     = $answera;
+
+                                $tennis->questionb   = $questionb;
+                                $tennis->answerb     = $answerb;
+
+                                $tennis->questionc   = $questionc;
+                                $tennis->answerc     = $answerc;
+
+                                // Policy fields
+                                $tennis->policiea    = $policiea;
+                                $tennis->policieb    = $policieb;
+                                $tennis->policiec    = $policiec;
+                                $tennis->policied    = $policied;
+
+
+
                                 $tennis->terrain_dimensions = $tennisData['tennisTerrain'] ?? null;
                                 $tennis->brand = $tennisData['brandName'] ?? null;
                                 $tennis->clothing = is_array($tennisData['clothing']) ? implode(', ', $tennisData['clothing']) : $tennisData['clothing'];
@@ -5526,6 +6752,24 @@ class ListingController extends JsonApiController
                                 $audio->picture = $thumb;
                                 $audio->startdate  = $startdate ;
                                 $audio->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $audio->questiona   = $questiona;
+                                $audio->answera     = $answera;
+
+                                $audio->questionb   = $questionb;
+                                $audio->answerb     = $answerb;
+
+                                $audio->questionc   = $questionc;
+                                $audio->answerc     = $answerc;
+
+                                // Policy fields
+                                $audio->policiea    = $policiea;
+                                $audio->policieb    = $policieb;
+                                $audio->policiec    = $policiec;
+                                $audio->policied    = $policied;
+
 
 
                                 // Storing additional data from audiosData
@@ -5606,6 +6850,25 @@ class ListingController extends JsonApiController
                                 $camera->picture = $thumb;
                                 $camera->startdate  = $startdate ;
                                 $camera->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $camera->questiona   = $questiona;
+                                $camera->answera     = $answera;
+
+                                $camera->questionb   = $questionb;
+                                $camera->answerb     = $answerb;
+
+                                $camera->questionc   = $questionc;
+                                $camera->answerc     = $answerc;
+
+                                // Policy fields
+                                $camera->policiea    = $policiea;
+                                $camera->policieb    = $policieb;
+                                $camera->policiec    = $policiec;
+                                $camera->policied    = $policied;
+
+
                                 // Storing additional data from camerasData
                                 $camera->photo_size = $camerasData['photoSize'] ?? null;
                                 $camera->sensor_size = $camerasData['sensorSize'] ?? null;
@@ -5681,6 +6944,25 @@ class ListingController extends JsonApiController
                                 $charger->picture = $thumb;
                                 $charger->startdate  = $startdate ;
                                 $charger->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $charger->questiona   = $questiona;
+                                $charger->answera     = $answera;
+
+                                $charger->questionb   = $questionb;
+                                $charger->answerb     = $answerb;
+
+                                $charger->questionc   = $questionc;
+                                $charger->answerc     = $answerc;
+
+                                // Policy fields
+                                $charger->policiea    = $policiea;
+                                $charger->policieb    = $policieb;
+                                $charger->policiec    = $policiec;
+                                $charger->policied    = $policied;
+
+
                                 // Storing additional data from chargersData
                                 $charger->compatibility = is_array($chargersData['compatibility']) ? implode(', ', $chargersData['compatibility']) : $chargersData['compatibility'];
                                 $charger->number_of_ports = $chargersData['numberOfPorts'] ?? null;
@@ -5757,6 +7039,24 @@ class ListingController extends JsonApiController
                                 $drone->picture = $thumb;
                                 $drone->startdate  = $startdate ;
                                 $drone->enddate = $enddate;
+
+                                                                                // QA fields
+                                $drone->questiona   = $questiona;
+                                $drone->answera     = $answera;
+
+                                $drone->questionb   = $questionb;
+                                $drone->answerb     = $answerb;
+
+                                $drone->questionc   = $questionc;
+                                $drone->answerc     = $answerc;
+
+                                // Policy fields
+                                $drone->policiea    = $policiea;
+                                $drone->policieb    = $policieb;
+                                $drone->policiec    = $policiec;
+                                $drone->policied    = $policied;
+
+
                                 // Storing additional data from dronesData
                                 $drone->flight_time = $dronesData['flightTime'] ?? null;
                                 $drone->battery_life = $dronesData['batteryLife'] ?? null;
@@ -5838,6 +7138,26 @@ class ListingController extends JsonApiController
                                 $gaming->picture = $thumb;
                                 $gaming->startdate  = $startdate ;
                                 $gaming->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $gaming->questiona   = $questiona;
+                                $gaming->answera     = $answera;
+
+                                $gaming->questionb   = $questionb;
+                                $gaming->answerb     = $answerb;
+
+                                $gaming->questionc   = $questionc;
+                                $gaming->answerc     = $answerc;
+
+                                // Policy fields
+                                $gaming->policiea    = $policiea;
+                                $gaming->policieb    = $policieb;
+                                $gaming->policiec    = $policiec;
+                                $gaming->policied    = $policied;
+
+
+
                                 // Storing additional data from gamingsData
                                 $gaming->storage = $gamingsData['storage'] ?? null;
                                 $gaming->connectivity = is_array($gamingsData['connectivity']) ? implode(', ', $gamingsData['connectivity']) : $gamingsData['connectivity'];
@@ -5912,6 +7232,25 @@ class ListingController extends JsonApiController
                                 $laptop->picture = $thumb;
                                 $laptop->startdate  = $startdate ;
                                 $laptop->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $laptop->questiona   = $questiona;
+                                $laptop->answera     = $answera;
+
+                                $laptop->questionb   = $questionb;
+                                $laptop->answerb     = $answerb;
+
+                                $laptop->questionc   = $questionc;
+                                $laptop->answerc     = $answerc;
+
+                                // Policy fields
+                                $laptop->policiea    = $policiea;
+                                $laptop->policieb    = $policieb;
+                                $laptop->policiec    = $policiec;
+                                $laptop->policied    = $policied;
+
+
 
                                 // Storing additional data from laptopsData
                                 $laptop->ram = $laptopsData['ram'] ?? null;
@@ -5992,6 +7331,24 @@ class ListingController extends JsonApiController
                                 $lighting->picture = $thumb;
                                 $lighting->startdate  = $startdate ;
                                 $lighting->enddate = $enddate;
+
+                                                                                // QA fields
+                                $lighting->questiona   = $questiona;
+                                $lighting->answera     = $answera;
+
+                                $lighting->questionb   = $questionb;
+                                $lighting->answerb     = $answerb;
+
+                                $lighting->questionc   = $questionc;
+                                $lighting->answerc     = $answerc;
+
+                                // Policy fields
+                                $lighting->policiea    = $policiea;
+                                $lighting->policieb    = $policieb;
+                                $lighting->policiec    = $policiec;
+                                $lighting->policied    = $policied;
+
+
                                 // Storing additional data from lightingsData
 
                                 $lighting->brand_name = $lightingsData['brandName'] ?? null;
@@ -6069,6 +7426,25 @@ class ListingController extends JsonApiController
                                 $printer->picture = $thumb;
                                 $printer->startdate  = $startdate ;
                                 $printer->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $printer->questiona   = $questiona;
+                                $printer->answera     = $answera;
+
+                                $printer->questionb   = $questionb;
+                                $printer->answerb     = $answerb;
+
+                                $printer->questionc   = $questionc;
+                                $printer->answerc     = $answerc;
+
+                                // Policy fields
+                                $printer->policiea    = $policiea;
+                                $printer->policieb    = $policieb;
+                                $printer->policiec    = $policiec;
+                                $printer->policied    = $policied;
+
+
                                 // Storing additional data from printersData
                                 $printer->print_speed = $printersData['printSpeed'] ?? null;
                                 $printer->print_resolution = is_array($printersData['printResolution']) ? implode(', ', $printersData['printResolution']) : $printersData['printResolution'];
@@ -6143,6 +7519,25 @@ class ListingController extends JsonApiController
                                 $router->picture = $thumb;
                                 $router->startdate  = $startdate ;
                                 $router->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $router->questiona   = $questiona;
+                                $router->answera     = $answera;
+
+                                $router->questionb   = $questionb;
+                                $router->answerb     = $answerb;
+
+                                $router->questionc   = $questionc;
+                                $router->answerc     = $answerc;
+
+                                // Policy fields
+                                $router->policiea    = $policiea;
+                                $router->policieb    = $policieb;
+                                $router->policiec    = $policiec;
+                                $router->policied    = $policied;
+
+
                                 // Storing additional data from routersData
                                 $router->gbps_speed = $routersData['gbpsSpeed'] ?? null;
                                 $router->wireless = $routersData['wireless'] ?? null;
@@ -6220,6 +7615,26 @@ class ListingController extends JsonApiController
                                 $tablette->picture = $thumb;
                                 $tablette->startdate  = $startdate ;
                                 $tablette->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $tablette->questiona   = $questiona;
+                                $tablette->answera     = $answera;
+
+                                $tablette->questionb   = $questionb;
+                                $tablette->answerb     = $answerb;
+
+                                $tablette->questionc   = $questionc;
+                                $tablette->answerc     = $answerc;
+
+                                // Policy fields
+                                $tablette->policiea    = $policiea;
+                                $tablette->policieb    = $policieb;
+                                $tablette->policiec    = $policiec;
+                                $tablette->policied    = $policied;
+
+
+
                                 // Storing additional data from tablettesData
                                 $tablette->operating_system = $tablettesData['operatingSystem'] ?? null;
                                 $tablette->ram = $tablettesData['ram'] ?? null;
@@ -6296,6 +7711,25 @@ class ListingController extends JsonApiController
                                 $eclairage->picture = $thumb;
                                 $eclairage->startdate  = $startdate ;
                                 $eclairage->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $eclairage->questiona   = $questiona;
+                                $eclairage->answera     = $answera;
+
+                                $eclairage->questionb   = $questionb;
+                                $eclairage->answerb     = $answerb;
+
+                                $eclairage->questionc   = $questionc;
+                                $eclairage->answerc     = $answerc;
+
+                                // Policy fields
+                                $eclairage->policiea    = $policiea;
+                                $eclairage->policieb    = $policieb;
+                                $eclairage->policiec    = $policiec;
+                                $eclairage->policied    = $policied;
+
+
 
                                 // Storing additional data from eclairagesData
                                 $eclairage->brand_name = $eclairagesData['brandName'] ?? null;
@@ -6378,6 +7812,26 @@ class ListingController extends JsonApiController
                                 $mobilier->picture = $thumb;
                                 $mobilier->startdate  = $startdate ;
                                 $mobilier->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $mobilier->questiona   = $questiona;
+                                $mobilier->answera     = $answera;
+
+                                $mobilier->questionb   = $questionb;
+                                $mobilier->answerb     = $answerb;
+
+                                $mobilier->questionc   = $questionc;
+                                $mobilier->answerc     = $answerc;
+
+                                // Policy fields
+                                $mobilier->policiea    = $policiea;
+                                $mobilier->policieb    = $policieb;
+                                $mobilier->policiec    = $policiec;
+                                $mobilier->policied    = $policied;
+
+
+
                                 // Storing additional data from mobiliersData
                                 $mobilier->material = is_array($mobiliersData['material']) ? implode(', ', $mobiliersData['material']) : $mobiliersData['material'];
                                 $mobilier->theme = $mobiliersData['theme'] ?? null;
@@ -6451,6 +7905,26 @@ class ListingController extends JsonApiController
                                 $photographie->picture = $thumb;
                                 $photographie->startdate  = $startdate ;
                                 $photographie->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $photographie->questiona   = $questiona;
+                                $photographie->answera     = $answera;
+
+                                $photographie->questionb   = $questionb;
+                                $photographie->answerb     = $answerb;
+
+                                $photographie->questionc   = $questionc;
+                                $photographie->answerc     = $answerc;
+
+                                // Policy fields
+                                $photographie->policiea    = $policiea;
+                                $photographie->policieb    = $policieb;
+                                $photographie->policiec    = $policiec;
+                                $photographie->policied    = $policied;
+
+
+
                                 // Storing additional data from photographiesData
 
 
@@ -6534,6 +8008,26 @@ class ListingController extends JsonApiController
                                 $sonorisation->picture = $thumb;
                                 $sonorisation->startdate  = $startdate ;
                                 $sonorisation->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $sonorisation->questiona   = $questiona;
+                                $sonorisation->answera     = $answera;
+
+                                $sonorisation->questionb   = $questionb;
+                                $sonorisation->answerb     = $answerb;
+
+                                $sonorisation->questionc   = $questionc;
+                                $sonorisation->answerc     = $answerc;
+
+                                // Policy fields
+                                $sonorisation->policiea    = $policiea;
+                                $sonorisation->policieb    = $policieb;
+                                $sonorisation->policiec    = $policiec;
+                                $sonorisation->policied    = $policied;
+
+
+
                                 // Storing additional data from sonorisationsData
                                 $sonorisation->brand_name = $sonorisationsData['brand'] ?? null;
                                 $sonorisation->size = $sonorisationsData['size'] ?? null;
@@ -6619,6 +8113,26 @@ class ListingController extends JsonApiController
                                 $tente->picture = $thumb;
                                 $tente->startdate  = $startdate ;
                                 $tente->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $tente->questiona   = $questiona;
+                                $tente->answera     = $answera;
+
+                                $tente->questionb   = $questionb;
+                                $tente->answerb     = $answerb;
+
+                                $tente->questionc   = $questionc;
+                                $tente->answerc     = $answerc;
+
+                                // Policy fields
+                                $tente->policiea    = $policiea;
+                                $tente->policieb    = $policieb;
+                                $tente->policiec    = $policiec;
+                                $tente->policied    = $policied;
+
+
+
                                 $tente->material = $tentesData['material'] ?? null;
                                 $tente->style = $tentesData['style'] ?? null;
                                 $tente->fabric_type = $tentesData['fabric'] ?? null;
@@ -6689,6 +8203,26 @@ class ListingController extends JsonApiController
                                 $clothes->picture = $thumb;
                                 $clothes->startdate  = $startdate ;
                                 $clothes->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $clothes->questiona   = $questiona;
+                                $clothes->answera     = $answera;
+
+                                $clothes->questionb   = $questionb;
+                                $clothes->answerb     = $answerb;
+
+                                $clothes->questionc   = $questionc;
+                                $clothes->answerc     = $answerc;
+
+                                // Policy fields
+                                $clothes->policiea    = $policiea;
+                                $clothes->policieb    = $policieb;
+                                $clothes->policiec    = $policiec;
+                                $clothes->policied    = $policied;
+
+
+
                                 // Storing additional data from clothesData
                                 $clothes->number_of_pieces = $clothesData['numberOfPieces'] ?? null;
                                 $clothes->closure_type = $clothesData['closureType'] ?? null;
@@ -6763,6 +8297,26 @@ class ListingController extends JsonApiController
                                 $jewelry->picture = $thumb;
                                 $jewelry->startdate  = $startdate ;
                                 $jewelry->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $jewelry->questiona   = $questiona;
+                                $jewelry->answera     = $answera;
+
+                                $jewelry->questionb   = $questionb;
+                                $jewelry->answerb     = $answerb;
+
+                                $jewelry->questionc   = $questionc;
+                                $jewelry->answerc     = $answerc;
+
+                                // Policy fields
+                                $jewelry->policiea    = $policiea;
+                                $jewelry->policieb    = $policieb;
+                                $jewelry->policiec    = $policiec;
+                                $jewelry->policied    = $policied;
+
+
+
                                 // Storing additional data from jewelrysData
                                 $jewelry->type = $jewelrysData['type'] ?? null;
                                 $jewelry->materials = $jewelrysData['material'] ?? null;
@@ -6837,6 +8391,26 @@ class ListingController extends JsonApiController
                                 $apartment->picture = $thumb;
                                 $apartment->startdate  = $startdate ;
                                 $apartment->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $apartment->questiona   = $questiona;
+                                $apartment->answera     = $answera;
+
+                                $apartment->questionb   = $questionb;
+                                $apartment->answerb     = $answerb;
+
+                                $apartment->questionc   = $questionc;
+                                $apartment->answerc     = $answerc;
+
+                                // Policy fields
+                                $apartment->policiea    = $policiea;
+                                $apartment->policieb    = $policieb;
+                                $apartment->policiec    = $policiec;
+                                $apartment->policied    = $policied;
+
+
+
 
                                                                 // Storing additional data from apartmentsData
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
@@ -6915,6 +8489,26 @@ class ListingController extends JsonApiController
                                 $bureaux->picture = $thumb;
                                 $bureaux->startdate  = $startdate ;
                                 $bureaux->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $bureaux->questiona   = $questiona;
+                                $bureaux->answera     = $answera;
+
+                                $bureaux->questionb   = $questionb;
+                                $bureaux->answerb     = $answerb;
+
+                                $bureaux->questionc   = $questionc;
+                                $bureaux->answerc     = $answerc;
+
+                                // Policy fields
+                                $bureaux->policiea    = $policiea;
+                                $bureaux->policieb    = $policieb;
+                                $bureaux->policiec    = $policiec;
+                                $bureaux->policied    = $policied;
+
+
+
                                 // Storing additional data from bureauxsData
                                 $bureaux->property_type = $bureauxsData['propertyType'] ?? null;
                                 $bureaux->surface = $bureauxsData['surface'] ?? null;
@@ -6997,6 +8591,26 @@ class ListingController extends JsonApiController
                                 $magasin->picture = $thumb;
                                 $magasin->startdate  = $startdate ;
                                 $magasin->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $magasin->questiona   = $questiona;
+                                $magasin->answera     = $answera;
+
+                                $magasin->questionb   = $questionb;
+                                $magasin->answerb     = $answerb;
+
+                                $magasin->questionc   = $questionc;
+                                $magasin->answerc     = $answerc;
+
+                                // Policy fields
+                                $magasin->policiea    = $policiea;
+                                $magasin->policieb    = $policieb;
+                                $magasin->policiec    = $policiec;
+                                $magasin->policied    = $policied;
+
+
+
                                 // Storing additional data from magasinsData
                                 $magasin->property_type = $magasinsData['propertyType'] ?? null;
                                 $magasin->surface_area = $magasinsData['surfaceArea'] ?? null;
@@ -7076,6 +8690,26 @@ class ListingController extends JsonApiController
                                 $maison->picture = $thumb;
                                 $maison->startdate  = $startdate ;
                                 $maison->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $maison->questiona   = $questiona;
+                                $maison->answera     = $answera;
+
+                                $maison->questionb   = $questionb;
+                                $maison->answerb     = $answerb;
+
+                                $maison->questionc   = $questionc;
+                                $maison->answerc     = $answerc;
+
+                                // Policy fields
+                                $maison->policiea    = $policiea;
+                                $maison->policieb    = $policieb;
+                                $maison->policiec    = $policiec;
+                                $maison->policied    = $policied;
+
+
+
                                 // Storing additional data from maisonsData
                                 $maison->security_system = is_array($maisonsData['securitySystem']) ? implode(', ', $maisonsData['securitySystem']) : $maisonsData['securitySystem'];
                                 $maison->rooms = $maisonsData['rooms'] ?? null;
@@ -7152,6 +8786,26 @@ class ListingController extends JsonApiController
                                 $riad->picture = $thumb;
                                 $riad->startdate  = $startdate ;
                                 $riad->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $riad->questiona   = $questiona;
+                                $riad->answera     = $answera;
+
+                                $riad->questionb   = $questionb;
+                                $riad->answerb     = $answerb;
+
+                                $riad->questionc   = $questionc;
+                                $riad->answerc     = $answerc;
+
+                                // Policy fields
+                                $riad->policiea    = $policiea;
+                                $riad->policieb    = $policieb;
+                                $riad->policiec    = $policiec;
+                                $riad->policied    = $policied;
+
+
+
                                 // Storing additional data from riadsData
                                 $riad->entire_home = $riadsData['entire_home'] ?? null;
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
@@ -7249,6 +8903,26 @@ class ListingController extends JsonApiController
                                 $terrain->picture = $thumb;
                                 $terrain->startdate  = $startdate ;
                                 $terrain->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $terrain->questiona   = $questiona;
+                                $terrain->answera     = $answera;
+
+                                $terrain->questionb   = $questionb;
+                                $terrain->answerb     = $answerb;
+
+                                $terrain->questionc   = $questionc;
+                                $terrain->answerc     = $answerc;
+
+                                // Policy fields
+                                $terrain->policiea    = $policiea;
+                                $terrain->policieb    = $policieb;
+                                $terrain->policiec    = $policiec;
+                                $terrain->policied    = $policied;
+
+
+
                                 $terrain->property_type = $terrainsData['propertyType'] ?? null;
                                 $terrain->property_subtype = $terrainsData['propertySubtype'] ?? null;
                                 $terrain->total_lot_size = $terrainsData['totalLotSize'] ?? null;
@@ -7330,6 +9004,26 @@ class ListingController extends JsonApiController
                                 $villa->picture = $thumb;
                                 $villa->startdate  = $startdate ;
                                 $villa->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $villa->questiona   = $questiona;
+                                $villa->answera     = $answera;
+
+                                $villa->questionb   = $questionb;
+                                $villa->answerb     = $answerb;
+
+                                $villa->questionc   = $questionc;
+                                $villa->answerc     = $answerc;
+
+                                // Policy fields
+                                $villa->policiea    = $policiea;
+                                $villa->policieb    = $policieb;
+                                $villa->policiec    = $policiec;
+                                $villa->policied    = $policied;
+
+
+
                                 $villa->rooms = $villasData['rooms'] ?? null;
                                 $villa->surface = $villasData['surface'] ?? null;
 
@@ -7405,6 +9099,26 @@ class ListingController extends JsonApiController
                                 $activity->picture = $thumb;
                                 $activity->startdate  = $startdate ;
                                 $activity->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $activity->questiona   = $questiona;
+                                $activity->answera     = $answera;
+
+                                $activity->questionb   = $questionb;
+                                $activity->answerb     = $answerb;
+
+                                $activity->questionc   = $questionc;
+                                $activity->answerc     = $answerc;
+
+                                // Policy fields
+                                $activity->policiea    = $policiea;
+                                $activity->policieb    = $policieb;
+                                $activity->policiec    = $policiec;
+                                $activity->policied    = $policied;
+
+
+
                                 $activity->type = $activitiesData['type'] ?? null;
                                 $activity->equipment = is_array($activitiesData['equipment']) ? implode(', ', $activitiesData['equipment']) : $activitiesData['equipment'];
                                 $activity->age_requirement = $activitiesData['ageRequirement'] ?? null;
@@ -7481,6 +9195,26 @@ class ListingController extends JsonApiController
                                 $livre->startdate  = $startdate ;
                                 $livre->enddate = $enddate;
 
+
+                                                                                // QA fields
+                                $livre->questiona   = $questiona;
+                                $livre->answera     = $answera;
+
+                                $livre->questionb   = $questionb;
+                                $livre->answerb     = $answerb;
+
+                                $livre->questionc   = $questionc;
+                                $livre->answerc     = $answerc;
+
+                                // Policy fields
+                                $livre->policiea    = $policiea;
+                                $livre->policieb    = $policieb;
+                                $livre->policiec    = $policiec;
+                                $livre->policied    = $policied;
+
+
+
+
                                 // Storing additional data from livresData
                                 $livre->genre = $livresData['genre'] ?? null;
                                 $livre->type = $livresData['type'] ?? null;
@@ -7551,6 +9285,26 @@ class ListingController extends JsonApiController
                                 $musical->picture = $thumb;
                                 $musical->startdate  = $startdate ;
                                 $musical->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $musical->questiona   = $questiona;
+                                $musical->answera     = $answera;
+
+                                $musical->questionb   = $questionb;
+                                $musical->answerb     = $answerb;
+
+                                $musical->questionc   = $questionc;
+                                $musical->answerc     = $answerc;
+
+                                // Policy fields
+                                $musical->policiea    = $policiea;
+                                $musical->policieb    = $policieb;
+                                $musical->policiec    = $policiec;
+                                $musical->policied    = $policied;
+
+
+
                                 // Storing additional data from musicalsData
                                 $musical->music_type = $musicalsData['musicType'] ?? null;
                                 $musical->material = $musicalsData['material'] ?? null;
@@ -7624,6 +9378,26 @@ class ListingController extends JsonApiController
                                 $furniture->picture = $thumb;
                                 $furniture->startdate  = $startdate ;
                                 $furniture->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $furniture->questiona   = $questiona;
+                                $furniture->answera     = $answera;
+
+                                $furniture->questionb   = $questionb;
+                                $furniture->answerb     = $answerb;
+
+                                $furniture->questionc   = $questionc;
+                                $furniture->answerc     = $answerc;
+
+                                // Policy fields
+                                $furniture->policiea    = $policiea;
+                                $furniture->policieb    = $policieb;
+                                $furniture->policiec    = $policiec;
+                                $furniture->policied    = $policied;
+
+
+
                                 // Storing additional data from furnituresData
                                 $furniture->furniture_type = $furnituresData['type'] ?? null;
                                 $furniture->material = $furnituresData['material'] ?? null;
@@ -7699,6 +9473,26 @@ class ListingController extends JsonApiController
                                 $houseappliance->picture = $thumb;
                                 $houseappliance->startdate  = $startdate ;
                                 $houseappliance->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $houseappliance->questiona   = $questiona;
+                                $houseappliance->answera     = $answera;
+
+                                $houseappliance->questionb   = $questionb;
+                                $houseappliance->answerb     = $answerb;
+
+                                $houseappliance->questionc   = $questionc;
+                                $houseappliance->answerc     = $answerc;
+
+                                // Policy fields
+                                $houseappliance->policiea    = $policiea;
+                                $houseappliance->policieb    = $policieb;
+                                $houseappliance->policiec    = $policiec;
+                                $houseappliance->policied    = $policied;
+
+
+
                                 // Storing additional data from houseappliancesData
                                 $houseappliance->access_location = $houseappliancesData['accessLocation'] ?? null;
                                 $houseappliance->finish_type = $houseappliancesData['finishType'] ?? null;
@@ -7775,6 +9569,26 @@ class ListingController extends JsonApiController
                                 $electricaltool->picture = $thumb;
                                 $electricaltool->startdate  = $startdate ;
                                 $electricaltool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $electricaltool->questiona   = $questiona;
+                                $electricaltool->answera     = $answera;
+
+                                $electricaltool->questionb   = $questionb;
+                                $electricaltool->answerb     = $answerb;
+
+                                $electricaltool->questionc   = $questionc;
+                                $electricaltool->answerc     = $answerc;
+
+                                // Policy fields
+                                $electricaltool->policiea    = $policiea;
+                                $electricaltool->policieb    = $policieb;
+                                $electricaltool->policiec    = $policiec;
+                                $electricaltool->policied    = $policied;
+
+
+
                                 // Storing additional data from electricaltoolsData
                                 $electricaltool->tool_type = $electricaltoolsData['toolType'] ?? null;
                                 $electricaltool->condition = $electricaltoolsData['condition'] ?? null;
@@ -7862,6 +9676,26 @@ class ListingController extends JsonApiController
                                 $ladder->picture = $thumb;
                                 $ladder->startdate  = $startdate ;
                                 $ladder->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $ladder->questiona   = $questiona;
+                                $ladder->answera     = $answera;
+
+                                $ladder->questionb   = $questionb;
+                                $ladder->answerb     = $answerb;
+
+                                $ladder->questionc   = $questionc;
+                                $ladder->answerc     = $answerc;
+
+                                // Policy fields
+                                $ladder->policiea    = $policiea;
+                                $ladder->policieb    = $policieb;
+                                $ladder->policiec    = $policiec;
+                                $ladder->policied    = $policied;
+
+
+
                                 // Storing additional data from laddersData
 
                                   // Storing additional data from laddersData
@@ -7949,6 +9783,25 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->picture = $thumb;
                                 $mechanicaltool->startdate  = $startdate ;
                                 $mechanicaltool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $mechanicaltool->questiona   = $questiona;
+                                $mechanicaltool->answera     = $answera;
+
+                                $mechanicaltool->questionb   = $questionb;
+                                $mechanicaltool->answerb     = $answerb;
+
+                                $mechanicaltool->questionc   = $questionc;
+                                $mechanicaltool->answerc     = $answerc;
+
+                                // Policy fields
+                                $mechanicaltool->policiea    = $policiea;
+                                $mechanicaltool->policieb    = $policieb;
+                                $mechanicaltool->policiec    = $policiec;
+                                $mechanicaltool->policied    = $policied;
+
+
                                 // Storing additional data from mechanicaltoolsData
                                 $mechanicaltool->tool_type = $mechanicaltoolsData['toolType'] ?? null;
                                 $mechanicaltool->condition = $mechanicaltoolsData['condition'] ?? null;
@@ -8026,6 +9879,25 @@ class ListingController extends JsonApiController
                                 $powertool->picture = $thumb;
                                 $powertool->startdate  = $startdate ;
                                 $powertool->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $powertool->questiona   = $questiona;
+                                $powertool->answera     = $answera;
+
+                                $powertool->questionb   = $questionb;
+                                $powertool->answerb     = $answerb;
+
+                                $powertool->questionc   = $questionc;
+                                $powertool->answerc     = $answerc;
+
+                                // Policy fields
+                                $powertool->policiea    = $policiea;
+                                $powertool->policieb    = $policieb;
+                                $powertool->policiec    = $policiec;
+                                $powertool->policied    = $policied;
+
+
                                 // Storing additional data from powertoolsData
                                 $powertool->tool_type = $powertoolsData['toolType'] ?? null;
                                 $powertool->condition = $powertoolsData['condition'] ?? null;
@@ -8106,6 +9978,26 @@ class ListingController extends JsonApiController
                                 $pressurewasher->picture = $thumb;
                                 $pressurewasher->startdate  = $startdate ;
                                 $pressurewasher->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $pressurewasher->questiona   = $questiona;
+                                $pressurewasher->answera     = $answera;
+
+                                $pressurewasher->questionb   = $questionb;
+                                $pressurewasher->answerb     = $answerb;
+
+                                $pressurewasher->questionc   = $questionc;
+                                $pressurewasher->answerc     = $answerc;
+
+                                // Policy fields
+                                $pressurewasher->policiea    = $policiea;
+                                $pressurewasher->policieb    = $policieb;
+                                $pressurewasher->policiec    = $policiec;
+                                $pressurewasher->policied    = $policied;
+
+
+
                                 // Storing additional data from pressurewashersData
                                 $pressurewasher->tool_type = $pressurewashersData['toolType'] ?? null;
                                 $pressurewasher->condition = $pressurewashersData['condition'] ?? null;
@@ -8187,6 +10079,26 @@ class ListingController extends JsonApiController
                                 $service->picture = $thumb;
                                 $service->startdate  = $startdate ;
                                 $service->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $service->questiona   = $questiona;
+                                $service->answera     = $answera;
+
+                                $service->questionb   = $questionb;
+                                $service->answerb     = $answerb;
+
+                                $service->questionc   = $questionc;
+                                $service->answerc     = $answerc;
+
+                                // Policy fields
+                                $service->policiea    = $policiea;
+                                $service->policieb    = $policieb;
+                                $service->policiec    = $policiec;
+                                $service->policied    = $policied;
+
+
+
                                 // Storing additional data from servicesData
                                 $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
                                 $service->experience = $servicesData['experience'] ?? null;
@@ -8256,6 +10168,26 @@ class ListingController extends JsonApiController
                                 $service->picture = $thumb;
                                 $service->startdate  = $startdate ;
                                 $service->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $service->questiona   = $questiona;
+                                $service->answera     = $answera;
+
+                                $service->questionb   = $questionb;
+                                $service->answerb     = $answerb;
+
+                                $service->questionc   = $questionc;
+                                $service->answerc     = $answerc;
+
+                                // Policy fields
+                                $service->policiea    = $policiea;
+                                $service->policieb    = $policieb;
+                                $service->policiec    = $policiec;
+                                $service->policied    = $policied;
+
+
+
                                 // Storing additional data from jobsData
 
                                 $service->language = is_array($jobsData['languages']) ? implode(', ', $jobsData['languages']) : $jobsData['languages'];
@@ -8337,6 +10269,26 @@ class ListingController extends JsonApiController
                                 $boat->picture = $thumb;
                                 $boat->startdate  = $startdate ;
                                 $boat->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $boat->questiona   = $questiona;
+                                $boat->answera     = $answera;
+
+                                $boat->questionb   = $questionb;
+                                $boat->answerb     = $answerb;
+
+                                $boat->questionc   = $questionc;
+                                $boat->answerc     = $answerc;
+
+                                // Policy fields
+                                $boat->policiea    = $policiea;
+                                $boat->policieb    = $policieb;
+                                $boat->policiec    = $policiec;
+                                $boat->policied    = $policied;
+
+
+
                                 // Storing additional data from boatsData
                                 $boat->boat_type = $boatsData['boatsType'] ?? null;
                                 $boat->capacity = $boatsData['cruiseCapacity'] ?? null;
@@ -8412,6 +10364,26 @@ class ListingController extends JsonApiController
                                 $camion->picture = $thumb;
                                 $camion->startdate  = $startdate ;
                                 $camion->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $camion->questiona   = $questiona;
+                                $camion->answera     = $answera;
+
+                                $camion->questionb   = $questionb;
+                                $camion->answerb     = $answerb;
+
+                                $camion->questionc   = $questionc;
+                                $camion->answerc     = $answerc;
+
+                                // Policy fields
+                                $camion->policiea    = $policiea;
+                                $camion->policieb    = $policieb;
+                                $camion->policiec    = $policiec;
+                                $camion->policied    = $policied;
+
+
+
                                 // Storing additional data from camionsData
                                 $camion->type = $camionsData['type'] ?? null;
                                 $camion->model = $camionsData['model'] ?? null;
@@ -8483,6 +10455,26 @@ class ListingController extends JsonApiController
                                 $caravan->picture = $thumb;
                                 $caravan->startdate  = $startdate ;
                                 $caravan->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $caravan->questiona   = $questiona;
+                                $caravan->answera     = $answera;
+
+                                $caravan->questionb   = $questionb;
+                                $caravan->answerb     = $answerb;
+
+                                $caravan->questionc   = $questionc;
+                                $caravan->answerc     = $answerc;
+
+                                // Policy fields
+                                $caravan->policiea    = $policiea;
+                                $caravan->policieb    = $policieb;
+                                $caravan->policiec    = $policiec;
+                                $caravan->policied    = $policied;
+
+
+
                                 // Storing additional data from caravansData
                                 $caravan->gearbox = $caravansData['gearbox'] ?? null;
 
@@ -8563,6 +10555,26 @@ class ListingController extends JsonApiController
                                 $car->picture = $thumb;
                                 $car->startdate  = $startdate ;
                                 $car->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $car->questiona   = $questiona;
+                                $car->answera     = $answera;
+
+                                $car->questionb   = $questionb;
+                                $car->answerb     = $answerb;
+
+                                $car->questionc   = $questionc;
+                                $car->answerc     = $answerc;
+
+                                // Policy fields
+                                $car->policiea    = $policiea;
+                                $car->policieb    = $policieb;
+                                $car->policiec    = $policiec;
+                                $car->policied    = $policied;
+
+
+
                                 // Storing additional data from carsData
                                 $car->transmission = $carsData['transmission'] ?? null;
 
@@ -8638,6 +10650,28 @@ class ListingController extends JsonApiController
                                 $engin->picture = $thumb;
                                 $engin->startdate  = $startdate ;
                                 $engin->enddate = $enddate;
+
+
+
+                                                                                // QA fields
+                                $engin->questiona   = $questiona;
+                                $engin->answera     = $answera;
+
+                                $engin->questionb   = $questionb;
+                                $engin->answerb     = $answerb;
+
+                                $engin->questionc   = $questionc;
+                                $engin->answerc     = $answerc;
+
+                                // Policy fields
+                                $engin->policiea    = $policiea;
+                                $engin->policieb    = $policieb;
+                                $engin->policiec    = $policiec;
+                                $engin->policied    = $policied;
+
+
+
+
                                 // Storing additional data from enginsData
                                 $engin->type = $enginsData['type'] ?? null;
                                 $engin->brand_name = $enginsData['model'] ?? null;
@@ -8713,6 +10747,26 @@ class ListingController extends JsonApiController
                                 $moto->picture = $thumb;
                                 $moto->startdate  = $startdate ;
                                 $moto->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $moto->questiona   = $questiona;
+                                $moto->answera     = $answera;
+
+                                $moto->questionb   = $questionb;
+                                $moto->answerb     = $answerb;
+
+                                $moto->questionc   = $questionc;
+                                $moto->answerc     = $answerc;
+
+                                // Policy fields
+                                $moto->policiea    = $policiea;
+                                $moto->policieb    = $policieb;
+                                $moto->policiec    = $policiec;
+                                $moto->policied    = $policied;
+
+
+
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
                                 $moto->brand_name = $motosData['brand'] ?? null;
@@ -8790,6 +10844,27 @@ class ListingController extends JsonApiController
                                 $scooter->startdate  = $startdate ;
                                 $scooter->enddate = $enddate;
 
+
+
+                                                                                // QA fields
+                                $scooter->questiona   = $questiona;
+                                $scooter->answera     = $answera;
+
+                                $scooter->questionb   = $questionb;
+                                $scooter->answerb     = $answerb;
+
+                                $scooter->questionc   = $questionc;
+                                $scooter->answerc     = $answerc;
+
+                                // Policy fields
+                                $scooter->policiea    = $policiea;
+                                $scooter->policieb    = $policieb;
+                                $scooter->policiec    = $policiec;
+                                $scooter->policied    = $policied;
+
+
+
+
                                 // Storing additional data from scootersData
                                 $scooter->condition = $scootersData['condition'] ?? null;
 
@@ -8863,6 +10938,26 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->picture = $thumb;
                                 $taxiaeroport->startdate  = $startdate ;
                                 $taxiaeroport->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $taxiaeroport->questiona   = $questiona;
+                                $taxiaeroport->answera     = $answera;
+
+                                $taxiaeroport->questionb   = $questionb;
+                                $taxiaeroport->answerb     = $answerb;
+
+                                $taxiaeroport->questionc   = $questionc;
+                                $taxiaeroport->answerc     = $answerc;
+
+                                // Policy fields
+                                $taxiaeroport->policiea    = $policiea;
+                                $taxiaeroport->policieb    = $policieb;
+                                $taxiaeroport->policiec    = $policiec;
+                                $taxiaeroport->policied    = $policied;
+
+
+
                                 // Storing additional data from taxiaeroportsData
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
@@ -8940,6 +11035,23 @@ class ListingController extends JsonApiController
                                 $transportation->picture = $thumb;
                                 $transportation->startdate  = $startdate ;
                                 $transportation->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $transportation->questiona   = $questiona;
+                                $transportation->answera     = $answera;
+
+                                $transportation->questionb   = $questionb;
+                                $transportation->answerb     = $answerb;
+
+                                $transportation->questionc   = $questionc;
+                                $transportation->answerc     = $answerc;
+
+                                // Policy fields
+                                $transportation->policiea    = $policiea;
+                                $transportation->policieb    = $policieb;
+                                $transportation->policiec    = $policiec;
+                                $transportation->policied    = $policied;
 
 
 
@@ -9020,6 +11132,26 @@ class ListingController extends JsonApiController
                                 $velo->picture = $thumb;
                                 $velo->startdate  = $startdate ;
                                 $velo->enddate = $enddate;
+
+
+                                                                                // QA fields
+                                $velo->questiona   = $questiona;
+                                $velo->answera     = $answera;
+
+                                $velo->questionb   = $questionb;
+                                $velo->answerb     = $answerb;
+
+                                $velo->questionc   = $questionc;
+                                $velo->answerc     = $answerc;
+
+                                // Policy fields
+                                $velo->policiea    = $policiea;
+                                $velo->policieb    = $policieb;
+                                $velo->policiec    = $policiec;
+                                $velo->policied    = $policied;
+
+
+
                                 $velo->bike_type = $velosData['bikeType'] ?? null;
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
                                 $velo->storage = is_array($velosData['storage']) ? implode(', ', $velosData['storage']) : $velosData['storage'];

@@ -820,7 +820,19 @@ class ListingFrontController extends JsonApiController
 
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
 
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
 
 
 
@@ -1323,6 +1335,20 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -1814,6 +1840,20 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
 
 
                                     'picture' => $listingcategory->picture,
@@ -2307,6 +2347,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -2789,6 +2844,20 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
 
                                     'picture' => $listingcategory->picture,
 
@@ -3279,6 +3348,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -3768,6 +3852,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -4265,6 +4364,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -4751,6 +4865,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -5243,6 +5373,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -5733,6 +5879,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -6230,6 +6392,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -6723,6 +6901,22 @@ class ListingFrontController extends JsonApiController
 
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -7223,6 +7417,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -7713,6 +7922,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -8213,6 +8437,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -8702,6 +8942,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -9188,6 +9443,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -9677,6 +9948,22 @@ class ListingFrontController extends JsonApiController
 
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -10168,6 +10455,22 @@ class ListingFrontController extends JsonApiController
 
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -10665,6 +10968,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -11168,6 +11487,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -11651,6 +11986,22 @@ class ListingFrontController extends JsonApiController
 
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -12139,6 +12490,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -12625,6 +12992,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -13109,6 +13492,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -13607,6 +14006,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -14095,6 +14510,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -14578,6 +15009,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -15096,6 +15543,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -15591,6 +16053,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -16074,6 +16551,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -16555,6 +17047,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -17028,6 +17535,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -17512,6 +18034,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -17993,6 +18530,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -18491,6 +19043,21 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
 
                                     'picture' => $listingcategory->picture,
 
@@ -18973,6 +19540,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -19462,6 +20045,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -19955,6 +20554,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -20438,6 +21053,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -20918,6 +21549,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -21404,6 +22050,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -21893,6 +22554,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -22376,6 +23053,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -22867,6 +23560,22 @@ class ListingFrontController extends JsonApiController
                                     'id' => $listingcategory->id,
 
 
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -23344,6 +24053,21 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,
@@ -23835,6 +24559,22 @@ class ListingFrontController extends JsonApiController
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
 
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
+
                                     'picture' => $listingcategory->picture,
 
 
@@ -24315,6 +25055,22 @@ class ListingFrontController extends JsonApiController
                                     'city' => $listingcategory->city,
                                     'phone' => $listingcategory->phone,
                                     'id' => $listingcategory->id,
+
+
+                                    // QA fields
+                                    'questiona'   => $listingcategory->questiona,
+                                    'answera'     => $listingcategory->answera,
+                                    'questionb'   => $listingcategory->questionb,
+                                    'answerb'     => $listingcategory->answerb,
+                                    'questionc'   => $listingcategory->questionc,
+                                    'answerc'     => $listingcategory->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $listingcategory->policiea,
+                                    'policieb'    => $listingcategory->policieb,
+                                    'policiec'    => $listingcategory->policiec,
+                                    'policied'    => $listingcategory->policied,
+
 
 
                                     'picture' => $listingcategory->picture,

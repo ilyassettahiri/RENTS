@@ -36,6 +36,13 @@ import Address from "components/Address"; // Correct import statement
 import CustomFileInput from "admin/listing/all/create-listing/components/EditFileInput";
 
 
+import QA from "admin/listing/all/create-listing/components/QA";
+
+import Itinerary from "admin/listing/all/create-listing/components/Itinerary";
+
+
+import Policy from "admin/listing/all/create-listing/components/Policy";
+
 
 import CrudService from "services/cruds-service";
 
@@ -1163,23 +1170,64 @@ function EditListing() {
 
 
   const [highlight, setHighlight] = useState({
-      titlea: { value: "", error: false, textError: "" },
-      answera: { value: "", error: false, textError: "" },
-  
-      titleb: { value: "", error: false, textError: "" },
-      answerb: { value: "", error: false, textError: "" },
-  
-      titlec: { value: "", error: false, textError: "" },
-      answerc: { value: "", error: false, textError: "" },
-  
-      titled: { value: "", error: false, textError: "" },
-      answerd: { value: "", error: false, textError: "" },
-  
-      titlee: { value: "", error: false, textError: "" },
-      answere: { value: "", error: false, textError: "" },
-    });
-  
-  
+    titlea: { value: "", error: false, textError: "" },
+    answera: { value: "", error: false, textError: "" },
+
+    titleb: { value: "", error: false, textError: "" },
+    answerb: { value: "", error: false, textError: "" },
+
+    titlec: { value: "", error: false, textError: "" },
+    answerc: { value: "", error: false, textError: "" },
+
+    titled: { value: "", error: false, textError: "" },
+    answerd: { value: "", error: false, textError: "" },
+
+    titlee: { value: "", error: false, textError: "" },
+    answere: { value: "", error: false, textError: "" },
+  });
+
+  const [qa, setQa] = useState({
+    questiona: { value: "", error: false, textError: "" },
+    answera: { value: "", error: false, textError: "" },
+
+    questionb: { value: "", error: false, textError: "" },
+    answerb: { value: "", error: false, textError: "" },
+
+    questionc: { value: "", error: false, textError: "" },
+    answerc: { value: "", error: false, textError: "" },
+  });
+
+  const [policy, setPolicy] = useState({
+    policiea: { value: "", error: false, textError: "" },
+    policieb: { value: "", error: false, textError: "" },
+    policiec: { value: "", error: false, textError: "" },
+    policied: { value: "", error: false, textError: "" },
+  });
+
+
+  const [itinerary, setItinerary] = useState({
+    day1title: { value: "", error: false, textError: "" },
+    day1desc: { value: "", error: false, textError: "" },
+
+    day2title: { value: "", error: false, textError: "" },
+    day2desc: { value: "", error: false, textError: "" },
+
+    day3title: { value: "", error: false, textError: "" },
+    day3desc: { value: "", error: false, textError: "" },
+
+    day4title: { value: "", error: false, textError: "" },
+    day4desc: { value: "", error: false, textError: "" },
+
+    day5title: { value: "", error: false, textError: "" },
+    day5desc: { value: "", error: false, textError: "" },
+
+    day6title: { value: "", error: false, textError: "" },
+    day6desc: { value: "", error: false, textError: "" },
+
+    day7title: { value: "", error: false, textError: "" },
+    day7desc: { value: "", error: false, textError: "" },
+  });
+
 
 
 
@@ -1243,26 +1291,22 @@ function EditListing() {
 
 
 
-
   const handleHighlightChange = (e, nameOverride, valueOverride) => {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
-
-    
 
     // Validation rules
     let error = false;
     let textError = "";
 
-    if (value.trim().length === 0) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
-    } else if (value.length > 255) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
-    } else if (urlPattern.test(value)) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
     }
 
     setHighlight((prevHighlight) => ({
@@ -1277,6 +1321,90 @@ function EditListing() {
   };
 
 
+  const handleQaChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
+    }
+
+    setQa((prevQa) => ({
+      ...prevQa,
+      [name]: {
+        ...prevQa[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+
+  const handleItineraryChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
+    }
+
+    setItinerary((prevItinerary) => ({
+      ...prevItinerary,
+      [name]: {
+        ...prevItinerary[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
+
+  const handlePolicyChange = (e, nameOverride, valueOverride) => {
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
+
+    let error = false;
+    let textError = "";
+
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
+    }
+
+    setPolicy((prevPolicy) => ({
+      ...prevPolicy,
+      [name]: {
+        ...prevPolicy[name],
+        value,
+        error,
+        textError,
+      },
+    }));
+  };
 
 
 
@@ -1439,6 +1567,20 @@ function EditListing() {
           currency  ,
           per  ,
 
+           // QA fields
+          questiona,
+          answera,
+          questionb,
+          answerb,
+          questionc,
+          answerc,
+
+          // Policy fields
+          policiea,
+          policieb,
+          policiec,
+          policied,
+
           phone  ,
           
           images = [],
@@ -1477,6 +1619,65 @@ function EditListing() {
 
           phone: { value: phone, error: false, textError: "" },
         });
+
+        setHighlight({
+          titlea:   { value: titlea,   error: false, textError: "" },
+          answera:  { value: answera,  error: false, textError: "" },
+
+          titleb:   { value: titleb,   error: false, textError: "" },
+          answerb:  { value: answerb,  error: false, textError: "" },
+
+          titlec:   { value: titlec,   error: false, textError: "" },
+          answerc:  { value: answerc,  error: false, textError: "" },
+
+          titled:   { value: titled,   error: false, textError: "" },
+          answerd:  { value: answerd,  error: false, textError: "" },
+
+          titlee:   { value: titlee,   error: false, textError: "" },
+          answere:  { value: answere,  error: false, textError: "" },
+        });
+
+        setQa({
+          questiona: { value: questiona, error: false, textError: "" },
+          answera:   { value: answera,   error: false, textError: "" },
+
+          questionb: { value: questionb, error: false, textError: "" },
+          answerb:   { value: answerb,   error: false, textError: "" },
+
+          questionc: { value: questionc, error: false, textError: "" },
+          answerc:   { value: answerc,   error: false, textError: "" },
+        });
+
+        setPolicy({
+          policiea: { value: policiea, error: false, textError: "" },
+          policieb: { value: policieb, error: false, textError: "" },
+          policiec: { value: policiec, error: false, textError: "" },
+          policied: { value: policied, error: false, textError: "" },
+        });
+
+        setItinerary({
+          day1title: { value: day1title, error: false, textError: "" },
+          day1desc:  { value: day1desc,  error: false, textError: "" },
+
+          day2title: { value: day2title, error: false, textError: "" },
+          day2desc:  { value: day2desc,  error: false, textError: "" },
+
+          day3title: { value: day3title, error: false, textError: "" },
+          day3desc:  { value: day3desc,  error: false, textError: "" },
+
+          day4title: { value: day4title, error: false, textError: "" },
+          day4desc:  { value: day4desc,  error: false, textError: "" },
+
+          day5title: { value: day5title, error: false, textError: "" },
+          day5desc:  { value: day5desc,  error: false, textError: "" },
+
+          day6title: { value: day6title, error: false, textError: "" },
+          day6desc:  { value: day6desc,  error: false, textError: "" },
+
+          day7title: { value: day7title, error: false, textError: "" },
+          day7desc:  { value: day7desc,  error: false, textError: "" },
+        });
+
         
         setIds({ listingid });
         setDateRange([dayjs(startdate), dayjs(enddate)]);
@@ -3143,15 +3344,15 @@ function EditListing() {
 
 
 
-
       for (const key in highlight) {
         const field = highlight[key];
 
-        if (
-          field.value.trim().length < 1 ||
-          field.value.length > 255 ||
-          urlPattern.test(field.value)
-        ) {
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
           setIsSubmitting(false);
           setHighlight((prevHighlight) => ({
             ...prevHighlight,
@@ -3159,9 +3360,7 @@ function EditListing() {
               ...prevHighlight[key],
               error: true,
               textError:
-                field.value.trim().length < 1
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
-                  : field.value.length > 255
+                field.value.length > 255
                   ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
                   : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
             },
@@ -3169,6 +3368,86 @@ function EditListing() {
           return; // stop submission if any field is invalid
         }
       }
+
+
+     for (const key in qa) {
+        const field = qa[key];
+
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
+          setIsSubmitting(false);
+          setQa((prevQa) => ({
+            ...prevQa,
+            [key]: {
+              ...prevQa[key],
+              error: true,
+              textError:
+                field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
+
+
+
+      for (const key in policy) {
+        const field = policy[key];
+
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
+          setIsSubmitting(false);
+          setPolicy((prevPolicy) => ({
+            ...prevPolicy,
+            [key]: {
+              ...prevPolicy[key],
+              error: true,
+              textError:
+                field.value.length > 255
+                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            },
+          }));
+          return; // stop submission if any field is invalid
+        }
+      }
+
+
+
+    for (const key in itinerary) {
+      const field = itinerary[key];
+
+      // skip empty values
+      if (field.value.trim().length === 0) {
+        continue;
+      }
+
+      if (field.value.length > 255 || urlPattern.test(field.value)) {
+        setIsSubmitting(false);
+        setItinerary((prevItinerary) => ({
+          ...prevItinerary,
+          [key]: {
+            ...prevItinerary[key],
+            error: true,
+            textError:
+              field.value.length > 255
+                ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+          },
+        }));
+        return; // stop submission if any field is invalid
+      }
+    }
 
 
 
@@ -3282,6 +3561,50 @@ function EditListing() {
 
               currency: pricing.currency.value,
               phone: pricing.phone.value,
+
+
+
+              // Highlight
+              titlea: highlight.titlea.value,
+              answera: highlight.answera.value,
+              titleb: highlight.titleb.value,
+              answerb: highlight.answerb.value,
+              titlec: highlight.titlec.value,
+              answerc: highlight.answerc.value,
+              titled: highlight.titled.value,
+              answerd: highlight.answerd.value,
+              titlee: highlight.titlee.value,
+              answere: highlight.answere.value,
+
+              // QA
+              questiona: qa.questiona.value,
+              answera: qa.answera.value,
+              questionb: qa.questionb.value,
+              answerb: qa.answerb.value,
+              questionc: qa.questionc.value,
+              answerc: qa.answerc.value,
+
+              // Policy
+              policiea: policy.policiea.value,
+              policieb: policy.policieb.value,
+              policiec: policy.policiec.value,
+              policied: policy.policied.value,
+
+              // Itinerary
+              day1title: itinerary.day1title.value,
+              day1desc: itinerary.day1desc.value,
+              day2title: itinerary.day2title.value,
+              day2desc: itinerary.day2desc.value,
+              day3title: itinerary.day3title.value,
+              day3desc: itinerary.day3desc.value,
+              day4title: itinerary.day4title.value,
+              day4desc: itinerary.day4desc.value,
+              day5title: itinerary.day5title.value,
+              day5desc: itinerary.day5desc.value,
+              day6title: itinerary.day6title.value,
+              day6desc: itinerary.day6desc.value,
+              day7title: itinerary.day7title.value,
+              day7desc: itinerary.day7desc.value,
 
               imagePathslarge: null,
               imagePathssmall: null,

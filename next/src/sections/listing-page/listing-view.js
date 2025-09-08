@@ -22,6 +22,9 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Review from 'src/sections/review/review';
 import ListingSummary from 'src/sections/listing-page/listing-summary';
 
+import Qa from 'src/sections/listing-page/qa';
+
+
 import ListingsCarousel from 'src/sections/home/listings-carousel';
 import Map from 'src/components/map';
 
@@ -158,6 +161,11 @@ export default function ListingView({ params, listingData}) {
                     specifications={memoizedListingData.specifications}
                     description={memoizedListingData.description}
                     category={category}
+                  />
+
+                  <Qa
+
+                    qas={listingData.data}
                   />
 
 

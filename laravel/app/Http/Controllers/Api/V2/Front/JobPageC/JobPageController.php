@@ -377,6 +377,21 @@ class JobPageController extends JsonApiController
 
                     'picture' => $service->picture,
 
+
+                     // QA fields
+                                    'questiona'   => $service->questiona,
+                                    'answera'     => $service->answera,
+                                    'questionb'   => $service->questionb,
+                                    'answerb'     => $service->answerb,
+                                    'questionc'   => $service->questionc,
+                                    'answerc'     => $service->answerc,
+
+                                    // Policy fields
+                                    'policiea'    => $service->policiea,
+                                    'policieb'    => $service->policieb,
+                                    'policiec'    => $service->policiec,
+                                    'policied'    => $service->policied,
+
                     'id' => $service->id,
 
                     'category' => "jobs",

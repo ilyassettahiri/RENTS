@@ -1242,26 +1242,22 @@ function CreateListing() {
   };
   
 
-
   const handleHighlightChange = (e, nameOverride, valueOverride) => {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
-
-
 
     // Validation rules
     let error = false;
     let textError = "";
 
-    if (value.trim().length === 0) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
-    } else if (value.length > 255) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
-    } else if (urlPattern.test(value)) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
     }
 
     setHighlight((prevHighlight) => ({
@@ -1280,19 +1276,17 @@ function CreateListing() {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
 
-    // Validation rules
     let error = false;
     let textError = "";
 
-    if (value.trim().length === 0) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
-    } else if (value.length > 255) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
-    } else if (urlPattern.test(value)) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
     }
 
     setQa((prevQa) => ({
@@ -1311,19 +1305,17 @@ function CreateListing() {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
 
-    // Validation rules
     let error = false;
     let textError = "";
 
-    if (value.trim().length === 0) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
-    } else if (value.length > 255) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
-    } else if (urlPattern.test(value)) {
-      error = true;
-      textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+      } else if (urlPattern.test(value)) {
+        error = true;
+        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      }
     }
 
     setItinerary((prevItinerary) => ({
@@ -1337,37 +1329,33 @@ function CreateListing() {
     }));
   };
 
-
   const handlePolicyChange = (e, nameOverride, valueOverride) => {
-      const name = nameOverride || e.target.name;
-      const value = valueOverride || e.target.value;
+    const name = nameOverride || e.target.name;
+    const value = valueOverride || e.target.value;
 
-      // Validation rules
-      let error = false;
-      let textError = "";
+    let error = false;
+    let textError = "";
 
-      if (value.trim().length === 0) {
-        error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`;
-      } else if (value.length > 255) {
+    if (value.trim().length > 0) {
+      if (value.length > 255) {
         error = true;
         textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
       } else if (urlPattern.test(value)) {
         error = true;
         textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
       }
+    }
 
-      setPolicy((prevPolicy) => ({
-        ...prevPolicy,
-        [name]: {
-          ...prevPolicy[name],
-          value,
-          error,
-          textError,
-        },
-      }));
+    setPolicy((prevPolicy) => ({
+      ...prevPolicy,
+      [name]: {
+        ...prevPolicy[name],
+        value,
+        error,
+        textError,
+      },
+    }));
   };
-
 
   
   
@@ -2169,15 +2157,15 @@ function CreateListing() {
       }
 
 
-
       for (const key in highlight) {
         const field = highlight[key];
 
-        if (
-          field.value.trim().length < 1 ||
-          field.value.length > 255 ||
-          urlPattern.test(field.value)
-        ) {
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
           setIsSubmitting(false);
           setHighlight((prevHighlight) => ({
             ...prevHighlight,
@@ -2185,9 +2173,7 @@ function CreateListing() {
               ...prevHighlight[key],
               error: true,
               textError:
-                field.value.trim().length < 1
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
-                  : field.value.length > 255
+                field.value.length > 255
                   ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
                   : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
             },
@@ -2197,14 +2183,15 @@ function CreateListing() {
       }
 
 
-      for (const key in qa) {
+     for (const key in qa) {
         const field = qa[key];
 
-        if (
-          field.value.trim().length < 1 ||
-          field.value.length > 255 ||
-          urlPattern.test(field.value)
-        ) {
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
           setIsSubmitting(false);
           setQa((prevQa) => ({
             ...prevQa,
@@ -2212,9 +2199,7 @@ function CreateListing() {
               ...prevQa[key],
               error: true,
               textError:
-                field.value.trim().length < 1
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
-                  : field.value.length > 255
+                field.value.length > 255
                   ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
                   : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
             },
@@ -2228,11 +2213,12 @@ function CreateListing() {
       for (const key in policy) {
         const field = policy[key];
 
-        if (
-          field.value.trim().length < 1 ||
-          field.value.length > 255 ||
-          urlPattern.test(field.value)
-        ) {
+        // allow empty values
+        if (field.value.trim().length === 0) {
+          continue;
+        }
+
+        if (field.value.length > 255 || urlPattern.test(field.value)) {
           setIsSubmitting(false);
           setPolicy((prevPolicy) => ({
             ...prevPolicy,
@@ -2240,9 +2226,7 @@ function CreateListing() {
               ...prevPolicy[key],
               error: true,
               textError:
-                field.value.trim().length < 1
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} is required.`
-                  : field.value.length > 255
+                field.value.length > 255
                   ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
                   : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
             },
@@ -2252,14 +2236,16 @@ function CreateListing() {
       }
 
 
+
     for (const key in itinerary) {
       const field = itinerary[key];
 
-      if (
-        field.value.trim().length < 1 ||
-        field.value.length > 255 ||
-        urlPattern.test(field.value)
-      ) {
+      // skip empty values
+      if (field.value.trim().length === 0) {
+        continue;
+      }
+
+      if (field.value.length > 255 || urlPattern.test(field.value)) {
         setIsSubmitting(false);
         setItinerary((prevItinerary) => ({
           ...prevItinerary,
@@ -2267,16 +2253,15 @@ function CreateListing() {
             ...prevItinerary[key],
             error: true,
             textError:
-              field.value.trim().length < 1
-                ? `${key.charAt(0).toUpperCase() + name.slice(1)} is required.`
-                : field.value.length > 255
-                ? `${key.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
-                : `${key.charAt(0).toUpperCase() + name.slice(1)} cannot contain URLs.`,
+              field.value.length > 255
+                ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
+                : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
           },
         }));
         return; // stop submission if any field is invalid
       }
     }
+
 
 
     if (pricing.price.value.trim().length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
