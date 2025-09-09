@@ -479,14 +479,14 @@ class ListingController extends JsonApiController
         $policied    = $request->input('data.attributes.policied');
 
         // Highlight fields
-        $titlea = $request->input('data.attributes.titlea');
-        $desca  = $request->input('data.attributes.desca');
+        $detaila = $request->input('data.attributes.detaila');
+        $answerdetaila  = $request->input('data.attributes.answerdetaila');
 
-        $titleb = $request->input('data.attributes.titleb');
-        $descb  = $request->input('data.attributes.descb');
+        $detailb = $request->input('data.attributes.detailb');
+        $answerdetailb  = $request->input('data.attributes.answerdetailb');
 
-        $titlec = $request->input('data.attributes.titlec');
-        $descc  = $request->input('data.attributes.descc');
+        $detailc = $request->input('data.attributes.detailc');
+        $answerdetailc  = $request->input('data.attributes.answerdetailc');
 
 
 
@@ -3732,14 +3732,14 @@ class ListingController extends JsonApiController
                                 $activity->policied    = $policied;
 
                                 // Highlight fields
-                                $activity->detaila = $titlea;
-                                $activity->answerdetaila  = $desca;
+                                $activity->detaila = $detaila;
+                                $activity->answerdetaila  = $answerdetaila;
 
-                                $activity->detailb = $titleb;
-                                $activity->answerdetailb  = $descb;
+                                $activity->detailb = $detailb;
+                                $activity->answerdetailb  = $answerdetailb;
 
-                                $activity->detailc = $titlec;
-                                $activity->answerdetailc  = $descc;
+                                $activity->detailc = $detailc;
+                                $activity->answerdetailc  = $answerdetailc;
 
 
 
@@ -4311,14 +4311,14 @@ class ListingController extends JsonApiController
                                 $ladder->policied    = $policied;
 
                                   // Highlight fields
-                                $ladder->detaila = $titlea;
-                                $ladder->answerdetaila  = $desca;
+                                $ladder->detaila = $detaila;
+                                $ladder->answerdetaila  = $answerdetaila;
 
-                                $ladder->detailb = $titleb;
-                                $ladder->answerdetailb  = $descb;
+                                $ladder->detailb = $detailb;
+                                $ladder->answerdetailb  = $answerdetailb;
 
-                                $ladder->detailc = $titlec;
-                                $ladder->answerdetailc  = $descc;
+                                $ladder->detailc = $detailc;
+                                $ladder->answerdetailc  = $answerdetailc;
 
 
                                 // Storing additional data from laddersData
@@ -9221,14 +9221,14 @@ class ListingController extends JsonApiController
                                 $activity->policied    = $policied;
 
                                 // Highlight fields
-                                $activity->detaila = $titlea;
-                                $activity->answerdetaila  = $desca;
+                                $activity->detaila = $detaila;
+                                $activity->answerdetaila  = $answerdetaila;
 
-                                $activity->detailb = $titleb;
-                                $activity->answerdetailb  = $descb;
+                                $activity->detailb = $detailb;
+                                $activity->answerdetailb  = $answerdetailb;
 
-                                $activity->detailc = $titlec;
-                                $activity->answerdetailc  = $descc;
+                                $activity->detailc = $detailc;
+                                $activity->answerdetailc  = $answerdetailc;
 
 
 
@@ -9809,14 +9809,14 @@ class ListingController extends JsonApiController
                                 $ladder->policied    = $policied;
 
                                  // Highlight fields
-                                $ladder->detaila = $titlea;
-                                $ladder->answerdetaila  = $desca;
+                                $ladder->detaila = $detaila;
+                                $ladder->answerdetaila  = $answerdetaila;
 
-                                $ladder->detailb = $titleb;
-                                $ladder->answerdetailb  = $descb;
+                                $ladder->detailb = $detailb;
+                                $ladder->answerdetailb  = $answerdetailb;
 
-                                $ladder->detailc = $titlec;
-                                $ladder->answerdetailc  = $descc;
+                                $ladder->detailc = $detailc;
+                                $ladder->answerdetailc  = $answerdetailc;
 
 
 

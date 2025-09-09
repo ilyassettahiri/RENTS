@@ -1125,14 +1125,14 @@ function CreateListing() {
   
 
   const [highlight, setHighlight] = useState({
-    titlea: { value: "", error: false, textError: "" },
-    desca: { value: "", error: false, textError: "" },
+    detaila: { value: "", error: false, textError: "" },
+    answerdetaila: { value: "", error: false, textError: "" },
 
-    titleb: { value: "", error: false, textError: "" },
-    descb: { value: "", error: false, textError: "" },
+    detailb: { value: "", error: false, textError: "" },
+    answerdetailb: { value: "", error: false, textError: "" },
 
-    titlec: { value: "", error: false, textError: "" },
-    descc: { value: "", error: false, textError: "" },
+    detailc: { value: "", error: false, textError: "" },
+    answerdetailc: { value: "", error: false, textError: "" },
 
   });
 
@@ -2327,14 +2327,14 @@ function CreateListing() {
     formData.append('data[attributes][phone]', pricing.phone.value);
 
     // Highlight fields
-    formData.append('data[attributes][titlea]', highlight.titlea.value);
-    formData.append('data[attributes][desca]', highlight.desca.value);
+    formData.append('data[attributes][detaila]', highlight.detaila.value);
+    formData.append('data[attributes][answerdetaila]', highlight.answerdetaila.value);
 
-    formData.append('data[attributes][titleb]', highlight.titleb.value);
-    formData.append('data[attributes][descb]', highlight.descb.value);
+    formData.append('data[attributes][detailb]', highlight.detailb.value);
+    formData.append('data[attributes][answerdetailb]', highlight.answerdetailb.value);
 
-    formData.append('data[attributes][titlec]', highlight.titlec.value);
-    formData.append('data[attributes][descc]', highlight.descc.value);
+    formData.append('data[attributes][detailc]', highlight.detailc.value);
+    formData.append('data[attributes][answerdetailc]', highlight.answerdetailc.value);
 
     
 

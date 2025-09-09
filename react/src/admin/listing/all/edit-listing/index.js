@@ -1170,14 +1170,14 @@ function EditListing() {
 
 
   const [highlight, setHighlight] = useState({
-    titlea: { value: "", error: false, textError: "" },
-    desca: { value: "", error: false, textError: "" },
+    detaila: { value: "", error: false, textError: "" },
+    answerdetaila: { value: "", error: false, textError: "" },
 
-    titleb: { value: "", error: false, textError: "" },
-    descb: { value: "", error: false, textError: "" },
+    detailb: { value: "", error: false, textError: "" },
+    answerdetailb: { value: "", error: false, textError: "" },
 
-    titlec: { value: "", error: false, textError: "" },
-    descc: { value: "", error: false, textError: "" },
+    detailc: { value: "", error: false, textError: "" },
+    answerdetailc: { value: "", error: false, textError: "" },
 
     
   });
@@ -1617,14 +1617,14 @@ function EditListing() {
         });
 
         setHighlight({
-          titlea:   { value: titlea,   error: false, textError: "" },
-          desca:  { value: desca,  error: false, textError: "" },
+          detaila:   { value: detaila,   error: false, textError: "" },
+          answerdetaila:  { value: answerdetaila,  error: false, textError: "" },
 
-          titleb:   { value: titleb,   error: false, textError: "" },
-          descb:  { value: descb,  error: false, textError: "" },
+          detailb:   { value: detailb,   error: false, textError: "" },
+          answerdetailb:  { value: answerdetailb,  error: false, textError: "" },
 
-          titlec:   { value: titlec,   error: false, textError: "" },
-          descc:  { value: descc,  error: false, textError: "" },
+          detailc:   { value: detailc,   error: false, textError: "" },
+          answerdetailc:  { value: answerdetailc,  error: false, textError: "" },
 
          
         });
@@ -3557,12 +3557,12 @@ function EditListing() {
 
 
               // Highlight
-              titlea: highlight.titlea.value,
-              desca: highlight.desca.value,
-              titleb: highlight.titleb.value,
-              descb: highlight.descb.value,
-              titlec: highlight.titlec.value,
-              descc: highlight.descc.value,
+              detaila: highlight.detaila.value,
+              answerdetaila: highlight.answerdetaila.value,
+              detailb: highlight.detailb.value,
+              answerdetailb: highlight.answerdetailb.value,
+              detailc: highlight.detailc.value,
+              answerdetailc: highlight.answerdetailc.value,
               
 
               // QA
@@ -3997,6 +3997,47 @@ function EditListing() {
                             </SoftBox>
                           </SoftBox>
                         </Card>
+
+
+
+
+
+
+
+                        {["excursions", "activities"].includes(selectedCategory?.value) && (
+                          <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                            <SoftBox p={3}>
+                              <HighLight 
+                                highlight={highlight} 
+                                onHighlightChange={handleHighlightChange}  
+                              />
+                            </SoftBox>
+                          </Card>
+                        )}
+
+
+                        {["tours"].includes(selectedCategory?.value) && (
+                          <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                            <SoftBox p={3}>
+                              <Itinerary 
+                                itinerary={itinerary} 
+                                onItineraryChange={handleItineraryChange}  
+                              />
+                            </SoftBox>
+                          </Card>
+                        )}
+
+
+            
+                        <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                          <SoftBox p={3}>
+                            <QA 
+                              qa={qa} 
+                              onQaChange={handleQaChange}  
+                            />
+                          </SoftBox>
+                        </Card>
+          
 
 
                         <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>

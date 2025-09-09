@@ -27,14 +27,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("What To Expect 1 (Title)")}
             placeholder="Eg: Atlas Mountains View"
-            name="titlea"
-            value={highlight.titlea.value}
+            name="detaila"
+            value={highlight.detaila.value}
             onChange={onHighlightChange}
-            error={highlight.titlea.error}
+            error={highlight.detaila.error}
           />
-          {highlight.titlea.error && (
+          {highlight.detaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.titlea.textError || "Title is required"}
+              {highlight.detaila.textError || "Title is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -44,14 +44,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Stunning panoramic scenery"
-            name="desca"
-            value={highlight.desca.value}
+            name="answerdetaila"
+            value={highlight.answerdetaila.value}
             onChange={onHighlightChange}
-            error={highlight.desca.error}
+            error={highlight.answerdetaila.error}
           />
-          {highlight.desca.error && (
+          {highlight.answerdetaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.desca.textError || "Description is required"}
+              {highlight.answerdetaila.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -62,14 +62,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("What To Expect 2 (Title)")}
             placeholder="Eg: Traditional Berber Villages"
-            name="titleb"
-            value={highlight.titleb.value}
+            name="detailb"
+            value={highlight.detailb.value}
             onChange={onHighlightChange}
-            error={highlight.titleb.error}
+            error={highlight.detailb.error}
           />
-          {highlight.titleb.error && (
+          {highlight.detailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.titleb.textError || "Title is required"}
+              {highlight.detailb.textError || "Title is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -79,14 +79,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Learn about Berber culture and traditions"
-            name="descb"
-            value={highlight.descb.value}
+            name="answerdetailb"
+            value={highlight.answerdetailb.value}
             onChange={onHighlightChange}
-            error={highlight.descb.error}
+            error={highlight.answerdetailb.error}
           />
-          {highlight.descb.error && (
+          {highlight.answerdetailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.descb.textError || "Description is required"}
+              {highlight.answerdetailb.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -97,14 +97,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("What To Expect 3 (Title)")}
             placeholder="Eg: Camel Ride"
-            name="titlec"
-            value={highlight.titlec.value}
+            name="detailc"
+            value={highlight.detailc.value}
             onChange={onHighlightChange}
-            error={highlight.titlec.error}
+            error={highlight.detailc.error}
           />
-          {highlight.titlec.error && (
+          {highlight.detailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.titlec.textError || "Title is required"}
+              {highlight.detailc.textError || "Title is required"}
             </SoftTypography>
           )}
         </Grid>
@@ -114,14 +114,14 @@ function HighLight({ highlight, onHighlightChange }) {
             type="text"
             label={t("Description")}
             placeholder="Eg: Enjoy a peaceful camel ride through the desert"
-            name="descc"
-            value={highlight.descc.value}
+            name="answerdetailc"
+            value={highlight.answerdetailc.value}
             onChange={onHighlightChange}
-            error={highlight.descc.error}
+            error={highlight.answerdetailc.error}
           />
-          {highlight.descc.error && (
+          {highlight.answerdetailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.descc.textError || "Description is required"}
+              {highlight.answerdetailc.textError || "Description is required"}
             </SoftTypography>
           )}
         </Grid>

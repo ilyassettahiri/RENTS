@@ -222,6 +222,25 @@ class EditListingController extends Controller
                             'currency' => $this->listingcategory->currency,
                             'per' => $this->listingcategory->typea,
 
+                            // QA fields
+                            'questiona' => $this->listingcategory->questiona,
+                            'answera'   => $this->listingcategory->answera,
+
+                            'questionb' => $this->listingcategory->questionb,
+                            'answerb'   => $this->listingcategory->answerb,
+
+                            'questionc' => $this->listingcategory->questionc,
+                            'answerc'   => $this->listingcategory->answerc,
+
+                            // Policy fields
+                            'policiea'  => $this->listingcategory->policiea,
+                            'policieb'  => $this->listingcategory->policieb,
+                            'policiec'  => $this->listingcategory->policiec,
+                            'policied'  => $this->listingcategory->policied,
+
+
+
+
 
 
                             'status' => $this->listingcategory->status,
@@ -278,6 +297,24 @@ class EditListingController extends Controller
                             'phone' => $this->listingcategory->phone,
                             'currency' => $this->listingcategory->currency,
                             'per' => $this->listingcategory->typea,
+
+                                                        // QA fields
+                            'questiona' => $this->listingcategory->questiona,
+                            'answera'   => $this->listingcategory->answera,
+
+                            'questionb' => $this->listingcategory->questionb,
+                            'answerb'   => $this->listingcategory->answerb,
+
+                            'questionc' => $this->listingcategory->questionc,
+                            'answerc'   => $this->listingcategory->answerc,
+
+                            // Policy fields
+                            'policiea'  => $this->listingcategory->policiea,
+                            'policieb'  => $this->listingcategory->policieb,
+                            'policiec'  => $this->listingcategory->policiec,
+                            'policied'  => $this->listingcategory->policied,
+
+
                             'status' => $this->listingcategory->status,
                             'country' => $this->listingcategory->country,
                             'id' => $this->listingcategory->id,
@@ -330,6 +367,26 @@ class EditListingController extends Controller
                                 'phone' => $this->listingcategory->phone,
                                 'currency' => $this->listingcategory->currency,
                                 'per' => $this->listingcategory->typea,
+
+
+
+                                                            // QA fields
+                                'questiona' => $this->listingcategory->questiona,
+                                'answera'   => $this->listingcategory->answera,
+
+                                'questionb' => $this->listingcategory->questionb,
+                                'answerb'   => $this->listingcategory->answerb,
+
+                                'questionc' => $this->listingcategory->questionc,
+                                'answerc'   => $this->listingcategory->answerc,
+
+                                // Policy fields
+                                'policiea'  => $this->listingcategory->policiea,
+                                'policieb'  => $this->listingcategory->policieb,
+                                'policiec'  => $this->listingcategory->policiec,
+                                'policied'  => $this->listingcategory->policied,
+
+
                                 'status' => $this->listingcategory->status,
                                 'country' => $this->listingcategory->country,
                                 'id' => $this->listingcategory->id,
@@ -396,6 +453,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -450,6 +526,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -508,6 +603,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -569,6 +683,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -635,6 +768,24 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -695,6 +846,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -752,6 +922,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -815,6 +1004,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -878,6 +1086,24 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -940,6 +1166,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1006,6 +1251,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -1069,6 +1333,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1136,6 +1419,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1199,6 +1501,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1259,6 +1580,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -1322,6 +1662,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1384,6 +1743,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1451,6 +1829,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1511,6 +1908,49 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
+                                            // Itinerary fields
+                                            'detaila'       => $this->listingcategory->detaila,
+                                            'answerdetaila' => $this->listingcategory->answerdetaila,
+
+                                            'detailb'       => $this->listingcategory->detailb,
+                                            'answerdetailb' => $this->listingcategory->answerdetailb,
+
+                                            'detailc'       => $this->listingcategory->detailc,
+                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+
+                                            'detaild'        => $this->listingcategory->lenses,
+                                            'answerdetaild'  => $this->listingcategory->bag,
+
+                                            'detaile'      => $this->listingcategory->backdrop,
+                                            'answerdetaile' => $this->listingcategory->softbox,
+
+                                            'detailf'   => $this->listingcategory->memory_card,
+                                            'answerdetailf'=> $this->listingcategory->burst_shooting,
+
+                                            'detailg' => $this->listingcategory->wifi_connectivity,
+                                            'answerdetailg' => $this->listingcategory->flashes,
+
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -1576,6 +2016,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1648,6 +2107,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1705,6 +2183,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1766,6 +2263,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1827,6 +2343,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -1893,6 +2428,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -1962,6 +2516,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2028,6 +2601,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2091,6 +2683,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2172,6 +2783,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2243,6 +2873,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -2308,6 +2957,36 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+                                            // Highlight fields
+                                            'detaila'       => $this->listingcategory->detaila,
+                                            'answerdetaila' => $this->listingcategory->answerdetaila,
+
+                                            'detailb'       => $this->listingcategory->detailb,
+                                            'answerdetailb' => $this->listingcategory->answerdetailb,
+
+                                            'detailc'       => $this->listingcategory->detailc,
+                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -2371,6 +3050,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2428,6 +3126,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2487,6 +3204,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2551,6 +3287,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2611,6 +3366,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2682,6 +3456,36 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
+                                            'detaila'       => $this->listingcategory->detaila,
+                                            'answerdetaila' => $this->listingcategory->answerdetaila,
+
+                                            'detailb'       => $this->listingcategory->detailb,
+                                            'answerdetailb' => $this->listingcategory->answerdetailb,
+
+                                            'detailc'       => $this->listingcategory->detailc,
+                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2744,6 +3548,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2806,6 +3629,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -2872,6 +3714,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
 
@@ -2940,6 +3801,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3000,6 +3880,25 @@ class EditListingController extends Controller
                                                 'phone' => $this->listingcategory->phone,
                                                 'currency' => $this->listingcategory->currency,
                                                 'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                                'questiona' => $this->listingcategory->questiona,
+                                                'answera'   => $this->listingcategory->answera,
+
+                                                'questionb' => $this->listingcategory->questionb,
+                                                'answerb'   => $this->listingcategory->answerb,
+
+                                                'questionc' => $this->listingcategory->questionc,
+                                                'answerc'   => $this->listingcategory->answerc,
+
+                                                // Policy fields
+                                                'policiea'  => $this->listingcategory->policiea,
+                                                'policieb'  => $this->listingcategory->policieb,
+                                                'policiec'  => $this->listingcategory->policiec,
+                                                'policied'  => $this->listingcategory->policied,
+
+
                                                 'status' => $this->listingcategory->status,
                                                 'country' => $this->listingcategory->country,
                                                 'id' => $this->listingcategory->id,
@@ -3066,6 +3965,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3128,6 +4046,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3186,6 +4123,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3252,6 +4208,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3314,6 +4289,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3380,6 +4374,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3443,6 +4456,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3503,6 +4535,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3568,6 +4619,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
@@ -3634,6 +4704,25 @@ class EditListingController extends Controller
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
                                             'per' => $this->listingcategory->typea,
+
+
+                                                            // QA fields
+                                            'questiona' => $this->listingcategory->questiona,
+                                            'answera'   => $this->listingcategory->answera,
+
+                                            'questionb' => $this->listingcategory->questionb,
+                                            'answerb'   => $this->listingcategory->answerb,
+
+                                            'questionc' => $this->listingcategory->questionc,
+                                            'answerc'   => $this->listingcategory->answerc,
+
+                                            // Policy fields
+                                            'policiea'  => $this->listingcategory->policiea,
+                                            'policieb'  => $this->listingcategory->policieb,
+                                            'policiec'  => $this->listingcategory->policiec,
+                                            'policied'  => $this->listingcategory->policied,
+
+
                                             'status' => $this->listingcategory->status,
                                             'country' => $this->listingcategory->country,
                                             'id' => $this->listingcategory->id,
