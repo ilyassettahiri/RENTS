@@ -40,6 +40,7 @@ function Itinerary({ itinerary, onItineraryChange }) {
                   value={itinerary[`${day.key}title`]?.value || ""}
                   onChange={onItineraryChange}
                   error={itinerary[`${day.key}title`]?.error}
+                  required={false}
                 />
                 {itinerary[`${day.key}title`]?.error && (
                   <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -57,6 +58,7 @@ function Itinerary({ itinerary, onItineraryChange }) {
                   value={itinerary[`${day.key}desc`]?.value || ""}
                   onChange={onItineraryChange}
                   error={itinerary[`${day.key}desc`]?.error}
+                  required={false}
                 />
                 {itinerary[`${day.key}desc`]?.error && (
                   <SoftTypography variant="caption" color="error" fontWeight="light">

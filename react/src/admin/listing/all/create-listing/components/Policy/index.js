@@ -33,6 +33,7 @@ function Policy({ policy, onPolicyChange }) {
               value={policy.policiea.value}
               onChange={onPolicyChange}
               error={policy.policiea.error}
+              required={false}
             />
             {policy.policiea.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -51,6 +52,7 @@ function Policy({ policy, onPolicyChange }) {
               value={policy.policieb.value}
               onChange={onPolicyChange}
               error={policy.policieb.error}
+              required={false}
             />
             {policy.policieb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -69,6 +71,7 @@ function Policy({ policy, onPolicyChange }) {
               value={policy.policiec.value}
               onChange={onPolicyChange}
               error={policy.policiec.error}
+              required={false}
             />
             {policy.policiec.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -87,6 +90,7 @@ function Policy({ policy, onPolicyChange }) {
               value={policy.policied.value}
               onChange={onPolicyChange}
               error={policy.policied.error}
+              required={false}
             />
             {policy.policied.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">

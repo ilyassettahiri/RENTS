@@ -32,6 +32,7 @@ function QA({ qa, onQaChange }) {
               value={qa.questiona.value}
               onChange={onQaChange}
               error={qa.questiona.error}
+              required={false}
             />
             {qa.questiona.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -48,6 +49,7 @@ function QA({ qa, onQaChange }) {
               value={qa.answera.value}
               onChange={onQaChange}
               error={qa.answera.error}
+              required={false}
             />
             {qa.answera.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -66,6 +68,7 @@ function QA({ qa, onQaChange }) {
               value={qa.questionb.value}
               onChange={onQaChange}
               error={qa.questionb.error}
+              required={false}
             />
             {qa.questionb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -82,6 +85,7 @@ function QA({ qa, onQaChange }) {
               value={qa.answerb.value}
               onChange={onQaChange}
               error={qa.answerb.error}
+              required={false}
             />
             {qa.answerb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -100,6 +104,7 @@ function QA({ qa, onQaChange }) {
               value={qa.questionc.value}
               onChange={onQaChange}
               error={qa.questionc.error}
+              required={false}
             />
             {qa.questionc.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -116,6 +121,7 @@ function QA({ qa, onQaChange }) {
               value={qa.answerc.value}
               onChange={onQaChange}
               error={qa.answerc.error}
+              required={false}
             />
             {qa.answerc.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">

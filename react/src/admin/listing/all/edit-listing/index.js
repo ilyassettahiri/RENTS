@@ -1577,6 +1577,33 @@ function EditListing() {
           policiec,
           policied,
 
+          // Highlight fields
+          detaila,
+          answerdetaila,
+          detailb,
+          answerdetailb,
+          detailc,
+          answerdetailc,
+
+
+          // Itinerary fields
+          day1title,
+          day1desc,
+          day2title,
+          day2desc,
+          day3title,
+          day3desc,
+          day4title,
+          day4desc,
+          day5title,
+          day5desc,
+          day6title,
+          day6desc,
+          day7title,
+          day7desc,
+
+
+
           phone  ,
           
           images = [],

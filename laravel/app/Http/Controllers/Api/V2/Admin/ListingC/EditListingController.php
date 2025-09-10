@@ -1928,26 +1928,26 @@ class EditListingController extends Controller
 
 
                                             // Itinerary fields
-                                            'detaila'       => $this->listingcategory->detaila,
-                                            'answerdetaila' => $this->listingcategory->answerdetaila,
+                                            'day1title'       => $this->listingcategory->detaila,
+                                            'day1desc' => $this->listingcategory->answerdetaila,
 
-                                            'detailb'       => $this->listingcategory->detailb,
-                                            'answerdetailb' => $this->listingcategory->answerdetailb,
+                                            'day2title'       => $this->listingcategory->detailb,
+                                            'day2desc' => $this->listingcategory->answerdetailb,
 
-                                            'detailc'       => $this->listingcategory->detailc,
-                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+                                            'day3title'       => $this->listingcategory->detailc,
+                                            'day3desc' => $this->listingcategory->answerdetailc,
 
-                                            'detaild'        => $this->listingcategory->lenses,
-                                            'answerdetaild'  => $this->listingcategory->bag,
+                                            'day4title'        => $this->listingcategory->lenses,
+                                            'day4desc'  => $this->listingcategory->bag,
 
-                                            'detaile'      => $this->listingcategory->backdrop,
-                                            'answerdetaile' => $this->listingcategory->softbox,
+                                            'day5title'      => $this->listingcategory->backdrop,
+                                            'day5desc' => $this->listingcategory->softbox,
 
-                                            'detailf'   => $this->listingcategory->memory_card,
-                                            'answerdetailf'=> $this->listingcategory->burst_shooting,
+                                            'day6title'   => $this->listingcategory->memory_card,
+                                            'day6desc'=> $this->listingcategory->burst_shooting,
 
-                                            'detailg' => $this->listingcategory->wifi_connectivity,
-                                            'answerdetailg' => $this->listingcategory->flashes,
+                                            'day7title' => $this->listingcategory->wifi_connectivity,
+                                            'day7desc' => $this->listingcategory->flashes,
 
 
 

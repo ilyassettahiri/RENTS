@@ -31,6 +31,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.detaila.value}
             onChange={onHighlightChange}
             error={highlight.detaila.error}
+            required={false}
           />
           {highlight.detaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -48,6 +49,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.answerdetaila.value}
             onChange={onHighlightChange}
             error={highlight.answerdetaila.error}
+            required={false}
           />
           {highlight.answerdetaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -66,6 +68,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.detailb.value}
             onChange={onHighlightChange}
             error={highlight.detailb.error}
+            required={false}
           />
           {highlight.detailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -83,6 +86,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.answerdetailb.value}
             onChange={onHighlightChange}
             error={highlight.answerdetailb.error}
+            required={false}
           />
           {highlight.answerdetailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -101,6 +105,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.detailc.value}
             onChange={onHighlightChange}
             error={highlight.detailc.error}
+            required={false}
           />
           {highlight.detailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
@@ -118,6 +123,7 @@ function HighLight({ highlight, onHighlightChange }) {
             value={highlight.answerdetailc.value}
             onChange={onHighlightChange}
             error={highlight.answerdetailc.error}
+            required={false}
           />
           {highlight.answerdetailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
