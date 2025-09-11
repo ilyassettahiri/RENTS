@@ -189,6 +189,7 @@ const keywordCategoryMap = {
 export default function HomeView({ homeData }) {
 
 
+  console.log("Home data:", homeData);
 
   const router = useRouter();
 
@@ -234,10 +235,13 @@ export default function HomeView({ homeData }) {
 
 
     return {
-      billiards: attributes.filter((item) => item.type === 'billiards'),
+
+
+
       velos: attributes.filter((item) => item.type === 'velos'),
-      apartments: attributes.filter((item) => item.type === 'apartments'),
-      activities: attributes.filter((item) => item.type === 'villas'),
+
+
+
 
 
 
@@ -245,10 +249,15 @@ export default function HomeView({ homeData }) {
   }, [homeData]);
 
   const {
-    billiards = [],
+
+
+
+
     velos = [],
-    apartments = [],
-    activities = [],
+
+
+
+
 
   } = memoizedHomeData;
 
@@ -371,7 +380,6 @@ export default function HomeView({ homeData }) {
 
 
 
-      {(activities.length || billiards.length || velos.length || apartments.length) > 0 && (
 
             <Container
               maxWidth={false}
@@ -405,10 +413,10 @@ export default function HomeView({ homeData }) {
 
 
 
-              <ListingList tours={velos} favorites={favorites} onFavoriteToggle={handleFavoriteToggle} />
+              <ListingList tours={velos} favorites={favorites} loading={false} onFavoriteToggle={handleFavoriteToggle} />
 
 
-              <Stack sx={{ my: 8 }} >
+              {/* <Stack sx={{ my: 8 }} >
                 <ListingsCarousel tours={apartments} title={t('New Motorcycles Listings')} />
 
               </Stack>
@@ -423,7 +431,7 @@ export default function HomeView({ homeData }) {
               <ListingsCarousel tours={activities} title={t('New Villa Listings')} />
 
               </Stack>
-
+              */}
 
 
 
@@ -432,7 +440,7 @@ export default function HomeView({ homeData }) {
             </Container>
 
 
-      )}
+
 
     </>
   );

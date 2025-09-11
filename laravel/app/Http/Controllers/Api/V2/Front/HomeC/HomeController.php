@@ -58,15 +58,15 @@ class HomeController extends JsonApiController
     {
 
 
-        $velos = Surf::orderBy('created_at', 'desc')->take(8)->get();
+        $velos = Surf::orderBy('created_at', 'desc')->take(32)->get();
 
-        $apartments = Moto::orderBy('created_at', 'desc')->take(8)->get();
-
-
-        $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();
+        // $apartments = Moto::orderBy('created_at', 'desc')->take(8)->get();
 
 
-        $activities = Villa::orderBy('created_at', 'desc')->take(12)->get();
+        // $billiards = Car::orderBy('created_at', 'desc')->take(8)->get();
+
+
+        // $activities = Villa::orderBy('created_at', 'desc')->take(12)->get();
 
 
 
@@ -159,7 +159,7 @@ class HomeController extends JsonApiController
 
 
 
-        $apartmentsData = $apartments->map(function ($apartment) {
+        /*$apartmentsData = $apartments->map(function ($apartment) {
 
             $user = User::where('id', $apartment->user_id)->first();
 
@@ -273,7 +273,7 @@ class HomeController extends JsonApiController
 
                 ],
             ];
-        });
+        });*/
 
         $velosData = $velos->map(function ($velo) {
 
@@ -336,7 +336,7 @@ class HomeController extends JsonApiController
 
 
 
-        $activitiesData = $activities->map(function ($activity) {
+        /*$activitiesData = $activities->map(function ($activity) {
 
             $user = User::where('id', $activity->user_id)->first();
 
@@ -392,7 +392,7 @@ class HomeController extends JsonApiController
 
                 ],
             ];
-        });
+        });*/
 
 
 
@@ -400,13 +400,13 @@ class HomeController extends JsonApiController
 
 
 
-        $mergedData = $billiardsData->merge($velosData)->merge($apartmentsData)->merge($activitiesData);
+        //$mergedData = $billiardsData->merge($velosData)->merge($apartmentsData)->merge($activitiesData);
 
 
 
         // Ensure JSON:API compliance
         $responseData = [
-            'data' => $mergedData,
+            'data' => $velosData,
 
 
         ];

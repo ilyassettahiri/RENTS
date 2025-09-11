@@ -77,7 +77,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
 
 ListingsList.propTypes = {
   tours: PropTypes.array.isRequired,
-  loading: PropTypes.bool.isRequired,
+  loading: PropTypes.bool,
   favorites: PropTypes.array.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
 

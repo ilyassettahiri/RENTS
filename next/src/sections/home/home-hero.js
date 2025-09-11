@@ -212,10 +212,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
         }),
       }}
     >
-      {/* <Avatar src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
-      sx={{ width: 42, height: 42 }}
-      alt={`${tour.label} icon`}
-      /> */}
+
 
 
         <Image
