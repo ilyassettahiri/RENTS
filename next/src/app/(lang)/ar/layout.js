@@ -166,6 +166,21 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
+        {/* Google Ads Tag */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17209854154"
+        />
+        <Script id="google-ads" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'AW-17209854154');
+          `}
+        </Script>
+
 
         <ClientAnalytics />
 

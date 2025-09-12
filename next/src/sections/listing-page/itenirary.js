@@ -45,24 +45,28 @@ export default function Itenirary({ iteniraries, titleb }) {
   );
 
   return (
-    <div>
-      {titleb && (
-        <Typography variant="h4" sx={{ mb: 3 }}>
-          {titleb}
-        </Typography>
-      )}
+    <>
+      {items.length > 0 && (
+        <div>
+          {titleb && (
+            <Typography variant="h4" sx={{ mb: 3 }}>
+              {titleb}
+            </Typography>
+          )}
 
-      {items.map((itenirary) => (
-        <IteniraryItem
-          key={itenirary.id}
-          itenirary={itenirary}
-          expanded={expanded === itenirary.id}
-          onExpanded={handleExpandeditenirary(itenirary.id)}
-          selected={selecteditenirary?.id === itenirary.id}
-          onSelected={() => handleSelecteditenirary(itenirary)}
-        />
-      ))}
-    </div>
+          {items.map((itenirary) => (
+            <IteniraryItem
+              key={itenirary.id}
+              itenirary={itenirary}
+              expanded={expanded === itenirary.id}
+              onExpanded={handleExpandeditenirary(itenirary.id)}
+              selected={selecteditenirary?.id === itenirary.id}
+              onSelected={() => handleSelecteditenirary(itenirary)}
+            />
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
