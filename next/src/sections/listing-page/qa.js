@@ -88,6 +88,11 @@ export default function Qa({ qas }) {
                 key={faq.id}
                 expanded={expanded === faq.id}
                 onChange={handleChangeExpanded(faq.id)}
+
+                 sx={{
+                  borderRadius: 2,
+                  overflow: 'hidden', // ensures content respects the radius
+                }}
               >
                 <AccordionSummary
                   sx={{
@@ -107,7 +112,7 @@ export default function Qa({ qas }) {
                   </Typography>
 
                   <Iconify
-                    icon={expanded === faq.id ? 'carbon:chevron-down' : 'carbon:chevron-right'}
+                    icon={expanded === faq.id ? 'carbon:subtract' : 'carbon:add'}
                   />
                 </AccordionSummary>
 

@@ -189,7 +189,6 @@ const keywordCategoryMap = {
 export default function HomeView({ homeData }) {
 
 
-  console.log("Home data:", homeData);
 
   const router = useRouter();
 

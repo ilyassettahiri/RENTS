@@ -24,14 +24,17 @@ export default function IteniraryItem({
       onChange={onExpanded}
       disabled={!itenirary.unLocked}
       sx={{
-        [`&.${accordionClasses.expanded}`]: {
-          borderRadius: 0,
-        },
+
+
+                  borderRadius: 2,
+                  overflow: 'hidden',
+
       }}
     >
       <AccordionSummary
         sx={{
           px: 1,
+
           minHeight: 64,
           [`& .${accordionSummaryClasses.content}`]: {
             p: 0,
@@ -39,6 +42,9 @@ export default function IteniraryItem({
           },
           [`&.${accordionSummaryClasses.expanded}`]: {
             bgcolor: 'action.selected',
+
+
+
           },
         }}
       >
@@ -58,10 +64,7 @@ export default function IteniraryItem({
           {itenirary.title}
         </Typography>
 
-        <Iconify
-          icon={expanded ? 'carbon:chevron-down' : 'carbon:chevron-right'}
-          sx={{ ml: 2 }}
-        />
+
       </AccordionSummary>
 
       <AccordionDetails
