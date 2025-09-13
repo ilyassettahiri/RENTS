@@ -4,8 +4,9 @@ import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import Accordion, { accordionClasses } from '@mui/material/Accordion';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
-
+import Markdown from 'src/components/markdown';
 import Iconify from 'src/components/iconify';
+
 
 // ----------------------------------------------------------------------
 
@@ -74,7 +75,7 @@ export default function IteniraryItem({
           color: 'text.secondary',
         }}
       >
-        {itenirary.description}
+        <Markdown content={itenirary.description || ''} />
       </AccordionDetails>
     </Accordion>
   );

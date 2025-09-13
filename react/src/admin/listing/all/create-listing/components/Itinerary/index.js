@@ -9,6 +9,9 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import { useTranslation } from "react-i18next";
 
+import SoftEditor from "components/MDEditor";
+
+
 // NewProduct page components
 import FormField from "admin/components/FormField";
 
@@ -49,23 +52,41 @@ function Itinerary({ itinerary, onItineraryChange }) {
                 )}
               </Grid>
 
+
               <Grid item xs={12} sm={12}>
-                <FormField
-                  type="text"
-                  label={t(`${day.label} (Description)`)}
-                  placeholder={day.placeholderDesc}
-                  name={`${day.key}desc`}
-                  value={itinerary[`${day.key}desc`]?.value || ""}
-                  onChange={onItineraryChange}
-                  error={itinerary[`${day.key}desc`]?.error}
-                  required={false}
-                />
-                {itinerary[`${day.key}desc`]?.error && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light">
-                    {itinerary[`${day.key}desc`]?.textError || "Description is required"}
-                  </SoftTypography>
-                )}
+                <SoftBox mt={2}>
+                  <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                    <SoftTypography
+                      component="label"
+                      variant="caption"
+                      fontWeight="bold"
+                      textTransform="capitalize"
+                    >
+                      {t(`${day.label} (Description)`)}
+                    </SoftTypography>
+                  </SoftBox>
+
+                  <SoftEditor
+                    value={itinerary[`${day.key}desc`]?.value || ""}
+                    onChange={(val) =>
+                      onItineraryChange({
+                        target: {
+                          name: `${day.key}desc`,
+                          value: val,
+                        },
+                      })
+                    }
+                  />
+
+                  {itinerary[`${day.key}desc`]?.error && (
+                    <SoftTypography variant="caption" color="error" fontWeight="light">
+                      {itinerary[`${day.key}desc`]?.textError || "Description is required"}
+                    </SoftTypography>
+                  )}
+                </SoftBox>
               </Grid>
+
+
             </React.Fragment>
           ))}
         </Grid>

@@ -1296,33 +1296,57 @@ function CreateListing() {
   };
 
 
+
+    const imgPattern = /<img\b[^>]*>/i;
+
   const handleItineraryChange = (e, nameOverride, valueOverride) => {
-    const name = nameOverride || e.target.name;
-    const value = valueOverride || e.target.value;
+      const name = nameOverride || e.target.name;
+      const value = valueOverride || e.target.value;
 
-    let error = false;
-    let textError = "";
+      let error = false;
+      let textError = "";
 
-    if (value.trim().length > 0) {
-      if (value.length > 255) {
-        error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
-      } else if (urlPattern.test(value)) {
-        error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
+      // Title validation (shorter, plain text, no URL)
+      if (name.endsWith("title")) {
+        if (value.trim().length > 0) {
+          if (value.length > 255) {
+            error = true;
+            textError = `${name} cannot exceed 255 characters.`;
+          } else if (urlPattern.test(value)) {
+            error = true;
+            textError = `${name} cannot contain URLs.`;
+          }
+        }
       }
-    }
 
-    setItinerary((prevItinerary) => ({
-      ...prevItinerary,
-      [name]: {
-        ...prevItinerary[name],
-        value,
-        error,
-        textError,
-      },
-    }));
+      // Description validation (longer, allow empty, no URL or images)
+      if (name.endsWith("desc")) {
+        if (value.trim().length > 0) {
+          if (value.length > 2055) {
+            error = true;
+            textError = `${name} cannot exceed 2055 characters.`;
+          } else if (urlPattern.test(value)) {
+            error = true;
+            textError = `${name} cannot contain URLs.`;
+          } else if (imgPattern.test(value)) {
+            error = true;
+            textError = `${name} cannot contain images.`;
+          }
+        }
+      }
+
+      setItinerary((prev) => ({
+        ...prev,
+        [name]: {
+          ...prev[name],
+          value,
+          error,
+          textError,
+        },
+      }));
   };
+
+
 
   const handlePolicyChange = (e, nameOverride, valueOverride) => {
     const name = nameOverride || e.target.name;
@@ -2234,28 +2258,53 @@ function CreateListing() {
 
     for (const key in itinerary) {
       const field = itinerary[key];
+      const value = field.value.trim();
 
-      // skip empty values
-      if (field.value.trim().length === 0) {
+      // skip empty values (optional fields)
+      if (value.length === 0) {
         continue;
       }
 
-      if (field.value.length > 255 || urlPattern.test(field.value)) {
+      let error = false;
+      let textError = "";
+
+      if (key.endsWith("title")) {
+        if (value.length > 255) {
+          error = true;
+          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`;
+        } else if (urlPattern.test(value)) {
+          error = true;
+          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`;
+        }
+      }
+
+      if (key.endsWith("desc")) {
+        if (value.length > 2055) {
+          error = true;
+          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 2055 characters.`;
+        } else if (urlPattern.test(value)) {
+          error = true;
+          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`;
+        } else if (imgPattern.test(value)) {
+          error = true;
+          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain images.`;
+        }
+      }
+
+      if (error) {
         setIsSubmitting(false);
         setItinerary((prevItinerary) => ({
           ...prevItinerary,
           [key]: {
             ...prevItinerary[key],
             error: true,
-            textError:
-              field.value.length > 255
-                ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
-                : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+            textError,
           },
         }));
         return; // stop submission if any field is invalid
       }
     }
+
 
 
 
