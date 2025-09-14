@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Discover the latest features and updates coming to Rents.ma. Stay tuned for more!',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Coming Soon - Rents.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Coming Soon - Rents.ma | Exciting Updates Await',
       description: 'Stay updated on what’s coming next at Rents.ma. New features and services are on the way!',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a coming-soon-specific or generic image
     },
 
   };

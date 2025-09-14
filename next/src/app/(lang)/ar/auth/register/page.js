@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'سجل على RENTS.ma للوصول إلى الإيجارات الموثوقة في المغرب للسيارات والعقارات والمزيد. ابدأ الآن في التأجير أو إضافة الإعلانات!',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للتسجيل إذا كانت متاحة
+          url: '/android-chrome-512x512.png', // استبدل بصورة مخصصة للتسجيل إذا كانت متاحة
           width: 1200,
           height: 630,
           alt: 'إنشاء حساب - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'إنشاء حساب - RENTS.ma | ابدأ الآن',
       description: 'انضم اليوم إلى RENTS.ma واستفد من أفضل منصة للإيجارات في المغرب.',
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة للتسجيل إذا كانت متاحة
+      image: '/android-chrome-512x512.png', // استبدل بصورة مخصصة للتسجيل إذا كانت متاحة
     },
     alternates: {
       canonical: 'https://rents.ma/ar/auth/register',

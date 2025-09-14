@@ -47,7 +47,7 @@ export async function generateMetadata() {
         'Discover the latest job opportunities across Morocco. Find positions in various industries and connect with top employers.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
@@ -59,7 +59,7 @@ export async function generateMetadata() {
       title: 'Jobs in Morocco - Find Employment Opportunities on Rents.ma',
       description:
         'Explore job opportunities across Morocco. Connect with top employers and start your career journey with Rents.ma.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/en/jobs',

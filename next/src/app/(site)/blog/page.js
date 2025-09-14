@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Stay informed with the Rents.ma blog. Discover helpful guides, rental tips, and the latest updates on Morocco’s rental market.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a blog-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a blog-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Blog - Rents.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Blog - Rents.ma | Discover Tips and Insights on Rentals in Morocco',
       description: 'Explore helpful guides and insights on renting in Morocco with the Rents.ma blog.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a blog-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a blog-specific or generic image
     },
 
   };
@@ -63,7 +63,7 @@ export default function BlogPage() {
                 name: 'RENTS.ma',
                 logo: {
                   "@type": "ImageObject",
-                  url: 'https://rents.ma/favicon/android-chrome-192x192.png',
+                  url: 'https://rents.ma/android-chrome-192x192.png',
                 },
               },
               mainEntityOfPage: {

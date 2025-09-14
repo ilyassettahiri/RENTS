@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
       description: `Découvrez des services ${type} fiables à ${displayCity} sur Rents.ma. Connectez-vous avec des professionnels qualifiés pour répondre à vos besoins.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur Rents.ma`,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Engagez des Services Professionnels ${type} à ${displayCity} - Prestations Fiables sur Rents.ma`,
       description: `Découvrez des services ${type} fiables à ${displayCity} sur Rents.ma. Connectez-vous avec des professionnels qualifiés pour répondre à vos besoins.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: `https://rents.ma/fr/excursions/${city}/${type}`,

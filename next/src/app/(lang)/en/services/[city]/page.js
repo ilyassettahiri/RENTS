@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
       description: `Find reliable and skilled professionals offering services in ${displayCity}. Discover the best service providers on Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
           width: 1200,
           height: 630,
           alt: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
@@ -85,7 +85,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
       description: `Find reliable and skilled professionals offering services in ${displayCity}. Discover the best service providers on Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/services/${city}`,

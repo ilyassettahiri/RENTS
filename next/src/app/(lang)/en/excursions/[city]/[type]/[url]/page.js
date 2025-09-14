@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
   const listingEndpoint = `${API_URL}/excursions/${params.url}`;
 
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingPicture = '/android-chrome-512x512.png'; // Default image
 
   let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`; // Default title
   let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
     listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }

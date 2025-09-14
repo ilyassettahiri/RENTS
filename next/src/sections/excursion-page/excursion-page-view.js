@@ -26,8 +26,13 @@ import ListingForm from 'src/sections/listing-page/listing-form';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
 
-import Map from 'src/components/map';
+
 import ServicesList from 'src/sections/components/services/list/services-list';
+
+const Map = dynamic(() => import('src/components/map'), {
+  ssr: false,
+  loading: () => <div style={{ height: 300 }}/>,
+});
 
 const visuallyHidden = {
   position: 'absolute',

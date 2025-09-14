@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`; // Default title
   let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
 
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }) {
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }

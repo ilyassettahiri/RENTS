@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Easily reset your RENTS.ma account password by following the recovery process.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with an authentication-specific image if available
+          url: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
           width: 1200,
           height: 630,
           alt: 'Forgot Password - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Forgot Password - RENTS.ma | Reset Your Account Password',
       description: 'Follow the steps to recover your RENTS.ma account password.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with an authentication-specific image if available
+      image: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
     },
     alternates: {
       canonical: 'https://rents.ma/en/auth/forgot-password',

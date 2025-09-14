@@ -20,7 +20,7 @@ export async function generateMetadata() {
       description: 'Understand the terms and policies that govern the use of Rents.ma, Morocco’s leading rental marketplace.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a terms-of-service-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a terms-of-service-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Terms of Service - Rents.ma',
@@ -31,7 +31,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Terms of Service - Rents.ma | Rental Platform Policies',
       description: 'Learn about the rules and guidelines for using Rents.ma. Explore our terms of service for a seamless experience.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a terms-of-service-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a terms-of-service-specific or generic image
     },
 
   };

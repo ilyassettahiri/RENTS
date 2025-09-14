@@ -91,7 +91,7 @@ export async function generateMetadata({ params }) {
       description: `تعرف على أفضل جولات ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة سياحية فريدة مع خيارات من الجولات الموثوقة.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `أفضل جولات ${type} في ${cityLabel}`,
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `أفضل جولات ${type} في ${cityLabel} - اكتشف تجارب السفر المميزة على Rents.ma`,
       description: `تعرف على أفضل جولات ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة سياحية فريدة مع خيارات من الجولات الموثوقة.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/ar/tours/${city}/${type}`,

@@ -48,7 +48,7 @@ export const metadata = {
       'Explore reliable professional services in Morocco. Connect with trusted providers for home maintenance, personal care, and more.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
+        url: '/android-chrome-512x512.png', // Replace with a services-specific or generic image
         width: 1200,
         height: 630,
         alt: 'Services in Morocco - Trusted Providers on Rents.ma',
@@ -60,7 +60,7 @@ export const metadata = {
     title: 'Services in Morocco - Trusted Providers on Rents.ma',
     description:
       'Discover professional services across Morocco. Connect with reliable providers for home maintenance, personal care, and more.',
-    image: '/favicon/android-chrome-512x512.png', // Replace with a services-specific or generic image
+    image: '/android-chrome-512x512.png', // Replace with a services-specific or generic image
   },
   alternates: {
     canonical: 'https://rents.ma/en/services',

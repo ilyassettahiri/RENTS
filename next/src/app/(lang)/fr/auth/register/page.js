@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Inscrivez-vous sur RENTS.ma pour accéder aux locations fiables au Maroc pour les voitures, propriétés, et plus encore. Commencez à louer ou à publier dès maintenant !',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a register-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Créer un compte - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Créer un compte - RENTS.ma | Inscrivez-vous maintenant',
       description: 'Rejoignez RENTS.ma dès aujourd\'hui et accédez à la principale plateforme de location au Maroc pour les voitures, propriétés et équipements.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a register-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/fr/auth/register',

@@ -20,7 +20,7 @@ export async function generateMetadata() {
       description: 'Discover the story behind Rents.ma, the leading marketplace for rentals in Morocco.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with an About-specific image if available
+          url: '/android-chrome-512x512.png', // Replace with an About-specific image if available
           width: 1200,
           height: 630,
           alt: 'About Us - Rents.ma',
@@ -31,7 +31,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'About Us - Rents.ma | Discover Morocco’s Leading Rental Marketplace',
       description: 'Learn more about Rents.ma, Morocco’s trusted platform for connecting users with rental services.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with an About-specific image if available
+      image: '/android-chrome-512x512.png', // Replace with an About-specific image if available
     },
 
   };

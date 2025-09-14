@@ -25,9 +25,6 @@ import ListingSummary from 'src/sections/listing-page/listing-summary';
 import Qa from 'src/sections/listing-page/qa';
 
 
-import ListingsCarousel from 'src/sections/home/listings-carousel';
-import Map from 'src/components/map';
-
 
 
 
@@ -39,6 +36,16 @@ import ListingImage from './listing-image';
 
 
 import ListingForm from './listing-form';
+
+const ListingsCarousel = dynamic(() => import('src/sections/home/listings-carousel'), {
+  ssr: false,
+  loading: () => <div style={{ height: 200 }} />,
+});
+
+const Map = dynamic(() => import('src/components/map'), {
+  ssr: false,
+  loading: () => <div style={{ height: 300 }}/>,
+});
 
 
 const StorePopularProducts = dynamic(

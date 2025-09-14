@@ -34,7 +34,7 @@ export const metadata = {
     description: 'ابحث عن خيارات إيجار موثوقة للسيارات، الدراجات، العقارات، والمعدات في المغرب.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // صورة عالية الجودة لـ Open Graph
+        url: '/android-chrome-512x512.png', // صورة عالية الجودة لـ Open Graph
         width: 512,
         height: 512,
         alt: ' اكتشف السوق الرائد للإيجارات في المغرب',
@@ -45,7 +45,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'السوق الرئيسي للإيجارات في المغرب – سيارات وعقارات ودراجات',
     description: 'السوق الرئيسي للإيجارات في المغرب – سيارات وعقارات ودراجات',
-    image: '/favicon/android-chrome-512x512.png', // صورة خاصة بـ Twitter
+    image: '/android-chrome-512x512.png', // صورة خاصة بـ Twitter
   },
   alternates: {
     canonical: 'https://rents.ma/ar',
@@ -114,7 +114,7 @@ export default async function HomePage() {
             '@type': 'Organization',
             name: 'RENTS.ma',
             url: 'https://rents.ma/ar',
-            logo: 'https://rents.ma/favicon/android-chrome-512x512.png',
+            logo: 'https://rents.ma/android-chrome-512x512.png',
             sameAs: [
               'https://www.facebook.com/people/Rentsma/61556972157814/',
               'https://www.instagram.com/rents.ma',

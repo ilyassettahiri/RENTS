@@ -45,7 +45,7 @@ export const metadata = {
       'Explorez des restaurants fiables au Maroc. Connectez-vous avec des établissements de confiance pour découvrir la cuisine marocaine et internationale.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'Restaurants au Maroc - Meilleurs Établissements sur Rents.ma',
@@ -57,7 +57,7 @@ export const metadata = {
     title: 'Restaurants au Maroc - Meilleurs Établissements sur Rents.ma',
     description:
       'Découvrez les meilleurs restaurants au Maroc sur Rents.ma. Explorez une variété d établissements de confiance pour une expérience culinaire exceptionnelle.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/fr/restaurants',

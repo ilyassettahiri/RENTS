@@ -100,7 +100,7 @@ export async function generateMetadata({ params }) {
       description: `Discover the best rental options in ${city} with Rents.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
           width: 1200,
           height: 630,
           alt: `Explore Rentals in ${city} - Rents.ma`,
@@ -111,7 +111,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Explore Rentals in ${city} - Cars, Equipment, and More | Rents.ma`,
       description: `Discover the best rental options in ${city} with Rents.ma. Rent vehicles, tools, electronics, and more from trusted providers.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a city-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/${city}`,
@@ -251,7 +251,7 @@ export default async function HomeCityPage({ params }) {
               "@type":"Organization",
               name:"RENTS.ma",
               url:`https://rents.ma/en/${city}`,
-              logo:"https://rents.ma/favicon/android-chrome-512x512.png",
+              logo:"https://rents.ma/android-chrome-512x512.png",
               contactPoint:[{
                 "@type":"ContactPoint",
                 telephone: '+212-631‑724613',

@@ -14,7 +14,7 @@ export async function generateMetadata() {
       description: 'Our website is currently under maintenance. Please check back later for improved services and features.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a maintenance-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a maintenance-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Under Maintenance - Rents.ma',
@@ -25,7 +25,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Under Maintenance - Rents.ma | We’ll Be Back Soon',
       description: 'We’re currently working on improvements. Please check back shortly!',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a maintenance-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a maintenance-specific or generic image
     },
 
   };

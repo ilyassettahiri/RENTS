@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
       description: `Explore the finest ${type} activities in ${displayCity}. Discover top-rated experiences and book your next adventure with trusted listings on Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `Best ${type} Activities in ${displayCity} - Explore Top Experiences on Rents.ma`,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Best ${type} Activities in ${displayCity} - Explore Top Experiences on Rents.ma`,
       description: `Explore the finest ${type} activities in ${displayCity}. Discover top-rated experiences and book your next adventure with trusted listings on Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/en/activities/${city}/${type}`,

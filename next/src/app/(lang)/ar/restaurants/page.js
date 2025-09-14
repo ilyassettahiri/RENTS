@@ -46,7 +46,7 @@ export const metadata = {
       'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
@@ -58,7 +58,7 @@ export const metadata = {
     title: 'أفضل المطاعم في المغرب - تجربة طعام مميزة على Rents.ma',
     description:
       'اكتشف أفضل المطاعم في المغرب. استمتع بتجربة طعام فريدة مع مطاعم موثوقة تقدم أطباق متنوعة.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/ar/restaurants',

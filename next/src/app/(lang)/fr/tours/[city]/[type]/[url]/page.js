@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/tours/${params.url}`;
 
-  let listingPicture = '/favicon/android-chrome-512x512.png';
+  let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `Meilleurs Tours ${type} à ${displayCity} - Expérience de Voyage Exceptionnelle sur Rents.ma`;
   let listingDescription = `Découvrez les meilleurs tours ${type} à ${displayCity}. Connectez-vous avec des circuits de confiance sur Rents.ma pour une expérience de voyage inoubliable.`;
 
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }) {
     const plainDescription = stripHtmlTags(rawDescription);
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }

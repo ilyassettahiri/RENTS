@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Connectez-vous en toute sécurité à votre compte RENTS.ma et explorez la principale plateforme de location au Maroc.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a login-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Connexion - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Connexion - RENTS.ma | Accédez à votre compte',
       description: 'Connectez-vous en toute sécurité à votre compte RENTS.ma et découvrez la plateforme de location leader au Maroc.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a login-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/fr/auth/login',

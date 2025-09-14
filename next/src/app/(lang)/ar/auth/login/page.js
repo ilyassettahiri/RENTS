@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'قم بتسجيل الدخول إلى حسابك على RENTS.ma بأمان واستكشف منصة الإيجارات الرائدة في المغرب.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة إذا كانت متاحة
+          url: '/android-chrome-512x512.png', // استبدل بصورة مخصصة إذا كانت متاحة
           width: 1200,
           height: 630,
           alt: 'تسجيل الدخول - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'تسجيل الدخول - RENTS.ma | الوصول إلى حسابك',
       description: 'قم بتسجيل الدخول إلى حسابك على RENTS.ma بأمان واستكشف منصة الإيجارات الرائدة في المغرب.',
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة مخصصة إذا كانت متاحة
+      image: '/android-chrome-512x512.png', // استبدل بصورة مخصصة إذا كانت متاحة
     },
     alternates: {
       canonical: 'https://rents.ma/ar/auth/login',

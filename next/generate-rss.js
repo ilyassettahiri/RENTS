@@ -82,7 +82,7 @@ async function generateListingRSS() {
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <image>
-      <url>https://rents.ma/favicon/android-chrome-512x512.png</url>
+      <url>https://rents.ma/android-chrome-512x512.png</url>
       <title>Rents.ma Listings</title>
       <link>https://rents.ma/</link>
     </image>

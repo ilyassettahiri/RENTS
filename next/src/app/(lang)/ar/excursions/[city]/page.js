@@ -132,7 +132,7 @@ export async function generateMetadata({ params }) {
       description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+          url: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
           width: 1200,
           height: 630,
           alt: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
@@ -143,7 +143,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `توظيف خدمات مهنية في ${cityLabel} - مقدمو خدمات موثوقون على Rents.ma`,
       description: `ابحث عن محترفين مهرة موثوقين يقدمون خدمات في ${cityLabel}. اكتشف أفضل مقدمي الخدمات في Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
+      image: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة أو صورة عامة
     },
     alternates: {
       canonical: `https://rents.ma/ar/excursions/${city}`,

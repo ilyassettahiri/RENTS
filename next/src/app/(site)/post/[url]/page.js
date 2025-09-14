@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/article/${params.url}`;
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `${url} - Blog Post | Rents.ma`; // Default title
   let listingDescription = `Read the blog post "${url}" on Rents.ma. Explore insights, tips, and information related to rentals in Morocco.`;
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
     listingDescription = plainDescription.substring(0, 160).trim() || listingDescription; // First 300 characters
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }) {
     const attributes = article?.attributes || {};
     const headline = attributes.title || '';
     const image = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${
-      attributes.thumb || '/favicon/android-chrome-512x512.png'
+      attributes.thumb || '/android-chrome-512x512.png'
     }`;
     const datePublished = attributes.created_at;
     const dateModified = attributes.updated_at;

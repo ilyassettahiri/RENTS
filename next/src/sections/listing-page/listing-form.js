@@ -3,6 +3,9 @@
 import { useState, useCallback , useMemo} from 'react';
 import { useTranslate } from 'src/locales/use-locales';
 
+import dynamic from 'next/dynamic';
+
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -19,8 +22,12 @@ import ProductPrice from 'src/sections/store/common/product-price';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 
 
-import FilterTime from 'src/sections/components/listings/filters/filter-time';
 import FilterGuests from 'src/sections/components/listings/filters/filter-guests';
+
+const FilterTime = dynamic(() => import('src/sections/components/listings/filters/filter-time'), {
+  ssr: false,
+  loading: () => <div style={{ height: 52, background: '#f0f0f0', borderRadius: 4 }} />, // skeleton
+});
 
 export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
   const [startDate, setStartDate] = useState(null);

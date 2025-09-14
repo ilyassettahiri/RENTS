@@ -48,7 +48,7 @@ export async function generateMetadata() {
         'Découvrez les dernières opportunités d’emploi au Maroc. Trouvez des postes dans divers secteurs et connectez-vous avec les meilleurs employeurs.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
+          url: '/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
           width: 1200,
           height: 630,
           alt: 'Emplois au Maroc - Trouvez des Opportunités sur Rents.ma',
@@ -60,7 +60,7 @@ export async function generateMetadata() {
       title: 'Emplois au Maroc - Trouvez des Opportunités sur Rents.ma',
       description:
         'Explorez les offres d’emploi au Maroc. Connectez-vous avec les meilleurs employeurs et lancez votre carrière avec Rents.ma.',
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
+      image: '/android-chrome-512x512.png', // Remplacez par une image spécifique aux emplois ou générique
     },
     alternates: {
       canonical: 'https://rents.ma/fr/jobs',

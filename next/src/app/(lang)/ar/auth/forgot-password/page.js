@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'قم بإعادة تعيين كلمة مرور حسابك على RENTS.ma بسهولة باتباع خطوات الاستعادة.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة إذا كانت متاحة
+          url: '/android-chrome-512x512.png', // استبدل بصورة خاصة إذا كانت متاحة
           width: 1200,
           height: 630,
           alt: 'نسيت كلمة المرور - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'نسيت كلمة المرور - RENTS.ma | إعادة تعيين كلمة مرور الحساب',
       description: 'اتبع الخطوات لاستعادة كلمة مرور حسابك على RENTS.ma.',
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة إذا كانت متاحة
+      image: '/android-chrome-512x512.png', // استبدل بصورة خاصة إذا كانت متاحة
     },
     alternates: {
       canonical: 'https://rents.ma/ar/auth/forgot-password',

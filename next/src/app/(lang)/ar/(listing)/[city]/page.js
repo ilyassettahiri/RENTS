@@ -166,7 +166,7 @@ export async function generateMetadata({ params }) {
       description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع Rents.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
+          url: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `استكشاف الإيجارات في ${cityLabel} - Rents.ma`,
@@ -177,7 +177,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `استكشاف الإيجارات في ${cityLabel} - سيارات، معدات، وأكثر | Rents.ma`,
       description: `اكتشف أفضل خيارات الإيجار في ${cityLabel} مع Rents.ma. استأجر سيارات، أدوات، إلكترونيات، وأكثر من مزودين موثوقين.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
+      image: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالمدينة إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/${city}`,

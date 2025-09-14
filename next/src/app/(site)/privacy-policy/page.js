@@ -19,7 +19,7 @@ export async function generateMetadata() {
       description: 'Understand how Rents.ma protects your data and your rights. Transparency and care are at the heart of our practices.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Privacy Policy - Rents.ma',
@@ -30,7 +30,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Privacy Policy - Rents.ma | Your Data, Our Responsibility',
       description: 'Discover how Rents.ma handles your personal information with care and transparency.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a privacy-policy-specific or generic image
     },
 
   };

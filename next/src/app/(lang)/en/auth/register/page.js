@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Sign up on RENTS.ma to access trusted rentals in Morocco for cars, properties, and more. Start renting or listing now!',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a register-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Register - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Register - RENTS.ma | Create Your Account',
       description: 'Join RENTS.ma today and access Morocco’s top rental platform for cars, properties, and equipment.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a register-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/en/auth/register',

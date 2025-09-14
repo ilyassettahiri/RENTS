@@ -47,7 +47,7 @@ export const metadata = {
       'اكتشف أفضل الجولات في المغرب. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
@@ -59,7 +59,7 @@ export const metadata = {
     title: 'أفضل الجولات في المغرب - تجربة سياحية مميزة على Rents.ma',
     description:
       'اكتشف أفضل الجولات في المغرب. استمتع بتجربة سياحية فريدة مع جولات موثوقة تقدم تجارب سفر مميزة.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/ar/tours',

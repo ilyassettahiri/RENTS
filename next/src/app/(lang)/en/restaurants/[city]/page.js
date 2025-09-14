@@ -72,7 +72,7 @@ export async function generateMetadata({ params }) {
       description: `Explore the finest dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `Best Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Best Restaurants in ${displayCity} - Explore Top Dining Spots on Rents.ma`,
       description: `Explore the finest dining experiences in ${displayCity}. Discover top-rated restaurants and book your next meal with trusted listings on Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/en/restaurants/${city}`,

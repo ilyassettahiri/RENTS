@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
       description: `Découvrez les meilleurs ${type} tours à ${displayCity}. Réservez et explorez des expériences de voyage exceptionnelles avec Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Meilleurs ${type} Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
       description: `Découvrez les meilleurs ${type} tours à ${displayCity} sur Rents.ma. Réservez et explorez des circuits de confiance offrant des expériences de voyage exceptionnelles.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/fr/tours/${city}/${type}`,

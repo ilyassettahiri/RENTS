@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
       description: `Explorez les meilleures opportunités d’emploi ${type} à ${displayCity} sur Rents.ma. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+          url: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
           width: 1200,
           height: 630,
           alt: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Emplois ${type} à ${displayCity} - Opportunités sur Rents.ma`,
       description: `Découvrez les meilleures opportunités d’emploi ${type} à ${displayCity}. Trouvez des postes adaptés à vos compétences et connectez-vous avec des employeurs de confiance.`,
-      image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
+      image: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique
     },
     alternates: {
       canonical: `https://rents.ma/fr/jobs/${city}/${type}`,

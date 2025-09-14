@@ -6,6 +6,9 @@ import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect,  } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
+
+import dynamic from 'next/dynamic';
+
 import { useTranslate } from 'src/locales/use-locales';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -38,13 +41,6 @@ import TextMaxLine from 'src/components/text-max-line';
 import Grid from '@mui/material/Unstable_Grid2';
 
 
-import {
-  Carousel,
-  useCarousel,
-
-  CarouselArrowNumberButtons,
-} from 'src/components/carousell';
-
 
 import LoginDialog from 'src/sections/auth/login-dialog';
 
@@ -57,6 +53,19 @@ import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
+
+import { useCarousel } from 'src/components/carousell'; // ✅ hook stays normal
+
+const Carousel = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.Carousel),
+  { ssr: false, loading: () => <div style={{ height: 250 }}/> }
+);
+
+const CarouselArrowNumberButtons = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.CarouselArrowNumberButtons),
+  { ssr: false }
+);
+
 
 // ----------------------------------------------------------------------
 dayjs.extend(relativeTime);

@@ -21,7 +21,7 @@ export async function generateMetadata() {
       description: 'Explore Rents.ma FAQs to find answers to your questions about renting cars, properties, and equipment in Morocco.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
           width: 1200,
           height: 630,
           alt: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
@@ -32,7 +32,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
       description: 'Get answers to common questions about Rents.ma rentals, listings, and more.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
     },
 
   };

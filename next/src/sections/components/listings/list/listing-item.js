@@ -2,6 +2,10 @@
 
 
 import { useState, useCallback, useEffect,  } from 'react';
+
+import dynamic from 'next/dynamic';
+
+
 import PropTypes from 'prop-types';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -45,16 +49,25 @@ import Verified from 'src/sections/components/listings/list/verified';
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
 
-import {
-  Carousel,
-  useCarousel,
 
-  CarouselArrowNumberButtons,
-} from 'src/components/carousell';
+
 
 
 import LoginDialog from 'src/sections/auth/login-dialog';
 import { fontSize, fontWeight } from '@mui/system';
+
+import { useCarousel } from 'src/components/carousell'; // ✅ hook stays normal
+
+const Carousel = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.Carousel),
+  { ssr: false, loading: () => <div style={{ height: 250 }}/> }
+);
+
+const CarouselArrowNumberButtons = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.CarouselArrowNumberButtons),
+  { ssr: false }
+);
+
 
 dayjs.extend(relativeTime);
 

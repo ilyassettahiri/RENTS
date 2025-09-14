@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/jobs/${params.url}`;
 
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`; // Default title
   let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
     listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }

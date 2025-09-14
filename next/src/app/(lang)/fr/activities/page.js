@@ -45,7 +45,7 @@ export const metadata = {
       'Explorez les meilleures activités au Maroc. Découvrez des expériences uniques et réservez votre prochaine aventure avec des prestataires de confiance sur Rents.ma.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
@@ -57,7 +57,7 @@ export const metadata = {
     title: 'Activités au Maroc - Expériences Inoubliables sur Rents.ma',
     description:
       'Découvrez les meilleures activités au Maroc sur Rents.ma. Explorez une variété d’expériences uniques pour vivre des aventures inoubliables.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/fr/activities',

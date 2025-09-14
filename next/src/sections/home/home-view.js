@@ -21,7 +21,6 @@ import Stack from '@mui/material/Stack';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
 
-import ListingsCarousel from 'src/sections/home/listings-carousel';
 import ListingList from 'src/sections/components/listings/list/listings-list';
 
 

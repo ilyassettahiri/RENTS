@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Reach out to Rents.ma for any rental-related questions, listing assistance, or support inquiries.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a contact-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a contact-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Contact Us - Rents.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Contact Us - Rents.ma | Get in Touch with Us',
       description: 'Connect with Rents.ma for any inquiries or support. We’re here to help!',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a contact-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a contact-specific or generic image
     },
 
   };

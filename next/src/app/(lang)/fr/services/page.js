@@ -47,7 +47,7 @@ export const metadata = {
       'Explorez des services professionnels fiables au Maroc. Connectez-vous avec des prestataires de confiance pour l’entretien de la maison, les soins personnels, et plus encore.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
+        url: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
         width: 1200,
         height: 630,
         alt: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
@@ -59,7 +59,7 @@ export const metadata = {
     title: 'Services au Maroc - Prestataires de Confiance sur Rents.ma',
     description:
       'Découvrez des services professionnels au Maroc. Connectez-vous avec des prestataires fiables pour l’entretien de la maison, les soins personnels, et plus encore.',
-    image: '/favicon/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
+    image: '/android-chrome-512x512.png', // Remplacez par une image spécifique ou générique pour les services
   },
   alternates: {
     canonical: 'https://rents.ma/fr/services',

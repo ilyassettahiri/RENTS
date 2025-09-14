@@ -87,7 +87,7 @@ export async function generateMetadata({ params }) {
       description: `اكتشف أحدث فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
+          url: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${type} وظائف في ${cityLabel} - فرص العمل على Rents.ma`,
       description: `اكتشف أفضل فرص العمل في مجال ${type} في ${cityLabel} على Rents.ma. اعثر على وظائف تتناسب مع مهاراتك وتواصل مع أصحاب العمل الموثوقين.`,
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
+      image: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {
       canonical: `https://rents.ma/ar/jobs/${city}/${type}`,

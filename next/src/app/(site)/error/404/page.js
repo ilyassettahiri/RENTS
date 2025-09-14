@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Sorry, we couldn’t find the page you’re looking for. Head back to RENTS.ma and explore our rental services.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a 404-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a 404-specific or generic image
           width: 1200,
           height: 630,
           alt: '404 Page Not Found - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: '404 Page Not Found - RENTS.ma',
       description: 'The page you’re looking for isn’t available. Return to RENTS.ma and explore our services.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a 404-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a 404-specific or generic image
     },
 
   };

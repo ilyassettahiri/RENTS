@@ -16,7 +16,7 @@ export async function generateMetadata() {
       description: 'Réinitialisez facilement votre mot de passe RENTS.ma en suivant le processus de récupération.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with an authentication-specific image if available
+          url: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
           width: 1200,
           height: 630,
           alt: 'Mot de passe oublié - RENTS.ma',
@@ -27,7 +27,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Mot de passe oublié - RENTS.ma | Réinitialisez votre mot de passe',
       description: 'Suivez les étapes pour récupérer le mot de passe de votre compte RENTS.ma.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with an authentication-specific image if available
+      image: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
     },
     alternates: {
       canonical: 'https://rents.ma/fr/auth/forgot-password',

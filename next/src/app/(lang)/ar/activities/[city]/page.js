@@ -132,7 +132,7 @@ export async function generateMetadata({ params }) {
       description: `اكتشف أفضل الأنشطة في ${cityLabel}. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
@@ -143,7 +143,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `أفضل الأنشطة في ${cityLabel} - تجربة ترفيهية مميزة على Rents.ma`,
       description: `اكتشف أفضل الأنشطة في ${cityLabel}. استمتع بتجربة ترفيهية فريدة مع أنشطة موثوقة تقدم فعاليات متنوعة.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/ar/activities/${city}`,

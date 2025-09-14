@@ -156,7 +156,7 @@ export async function generateMetadata({ params }) {
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
-  let listingPicture = '/favicon/android-chrome-512x512.png'; // Default image
+  let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
   let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
 
@@ -178,7 +178,7 @@ export async function generateMetadata({ params }) {
     listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
 
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
@@ -261,7 +261,7 @@ export default async function ListingPage({ params }) {
     const listingTitle = attributes.title || '';
     const price = attributes.price || '';
     const description = attributes.description || '';
-    const picture = attributes.picture || '/favicon/android-chrome-512x512.png';
+    const picture = attributes.picture || '/android-chrome-512x512.png';
     // Use the listing's end date (if available) as the price validity date
     const priceValidUntil = attributes.enddate || '2025-12-31';
     const aggregateRatingValue = '4.9';

@@ -91,7 +91,7 @@ export async function generateMetadata({ params }) {
       description: `تعرف على أفضل المطاعم ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة طعام فريدة مع خيارات من المطاعم الموثوقة.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `أفضل المطاعم ${type} في ${cityLabel}`,
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `أفضل المطاعم ${type} في ${cityLabel} - اكتشف الطعام الشهي على Rents.ma`,
       description: `تعرف على أفضل المطاعم ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة طعام فريدة مع خيارات من المطاعم الموثوقة.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/ar/restaurants/${city}/${type}`,

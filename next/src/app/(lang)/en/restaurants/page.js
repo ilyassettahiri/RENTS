@@ -47,7 +47,7 @@ export const metadata = {
       'Explore the finest restaurants in Morocco. Find and book trusted dining experiences, from traditional Moroccan dishes to modern cuisine.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'Best Restaurants in Morocco - Trusted Dining on Rents.ma',
@@ -59,7 +59,7 @@ export const metadata = {
     title: 'Best Restaurants in Morocco - Trusted Dining on Rents.ma',
     description:
       'Discover top-rated restaurants across Morocco. Find local favorites and international cuisines for your next meal.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/en/restaurants',

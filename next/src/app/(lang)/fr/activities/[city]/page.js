@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
       description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`,
       description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez une sélection d'activités de confiance sur Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/fr/activities/${city}`,

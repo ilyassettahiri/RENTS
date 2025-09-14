@@ -17,7 +17,7 @@ export async function generateMetadata() {
       description: 'Securely login to your RENTS.ma account and explore the leading rental marketplace in Morocco.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a login-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
           width: 1200,
           height: 630,
           alt: 'Login - RENTS.ma',
@@ -28,7 +28,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Login - RENTS.ma | Access Your Account',
       description: 'Login to your RENTS.ma account securely and explore Morocco’s leading rental platform.',
-      image: '/favicon/android-chrome-512x512.png', // Replace with a login-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
     },
     alternates: {
       canonical: 'https://rents.ma/en/auth/login',

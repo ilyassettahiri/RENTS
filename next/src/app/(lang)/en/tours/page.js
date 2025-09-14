@@ -49,7 +49,7 @@ export const metadata = {
       'Explore the finest tours in Morocco. Find and book trusted travel experiences, from adventure tours to cultural journeys.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/android-chrome-512x512.png',
         width: 1200,
         height: 630,
         alt: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
@@ -61,7 +61,7 @@ export const metadata = {
     title: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
     description:
       'Discover top-rated tours across Morocco. Find local favorites and international travel experiences for your next adventure.',
-    image: '/favicon/android-chrome-512x512.png',
+    image: '/android-chrome-512x512.png',
   },
   alternates: {
     canonical: 'https://rents.ma/en/tours',

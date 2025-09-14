@@ -4,6 +4,9 @@ import {useState, useContext } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { useTranslation } from 'react-i18next';
 
+import dynamic from 'next/dynamic';
+
+
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -13,14 +16,19 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { bgGradient } from 'src/theme/css';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
-import {
-  Carousel,
-  useCarousel,
-
-  CarouselArrowFloatButtons,
-} from 'src/components/carousell';
 
 
+import { useCarousel } from 'src/components/carousell'; // regular import ✅
+
+const Carousel = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.Carousel),
+  { ssr: false, loading: () => <div style={{ height: 100 }}/> }
+);
+
+const CarouselArrowFloatButtons = dynamic(() =>
+  import('src/components/carousell').then(mod => mod.CarouselArrowFloatButtons),
+  { ssr: false }
+);
 
 
 const reorderTours = (tours, categoryy) => {

@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
         `Explore the finest experiences in ${displayCity}. Discover top-rated activities and book your next adventure with trusted listings on Rents.ma.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }) {
       title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
       description:
         `Discover top-rated activities in ${displayCity}. Find cultural tours, adventure excursions, and more with trusted listings on Rents.ma.`,
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/en/activities/${city}`,

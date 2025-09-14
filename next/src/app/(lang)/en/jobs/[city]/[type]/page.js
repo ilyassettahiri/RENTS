@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
       description: `Explore the latest ${type} job opportunities in ${displayCity} on Rents.ma. Find positions tailored to your skills and connect with top employers.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
           width: 1200,
           height: 630,
           alt: `${type} Jobs in ${displayCity} - Opportunities on Rents.ma`,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${type} Jobs in ${displayCity} - Opportunities on Rents.ma`,
       description: `Find the best ${type} job opportunities in ${displayCity}. Discover positions suited to your expertise and connect with trusted employers.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a jobs-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/jobs/${city}/${type}`,

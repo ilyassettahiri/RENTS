@@ -35,7 +35,7 @@ export const metadata = {
     description: 'Find trusted rental options for cars, bikes, properties, and equipment in Morocco.',
     images: [
       {
-        url: '/favicon/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
+        url: '/android-chrome-512x512.png', // Provide a high-quality image for Open Graph
         width: 512,
         height: 512,
         alt: 'RENTS.ma – Rent Anything in Morocco: Cars, Homes & More',
@@ -46,7 +46,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Discover Rents.ma, your one-stop destination for trusted rental services in Morocco.',
-    image: '/favicon/android-chrome-512x512.png', // Use a Twitter-specific image
+    image: '/android-chrome-512x512.png', // Use a Twitter-specific image
   },
 
    alternates: {
@@ -126,7 +126,7 @@ export default async function HomePage() {
             '@type': 'Organization',
             name: 'RENTS.ma',
             url: 'https://rents.ma/',
-            logo: 'https://rents.ma/favicon/android-chrome-512x512.png',
+            logo: 'https://rents.ma/android-chrome-512x512.png',
             sameAs: [
               'https://www.facebook.com/people/Rentsma/61556972157814/',
               'https://www.instagram.com/rents.ma',

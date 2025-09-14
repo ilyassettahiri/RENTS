@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/activities/${params.url}`;
 
-  let listingPicture = '/favicon/android-chrome-512x512.png';
+  let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `Best ${type} Activity in ${displayCity} - Top Experiences on Rents.ma`;
   let listingDescription = `Explore the finest ${type} activity in ${displayCity}. Discover top-rated experiences and book your next adventure with trusted listings on Rents.ma.`;
 
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
     const plainDescription = stripHtmlTags(rawDescription);
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
 
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/favicon/android-chrome-512x512.png'}`;
+    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }

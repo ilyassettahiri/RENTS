@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
       description: `Find reliable ${type} services in ${displayCity} on Rents.ma. Connect with skilled professionals to meet your needs.`,
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+          url: '/android-chrome-512x512.png', // Replace with a type-specific or generic image
           width: 1200,
           height: 630,
           alt: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `Hire Professional ${type} in ${displayCity} - Trusted Services on Rents.ma`,
       description: `Find reliable ${type} services in ${displayCity} on Rents.ma. Connect with skilled professionals to meet your needs.`,
-      image: '/favicon/android-chrome-512x512.png', // Replace with a type-specific or generic image
+      image: '/android-chrome-512x512.png', // Replace with a type-specific or generic image
     },
     alternates: {
       canonical: `https://rents.ma/en/excursions/${city}/${type}`,

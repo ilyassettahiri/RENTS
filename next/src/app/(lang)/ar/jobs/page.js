@@ -46,7 +46,7 @@ export async function generateMetadata() {
         'اكتشف أحدث فرص العمل في المغرب. ابحث عن وظائف في صناعات متنوعة وتواصل مع أفضل أصحاب العمل.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
+          url: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
           width: 1200,
           height: 630,
           alt: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
@@ -58,7 +58,7 @@ export async function generateMetadata() {
       title: 'وظائف في المغرب - ابحث عن فرص عمل على Rents.ma',
       description:
         'استكشف فرص العمل في المغرب. تواصل مع أفضل أصحاب العمل وابدأ رحلتك المهنية مع Rents.ma.',
-      image: '/favicon/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
+      image: '/android-chrome-512x512.png', // استبدل بصورة خاصة بالوظائف إذا كانت متوفرة
     },
     alternates: {
       canonical: 'https://rents.ma/ar/jobs',

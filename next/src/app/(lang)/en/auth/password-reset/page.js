@@ -23,7 +23,7 @@ export async function generateMetadata() {
       description: 'Secure your account by resetting your password.',
       images: [
         {
-          url: '/favicon/android-chrome-512x512.png',
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: 'Reset Your Password - RENTS.ma',
@@ -34,7 +34,7 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: 'Reset Your Password - RENTS.ma | Secure Your Account',
       description: 'Secure your account by resetting your password.',
-      image: '/favicon/android-chrome-512x512.png',
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: 'https://rents.ma/en/auth/password-reset',
