@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 
+import dynamic from 'next/dynamic';
 
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
