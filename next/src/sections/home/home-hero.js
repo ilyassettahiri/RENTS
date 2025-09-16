@@ -310,15 +310,24 @@ function CarouselItem({ categoryy }) {
         }}
       >
         {renderOverlay}
-        <Image
-          alt={`Hero image for ${categoryy} category`}
-
-          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
-          sx={{
-            width: 1,
-            height: { xs: 1, md: '65vh' },
-          }}
-        />
+        <picture>
+          {/* Mobile first */}
+          <source
+            media="(max-width: 768px)"
+            srcSet={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}-mobile.jpg`}
+          />
+          {/* Desktop */}
+          <source
+            media="(min-width: 769px)"
+            srcSet={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
+          />
+          {/* Fallback */}
+          <img
+            src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
+            alt={`${categoryy} category`}
+            style={{ width: '100%', height: '65vh', objectFit: 'cover' }}
+          />
+        </picture>
       </Box>
     </Box>
   );

@@ -1,3 +1,20 @@
-# https://www.robotstxt.org/robotstxt.html
+# *
 User-agent: *
-Disallow: /
+Allow: /
+
+# Disallowed Paths
+Disallow: /en/dashboard/
+Disallow: /fr/dashboard/
+Disallow: /ar/dashboard/
+Disallow: /en/auth/
+Disallow: /fr/auth/
+Disallow: /ar/auth/
+Disallow: /en/checkout/
+Disallow: /fr/checkout/
+Disallow: /ar/checkout/
+Disallow: /en/thank-you/
+Disallow: /fr/thank-you/
+Disallow: /ar/thank-you/
+
+# Sitemap
+Sitemap: https://www.rents.ma/sitemap.xml
