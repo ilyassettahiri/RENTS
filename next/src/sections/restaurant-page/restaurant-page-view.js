@@ -12,7 +12,6 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Review from 'src/sections/review/review';
 
 import ListingImage from 'src/sections/listing-page/listing-image';
 
@@ -34,6 +33,12 @@ import ServicesList from 'src/sections/components/services/list/services-list';
 const Map = dynamic(() => import('src/components/map'), {
   ssr: false,
   loading: () => <div style={{ height: 300 }}/>,
+});
+
+
+const Review = dynamic(() => import('src/sections/review/review'), {
+  ssr: false, // avoid blocking SSR
+  loading: () => <div style={{ height: 200 }}></div>,
 });
 
 

@@ -19,7 +19,6 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
 
-import Review from 'src/sections/review/review';
 import ListingSummary from 'src/sections/listing-page/listing-summary';
 
 import Qa from 'src/sections/listing-page/qa';
@@ -45,6 +44,12 @@ const ListingsCarousel = dynamic(() => import('src/sections/home/listings-carous
 const Map = dynamic(() => import('src/components/map'), {
   ssr: false,
   loading: () => <div style={{ height: 300 }}/>,
+});
+
+
+const Review = dynamic(() => import('src/sections/review/review'), {
+  ssr: false, // avoid blocking SSR
+  loading: () => <div style={{ height: 200 }}></div>,
 });
 
 
