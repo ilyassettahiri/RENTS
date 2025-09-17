@@ -35,13 +35,21 @@ import LoginDialog from 'src/sections/auth/login-dialog';
 
 import ChatIcon from 'src/assets/icons/ChatIcon';
 import UserIcon from 'src/assets/icons/UserIcon';
-import NavMobile from './nav/mobile';
 
-import NavDesktop from './nav/desktop';
 import { HEADER } from '../config-layout';
 import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
 
+
+const NavMobile = dynamic(() => import('./nav/mobile'), {
+  ssr: false, // no need for SSR, since it's UI only
+  loading: () => <span style={{ width: 40, height: 40 }} /> // small placeholder
+});
+
+const NavDesktop = dynamic(() => import('./nav/desktop'), {
+  ssr: false,
+  loading: () => <span style={{ width: 100, height: 40 }} /> // adjust placeholder
+});
 
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),

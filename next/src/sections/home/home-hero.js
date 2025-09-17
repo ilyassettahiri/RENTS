@@ -326,6 +326,7 @@ function CarouselItem({ categoryy }) {
             src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
             alt={`${categoryy} category`}
             style={{ width: '100%', height: '65vh', objectFit: 'cover' }}
+
           />
         </picture>
       </Box>

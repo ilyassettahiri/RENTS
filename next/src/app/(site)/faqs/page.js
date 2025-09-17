@@ -1,10 +1,7 @@
-
-import axios from 'axios';
 import Script from 'next/script';
-
-
 import FaqsView from 'src/sections/faqs/faqs-view';
 
+// ----------------------------------------------------------------------
 
 export async function generateMetadata() {
   return {
@@ -18,10 +15,11 @@ export async function generateMetadata() {
       locale: 'en_US',
       url: 'https://rents.ma/faqs',
       title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
-      description: 'Explore Rents.ma FAQs to find answers to your questions about renting cars, properties, and equipment in Morocco.',
+      description:
+        'Explore Rents.ma FAQs to find answers to your questions about renting cars, properties, and equipment in Morocco.',
       images: [
         {
-          url: '/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
           alt: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
@@ -31,53 +29,52 @@ export async function generateMetadata() {
     twitter: {
       card: 'summary_large_image',
       title: 'FAQs - Rents.ma | Help Center for Rentals in Morocco',
-      description: 'Get answers to common questions about Rents.ma rentals, listings, and more.',
-      image: '/android-chrome-512x512.png', // Replace with an FAQ-specific or generic image
+      description:
+        'Get answers to common questions about Rents.ma rentals, listings, and more.',
+      image: '/android-chrome-512x512.png',
     },
-
   };
 }
 
 export default async function FaqsPage() {
-
-
-
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const faqDatasEndpoint = `${API_URL}/faqs`;
 
   try {
-    // Fetch data server-side with Axios
-    const response = await axios.get(faqDatasEndpoint, {
+    // ✅ Use Next.js fetch with ISR
+    const response = await fetch(faqDatasEndpoint, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      next: { revalidate: 2592000 }, // Revalidate every 1 hour
     });
 
-    // Extract and pass data to PrivacyView
-    const faqData = response.data;
+    if (!response.ok) {
+      throw new Error(`Failed to fetch FAQ data: ${response.statusText}`);
+    }
 
+    const faqData = await response.json();
 
-    // Flatten all Q&A into schema format
+    // Flatten Q&A for structured data
     const faqs = faqData?.faqs || [];
 
     const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": faqs.map((faq) => ({
-        "@type": "Question",
-        "name": faq.attributes.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.attributes.answer,
-        }
-      }))
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.attributes.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.attributes.answer,
+        },
+      })),
     };
 
     return (
       <>
-
+        {/* JSON-LD Structured Data for SEO */}
         <Script
           id="faq-schema"
           type="application/ld+json"
@@ -87,20 +84,8 @@ export default async function FaqsPage() {
         <FaqsView faqData={faqData} />
       </>
     );
-
-
-
   } catch (error) {
     console.error('Error fetching faq:', error);
-
-
     return <FaqsView faqData={null} />;
-
-
-
   }
-
-
-
-
 }

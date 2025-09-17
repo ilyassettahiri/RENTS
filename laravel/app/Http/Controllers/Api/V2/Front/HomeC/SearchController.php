@@ -14,6 +14,7 @@ use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
 
+use Illuminate\Support\Facades\Cache;
 
 
 use LaravelJsonApi\Contracts\Store\Store;
@@ -876,10 +877,239 @@ class SearchController extends JsonApiController
         {
 
 
-                $category = str_replace('-for-rent', '', $category);
-                $page = $request->query('page', 1);
 
-                $perPage = 32;
+
+                        $category = str_replace('-for-rent', '', $category);
+                        $page = $request->query('page', 1);
+
+                        $perPage = 32;
+
+
+
+
+                        $cacheKey = "search_category_{$city}_{$category}_page_{$page}";
+
+
+                $responseData = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page) {
+
+
+
+
+
+
+
+                        $query = match($category) {
+                            'billiard' => Billiard::query(),
+                            'boxing' => Boxing::query(),
+                            'diving' => Diving::query(),
+                            'football' => Football::query(),
+                            'golf' => Golf::query(),
+                            'hunting' => Hunting::query(),
+                            'gym' => Musculation::query(),
+                            'surf' => Surf::query(),
+                            'tennis' => Tennis::query(),
+                            'audio' => Audio::query(),
+                            'cameras' => Camera::query(),
+                            'chargers' => Charger::query(),
+                            'drones' => Drone::query(),
+                            'gaming' => Gaming::query(),
+                            'laptops' => Laptop::query(),
+                            'lighting' => Lighting::query(),
+                            'printers' => Printer::query(),
+                            'routers' => Router::query(),
+                            'tablets' => Tablette::query(),
+                            'eclairage' => Eclairage::query(),
+
+                            'tours' => Photographie::query(),
+                            'sound-systems' => Sonorisation::query(),
+                            'tents' => Tente::query(),
+                            'clothes' => Clothes::query(),
+                            'jewelry' => Jewelry::query(),
+                            'apartments' => Apartment::query(),
+                            'offices' => Bureaux::query(),
+                            'shops' => Magasin::query(),
+                            'houses' => Maison::query(),
+                            'riads' => Riad::query(),
+                            'lands' => Terrain::query(),
+                            'villas' => Villa::query(),
+                            'activities' => Activity::query(),
+                            'books' => Livre::query(),
+                            'musical' => Musical::query(),
+                            'furniture' => Furniture::query(),
+                            'home-appliances' => Houseappliance::query(),
+                            'electrical-tools' => Electricaltool::query(),
+                            'ladders' => Ladder::query(),
+                            'mechanical-tools' => Mechanicaltool::query(),
+                            'power-tools' => Powertool::query(),
+                            'pressure-washers' => Pressurewasher::query(),
+
+                            'boats' => Boat::query(),
+                            'trucks' => Camion::query(),
+                            'caravans' => Caravan::query(),
+                            'cars' => Car::query(),
+                            'engins' => Engin::query(),
+                            'motorcycles' => Moto::query(),
+                            'scooters' => Scooter::query(),
+                            'airport-taxis' => Taxiaeroport::query(),
+                            'transportation' => Transportation::query(),
+                            'bicycles' => Velo::query(),
+
+                        };
+
+
+
+
+                        // Apply location search if present
+                        if ($city !== 'morocco') {
+
+                            $query->where('city', 'like', '%' . $city . '%');
+                        }
+
+                        $query->orderBy('created_at', 'desc');
+
+
+                        $listings = $query->paginate($perPage, ['*'], 'page', $page);
+
+
+
+                        $listingsData = $listings->map(function ($listing) use ($category) {
+
+                            $user = User::where('id', $listing->user_id)->first();
+                            $userStore = Onlinestore::where('user_id', $user->id)->first();
+
+
+                            $imageModel = $this->getImageModel($category);
+
+
+                                // Define a mapping between category names and their foreign key column names
+                            $categoryColumnMap = [
+                                'billiard' => 'billiard_id',
+                                'boxing' => 'boxing_id',
+                                'diving' => 'diving_id',
+                                'football' => 'football_id',
+                                'golf' => 'golf_id',
+                                'hunting' => 'hunting_id',
+                                'gym' => 'musculation_id',
+                                'surf' => 'surf_id',
+                                'tennis' => 'tennis_id',
+                                'audio' => 'audio_id',
+                                'cameras' => 'camera_id',
+                                'chargers' => 'charger_id',
+                                'drones' => 'drone_id',
+                                'gaming' => 'gaming_id',
+                                'laptops' => 'laptop_id',
+                                'lighting' => 'lighting_id',
+                                'printers' => 'printer_id',
+                                'routers' => 'router_id',
+                                'tablets' => 'tablette_id',
+                                'eclairage' => 'eclairage_id',
+
+                                'tours' => 'photographie_id',
+                                'sound-systems' => 'sonorisation_id',
+                                'tents' => 'tente_id',
+                                'clothes' => 'clothes_id',
+                                'jewelry' => 'jewelry_id',
+                                'apartments' => 'apartment_id',
+                                'offices' => 'bureaux_id',
+                                'shops' => 'magasin_id',
+                                'houses' => 'maison_id',
+                                'riads' => 'riad_id',
+                                'lands' => 'terrain_id',
+                                'villas' => 'villa_id',
+                                'activities' => 'activity_id',
+                                'books' => 'livre_id',
+                                'musical' => 'musical_id',
+                                'furniture' => 'furniture_id',
+                                'home-appliances' => 'houseappliance_id',
+                                'electrical-tools' => 'electricaltool_id',
+                                'ladders' => 'ladder_id',
+                                'mechanical-tools' => 'mechanicaltool_id',
+                                'power-tools' => 'powertool_id',
+                                'pressure-washers' => 'pressurewasher_id',
+
+                                'boats' => 'boat_id',
+                                'trucks' => 'camion_id',
+                                'caravans' => 'caravan_id',
+                                'cars' => 'car_id',
+                                'engins' => 'engin_id',
+                                'motorcycles' => 'moto_id',
+                                'scooters' => 'scooter_id',
+                                'airport-taxis' => 'taxiaeroport_id',
+                                'transportation' => 'transportation_id',
+                                'bicycles' => 'velo_id',
+                            ];
+
+                            // Use the mapped column name
+                            $categoryIdColumn = $categoryColumnMap[$category] ?? null;
+
+                            $images = $imageModel && $categoryIdColumn ? $imageModel::where($categoryIdColumn, $listing->id)->get()->map(function ($image) {
+                                return [
+
+                                    'picturesmall' => $image->picturesmall,
+                                    'alttext' => $image->alttext,
+                                ];
+                            }) : [];
+
+
+                            $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
+                            $totalReviews = $reviews->count();
+                            $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
+
+
+                            return [
+                                'type' => 'listings',
+                                'id' => $listing->id,
+                                'attributes' => [
+                                    'title' => $listing->title,
+                                    'price' => $listing->price,
+                                    'currency' => $listing->currency,
+                                    'description' => $listing->description,
+
+                                    'per' => $listing->typea,
+                                    'city' => $listing->city,
+                                    'id' => $listing->id,
+
+                                    'phone' => $listing->phone,
+
+                                    'averageRating' => $averageRating, // Include average rating
+
+                                    'category' => $category,
+                                    'url' => $listing->url,
+                                    'created_at' => $listing->created_at,
+                                    'picture' => $listing->picture,
+                                    'images' => $images,
+
+                                    'seller' => [
+                                        'name' => $userStore ? $userStore->name : $user->name,
+                                        'id' => $user->id,
+
+                                        'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
+
+                                        'created_at' => $user->created_at->toIso8601String(),
+
+                                    ],
+
+                                ],
+                            ];
+                        });
+
+                            // Ensure JSON:API compliance
+                            return [
+                                'data' => $listingsData,
+
+
+                                'pagination' => [
+                                    'total' => $listings->total(),
+                                    'perPage' => $listings->perPage(),
+                                    'currentPage' => $listings->currentPage(),
+                                    'lastPage' => $listings->lastPage(),
+                                ],
+
+
+                            ];
+
+
+                });
 
 
                 $authuser = Auth::user();
@@ -954,233 +1184,14 @@ class SearchController extends JsonApiController
                         }
                     }
 
+                    $responseData['favorites'] = $favoriteCategories;
+
                 }
 
 
 
 
 
-
-
-
-
-
-
-
-                $query = match($category) {
-                    'billiard' => Billiard::query(),
-                    'boxing' => Boxing::query(),
-                    'diving' => Diving::query(),
-                    'football' => Football::query(),
-                    'golf' => Golf::query(),
-                    'hunting' => Hunting::query(),
-                    'gym' => Musculation::query(),
-                    'surf' => Surf::query(),
-                    'tennis' => Tennis::query(),
-                    'audio' => Audio::query(),
-                    'cameras' => Camera::query(),
-                    'chargers' => Charger::query(),
-                    'drones' => Drone::query(),
-                    'gaming' => Gaming::query(),
-                    'laptops' => Laptop::query(),
-                    'lighting' => Lighting::query(),
-                    'printers' => Printer::query(),
-                    'routers' => Router::query(),
-                    'tablets' => Tablette::query(),
-                    'eclairage' => Eclairage::query(),
-
-                    'tours' => Photographie::query(),
-                    'sound-systems' => Sonorisation::query(),
-                    'tents' => Tente::query(),
-                    'clothes' => Clothes::query(),
-                    'jewelry' => Jewelry::query(),
-                    'apartments' => Apartment::query(),
-                    'offices' => Bureaux::query(),
-                    'shops' => Magasin::query(),
-                    'houses' => Maison::query(),
-                    'riads' => Riad::query(),
-                    'lands' => Terrain::query(),
-                    'villas' => Villa::query(),
-                    'activities' => Activity::query(),
-                    'books' => Livre::query(),
-                    'musical' => Musical::query(),
-                    'furniture' => Furniture::query(),
-                    'home-appliances' => Houseappliance::query(),
-                    'electrical-tools' => Electricaltool::query(),
-                    'ladders' => Ladder::query(),
-                    'mechanical-tools' => Mechanicaltool::query(),
-                    'power-tools' => Powertool::query(),
-                    'pressure-washers' => Pressurewasher::query(),
-
-                    'boats' => Boat::query(),
-                    'trucks' => Camion::query(),
-                    'caravans' => Caravan::query(),
-                    'cars' => Car::query(),
-                    'engins' => Engin::query(),
-                    'motorcycles' => Moto::query(),
-                    'scooters' => Scooter::query(),
-                    'airport-taxis' => Taxiaeroport::query(),
-                    'transportation' => Transportation::query(),
-                    'bicycles' => Velo::query(),
-
-                };
-
-
-
-
-                // Apply location search if present
-                if ($city !== 'morocco') {
-
-                    $query->where('city', 'like', '%' . $city . '%');
-                }
-
-                $query->orderBy('created_at', 'desc');
-
-
-                $listings = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-
-                $listingsData = $listings->map(function ($listing) use ($category) {
-
-                    $user = User::where('id', $listing->user_id)->first();
-                    $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                    $imageModel = $this->getImageModel($category);
-
-
-                        // Define a mapping between category names and their foreign key column names
-                    $categoryColumnMap = [
-                        'billiard' => 'billiard_id',
-                        'boxing' => 'boxing_id',
-                        'diving' => 'diving_id',
-                        'football' => 'football_id',
-                        'golf' => 'golf_id',
-                        'hunting' => 'hunting_id',
-                        'gym' => 'musculation_id',
-                        'surf' => 'surf_id',
-                        'tennis' => 'tennis_id',
-                        'audio' => 'audio_id',
-                        'cameras' => 'camera_id',
-                        'chargers' => 'charger_id',
-                        'drones' => 'drone_id',
-                        'gaming' => 'gaming_id',
-                        'laptops' => 'laptop_id',
-                        'lighting' => 'lighting_id',
-                        'printers' => 'printer_id',
-                        'routers' => 'router_id',
-                        'tablets' => 'tablette_id',
-                        'eclairage' => 'eclairage_id',
-
-                        'tours' => 'photographie_id',
-                        'sound-systems' => 'sonorisation_id',
-                        'tents' => 'tente_id',
-                        'clothes' => 'clothes_id',
-                        'jewelry' => 'jewelry_id',
-                        'apartments' => 'apartment_id',
-                        'offices' => 'bureaux_id',
-                        'shops' => 'magasin_id',
-                        'houses' => 'maison_id',
-                        'riads' => 'riad_id',
-                        'lands' => 'terrain_id',
-                        'villas' => 'villa_id',
-                        'activities' => 'activity_id',
-                        'books' => 'livre_id',
-                        'musical' => 'musical_id',
-                        'furniture' => 'furniture_id',
-                        'home-appliances' => 'houseappliance_id',
-                        'electrical-tools' => 'electricaltool_id',
-                        'ladders' => 'ladder_id',
-                        'mechanical-tools' => 'mechanicaltool_id',
-                        'power-tools' => 'powertool_id',
-                        'pressure-washers' => 'pressurewasher_id',
-
-                        'boats' => 'boat_id',
-                        'trucks' => 'camion_id',
-                        'caravans' => 'caravan_id',
-                        'cars' => 'car_id',
-                        'engins' => 'engin_id',
-                        'motorcycles' => 'moto_id',
-                        'scooters' => 'scooter_id',
-                        'airport-taxis' => 'taxiaeroport_id',
-                        'transportation' => 'transportation_id',
-                        'bicycles' => 'velo_id',
-                    ];
-
-                    // Use the mapped column name
-                    $categoryIdColumn = $categoryColumnMap[$category] ?? null;
-
-                    $images = $imageModel && $categoryIdColumn ? $imageModel::where($categoryIdColumn, $listing->id)->get()->map(function ($image) {
-                        return [
-
-                            'picturesmall' => $image->picturesmall,
-                            'alttext' => $image->alttext,
-                        ];
-                    }) : [];
-
-
-                    $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                    $totalReviews = $reviews->count();
-                    $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                    return [
-                        'type' => 'listings',
-                        'id' => $listing->id,
-                        'attributes' => [
-                            'title' => $listing->title,
-                            'price' => $listing->price,
-                            'currency' => $listing->currency,
-                            'description' => $listing->description,
-
-                            'per' => $listing->typea,
-                            'city' => $listing->city,
-                            'id' => $listing->id,
-
-                            'phone' => $listing->phone,
-
-                            'averageRating' => $averageRating, // Include average rating
-
-                            'category' => $category,
-                            'url' => $listing->url,
-                            'created_at' => $listing->created_at,
-                            'picture' => $listing->picture,
-                            'images' => $images,
-
-                            'seller' => [
-                                'name' => $userStore ? $userStore->name : $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-                        ],
-                    ];
-                });
-
-                    // Ensure JSON:API compliance
-                    $responseData = [
-                        'data' => $listingsData,
-
-
-                        'pagination' => [
-                            'total' => $listings->total(),
-                            'perPage' => $listings->perPage(),
-                            'currentPage' => $listings->currentPage(),
-                            'lastPage' => $listings->lastPage(),
-                        ],
-
-
-                    ];
-
-                    // Conditionally add 'favorites' key if user is authenticated
-                    if (isset($favoriteCategories)) {
-                        $responseData['favorites'] = $favoriteCategories;
-                    }
 
                     return response()->json($responseData);
 
