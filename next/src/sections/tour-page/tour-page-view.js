@@ -4,7 +4,7 @@ import { useState, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
-
+import dynamic from 'next/dynamic';
 
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
@@ -30,7 +30,7 @@ import ServicesList from 'src/sections/components/services/list/services-list';
 
 const Review = dynamic(() => import('src/sections/review/review'), {
   ssr: false, // avoid blocking SSR
-  loading: () => <div style={{ height: 200 }}></div>,
+  loading: () => <div style={{ height: 200 }}/>
 });
 
 const visuallyHidden = {

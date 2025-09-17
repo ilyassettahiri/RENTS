@@ -37,7 +37,7 @@ const Map = dynamic(() => import('src/components/map'), {
 
 const Review = dynamic(() => import('src/sections/review/review'), {
   ssr: false, // avoid blocking SSR
-  loading: () => <div style={{ height: 200 }}></div>,
+  loading: () => <div style={{ height: 200 }}/>
 });
 // ----------------------------------------------------------------------
 
