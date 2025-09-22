@@ -16,6 +16,7 @@ export const metadata = {
   description: 'استأجر بسهولة من السوق الرائد للإيجارات في المغرب مع خيارات واسعة تشمل السيارات، الدراجات، العقارات والمعدات. احصل على خدمات موثوقة وبشروط مرنة في المدن الكبرى.',
   keywords: 'الإيجارات في المغرب, إيجار السيارات, إيجار العقارات, إيجار الدراجات',
 
+
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
@@ -182,15 +183,6 @@ export default function RootLayout({ children }) {
         `}
       </Script>
 
-
-
-          <Script
-            id="adsense-script"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9668916780037634"
-          />
 
 
 

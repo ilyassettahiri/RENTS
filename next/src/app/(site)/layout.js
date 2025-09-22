@@ -17,6 +17,10 @@ export const metadata = {
 
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
 
+  other: {
+    'google-adsense-account': 'ca-pub-9668916780037634',
+  },
+
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
@@ -150,14 +154,6 @@ export default function RootLayout({ children }) {
 
 
 
-
-          <Script
-            id="adsense-script"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9668916780037634"
-          />
 
 
 

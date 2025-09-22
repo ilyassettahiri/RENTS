@@ -15,6 +15,7 @@ export const metadata = {
   description: 'Le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
   keywords: 'Locations au Maroc, Location de voitures, Location de motos, Location de propriétés, Casablanca, Marrakech',
 
+
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
@@ -183,14 +184,6 @@ export default function RootLayout({ children }) {
         `}
       </Script>
 
-
-          <Script
-            id="adsense-script"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9668916780037634"
-          />
 
 
 
