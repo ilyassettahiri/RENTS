@@ -414,23 +414,6 @@ export default function HomeView({ homeData }) {
               <ListingList tours={velos} favorites={favorites} loading={false} onFavoriteToggle={handleFavoriteToggle} />
 
 
-              {/* <Stack sx={{ my: 8 }} >
-                <ListingsCarousel tours={apartments} title={t('New Motorcycles Listings')} />
-
-              </Stack>
-
-              <Stack sx={{ my: 8 }} >
-                <ListingsCarousel tours={billiards} title={t('newCarsListings')} />
-
-              </Stack>
-
-
-              <Stack sx={{ my: 8 }} >
-              <ListingsCarousel tours={activities} title={t('New Villa Listings')} />
-
-              </Stack>
-              */}
-
 
 
 

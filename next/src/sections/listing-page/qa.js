@@ -45,38 +45,6 @@ export default function Qa({ qas }) {
 
 
 
-      {/* Policies Section */}
-      {policies.length > 0 && (
-        <Stack spacing={3}>
-          <Typography variant="h4">Policies</Typography>
-
-          <Stack spacing={1}>
-            {policies.map((policy, index) => (
-              <Stack key={index} direction="row" alignItems="center">
-                <Box
-                  sx={{
-                    mr: 1.5,
-                    width: 20,
-                    height: 20,
-                    display: 'flex',
-                    borderRadius: '50%',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    bgcolor: (theme) => alpha(theme?.palette?.primary?.main, 0.08),
-                  }}
-                >
-                  <Iconify
-                    icon="carbon:checkmark"
-                    sx={{ width: 16, height: 16, color: 'primary.main' }}
-                  />
-                </Box>
-                <Typography variant="body2">{policy}</Typography>
-              </Stack>
-            ))}
-          </Stack>
-        </Stack>
-      )}
-
 
       {policies.length > 0 && (
 
@@ -123,6 +91,40 @@ export default function Qa({ qas }) {
             ))}
           </Stack>
       )}
+
+      {/* Policies Section */}
+      {policies.length > 0 && (
+        <Stack spacing={3}>
+          <Typography variant="h4">Policies</Typography>
+
+          <Stack spacing={1}>
+            {policies.map((policy, index) => (
+              <Stack key={index} direction="row" alignItems="center">
+                <Box
+                  sx={{
+                    mr: 1.5,
+                    width: 20,
+                    height: 20,
+                    display: 'flex',
+                    borderRadius: '50%',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    bgcolor: (theme) => alpha(theme?.palette?.primary?.main, 0.08),
+                  }}
+                >
+                  <Iconify
+                    icon="carbon:checkmark"
+                    sx={{ width: 16, height: 16, color: 'primary.main' }}
+                  />
+                </Box>
+                <Typography variant="body2">{policy}</Typography>
+              </Stack>
+            ))}
+          </Stack>
+        </Stack>
+      )}
+
+
 
     </Stack>
   );
