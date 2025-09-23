@@ -55,7 +55,7 @@ async function getListingData(url) {
 
 
 export async function generateMetadata({ params }) {
-  const { city, type } = params;
+  const { city, type, url } = params;
   const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
@@ -136,7 +136,7 @@ export default async function JobPage({ params }) {
 
 
 
- const jobData = await getListingData(category, url);
+ const jobData = await getListingData(url);
 
   if (!jobData || !jobData.data) {
     notFound();
