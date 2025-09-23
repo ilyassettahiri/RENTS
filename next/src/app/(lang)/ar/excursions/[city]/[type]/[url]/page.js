@@ -80,30 +80,60 @@ const getCityLabel = (city) => {
 };
 
 
+
+
+async function getListingData(url) {
+
+   const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/excusions/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
 
   const cityLabel = getCityLabel(city);
 
+  const listingData = await getListingData(url);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-  const listingEndpoint = `${API_URL}/excursions/${params.url}`;
 
   let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `Hire ${type} in ${cityLabel} - Trusted Services on Rents.ma`; // Default title
   let listingDescription = `Discover all the details about ${type} services in ${cityLabel}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
 
-  try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
-    const listingData = response.data;
+
+
 
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
@@ -112,9 +142,7 @@ export async function generateMetadata({ params }) {
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
 
   return {
@@ -160,27 +188,18 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ExcursionPage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/excursions/${params.url}`;
+
   const { city, type, url } = params;
-  const authToken = cookies().get('authToken')?.value;
+
   const cityLabel = getCityLabel(city);
 
-  try {
-    // Fetch service data server-side
-    const response = await axios.get(serviceEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
 
-    const serviceData = response.data;
+  const serviceData = await getListingData(url);
 
-    if (!serviceData) {
-      notFound();
-    }
+   if (!serviceData || !serviceData.data) {
+     notFound();
+   }
+
 
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `هل تبحث عن أفضل خدمات ${type} في ${cityLabel}؟
@@ -306,12 +325,7 @@ export default async function ExcursionPage({ params }) {
       </MainLayout>
     );
 
-  } catch (error) {
-    console.error('Error fetching service data:', error);
 
-    // Pass null to ServicePageView in case of an error
-    return <ExcursionPageView params={params} serviceData={null} />;
-  }
 }
 
 ExcursionPage.propTypes = {

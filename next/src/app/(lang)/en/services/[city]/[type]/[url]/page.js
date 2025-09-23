@@ -18,31 +18,62 @@ function stripHtmlTags(html) {
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
 }
 
+
+
+async function getListingData(url) {
+
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+  const listingEndpoint = `${API_URL}/services/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
+
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
   const displayCity = city === 'morocco' ? 'morocco' : city;
 
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-  const listingEndpoint = `${API_URL}/services/${params.url}`;
 
   let listingPicture = '/android-chrome-512x512.png'; // Default image
 
   let listingTitle = `Hire ${type} in ${displayCity} - Trusted Services on Rents.ma`; // Default title
   let listingDescription = `Discover all the details about ${type} services in ${displayCity}. Connect with trusted providers on Rents.ma for reliable and professional services.`;
 
+  const listingData = await getListingData(url);
 
-  try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
-    const listingData = response.data;
 
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
@@ -51,9 +82,7 @@ export async function generateMetadata({ params }) {
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
 
 
@@ -106,10 +135,7 @@ export async function generateMetadata({ params }) {
 
 
 export default async function ServicePage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/services/${params.url}`;
 
-  const authToken = cookies().get('authToken')?.value;
 
   const enhancedParams = {
     ...params,
@@ -119,20 +145,9 @@ export default async function ServicePage({ params }) {
   const { city, type, url, category } = enhancedParams;
   const displayCity = city === 'morocco' ? 'morocco' : city;
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(serviceEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
+   const serviceData = await getListingData(url);
 
-    const serviceData = response.data;
-
-
-    if (!serviceData) {
+    if (!serviceData || !serviceData.data) {
       notFound();
     }
 
@@ -258,12 +273,7 @@ export default async function ServicePage({ params }) {
     );
 
 
-  } catch (error) {
-    console.error('Error fetching service data:', error);
 
-
-    return <ServicePageView params={enhancedParams} serviceData={null} />;
-  }
 }
 
 ServicePage.propTypes = {

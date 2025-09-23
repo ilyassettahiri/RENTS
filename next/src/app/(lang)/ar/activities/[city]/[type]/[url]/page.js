@@ -80,29 +80,59 @@ const getCityLabel = (city) => {
 };
 
 
+async function getListingData(url) {
+
+   const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/activities/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
 
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
 
   const cityLabel = getCityLabel(city);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingData = await getListingData(url);
 
-  const listingEndpoint = `${API_URL}/activities/${params.url}`;
 
   let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `أفضل الأنشطة ${type} في ${cityLabel} - اكتشف الفعاليات المميزة على Rents.ma`;
   let listingDescription = `استكشف أفضل الأنشطة ${type} في ${cityLabel}. احجز فعاليات واستمتع بتجربة ترفيهية فريدة مع خدمة احترافية عبر Rents.ma.`;
 
-  try {
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
-    const listingData = response.data;
+
+
 
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
@@ -110,9 +140,7 @@ export async function generateMetadata({ params }) {
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
   return {
     title: `${listingTitle}`,
@@ -151,27 +179,20 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ActivitiePage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/activities/${params.url}`;
+
   const { city, type, url } = params;
-  const authToken = cookies().get('authToken')?.value;
+
   const cityLabel = getCityLabel(city);
 
-  try {
-    const response = await axios.get(serviceEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
-
-    const serviceData = response.data;
 
 
-    if (!serviceData) {
+   const serviceData = await getListingData(url);
+
+    if (!serviceData || !serviceData.data) {
       notFound();
     }
+
+
 
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `اكتشف الأنشطة ${type} في ${cityLabel} عبر Rents.ma. استمتع بتجربة ترفيهية فريدة مع فعاليات مميزة وخدمة احترافية.`;
@@ -291,11 +312,7 @@ export default async function ActivitiePage({ params }) {
         <ActivitiePageView params={params} serviceData={serviceData}  />
       </MainLayout>
     );
-  } catch (error) {
-    console.error('Error fetching service data:', error);
 
-    return <ActivitiePageView params={params} serviceData={null} />;
-  }
 }
 
 ActivitiePage.propTypes = {

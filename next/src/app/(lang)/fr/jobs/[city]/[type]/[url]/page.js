@@ -16,28 +16,60 @@ function stripHtmlTags(html) {
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
 }
 
+
+
+async function getListingData(url) {
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/jobs/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
 export async function generateMetadata({ params }) {
   const { city, type } = params;
 
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/jobs/${params.url}`;
+    const listingData = await getListingData(url);
+
 
   let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`; // Default title
   let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
 
-  try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
-    const listingData = response.data;
+
+
 
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
@@ -46,9 +78,7 @@ export async function generateMetadata({ params }) {
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
 
   return {
@@ -99,30 +129,19 @@ export async function generateMetadata({ params }) {
 
 
 export default async function JobPage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const jobEndpoint = `${API_URL}/jobs/${params.url}`;
+
   const { city, type, url } = params;
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
-  const authToken = cookies().get('authToken')?.value;
 
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(jobEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
+  const jobData = await getListingData(category, url);
 
-    const jobData = response.data;
-
-
-    if (!jobData) {
+    if (!jobData || !jobData.data) {
       notFound();
     }
+
+
 
     const attributes = jobData?.data?.attributes || {};
     const listingTitle = attributes.title;
@@ -254,12 +273,7 @@ export default async function JobPage({ params }) {
 
 
 
-  } catch (error) {
-    console.error('Error fetching job data:', error);
 
-    // Pass null to JobPageView in case of an error
-    return <JobPageView params={params} jobData={null} />;
-  }
 }
 
 JobPage.propTypes = {

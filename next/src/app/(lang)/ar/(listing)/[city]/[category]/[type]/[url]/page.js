@@ -147,6 +147,46 @@ const getCityLabel = (city) => {
   return cityObj ? cityObj.label : city;
 };
 
+
+/**
+ * Fetches listing data from the API.
+ * Next.js automatically deduplicates identical fetch requests.
+ */
+async function getListingData(category, url) {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
 
@@ -154,24 +194,16 @@ export async function generateMetadata({ params }) {
 
   const cityLabel = getCityLabel(city);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/listings/${category}/${url}`;
+  const listingData = await getListingData(category, url);
+
+
   let listingPicture = '/android-chrome-512x512.png'; // Default image
   let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
   let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
 
-  try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
 
 
-    const listingData = response.data;
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
@@ -179,9 +211,7 @@ export async function generateMetadata({ params }) {
 
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
 
 
@@ -229,31 +259,22 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/listings/${params.category}/${params.url}`;
+
   const { city, category, type, url } = params;
+
+   // This second call hits the Next.js cache, NO new network request is made.
+    const listingData = await getListingData(category, url);
+
+    if (!listingData || !listingData.data) {
+      notFound();
+    }
+
   const cityLabel = getCityLabel(city);
 
   const authToken = cookies().get('authToken')?.value;
   const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
 
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
-
-    const listingData = response.data;
-
-
-    if (!listingData) {
-      notFound();
-    }
 
     const attributes = listingData?.data?.attributes || {};
 
@@ -465,11 +486,7 @@ export default async function ListingPage({ params }) {
       </MainLayout>
     );
 
-  } catch (error) {
-    console.error('Error fetching Listing data:', error);
 
-    return <ListingView params={params} listingData={null} />;
-  }
 }
 
 ListingPage.propTypes = {

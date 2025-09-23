@@ -16,35 +16,67 @@ function stripHtmlTags(html) {
   return html.replace(/<[^>]*>?/gm, '');
 }
 
+
+
+
+async function getListingData(url) {
+
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/tours/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/tours/${params.url}`;
+
 
   let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `Meilleurs Tours ${type} à ${displayCity} - Expérience de Voyage Exceptionnelle sur Rents.ma`;
   let listingDescription = `Découvrez les meilleurs tours ${type} à ${displayCity}. Connectez-vous avec des circuits de confiance sur Rents.ma pour une expérience de voyage inoubliable.`;
 
-  try {
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
+   const listingData = await getListingData(url);
 
-    const listingData = response.data;
+
+
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription);
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
   return {
     title: `${listingTitle}`,
@@ -83,32 +115,21 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function TourPage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/tours/${params.url}`;
+
   const { city, type, url } = params;
-  const authToken = cookies().get('authToken')?.value;
+
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
 
-  try {
-    const response = await axios.get(serviceEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
 
-    const serviceData = response.data;
-
-
-    if (!serviceData) {
-      notFound();
-    }
 
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Découvrez les meilleurs tours ${type} à ${displayCity} sur Rents.ma. Profitez d'une expérience de voyage exceptionnelle avec des circuits de confiance.`;
 
+  const serviceData = await getListingData(url);
 
+   if (!serviceData || !serviceData.data) {
+     notFound();
+   }
 
 
     const breadcrumbSchema = {
@@ -220,11 +241,7 @@ export default async function TourPage({ params }) {
         <TourPageView params={params} serviceData={serviceData} />
       </MainLayout>
     );
-  } catch (error) {
-    console.error('Error fetching service data:', error);
 
-    return <TourPageView params={params} serviceData={null} />;
-  }
 }
 
 TourPage.propTypes = {

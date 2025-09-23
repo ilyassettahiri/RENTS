@@ -16,35 +16,66 @@ function stripHtmlTags(html) {
   return html.replace(/<[^>]*>?/gm, '');
 }
 
+
+
+async function getListingData(url) {
+
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/tours/${url}`;
+
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
+      headers,
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
+    });
+
+    if (!res.ok) {
+      // Returning null will trigger notFound() in the calling functions
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch listing data:', error);
+    return null;
+  }
+}
+
+
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
   const displayCity = city === 'morocco' ? 'morocco' : city;
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/tours/${params.url}`;
+  const listingData = await getListingData(url);
+
 
   let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `Best ${type} Tour in ${displayCity} - Top Travel Experiences on Rents.ma`;
   let listingDescription = `Explore the finest ${type} tour in ${displayCity}. Discover top-rated travel experiences and book your next journey with trusted listings on Rents.ma.`;
 
-  try {
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-    });
 
-    const listingData = response.data;
+
+
     listingTitle = listingData?.data?.attributes?.title || listingTitle;
     const rawDescription = listingData?.data?.attributes?.description || '';
     const plainDescription = stripHtmlTags(rawDescription);
     listingDescription = plainDescription.substring(0, 140).trim() || listingDescription;
 
     listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+
 
   return {
     title: listingTitle,
@@ -83,10 +114,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function TourPage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const serviceEndpoint = `${API_URL}/tours/${params.url}`;
 
-  const authToken = cookies().get('authToken')?.value;
+
+
 
   const enhancedParams = {
     ...params,
@@ -96,21 +126,12 @@ export default async function TourPage({ params }) {
   const { city, type, url, category } = enhancedParams;
   const displayCity = city === 'morocco' ? 'morocco' : city;
 
-  try {
-    const response = await axios.get(serviceEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
+  const serviceData = await getListingData(url);
 
-    const serviceData = response.data;
+   if (!serviceData || !serviceData.data) {
+     notFound();
+   }
 
-
-    if (!serviceData) {
-      notFound();
-    }
 
     const listingTitle = serviceData?.data?.attributes?.title;
     const seoDescription = `Looking for the best ${type} tour in ${displayCity}? Discover top-rated travel experiences on Rents.ma and book your next journey with trusted listings.`;
@@ -226,11 +247,7 @@ export default async function TourPage({ params }) {
         <TourPageView params={enhancedParams} serviceData={serviceData}  />
       </MainLayout>
     );
-  } catch (error) {
-    console.error('Error fetching service data:', error);
 
-    return <TourPageView params={enhancedParams} serviceData={null} />;
-  }
 }
 
 TourPage.propTypes = {
