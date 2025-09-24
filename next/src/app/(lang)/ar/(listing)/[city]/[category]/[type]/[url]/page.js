@@ -198,8 +198,7 @@ export default async function ListingPage({ params }) {
   const productSchema = {
     '@context': 'https://schema.org', '@type': 'Product', name: listingTitle, image: `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`, description: stripHtmlTags(description), sku: listingData.data.id, brand: { '@type': 'Brand', name: 'RENTS.ma' },
     offers: {
-      '@type': 'Offer', url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`, priceCurrency: 'MAD', price: price, priceValidUntil: priceValidUntil, availability: 'http://schema.org/InStock',
-      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', url: 'https://rents.ma/privacy-policy' },
+      '@type': 'Offer', url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`, priceCurrency: 'MAD', price, priceValidUntil, availability: 'http://schema.org/InStock',      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', url: 'https://rents.ma/privacy-policy' },
       shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressLocality: attributes.city || '', addressCountry: attributes.country || '', postalCode: attributes.zip || '' } },
     },
     aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '1778' }, review: reviewObjects,

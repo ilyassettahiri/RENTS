@@ -19,9 +19,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
 
-import ListingSummary from 'src/sections/listing-page/listing-summary';
 
-import Qa from 'src/sections/listing-page/qa';
 
 
 
@@ -35,6 +33,17 @@ import ListingImage from './listing-image';
 
 
 import ListingForm from './listing-form';
+
+
+const ListingSummary = dynamic(() => import('src/sections/listing-page/listing-summary'), {
+  ssr: false,
+  loading: () => <div style={{ height: 250 }} />, // Or a custom skeleton loader
+});
+
+const Qa = dynamic(() => import('src/sections/listing-page/qa'), {
+  ssr: false,
+  loading: () => <div style={{ height: 200 }} />,
+});
 
 const ListingsCarousel = dynamic(() => import('src/sections/home/listings-carousel'), {
   ssr: false,

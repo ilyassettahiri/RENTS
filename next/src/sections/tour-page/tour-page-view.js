@@ -14,9 +14,7 @@ import Typography from '@mui/material/Typography';
 
 import ListingImage from 'src/sections/listing-page/listing-image';
 
-import ListingSummary from 'src/sections/listing-page/listing-summary';
 
-import Qa from 'src/sections/listing-page/qa';
 
 import Itenirary from 'src/sections/listing-page/itenirary';
 
@@ -27,6 +25,18 @@ import ListingHeader from 'src/sections/listing-page/listing-header';
 
 import Map from 'src/components/map';
 import ServicesList from 'src/sections/components/services/list/services-list';
+
+
+const ListingSummary = dynamic(() => import('src/sections/listing-page/listing-summary'), {
+  ssr: false,
+  loading: () => <div style={{ height: 250 }} />, // Or a custom skeleton loader
+});
+
+const Qa = dynamic(() => import('src/sections/listing-page/qa'), {
+  ssr: false,
+  loading: () => <div style={{ height: 200 }} />,
+});
+
 
 const Review = dynamic(() => import('src/sections/review/review'), {
   ssr: false, // avoid blocking SSR

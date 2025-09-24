@@ -6,6 +6,7 @@ import { useState, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 
+import dynamic from 'next/dynamic';
 
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
@@ -13,9 +14,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 
-import ListingSummary from 'src/sections/listing-page/listing-summary';
-
-import Qa from 'src/sections/listing-page/qa';
 
 
 import JobForm from 'src/sections/job-page/job-form';
@@ -25,6 +23,18 @@ import Map from 'src/components/map';
 import JobList from 'src/sections/components/services/list/job-list';
 
 import ServicesDetailsHero from '../components/services/details/jobs-details-hero';
+
+
+const ListingSummary = dynamic(() => import('src/sections/listing-page/listing-summary'), {
+  ssr: false,
+  loading: () => <div style={{ height: 250 }} />, // Or a custom skeleton loader
+});
+
+const Qa = dynamic(() => import('src/sections/listing-page/qa'), {
+  ssr: false,
+  loading: () => <div style={{ height: 200 }} />,
+});
+
 
 // ----------------------------------------------------------------------
 const visuallyHidden = {
