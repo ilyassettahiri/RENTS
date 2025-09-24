@@ -54,17 +54,14 @@ import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
-import { useCarousel } from 'src/components/carousell'; // ✅ hook stays normal
 
-const Carousel = dynamic(() =>
-  import('src/components/carousell').then(mod => mod.Carousel),
-  { ssr: false, loading: () => <div style={{ height: 250 }}/> }
-);
 
-const CarouselArrowNumberButtons = dynamic(() =>
-  import('src/components/carousell').then(mod => mod.CarouselArrowNumberButtons),
-  { ssr: false }
-);
+import {
+  Carousel,
+  useCarousel,
+
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
 
 
 // ----------------------------------------------------------------------

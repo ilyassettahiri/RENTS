@@ -5,15 +5,42 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import dynamic from 'next/dynamic';
 
 import CrudService from "src/services/cruds-service";
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import ListingList from 'src/sections/components/listings/list/listings-list';
-import ServiceList from 'src/sections/components/services/list/services-list';
+
 import BusinessList from 'src/sections/components/business/list/business-list';
 
+
+
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
+
+
+const ServiceList = dynamic(() => import('src/sections/components/services/list/services-list'), {
+  ssr: false,
+  loading: () => (
+    <Box
+      sx={{
+        columnGap: { xs: 3, md: 3 },
+        display: 'grid',
+        rowGap: { xs: 8, md: 8 },
+        gridTemplateColumns: {
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(4, 1fr)',
+        },
+      }}
+    >
+      {[...Array(8)].map((_, index) => (
+        <ListingsItemSkeleton key={index} />
+      ))}
+    </Box>
+  ),
+});
 // ----------------------------------------------------------------------
 const categories = [
   'Allcategories',

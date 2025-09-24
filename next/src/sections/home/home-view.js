@@ -4,6 +4,7 @@ import { useState, useCallback, useContext, useMemo } from "react";
 import PropTypes from 'prop-types';
 
 import { useTranslate } from 'src/locales/use-locales';
+import dynamic from 'next/dynamic';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import Typography from '@mui/material/Typography';
@@ -21,12 +22,34 @@ import Stack from '@mui/material/Stack';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
 
-import ListingList from 'src/sections/components/listings/list/listings-list';
-
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 
 import HomeHero from './home-hero';
 
+
+// UPDATE THIS DYNAMIC IMPORT
+const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
+  ssr: false,
+  loading: () => (
+    <Box
+      sx={{
+        columnGap: { xs: 3, md: 3 },
+        display: 'grid',
+        rowGap: { xs: 8, md: 8 },
+        gridTemplateColumns: {
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(4, 1fr)',
+        },
+      }}
+    >
+      {[...Array(8)].map((_, index) => (
+        <ListingsItemSkeleton key={index} />
+      ))}
+    </Box>
+  ),
+});
 
 
 

@@ -25,7 +25,29 @@ import ListingForm from 'src/sections/listing-page/listing-form';
 import ListingHeader from 'src/sections/listing-page/listing-header';
 
 
-import ServicesList from 'src/sections/components/services/list/services-list';
+import ServicesItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton'; // Assuming you have a skeleton for service items
+
+const ServicesList = dynamic(() => import('src/sections/components/services/list/services-list'), {
+  ssr: false,
+  loading: () => (
+    <Box
+      sx={{
+        columnGap: { xs: 3, md: 3 },
+        display: 'grid',
+        rowGap: { xs: 8, md: 8 },
+        gridTemplateColumns: {
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(4, 1fr)',
+        },
+      }}
+    >
+      {[...Array(8)].map((_, index) => (
+        <ServicesItemSkeleton key={index} />
+      ))}
+    </Box>
+  ),
+});
 
 
 const ListingSummary = dynamic(() => import('src/sections/listing-page/listing-summary'), {

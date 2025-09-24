@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
+import dynamic from 'next/dynamic';
 
 import { useTranslate } from 'src/locales/use-locales';
 import Box from '@mui/material/Box';
@@ -23,8 +24,31 @@ import Stack from '@mui/material/Stack';
 import ServicesHero from 'src/sections/services-list/services-hero';
 
 
-import ServiceList from '../components/services/list/services-list';
 
+import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
+
+
+const ServiceList = dynamic(() => import('src/sections/components/services/list/services-list'), {
+  ssr: false,
+  loading: () => (
+    <Box
+      sx={{
+        columnGap: { xs: 3, md: 3 },
+        display: 'grid',
+        rowGap: { xs: 8, md: 8 },
+        gridTemplateColumns: {
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(4, 1fr)',
+        },
+      }}
+    >
+      {[...Array(8)].map((_, index) => (
+        <ListingsItemSkeleton key={index} />
+      ))}
+    </Box>
+  ),
+});
 
 
 
