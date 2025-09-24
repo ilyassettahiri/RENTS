@@ -1,24 +1,31 @@
 import MainLayout from 'src/layouts/main';
-
-
 import { notFound } from 'next/navigation';
-
-
-import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
 
 import JobPageView from 'src/sections/job-page/job-page-view';
 import PropTypes from 'prop-types';
 
+// --- Helper Functions and Constants ---
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+  return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-
-async function getListingData(url) {
-
+// --- Deduplicated Data Fetching Function ---
+async function getJobData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/jobs/${url}`;
 
@@ -42,242 +49,151 @@ async function getListingData(url) {
     });
 
     if (!res.ok) {
-      // Returning null will trigger notFound() in the calling functions
       return null;
     }
 
     return res.json();
   } catch (error) {
-    console.error('Failed to fetch listing data:', error);
+    console.error('Failed to fetch job data:', error);
     return null;
   }
 }
 
-
+// --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
+  const jobData = await getJobData(url);
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
 
+  let listingPicture = '/android-chrome-512x512.png';
+  let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`;
+  let listingDescription = `Find your next ${type} career opportunity in ${displayCity}. View job details, requirements, and apply directly on Rents.ma.`;
 
-  const listingData = await getListingData(url);
-
-
-  let listingPicture = '/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${type} Job in ${displayCity} - Apply on Rents.ma`; // Default title
-  let listingDescription = `Discover this ${type} job opportunity in ${displayCity} on Rents.ma. View all job details, requirements, and connect with the hiring company to take the next step in your career.`;
-
-
-
-
-
-
-    listingTitle = listingData?.data?.attributes?.title || listingTitle;
-    const rawDescription = listingData?.data?.attributes?.description || '';
-    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
-
-
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-
+  if (jobData?.data?.attributes) {
+    const attributes = jobData.data.attributes;
+    listingTitle = attributes.title || listingTitle;
+    const plainDescription = stripHtmlTags(attributes.description || '');
+    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    if (attributes.picture) {
+      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
+    }
+  }
 
   return {
-
     title: `${listingTitle}`,
-    description: `${type} Job in ${displayCity}, ${listingDescription}`,
-
-
-    keywords: `${type} job in ${displayCity}, ${displayCity} ${type} job opportunity, ${type} careers in ${displayCity}, ${type} job details ${displayCity}`,
+    description: listingDescription,
+    keywords: `${type} job in ${displayCity}, ${displayCity} ${type} jobs, careers in ${displayCity}, apply for ${type} job`,
     openGraph: {
       type: 'article',
       locale: 'en_US',
-      url: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
-
-      title: `${listingTitle} | ${type} Job in ${displayCity}`,
-      description: `${type} Job in ${displayCity}, ${listingDescription}`,
-
-      images: [
-        {
-          url: listingPicture, // Replace with a job-specific or generic image
-          width: 1200,
-          height: 630,
-          alt: `${type} Job in ${displayCity} - Apply on Rents.ma`,
-        },
-      ],
+      url: `https://rents.ma/en/jobs/${city}/${type}/${url}`,
+      title: `${listingTitle}`,
+      description: listingDescription,
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
     },
     twitter: {
       card: 'summary_large_image',
-
-      title: `${listingTitle} | ${type} Job in ${displayCity}`,
-      description: `${type} Job in ${displayCity}, ${listingDescription}`,
-
-      image: listingPicture, // Replace with a job-specific or generic image
+      title: `${listingTitle}`,
+      description: listingDescription,
+      image: listingPicture,
     },
     alternates: {
-      canonical: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
+      canonical: `https://rents.ma/en/jobs/${city}/${type}/${url}`,
       languages: {
-        en: `https://rents.ma/en/jobs/${city}/${type}/${params.url}`,
-        ar: `https://rents.ma/ar/jobs/${city}/${type}/${params.url}`,
-        fr: `https://rents.ma/fr/jobs/${city}/${type}/${params.url}`,
+        en: `https://rents.ma/en/jobs/${city}/${type}/${url}`,
+        ar: `https://rents.ma/ar/jobs/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/jobs/${city}/${type}/${url}`,
       },
     },
   };
 }
 
-
-
-
-
-
-
+// --- Page Component ---
 export default async function JobPage({ params }) {
-
   const { city, type, url } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
-
-
-
- const jobData = await getListingData(url);
+  const jobData = await getJobData(url);
 
   if (!jobData || !jobData.data) {
     notFound();
   }
 
+  const attributes = jobData.data.attributes;
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
 
+  // --- Start of SEO & Schema Variable Generation ---
+  const listingTitle = attributes.title || `${type} Job Opportunity`;
+  const listingDescription = stripHtmlTags(attributes.description) || `Discover this career opportunity.`;
+  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-    const attributes = jobData?.data?.attributes || {};
-    const listingTitle = attributes.title;
+  const seoH2 = `Apply for the ${type} Position in ${displayCity}`;
 
-    // Use attributes.enddate or fallback to 30 days from now
-    const validThrough = attributes.enddate || new Date(new Date().setDate(new Date().getDate() + 30)).toISOString();
+  const validThrough = attributes.enddate || new Date(new Date().setDate(new Date().getDate() + 30)).toISOString();
+  const salaryValue = attributes.specifications?.salary || attributes.price;
+  const baseSalary = salaryValue
+    ? {
+        "@type": "MonetaryAmount",
+        "currency": attributes.currency || "MAD",
+        "value": { "@type": "QuantitativeValue", "value": salaryValue, "unitText": "MONTH" },
+      }
+    : undefined;
 
-    // Construct the baseSalary using either specifications.salary or attributes.price
-    const salaryValue = attributes.specifications?.salary || attributes.price;
-    const baseSalary = salaryValue
-      ? {
-          "@type": "MonetaryAmount",
-          "currency": attributes.currency || "MAD",
-          "value": {
-            "@type": "QuantitativeValue",
-            "value": salaryValue,
-            "unitText": "MONTH"
-          }
-        }
-      : undefined;
+  const jobPostingSchema = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": listingTitle,
+    "description": listingDescription,
+    "image": listingPicture,
+    "employmentType": attributes.specifications?.employment_type || "Full-time",
+    "datePosted": attributes.created_at || new Date().toISOString(),
+    "validThrough": validThrough,
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": attributes.seller?.name || "A Reputable Company",
+      "sameAs": "https://rents.ma",
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": attributes.address || "",
+        "addressLocality": attributes.city || city,
+        "addressRegion": attributes.city || "",
+        "postalCode": attributes.zip || "",
+        "addressCountry": "MA",
+      },
+    },
+    ...(baseSalary && { "baseSalary": baseSalary }),
+  };
 
-    // Use seller info from attributes.seller (if provided in your API)
-    const seller = attributes.seller || {};
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
+      { "@type": "ListItem", "position": 2, "name": "Jobs", "item": `https://rents.ma/en/jobs` },
+      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/jobs/${city}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/jobs/${city}/${type}` },
+      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/jobs/${city}/${type}/${url}` },
+    ],
+  };
+  // --- End of SEO & Schema Variable Generation ---
 
-    const seoDescription = `Looking for the best job opportunities in ${displayCity}?
-    Explore top ${type} job listings like "${listingTitle}" exclusively on Rents.ma,
-    the leading platform for reliable job postings in Morocco. Discover exciting career
-    options, compare salaries, and apply directly to trusted employers. Whether you're
-    seeking full-time positions, part-time roles, or freelance gigs, Rents.ma connects you
-    with verified companies hiring in ${displayCity}. Contact the employer directly or use the secure
-    chat feature for more details and to apply with ease.`;
+  return (
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
+      {/* JSON-LD Schemas */}
+      <Script id="job-posting-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingSchema) }} />
+      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-    const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+      {/* Visually Hidden Semantic HTML for SEO */}
+      <article style={visuallyHidden}>
+        <h1>{listingTitle}</h1>
+        <h2>{seoH2}</h2>
+        <p>{listingDescription}</p>
+      </article>
 
-
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://rents.ma/en"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "jobs",
-          "item": `https://rents.ma/en/jobs`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": displayCity,
-          "item": `https://rents.ma/en/jobs/${city}`
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": type,
-          "item": `https://rents.ma/en/jobs/${city}/${type}`
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": listingTitle,
-          "item": `https://rents.ma/en/jobs/${city}/${type}/${url}`
-        }
-      ]
-    };
-
-
-    return (
-      <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="job-page-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "JobPosting",
-              "title": attributes.title || `${type} Job in ${displayCity}`,
-              "description": stripHtmlTags(attributes.description || `Discover this ${type} job opportunity in ${displayCity}.`),
-              "employmentType": attributes.specifications?.employment_type || "Full-time",
-              "datePosted": attributes.created_at || new Date().toISOString(),
-              "validThrough": validThrough,
-              "hiringOrganization": {
-                "@type": "Organization",
-                "name": seller.name || "Unknown Company",
-                "sameAs": "rents.ma"
-              },
-              "jobLocation": {
-                "@type": "Place",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": attributes.address || "",
-                  "addressLocality": attributes.city || city,
-                  "addressRegion": attributes.city || "",
-                  "postalCode": attributes.zip || "",
-                  "addressCountry": attributes.country || "Morocco"
-                }
-              },
-              ...(baseSalary ? { "baseSalary": baseSalary } : {}),
-
-              "url": `https://rents.ma/en/jobs/${city}/${url}`,
-              "image": attributes.picture ? imageBaseUrl + attributes.picture  : null,
-
-            })
-          }}
-        />
-
-
-
-
-
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
-
-
-
-
-        <JobPageView params={params} jobData={jobData} />
-      </MainLayout>
-    );
-
-
-
-
+      <JobPageView params={params} jobData={jobData} />
+    </MainLayout>
+  );
 }
 
 JobPage.propTypes = {

@@ -1,79 +1,84 @@
-import axios from 'axios';
-
-import { cookies } from 'next/headers';
-
+import MainLayout from 'src/layouts/main'; // Assuming MainLayout is needed, add if necessary
+import { notFound } from 'next/navigation';
 import StoreView from 'src/sections/store/store-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-// ----------------------------------------------------------------------
+// --- Helper Functions and Constants ---
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+  return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-export async function generateMetadata({ params }) {
-  const { url } = params;
-
-
+// --- Deduplicated Data Fetching Function ---
+async function getStoreData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
-  let listingPicture = '/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`; // Default title
-  let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more.`;
 
   try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
+    const res = await fetch(listingEndpoint, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      next: { revalidate: 3600 }, // Caches data for 1 hour
     });
 
-    const listingData = response.data;
-    listingTitle = listingData?.data?.attributes?.name || listingTitle;
-    const rawDescription = listingData?.data?.attributes?.description || '';
-    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 140).trim() || listingDescription; // First 300 characters
-
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
+    if (!res.ok) {
+      return null;
+    }
+    return res.json();
   } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
+    console.error('Failed to fetch store data:', error);
+    return null;
+  }
+}
+
+// --- Server-Side Metadata Generation ---
+export async function generateMetadata({ params }) {
+  const { url } = params;
+  const storeData = await getStoreData(url);
+
+  let listingPicture = '/android-chrome-512x512.png';
+  let listingTitle = `متجر ${url} - Rents.ma | اكتشف الأعمال الموثوقة`;
+  let listingDescription = `اكتشف متجر ${url} على Rents.ma. اعثر على إيجارات وخدمات موثوقة للسيارات والعقارات والمعدات والمزيد.`;
+
+  if (storeData?.data?.attributes) {
+    const attributes = storeData.data.attributes;
+    listingTitle = attributes.name || listingTitle;
+    const plainDescription = stripHtmlTags(attributes.description || '');
+    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    if (attributes.picture) {
+      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}`;
+    }
   }
 
-
-
   return {
-
     title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
-
-    keywords: `متجر ${url}, أعمال موثوقة, خدمات التأجير, تأجيرات ${url}`,
+    keywords: `متجر ${url}, أعمال موثوقة, خدمات التأجير, إيجارات ${url}`,
     openGraph: {
       type: 'website',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/store/${url}`,
-
       title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
-      images: [
-        {
-          url: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
-          width: 1200,
-          height: 630,
-          alt: `متجر ${url} - Rents.ma`,
-        },
-      ],
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
     },
-    twitter: {
-      card: 'summary_large_image',
-
-      title: `${listingTitle} | Rents.ma`,
-      description: listingDescription,
-      image: listingPicture, // استبدل بصورة مخصصة للمتجر إذا كانت متوفرة
-    },
+    twitter: { card: 'summary_large_image', title: `${listingTitle} | Rents.ma`, description: listingDescription, image: listingPicture },
     alternates: {
       canonical: `https://rents.ma/ar/store/${url}`,
       languages: {
@@ -85,35 +90,76 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const EcommerceLandingPage = ({ params }) => {
+// --- Page Component (Refactored to a Server Component) ---
+export default async function StorePage({ params }) {
   const { url } = params;
+  const storeData = await getStoreData(url);
+
+  if (!storeData || !storeData.data) {
+    notFound();
+  }
+
+  const attributes = storeData.data.attributes;
+
+  // --- Start of SEO & Schema Variable Generation ---
+  const listingTitle = attributes.name || `متجر ${url}`;
+  const listingDescription = stripHtmlTags(attributes.description) || `اكتشف المنتجات والخدمات من ${listingTitle}.`;
+  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}` : null;
+
+  const seoH2 = `جميع الإيجارات والخدمات من ${listingTitle}`;
+
+  const storeSchema = {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": listingTitle,
+    "description": listingDescription.substring(0, 250),
+    "image": listingPicture,
+    "url": `https://rents.ma/ar/store/${url}`,
+    "telephone": attributes.phone ? `+212${attributes.phone}` : undefined,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": attributes.address || "العنوان غير متوفر",
+      "addressLocality": attributes.city || "",
+      "postalCode": attributes.zip || "",
+      "addressCountry": "MA",
+    },
+    "priceRange": "MAD", // Example, adjust if you have this data
+  };
+
+  const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://rents.ma/ar" },
+        { "@type": "ListItem", "position": 2, "name": "المتاجر", "item": `https://rents.ma/ar/stores` },
+        { "@type": "ListItem", "position": 3, "name": listingTitle, "item": `https://rents.ma/ar/store/${url}` },
+      ],
+  };
+  // --- End of SEO & Schema Variable Generation ---
 
   return (
-    <>
-      {/* بيانات منظمة خاصة بالصفحة */}
-      <Script
-        type="application/ld+json"
-        id="store-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `متجر ${url} - Rents.ma`,
-            url: `https://rents.ma/ar/store/${url}`,
-            description: `اكتشف التأجيرات والخدمات الموثوقة في متجر ${url} على Rents.ma.`,
-          }),
-        }}
-      />
-      {/* عرض محتوى المتجر */}
-      <StoreView params={params} />
-    </>
-  );
-};
+    <MainLayout
+      dir="rtl"
+    >
+      {/* JSON-LD Schemas */}
+      <Script id="store-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
+      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-EcommerceLandingPage.propTypes = {
+      {/* Visually Hidden Semantic HTML for SEO */}
+      <article style={visuallyHidden}>
+        <h1>{listingTitle}</h1>
+        <h2>{seoH2}</h2>
+        <p>{listingDescription}</p>
+      </article>
+
+      {/* Pass fetched data as a prop to the client component */}
+      <StoreView params={params} storeData={storeData} />
+    </MainLayout>
+  );
+}
+
+StorePage.propTypes = {
   params: PropTypes.shape({
     url: PropTypes.string.isRequired,
   }).isRequired,
 };
-
-export default EcommerceLandingPage;

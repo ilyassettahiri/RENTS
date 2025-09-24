@@ -191,7 +191,7 @@ export default async function ListingPage({ params }) {
   const price = attributes.price || '';
   const description = attributes.description || '';
   const picture = attributes.picture || '/android-chrome-512x512.png';
-  const priceValidUntil = attributes.enddate || '2026-12-31';
+  const priceValidUntil = attributes.enddate || 'DH';
   const reviewsArray = attributes.reviewslistings || [];
 
   const reviewObjects = reviewsArray.map((review) => ({

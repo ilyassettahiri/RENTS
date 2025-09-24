@@ -1,10 +1,5 @@
 import MainLayout from 'src/layouts/main';
-
-
 import { notFound } from 'next/navigation';
-
-
-import axios from 'axios';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
 
@@ -25,9 +20,10 @@ const visuallyHidden = {
 
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+  return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
+// --- Start of Arabic Translation Helpers ---
 const cities = [
   { value: 'casablanca', label: 'الدار البيضاء' },
   { value: 'marrakech', label: 'مراكش' },
@@ -84,61 +80,8 @@ const cities = [
   { value: 'morocco', label: 'جميع أنحاء المغرب' },
 ];
 
-
 const categoryTranslationsAr = {
-  activities: 'أنشطة',
-  apartments: 'شقق',
-  cars: 'سيارات',
-  motorcycles: 'دراجات نارية',
-  surf: 'ركوب الأمواج',
-  transportation: 'نقل',
-  offices: 'مكاتب',
-  engins: 'محركات',
-  bicycles: 'دراجات هوائية',
-  villas: 'فيلات',
-  boats: 'قوارب',
-  'airport-taxis': 'سيارات الأجرة للمطار',
-  riads: 'رياضات',
-  scooters: 'سكوترات',
-  diving: 'الغوص',
-  trucks: 'شاحنات',
-  caravans: 'مقطورات',
-  clothes: 'ملابس',
-  drones: 'طائرات بدون طيار',
-  eclairage: 'إضاءة',
-  'electrical-tools': 'أدوات كهربائية',
-  football: 'كرة القدم',
-  tennis: 'التنس',
-  furniture: 'أثاث',
-  gaming: 'الألعاب',
-  golf: 'الجولف',
-  'home-appliances': 'الأجهزة المنزلية',
-  jewelry: 'مجوهرات',
-  ladders: 'سلالم',
-  lighting: 'إضاءة',
-  books: 'كتب',
-  shops: 'متاجر',
-  houses: 'منازل',
-  'mechanical-tools': 'أدوات ميكانيكية',
-  mobilier: 'أثاث',
-  boxing: 'ملاكمة',
-  cameras: 'كاميرات',
-  tents: 'خيام',
-  lands: 'أراضٍ',
-  audio: 'صوتيات',
-  tablets: 'أجهزة لوحية',
-  laptops: 'أجهزة كمبيوتر محمولة',
-  'sound-systems': 'أنظمة الصوت',
-  routers: 'أجهزة التوجيه',
-  chargers: 'شواحن',
-  gym: 'صالة رياضية',
-  musical: 'موسيقى',
-  tours: 'جولات',
-  'power-tools': 'أدوات كهربائية',
-  'pressure-washers': 'غسالات الضغط',
-  printers: 'طابعات',
-  hunting: 'صيد',
-  billiard: 'بلياردو',
+  activities: 'أنشطة', apartments: 'شقق', cars: 'سيارات', motorcycles: 'دراجات نارية', surf: 'ركوب الأمواج', transportation: 'نقل', offices: 'مكاتب', engins: 'محركات', bicycles: 'دراجات هوائية', villas: 'فيلات', boats: 'قوارب', 'airport-taxis': 'سيارات الأجرة للمطار', riads: 'رياضات', scooters: 'سكوترات', diving: 'الغوص', trucks: 'شاحنات', caravans: 'مقطورات', clothes: 'ملابس', drones: 'طائرات بدون طيار', eclairage: 'إضاءة', 'electrical-tools': 'أدوات كهربائية', football: 'كرة القدم', tennis: 'التنس', furniture: 'أثاث', gaming: 'الألعاب', golf: 'الجولف', 'home-appliances': 'الأجهزة المنزلية', jewelry: 'مجوهرات', ladders: 'سلالم', lighting: 'إضاءة', books: 'كتب', shops: 'متاجر', houses: 'منازل', 'mechanical-tools': 'أدوات ميكانيكية', mobilier: 'أثاث', boxing: 'ملاكمة', cameras: 'كاميرات', tents: 'خيام', lands: 'أراضٍ', audio: 'صوتيات', tablets: 'أجهزة لوحية', laptops: 'أجهزة كمبيوتر محمولة', 'sound-systems': 'أنظمة الصوت', routers: 'أجهزة التوجيه', chargers: 'شواحن', gym: 'صالة رياضية', musical: 'موسيقى', tours: 'جولات', 'power-tools': 'أدوات كهربائية', 'pressure-washers': 'غسالات الضغط', printers: 'طابعات', hunting: 'صيد', billiard: 'بلياردو',
 };
 
 const translateCategoryToAr = (category) => categoryTranslationsAr[category] || category;
@@ -146,11 +89,10 @@ const getCityLabel = (city) => {
   const cityObj = cities.find((c) => c.value === city);
   return cityObj ? cityObj.label : city;
 };
-
+// --- End of Arabic Translation Helpers ---
 
 /**
- * Fetches listing data from the API.
- * Next.js automatically deduplicates identical fetch requests.
+ * Fetches listing data from the API using a deduplicated fetch request.
  */
 async function getListingData(category, url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -159,11 +101,7 @@ async function getListingData(category, url) {
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
-  const headers = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-  };
-
+  const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
   if (authToken) {
     headers.Authorization = `Bearer ${authToken}`;
   }
@@ -172,14 +110,9 @@ async function getListingData(category, url) {
     const res = await fetch(listingEndpoint, {
       method: 'GET',
       headers,
-      next: { revalidate: 3600 }, // Caches the data for 1 hour
+      next: { revalidate: 3600 }, // Cache data for 1 hour
     });
-
-    if (!res.ok) {
-      // Returning null will trigger notFound() in the calling functions
-      return null;
-    }
-
+    if (!res.ok) return null;
     return res.json();
   } catch (error) {
     console.error('Failed to fetch listing data:', error);
@@ -189,63 +122,42 @@ async function getListingData(category, url) {
 
 export async function generateMetadata({ params }) {
   const { category, type, city, url } = params;
-
-  const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
-
-  const cityLabel = getCityLabel(city);
-
   const listingData = await getListingData(category, url);
 
+  const translatedCategory = translateCategoryToAr(category);
+  const cityLabel = getCityLabel(city);
 
-  let listingPicture = '/android-chrome-512x512.png'; // Default image
-  let listingTitle = `Best ${translatedCategory} for Rent in ${city} - ${translatedCategory} Available`; // Default title
-  let listingDescription = `Discover this exclusive ${translatedCategory} (${translatedCategory}) for rent in ${cityLabel}. Explore details, pricing, and connect with trusted providers on Rents.ma.`; // Default description
+  let listingPicture = '/android-chrome-512x512.png';
+  let listingTitle = `أفضل ${translatedCategory} للكراء في ${cityLabel}`;
+  let listingDescription = `اكتشف هذا ${translatedCategory} الحصري للكراء في ${cityLabel}. تصفح التفاصيل والأسعار وتواصل مع مقدمي الخدمة الموثوقين على Rents.ma.`;
 
-
-
-
-    listingTitle = listingData?.data?.attributes?.title || listingTitle;
-    const rawDescription = listingData?.data?.attributes?.description || '';
-    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 120).trim() || listingDescription; // First 300 characters
-
-
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${listingData?.data?.attributes?.picture || '/android-chrome-512x512.png'}`;
-
-
-
+  if (listingData?.data?.attributes) {
+    const attributes = listingData.data.attributes;
+    listingTitle = attributes.title || listingTitle;
+    const plainDescription = stripHtmlTags(attributes.description || '');
+    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    if (attributes.picture) {
+      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
+    }
+  }
 
   return {
-
-
     title: `${listingTitle}`,
     description: `تأجير ${translatedCategory} في ${cityLabel}, ${listingDescription}`,
-
-    keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}, مزودين موثوقين ${translatedCategory} في ${cityLabel}`,
+    keywords: `${translatedCategory} للإيجار في ${cityLabel}, ${cityLabel} ${translatedCategory} للإيجار, أفضل ${translatedCategory} في ${cityLabel}`,
     openGraph: {
       type: 'article',
       locale: 'ar_MA',
       url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
       title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
-      description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
-
-      images: [
-        {
-          url: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
-          width: 1200,
-          height: 630,
-          alt: `أفضل ${translatedCategory} للإيجار في ${cityLabel} - ${translatedCategory}`,
-        },
-      ],
+      description: `تأجير ${translatedCategory} في ${cityLabel}. ${listingDescription}`,
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: `أفضل ${translatedCategory} للإيجار في ${cityLabel}` }],
     },
     twitter: {
       card: 'summary_large_image',
-
       title: `${listingTitle} | تأجير ${translatedCategory} في ${cityLabel}`,
-      description: `تأجير ${translatedCategory} في ${cityLabel} ${listingDescription}`,
-
-
-      image: listingPicture, // استبدل بصورة خاصة بالقائمة إذا كانت متوفرة
+      description: `تأجير ${translatedCategory} في ${cityLabel}. ${listingDescription}`,
+      image: listingPicture,
     },
     alternates: {
       canonical: `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
@@ -259,234 +171,100 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-
   const { city, category, type, url } = params;
+  const listingData = await getListingData(category, url);
 
-   // This second call hits the Next.js cache, NO new network request is made.
-    const listingData = await getListingData(category, url);
+  if (!listingData || !listingData.data) {
+    notFound();
+  }
 
-    if (!listingData || !listingData.data) {
-      notFound();
-    }
-
+  const attributes = listingData.data.attributes;
   const cityLabel = getCityLabel(city);
+  const translatedCategory = translateCategoryToAr(category);
 
-  const authToken = cookies().get('authToken')?.value;
-  const translatedCategory = translateCategoryToAr(category); // Get Arabic translation
+  // --- Start of JSON-LD Schema Generation ---
+  const listingTitle = attributes.title || '';
+  const price = attributes.price || '';
+  const description = attributes.description || '';
+  const picture = attributes.picture || '/android-chrome-512x512.png';
+  const priceValidUntil = attributes.enddate || 'DH';
+  const reviewsArray = attributes.reviewslistings || [];
 
+  const reviewObjects = reviewsArray.map((review) => ({
+    "@type": "Review", "author": review.name, "datePublished": review.created_at, "reviewBody": review.message,
+    "reviewRating": { "@type": "Rating", "ratingValue": review.rating, "bestRating": "5", "worstRating": "0" },
+  }));
 
+  const productSchema = {
+    '@context': 'https://schema.org', '@type': 'Product', name: listingTitle, image: `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`, description: stripHtmlTags(description), sku: listingData.data.id, brand: { '@type': 'Brand', name: 'RENTS.ma' },
+    offers: {
+      '@type': 'Offer', url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`, priceCurrency: 'MAD', price: price, priceValidUntil: priceValidUntil, availability: 'http://schema.org/InStock',
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', url: 'https://rents.ma/privacy-policy' },
+      shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressLocality: attributes.city || '', addressCountry: attributes.country || '', postalCode: attributes.zip || '' } },
+    },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '1778' }, review: reviewObjects,
+  };
 
-    const attributes = listingData?.data?.attributes || {};
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://rents.ma/ar' },
+      { '@type': 'ListItem', position: 2, name: cityLabel, item: `https://rents.ma/ar/${city}` },
+      { '@type': 'ListItem', position: 3, name: translatedCategory, item: `https://rents.ma/ar/${city}/${category}` },
+      { '@type': 'ListItem', position: 4, name: type, item: `https://rents.ma/ar/${city}/${category}/${type}` },
+      { '@type': 'ListItem', position: 5, name: listingTitle, item: `https://rents.ma/ar/${city}/${category}/${type}/${url}` },
+    ],
+  };
 
-    // Extract the necessary fields from the API response
-    const listingTitle = attributes.title || '';
-    const price = attributes.price || '';
-    const description = attributes.description || '';
-    const picture = attributes.picture || '/android-chrome-512x512.png';
-    // Use the listing's end date (if available) as the price validity date
-    const priceValidUntil = attributes.enddate || '2025-12-31';
-    const aggregateRatingValue = '4.9';
-    const reviewCount = '1778';
-    // Ensure reviews are available; default to an empty array if not provided
-    const reviewsArray = attributes.reviewslistings || [];
+  const localBusinessSchema = {
+    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: attributes.seller?.name || 'RENTS.ma',
+    address: { '@type': 'PostalAddress', streetAddress: attributes.address || 'العنوان غير متوفر', addressLocality: attributes.city || city, addressRegion: attributes.city || '', postalCode: attributes.zip || 'الرمز البريدي غير متوفر', addressCountry: attributes.country || 'MA' },
+    url: `https://rents.ma/ar/${city}/${category}/${type}/${url}`, telephone: attributes.phone ? `+212${attributes.phone}` : '',
+  };
 
-    // Map each review from the API to a JSON-LD compliant review object
-    const reviewObjects = reviewsArray.map((review) => ({
-      "@type": "Review",
-      "author": review.name,
-      "datePublished": review.created_at,
-      "reviewBody": review.message,
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": review.rating,
-        "bestRating": "5",
-        "worstRating": "0",
-      },
-    }));
+  const faqSchema = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'كم السعر؟', acceptedAnswer: { '@type': 'Answer', text: `السعر هو ${price} درهم في اليوم.` } },
+      { '@type': 'Question', name: `أين يقع هذا ${translatedCategory}؟`, acceptedAnswer: { '@type': 'Answer', text: `هذا ${translatedCategory} متوفر في ${cityLabel}.` } },
+    ],
+  };
+  // --- End of JSON-LD Schema Generation ---
 
-    const seoH2 = `تأجير ${translatedCategory} في ${cityLabel} – أسعار رخيصة`;
-    const seoH3 = `هل تبحث عن ${translatedCategory} في ${cityLabel}? اكتشف "${listingTitle}" حصريًا على Rents.ma.`;
+  const seoH2 = `تأجير ${translatedCategory} في ${cityLabel} – أسعار رخيصة`;
+  const seoH3 = `هل تبحث عن ${translatedCategory} في ${cityLabel}? اكتشف "${listingTitle}" حصريًا على Rents.ma.`;
 
+  return (
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="white"
+      dir="rtl"
+    >
+      <Script id="product-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://rents.ma/ar"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": cityLabel,
-          "item": `https://rents.ma/ar/${city}`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": translatedCategory,
-          "item": `https://rents.ma/ar/${city}/${category}`
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": type,
-          "item": `https://rents.ma/ar/${city}/${category}/${type}`
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": listingTitle,
-          "item": `https://rents.ma/ar/${city}/${category}/${type}/${url}`
-        }
-      ]
-    };
+      <article style={visuallyHidden}>
+        <h1>{listingTitle}</h1>
+        <h2>{seoH2}</h2>
+        <h3>{seoH3}</h3>
+        <p>{stripHtmlTags(description)}</p>
+      </article>
 
+      <section style={visuallyHidden}>
+        <h4>الأسئلة الشائعة</h4>
+        <div>
+          <h5>كم السعر؟</h5>
+          <p>السعر هو {price} درهم في اليوم.</p>
+        </div>
+        <div>
+          <h5>أين يقع هذا ${translatedCategory}؟</h5>
+          <p>هذا ${translatedCategory} متوفر في ${cityLabel}.</p>
+        </div>
+      </section>
 
-    const faq = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: 'كم السعر؟',
-          acceptedAnswer: { "@type": "Answer", text: `السعر هو ${price} درهم في اليوم.` },
-        },
-        {
-          "@type": "Question",
-          name: `أين يقع هذا ${translatedCategory}؟`,
-          acceptedAnswer: { "@type": "Answer", text: `هذا ${translatedCategory} متوفر في ${cityLabel}.` },
-        },
-      ],
-    };
-
-    return (
-      <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
-        {/* بيانات منظمة خاصة بالقائمة */}
-        <Script
-          type="application/ld+json"
-          id="listing-page-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Product",
-              "name": listingTitle,
-              "image": `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`,
-              "description": stripHtmlTags(description),
-              "sku": listingData.data.id, // Use your product's ID here
-              "brand": {
-                "@type": "Brand",
-                "name": "RENTS.ma",
-              },
-              "offers": {
-                "@type": "Offer",
-                "url": `https://rents.ma/ar/${city}/${category}/${type}/${url}`,
-                "priceCurrency": "MAD",
-                "price": price,
-                "priceValidUntil": priceValidUntil,
-                "availability": "http://schema.org/InStock",
-
-
-
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "url": "https://rents.ma/privacy-policy"
-                },
-                // Added Shipping Details with address taken from attributes
-                "shippingDetails": {
-                  "@type": "OfferShippingDetails",
-                  "shippingDestination": {
-                    "@type": "DefinedRegion",
-                    "addressLocality": attributes.city || "",
-                    "addressCountry": attributes.country || "",
-                    "postalCode": attributes.zip || ""
-                  }
-                }
-
-
-              },
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": aggregateRatingValue,
-                "reviewCount": reviewCount,
-              },
-              "review": reviewObjects,
-            }),
-          }}
-        />
-
-
-        {/* Breadcrumb Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
-
-
-
-          {/* LocalBusiness Structured Data */}
-          <Script
-            type="application/ld+json"
-            id="local-business-schema"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "name": attributes.seller?.name || "RENTS.ma",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": attributes.address || "No Address Provided",
-                  "addressLocality": attributes.city || city,
-                  // If you have a region property, replace the value below accordingly.
-                  "addressRegion": attributes.city || "",
-                  "postalCode": attributes.zip || "No Postal Code",
-                  "addressCountry": attributes.country || "MA"
-                },
-                "url": `https://rents.ma/en/${city}/${category}/${type}/${url}`,
-                "telephone": attributes.phone ? `+212${attributes.phone}` : ""
-              })
-            }}
-          />
-
-
-
-        {/* FAQ JSON-LD */}
-        <Script type="application/ld+json" id="faq-ld"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
-
-        {/* Server-rendered hero & Q&A */}
-        <article style={visuallyHidden}>
-          <h1 style={{ fontSize: '1rem' }}>{listingTitle}</h1>
-          <h2>{seoH2}</h2>
-          <h3>{seoH3}</h3>
-          <p className="description">{stripHtmlTags(description)}</p>
-        </article>
-
-        <section style={visuallyHidden}>
-          <h4>الأسئلة الشائعة</h4>
-          <div>
-            <h5>كم السعر؟</h5>
-            <p>السعر هو {price} درهم في اليوم.</p>
-          </div>
-          <div>
-            <h5>أين يقع هذا {translatedCategory}؟</h5>
-            <p>هذا {translatedCategory} متوفر في {cityLabel}.</p>
-          </div>
-        </section>
-
-
-        {/* عرض محتوى القائمة */}
-        <ListingView params={params} listingData={listingData} />
-      </MainLayout>
-    );
-
-
+      <ListingView params={params} listingData={listingData} />
+    </MainLayout>
+  );
 }
 
 ListingPage.propTypes = {
