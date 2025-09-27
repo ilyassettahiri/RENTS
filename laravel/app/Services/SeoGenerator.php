@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 class SeoGenerator
 {
     // 🔑 Put your OpenAI key here (NOT recommended for production)
-    private const OPENAI_KEY = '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';
+    private const OPENAI_KEY = '';
 
     public static function generate($title, $description, $category, $city, $country)
     {

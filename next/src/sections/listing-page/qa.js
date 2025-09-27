@@ -41,7 +41,7 @@ export default function Qa({ qas }) {
   ].filter(Boolean);
 
   return (
-    <Stack spacing={5}>
+    <Stack spacing={5} sx={{ py: 5 }}>
 
 
 
@@ -49,7 +49,7 @@ export default function Qa({ qas }) {
       {policies.length > 0 && (
 
 
-          <Stack >
+          <Stack spacing={2}>
             <Typography variant="h4">Q&A</Typography>
             {qaPairs.map((faq) => (
               <Accordion

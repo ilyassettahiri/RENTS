@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import dynamic from 'next/dynamic';
+import Box from '@mui/material/Box';
 
 import CrudService from "src/services/cruds-service";
 import Tab from '@mui/material/Tab';

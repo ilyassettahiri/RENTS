@@ -17,9 +17,7 @@ export const metadata = {
 
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
 
-  other: {
-    'google-adsense-account': 'ca-pub-9668916780037634',
-  },
+
 
   icons: {
     icon: '/favicon.png',
