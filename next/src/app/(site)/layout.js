@@ -110,6 +110,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
 
+
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+
       <body>
 
 
@@ -134,22 +139,6 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-ZYRNGEDF1C');
           `}
         </Script>
-
-            {/* Google Ads Tag */}
-          <Script
-            strategy="afterInteractive"
-            src="https://www.googletagmanager.com/gtag/js?id=AW-17209854154"
-          />
-          <Script id="google-ads" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'AW-17209854154');
-            `}
-          </Script>
-
 
 
 
