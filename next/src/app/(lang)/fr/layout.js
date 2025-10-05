@@ -143,17 +143,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr">
 
 
-      <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-        <link
-          rel="preload"
-          href="/_next/static/media/29a4aea02fdee119-s.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-      </head>
 
 
       <body>
