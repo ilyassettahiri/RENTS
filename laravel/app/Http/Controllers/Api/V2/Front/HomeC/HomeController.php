@@ -63,7 +63,7 @@ class HomeController extends JsonApiController
             $responseData = Cache::remember('home_page_data', 60, function () {
 
 
-                    $velos = Surf::orderBy('created_at', 'desc')->take(32)->get();
+                    $velos = Surf::orderBy('created_at', 'desc')->take(16)->get();
 
 
 

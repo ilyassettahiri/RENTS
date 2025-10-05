@@ -9,7 +9,7 @@ import ListingsItemSkeleton from 'src/sections/components/listings/list/listings
 
 import ServiceItem from './services-item';
 
-const ITEMS_PER_PAGE = 32;
+const ITEMS_PER_PAGE = 16;
 
 // ----------------------------------------------------------------------
 

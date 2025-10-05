@@ -193,7 +193,7 @@ class SearchExcursionController extends JsonApiController
         $page = $request->query('page', 1);
 
 
-        $perPage = 32;
+        $perPage = 16;
 
         $authuser = Auth::user();
 
@@ -460,7 +460,7 @@ class SearchExcursionController extends JsonApiController
             $page = $request->query('page', 1);
 
 
-            $perPage = 32;
+            $perPage = 16;
 
             $authuser = Auth::user();
 
@@ -630,7 +630,7 @@ class SearchExcursionController extends JsonApiController
             $page = $request->query('page', 1);
 
 
-            $perPage = 32;
+            $perPage = 16;
 
             $authuser = Auth::user();
 

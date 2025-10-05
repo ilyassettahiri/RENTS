@@ -8,7 +8,7 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import ListingItem from 'src/sections/components/listings/list/listing-item';
 import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
-const ITEMS_PER_PAGE = 32;
+const ITEMS_PER_PAGE = 16;
 
 export default function ListingsList({ tours, loading, favorites, onFavoriteToggle,
 

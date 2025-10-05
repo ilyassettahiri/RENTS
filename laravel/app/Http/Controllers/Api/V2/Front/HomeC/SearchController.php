@@ -256,7 +256,7 @@ class SearchController extends JsonApiController
 
             $authuser = Auth::user();
 
-            $perPage = 32;
+            $perPage = 16;
 
             if ($authuser) {
                 $favorites = Favorite::where('user_id', $authuser->id)->get();
@@ -663,7 +663,7 @@ class SearchController extends JsonApiController
                     $page = $request->query('page', 1);
 
 
-                    $perPage = 32;
+                    $perPage = 16;
 
 
                     $authuser = Auth::user();
@@ -882,7 +882,7 @@ class SearchController extends JsonApiController
                         $category = str_replace('-for-rent', '', $category);
                         $page = $request->query('page', 1);
 
-                        $perPage = 32;
+                        $perPage = 16;
 
 
 
@@ -1222,7 +1222,7 @@ class SearchController extends JsonApiController
 
             $page = $request->query('page', 1);
 
-            $perPage = 32;
+            $perPage = 16;
 
             $authuser = Auth::user();
 

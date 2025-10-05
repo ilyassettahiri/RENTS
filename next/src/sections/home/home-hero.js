@@ -210,7 +210,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
       spacing={1}
       onClick={onClick}
       sx={{
-        px: { xs: 3, md: 2 },
+        px: { xs: 1, md: 2 },
         py: { xs: 1, md: 1 },
         cursor: 'pointer',
         color: 'common.white',
@@ -228,8 +228,8 @@ function ThumbnailItem({ tour, selected, onClick }) {
 
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
           sx={{
-            width: 42,
-            height: 42,
+            width: 52,
+            height: 52,
           }}
         />
 
