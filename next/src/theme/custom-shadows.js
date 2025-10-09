@@ -11,7 +11,7 @@ export function customShadows(mode) {
 
   return {
     z1: `0 1px 2px 0 ${transparent(0.04)}`,
-    z4: `0px 8px 8px 16px ${transparent(0.2)}`,
+    z4: `0px 8px 8px 10px ${transparent(0.1)}`,
     z8: `0px 4px 10px 4px ${transparent(0.2)}`,
     z12: `-12px 12px 36px -4px ${transparent(0.12)}`,
     z16: `-16px 16px 48px -8px ${transparent(0.16)}`,
