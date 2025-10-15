@@ -1472,7 +1472,7 @@ function CreateListing() {
 
   const handleFilesChange = (files) => {
     const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
-    const maxFileSize = 6 * 1024 * 1024; // 6 MB
+    const maxFileSize = 500485760; 
   
     // Check if files are empty
     if (files.length === 0) {
@@ -1494,7 +1494,7 @@ function CreateListing() {
   
       // Check file size
       if (file.size > maxFileSize) {
-        setFileError(`File size must be less than 6MB. "${file.name}" is too large.`);
+        setFileError(`File size must be less than 500MB. "${file.name}" is too large.`);
         setSelectedFiles([]);
         return;
       }

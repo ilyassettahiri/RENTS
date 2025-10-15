@@ -108,7 +108,7 @@ const CreateCollection = () => {
 
 
   const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
-  const maxFileSize = 6 * 1024 * 1024; // 6 MB
+  const maxFileSize = 500485760; // 6 MB
 
 
   const changePictureHandler = (e) => {
