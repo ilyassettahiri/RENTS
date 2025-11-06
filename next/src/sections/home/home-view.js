@@ -58,9 +58,11 @@ const ListingList = dynamic(() => import('src/sections/components/listings/list/
 
 const categories = [
 
+  { value: 'motorcycles', label: 'Motorcycles' },
+
   { value: 'surf', label: 'Surf' },
 
-  { value: 'motorcycles', label: 'Motorcycles' },
+
 
   { value: 'cars', label: 'Cars' },
   { value: 'villas', label: 'Villas' },
@@ -142,8 +144,10 @@ const categories = [
 
 // Plural-to-singular map for SEO slugs
 const seoCategoryMap = {
-  surf:              'surf',
+
   motorcycles:       'motorcycle',
+  surf:              'surf',
+
 
   cars:              'car',
   villas:            'villa',
@@ -332,7 +336,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="surf"/>
+            <HomeHero tours={categories} categoryy="motorcycles"/>
 
 
 
