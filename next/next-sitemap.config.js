@@ -35,22 +35,29 @@ const config = {
 
       const categories = [
 
-
-        { value: 'apartments', label: 'Apartments' },
-        { value: 'cars', label: 'Cars' },
-
         { value: 'motorcycles', label: 'Motorcycles' },
 
         { value: 'surf', label: 'Surf' },
 
-        { value: 'transportation', label: 'Transportation' },
-        { value: 'offices', label: 'Offices' },
 
-        { value: 'engins', label: 'Engins' },
+
+        { value: 'cars', label: 'Cars' },
+        { value: 'villas', label: 'Villas' },
+        { value: 'apartments', label: 'Apartments' },
+
+
+
+
+
+
+        { value: 'transportation', label: 'Transportation' },
+
+
+
 
 
         { value: 'bicycles', label: 'Bicycles' },
-        { value: 'villas', label: 'Villas' },
+
 
         { value: 'boats', label: 'Boats' },
 
@@ -63,52 +70,40 @@ const config = {
         { value: 'caravans', label: 'Caravans' },
 
         { value: 'clothes', label: 'Clothes' },
-
+        { value: 'engins', label: 'Engins' },
         { value: 'drones', label: 'Drones' },
-
+        { value: 'offices', label: 'Offices' },
         { value: 'electrical-tools', label: 'Electrical Tools' },
-        { value: 'football', label: 'Football' },
-        { value: 'tennis', label: 'Tennis' },
-        { value: 'furniture', label: 'Furniture' },
-        { value: 'gaming', label: 'Gaming' },
-        { value: 'golf', label: 'Golf' },
+
+
+
         { value: 'home-appliances', label: 'Home Appliances' },
 
-        { value: 'jewelry', label: 'Jewelry' },
 
-
-        { value: 'lighting', label: 'Lighting' },
-        { value: 'books', label: 'Books' },
-        { value: 'shops', label: 'Shops' },
         { value: 'houses', label: 'Houses' },
         { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 
 
-        { value: 'boxing', label: 'Boxing' },
 
         { value: 'cameras', label: 'Cameras' },
 
 
 
         { value: 'tents', label: 'Tents' },
-        { value: 'lands', label: 'Lands' },
-        { value: 'audio', label: 'Audio' },
-        { value: 'tablets', label: 'Tablets' },
-        { value: 'laptops', label: 'Laptops' },
+
+
+
+
         { value: 'sound-systems', label: 'Sound Systems' },
-        { value: 'routers', label: 'Routers' },
-        { value: 'chargers', label: 'Chargers' },
-        { value: 'gym', label: 'Gym' },
-        { value: 'musical', label: 'Musical' },
+
 
         { value: 'power-tools', label: 'Power Tools' },
         { value: 'pressure-washers', label: 'Pressure Washers' },
-        { value: 'printers', label: 'Printers' },
-        { value: 'hunting', label: 'Hunting' },
-        { value: 'billiard', label: 'Billiard' }
+
       ];
+
 
 
       const seoCategoryMap = {

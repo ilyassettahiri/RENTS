@@ -22,57 +22,79 @@ const visuallyHidden = {
   border: 0,
 };
 
-const categories = [
-  { value: 'apartment', label: 'Apartment' },
-  { value: 'car', label: 'Car' },
-  { value: 'motorcycle', label: 'Motorcycle' },
-  { value: 'surf', label: 'Surf' },
-  { value: 'transportation', label: 'Transportation' },
-  { value: 'office', label: 'Office' },
-  { value: 'engin', label: 'Engin' },
-  { value: 'bicycle', label: 'Bicycle' },
-  { value: 'villa', label: 'Villa' },
-  { value: 'boat', label: 'Boat' },
-  { value: 'airport-taxi', label: 'Airport Taxi' },
-  { value: 'riad', label: 'Riad' },
-  { value: 'scooter', label: 'Scooter' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'truck', label: 'Truck' },
-  { value: 'caravan', label: 'Caravan' },
-  { value: 'clothing', label: 'Clothing' },
-  { value: 'drone', label: 'Drone' },
-  { value: 'electrical-tool', label: 'Electrical Tool' },
-  { value: 'football', label: 'Football' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'furniture', label: 'Furniture' },
-  { value: 'gaming', label: 'Gaming' },
-  { value: 'golf', label: 'Golf' },
-  { value: 'home-appliance', label: 'Home Appliance' },
-  { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladder', label: 'Ladder' },
-  { value: 'lighting', label: 'Lighting' },
-  { value: 'book', label: 'Book' },
-  { value: 'shop', label: 'Shop' },
-  { value: 'house', label: 'House' },
-  { value: 'mechanical-tool', label: 'Mechanical Tool' },
 
-  { value: 'boxing', label: 'Boxing' },
-  { value: 'camera', label: 'Camera' },
-  { value: 'tent', label: 'Tent' },
-  { value: 'land', label: 'Land' },
-  { value: 'audio', label: 'Audio' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'laptop', label: 'Laptop' },
-  { value: 'sound-system', label: 'Sound System' },
-  { value: 'router', label: 'Router' },
-  { value: 'charger', label: 'Charger' },
-  { value: 'gym', label: 'Gym' },
-  { value: 'musical-instrument', label: 'Musical Instrument' },
-  { value: 'power-tool', label: 'Power Tool' },
-  { value: 'pressure-washer', label: 'Pressure Washer' },
-  { value: 'printer', label: 'Printer' },
-  { value: 'hunting', label: 'Hunting' },
-  { value: 'billiard', label: 'Billiard' }
+
+
+
+const categories = [
+
+  { value: 'motorcycles', label: 'Motorcycles' },
+
+  { value: 'surf', label: 'Surf' },
+
+
+
+  { value: 'cars', label: 'Cars' },
+  { value: 'villas', label: 'Villas' },
+  { value: 'apartments', label: 'Apartments' },
+
+
+
+
+
+
+  { value: 'transportation', label: 'Transportation' },
+
+
+
+
+
+  { value: 'bicycles', label: 'Bicycles' },
+
+
+  { value: 'boats', label: 'Boats' },
+
+  { value: 'airport-taxis', label: 'Airport Taxis' },
+  { value: 'riads', label: 'Riads' },
+
+  { value: 'scooters', label: 'Scooters' },
+  { value: 'diving', label: 'Diving' },
+  { value: 'trucks', label: 'Trucks' },
+  { value: 'caravans', label: 'Caravans' },
+
+  { value: 'clothes', label: 'Clothes' },
+  { value: 'engins', label: 'Engins' },
+  { value: 'drones', label: 'Drones' },
+  { value: 'offices', label: 'Offices' },
+  { value: 'electrical-tools', label: 'Electrical Tools' },
+
+
+
+  { value: 'home-appliances', label: 'Home Appliances' },
+
+
+  { value: 'houses', label: 'Houses' },
+  { value: 'mechanical-tools', label: 'Mechanical Tools' },
+
+
+
+
+
+  { value: 'cameras', label: 'Cameras' },
+
+
+
+  { value: 'tents', label: 'Tents' },
+
+
+
+
+  { value: 'sound-systems', label: 'Sound Systems' },
+
+
+  { value: 'power-tools', label: 'Power Tools' },
+  { value: 'pressure-washers', label: 'Pressure Washers' },
+
 ];
 
 

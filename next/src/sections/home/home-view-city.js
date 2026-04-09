@@ -44,16 +44,23 @@ import ListingList from '../components/listings/list/listings-list';
 
 
 
+
 const categories = [
-
-  { value: 'villas', label: 'Villas' },
-  { value: 'cars', label: 'Cars' },
-  { value: 'apartments', label: 'Apartments' },
-
 
   { value: 'motorcycles', label: 'Motorcycles' },
 
   { value: 'surf', label: 'Surf' },
+
+
+
+  { value: 'cars', label: 'Cars' },
+  { value: 'villas', label: 'Villas' },
+  { value: 'apartments', label: 'Apartments' },
+
+
+
+
+
 
   { value: 'transportation', label: 'Transportation' },
 
@@ -79,60 +86,51 @@ const categories = [
   { value: 'drones', label: 'Drones' },
   { value: 'offices', label: 'Offices' },
   { value: 'electrical-tools', label: 'Electrical Tools' },
-  { value: 'football', label: 'Football' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'furniture', label: 'Furniture' },
-  { value: 'gaming', label: 'Gaming' },
-  { value: 'golf', label: 'Golf' },
+
+
+
   { value: 'home-appliances', label: 'Home Appliances' },
 
-  { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladders', label: 'Ladders' },
 
-  { value: 'lighting', label: 'Lighting' },
-  { value: 'books', label: 'Books' },
-  { value: 'shops', label: 'Shops' },
   { value: 'houses', label: 'Houses' },
   { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 
 
-  { value: 'boxing', label: 'Boxing' },
 
   { value: 'cameras', label: 'Cameras' },
 
 
 
   { value: 'tents', label: 'Tents' },
-  { value: 'lands', label: 'Lands' },
-  { value: 'audio', label: 'Audio' },
-  { value: 'tablets', label: 'Tablets' },
-  { value: 'laptops', label: 'Laptops' },
+
+
+
+
   { value: 'sound-systems', label: 'Sound Systems' },
-  { value: 'routers', label: 'Routers' },
-  { value: 'chargers', label: 'Chargers' },
-  { value: 'gym', label: 'Gym' },
-  { value: 'musical', label: 'Musical' },
+
 
   { value: 'power-tools', label: 'Power Tools' },
   { value: 'pressure-washers', label: 'Pressure Washers' },
-  { value: 'printers', label: 'Printers' },
-  { value: 'hunting', label: 'Hunting' },
-  { value: 'billiard', label: 'Billiard' }
+
 ];
 
 
-// Plural-to-singular map for SEO slugs
+
 const seoCategoryMap = {
+
+  motorcycles:       'motorcycle',
+  surf:              'surf',
+
 
   cars:              'car',
   villas:            'villa',
   apartments:        'apartment',
   houses:            'house',
   offices:           'office',
-  motorcycles:       'motorcycle',
-  surf:              'surf',
+
+
   transportation:    'transportation',
   bicycles:          'bicycle',
   boats:             'boat',
@@ -147,36 +145,26 @@ const seoCategoryMap = {
   drones:            'drone',
 
   'electrical-tools':'electrical-tool',
-  football:          'football',
-  tennis:            'tennis',
-  furniture:         'furniture',
-  gaming:            'gaming',
-  golf:              'golf',
+
+
+
   'home-appliances':'home-appliance',
-  jewelry:           'jewelry',
-  ladders:           'ladder',
-  lighting:          'lighting',
-  books:             'book',
-  shops:             'shop',
+
+
 
   'mechanical-tools':'mechanical-tool',
-  boxing:            'boxing',
+
   cameras:           'camera',
   tents:             'tent',
-  lands:             'land',
-  audio:             'audio',
-  tablets:           'tablet',
-  laptops:           'laptop',
+
+
+
+
   'sound-systems':  'sound-system',
-  routers:           'router',
-  chargers:          'charger',
-  gym:               'gym',
-  musical:           'musical-instrument',
+
   'power-tools':     'power-tool',
   'pressure-washers':'pressure-washer',
-  printers:          'printer',
-  hunting:           'hunting',
-  billiard:          'billiard',
+
 };
 
 
