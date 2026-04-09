@@ -115,7 +115,6 @@ const MagasinsGarage = [
 const MagasinsApprovedUses = [
   { value: 'Retail Sales', label: 'Retail Sales' },
   { value: 'Office Space', label: 'Office Space' },
-  { value: 'Restaurant or Food Service', label: 'Restaurant or Food Service' },
   { value: 'Manufacturing or Production', label: 'Manufacturing or Production' },
   { value: 'Warehouse or Distribution', label: 'Warehouse or Distribution' },
   { value: 'Medical or Healthcare', label: 'Medical or Healthcare' },

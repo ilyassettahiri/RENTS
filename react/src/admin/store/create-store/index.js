@@ -73,7 +73,6 @@ const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
 const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
-const JobsIcon = `${imagePath}/categories/Jobs.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
 const CamionsIcon = `${imagePath}/categories/Camions.svg`;
@@ -131,7 +130,6 @@ export {
   PowertoolsIcon,
   PressurewashersIcon,
   ServicesIcon,
-  JobsIcon,
 
   BoatsIcon,
   CamionsIcon,
@@ -627,7 +625,6 @@ function CreateStore() {
                               { value: "lands", label: t("Lands"), icon: TerrainsIcon },
                               { value: "villas", label: t("Villas"), icon: VillasIcon },
                               { value: "services", label: t("Services"), icon: ServicesIcon },
-                              { value: "jobs", label: t("Jobs"), icon: JobsIcon },
                               { value: "audio", label: t("Audio"), icon: AudiosIcon },
                               { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
                               { value: "chargers", label: t("Chargers"), icon: ChargersIcon },
@@ -660,7 +657,6 @@ function CreateStore() {
                               { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
                               { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                               //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
-                              { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
                               { value: "tours", label: t("Tours"), icon: ToursIcon },
                               { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                               { value: "tents", label: t("Tents"), icon: TentesIcon }

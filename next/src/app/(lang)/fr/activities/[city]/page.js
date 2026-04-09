@@ -175,19 +175,19 @@ export default async function ActivitiesPageCity  ({ params })  {
                       {
                         "@type": "ListItem",
                         position: 1,
-                        name: 'Restaurants de Cuisine Marocaine',
+                        name: 'activities de Cuisine Marocaine',
                         url: `https://rents.ma/fr/activities/${city}/marocaine`,
                       },
                       {
                         "@type": "ListItem",
                         position: 2,
-                        name: 'Restaurants de Cuisine Internationale',
+                        name: 'activities de Cuisine Internationale',
                         url: `https://rents.ma/fr/activities/${city}/internationale`,
                       },
                       {
                         "@type": "ListItem",
                         position: 3,
-                        name: 'Restaurants Gastronomiques',
+                        name: 'activities Gastronomiques',
                         url: `https://rents.ma/fr/activities/${city}/gastronomique`,
                       },
                     ],
@@ -218,7 +218,7 @@ export default async function ActivitiesPageCity  ({ params })  {
 
 
 
-            {/* Render Restaurants Content */}
+
             <ActivitiesListViewCity listingData={listingData} params={params}  />
           </MainLayout>
         );

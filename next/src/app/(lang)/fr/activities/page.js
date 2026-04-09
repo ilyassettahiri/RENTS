@@ -152,7 +152,7 @@ export default async function ActivitiesPage() {
               />
 
 
-            {/* Render Restaurants Content */}
+
             <ActivitiesView listingData={listingData}/>
           </MainLayout>
         );

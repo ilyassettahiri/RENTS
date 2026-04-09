@@ -207,25 +207,11 @@ const config = {
             const paths = [ ];
 
 
-            if (listing.attributes.category === 'jobs') {
-              paths.push({
-                loc: `/${lang}/jobs/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
-                changefreq: 'daily',
-                priority: 1,
-
-              });
-            } else if (listing.attributes.category === 'services') {
+            if (listing.attributes.category === 'services') {
               paths.push({
                 loc: `/${lang}/services/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
                 changefreq: 'daily',
                 priority: 1,
-
-              });
-            } else if (listing.attributes.category === 'restaurants') {
-              paths.push({
-                  loc: `/${lang}/restaurants/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
-                  changefreq: 'daily',
-                  priority: 1,
 
               });
             } else if (listing.attributes.category === 'activities') {
@@ -303,14 +289,6 @@ const config = {
 
 
 
-        { loc: '/en/jobs', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/jobs', changefreq: 'weekly', priority: 0.6 },
-
-
-
-        { loc: '/en/restaurants', changefreq: 'weekly', priority: 0.6 },
-        { loc: '/fr/restaurants', changefreq: 'weekly', priority: 0.6 },
-
 
 
         { loc: '/en/services', changefreq: 'weekly', priority: 0.6 },
@@ -380,16 +358,8 @@ const config = {
 
       const servicePaths = languages.flatMap(lang =>
         cities.flatMap(city => [
-          {
-            loc: `/${lang}/jobs/${city.value}`,
 
 
-          },
-          {
-            loc: `/${lang}/restaurants/${city.value}`,
-
-
-          },
           {
             loc: `/${lang}/services/${city.value}`,
 

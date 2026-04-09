@@ -155,7 +155,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
   };
 
 
-  const type = category === 'tours' || category === 'excursions' || category === 'activities' || category === 'services' || category === 'jobs' || category === 'restaurants'
+  const type = category === 'tours' || category === 'excursions' || category === 'activities' || category === 'services' || category === 'jobs'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
@@ -179,9 +179,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
       return `${paths.job.root}/${city}/${type}/${url}`;
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
-    }
+
 
     return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
   };

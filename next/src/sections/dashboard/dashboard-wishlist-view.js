@@ -80,7 +80,7 @@ const categories = [
   'Shops',
   'Houses',
   'Mechanical-Tools',
-  'Restaurants',
+
   'Motorcycles',
   'Gym',
   'Musical',

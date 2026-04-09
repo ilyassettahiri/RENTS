@@ -76,7 +76,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
   };
 
 
-  const type = category === 'tours' || category === 'excursions' || category === 'activities' || category === 'services' || category === 'jobs' || category === 'restaurants'
+  const type = category === 'tours' || category === 'excursions' || category === 'activities' || category === 'services' || category === 'jobs'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
@@ -89,9 +89,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
       return `${paths.job.root}/${city}/${type}/${url}`;
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
-    }
+
 
     if (category === 'activities') {
       return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
@@ -272,9 +270,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
       return `${paths.job.root}/${city}/${type}/${url}`;
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
-    }
+
 
     if (category === 'activities') {
       return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category

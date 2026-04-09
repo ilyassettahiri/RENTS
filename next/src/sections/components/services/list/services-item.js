@@ -136,9 +136,6 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
       return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;  // Correct URL for jobs category
-    }
 
     if (category === 'tours') {
       return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
@@ -544,9 +541,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
       return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;  // Correct URL for jobs category
-    }
+
 
     if (category === 'tours') {
       return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
@@ -570,9 +565,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
       return `${title} - hire a professional in ${city} - RENTS.ma`;
     }
 
-    if (category === 'restaurants') {
-      return `${title} - book restaurant in ${city} - RENTS.ma`;
-    }
+
 
     if (category === 'tours') {
       return `${title} - book tour in ${city} - RENTS.ma`;

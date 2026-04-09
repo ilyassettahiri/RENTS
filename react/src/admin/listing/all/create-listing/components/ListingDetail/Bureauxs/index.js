@@ -159,7 +159,6 @@ const BureauxFacilities = [
   { value: 'heating_system', label: 'Heating system' },
   { value: 'reception', label: 'Reception' },
   { value: 'cafeteria', label: 'Cafeteria' },
-  { value: 'restaurant', label: 'Restaurant' },
   { value: 'shared_office_space', label: 'Shared office space' },
   { value: 'private_workspace', label: 'Private workspace' },
   { value: 'furniture', label: 'Furniture' },

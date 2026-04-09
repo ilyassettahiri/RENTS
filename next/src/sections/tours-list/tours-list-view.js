@@ -112,7 +112,7 @@ export default function ToursListView({ listingData }) {
     initialData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {
-      console.error('Failed to fetch initial restaurants:', error);
+      console.error('Failed to fetch initial tours:', error);
     },
   });
 

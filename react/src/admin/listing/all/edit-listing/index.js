@@ -102,7 +102,6 @@ import Powertools from 'admin/listing/all/create-listing/components/ListingDetai
 import Pressurewashers from 'admin/listing/all/create-listing/components/ListingDetail/Pressurewashers';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
-import Jobs from 'admin/listing/all/create-listing/components/ListingDetail/Jobs';
 
 import Boats from 'admin/listing/all/create-listing/components/ListingDetail/Boats';
 import Camions from 'admin/listing/all/create-listing/components/ListingDetail/Camions';
@@ -163,7 +162,6 @@ const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
 const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
-const JobsIcon = `${imagePath}/categories/Jobs.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
 const CamionsIcon = `${imagePath}/categories/Camions.svg`;
@@ -221,7 +219,6 @@ export {
   PowertoolsIcon,
   PressurewashersIcon,
   ServicesIcon,
-  JobsIcon,
 
   BoatsIcon,
   CamionsIcon,
@@ -2059,21 +2056,7 @@ function EditListing() {
 
             break;
           }
-          case 'restaurants': {
-            
-
-            setMobiliersData({
-              material: fetchedData.mobiliers.material || [],
-              theme: fetchedData.mobiliers.theme || '',
-              plantDecorations: fetchedData.mobiliers.plantDecorations || [],
-              lightDecorations: fetchedData.mobiliers.lightDecorations || [],
-              festiveDecorations: fetchedData.mobiliers.festiveDecorations || '',
-              otherEquipment: fetchedData.mobiliers.otherEquipment || [],
-              moreDetails: fetchedData.mobiliers.moreDetails || [],
-            });
-
-            break;
-          }
+         
           case 'tours': {
             
 
@@ -3171,8 +3154,6 @@ function EditListing() {
         return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={true}/>;
       case 'eclairage':
         return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
-      case 'restaurants':
-        return <Mobiliers onDataChange={updateMobiliersData} initialState={mobiliersData} isOpen={true}/>;
       case 'tours':
         return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={true}/>;
       case 'sound-systems':
@@ -3704,7 +3685,6 @@ function EditListing() {
             ...(selectedCategory.value === 'routers' && { routers: routersData }),
             ...(selectedCategory.value === 'tablets' && { tablettes: tablettesData }),
             ...(selectedCategory.value === 'eclairage' && { eclairages: eclairagesData }),
-            ...(selectedCategory.value === 'restaurants' && { mobiliers: mobiliersData }),
             ...(selectedCategory.value === 'tours' && { tours: toursData }),
             ...(selectedCategory.value === 'sound-systems' && { sonorisations: sonorisationsData }),
             ...(selectedCategory.value === 'tents' && { tentes: tentesData }),
@@ -3904,7 +3884,6 @@ function EditListing() {
                                         { value: "lands", label: t("Lands"), icon: TerrainsIcon },
                                         { value: "villas", label: t("Villas"), icon: VillasIcon },
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
-                                        { value: "jobs", label: t("Jobs"), icon: JobsIcon },
                                         { value: "audio", label: t("Audio"), icon: AudiosIcon },
                                         { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
                                         { value: "chargers", label: t("Chargers"), icon: ChargersIcon },
@@ -3937,7 +3916,6 @@ function EditListing() {
                                         { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
                                         { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
                                         //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
-                                        { value: "restaurants", label: t("Restaurants"), icon: MobiliersIcon },
                                         { value: "tours", label: t("Tours"), icon: ToursIcon },
                                         { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
                                         { value: "tents", label: t("Tents"), icon: TentesIcon }

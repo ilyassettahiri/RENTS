@@ -155,7 +155,7 @@ export default async function ToursPage() {
               />
 
 
-            {/* Render Restaurants Content */}
+
             <ToursView listingData={listingData}/>
           </MainLayout>
         );

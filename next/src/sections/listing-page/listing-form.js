@@ -55,7 +55,7 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
   };
 
 
-  const type = category === 'services' || category === 'jobs' || category === 'restaurants'
+  const type = category === 'services' || category === 'jobs'
     ? formatJobType(jobtype)
     : `${category}-for-rent`;
 
@@ -68,9 +68,7 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
       return `${paths.job.root}/${city}/${type}/${url}`;
     }
 
-    if (category === 'restaurants') {
-      return `${paths.restaurant.restaurants}/${city}/${type}/${url}`;
-    }
+
 
     return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
   };

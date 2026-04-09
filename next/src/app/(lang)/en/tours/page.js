@@ -137,7 +137,7 @@ export default async function ToursPage() {
                 url: 'https://rents.ma/en/tours',
                 description:
 
-                  'Explore the best restaurants in Morocco. Discover top-rated dining experiences and book your next meal with trusted listings.',
+                  'Explore the best tours in Morocco. Discover top-rated dining experiences and book your next meal with trusted listings.',
 
                 mainEntity: {
                   "@type": "ItemList",

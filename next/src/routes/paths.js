@@ -30,11 +30,7 @@ export const paths = (lang = 'en') => ({
 
   },
 
-  restaurant: {
-    root: `/${lang}/restaurants`,
-    restaurantt: `/${lang}/restaurant`,
-    restaurants: `/${lang}/restaurants`,
-  },
+
 
   tour: {
     root: `/${lang}/tours`,
@@ -55,11 +51,7 @@ export const paths = (lang = 'en') => ({
     activities: `/${lang}/activities`,
   },
 
-  job: {
-    root: `/${lang}/jobs`,
-    jobbs: `/${lang}/jobs`,
-    jobb: `/${lang}/job`,
-  },
+
 
   // E-learning
   eLearning: {

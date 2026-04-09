@@ -122,7 +122,7 @@ export default async function ActivitiesPageType ({ params }) {
         <MainLayout headerOnDark headerColor="white">
           <Script
             type="application/ld+json"
-            id="restaurants-type-page-structured-data"
+            id="activities-type-page-structured-data"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify({
                 "@context": "https://schema.org",

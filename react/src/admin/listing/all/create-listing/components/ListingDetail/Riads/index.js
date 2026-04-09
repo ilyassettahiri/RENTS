@@ -125,7 +125,6 @@ const RiadFacilities = [
   { value: 'Hammam', label: 'Hammam' },
   { value: 'Jacuzzi', label: 'Jacuzzi' },
   { value: 'Gym', label: 'Gym' },
-  { value: 'Restaurant', label: 'Restaurant' },
   { value: 'Spa', label: 'Spa' },
   { value: 'Airport', label: 'Airport' }
 ];

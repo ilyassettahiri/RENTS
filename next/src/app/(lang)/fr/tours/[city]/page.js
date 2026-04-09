@@ -207,7 +207,7 @@ export default async function ToursPageCity  ({ params })  {
 
 
 
-            {/* Render Restaurants Content */}
+
             <ToursListViewCity listingData={listingData} params={params}  />
           </MainLayout>
         );

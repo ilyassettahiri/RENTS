@@ -388,15 +388,7 @@ function renderSpecificationsByCategory(category, specifications) {
         />
       ));
 
-    case 'restaurants':
-      return validSpecifications.map(([key, value]) => (
-        <OverviewItem
-          key={key}
-          icon={`${imageBaseUrl}/categoryicons/mobiliers/${key}.svg`}
-          label={formatLabel(key)}
-          text={formatLabel(value)}
-        />
-      ));
+
 
     case 'motorcycles':
       return validSpecifications.map(([key, value]) => (
@@ -519,15 +511,7 @@ function renderSpecificationsByCategory(category, specifications) {
       ));
 
 
-    case 'jobs':
-        return validSpecifications.map(([key, value]) => (
-          <OverviewItem
-            key={key}
-            icon={`${imageBaseUrl}/categoryicons/jobs/${key}.svg`}
-            label={formatLabel(key)}
-            text={formatLabel(value)}
-          />
-        ));
+
 
     case 'sound-systems':
       return validSpecifications.map(([key, value]) => (
