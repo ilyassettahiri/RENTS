@@ -4,7 +4,6 @@
 
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
-import 'dayjs/locale/ar-sa';
 
 import dayjs from 'dayjs';
 import PropTypes from 'prop-types'; // Import PropTypes for type checking

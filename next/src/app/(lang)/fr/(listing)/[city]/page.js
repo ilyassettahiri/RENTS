@@ -117,7 +117,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/fr/${city}`,
       languages: {
         en: `https://rents.ma/en/${city}`,
-        ar: `https://rents.ma/ar/${city}`,
+
         fr: `https://rents.ma/fr/${city}`,
       },
     },
@@ -267,7 +267,7 @@ export default async function HomeCityPage  ({ params })  {
               Les appartements incluent studios traditionnels en médina et lofts modernes à Gueliz. Les voitures vont des citadines économiques aux SUV et voitures de luxe, à partir de 200 MAD/jour. Les motos et scooters offrent liberté et agilité, avec casques et antivols inclus.
               Les locations de surf comprennent planches et équipements, livrés aux plages proches. Les transports de groupe (minibus, autocars) facilitent les événements et excursions. Les bureaux et coworkings à ${city} offrent internet haut débit et salles de réunion.
               Les engins et outils (excavateurs, nettoyeurs, générateurs) sont disponibles pour chantiers et événements. Les vélos et VAE sont parfaits pour explorer la ville et ses environs. Les villas et riads proposent des cours privées, piscines et services de conciergerie.
-              Chaque prestataire est vérifié, les calendriers sont en temps réel, les paiements sécurisés et le support multilingue (FR/EN/AR) est disponible. Comparez, réservez et recevez une confirmation instantanée par e-mail et SMS.
+              Chaque prestataire est vérifié, les calendriers sont en temps réel, les paiements sécurisés et le support multilingue (FR/EN) est disponible. Comparez, réservez et recevez une confirmation instantanée par e-mail et SMS.
               Faites confiance à Rents.ma pour toutes vos locations à ${city} — simple, rapide et fiable.
             `}</p>
 

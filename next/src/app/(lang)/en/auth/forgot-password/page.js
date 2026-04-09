@@ -33,7 +33,7 @@ export async function generateMetadata() {
       canonical: 'https://rents.ma/en/auth/forgot-password',
       languages: {
         en: 'https://rents.ma/en/auth/forgot-password',
-        ar: 'https://rents.ma/ar/auth/forgot-password',
+
         fr: 'https://rents.ma/fr/auth/forgot-password',
       },
     },

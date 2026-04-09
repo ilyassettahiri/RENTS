@@ -191,7 +191,8 @@ const PRODUCT_SORT_OPTIONS = [
 export default function HomeViewCategory({listingData, params,category}) {
 
 
-
+  console.log("Listing Data:", listingData);
+  console.log("Category:", category);
 
   const searchParams = useSearchParams();
   const router = useRouter();

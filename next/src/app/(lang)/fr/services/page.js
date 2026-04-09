@@ -65,7 +65,7 @@ export const metadata = {
     canonical: 'https://rents.ma/fr/services',
     languages: {
       en: 'https://rents.ma/en/services',
-      ar: 'https://rents.ma/ar/services',
+
       fr: 'https://rents.ma/fr/services',
     },
   },

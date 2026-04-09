@@ -9,7 +9,7 @@ const config = {
   alternateRefs: [
     { hrefLang: 'en', href: 'https://rents.ma/en' },
     { hrefLang: 'fr', href: 'https://rents.ma/fr' },
-    { hrefLang: 'ar', href: 'https://rents.ma/ar' },
+
   ],
 
   additionalPaths: async (config) => {
@@ -28,7 +28,7 @@ const config = {
 
       const { listings, stores, articles } = response.data;
 
-      const languages = ['en', 'fr', 'ar'];
+      const languages = ['en', 'fr'];
 
 
 
@@ -302,45 +302,37 @@ const config = {
         { loc: '/fr', changefreq: 'weekly', priority: 0.6 },
 
 
-        { loc: '/ar/stores', changefreq: 'weekly', priority: 0.6 },
 
         { loc: '/en/jobs', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/jobs', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/jobs', changefreq: 'weekly', priority: 0.6 },
 
 
         { loc: '/en/restaurants', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/restaurants', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/restaurants', changefreq: 'weekly', priority: 0.6 },
 
 
         { loc: '/en/services', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/services', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/services', changefreq: 'weekly', priority: 0.6 },
 
 
         { loc: '/en/activities', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/activities', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/activities', changefreq: 'weekly', priority: 0.6 },
 
 
         { loc: '/en/tours', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/tours', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/tours', changefreq: 'weekly', priority: 0.6 },
 
 
         { loc: '/en/excursions', changefreq: 'weekly', priority: 0.6 },
         { loc: '/fr/excursions', changefreq: 'weekly', priority: 0.6 },
 
-        { loc: '/ar/excursions', changefreq: 'weekly', priority: 0.6 },
 
 
-        { loc: '/ar', changefreq: 'weekly', priority: 0.6 },
 
         // Homepage (default)
         { loc: '/', changefreq: 'weekly', priority: 0.6 },

@@ -34,7 +34,7 @@ export async function generateMetadata() {
       canonical: 'https://rents.ma/en/auth/login',
       languages: {
         en: 'https://rents.ma/en/auth/login',
-        ar: 'https://rents.ma/ar/auth/login',
+
         fr: 'https://rents.ma/fr/auth/login',
       },
     },

@@ -66,7 +66,7 @@ export const metadata = {
     canonical: 'https://rents.ma/en/excursions',
     languages: {
       en: 'https://rents.ma/en/excursions',
-      ar: 'https://rents.ma/ar/excursions',
+
       fr: 'https://rents.ma/fr/excursions',
     },
   },

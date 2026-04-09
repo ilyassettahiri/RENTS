@@ -108,7 +108,7 @@ export default function NavMobile({ data }) {
         </Scrollbar>
 
 
-          <Box gap={1.5} display="flex" sx={{ px: 2.5, py: 3 }}>
+          {/* <Box gap={1.5} display="flex" sx={{ px: 2.5, py: 3 }}>
               <Button
                 fullWidth
                 size="large"
@@ -120,7 +120,7 @@ export default function NavMobile({ data }) {
               >
                 {t('createListing')}
               </Button>
-          </Box>
+          </Box> */}
 
       </Drawer>
     </>

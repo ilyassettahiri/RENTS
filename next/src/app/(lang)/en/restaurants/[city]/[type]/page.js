@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/restaurants/${city}/${type}`,
       languages: {
         en: `https://rents.ma/en/restaurants/${city}/${type}`,
-        ar: `https://rents.ma/ar/restaurants/${city}/${type}`,
+
         fr: `https://rents.ma/fr/restaurants/${city}/${type}`,
       },
     },

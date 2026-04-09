@@ -40,7 +40,7 @@ export async function generateMetadata() {
       canonical: 'https://rents.ma/en/auth/password-reset',
       languages: {
         en: 'https://rents.ma/en/auth/password-reset',
-        ar: 'https://rents.ma/ar/auth/password-reset',
+
         fr: 'https://rents.ma/fr/auth/password-reset',
       },
     },

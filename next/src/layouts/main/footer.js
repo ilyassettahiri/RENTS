@@ -19,6 +19,7 @@ import Box from '@mui/material/Box';
 
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import Image from 'src/components/image';
 
 import AppleIcon from 'src/assets/icons/AppleIcon';
 import GooglePlayIcon from 'src/assets/icons/GooglePlayIcon';
@@ -27,16 +28,7 @@ import GooglePlayIcon from 'src/assets/icons/GooglePlayIcon';
 import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 
-const StyledAppStoreButton = styled(Button)(({ theme }) => ({
-  flexShrink: 0,
-  padding: '2px 12px',
-  color: theme.palette.common.white,
-  border: `solid 1px ${alpha(theme.palette.common.black, 0.24)}`,
-  background: `linear-gradient(180deg, ${theme.palette.grey[900]} 0%, ${theme.palette.common.black} 100%)`,
-  [`& .${buttonClasses.startIcon}`]: {
-    marginLeft: 0,
-  },
-}));
+
 
 // ----------------------------------------------------------------------
 
@@ -47,91 +39,86 @@ const pageLinks = [
     subheader: 'Immobilier',
     items: [
       { value: 'apartments', title: 'Apartments',  },
-      { value: 'offices', title: 'Offices',  },
-      { value: 'shops', title: 'Shops',  },
-      { value: 'houses', title: 'Houses',  },
-      { value: 'riads', title: 'Riads',  },
-      { value: 'lands', title: 'Lands',  },
+
       { value: 'villas', title: 'Villas',  },
 
+      { value: 'riads', title: 'Riads',  },
+
+      { value: 'houses', title: 'Houses',  },
+      { value: 'offices', title: 'Offices',  },
 
     ],
   },
 
-  {
+
+    {
     order: '2',
-    subheader: 'MaterielProfessionnel',
-    items: [
-      { value: 'electrical-tools', title: 'Electrical Tools',  },
-      { value: 'ladders', title: 'Ladders',  },
-      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
-      { value: 'power-tools', title: 'Power Tools',  },
-      { value: 'pressure-washers', title: 'Pressure Washers',  },
-      { value: 'caravans', title: 'Caravans',  },
-      { value: 'airport-taxis', title: 'Airport Taxis',  },
-    ],
-  },
-
-  {
-    order: '3',
-    subheader: 'EquipementpourEvenements',
-    items: [
-      { value: 'eclairage', title: 'Eclairage',  },
-
-
-
-      { value: 'tents', title: 'Tents',  },
-      { value: 'clothes', title: 'Clothes',  },
-      { value: 'jewelry', title: 'Jewelry',  },
-      { value: 'furniture', title: 'Furniture',  },
-      { value: 'home-appliances', title: 'Home Appliances',  },
-      { value: 'tents', title: 'Tents',  },
-    ],
-  },
-
-
-
-  {
-    order: '4',
-    subheader: 'BienetreSport',
-    items: [
-
-      { value: 'boxing', title: 'Boxing',  },
-      { value: 'diving', title: 'Diving',  },
-      { value: 'football', title: 'Football',  },
-      { value: 'golf', title: 'Golf',  },
-
-      { value: 'gym', title: 'Gym',  },
-      { value: 'surf', title: 'Surf',  },
-      { value: 'tennis', title: 'Tennis',  },
-    ],
-  },
-
-  {
-    order: '5',
     subheader: 'Vehicule',
     items: [
-      { value: 'boats', title: 'Boats',  },
-      { value: 'trucks', title: 'Trucks',  },
+
+
 
       { value: 'cars', title: 'Cars',  },
-      { value: 'engins', title: 'Engins',  },
+
       { value: 'motorcycles', title: 'Motorcycles',  },
       { value: 'scooters', title: 'Scooters',  },
-
+      { value: 'boats', title: 'Boats',  },
       { value: 'transportation', title: 'Transportation',  },
 
     ],
   },
 
 
+
   {
-    order: '6',
+    order: '3',
+    subheader: 'BienetreSport',
+    items: [
+
+      { value: 'surf', title: 'Surf',  },
+      { value: 'tennis', title: 'Tennis',  },
+      { value: 'diving', title: 'Diving',  },
+      { value: 'football', title: 'Football',  },
+      { value: 'golf', title: 'Golf',  },
+
+
+
+    ],
+  },
+
+
+
+
+
+
+  {
+    order: '4',
+    subheader: 'EquipementpourEvenements',
+    items: [
+
+
+
+
+
+      { value: 'clothes', title: 'Clothes',  },
+      { value: 'jewelry', title: 'Jewelry',  },
+      { value: 'furniture', title: 'Furniture',  },
+      { value: 'tents', title: 'Tents',  },
+      { value: 'home-appliances', title: 'Home Appliances',  },
+
+    ],
+  },
+
+
+
+
+  {
+    order: '5',
     subheader: 'Electronic',
     items: [
-      { value: 'audio', title: 'Audio',  },
+
       { value: 'cameras', title: 'Cameras',  },
-      { value: 'chargers', title: 'Chargers',  },
+
       { value: 'drones', title: 'Drones',  },
 
       { value: 'laptops', title: 'Laptops',  },
@@ -145,19 +132,34 @@ const pageLinks = [
 
 
   {
-    order: '7',
+    order: '6',
     subheader: 'LoisirsetDivertissements',
     items: [
 
       { value: 'books', title: 'Books',  },
       { value: 'musical', title: 'Musical',  },
-      { value: 'routers', title: 'Routers',  },
+
       { value: 'tablets', title: 'Tablets',  },
       { value: 'gaming', title: 'Gaming',  },
-      { value: 'hunting', title: 'Hunting',  },
+
+      { value: 'airport-taxis', title: 'Airport Taxis',  },
+
     ],
   },
 
+    {
+    order: '7',
+    subheader: 'MaterielProfessionnel',
+    items: [
+      { value: 'electrical-tools', title: 'Electrical Tools',  },
+
+      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
+      { value: 'power-tools', title: 'Power Tools',  },
+      { value: 'pressure-washers', title: 'Pressure Washers',  },
+      { value: 'caravans', title: 'Caravans',  },
+
+    ],
+  },
 
 
 
@@ -250,17 +252,28 @@ export default function Footer() {
 
 
                     <Box sx={{ width: '30%' }}>
-                      <Logo sx={{ width: 120,  }} />
 
-                      <Typography  gutterBottom sx={{ my: 2, typography: 'h6' }}>
+
+                      <Typography  gutterBottom sx={{ mb: 2, typography: 'h6' }}>
                         Social
                       </Typography>
                       <SocialMediaIcons />
 
                       <Typography  gutterBottom sx={{ my:2, typography: 'h6' }}>
-                        Apps
+                        Payment
                       </Typography>
-                      <AppStoreButton />
+
+                              <Image
+                                alt="Payment Method"
+                                src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/payment.png`}
+
+                                sx={{
+                                  width: '60%',
+                                  height: 'auto',
+                                }}
+
+                              />
+
                     </Box>
 
 
@@ -298,8 +311,8 @@ export default function Footer() {
                           Company: RENTS S.A.R.L
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Address: Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue,
-                            Fh 500 – Dakhla District, Agadir 80000, Morocco
+                            Address: Mamounia Galleries, Hassan Bounaamani Avenue,
+                            Agadir 80000, Morocco
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           Phone: +212 631-724613
@@ -318,15 +331,25 @@ export default function Footer() {
                     <Stack spacing={4}>
                       {/* First section: Logo / Social / Apps */}
                       <Box>
-                        <Logo sx={{ width: 120, }} />
+
                         <Typography  sx={{ color: 'black',my:2, typography: 'h6' }}>
                           Social
                         </Typography>
                         <SocialMediaIcons />
                         <Typography  sx={{ color: 'black', my: 2,typography: 'h6' }}>
-                          Apps
+                          Payment Method
                         </Typography>
-                        <AppStoreButton />
+                              <Image
+                                alt="Payment Method"
+                                src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/payment.png`}
+
+                                sx={{
+                                  width: '60%',
+                                  height: 'auto',
+                                }}
+
+                              />
+
                       </Box>
 
                       {/* Second section: Important Links */}
@@ -387,10 +410,10 @@ export default function Footer() {
             <Stack
 
             alignItems="center"
-            sx={{  py: 3, textAlign: 'center',bgcolor: '#f1f1f2',  }}
+            sx={{  py: 2, textAlign: 'center',bgcolor: '#f1f1f2',  }}
             >
             <Typography variant="caption" >
-              © 2025 RENTS, Rental Marketplace in Morocco. {t('allRightsReserved')}
+              © 2025 RENTS. {t('allRightsReserved')}
             </Typography>
 
 
@@ -454,33 +477,3 @@ ListDesktop.propTypes = {
 };
 
 
-
-function AppStoreButton({ ...other }) {
-  return (
-    <Stack direction="row" flexWrap="wrap" spacing={2} {...other}>
-      <StyledAppStoreButton startIcon={<AppleIcon width={28} />}>
-        <Stack alignItems="flex-start">
-          <Typography variant="caption" sx={{ opacity: 0.72 }}>
-            Download on the
-          </Typography>
-
-          <Typography  sx={{ mt: -0.5, typography: 'subtitle1' }}>
-            Apple Store
-          </Typography>
-        </Stack>
-      </StyledAppStoreButton>
-
-      <StyledAppStoreButton startIcon={<GooglePlayIcon width={28} />}>
-        <Stack alignItems="flex-start">
-          <Typography variant="caption" sx={{ opacity: 0.72 }}>
-            Download from
-          </Typography>
-
-          <Typography  sx={{ mt: -0.5,typography: 'subtitle1' }}>
-            Google Play
-          </Typography>
-        </Stack>
-      </StyledAppStoreButton>
-    </Stack>
-  );
-}

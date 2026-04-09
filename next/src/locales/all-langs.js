@@ -4,7 +4,7 @@
 import {
   frFR as frFRCore,
 
-  arSA as arSACore,
+
 } from '@mui/material/locale';
 // date pickers (MUI)
 import {
@@ -38,16 +38,7 @@ export const allLangs = [
     },
   },
 
-  {
-    value: 'ar',
-    label: 'Arabic',
-    countryCode: 'SA',
-    adapterLocale: 'ar-sa',
-    numberFormat: { code: 'ar-MA', currency: 'MAD' },
-    systemValue: {
-      components: { ...arSACore.components,  },
-    },
-  },
+
 ];
 
 /**

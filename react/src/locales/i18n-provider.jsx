@@ -19,7 +19,7 @@ i18n
     resources: {
       en: { translation: enTranslation },
       fr: { translation: frTranslation },
-      ar: { translation: arTranslation },
+      
     },
     fallbackLng: 'en', // Fallback language
     debug: true, // Enable debug mode in development

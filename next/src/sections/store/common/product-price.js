@@ -22,7 +22,7 @@ const conversionRates = {
 const languageCurrencyMap = {
   en: 'USD',
   fr: 'EUR',
-  ar: 'MAD',
+
 };
 
 

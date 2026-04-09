@@ -16,7 +16,6 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
-import 'dayjs/locale/ar';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useRouter } from 'src/routes/hooks';
 

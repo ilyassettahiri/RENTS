@@ -52,7 +52,7 @@ export const metadata = {
     canonical: 'https://rents.ma',
     languages: {
       en: 'https://rents.ma/en',
-      ar: 'https://rents.ma/ar',
+
       fr: 'https://rents.ma/fr',
     },
   },

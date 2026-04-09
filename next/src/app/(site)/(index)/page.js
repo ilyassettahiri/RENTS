@@ -53,7 +53,7 @@ export const metadata = {
     canonical: '/',
     languages: {
       en: '/en',
-      ar: '/ar/',
+
       fr: '/fr/',
     },
   },

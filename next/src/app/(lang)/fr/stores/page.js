@@ -39,7 +39,7 @@ export async function generateMetadata() {
       canonical: 'https://rents.ma/fr/stores',
       languages: {
         en: 'https://rents.ma/en/stores',
-        ar: 'https://rents.ma/ar/stores',
+
         fr: 'https://rents.ma/fr/stores',
       },
     },

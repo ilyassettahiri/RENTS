@@ -227,7 +227,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/${city}/${singular}-rentals`,
       languages: {
         en: `https://rents.ma/en/${city}/${singular}-rentals`,
-        ar: `https://rents.ma/ar/${city}/${singular}-rentals`,
+
         fr: `https://rents.ma/fr/${city}/${singular}-rentals`,
       },
     },

@@ -90,7 +90,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/fr/excursions/${city}`,
       languages: {
         en: `https://rents.ma/en/excursions/${city}`,
-        ar: `https://rents.ma/ar/excursions/${city}`,
+
         fr: `https://rents.ma/fr/excursions/${city}`,
       },
     },

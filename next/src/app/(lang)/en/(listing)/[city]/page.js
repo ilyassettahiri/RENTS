@@ -117,7 +117,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/${city}`,
       languages: {
         en: `https://rents.ma/en/${city}`,
-        ar: `https://rents.ma/ar/${city}`,
+
         fr: `https://rents.ma/fr/${city}`,
       },
     },
@@ -315,7 +315,7 @@ export default async function HomeCityPage({ params }) {
 
                   Sports enthusiasts can rent golf clubs at championship courses, tennis rackets at local clubs, football gear for pickup matches, and home-gym equipment for private use.
 
-                  Serving every neighborhood—from the medina to the modern districts—Rents.ma ensures real-time availability, secure payments (credit card, mobile money), optional insurance packages, verified reviews, and multilingual support (EN/FR/AR). Compare prices, read feedback, and book in minutes.
+                  Serving every neighborhood—from the medina to the modern districts—Rents.ma ensures real-time availability, secure payments (credit card, mobile money), optional insurance packages, verified reviews, and multilingual support (EN/FR). Compare prices, read feedback, and book in minutes.
 
                   Discover why ${city} locals and visitors alike trust Rents.ma for all their rental needs—start your next booking today and unlock the full spectrum of rentals in ${city}.
                   `}</p>

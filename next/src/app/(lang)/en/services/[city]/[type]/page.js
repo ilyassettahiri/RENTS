@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/services/${city}/${type}`,
       languages: {
         en: `https://rents.ma/en/services/${city}/${type}`,
-        ar: `https://rents.ma/ar/services/${city}/${type}`,
+
         fr: `https://rents.ma/fr/services/${city}/${type}`,
       },
     },

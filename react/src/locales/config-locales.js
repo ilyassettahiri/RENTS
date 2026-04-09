@@ -40,9 +40,5 @@ export const changeLangMessages = {
     error: '更改语言时出错！',
     loading: '加载中...',
   },
-  ar: {
-    success: 'تم تغيير اللغة!',
-    error: 'خطأ في تغيير اللغة!',
-    loading: 'جارٍ التحميل...',
-  },
+ 
 };

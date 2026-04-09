@@ -63,7 +63,7 @@ export const metadata = {
     canonical: 'https://rents.ma/fr/restaurants',
     languages: {
       en: 'https://rents.ma/en/restaurants',
-      ar: 'https://rents.ma/ar/restaurants',
+
       fr: 'https://rents.ma/fr/restaurants',
     },
   },

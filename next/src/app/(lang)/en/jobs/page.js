@@ -65,7 +65,7 @@ export async function generateMetadata() {
       canonical: 'https://rents.ma/en/jobs',
       languages: {
         en: 'https://rents.ma/en/jobs',
-        ar: 'https://rents.ma/ar/jobs',
+
         fr: 'https://rents.ma/fr/jobs',
       },
     },
