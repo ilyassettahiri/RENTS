@@ -44,8 +44,8 @@ const pageLinks = [
 
       { value: 'riads', title: 'Riads',  },
 
-      { value: 'houses', title: 'Houses',  },
-      { value: 'offices', title: 'Offices',  },
+      { value: 'surf', title: 'Surf',  },
+
 
     ],
   },
@@ -62,8 +62,10 @@ const pageLinks = [
 
       { value: 'motorcycles', title: 'Motorcycles',  },
       { value: 'scooters', title: 'Scooters',  },
-      { value: 'boats', title: 'Boats',  },
+
       { value: 'transportation', title: 'Transportation',  },
+
+
 
     ],
   },
@@ -75,16 +77,22 @@ const pageLinks = [
     subheader: 'BienetreSport',
     items: [
 
-      { value: 'surf', title: 'Surf',  },
-      { value: 'tennis', title: 'Tennis',  },
-      { value: 'diving', title: 'Diving',  },
-      { value: 'football', title: 'Football',  },
-      { value: 'golf', title: 'Golf',  },
 
+      { value: 'diving', title: 'Diving',  },
+
+
+      { value: 'clothes', title: 'Clothes',  },
+
+      { value: 'tents', title: 'Tents',  },
+      { value: 'home-appliances', title: 'Home Appliances',  },
 
 
     ],
   },
+
+
+
+
 
 
 
@@ -93,70 +101,34 @@ const pageLinks = [
 
   {
     order: '4',
-    subheader: 'EquipementpourEvenements',
-    items: [
-
-
-
-
-
-      { value: 'clothes', title: 'Clothes',  },
-      { value: 'jewelry', title: 'Jewelry',  },
-      { value: 'furniture', title: 'Furniture',  },
-      { value: 'tents', title: 'Tents',  },
-      { value: 'home-appliances', title: 'Home Appliances',  },
-
-    ],
-  },
-
-
-
-
-  {
-    order: '5',
     subheader: 'Electronic',
     items: [
 
       { value: 'cameras', title: 'Cameras',  },
 
-      { value: 'drones', title: 'Drones',  },
-
-      { value: 'laptops', title: 'Laptops',  },
-      { value: 'lighting', title: 'Lighting',  },
-      { value: 'printers', title: 'Printers',  },
-
-
-    ],
-  },
-
-
-
-  {
-    order: '6',
-    subheader: 'LoisirsetDivertissements',
-    items: [
-
-      { value: 'books', title: 'Books',  },
-      { value: 'musical', title: 'Musical',  },
-
-      { value: 'tablets', title: 'Tablets',  },
-      { value: 'gaming', title: 'Gaming',  },
+      { value: 'boats', title: 'Boats',  },
 
       { value: 'airport-taxis', title: 'Airport Taxis',  },
+      { value: 'pressure-washers', title: 'Pressure Washers',  },
 
     ],
   },
 
+
+
+
+
     {
-    order: '7',
+    order: '5',
     subheader: 'MaterielProfessionnel',
     items: [
       { value: 'electrical-tools', title: 'Electrical Tools',  },
 
       { value: 'mechanical-tools', title: 'Mechanical Tools',  },
       { value: 'power-tools', title: 'Power Tools',  },
-      { value: 'pressure-washers', title: 'Pressure Washers',  },
-      { value: 'caravans', title: 'Caravans',  },
+
+       { value: 'caravans', title: 'Caravans',  },
+
 
     ],
   },
@@ -208,6 +180,9 @@ export default function Footer() {
 
             }}
           >
+
+          {/*
+
             <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
 
 
@@ -217,7 +192,7 @@ export default function Footer() {
                 <Box
                   sx={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(7, 1fr)', // Adjust number of columns
+                    gridTemplateColumns: 'repeat(5, 1fr)', // Adjust number of columns
                     gap: 1, // Spacing between items
                   }}
                 >
@@ -245,7 +220,7 @@ export default function Footer() {
                 display: { xs: 'none', md: 'block' }  // hide on xs, show on md+
               }}
             />
-
+           */}
 
                 <Box sx={{ display: { xs: 'none', md: 'block' } }}>
                   <Stack direction="row" spacing={8} alignItems="flex-start">

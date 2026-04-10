@@ -88,42 +88,39 @@ const categories = [
   { value: 'riads', label: 'Riads' },
 
   { value: 'scooters', label: 'Scooters' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'trucks', label: 'Trucks' },
+
+
   { value: 'caravans', label: 'Caravans' },
 
-  { value: 'clothes', label: 'Clothes' },
-  { value: 'engins', label: 'Engins' },
-  { value: 'drones', label: 'Drones' },
-  { value: 'offices', label: 'Offices' },
+  { value: 'cameras', label: 'Cameras' },
+
+
   { value: 'electrical-tools', label: 'Electrical Tools' },
 
 
 
-  { value: 'home-appliances', label: 'Home Appliances' },
 
 
-  { value: 'houses', label: 'Houses' },
+
   { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 
 
 
-  { value: 'cameras', label: 'Cameras' },
-
-
-
-  { value: 'tents', label: 'Tents' },
 
 
 
 
-  { value: 'sound-systems', label: 'Sound Systems' },
+
+
+
+
+
 
 
   { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
+
 
 ];
 
@@ -138,8 +135,7 @@ const seoCategoryMap = {
   cars:              'car',
   villas:            'villa',
   apartments:        'apartment',
-  houses:            'house',
-  offices:           'office',
+
 
 
   transportation:    'transportation',
@@ -148,33 +144,29 @@ const seoCategoryMap = {
   'airport-taxis':   'airport-taxi',
   riads:             'riad',
   scooters:          'scooter',
-  diving:            'diving',
-  trucks:            'truck',
+
   caravans:          'caravan',
-  clothes:           'clothing',
-  engins:            'engin',
-  drones:            'drone',
+
+
 
   'electrical-tools':'electrical-tool',
 
 
 
-  'home-appliances':'home-appliance',
 
 
 
   'mechanical-tools':'mechanical-tool',
 
   cameras:           'camera',
-  tents:             'tent',
 
 
 
 
-  'sound-systems':  'sound-system',
+
 
   'power-tools':     'power-tool',
-  'pressure-washers':'pressure-washer',
+
 
 };
 

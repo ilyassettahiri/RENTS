@@ -33,132 +33,123 @@ const config = {
 
 
 
-      const categories = [
-
-        { value: 'motorcycles', label: 'Motorcycles' },
-
-        { value: 'surf', label: 'Surf' },
 
 
+    const categories = [
 
-        { value: 'cars', label: 'Cars' },
-        { value: 'villas', label: 'Villas' },
-        { value: 'apartments', label: 'Apartments' },
+      { value: 'motorcycles', label: 'Motorcycles' },
+
+      { value: 'surf', label: 'Surf' },
 
 
 
-
-
-
-        { value: 'transportation', label: 'Transportation' },
+      { value: 'cars', label: 'Cars' },
+      { value: 'villas', label: 'Villas' },
+      { value: 'apartments', label: 'Apartments' },
 
 
 
 
 
-        { value: 'bicycles', label: 'Bicycles' },
 
-
-        { value: 'boats', label: 'Boats' },
-
-        { value: 'airport-taxis', label: 'Airport Taxis' },
-        { value: 'riads', label: 'Riads' },
-
-        { value: 'scooters', label: 'Scooters' },
-        { value: 'diving', label: 'Diving' },
-        { value: 'trucks', label: 'Trucks' },
-        { value: 'caravans', label: 'Caravans' },
-
-        { value: 'clothes', label: 'Clothes' },
-        { value: 'engins', label: 'Engins' },
-        { value: 'drones', label: 'Drones' },
-        { value: 'offices', label: 'Offices' },
-        { value: 'electrical-tools', label: 'Electrical Tools' },
-
-
-
-        { value: 'home-appliances', label: 'Home Appliances' },
-
-
-        { value: 'houses', label: 'Houses' },
-        { value: 'mechanical-tools', label: 'Mechanical Tools' },
+      { value: 'transportation', label: 'Transportation' },
 
 
 
 
 
-        { value: 'cameras', label: 'Cameras' },
+      { value: 'bicycles', label: 'Bicycles' },
+
+
+      { value: 'boats', label: 'Boats' },
+
+      { value: 'airport-taxis', label: 'Airport Taxis' },
+      { value: 'riads', label: 'Riads' },
+
+      { value: 'scooters', label: 'Scooters' },
+
+
+      { value: 'caravans', label: 'Caravans' },
+
+      { value: 'cameras', label: 'Cameras' },
+
+
+      { value: 'electrical-tools', label: 'Electrical Tools' },
 
 
 
-        { value: 'tents', label: 'Tents' },
+
+
+
+      { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 
 
-        { value: 'sound-systems', label: 'Sound Systems' },
-
-
-        { value: 'power-tools', label: 'Power Tools' },
-        { value: 'pressure-washers', label: 'Pressure Washers' },
-
-      ];
 
 
 
-      const seoCategoryMap = {
-        cars:              'car',
-        motorcycles:       'motorcycle',
-        surf:              'surf',
-        transportation:    'transportation',
-        bicycles:          'bicycle',
-        boats:             'boat',
-        'airport-taxis':   'airport-taxi',
-        riads:             'riad',
-        scooters:          'scooter',
-        diving:            'diving',
-        trucks:            'truck',
-        caravans:          'caravan',
-        clothes:           'clothing',
-        engins:            'engin',
-        drones:            'drone',
-        'electrical-tools':'electrical-tool',
-        football:          'football',
-        tennis:            'tennis',
-        furniture:         'furniture',
-        gaming:            'gaming',
-        golf:              'golf',
-        'home-appliances':'home-appliance',
-        jewelry:           'jewelry',
-
-        lighting:          'lighting',
-        books:             'book',
-        shops:             'shop',
-        'mechanical-tools':'mechanical-tool',
-        boxing:            'boxing',
-        cameras:           'camera',
-        tents:             'tent',
-        lands:             'land',
-        audio:             'audio',
-        tablets:           'tablet',
-        laptops:           'laptop',
-        'sound-systems':   'sound-system',
-        routers:           'router',
-        chargers:          'charger',
-        gym:               'gym',
-        musical:           'musical-instrument',
-        'power-tools':     'power-tool',
-        'pressure-washers':'pressure-washer',
-        printers:          'printer',
-        hunting:           'hunting',
-        billiard:          'billiard',
 
 
-        villas:            'villa',
-        apartments:        'apartment',
-        houses:            'house',
-        offices:           'office',
-      };
+
+
+
+
+
+
+
+      { value: 'power-tools', label: 'Power Tools' },
+
+
+    ];
+
+
+
+    const seoCategoryMap = {
+
+      motorcycles:       'motorcycle',
+      surf:              'surf',
+
+
+      cars:              'car',
+      villas:            'villa',
+      apartments:        'apartment',
+
+
+
+      transportation:    'transportation',
+      bicycles:          'bicycle',
+      boats:             'boat',
+      'airport-taxis':   'airport-taxi',
+      riads:             'riad',
+      scooters:          'scooter',
+
+      caravans:          'caravan',
+
+
+
+      'electrical-tools':'electrical-tool',
+
+
+
+
+
+
+      'mechanical-tools':'mechanical-tool',
+
+      cameras:           'camera',
+
+
+
+
+
+
+      'power-tools':     'power-tool',
+
+
+    };
+
+
 
 
       const cities = [
