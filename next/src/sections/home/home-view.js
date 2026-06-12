@@ -119,7 +119,6 @@ const categories = [
 
 
 
-  { value: 'power-tools', label: 'Power Tools' },
 
 
 ];

@@ -74,7 +74,7 @@ export default function ListingView({ params, listingData}) {
 
   const { t } = useTranslation();
 
-
+  //console.log(listingData);
 
   const [favorites, setFavorites] = useState(listingData.favorites || []);
 

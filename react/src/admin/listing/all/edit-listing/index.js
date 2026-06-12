@@ -49,65 +49,33 @@ import CrudService from "services/cruds-service";
 
 
 
-import Billiards from 'admin/listing/all/create-listing/components/ListingDetail/Billiards';
-import Boxings from 'admin/listing/all/create-listing/components/ListingDetail/Boxings';
-import Divings from 'admin/listing/all/create-listing/components/ListingDetail/Divings';
-import Footballs from 'admin/listing/all/create-listing/components/ListingDetail/Footballs';
-import Golfs from 'admin/listing/all/create-listing/components/ListingDetail/Golfs';
-import Huntings from 'admin/listing/all/create-listing/components/ListingDetail/Huntings';
-import Musculations from 'admin/listing/all/create-listing/components/ListingDetail/Musculations';
 import Surfs from 'admin/listing/all/create-listing/components/ListingDetail/Surfs';
-import Tennis from 'admin/listing/all/create-listing/components/ListingDetail/Tennis';
 
-import Audios from 'admin/listing/all/create-listing/components/ListingDetail/Audios';
+
 import Cameras from 'admin/listing/all/create-listing/components/ListingDetail/Cameras';
-import Chargers from 'admin/listing/all/create-listing/components/ListingDetail/Chargers';
-import Drones from 'admin/listing/all/create-listing/components/ListingDetail/Drones';
-import Gamings from 'admin/listing/all/create-listing/components/ListingDetail/Gamings';
-import Laptops from 'admin/listing/all/create-listing/components/ListingDetail/Laptops';
-import Lightings from 'admin/listing/all/create-listing/components/ListingDetail/Lightings';
-import Printers from 'admin/listing/all/create-listing/components/ListingDetail/Printers';
-import Routers from 'admin/listing/all/create-listing/components/ListingDetail/Routers';
-import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail/Tablettes';
 import HighLight from "admin/listing/all/create-listing/components/HighLight";
 
-import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
-import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
-import Sonorisations from 'admin/listing/all/create-listing/components/ListingDetail/Sonorisations';
-import Tentes from 'admin/listing/all/create-listing/components/ListingDetail/Tentes';
 
-import Clothes from 'admin/listing/all/create-listing/components/ListingDetail/Clothes';
-import Jewelrys from 'admin/listing/all/create-listing/components/ListingDetail/Jewelrys';
 
 import Apartments from 'admin/listing/all/create-listing/components/ListingDetail/Apartments';
-import Bureauxs from 'admin/listing/all/create-listing/components/ListingDetail/Bureauxs';
-import Magasins from 'admin/listing/all/create-listing/components/ListingDetail/Magasins';
-import Maisons from 'admin/listing/all/create-listing/components/ListingDetail/Maisons';
+
 import Riads from 'admin/listing/all/create-listing/components/ListingDetail/Riads';
-import Terrains from 'admin/listing/all/create-listing/components/ListingDetail/Terrains';
+
 import Villas from 'admin/listing/all/create-listing/components/ListingDetail/Villas';
 
 import Activities from 'admin/listing/all/create-listing/components/ListingDetail/Activities';
-import Livres from 'admin/listing/all/create-listing/components/ListingDetail/Livres';
-import Musicals from 'admin/listing/all/create-listing/components/ListingDetail/Musicals';
 
-import Furnitures from 'admin/listing/all/create-listing/components/ListingDetail/Furnitures';
-import Houseappliances from 'admin/listing/all/create-listing/components/ListingDetail/Houseappliances';
 
 import Electricaltools from 'admin/listing/all/create-listing/components/ListingDetail/Electricaltools';
 import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 import Mechanicaltools from 'admin/listing/all/create-listing/components/ListingDetail/Mechanicaltools';
-import Powertools from 'admin/listing/all/create-listing/components/ListingDetail/Powertools';
-import Pressurewashers from 'admin/listing/all/create-listing/components/ListingDetail/Pressurewashers';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
 
 import Boats from 'admin/listing/all/create-listing/components/ListingDetail/Boats';
-import Camions from 'admin/listing/all/create-listing/components/ListingDetail/Camions';
 import Caravans from 'admin/listing/all/create-listing/components/ListingDetail/Caravans';
 import Cars from 'admin/listing/all/create-listing/components/ListingDetail/Cars';
-import Engins from 'admin/listing/all/create-listing/components/ListingDetail/Engins';
 import Motos from 'admin/listing/all/create-listing/components/ListingDetail/Motos';
 import Scooters from 'admin/listing/all/create-listing/components/ListingDetail/Scooters';
 import Taxiaeroports from 'admin/listing/all/create-listing/components/ListingDetail/Taxiaeroports';
@@ -118,56 +86,26 @@ import Velos from 'admin/listing/all/create-listing/components/ListingDetail/Vel
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 // Define the dynamic paths for each image
-const BilliardsIcon = `${imagePath}/categories/Billiards.svg`;
-const BoxingsIcon = `${imagePath}/categories/Boxings.svg`;
-const DivingsIcon = `${imagePath}/categories/Divings.svg`;
-const FootballsIcon = `${imagePath}/categories/Footballs.svg`;
-const GolfsIcon = `${imagePath}/categories/Golfs.svg`;
-const HuntingsIcon = `${imagePath}/categories/Huntings.svg`;
-const MusculationsIcon = `${imagePath}/categories/Musculations.svg`;
+
 const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
-const TennisIcon = `${imagePath}/categories/Tennis.svg`;
-const AudiosIcon = `${imagePath}/categories/Audios.svg`;
+
 const CamerasIcon = `${imagePath}/categories/Cameras.svg`;
-const ChargersIcon = `${imagePath}/categories/Chargers.svg`;
-const DronesIcon = `${imagePath}/categories/Drones.svg`;
-const GamingsIcon = `${imagePath}/categories/Gamings.svg`;
-const LaptopsIcon = `${imagePath}/categories/Laptops.svg`;
-const LightingsIcon = `${imagePath}/categories/Lightings.svg`;
-const PrintersIcon = `${imagePath}/categories/Printers.svg`;
-const RoutersIcon = `${imagePath}/categories/Routers.svg`;
-const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
-const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
-const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
-const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
-const TentesIcon = `${imagePath}/categories/Tentes.svg`;
-const ClothesIcon = `${imagePath}/categories/Clothes.svg`;
-const JewelrysIcon = `${imagePath}/categories/Jewelrys.svg`;
 const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
-const BureauxsIcon = `${imagePath}/categories/Bureauxs.svg`;
-const MagasinsIcon = `${imagePath}/categories/Magasins.svg`;
-const MaisonsIcon = `${imagePath}/categories/Maisons.svg`;
+
+
 const RiadsIcon = `${imagePath}/categories/Riads.svg`;
-const TerrainsIcon = `${imagePath}/categories/Terrains.svg`;
+
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const LivresIcon = `${imagePath}/categories/Livres.svg`;
-const MusicalsIcon = `${imagePath}/categories/Musicals.svg`;
-const FurnituresIcon = `${imagePath}/categories/Furnitures.svg`;
-const HouseappliancesIcon = `${imagePath}/categories/Houseappliances.svg`;
 const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
 const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
-const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
-const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
-const CamionsIcon = `${imagePath}/categories/Camions.svg`;
 const CaravansIcon = `${imagePath}/categories/Caravans.svg`;
 const CarsIcon = `${imagePath}/categories/Cars.svg`;
-const EnginsIcon = `${imagePath}/categories/Engins.svg`;
 const MotosIcon = `${imagePath}/categories/Motos.svg`;
 const ScootersIcon = `${imagePath}/categories/Scooters.svg`;
 const TaxiaeroportsIcon = `${imagePath}/categories/Taxiaeroports.svg`;
@@ -175,56 +113,35 @@ const TransportationsIcon = `${imagePath}/categories/Transportations.svg`;
 const VelosIcon = `${imagePath}/categories/Velos.svg`;
 
 export {
-  BilliardsIcon,
-  BoxingsIcon,
-  DivingsIcon,
-  FootballsIcon,
-  GolfsIcon,
-  HuntingsIcon,
-  MusculationsIcon,
+ 
+  
   SurfsIcon,
-  TennisIcon,
-  AudiosIcon,
+  
   CamerasIcon,
-  ChargersIcon,
-  DronesIcon,
-  GamingsIcon,
-  LaptopsIcon,
-  LightingsIcon,
-  PrintersIcon,
-  RoutersIcon,
-  TablettesIcon,
-  EclairagesIcon,
-  MobiliersIcon,
+  
   ToursIcon,
-  SonorisationsIcon,
-  TentesIcon,
-  ClothesIcon,
-  JewelrysIcon,
   ApartmentsIcon,
-  BureauxsIcon,
-  MagasinsIcon,
-  MaisonsIcon,
+  
+ 
+  
   RiadsIcon,
-  TerrainsIcon,
+  
   VillasIcon,
   ActivitiesIcon,
-  LivresIcon,
-  MusicalsIcon,
-  FurnituresIcon,
-  HouseappliancesIcon,
+ 
+  
   ElectricaltoolsIcon,
   ExcursionsIcon,
   MechanicaltoolsIcon,
-  PowertoolsIcon,
-  PressurewashersIcon,
+  
+ 
   ServicesIcon,
 
   BoatsIcon,
-  CamionsIcon,
+  
   CaravansIcon,
   CarsIcon,
-  EnginsIcon,
+  
   MotosIcon,
   ScootersIcon,
   TaxiaeroportsIcon,
@@ -314,27 +231,8 @@ function EditListing() {
   
 
 
-  const [billiardsData, setBilliardsData] = useState({
-    tableDetails: '',
-    condition: '',
-    ballsDesign: [],
-    bridgeAndStick: [],
-    chalk: [],
-    otherInformation: [],
-    moreDetails: [],
 
-  });
-
-
-  const [boxingsData, setBoxingsData] = useState({
-    ringDimensions: '',
-    padding: '',
-    clothing: [],
-    brand: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-  });
+ 
 
   const [activitiesData, setActivitiesData] = useState({
     type: '',
@@ -365,18 +263,7 @@ function EditListing() {
 
   });
   
-  const [audiosData, setAudiosData] = useState({
-    audioType: '',
-    soundQuality: '',
-    connectivity: [],
-    maxWirelessRange: '',
-    batteryLife: '',
-    chargingTime: '',
-    condition: '',
-    compatibility: [],
-    moreDetails: [],
-
-  });
+ 
   
 
   const [boatsData, setBoatsData] = useState({
@@ -393,29 +280,7 @@ function EditListing() {
 
   });
   
-  const [bureauxsData, setBureauxsData] = useState({
 
-    surface: '',
-
-    propertyType: '',
-    security: [],
-    soilType: [],
-    parking: '',
-    bathrooms: '',
-    conferenceRoom: '',
-    buildingSize: '',
-    lighting: '',
-    capacity: '',
-    bailType: '',
-    securityDeposit: '',
-    officeTaxes: '',
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
-
-  });
-  
 
   const [camerasData, setCamerasData] = useState({
     photoSize: '',
@@ -432,17 +297,7 @@ function EditListing() {
 
   });
   
-  const [camionsData, setCamionsData] = useState({
-    type: '',
-    model: '',
-
-    fuelType: '',
-    condition: '',
-    transmission: '',
-    insurance: '',
-    navigation: '',
-    moreDetails: []
-  });
+ 
   
   const [caravansData, setCaravansData] = useState({
     gearbox: '',
@@ -476,74 +331,13 @@ function EditListing() {
 
   });
   
-  const [chargersData, setChargersData] = useState({
-    compatibility: [],
-    numberOfPorts: '',
-    length: '',
-    inputVoltage: '',
-    wattage: '',
-    condition: '',
-    connectorType: '',
-    amperage: '',
-    moreDetails: [],
-
-  });
-  
-  const [clothesData, setClothesData] = useState({
-    numberOfPieces: '',
-    closureType: '',
-    strapType: [],
-    numberOfPockets: '',
-    heelHeight: '',
-    condition: '',
-    color: '',
-    moreDetails: [],
-
-  });
+ 
   
 
-  const [divingsData, setDivingsData] = useState({
-    brandName: '',
-    material: '',
-    otherEquipment: [],
-    moreDetails: [],
 
-  });
   
-  const [dronesData, setDronesData] = useState({
-    flightTime: '',
-    batteryLife: '',
-    condition: '',
-    videoResolution: '',
-    connectivity: [],
-    batteryCapacity: '',
-    memory: '',
-    imageResolution: '',
-    includedComponents: [],
-    remoteControl: '',
-    maxDistance: '',
-    moreDetails: [],
 
-  });
-
-  const [eclairagesData, setEclairagesData] = useState({
-    brandName: '',
-    size: '',
-    voltage: '',
-    chandeliers: [],
-    lamps: [],
-    light: [],
-    projectors: [],
-    led: [],
-    power: '',
-    lightSourceType: '',
-    lightColor: [],
-    lightingMethod: [],
-    controller: '',
-    other: [],
-    moreDetails: [],
-
-  });
+  
   
   const [electricaltoolsData, setElectricaltoolsData] = useState({
     toolType: '',
@@ -569,102 +363,15 @@ function EditListing() {
   
 
 
-  const [enginsData, setEnginsData] = useState({
-
-    model: '',
-
-    
-    type: '',
-    mechanicalCondition: '',
-    transmissionType: '',
-    cabType: '',
-    cabCondition: '',
-    couplerType: '',
-    hydraulicsType: '',
-    seats: '',
-    moreDetails: [],
-
-  });
   
-  const [footballsData, setFootballsData] = useState({
-    type: '',
-    equipment: [],
-    moreDetails: [],
-
-  });
   
-  const [furnituresData, setFurnituresData] = useState({
-    type: '',
-    material: '',
-    shape: '',
-    cushionThickness: '',
-    capacity: '',
-    fillMaterial: '',
-    condition: '',
-    color: [],
-    moreDetails: [],
-
-  });
-  
-  const [gamingsData, setGamingsData] = useState({
-    storage: '',
-    connectivity: [],
-    ports: [],
-    onlineServices: '',
-    condition: '',
-    games: [],
-    controller: [],
-    moreDetails: [],
-
-  });
   
 
-  const [golfsData, setGolfsData] = useState({
-    clothing: [],
-    cars: '',
-    otherEquipment: [],
-    moreDetails: [],
 
-  });
 
-  const [houseappliancesData, setHouseappliancesData] = useState({
-    accessLocation: '',
-    finishType: '',
-    cycleOptions: '',
-    inletWater: [],
-    installationMethod: '',
-    components: [],
-    controlType: '',
-    certification: '',
-    moreDetails: [],
-
-  });
-
-  const [huntingsData, setHuntingsData] = useState({
-    bowArrow: '',
-    crossbow: '',
-    decoy: [],
-    gameCall: [],
-    binoculars: [],
-    clothing: [],
-    equipment: [],
-    moreDetails: [],
-
-  });
+ 
 
   
-  const [jewelrysData, setJewelrysData] = useState({
-    type: '',
-    material: '',
-    occasion: '',
-    chainType: '',
-    gemType: '',
-    color: '',
-    closureType: [],
-    condition: '',
-    moreDetails: [],
-
-  });
       
 
     const [excursionsData, setExcursionsData] = useState({
@@ -681,80 +388,13 @@ function EditListing() {
 
     });
 
-  const [laptopsData, setLaptopsData] = useState({
-    ram: '',
-    graphicsCard: '',
-    operatingSystem: '',
-    numberPorts: [],
-    batteryLife: '',
-    storage: '',
-    resolution: '',
-    weight: '',
-    screenSize: '',
-    cpu: '',
-    condition: '',
-    moreDetails: [],
-
-  });
+ 
   
-  const [lightingsData, setLightingsData] = useState({
-    brandName: '',
-    connectivity: [],
-    includedAccessories: [],
-    condition: '',
-    colorTemperature: [],
-    compatibility: [],
-    moreDetails: [],
-
-  });
 
 
-  const [livresData, setLivresData] = useState({
-    genre: '',
-    type: '',
-    language: [],
-    format: '',
-    duration: [],
-    moreDetails: [],
 
-  });
-
-
-  const [magasinsData, setMagasinsData] = useState({
-    propertyType: '',
-    surfaceArea: '',
-    capacity: '',
-    officeNumber: '',
-    individualOffices: '',
-    numberOfFloors: '',
-    garage: '',
-    approvedUses: [],
-    totalFacilitySize: [],
-    operatingDays: [],
-    lighting: '',
-    transports: [],
-    facilities: [],
-    amenities: [],
-    moreDetails: [],
-
-  });
 
   
-  const [maisonsData, setMaisonsData] = useState({
-
-    surface: '',
-
-    securitySystem: [],
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    floors: '',
-    amenities: [],
-    facilities: [],
-    moreDetails: [],
-
-  });
   
 
   const [mechanicaltoolsData, setMechanicaltoolsData] = useState({
@@ -773,16 +413,7 @@ function EditListing() {
   });
 
   
-  const [mobiliersData, setMobiliersData] = useState({
-    material: [],
-    theme: '',
-    plantDecorations: [],
-    lightDecorations: [],
-    festiveDecorations: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-  });
+ 
   
 
   const [motosData, setMotosData] = useState({
@@ -802,30 +433,6 @@ function EditListing() {
   });
   
   
-  const [musculationsData, setMusculationsData] = useState({
-    brand: [],
-    arms: [],
-    back: [],
-    shoulders: [],
-    glutes: [],
-    legs: [],
-    chest: [],
-    abs: [],
-    cardio: [],
-    other: [],
-    moreDetails: [],
-
-  });
-  
-
-  const [musicalsData, setMusicalsData] = useState({
-    musicType: '',
-    material: '',
-    style: '',
-    finishType: '',
-    moreDetails: [],
-
-  });
 
   
   const [toursData, setToursData] = useState({
@@ -848,57 +455,9 @@ function EditListing() {
   });
 
   
-  const [powertoolsData, setPowertoolsData] = useState({
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    voltage: '',
-    batteryLife: '',
-    material: '',
-    noiseLevel: '',
-    gritNumber: '',
-    rotationalSpeed: '',
-    bladeMaterial: '',
-    surface: '',
-    style: '',
-    amperage: '',
-    moreDetails: [],
-
-  });
-
-
-  const [pressurewashersData, setPressurewashersData] = useState({
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    powerOutput: '',
-    enginePower: '',
-    hoseLength: '',
-    cordLength: '',
-    weight: '',
-    maximumFlowRate: [],
-    specificationMet: [],
-    inletConnectionType: [],
-    outletConnectionSize: '',
-    maxWorkingTemperature: '',
-    connectionType: '',
-    moreDetails: [],
-
-  });
-
   
-  const [printersData, setPrintersData] = useState({
-    printSpeed: '',
-    printResolution: [],
-    connectivity: [],
-    paperSize: [],
-    compatibleInk: [],
-    condition: '',
-    inputSheets: '',
-    printMedia: [],
-    moreDetails: [],
 
-  });
+ 
   
 
 
@@ -920,18 +479,6 @@ function EditListing() {
   });
 
   
-  const [routersData, setRoutersData] = useState({
-    gbpsSpeed: '',
-    wireless: '',
-    frequency: '',
-    connectivity: [],
-    antennas: '',
-    condition: '',
-    compatible: [],
-    signalCoverage: '',
-    moreDetails: [],
-
-  });
   
 
   const [scootersData, setScootersData] = useState({
@@ -963,48 +510,7 @@ function EditListing() {
   });
 
 
-  const [jobsData, setJobsData] = useState({
-    languages: [],
-    experience: '',
-    employmentType: '',
-    salary: '',
-    skills: [],
-    
-    responsibilities: '',
 
-    
-    benefits: [],
-
-    
-    requirements: [],
-    
-    moreDetails: [],
-
-  });
-
-
-  const [sonorisationsData, setSonorisationsData] = useState({
-    brand: '',
-    size: '',
-    connectivityTechnology: '',
-    fastenerType: '',
-    powerSource: '',
-    outputPower: '',
-    numberOfChannels: '',
-    deviceCompatibility: '',
-    powerInWatts: '',
-    powerType: [],
-    battery: [],
-    weight: '',
-    microphone: [],
-    mixageTable: '',
-    amplifier: '',
-    cablesAndConnectors: [],
-    speaker: [],
-    moreDetails: [],
-
-  });
-  
   const [surfsData, setSurfsData] = useState({
     surfCategory: '',
     surfTypes: '',
@@ -1015,17 +521,6 @@ function EditListing() {
 
   });
 
-  const [tablettesData, setTablettesData] = useState({
-    operatingSystem: '',
-    ram: '',
-    storage: '',
-    displaySize: '',
-    displayResolution: '',
-    connectivity: [],
-    condition: '',
-    moreDetails: [],
-
-  });
 
 
   const [taxiaeroportsData, setTaxiaeroportsData] = useState({
@@ -1043,46 +538,10 @@ function EditListing() {
 
   });
   
-  const [tennisData, setTennisData] = useState({
-    tennisTerrain: '',
-    brandName: '',
-    clothing: [],
-    moreDetails: [],
+ 
 
-  });
+ 
 
-  
-  const [tentesData, setTentesData] = useState({
-    material: '',
-    style: '',
-    fabric: '',
-    otherEquipment: [],
-    moreDetails: [],
-
-  });
-      
-
-  const [terrainsData, setTerrainsData] = useState({
-    propertyType: '',
-    propertySubtype: '',
-    totalLotSize: '',
-    landValuation: '',
-    
-    roadAccess: '',
-    slopeDescription: '',
-    propertyUsage: '',
-    annualTaxes: '',
-    deededAcres: '',
-    leasedAcres: '',
-    elevation: '',
-    vegetation: '',
-    nearbyUsage: [],
-    topography: [],
-    zoning: '',
-    moreDetails: [],
-
-  });
-  
 
 
   const [transportationsData, setTransportationsData] = useState({
@@ -1735,104 +1194,12 @@ function EditListing() {
   
         // Switch statement to handle category-specific data
         switch (category) {
-          case 'billiard': {
-            
-            setBilliardsData({
-              tableDetails: fetchedData.billiards.tableDetails || '',
-              condition: fetchedData.billiards.condition || '',
-              ballsDesign: fetchedData.billiards.ballsDesign || [],
-              bridgeAndStick: fetchedData.billiards.bridgeAndStick || [],
-              chalk: fetchedData.billiards.chalk || [],
-              otherInformation: fetchedData.billiards.otherInformation || [],
-              moreDetails: fetchedData.billiards.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'boxing': {
-
-
-            setBoxingsData({
-              ringDimensions: fetchedData.boxings.ringDimensions || '',
-              padding: fetchedData.boxings.padding || '',
-              clothing: fetchedData.boxings.clothing || [],
-              brand: fetchedData.boxings.brand || '',
-              otherEquipment: fetchedData.boxings.otherEquipment || [],
-              moreDetails: fetchedData.boxings.moreDetails || [],
-            });
-
-
-            break;
-          }
-          case 'diving': {
-
-
-            setDivingsData({
-              brandName: fetchedData.divings.brandName || '',
-              material: fetchedData.divings.material || '',
-              otherEquipment: fetchedData.divings.otherEquipment || [],
-              moreDetails: fetchedData.divings.moreDetails || [],
-            });
-
-
-            break;
-          }
-          case 'football': {
-            
-
-            setFootballsData({
-              type: fetchedData.footballs.type || '',
-              equipment: fetchedData.footballs.equipment || [],
-              moreDetails: fetchedData.footballs.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'golf': {
-            
-            setGolfsData({
-              clothing: fetchedData.golfs.clothing || [],
-              cars: fetchedData.golfs.cars || '',
-              otherEquipment: fetchedData.golfs.otherEquipment || [],
-              moreDetails: fetchedData.golfs.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'hunting': {
-            
-
-
-            setHuntingsData({
-              bowArrow: fetchedData.huntings.bowArrow || '',
-              crossbow: fetchedData.huntings.crossbow || '',
-              decoy: fetchedData.huntings.decoy || [],
-              gameCall: fetchedData.huntings.gameCall || [],
-              binoculars: fetchedData.huntings.binoculars || [],
-              clothing: fetchedData.huntings.clothing || [],
-              equipment: fetchedData.huntings.equipment || [],
-              moreDetails: fetchedData.huntings.moreDetails || [],
-            });
-
-
-            break;
-          }
-          case 'gym': {
-              setMusculationsData({
-              brand: fetchedData.musculations.brand || [],
-              arms: fetchedData.musculations.arms || [],
-              back: fetchedData.musculations.back || [],
-              shoulders: fetchedData.musculations.shoulders || [],
-              glutes: fetchedData.musculations.glutes || [],
-              legs: fetchedData.musculations.legs || [],
-              chest: fetchedData.musculations.chest || [],
-              abs: fetchedData.musculations.abs || [],
-              cardio: fetchedData.musculations.cardio || [],
-              other: fetchedData.musculations.other || [],
-              moreDetails: fetchedData.musculations.moreDetails || [],
-            });
-            break;
-          }
+          
+         
+          
+         
+         
+          
           case 'surf': {
             
 
@@ -1847,35 +1214,8 @@ function EditListing() {
 
             break;
           }
-          case 'tennis': {
-            
-
-            setTennisData({
-              tennisTerrain: fetchedData.tennis.tennisTerrain || '',
-              brandName: fetchedData.tennis.brandName || '',
-              clothing: fetchedData.tennis.clothing || [],
-              moreDetails: fetchedData.tennis.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'audio': {
-            
-
-            setAudiosData({
-              audioType: fetchedData.audios.audioType || '',
-              soundQuality: fetchedData.audios.soundQuality || '',
-              connectivity: fetchedData.audios.connectivity || [],
-              maxWirelessRange: fetchedData.audios.maxWirelessRange || '',
-              batteryLife: fetchedData.audios.batteryLife || '',
-              chargingTime: fetchedData.audios.chargingTime || '',
-              condition: fetchedData.audios.condition || '',
-              compatibility: fetchedData.audios.compatibility || [],
-              moreDetails: fetchedData.audios.moreDetails || [],
-            });
-
-            break;
-          }
+          
+          
           case 'cameras': {
             
 
@@ -1896,166 +1236,13 @@ function EditListing() {
 
             break;
           }
-          case 'chargers': {
-            
-
-            setChargersData({
-              compatibility: fetchedData.chargers.compatibility || [],
-              numberOfPorts: fetchedData.chargers.numberOfPorts || '',
-              length: fetchedData.chargers.length || '',
-              inputVoltage: fetchedData.chargers.inputVoltage || '',
-              wattage: fetchedData.chargers.wattage || '',
-              condition: fetchedData.chargers.condition || '',
-              connectorType: fetchedData.chargers.connectorType || '',
-              amperage: fetchedData.chargers.amperage || '',
-              moreDetails: fetchedData.chargers.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'drones': {
-            
-
-            setDronesData({
-              flightTime: fetchedData.drones.flightTime || '',
-              batteryLife: fetchedData.drones.batteryLife || '',
-              condition: fetchedData.drones.condition || '',
-              videoResolution: fetchedData.drones.videoResolution || '',
-              connectivity: fetchedData.drones.connectivity || [],
-              batteryCapacity: fetchedData.drones.batteryCapacity || '',
-              memory: fetchedData.drones.memory || '',
-              imageResolution: fetchedData.drones.imageResolution || '',
-              includedComponents: fetchedData.drones.includedComponents || [],
-              remoteControl: fetchedData.drones.remoteControl || '',
-              maxDistance: fetchedData.drones.maxDistance || '',
-              moreDetails: fetchedData.drones.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'gaming': {
-            
-            setGamingsData({
-              storage: fetchedData.gamings.storage || '',
-              connectivity: fetchedData.gamings.connectivity || [],
-              ports: fetchedData.gamings.ports || [],
-              onlineServices: fetchedData.gamings.onlineServices || '',
-              condition: fetchedData.gamings.condition || '',
-              games: fetchedData.gamings.games || [],
-              controller: fetchedData.gamings.controller || [],
-              moreDetails: fetchedData.gamings.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'laptops': {
-            
-
-            setLaptopsData({
-              ram: fetchedData.laptops.ram || '',
-              graphicsCard: fetchedData.laptops.graphicsCard || '',
-              operatingSystem: fetchedData.laptops.operatingSystem || '',
-              numberPorts: fetchedData.laptops.numberPorts || [],
-              batteryLife: fetchedData.laptops.batteryLife || '',
-              storage: fetchedData.laptops.storage || '',
-              resolution: fetchedData.laptops.resolution || '',
-              weight: fetchedData.laptops.weight || '',
-              screenSize: fetchedData.laptops.screenSize || '',
-              cpu: fetchedData.laptops.cpu || '',
-              condition: fetchedData.laptops.condition || '',
-              moreDetails: fetchedData.laptops.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'lighting': {
-            
-
-            setLightingsData({
-
-              brandName: fetchedData.lightings.brandName || '',
-              connectivity: fetchedData.lightings.connectivity || [],
-              includedAccessories: fetchedData.lightings.includedAccessories || [],
-              condition: fetchedData.lightings.condition || '',
-              colorTemperature: fetchedData.lightings.colorTemperature || [],
-              compatibility: fetchedData.lightings.compatibility || [],
-              moreDetails: fetchedData.lightings.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'printers': {
-            
-
-            setPrintersData({
-              printSpeed: fetchedData.printers.printSpeed || '',
-              printResolution: fetchedData.printers.printResolution || [],
-              connectivity: fetchedData.printers.connectivity || [],
-              paperSize: fetchedData.printers.paperSize || [],
-              compatibleInk: fetchedData.printers.compatibleInk || [],
-              condition: fetchedData.printers.condition || '',
-              inputSheets: fetchedData.printers.inputSheets || '',
-              printMedia: fetchedData.printers.printMedia || [],
-              moreDetails: fetchedData.printers.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'routers': {
-            
-
-            setRoutersData({
-              gbpsSpeed: fetchedData.routers.gbpsSpeed || '',
-              wireless: fetchedData.routers.wireless || '',
-              frequency: fetchedData.routers.frequency || '',
-              connectivity: fetchedData.routers.connectivity || [],
-              antennas: fetchedData.routers.antennas || '',
-              condition: fetchedData.routers.condition || '',
-              compatible: fetchedData.routers.compatible || [],
-              signalCoverage: fetchedData.routers.signalCoverage || '',
-              moreDetails: fetchedData.routers.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'tablets': {
-            
-            setTablettesData({
-              operatingSystem: fetchedData.tablettes.operatingSystem || '',
-              ram: fetchedData.tablettes.ram || '',
-              storage: fetchedData.tablettes.storage || '',
-              displaySize: fetchedData.tablettes.displaySize || '',
-              displayResolution: fetchedData.tablettes.displayResolution || '',
-              connectivity: fetchedData.tablettes.connectivity || [],
-              condition: fetchedData.tablettes.condition || '',
-              moreDetails: fetchedData.tablettes.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'eclairage': {
-            
-
-            setEclairagesData({
-              brandName: fetchedData.eclairages.brandName || '',
-              size: fetchedData.eclairages.size || '',
-              voltage: fetchedData.eclairages.voltage || '',
-              chandeliers: fetchedData.eclairages.chandeliers || [],
-              lamps: fetchedData.eclairages.lamps || [],
-              light: fetchedData.eclairages.light || [],
-              projectors: fetchedData.eclairages.projectors || [],
-              led: fetchedData.eclairages.led || [],
-              power: fetchedData.eclairages.power || '',
-              lightSourceType: fetchedData.eclairages.lightSourceType || '',
-              lightColor: fetchedData.eclairages.lightColor || [],
-              lightingMethod: fetchedData.eclairages.lightingMethod || [],
-              controller: fetchedData.eclairages.controller || '',
-              other: fetchedData.eclairages.other || [],
-              moreDetails: fetchedData.eclairages.moreDetails || [],
-            });
-
-            break;
-          }
+          
+         
+          
+          
+       
+       
+          
          
           case 'tours': {
             
@@ -2076,79 +1263,8 @@ function EditListing() {
 
             break;
           }
-          case 'sound-systems': {
-            
-
-            setSonorisationsData({
-              brand: fetchedData.sonorisations.brand || '',
-              size: fetchedData.sonorisations.size || '',
-              connectivityTechnology: fetchedData.sonorisations.connectivityTechnology || '',
-              fastenerType: fetchedData.sonorisations.fastenerType || '',
-              powerSource: fetchedData.sonorisations.powerSource || '',
-              outputPower: fetchedData.sonorisations.outputPower || '',
-              numberOfChannels: fetchedData.sonorisations.numberOfChannels || '',
-              deviceCompatibility: fetchedData.sonorisations.deviceCompatibility || '',
-              powerInWatts: fetchedData.sonorisations.powerInWatts || '',
-              powerType: fetchedData.sonorisations.powerType || [],
-              battery: fetchedData.sonorisations.battery || [],
-              weight: fetchedData.sonorisations.weight || '',
-              microphone: fetchedData.sonorisations.microphone || [],
-              mixageTable: fetchedData.sonorisations.mixageTable || '',
-              amplifier: fetchedData.sonorisations.amplifier || '',
-              cablesAndConnectors: fetchedData.sonorisations.cablesAndConnectors || [],
-              speaker: fetchedData.sonorisations.speaker || [],
-              moreDetails: fetchedData.sonorisations.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'tents': {
-            
-
-            setTentesData({
-              material: fetchedData.tentes.material || '',
-              style: fetchedData.tentes.style || '',
-              fabric: fetchedData.tentes.fabric || '',
-              otherEquipment: fetchedData.tentes.otherEquipment || [],
-              moreDetails: fetchedData.tentes.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'clothes': {
-            
-
-            setClothesData({
-              numberOfPieces: fetchedData.clothes.numberOfPieces || '',
-              closureType: fetchedData.clothes.closureType || '',
-              strapType: fetchedData.clothes.strapType || [],
-              numberOfPockets: fetchedData.clothes.numberOfPockets || '',
-              heelHeight: fetchedData.clothes.heelHeight || '',
-              condition: fetchedData.clothes.condition || '',
-              color: fetchedData.clothes.color || '',
-              moreDetails: fetchedData.clothes.moreDetails || [],
-            });
-
-
-            break;
-          }
-          case 'jewelry': {
-            
-
-            setJewelrysData({
-              type: fetchedData.jewelrys.type || '',
-              material: fetchedData.jewelrys.material || '',
-              occasion: fetchedData.jewelrys.occasion || '',
-              chainType: fetchedData.jewelrys.chainType || '',
-              gemType: fetchedData.jewelrys.gemType || '',
-              color: fetchedData.jewelrys.color || '',
-              closureType: fetchedData.jewelrys.closureType || [],
-              condition: fetchedData.jewelrys.condition || '',
-              moreDetails: fetchedData.jewelrys.moreDetails || [],
-            });
-
-            break;
-          }
+          
+          
           case 'apartments': {
             
 
@@ -2170,77 +1286,8 @@ function EditListing() {
 
             break;
           }
-          case 'offices': {
-            
-
-            setBureauxsData({
-              propertyType: fetchedData.bureauxs.propertyType || '',
-              security: fetchedData.bureauxs.security || [],
-              soilType: fetchedData.bureauxs.soilType || [],
-              parking: fetchedData.bureauxs.parking || '',
-              bathrooms: fetchedData.bureauxs.bathrooms || '',
-              conferenceRoom: fetchedData.bureauxs.conferenceRoom || '',
-              buildingSize: fetchedData.bureauxs.buildingSize || '',
-              lighting: fetchedData.bureauxs.lighting || '',
-              capacity: fetchedData.bureauxs.capacity || '',
-              bailType: fetchedData.bureauxs.bailType || '',
-              securityDeposit: fetchedData.bureauxs.securityDeposit || '',
-              officeTaxes: fetchedData.bureauxs.officeTaxes || '',
-              facilities: fetchedData.bureauxs.facilities || [],
-
-              surface: fetchedData.bureauxs.surface || '',
-
-              amenities: fetchedData.bureauxs.amenities || [],
-              services: fetchedData.bureauxs.services || [],
-              moreDetails: fetchedData.bureauxs.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'shops': {
-            
-
-            setMagasinsData({
-              propertyType: fetchedData.magasins.propertyType || '',
-              surfaceArea: fetchedData.magasins.surfaceArea || '',
-              capacity: fetchedData.magasins.capacity || '',
-              officeNumber: fetchedData.magasins.officeNumber || '',
-              individualOffices: fetchedData.magasins.individualOffices || '',
-              numberOfFloors: fetchedData.magasins.numberOfFloors || '',
-              garage: fetchedData.magasins.garage || '',
-              approvedUses: fetchedData.magasins.approvedUses || [],
-              totalFacilitySize: fetchedData.magasins.totalFacilitySize || [],
-              operatingDays: fetchedData.magasins.operatingDays || [],
-              lighting: fetchedData.magasins.lighting || '',
-              transports: fetchedData.magasins.transports || [],
-              facilities: fetchedData.magasins.facilities || [],
-              amenities: fetchedData.magasins.amenities || [],
-              moreDetails: fetchedData.magasins.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'houses': {
-            
-
-            setMaisonsData({
-              securitySystem: fetchedData.maisons.securitySystem || [],
-              rooms: fetchedData.maisons.rooms || '',
-              livingRooms: fetchedData.maisons.livingRooms || '',
-              bedrooms: fetchedData.maisons.bedrooms || '',
-              bathrooms: fetchedData.maisons.bathrooms || '',
-
-              surface: fetchedData.maisons.surface || '',
-
-              floors: fetchedData.maisons.floors || '',
-              amenities: fetchedData.maisons.amenities || [],
-              facilities: fetchedData.maisons.facilities || [],
-              moreDetails: fetchedData.maisons.moreDetails || [],
-            });
-
-
-            break;
-          }
+          
+          
           case 'riads': {
             
 
@@ -2262,31 +1309,7 @@ function EditListing() {
 
             break;
           }
-          case 'lands': {
-            
-
-            setTerrainsData({
-              propertyType: fetchedData.terrains.propertyType || '',
-              propertySubtype: fetchedData.terrains.propertySubtype || '',
-              totalLotSize: fetchedData.terrains.totalLotSize || '',
-              landValuation: fetchedData.terrains.landValuation || '',
-             
-              roadAccess: fetchedData.terrains.roadAccess || '',
-              slopeDescription: fetchedData.terrains.slopeDescription || '',
-              propertyUsage: fetchedData.terrains.propertyUsage || '',
-              annualTaxes: fetchedData.terrains.annualTaxes || '',
-              deededAcres: fetchedData.terrains.deededAcres || '',
-              leasedAcres: fetchedData.terrains.leasedAcres || '',
-              elevation: fetchedData.terrains.elevation || '',
-              vegetation: fetchedData.terrains.vegetation || '',
-              nearbyUsage: fetchedData.terrains.nearbyUsage || [],
-              topography: fetchedData.terrains.topography || [],
-              zoning: fetchedData.terrains.zoning || '',
-              moreDetails: fetchedData.terrains.moreDetails || [],
-            });
-
-            break;
-          }
+         
           case 'villas': {
             
 
@@ -2326,67 +1349,8 @@ function EditListing() {
 
             break;
           }
-          case 'books': {
-            
-
-            setLivresData({
-              genre: fetchedData.livres.genre || '',
-              type: fetchedData.livres.type || '',
-              language: fetchedData.livres.language || [],
-              format: fetchedData.livres.format || '',
-              duration: fetchedData.livres.duration || [],
-              moreDetails: fetchedData.livres.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'musical': {
-            
-
-            setMusicalsData({
-              musicType: fetchedData.musicals.musicType || '',
-              material: fetchedData.musicals.material || '',
-              style: fetchedData.musicals.style || '',
-              finishType: fetchedData.musicals.finishType || '',
-              moreDetails: fetchedData.musicals.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'furniture': {
-            
-
-            setFurnituresData({
-              type: fetchedData.furnitures.type || '',
-              material: fetchedData.furnitures.material || '',
-              shape: fetchedData.furnitures.shape || '',
-              cushionThickness: fetchedData.furnitures.cushionThickness || '',
-              capacity: fetchedData.furnitures.capacity || '',
-              fillMaterial: fetchedData.furnitures.fillMaterial || '',
-              condition: fetchedData.furnitures.condition || '',
-              color: fetchedData.furnitures.color || [],
-              moreDetails: fetchedData.furnitures.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'home-appliances': {
-            
-
-            setHouseappliancesData({
-              accessLocation: fetchedData.houseappliances.accessLocation || '',
-              finishType: fetchedData.houseappliances.finishType || '',
-              cycleOptions: fetchedData.houseappliances.cycleOptions || '',
-              inletWater: fetchedData.houseappliances.inletWater || [],
-              installationMethod: fetchedData.houseappliances.installationMethod || '',
-              components: fetchedData.houseappliances.components || [],
-              controlType: fetchedData.houseappliances.controlType || '',
-              certification: fetchedData.houseappliances.certification || '',
-              moreDetails: fetchedData.houseappliances.moreDetails || [],
-            });
-
-            break;
-          }
+          
+          
           case 'electrical-tools': {
             
 
@@ -2449,51 +1413,8 @@ function EditListing() {
 
             break;
           }
-          case 'power-tools': {
-            
-
-            setPowertoolsData({
-              toolType: fetchedData.powertools.toolType || '',
-              condition: fetchedData.powertools.condition || '',
-              powerSource: fetchedData.powertools.powerSource || '',
-              voltage: fetchedData.powertools.voltage || '',
-              batteryLife: fetchedData.powertools.batteryLife || '',
-              material: fetchedData.powertools.material || '',
-              noiseLevel: fetchedData.powertools.noiseLevel || '',
-              gritNumber: fetchedData.powertools.gritNumber || '',
-              rotationalSpeed: fetchedData.powertools.rotationalSpeed || '',
-              bladeMaterial: fetchedData.powertools.bladeMaterial || '',
-              surface: fetchedData.powertools.surface || '',
-              style: fetchedData.powertools.style || '',
-              amperage: fetchedData.powertools.amperage || '',
-              moreDetails: fetchedData.powertools.moreDetails || [],
-            });
-
-            break;
-          }
-          case 'pressure-washers': {
-            
-
-            setPressurewashersData({
-              toolType: fetchedData.pressurewashers.toolType || '',
-              condition: fetchedData.pressurewashers.condition || '',
-              powerSource: fetchedData.pressurewashers.powerSource || '',
-              powerOutput: fetchedData.pressurewashers.powerOutput || '',
-              enginePower: fetchedData.pressurewashers.enginePower || '',
-              hoseLength: fetchedData.pressurewashers.hoseLength || '',
-              cordLength: fetchedData.pressurewashers.cordLength || '',
-              weight: fetchedData.pressurewashers.weight || '',
-              maximumFlowRate: fetchedData.pressurewashers.maximumFlowRate || [],
-              specificationMet: fetchedData.pressurewashers.specificationMet || [],
-              inletConnectionType: fetchedData.pressurewashers.inletConnectionType || [],
-              outletConnectionSize: fetchedData.pressurewashers.outletConnectionSize || '',
-              maxWorkingTemperature: fetchedData.pressurewashers.maxWorkingTemperature || '',
-              connectionType: fetchedData.pressurewashers.connectionType || '',
-              moreDetails: fetchedData.pressurewashers.moreDetails || [],
-            });
-
-            break;
-          }
+         
+         
           case 'services': {
             
 
@@ -2509,23 +1430,7 @@ function EditListing() {
             break;
           }
 
-          case 'jobs': {
-            
-
-            setJobsData({
-              languages: fetchedData.jobs.languages || [],
-              experience: fetchedData.jobs.experience || '',
-              employmentType: fetchedData.jobs.employmentType || '',
-              salary: fetchedData.jobs.salary || '',
-              skills: fetchedData.jobs.skills || [],
-              responsibilities: fetchedData.jobs.responsibilities || '',
-              benefits: fetchedData.jobs.benefits || [],
-              requirements: fetchedData.jobs.requirements || [],
-              moreDetails: fetchedData.jobs.moreDetails || [],
-            });
-
-            break;
-          }
+          
 
           case 'boats': {
             
@@ -2549,21 +1454,7 @@ function EditListing() {
 
             break;
           }
-          case 'trucks': {
-            
-            setCamionsData({
-              type: fetchedData.camions.type || '',
-              model: fetchedData.camions.model || '',
-              fuelType: fetchedData.camions.fuelType || '',
-              condition: fetchedData.camions.condition || '',
-              transmission: fetchedData.camions.transmission || '',
-              insurance: fetchedData.camions.insurance || '',
-              navigation: fetchedData.camions.navigation || '',
-              moreDetails: fetchedData.camions.moreDetails || [],
-            });
-
-            break;
-          }
+          
           case 'caravans': {
             
             setCaravansData({
@@ -2601,23 +1492,7 @@ function EditListing() {
 
             break;
           }
-          case 'engins': {
-            
-            setEnginsData({
-              type: fetchedData.engins.type || '',
-              model: fetchedData.engins.model || '',
-              mechanicalCondition: fetchedData.engins.mechanicalCondition || '',
-              transmissionType: fetchedData.engins.transmissionType || '',
-              cabType: fetchedData.engins.cabType || '',
-              cabCondition: fetchedData.engins.cabCondition || '',
-              couplerType: fetchedData.engins.couplerType || '',
-              hydraulicsType: fetchedData.engins.hydraulicsType || '',
-              seats: fetchedData.engins.seats || '',
-              moreDetails: fetchedData.engins.moreDetails || [],
-            });
-
-            break;
-          }
+          
           case 'motorcycles': {
             
             setMotosData({
@@ -2716,60 +1591,14 @@ function EditListing() {
     })();
   }, [id]);
   
-  //console.log("Initial billiardsData:", billiardsData);  // This should log your initial state
 
   
  
-
-  const updateBilliardsData = (field, value) => {
-    setBilliardsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
+ 
   
-  const updateBoxingsData = (field, value) => {
-    setBoxingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  // Add update functions for other categories
-  const updateDivingsData = (field, value) => {
-    setDivingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateFootballsData = (field, value) => {
-    setFootballsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateGolfsData = (field, value) => {
-    setGolfsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateHuntingsData = (field, value) => {
-    setHuntingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateMusculationsData = (field, value) => {
-    setMusculationsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateSurfsData = (field, value) => {
     setSurfsData(prevData => ({
@@ -2778,19 +1607,8 @@ function EditListing() {
     }));
   };
   
-  const updateTennisData = (field, value) => {
-    setTennisData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateAudiosData = (field, value) => {
-    setAudiosData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateCamerasData = (field, value) => {
     setCamerasData(prevData => ({
@@ -2799,75 +1617,15 @@ function EditListing() {
     }));
   };
   
-  const updateChargersData = (field, value) => {
-    setChargersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateDronesData = (field, value) => {
-    setDronesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateGamingsData = (field, value) => {
-    setGamingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateLaptopsData = (field, value) => {
-    setLaptopsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateLightingsData = (field, value) => {
-    setLightingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updatePrintersData = (field, value) => {
-    setPrintersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateRoutersData = (field, value) => {
-    setRoutersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateTablettesData = (field, value) => {
-    setTablettesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateEclairagesData = (field, value) => {
-    setEclairagesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateMobiliersData = (field, value) => {
-    setMobiliersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateToursData = (field, value) => {
     setToursData(prevData => ({
@@ -2876,33 +1634,11 @@ function EditListing() {
     }));
   };
   
-  const updateSonorisationsData = (field, value) => {
-    setSonorisationsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateTentesData = (field, value) => {
-    setTentesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateClothesData = (field, value) => {
-    setClothesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateJewelrysData = (field, value) => {
-    setJewelrysData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateApartmentsData = (field, value) => {
     setApartmentsData(prevData => ({
@@ -2911,26 +1647,10 @@ function EditListing() {
     }));
   };
   
-  const updateBureauxsData = (field, value) => {
-    setBureauxsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateMagasinsData = (field, value) => {
-    setMagasinsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateMaisonsData = (field, value) => {
-    setMaisonsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateRiadsData = (field, value) => {
     setRiadsData(prevData => ({
@@ -2939,12 +1659,7 @@ function EditListing() {
     }));
   };
   
-  const updateTerrainsData = (field, value) => {
-    setTerrainsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateVillasData = (field, value) => {
     setVillasData(prevData => ({
@@ -2960,33 +1675,10 @@ function EditListing() {
     }));
   };
   
-  const updateLivresData = (field, value) => {
-    setLivresData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+
+ 
+ 
   
-  const updateMusicalsData = (field, value) => {
-    setMusicalsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateFurnituresData = (field, value) => {
-    setFurnituresData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateHouseappliancesData = (field, value) => {
-    setHouseappliancesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateElectricaltoolsData = (field, value) => {
     setElectricaltoolsData(prevData => ({
@@ -3009,19 +1701,8 @@ function EditListing() {
     }));
   };
   
-  const updatePowertoolsData = (field, value) => {
-    setPowertoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updatePressurewashersData = (field, value) => {
-    setPressurewashersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateServicesData = (field, value) => {
     setServicesData(prevData => ({
@@ -3030,12 +1711,7 @@ function EditListing() {
     }));
   };
 
-  const updateJobsData = (field, value) => {
-    setJobsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateBoatsData = (field, value) => {
     setBoatsData(prevData => ({
@@ -3044,12 +1720,7 @@ function EditListing() {
     }));
   };
   
-  const updateCamionsData = (field, value) => {
-    setCamionsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateCaravansData = (field, value) => {
     setCaravansData(prevData => ({
@@ -3065,12 +1736,7 @@ function EditListing() {
     }));
   };
   
-  const updateEnginsData = (field, value) => {
-    setEnginsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateMotosData = (field, value) => {
     setMotosData(prevData => ({
@@ -3114,108 +1780,38 @@ function EditListing() {
 
   
     switch (selectedCategory.value) {
-      case 'billiard':
-        return <Billiards onDataChange={updateBilliardsData} initialState={billiardsData} isOpen={true}/>;
-      case 'boxing':
-        return <Boxings onDataChange={updateBoxingsData} initialState={boxingsData} isOpen={true}/>;
-      case 'diving':
-        return <Divings onDataChange={updateDivingsData} initialState={divingsData} isOpen={true}/>;
-      case 'football':
-        return <Footballs onDataChange={updateFootballsData} initialState={footballsData} isOpen={true}/>;
-      case 'golf':
-        return <Golfs onDataChange={updateGolfsData} initialState={golfsData} isOpen={true}/>;
-      case 'hunting':
-        return <Huntings onDataChange={updateHuntingsData} initialState={huntingsData} isOpen={true}/>;
-      case 'gym':
-        return <Musculations onDataChange={updateMusculationsData} initialState={musculationsData} isOpen={true}/>;
       case 'surf':
         return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={true}/>;
-      case 'tennis':
-        return <Tennis onDataChange={updateTennisData} initialState={tennisData} isOpen={true}/>;
-      case 'audio':
-        return <Audios onDataChange={updateAudiosData} initialState={audiosData} isOpen={true}/>;
       case 'cameras':
         return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={true}/>;
-      case 'chargers':
-        return <Chargers onDataChange={updateChargersData} initialState={chargersData} isOpen={true}/>;
-      case 'drones':
-        return <Drones onDataChange={updateDronesData} initialState={dronesData} isOpen={true}/>;
-      case 'gaming':
-        return <Gamings onDataChange={updateGamingsData} initialState={gamingsData} isOpen={true}/>;
-      case 'laptops':
-        return <Laptops onDataChange={updateLaptopsData} initialState={laptopsData} isOpen={true}/>;
-      case 'lighting':
-        return <Lightings onDataChange={updateLightingsData} initialState={lightingsData} isOpen={true}/>;
-      case 'printers':
-        return <Printers onDataChange={updatePrintersData} initialState={printersData} isOpen={true}/>;
-      case 'routers':
-        return <Routers onDataChange={updateRoutersData} initialState={routersData} isOpen={true}/>;
-      case 'tablets':
-        return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={true}/>;
-      case 'eclairage':
-        return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={true}/>;
       case 'tours':
         return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={true}/>;
-      case 'sound-systems':
-        return <Sonorisations onDataChange={updateSonorisationsData} initialState={sonorisationsData} isOpen={true}/>;
-      case 'tents':
-        return <Tentes onDataChange={updateTentesData} initialState={tentesData} isOpen={true} />;
-      case 'clothes':
-        return <Clothes onDataChange={updateClothesData} initialState={clothesData} isOpen={true}/>;
-      case 'jewelry':
-        return <Jewelrys onDataChange={updateJewelrysData} initialState={jewelrysData} isOpen={true}/>;
       case 'apartments':
         return <Apartments onDataChange={updateApartmentsData} initialState={apartmentsData} isOpen={true}/>;
-      case 'offices':
-        return <Bureauxs onDataChange={updateBureauxsData} initialState={bureauxsData} isOpen={true}/>;
-      case 'shops':
-        return <Magasins onDataChange={updateMagasinsData} initialState={magasinsData} isOpen={true}/>;
-      case 'houses':
-        return <Maisons onDataChange={updateMaisonsData} initialState={maisonsData} isOpen={true}/>;
       case 'riads':
         return <Riads onDataChange={updateRiadsData} initialState={riadsData} isOpen={true}/>;
-      case 'lands':
-        return <Terrains onDataChange={updateTerrainsData} initialState={terrainsData} isOpen={true}/>;
       case 'villas':
         return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={true}/>;
       case 'activities':
         return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={true}/>;
-      case 'books':
-        return <Livres onDataChange={updateLivresData} initialState={livresData} isOpen={true}/>;
-      case 'musical':
-        return <Musicals onDataChange={updateMusicalsData} initialState={musicalsData} isOpen={true}/>;
-      case 'furniture':
-        return <Furnitures onDataChange={updateFurnituresData} initialState={furnituresData} isOpen={true}/>;
-      case 'home-appliances':
-        return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={true}/>;
       case 'electrical-tools':
         return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={true}/>;
       case 'excursions':
         return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={true}/>;
       case 'mechanical-tools':
         return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={true}/>;
-      case 'power-tools':
-        return <Powertools onDataChange={updatePowertoolsData} initialState={powertoolsData} isOpen={true}/>;
-      case 'pressure-washers':
-        return <Pressurewashers onDataChange={updatePressurewashersData} initialState={pressurewashersData} isOpen={true}/>;
       case 'services':
         return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={true}/>;
 
-      case 'jobs':
-          return <Jobs onDataChange={updateJobsData} initialState={jobsData} isOpen={true}/>;
-    
+     
       case 'boats':
 
       
         return <Boats onDataChange={updateBoatsData} initialState={boatsData} isOpen={true}/>;
-      case 'trucks':
-        return <Camions onDataChange={updateCamionsData} initialState={camionsData} isOpen={true}/>;
       case 'caravans':
         return <Caravans onDataChange={updateCaravansData} initialState={caravansData} isOpen={true}/>;
       case 'cars':
         return <Cars onDataChange={updateCarsData} initialState={carsData} isOpen={true}/>;
-      case 'engins':
-        return <Engins onDataChange={updateEnginsData} initialState={enginsData} isOpen={true}/>;
       case 'motorcycles':
         return <Motos onDataChange={updateMotosData} initialState={motosData} isOpen={true}/>;
       case 'scooters':
@@ -3665,56 +2261,29 @@ function EditListing() {
               
               oldimagePathslarge: oldFiles, 
               
-            ...(selectedCategory.value === 'billiard' && { billiards: billiardsData }),
-            ...(selectedCategory.value === 'boxing' && { boxings: boxingsData }),
-            ...(selectedCategory.value === 'diving' && { divings: divingsData }),
-            ...(selectedCategory.value === 'football' && { footballs: footballsData }),
-            ...(selectedCategory.value === 'golf' && { golfs: golfsData }),
-            ...(selectedCategory.value === 'hunting' && { huntings: huntingsData }),
-            ...(selectedCategory.value === 'gym' && { musculations: musculationsData }),
+         
             ...(selectedCategory.value === 'surf' && { surfs: surfsData }),
-            ...(selectedCategory.value === 'tennis' && { tennis: tennisData }),
-            ...(selectedCategory.value === 'audio' && { audios: audiosData }),
+            
             ...(selectedCategory.value === 'cameras' && { cameras: camerasData }),
-            ...(selectedCategory.value === 'chargers' && { chargers: chargersData }),
-            ...(selectedCategory.value === 'drones' && { drones: dronesData }),
-            ...(selectedCategory.value === 'gaming' && { gamings: gamingsData }),
-            ...(selectedCategory.value === 'laptops' && { laptops: laptopsData }),
-            ...(selectedCategory.value === 'lighting' && { lightings: lightingsData }),
-            ...(selectedCategory.value === 'printers' && { printers: printersData }),
-            ...(selectedCategory.value === 'routers' && { routers: routersData }),
-            ...(selectedCategory.value === 'tablets' && { tablettes: tablettesData }),
-            ...(selectedCategory.value === 'eclairage' && { eclairages: eclairagesData }),
+            
             ...(selectedCategory.value === 'tours' && { tours: toursData }),
-            ...(selectedCategory.value === 'sound-systems' && { sonorisations: sonorisationsData }),
-            ...(selectedCategory.value === 'tents' && { tentes: tentesData }),
-            ...(selectedCategory.value === 'clothes' && { clothes: clothesData }),
-            ...(selectedCategory.value === 'jewelry' && { jewelrys: jewelrysData }),
             ...(selectedCategory.value === 'apartments' && { apartments: apartmentsData }),
-            ...(selectedCategory.value === 'offices' && { bureauxs: bureauxsData }),
-            ...(selectedCategory.value === 'shops' && { magasins: magasinsData }),
-            ...(selectedCategory.value === 'houses' && { maisons: maisonsData }),
+            
+           
             ...(selectedCategory.value === 'riads' && { riads: riadsData }),
-            ...(selectedCategory.value === 'lands' && { terrains: terrainsData }),
+            
             ...(selectedCategory.value === 'villas' && { villas: villasData }),
             ...(selectedCategory.value === 'activities' && { activities: activitiesData }),
-            ...(selectedCategory.value === 'books' && { livres: livresData }),
-            ...(selectedCategory.value === 'musical' && { musicals: musicalsData }),
-            ...(selectedCategory.value === 'furniture' && { furnitures: furnituresData }),
-            ...(selectedCategory.value === 'home-appliances' && { houseappliances: houseappliancesData }),
             ...(selectedCategory.value === 'electrical-tools' && { electricaltools: electricaltoolsData }),
             ...(selectedCategory.value === 'excursions' && { excursions: excursionsData }),
             ...(selectedCategory.value === 'mechanical-tools' && { mechanicaltools: mechanicaltoolsData }),
-            ...(selectedCategory.value === 'power-tools' && { powertools: powertoolsData }),
-            ...(selectedCategory.value === 'pressure-washers' && { pressurewashers: pressurewashersData }),
             ...(selectedCategory.value === 'services' && { services: servicesData }),
-            ...(selectedCategory.value === 'jobs' && { jobs: jobsData }),
+           
 
             ...(selectedCategory.value === 'boats' && { boats: boatsData }),
-            ...(selectedCategory.value === 'trucks' && { camions: camionsData }),
+            
             ...(selectedCategory.value === 'caravans' && { caravans: caravansData }),
             ...(selectedCategory.value === 'cars' && { cars: carsData }),
-            ...(selectedCategory.value === 'engins' && { engins: enginsData }),
             ...(selectedCategory.value === 'motorcycles' && { motos: motosData }),
             ...(selectedCategory.value === 'scooters' && { scooters: scootersData }),
             ...(selectedCategory.value === 'airport-taxis' && { taxiaeroports: taxiaeroportsData }),
@@ -3867,58 +2436,29 @@ function EditListing() {
                             
                                         
                                         { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                                        { value: "trucks", label: t("Trucks"), icon: CamionsIcon },
                                         { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
                                         { value: "cars", label: t("Cars"), icon: CarsIcon },
-                                        { value: "engins", label: t("Engins"), icon: EnginsIcon },
                                         { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
                                         { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
                                         { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
                                         { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
                                         { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
                                         { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
-                                        { value: "offices", label: t("Offices"), icon: BureauxsIcon },
-                                        { value: "shops", label: t("Shops"), icon: MagasinsIcon },
-                                        { value: "houses", label: t("Houses"), icon: MaisonsIcon },
+                                      
+                                       
                                         { value: "riads", label: t("Riads"), icon: RiadsIcon },
-                                        { value: "lands", label: t("Lands"), icon: TerrainsIcon },
+                                        
                                         { value: "villas", label: t("Villas"), icon: VillasIcon },
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
-                                        { value: "audio", label: t("Audio"), icon: AudiosIcon },
+                                        
                                         { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
-                                        { value: "chargers", label: t("Chargers"), icon: ChargersIcon },
-                                        { value: "drones", label: t("Drones"), icon: DronesIcon },
-                                        { value: "gaming", label: t("Gaming"), icon: GamingsIcon },
-                                        { value: "laptops", label: t("Laptops"), icon: LaptopsIcon },
-                                        { value: "lighting", label: t("Lighting"), icon: LightingsIcon },
-                                        { value: "printers", label: t("Printers"), icon: PrintersIcon },
-                                        { value: "routers", label: t("Routers"), icon: RoutersIcon },
-                                        { value: "tablets", label: t("Tablets"), icon: TablettesIcon },
                                         { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
-                                        { value: "power-tools", label: t("Power Tools"), icon: PowertoolsIcon },
                                         { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },
-                                        { value: "billiard", label: t("Billiard"), icon: BilliardsIcon },
-                                        { value: "boxing", label: t("Boxing"), icon: BoxingsIcon },
-                                        { value: "diving", label: t("Diving"), icon: DivingsIcon },
-                                        { value: "football", label: t("Football"), icon: FootballsIcon },
-                                        { value: "golf", label: t("Golf"), icon: GolfsIcon },
-                                        { value: "hunting", label: t("Hunting"), icon: HuntingsIcon },
-                                        { value: "gym", label: t("Gym"), icon: MusculationsIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                                        { value: "tennis", label: t("Tennis"), icon: TennisIcon },
-                                        { value: "clothes", label: t("Clothes"), icon: ClothesIcon },
-                                        { value: "jewelry", label: t("Jewelry"), icon: JewelrysIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
-                                        { value: "books", label: t("Books"), icon: LivresIcon },
-                                        { value: "musical", label: t("Musical"), icon: MusicalsIcon },
-                                        { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
-                                        { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
-                                        //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
                                         { value: "tours", label: t("Tours"), icon: ToursIcon },
-                                        { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
-                                        { value: "tents", label: t("Tents"), icon: TentesIcon }
 
 
                                       ]}

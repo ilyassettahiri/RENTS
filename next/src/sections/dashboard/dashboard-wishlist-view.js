@@ -47,57 +47,33 @@ const categories = [
   'Allcategories',
   'Business',
   'Services',
-  'Jobs',
-  'Billiard',
+
   'Activities',
   'Apartments',
-  'Audio',
+
   'Boats',
-  'Boxing',
-  'Offices',
+
   'Cameras',
-  'Trucks',
+
   'Caravans',
   'Cars',
-  'Chargers',
-  'Clothes',
-  'Diving',
-  'Drones',
-  'Eclairage',
+
   'Electrical-Tools',
-  'Engins',
-  'Football',
-  'Furniture',
-  'Gaming',
-  'Golf',
-  'Home-Appliances',
-  'Hunting',
-  'Jewelry',
-  'Ladders',
-  'Laptops',
-  'Lighting',
-  'Books',
-  'Shops',
-  'Houses',
+
   'Mechanical-Tools',
 
   'Motorcycles',
-  'Gym',
-  'Musical',
+
   'Tours',
-  'Power-Tools',
-  'Pressure-Washers',
-  'Printers',
+
   'Riads',
-  'Routers',
+
   'Scooters',
-  'Sound-Systems',
+
   'Surf',
-  'Tablets',
+
   'Airport-Taxis',
-  'Tennis',
-  'Tents',
-  'Lands',
+
   'Transportation',
   'Bicycles',
   'Villas'

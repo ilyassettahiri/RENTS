@@ -98,7 +98,6 @@ const config = {
 
 
 
-      { value: 'power-tools', label: 'Power Tools' },
 
 
     ];
@@ -144,7 +143,6 @@ const config = {
 
 
 
-      'power-tools':     'power-tool',
 
 
     };
@@ -153,31 +151,27 @@ const config = {
 
 
       const cities = [
-        { value: 'casablanca', label: 'Casablanca' },
         { value: 'marrakech', label: 'Marrakech' },
+        { value: 'agadir', label: 'Agadir' },
+        { value: 'casablanca', label: 'Casablanca' },
         { value: 'fes', label: 'Fes' },
-        { value: 'sale', label: 'Sale' },
         { value: 'tangier', label: 'Tangier' },
         { value: 'rabat', label: 'Rabat' },
-        { value: 'meknes', label: 'Meknes' },
-        { value: 'oujda', label: 'Oujda' },
-        { value: 'kenitra', label: 'Kenitra' },
-        { value: 'agadir', label: 'Agadir' },
-        { value: 'tetouan', label: 'Tetouan' },
-
-        { value: 'errachidia', label: 'Errachidia' },
-
-        { value: 'ouarzazate', label: 'Ouarzazate' },
-        { value: 'zagora', label: 'Zagora' },
         { value: 'taghazout', label: 'Taghazout' },
+        { value: 'tamraght', label: 'Tamraght' },
+        { value: 'tetouan', label: 'Tetouan' },
         { value: 'essaouira', label: 'Essaouira' },
-
-
+        { value: 'chefchaouen', label: 'Chefchaouen' },
+        { value: 'merzouga', label: 'Merzouga' },
+        { value: 'ouarzazate', label: 'Ouarzazate' },
+        { value: 'errachidia', label: 'Errachidia' },
         { value: 'dakhla', label: 'Dakhla' },
-
+        { value: 'hoceima', label: 'Hoceima' },
+        { value: 'imsouane', label: 'Imsouane' },
         { value: 'morocco', label: 'morocco' },
 
       ];
+
 
 
 

@@ -28,51 +28,22 @@ const categories = [
   { value: 'motorcycle', label: 'Motorcycle' },
   { value: 'surf', label: 'Surf' },
   { value: 'transportation', label: 'Transportation' },
-  { value: 'office', label: 'Office' },
-  { value: 'engin', label: 'Engin' },
+
   { value: 'bicycle', label: 'Bicycle' },
   { value: 'villa', label: 'Villa' },
   { value: 'boat', label: 'Boat' },
   { value: 'airport-taxi', label: 'Airport Taxi' },
   { value: 'riad', label: 'Riad' },
   { value: 'scooter', label: 'Scooter' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'truck', label: 'Truck' },
+
   { value: 'caravan', label: 'Caravan' },
-  { value: 'clothing', label: 'Clothing' },
-  { value: 'drone', label: 'Drone' },
+
   { value: 'electrical-tool', label: 'Electrical Tool' },
-  { value: 'football', label: 'Football' },
-  { value: 'tennis', label: 'Tennis' },
-  { value: 'furniture', label: 'Furniture' },
-  { value: 'gaming', label: 'Gaming' },
-  { value: 'golf', label: 'Golf' },
-  { value: 'home-appliance', label: 'Home Appliance' },
-  { value: 'jewelry', label: 'Jewelry' },
-  { value: 'ladder', label: 'Ladder' },
-  { value: 'lighting', label: 'Lighting' },
-  { value: 'book', label: 'Book' },
-  { value: 'shop', label: 'Shop' },
-  { value: 'house', label: 'House' },
+
   { value: 'mechanical-tool', label: 'Mechanical Tool' },
 
-  { value: 'boxing', label: 'Boxing' },
   { value: 'camera', label: 'Camera' },
-  { value: 'tent', label: 'Tent' },
-  { value: 'land', label: 'Land' },
-  { value: 'audio', label: 'Audio' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'laptop', label: 'Laptop' },
-  { value: 'sound-system', label: 'Sound System' },
-  { value: 'router', label: 'Router' },
-  { value: 'charger', label: 'Charger' },
-  { value: 'gym', label: 'Gym' },
-  { value: 'musical-instrument', label: 'Musical Instrument' },
-  { value: 'power-tool', label: 'Power Tool' },
-  { value: 'pressure-washer', label: 'Pressure Washer' },
-  { value: 'printer', label: 'Printer' },
-  { value: 'hunting', label: 'Hunting' },
-  { value: 'billiard', label: 'Billiard' }
+
 ];
 
 

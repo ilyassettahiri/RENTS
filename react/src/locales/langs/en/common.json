@@ -137,7 +137,7 @@
         "Airport Taxis": "Airport Taxis",
         "Tennis": "Tennis",
         "Tents": "Tents",
-        "Billiard": "Billiard",
+        
 
         "Month": "Month",
           "Year": "Year",
@@ -278,7 +278,7 @@
               "viewAll": "View all",
               "newApartmentListings": "New Apartment Listings",
               "newBicycleListings": "New Bicycle Listings",
-              "newBilliardsListings": "New Billiards Listings",
+              
               "latestPosts": "Latest Posts",
 
               "searchPlaceholder": "What are you looking for...",

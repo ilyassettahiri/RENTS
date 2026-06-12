@@ -36,66 +36,33 @@ import CrudService from "services/cruds-service";
 import FormField from "admin/components/FormField";
 
 
-import Billiards from 'admin/listing/all/create-listing/components/ListingDetail/Billiards';
-import Boxings from 'admin/listing/all/create-listing/components/ListingDetail/Boxings';
-import Divings from 'admin/listing/all/create-listing/components/ListingDetail/Divings';
-import Footballs from 'admin/listing/all/create-listing/components/ListingDetail/Footballs';
-import Golfs from 'admin/listing/all/create-listing/components/ListingDetail/Golfs';
-import Huntings from 'admin/listing/all/create-listing/components/ListingDetail/Huntings';
-import Musculations from 'admin/listing/all/create-listing/components/ListingDetail/Musculations';
 import Surfs from 'admin/listing/all/create-listing/components/ListingDetail/Surfs';
-import Tennis from 'admin/listing/all/create-listing/components/ListingDetail/Tennis';
 
-import Audios from 'admin/listing/all/create-listing/components/ListingDetail/Audios';
+
 import Cameras from 'admin/listing/all/create-listing/components/ListingDetail/Cameras';
-import Chargers from 'admin/listing/all/create-listing/components/ListingDetail/Chargers';
-import Drones from 'admin/listing/all/create-listing/components/ListingDetail/Drones';
-import Gamings from 'admin/listing/all/create-listing/components/ListingDetail/Gamings';
-import Laptops from 'admin/listing/all/create-listing/components/ListingDetail/Laptops';
-import Lightings from 'admin/listing/all/create-listing/components/ListingDetail/Lightings';
-import Printers from 'admin/listing/all/create-listing/components/ListingDetail/Printers';
-import Routers from 'admin/listing/all/create-listing/components/ListingDetail/Routers';
-import Tablettes from 'admin/listing/all/create-listing/components/ListingDetail/Tablettes';
 
-import Eclairages from 'admin/listing/all/create-listing/components/ListingDetail/Eclairages';
-import Mobiliers from 'admin/listing/all/create-listing/components/ListingDetail/Mobiliers';
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
 import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 
-import Sonorisations from 'admin/listing/all/create-listing/components/ListingDetail/Sonorisations';
-import Tentes from 'admin/listing/all/create-listing/components/ListingDetail/Tentes';
 
-import Clothes from 'admin/listing/all/create-listing/components/ListingDetail/Clothes';
-import Jewelrys from 'admin/listing/all/create-listing/components/ListingDetail/Jewelrys';
 
 import Apartments from 'admin/listing/all/create-listing/components/ListingDetail/Apartments';
-import Bureauxs from 'admin/listing/all/create-listing/components/ListingDetail/Bureauxs';
-import Magasins from 'admin/listing/all/create-listing/components/ListingDetail/Magasins';
-import Maisons from 'admin/listing/all/create-listing/components/ListingDetail/Maisons';
+
 import Riads from 'admin/listing/all/create-listing/components/ListingDetail/Riads';
-import Terrains from 'admin/listing/all/create-listing/components/ListingDetail/Terrains';
 import Villas from 'admin/listing/all/create-listing/components/ListingDetail/Villas';
 
 import Activities from 'admin/listing/all/create-listing/components/ListingDetail/Activities';
-import Livres from 'admin/listing/all/create-listing/components/ListingDetail/Livres';
-import Musicals from 'admin/listing/all/create-listing/components/ListingDetail/Musicals';
 
-import Furnitures from 'admin/listing/all/create-listing/components/ListingDetail/Furnitures';
-import Houseappliances from 'admin/listing/all/create-listing/components/ListingDetail/Houseappliances';
 
 import Electricaltools from 'admin/listing/all/create-listing/components/ListingDetail/Electricaltools';
 import Mechanicaltools from 'admin/listing/all/create-listing/components/ListingDetail/Mechanicaltools';
-import Powertools from 'admin/listing/all/create-listing/components/ListingDetail/Powertools';
-import Pressurewashers from 'admin/listing/all/create-listing/components/ListingDetail/Pressurewashers';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
 
 
 import Boats from 'admin/listing/all/create-listing/components/ListingDetail/Boats';
-import Camions from 'admin/listing/all/create-listing/components/ListingDetail/Camions';
 import Caravans from 'admin/listing/all/create-listing/components/ListingDetail/Caravans';
 import Cars from 'admin/listing/all/create-listing/components/ListingDetail/Cars';
-import Engins from 'admin/listing/all/create-listing/components/ListingDetail/Engins';
 import Motos from 'admin/listing/all/create-listing/components/ListingDetail/Motos';
 import Scooters from 'admin/listing/all/create-listing/components/ListingDetail/Scooters';
 import Taxiaeroports from 'admin/listing/all/create-listing/components/ListingDetail/Taxiaeroports';
@@ -106,57 +73,28 @@ import Velos from 'admin/listing/all/create-listing/components/ListingDetail/Vel
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 // Define the dynamic paths for each image
-const BilliardsIcon = `${imagePath}/categories/Billiards.svg`;
-const BoxingsIcon = `${imagePath}/categories/Boxings.svg`;
-const DivingsIcon = `${imagePath}/categories/Divings.svg`;
-const FootballsIcon = `${imagePath}/categories/Footballs.svg`;
-const GolfsIcon = `${imagePath}/categories/Golfs.svg`;
-const HuntingsIcon = `${imagePath}/categories/Huntings.svg`;
-const MusculationsIcon = `${imagePath}/categories/Musculations.svg`;
+
 const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
-const TennisIcon = `${imagePath}/categories/Tennis.svg`;
-const AudiosIcon = `${imagePath}/categories/Audios.svg`;
+
 const CamerasIcon = `${imagePath}/categories/Cameras.svg`;
-const ChargersIcon = `${imagePath}/categories/Chargers.svg`;
-const DronesIcon = `${imagePath}/categories/Drones.svg`;
-const GamingsIcon = `${imagePath}/categories/Gamings.svg`;
-const LaptopsIcon = `${imagePath}/categories/Laptops.svg`;
-const LightingsIcon = `${imagePath}/categories/Lightings.svg`;
-const PrintersIcon = `${imagePath}/categories/Printers.svg`;
-const RoutersIcon = `${imagePath}/categories/Routers.svg`;
-const TablettesIcon = `${imagePath}/categories/Tablettes.svg`;
-const EclairagesIcon = `${imagePath}/categories/Eclairages.svg`;
-const MobiliersIcon = `${imagePath}/categories/Mobiliers.svg`;
+
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 
-const SonorisationsIcon = `${imagePath}/categories/Sonorisations.svg`;
-const TentesIcon = `${imagePath}/categories/Tentes.svg`;
-const ClothesIcon = `${imagePath}/categories/Clothes.svg`;
-const JewelrysIcon = `${imagePath}/categories/Jewelrys.svg`;
 const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
-const BureauxsIcon = `${imagePath}/categories/Bureauxs.svg`;
-const MagasinsIcon = `${imagePath}/categories/Magasins.svg`;
-const MaisonsIcon = `${imagePath}/categories/Maisons.svg`;
+
+
 const RiadsIcon = `${imagePath}/categories/Riads.svg`;
-const TerrainsIcon = `${imagePath}/categories/Terrains.svg`;
+
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const LivresIcon = `${imagePath}/categories/Livres.svg`;
-const MusicalsIcon = `${imagePath}/categories/Musicals.svg`;
-const FurnituresIcon = `${imagePath}/categories/Furnitures.svg`;
-const HouseappliancesIcon = `${imagePath}/categories/Houseappliances.svg`;
 const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
 const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
-const PowertoolsIcon = `${imagePath}/categories/Powertools.svg`;
-const PressurewashersIcon = `${imagePath}/categories/Pressurewashers.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
-const CamionsIcon = `${imagePath}/categories/Camions.svg`;
 const CaravansIcon = `${imagePath}/categories/Caravans.svg`;
 const CarsIcon = `${imagePath}/categories/Cars.svg`;
-const EnginsIcon = `${imagePath}/categories/Engins.svg`;
 const MotosIcon = `${imagePath}/categories/Motos.svg`;
 const ScootersIcon = `${imagePath}/categories/Scooters.svg`;
 const TaxiaeroportsIcon = `${imagePath}/categories/Taxiaeroports.svg`;
@@ -164,56 +102,31 @@ const TransportationsIcon = `${imagePath}/categories/Transportations.svg`;
 const VelosIcon = `${imagePath}/categories/Velos.svg`;
 
 export {
-  BilliardsIcon,
-  BoxingsIcon,
-  DivingsIcon,
-  FootballsIcon,
-  GolfsIcon,
-  HuntingsIcon,
-  MusculationsIcon,
+ 
+  
   SurfsIcon,
-  TennisIcon,
-  AudiosIcon,
+  
   CamerasIcon,
-  ChargersIcon,
-  DronesIcon,
-  GamingsIcon,
-  LaptopsIcon,
-  LightingsIcon,
-  PrintersIcon,
-  RoutersIcon,
-  TablettesIcon,
-  EclairagesIcon,
-  MobiliersIcon,
+  
+  
   ToursIcon,
   ExcursionsIcon,
-  SonorisationsIcon,
-  TentesIcon,
-  ClothesIcon,
-  JewelrysIcon,
   ApartmentsIcon,
-  BureauxsIcon,
-  MagasinsIcon,
-  MaisonsIcon,
+  
+  
   RiadsIcon,
-  TerrainsIcon,
+ 
   VillasIcon,
   ActivitiesIcon,
-  LivresIcon,
-  MusicalsIcon,
-  FurnituresIcon,
-  HouseappliancesIcon,
   ElectricaltoolsIcon,
   MechanicaltoolsIcon,
-  PowertoolsIcon,
-  PressurewashersIcon,
+ 
   ServicesIcon,
 
   BoatsIcon,
-  CamionsIcon,
+  
   CaravansIcon,
   CarsIcon,
-  EnginsIcon,
   MotosIcon,
   ScootersIcon,
   TaxiaeroportsIcon,
@@ -240,27 +153,9 @@ function CreateListing() {
 
 
 
-    const [billiardsData, setBilliardsData] = useState({
-      tableDetails: '',
-      condition: '',
-      ballsDesign: [],
-      bridgeAndStick: [],
-      chalk: [],
-      otherInformation: [],
-      moreDetails: [],
-
-    });
 
 
-    const [boxingsData, setBoxingsData] = useState({
-      ringDimensions: '',
-      padding: '',
-      clothing: [],
-      brand: '',
-      otherEquipment: [],
-      moreDetails: [],
-
-    });
+   
 
     const [activitiesData, setActivitiesData] = useState({
       type: '',
@@ -291,18 +186,7 @@ function CreateListing() {
 
     });
     
-    const [audiosData, setAudiosData] = useState({
-      audioType: '',
-      soundQuality: '',
-      connectivity: [],
-      maxWirelessRange: '',
-      batteryLife: '',
-      chargingTime: '',
-      condition: '',
-      compatibility: [],
-      moreDetails: [],
-
-    });
+    
     
 
     const [boatsData, setBoatsData] = useState({
@@ -319,29 +203,7 @@ function CreateListing() {
 
     });
     
-    const [bureauxsData, setBureauxsData] = useState({
-
-      surface: '',
-
-      propertyType: '',
-      security: [],
-      soilType: [],
-      parking: '',
-      bathrooms: '',
-      conferenceRoom: '',
-      buildingSize: '',
-      lighting: '',
-      capacity: '',
-      bailType: '',
-      securityDeposit: '',
-      officeTaxes: '',
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
-
-    });
-    
+  
 
     const [camerasData, setCamerasData] = useState({
       photoSize: '',
@@ -361,87 +223,12 @@ function CreateListing() {
 
 
     
-    
-    const [chargersData, setChargersData] = useState({
-      compatibility: [],
-      numberOfPorts: '',
-      length: '',
-      inputVoltage: '',
-      wattage: '',
-      condition: '',
-      connectorType: '',
-      amperage: '',
-      moreDetails: [],
-
-    });
-    
-    const [clothesData, setClothesData] = useState({
-      numberOfPieces: '',
-      closureType: '',
-      strapType: [],
-      numberOfPockets: '',
-      heelHeight: '',
-      condition: '',
-      color: '',
-      moreDetails: [],
-
-    });
+  
+  
     
 
-    const [divingsData, setDivingsData] = useState({
-      brandName: '',
-      material: '',
-      otherEquipment: [],
-      moreDetails: [],
-
-    });
-    
-    const [dronesData, setDronesData] = useState({
-      flightTime: '',
-      batteryLife: '',
-      condition: '',
-      videoResolution: '',
-      connectivity: [],
-      batteryCapacity: '',
-      memory: '',
-      imageResolution: '',
-      includedComponents: [],
-      remoteControl: '',
-      maxDistance: '',
-      moreDetails: [],
-
-    });
-
-    const [eclairagesData, setEclairagesData] = useState({
-      brandName: '',
-      size: '',
-      voltage: '',
-      chandeliers: [],
-      lamps: [],
-      light: [],
-      projectors: [],
-      led: [],
-      power: '',
-      lightSourceType: '',
-      lightColor: [],
-      lightingMethod: [],
-      controller: '',
-      other: [],
-      moreDetails: [],
-
-    });
-
-
-    const [lightingsData, setLightingsData] = useState({
-      brandName: '',
-      connectivity: [],
-      includedAccessories: [],
-      condition: '',
-      colorTemperature: [],
-      compatibility: [],
-      moreDetails: [],
-
-    });
+  
+   
 
     
     const [electricaltoolsData, setElectricaltoolsData] = useState({
@@ -468,153 +255,23 @@ function CreateListing() {
     
 
     
-    const [footballsData, setFootballsData] = useState({
-      type: '',
-      equipment: [],
-      moreDetails: [],
-
-    });
     
-    const [furnituresData, setFurnituresData] = useState({
-      type: '',
-      material: '',
-      shape: '',
-      cushionThickness: '',
-      capacity: '',
-      fillMaterial: '',
-      condition: '',
-      color: [],
-      moreDetails: [],
-
-    });
-    
-    const [gamingsData, setGamingsData] = useState({
-      storage: '',
-      connectivity: [],
-      ports: [],
-      onlineServices: '',
-      condition: '',
-      games: [],
-      controller: [],
-      moreDetails: [],
-
-    });
-    
-
-    const [golfsData, setGolfsData] = useState({
-      clothing: [],
-      cars: '',
-      otherEquipment: [],
-      moreDetails: [],
-
-    });
-
-    const [houseappliancesData, setHouseappliancesData] = useState({
-      accessLocation: '',
-      finishType: '',
-      cycleOptions: '',
-      inletWater: [],
-      installationMethod: '',
-      components: [],
-      controlType: '',
-      certification: '',
-      moreDetails: [],
-
-    });
-
-    const [huntingsData, setHuntingsData] = useState({
-      bowArrow: '',
-      crossbow: '',
-      decoy: [],
-      gameCall: [],
-      binoculars: [],
-      clothing: [],
-      equipment: [],
-      moreDetails: [],
-
-    });
-
-    
-    const [jewelrysData, setJewelrysData] = useState({
-      type: '',
-      material: '',
-      occasion: '',
-      chainType: '',
-      gemType: '',
-      color: '',
-      closureType: [],
-      condition: '',
-      moreDetails: [],
-
-    });
-        
-
-    
-
-    const [laptopsData, setLaptopsData] = useState({
-      ram: '',
-      graphicsCard: '',
-      operatingSystem: '',
-      numberPorts: [],
-      batteryLife: '',
-      storage: '',
-      resolution: '',
-      weight: '',
-      screenSize: '',
-      cpu: '',
-      condition: '',
-      moreDetails: [],
-
-    });
     
     
 
 
-    const [livresData, setLivresData] = useState({
-      genre: '',
-      type: '',
-      language: [],
-      format: '',
-      duration: [],
-      moreDetails: [],
-
-    });
-
-
-    const [magasinsData, setMagasinsData] = useState({
-      propertyType: '',
-      surfaceArea: '',
-      capacity: '',
-      officeNumber: '',
-      individualOffices: '',
-      numberOfFloors: '',
-      garage: '',
-      approvedUses: [],
-      totalFacilitySize: [],
-      operatingDays: [],
-      lighting: '',
-      transports: [],
-      facilities: [],
-      amenities: [],
-      moreDetails: [],
-
-    });
+   
 
     
-    const [maisonsData, setMaisonsData] = useState({
 
-      surface: '',
-      securitySystem: [],
-      rooms: '',
-      livingRooms: '',
-      bedrooms: '',
-      bathrooms: '',
-      floors: '',
-      amenities: [],
-      facilities: [],
-      moreDetails: [],
+    
 
-    });
+  
+    
+
+
+
+ 
     
 
     const [mechanicaltoolsData, setMechanicaltoolsData] = useState({
@@ -633,16 +290,6 @@ function CreateListing() {
     });
 
     
-    const [mobiliersData, setMobiliersData] = useState({
-      material: [],
-      theme: '',
-      plantDecorations: [],
-      lightDecorations: [],
-      festiveDecorations: '',
-      otherEquipment: [],
-      moreDetails: [],
-
-    });
     
 
     const [motosData, setMotosData] = useState({
@@ -715,23 +362,6 @@ function CreateListing() {
 
 
 
-    const [enginsData, setEnginsData] = useState({
-
-      model: '',
-
-      
-      type: '',
-      mechanicalCondition: '',
-      transmissionType: '',
-      cabType: '',
-      cabCondition: '',
-      couplerType: '',
-      hydraulicsType: '',
-      seats: '',
-      moreDetails: [],
-
-    });
-
 
     
     const [caravansData, setCaravansData] = useState({
@@ -752,17 +382,7 @@ function CreateListing() {
     });
     
 
-    const [camionsData, setCamionsData] = useState({
-      type: '',
-      model: '',
-
-      fuelType: '',
-      condition: '',
-      transmission: '',
-      insurance: '',
-      navigation: '',
-      moreDetails: []
-    });
+   
 
 
     const [carsData, setCarsData] = useState({
@@ -792,30 +412,9 @@ function CreateListing() {
     });
     
     
-    const [musculationsData, setMusculationsData] = useState({
-      brand: [],
-      arms: [],
-      back: [],
-      shoulders: [],
-      glutes: [],
-      legs: [],
-      chest: [],
-      abs: [],
-      cardio: [],
-      other: [],
-      moreDetails: [],
-
-    });
+  
     
 
-    const [musicalsData, setMusicalsData] = useState({
-      musicType: '',
-      material: '',
-      style: '',
-      finishType: '',
-      moreDetails: [],
-
-    });
 
     
     const [toursData, setToursData] = useState({
@@ -852,57 +451,11 @@ function CreateListing() {
     });
   
     
-    const [powertoolsData, setPowertoolsData] = useState({
-      toolType: '',
-      condition: '',
-      powerSource: '',
-      voltage: '',
-      batteryLife: '',
-      material: '',
-      noiseLevel: '',
-      gritNumber: '',
-      rotationalSpeed: '',
-      bladeMaterial: '',
-      surface: '',
-      style: '',
-      amperage: '',
-      moreDetails: [],
+    
 
-    });
-
-
-    const [pressurewashersData, setPressurewashersData] = useState({
-      toolType: '',
-      condition: '',
-      powerSource: '',
-      powerOutput: '',
-      enginePower: '',
-      hoseLength: '',
-      cordLength: '',
-      weight: '',
-      maximumFlowRate: [],
-      specificationMet: [],
-      inletConnectionType: [],
-      outletConnectionSize: '',
-      maxWorkingTemperature: '',
-      connectionType: '',
-      moreDetails: [],
-
-    });
 
     
-    const [printersData, setPrintersData] = useState({
-      printSpeed: '',
-      printResolution: [],
-      connectivity: [],
-      paperSize: [],
-      compatibleInk: [],
-      condition: '',
-      inputSheets: '',
-      printMedia: [],
-      moreDetails: [],
-
-    });
+    
     
 
 
@@ -923,19 +476,7 @@ function CreateListing() {
 
     });
 
-    
-    const [routersData, setRoutersData] = useState({
-      gbpsSpeed: '',
-      wireless: '',
-      frequency: '',
-      connectivity: [],
-      antennas: '',
-      condition: '',
-      compatible: [],
-      signalCoverage: '',
-      moreDetails: [],
-
-    });
+   
     
 
    
@@ -955,28 +496,6 @@ function CreateListing() {
 
 
 
-    const [sonorisationsData, setSonorisationsData] = useState({
-      brand: '',
-      size: '',
-      connectivityTechnology: '',
-      fastenerType: '',
-      powerSource: '',
-      outputPower: '',
-      numberOfChannels: '',
-      deviceCompatibility: '',
-      powerInWatts: '',
-      powerType: [],
-      battery: [],
-      weight: '',
-      microphone: [],
-      mixageTable: '',
-      amplifier: '',
-      cablesAndConnectors: [],
-      speaker: [],
-      moreDetails: [],
-
-    });
-    
     const [surfsData, setSurfsData] = useState({
       surfCategory: '',
       surfTypes: '',
@@ -987,61 +506,13 @@ function CreateListing() {
 
     });
 
-    const [tablettesData, setTablettesData] = useState({
-      operatingSystem: '',
-      ram: '',
-      storage: '',
-      displaySize: '',
-      displayResolution: '',
-      connectivity: [],
-      condition: '',
-      moreDetails: [],
-
-    });
+    
 
 
 
     
-    const [tennisData, setTennisData] = useState({
-      tennisTerrain: '',
-      brandName: '',
-      clothing: [],
-      moreDetails: [],
-
-    });
-
     
-    const [tentesData, setTentesData] = useState({
-      material: '',
-      style: '',
-      fabric: '',
-      otherEquipment: [],
-      moreDetails: [],
 
-    });
-        
-
-    const [terrainsData, setTerrainsData] = useState({
-      propertyType: '',
-      propertySubtype: '',
-      totalLotSize: '',
-      landValuation: '',
-      
-      roadAccess: '',
-      slopeDescription: '',
-      propertyUsage: '',
-      annualTaxes: '',
-      deededAcres: '',
-      leasedAcres: '',
-      elevation: '',
-      vegetation: '',
-      nearbyUsage: [],
-      topography: [],
-      zoning: '',
-      moreDetails: [],
-
-    });
-    
 
 
 
@@ -1491,56 +962,10 @@ function CreateListing() {
 
 
 
-
-  const updateBilliardsData = (field, value) => {
-    setBilliardsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
+ 
+ 
   
-  const updateBoxingsData = (field, value) => {
-    setBoxingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  // Add update functions for other categories
-  const updateDivingsData = (field, value) => {
-    setDivingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateFootballsData = (field, value) => {
-    setFootballsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateGolfsData = (field, value) => {
-    setGolfsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateHuntingsData = (field, value) => {
-    setHuntingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateMusculationsData = (field, value) => {
-    setMusculationsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateSurfsData = (field, value) => {
     setSurfsData(prevData => ({
@@ -1549,19 +974,8 @@ function CreateListing() {
     }));
   };
   
-  const updateTennisData = (field, value) => {
-    setTennisData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateAudiosData = (field, value) => {
-    setAudiosData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateCamerasData = (field, value) => {
     setCamerasData(prevData => ({
@@ -1570,75 +984,15 @@ function CreateListing() {
     }));
   };
   
-  const updateChargersData = (field, value) => {
-    setChargersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateDronesData = (field, value) => {
-    setDronesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateGamingsData = (field, value) => {
-    setGamingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+
+
+
   
-  const updateLaptopsData = (field, value) => {
-    setLaptopsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateLightingsData = (field, value) => {
-    setLightingsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updatePrintersData = (field, value) => {
-    setPrintersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateRoutersData = (field, value) => {
-    setRoutersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateTablettesData = (field, value) => {
-    setTablettesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateEclairagesData = (field, value) => {
-    setEclairagesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
-  const updateMobiliersData = (field, value) => {
-    setMobiliersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateToursData = (field, value) => {
     setToursData(prevData => ({
@@ -1654,33 +1008,12 @@ function CreateListing() {
     }));
   };
   
-  const updateSonorisationsData = (field, value) => {
-    setSonorisationsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateTentesData = (field, value) => {
-    setTentesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updateClothesData = (field, value) => {
-    setClothesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateJewelrysData = (field, value) => {
-    setJewelrysData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateApartmentsData = (field, value) => {
     setApartmentsData(prevData => ({
@@ -1689,26 +1022,10 @@ function CreateListing() {
     }));
   };
   
-  const updateBureauxsData = (field, value) => {
-    setBureauxsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateMagasinsData = (field, value) => {
-    setMagasinsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateMaisonsData = (field, value) => {
-    setMaisonsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
+  
   
   const updateRiadsData = (field, value) => {
     setRiadsData(prevData => ({
@@ -1716,13 +1033,7 @@ function CreateListing() {
       [field]: value
     }));
   };
-  
-  const updateTerrainsData = (field, value) => {
-    setTerrainsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateVillasData = (field, value) => {
     setVillasData(prevData => ({
@@ -1738,33 +1049,10 @@ function CreateListing() {
     }));
   };
   
-  const updateLivresData = (field, value) => {
-    setLivresData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateMusicalsData = (field, value) => {
-    setMusicalsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateFurnituresData = (field, value) => {
-    setFurnituresData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
-  const updateHouseappliancesData = (field, value) => {
-    setHouseappliancesData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+  
   
   const updateElectricaltoolsData = (field, value) => {
     setElectricaltoolsData(prevData => ({
@@ -1782,19 +1070,9 @@ function CreateListing() {
     }));
   };
   
-  const updatePowertoolsData = (field, value) => {
-    setPowertoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
-  const updatePressurewashersData = (field, value) => {
-    setPressurewashersData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateServicesData = (field, value) => {
     setServicesData(prevData => ({
@@ -1813,12 +1091,7 @@ function CreateListing() {
     }));
   };
   
-  const updateCamionsData = (field, value) => {
-    setCamionsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateCaravansData = (field, value) => {
     setCaravansData(prevData => ({
@@ -1834,12 +1107,7 @@ function CreateListing() {
     }));
   };
   
-  const updateEnginsData = (field, value) => {
-    setEnginsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
   const updateMotosData = (field, value) => {
     setMotosData(prevData => ({
@@ -1885,90 +1153,26 @@ function CreateListing() {
    
 
       switch (selectedCategory.value) {
-          case 'billiard':
-            return <Billiards onDataChange={updateBilliardsData} initialState={billiardsData} isOpen={false}/>;
-          case 'boxing':
-            return <Boxings onDataChange={updateBoxingsData} initialState={boxingsData} isOpen={false}/>;
-          case 'diving':
-            return <Divings onDataChange={updateDivingsData} initialState={divingsData} isOpen={false}/>;
-          case 'football':
-            return <Footballs onDataChange={updateFootballsData} initialState={footballsData} isOpen={false}/>;
-          case 'golf':
-            return <Golfs onDataChange={updateGolfsData} initialState={golfsData} isOpen={false}/>;
-          case 'hunting':
-            return <Huntings onDataChange={updateHuntingsData} initialState={huntingsData} isOpen={false}/>;
-          case 'gym':
-            return <Musculations onDataChange={updateMusculationsData} initialState={musculationsData} isOpen={false}/>;
           case 'surf':
             return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={false}/>;
-          case 'tennis':
-            return <Tennis onDataChange={updateTennisData} initialState={tennisData} isOpen={false}/>;
-          case 'audio':
-            return <Audios onDataChange={updateAudiosData} initialState={audiosData} isOpen={false}/>;
           case 'cameras':
             return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={false}/>;
-          case 'chargers':
-            return <Chargers onDataChange={updateChargersData} initialState={chargersData} isOpen={false}/>;
-          case 'drones':
-            return <Drones onDataChange={updateDronesData} initialState={dronesData} isOpen={false}/>;
-          case 'gaming':
-            return <Gamings onDataChange={updateGamingsData} initialState={gamingsData} isOpen={false}/>;
-          case 'laptops':
-            return <Laptops onDataChange={updateLaptopsData} initialState={laptopsData} isOpen={false}/>;
-          case 'lighting':
-            return <Lightings onDataChange={updateLightingsData} initialState={lightingsData} isOpen={false}/>;
-          case 'printers':
-            return <Printers onDataChange={updatePrintersData} initialState={printersData} isOpen={false}/>;
-          case 'routers':
-            return <Routers onDataChange={updateRoutersData} initialState={routersData} isOpen={false}/>;
-          case 'tablets':
-            return <Tablettes onDataChange={updateTablettesData} initialState={tablettesData} isOpen={false}/>;
-          case 'eclairage':
-            return <Eclairages onDataChange={updateEclairagesData} initialState={eclairagesData} isOpen={false}/>;
           case 'tours':
             return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={false}/>;
-          case 'sound-systems':
-            return <Sonorisations onDataChange={updateSonorisationsData} initialState={sonorisationsData} isOpen={false}/>;
-          case 'tents':
-            return <Tentes onDataChange={updateTentesData} initialState={tentesData} isOpen={false} />;
-          case 'clothes':
-            return <Clothes onDataChange={updateClothesData} initialState={clothesData} isOpen={false}/>;
-          case 'jewelry':
-            return <Jewelrys onDataChange={updateJewelrysData} initialState={jewelrysData} isOpen={false}/>;
           case 'apartments':
             return <Apartments onDataChange={updateApartmentsData} initialState={apartmentsData} isOpen={false}/>;
-          case 'offices':
-            return <Bureauxs onDataChange={updateBureauxsData} initialState={bureauxsData} isOpen={false}/>;
-          case 'shops':
-            return <Magasins onDataChange={updateMagasinsData} initialState={magasinsData} isOpen={false}/>;
-          case 'houses':
-            return <Maisons onDataChange={updateMaisonsData} initialState={maisonsData} isOpen={false}/>;
           case 'riads':
             return <Riads onDataChange={updateRiadsData} initialState={riadsData} isOpen={false}/>;
-          case 'lands':
-            return <Terrains onDataChange={updateTerrainsData} initialState={terrainsData} isOpen={false}/>;
           case 'villas':
             return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={false}/>;
           case 'activities':
             return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={false}/>;
-          case 'books':
-            return <Livres onDataChange={updateLivresData} initialState={livresData} isOpen={false}/>;
-          case 'musical':
-            return <Musicals onDataChange={updateMusicalsData} initialState={musicalsData} isOpen={false}/>;
-          case 'furniture':
-            return <Furnitures onDataChange={updateFurnituresData} initialState={furnituresData} isOpen={false}/>;
-          case 'home-appliances':
-            return <Houseappliances onDataChange={updateHouseappliancesData} initialState={houseappliancesData} isOpen={false}/>;
           case 'electrical-tools':
             return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={false}/>;
           case 'excursions':
             return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={false}/>;
           case 'mechanical-tools':
             return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={false}/>;
-          case 'power-tools':
-            return <Powertools onDataChange={updatePowertoolsData} initialState={powertoolsData} isOpen={false}/>;
-          case 'pressure-washers':
-            return <Pressurewashers onDataChange={updatePressurewashersData} initialState={pressurewashersData} isOpen={false}/>;
           case 'services':
             return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={false}/>;
     
@@ -1977,14 +1181,10 @@ function CreateListing() {
     
           
             return <Boats onDataChange={updateBoatsData} initialState={boatsData} isOpen={false}/>;
-          case 'trucks':
-            return <Camions onDataChange={updateCamionsData} initialState={camionsData} isOpen={false}/>;
           case 'caravans':
             return <Caravans onDataChange={updateCaravansData} initialState={caravansData} isOpen={false}/>;
           case 'cars':
             return <Cars onDataChange={updateCarsData} initialState={carsData} isOpen={false}/>;
-          case 'engins':
-            return <Engins onDataChange={updateEnginsData} initialState={enginsData} isOpen={false}/>;
           case 'motorcycles':
             return <Motos onDataChange={updateMotosData} initialState={motosData} isOpen={false}/>;
           case 'scooters':
@@ -2407,163 +1607,52 @@ function CreateListing() {
 
 
     switch (selectedCategory.value) {
-      case 'billiard':
-        Object.keys(billiardsData).forEach(key => {
-          formData.append(`data[attributes][billiards][${key}]`, billiardsData[key]);
-        });
-        break;
-      case 'boxing':
-        Object.keys(boxingsData).forEach(key => {
-          formData.append(`data[attributes][boxings][${key}]`, boxingsData[key]);
-        });
-        break;
-      // Add cases for other categories with their respective data objects
-      case 'diving':
-        Object.keys(divingsData).forEach(key => {
-          formData.append(`data[attributes][divings][${key}]`, divingsData[key]);
-        });
-        break;
-      case 'football':
-        Object.keys(footballsData).forEach(key => {
-          formData.append(`data[attributes][footballs][${key}]`, footballsData[key]);
-        });
-        break;
-      case 'golf':
-        Object.keys(golfsData).forEach(key => {
-          formData.append(`data[attributes][golfs][${key}]`, golfsData[key]);
-        });
-        break;
-      case 'hunting':
-        Object.keys(huntingsData).forEach(key => {
-          formData.append(`data[attributes][huntings][${key}]`, huntingsData[key]);
-        });
-        break;
-      case 'gym':
-        Object.keys(musculationsData).forEach(key => {
-          formData.append(`data[attributes][musculations][${key}]`, musculationsData[key]);
-        });
-        break;
+      
+      
+      
+      
       case 'surf':
         Object.keys(surfsData).forEach(key => {
           formData.append(`data[attributes][surfs][${key}]`, surfsData[key]);
         });
         break;
-      case 'tennis':
-        Object.keys(tennisData).forEach(key => {
-          formData.append(`data[attributes][tennis][${key}]`, tennisData[key]);
-        });
-        break;
-      case 'audio':
-        Object.keys(audiosData).forEach(key => {
-          formData.append(`data[attributes][audios][${key}]`, audiosData[key]);
-        });
-        break;
+      
+      
       case 'cameras':
         Object.keys(camerasData).forEach(key => {
           formData.append(`data[attributes][cameras][${key}]`, camerasData[key]);
         });
         break;
-      case 'chargers':
-        Object.keys(chargersData).forEach(key => {
-          formData.append(`data[attributes][chargers][${key}]`, chargersData[key]);
-        });
-        break;
-      case 'drones':
-        Object.keys(dronesData).forEach(key => {
-          formData.append(`data[attributes][drones][${key}]`, dronesData[key]);
-        });
-        break;
-      case 'gaming':
-        Object.keys(gamingsData).forEach(key => {
-          formData.append(`data[attributes][gamings][${key}]`, gamingsData[key]);
-        });
-        break;
-      case 'laptops':
-        Object.keys(laptopsData).forEach(key => {
-          formData.append(`data[attributes][laptops][${key}]`, laptopsData[key]);
-        });
-        break;
-      case 'lighting':
-        Object.keys(lightingsData).forEach(key => {
-          formData.append(`data[attributes][lightings][${key}]`, lightingsData[key]);
-        });
-        break;
-      case 'printers':
-        Object.keys(printersData).forEach(key => {
-          formData.append(`data[attributes][printers][${key}]`, printersData[key]);
-        });
-        break;
-      case 'routers':
-        Object.keys(routersData).forEach(key => {
-          formData.append(`data[attributes][routers][${key}]`, routersData[key]);
-        });
-        break;
-      case 'tablets':
-        Object.keys(tablettesData).forEach(key => {
-          formData.append(`data[attributes][tablettes][${key}]`, tablettesData[key]);
-        });
-        break;
-      case 'eclairage':
-        Object.keys(eclairagesData).forEach(key => {
-          formData.append(`data[attributes][eclairages][${key}]`, eclairagesData[key]);
-        });
-        break;
+      
+      
+      
+      
+      
+    
       
       case 'tours':
         Object.keys(toursData).forEach(key => {
           formData.append(`data[attributes][tours][${key}]`, toursData[key]);
         });
         break;
-      case 'sound-systems':
-        Object.keys(sonorisationsData).forEach(key => {
-          formData.append(`data[attributes][sonorisations][${key}]`, sonorisationsData[key]);
-        });
-        break;
-      case 'tents':
-        Object.keys(tentesData).forEach(key => {
-          formData.append(`data[attributes][tentes][${key}]`, tentesData[key]);
-        });
-        break;
-      case 'clothes':
-        Object.keys(clothesData).forEach(key => {
-          formData.append(`data[attributes][clothes][${key}]`, clothesData[key]);
-        });
-        break;
-      case 'jewelry':
-        Object.keys(jewelrysData).forEach(key => {
-          formData.append(`data[attributes][jewelrys][${key}]`, jewelrysData[key]);
-        });
-        break;
+      
+     
+      
+      
       case 'apartments':
         Object.keys(apartmentsData).forEach(key => {
           formData.append(`data[attributes][apartments][${key}]`, apartmentsData[key]);
         });
         break;
-      case 'offices':
-        Object.keys(bureauxsData).forEach(key => {
-          formData.append(`data[attributes][bureauxs][${key}]`, bureauxsData[key]);
-        });
-        break;
-      case 'shops':
-        Object.keys(magasinsData).forEach(key => {
-          formData.append(`data[attributes][magasins][${key}]`, magasinsData[key]);
-        });
-        break;
-      case 'houses':
-        Object.keys(maisonsData).forEach(key => {
-          formData.append(`data[attributes][maisons][${key}]`, maisonsData[key]);
-        });
-        break;
+      
+      
+      
       case 'riads':
         Object.keys(riadsData).forEach(key => {
           formData.append(`data[attributes][riads][${key}]`, riadsData[key]);
         });
         break;
-      case 'lands':
-        Object.keys(terrainsData).forEach(key => {
-          formData.append(`data[attributes][terrains][${key}]`, terrainsData[key]);
-        });
-        break;
+      
       case 'villas':
         Object.keys(villasData).forEach(key => {
           formData.append(`data[attributes][villas][${key}]`, villasData[key]);
@@ -2574,26 +1663,9 @@ function CreateListing() {
           formData.append(`data[attributes][activities][${key}]`, activitiesData[key]);
         });
         break;
-      case 'books':
-        Object.keys(livresData).forEach(key => {
-          formData.append(`data[attributes][livres][${key}]`, livresData[key]);
-        });
-        break;
-      case 'musical':
-        Object.keys(musicalsData).forEach(key => {
-          formData.append(`data[attributes][musicals][${key}]`, musicalsData[key]);
-        });
-        break;
-      case 'furniture':
-        Object.keys(furnituresData).forEach(key => {
-          formData.append(`data[attributes][furnitures][${key}]`, furnituresData[key]);
-        });
-        break;
-      case 'home-appliances':
-        Object.keys(houseappliancesData).forEach(key => {
-          formData.append(`data[attributes][houseappliances][${key}]`, houseappliancesData[key]);
-        });
-        break;
+      
+      
+      
       case 'electrical-tools':
         Object.keys(electricaltoolsData).forEach(key => {
           formData.append(`data[attributes][electricaltools][${key}]`, electricaltoolsData[key]);
@@ -2609,16 +1681,8 @@ function CreateListing() {
           formData.append(`data[attributes][mechanicaltools][${key}]`, mechanicaltoolsData[key]);
         });
         break;
-      case 'power-tools':
-        Object.keys(powertoolsData).forEach(key => {
-          formData.append(`data[attributes][powertools][${key}]`, powertoolsData[key]);
-        });
-        break;
-      case 'pressure-washers':
-        Object.keys(pressurewashersData).forEach(key => {
-          formData.append(`data[attributes][pressurewashers][${key}]`, pressurewashersData[key]);
-        });
-        break;
+      
+     
       case 'services':
         Object.keys(servicesData).forEach(key => {
           formData.append(`data[attributes][services][${key}]`, servicesData[key]);
@@ -2631,11 +1695,7 @@ function CreateListing() {
           formData.append(`data[attributes][boats][${key}]`, boatsData[key]);
         });
         break;
-      case 'trucks':
-        Object.keys(camionsData).forEach(key => {
-          formData.append(`data[attributes][camions][${key}]`, camionsData[key]);
-        });
-        break;
+      
       case 'caravans':
         Object.keys(caravansData).forEach(key => {
           formData.append(`data[attributes][caravans][${key}]`, caravansData[key]);
@@ -2646,11 +1706,7 @@ function CreateListing() {
           formData.append(`data[attributes][cars][${key}]`, carsData[key]);
         });
         break;
-      case 'engins':
-        Object.keys(enginsData).forEach(key => {
-          formData.append(`data[attributes][engins][${key}]`, enginsData[key]);
-        });
-        break;
+      
       case 'motorcycles':
         Object.keys(motosData).forEach(key => {
           formData.append(`data[attributes][motos][${key}]`, motosData[key]);
@@ -2740,58 +1796,30 @@ function CreateListing() {
                             
 
                             { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                            { value: "trucks", label: t("Trucks"), icon: CamionsIcon },
                             { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
                             { value: "cars", label: t("Cars"), icon: CarsIcon },
-                            { value: "engins", label: t("Engins"), icon: EnginsIcon },
                             { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
                             { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
                             { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
                             { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
                             { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
                             { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
-                            { value: "offices", label: t("Offices"), icon: BureauxsIcon },
-                            { value: "shops", label: t("Shops"), icon: MagasinsIcon },
-                            { value: "houses", label: t("Houses"), icon: MaisonsIcon },
+                            
+                            
                             { value: "riads", label: t("Riads"), icon: RiadsIcon },
-                            { value: "lands", label: t("Lands"), icon: TerrainsIcon },
+                            
                             { value: "villas", label: t("Villas"), icon: VillasIcon },
                             { value: "services", label: t("Services"), icon: ServicesIcon },
-                            { value: "audio", label: t("Audio"), icon: AudiosIcon },
+                            
                             { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
-                            { value: "chargers", label: t("Chargers"), icon: ChargersIcon },
-                            { value: "drones", label: t("Drones"), icon: DronesIcon },
-                            { value: "gaming", label: t("Gaming"), icon: GamingsIcon },
-                            { value: "laptops", label: t("Laptops"), icon: LaptopsIcon },
-                            { value: "lighting", label: t("Lighting"), icon: LightingsIcon },
-                            { value: "printers", label: t("Printers"), icon: PrintersIcon },
-                            { value: "routers", label: t("Routers"), icon: RoutersIcon },
-                            { value: "tablets", label: t("Tablets"), icon: TablettesIcon },
                             { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                             { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                             { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
-                            { value: "power-tools", label: t("Power Tools"), icon: PowertoolsIcon },
-                            { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },
-                            { value: "billiard", label: t("Billiard"), icon: BilliardsIcon },
-                            { value: "boxing", label: t("Boxing"), icon: BoxingsIcon },
-                            { value: "diving", label: t("Diving"), icon: DivingsIcon },
-                            { value: "football", label: t("Football"), icon: FootballsIcon },
-                            { value: "golf", label: t("Golf"), icon: GolfsIcon },
-                            { value: "hunting", label: t("Hunting"), icon: HuntingsIcon },
-                            { value: "gym", label: t("Gym"), icon: MusculationsIcon },
+                            
                             { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                            { value: "tennis", label: t("Tennis"), icon: TennisIcon },
-                            { value: "clothes", label: t("Clothes"), icon: ClothesIcon },
-                            { value: "jewelry", label: t("Jewelry"), icon: JewelrysIcon },
                             { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
-                            { value: "books", label: t("Books"), icon: LivresIcon },
-                            { value: "musical", label: t("Musical"), icon: MusicalsIcon },
-                            { value: "furniture", label: t("Furniture"), icon: FurnituresIcon },
-                            { value: "home-appliances", label: t("Home Appliances"), icon: HouseappliancesIcon },
-                            //{ value: "eclairage", label: t("Eclairage"), icon: EclairagesIcon },
+                            
                             { value: "tours", label: t("Tours"), icon: ToursIcon },
-                            { value: "sound-systems", label: t("Sound Systems"), icon: SonorisationsIcon },
-                            { value: "tents", label: t("Tents"), icon: TentesIcon }
 
                           ]}
 

@@ -17,49 +17,24 @@ const cities = [
   { label: 'Rabat' },
   { label: 'Taghazout' },
 
-  { label: 'Meknes' },
-  { label: 'Oujda' },
-  { label: 'Kenitra' },
-  { label: 'Sale' },
+
+
   { label: 'Tetouan' },
   { label: 'Essaouira' },
-  { label: 'Safi' },
-  { label: 'Temara' },
-  { label: 'Inzegan' },
-  { label: 'Mohammedia' },
-  { label: 'Laayoune' },
-  { label: 'Khouribga' },
-  { label: 'Beni Mellal' },
-  { label: 'El Jadida' },
-  { label: 'Taza' },
 
-  { label: 'Ait Melloul' },
-  { label: 'Nador' },
-  { label: 'Settat' },
-  { label: 'Ksar El Kbir' },
-  { label: 'Larache' },
-  { label: 'Khemisset' },
-  { label: 'Guelmim' },
-  { label: 'Berrechid' },
-  { label: 'Wad Zam' },
-  { label: 'Fkih Ben Saleh' },
-  { label: 'Taourirt' },
-  { label: 'Berkane' },
-  { label: 'Sidi Slimane' },
+
+
+
+  { label: 'Ouarzazate' },
+  { label: 'Chefchaouen' },
+  { label: 'Merzouga' },
+
+
   { label: 'Errachidia' },
-  { label: 'Sidi Kacem' },
-  { label: 'Khenifra' },
-  { label: 'Tifelt' },
 
-  { label: 'Taroudant' },
-  { label: 'El Kelaa des Sraghna' },
-  { label: 'Oulad Teima' },
-  { label: 'Youssoufia' },
-  { label: 'Sefrou' },
-  { label: 'Ben Guerir' },
-  { label: 'Tan-Tan' },
-  { label: 'Ouazzane' },
-  { label: 'Guercif' },
+
+
+
   { label: 'Dakhla' },
   { label: 'Hoceima' }
 ];

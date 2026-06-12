@@ -9,7 +9,6 @@ import { initReactI18next } from 'react-i18next';
 // Import translation files with corrected paths
 import enTranslation from 'locales/langs/en/common.json';
 import frTranslation from 'locales/langs/fr/common.json';
-import arTranslation from 'locales/langs/ar/common.json';
 
 // Initialize i18n
 i18n
