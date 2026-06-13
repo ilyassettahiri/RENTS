@@ -215,11 +215,7 @@ class DiscountController extends JsonApiController
 
 
                         switch ($listing->category) {
-                            case 'billiard':
-                                $billiard = Billiard::where('url', $url)->first();
-                                $billiard->discount_id = $discountID;
-                                $billiard->save();
-                                break;
+
 
                             case 'apartments':
                                 $apartment = Apartment::where('url', $url)->first();
@@ -233,11 +229,7 @@ class DiscountController extends JsonApiController
                                 $activity->save();
                                 break;
 
-                            case 'audio':
-                                $audio = Audio::where('url', $url)->first();
-                                $audio->discount_id = $discountID;
-                                $audio->save();
-                                break;
+
 
                             case 'boats':
                                 $boat = Boat::where('url', $url)->first();
@@ -245,17 +237,9 @@ class DiscountController extends JsonApiController
                                 $boat->save();
                                 break;
 
-                            case 'boxing':
-                                $boxing = Boxing::where('url', $url)->first();
-                                $boxing->discount_id = $discountID;
-                                $boxing->save();
-                                break;
 
-                            case 'offices':
-                                $bureaux = Bureaux::where('url', $url)->first();
-                                $bureaux->discount_id = $discountID;
-                                $bureaux->save();
-                                break;
+
+
 
                             case 'cameras':
                                 $camera = Camera::where('url', $url)->first();
@@ -263,11 +247,7 @@ class DiscountController extends JsonApiController
                                 $camera->save();
                                 break;
 
-                            case 'trucks':
-                                $camion = Camion::where('url', $url)->first();
-                                $camion->discount_id = $discountID;
-                                $camion->save();
-                                break;
+
 
                             case 'caravans':
                                 $caravan = Caravan::where('url', $url)->first();
@@ -281,35 +261,11 @@ class DiscountController extends JsonApiController
                                 $car->save();
                                 break;
 
-                            case 'chargers':
-                                $charger = Charger::where('url', $url)->first();
-                                $charger->discount_id = $discountID;
-                                $charger->save();
-                                break;
 
-                            case 'clothes':
-                                $clothes = Clothes::where('url', $url)->first();
-                                $clothes->discount_id = $discountID;
-                                $clothes->save();
-                                break;
 
-                            case 'diving':
-                                $diving = Diving::where('url', $url)->first();
-                                $diving->discount_id = $discountID;
-                                $diving->save();
-                                break;
 
-                            case 'drones':
-                                $drone = Drone::where('url', $url)->first();
-                                $drone->discount_id = $discountID;
-                                $drone->save();
-                                break;
 
-                            case 'eclairage':
-                                $eclairage = Eclairage::where('url', $url)->first();
-                                $eclairage->discount_id = $discountID;
-                                $eclairage->save();
-                                break;
+
 
                             case 'electrical-tools':
                                 $electricalTool = ElectricalTool::where('url', $url)->first();
@@ -317,89 +273,13 @@ class DiscountController extends JsonApiController
                                 $electricalTool->save();
                                 break;
 
-                            case 'engins':
-                                $engin = Engin::where('url', $url)->first();
-                                $engin->discount_id = $discountID;
-                                $engin->save();
-                                break;
 
-                            case 'football':
-                                $football = Football::where('url', $url)->first();
-                                $football->discount_id = $discountID;
-                                $football->save();
-                                break;
 
-                            case 'furniture':
-                                $furniture = Furniture::where('url', $url)->first();
-                                $furniture->discount_id = $discountID;
-                                $furniture->save();
-                                break;
 
-                            case 'gaming':
-                                $gaming = Gaming::where('url', $url)->first();
-                                $gaming->discount_id = $discountID;
-                                $gaming->save();
-                                break;
 
-                            case 'golf':
-                                $golf = Golf::where('url', $url)->first();
-                                $golf->discount_id = $discountID;
-                                $golf->save();
-                                break;
 
-                            case 'home-appliances':
-                                $houseAppliance = HouseAppliance::where('url', $url)->first();
-                                $houseAppliance->discount_id = $discountID;
-                                $houseAppliance->save();
-                                break;
 
-                            case 'hunting':
-                                $hunting = Hunting::where('url', $url)->first();
-                                $hunting->discount_id = $discountID;
-                                $hunting->save();
-                                break;
 
-                            case 'jewelry':
-                                $jewelry = Jewelry::where('url', $url)->first();
-                                $jewelry->discount_id = $discountID;
-                                $jewelry->save();
-                                break;
-
-                            case 'ladders':
-                                $ladder = Ladder::where('url', $url)->first();
-                                $ladder->discount_id = $discountID;
-                                $ladder->save();
-                                break;
-
-                            case 'laptops':
-                                $laptop = Laptop::where('url', $url)->first();
-                                $laptop->discount_id = $discountID;
-                                $laptop->save();
-                                break;
-
-                            case 'lighting':
-                                $lighting = Lighting::where('url', $url)->first();
-                                $lighting->discount_id = $discountID;
-                                $lighting->save();
-                                break;
-
-                            case 'books':
-                                $livre = Livre::where('url', $url)->first();
-                                $livre->discount_id = $discountID;
-                                $livre->save();
-                                break;
-
-                            case 'shops':
-                                $magasin = Magasin::where('url', $url)->first();
-                                $magasin->discount_id = $discountID;
-                                $magasin->save();
-                                break;
-
-                            case 'houses':
-                                $maison = Maison::where('url', $url)->first();
-                                $maison->discount_id = $discountID;
-                                $maison->save();
-                                break;
 
                             case 'mechanical-tools':
                                 $mechanicalTool = MechanicalTool::where('url', $url)->first();
@@ -407,11 +287,7 @@ class DiscountController extends JsonApiController
                                 $mechanicalTool->save();
                                 break;
 
-                            case 'restaurants':
-                                $mobilier = Mobilier::where('url', $url)->first();
-                                $mobilier->discount_id = $discountID;
-                                $mobilier->save();
-                                break;
+
 
                             case 'motorcycles':
                                 $moto = Moto::where('url', $url)->first();
@@ -419,41 +295,10 @@ class DiscountController extends JsonApiController
                                 $moto->save();
                                 break;
 
-                            case 'gym':
-                                $musculation = Musculation::where('url', $url)->first();
-                                $musculation->discount_id = $discountID;
-                                $musculation->save();
-                                break;
 
-                            case 'musical':
-                                $musical = Musical::where('url', $url)->first();
-                                $musical->discount_id = $discountID;
-                                $musical->save();
-                                break;
 
-                            case 'photography':
-                                $photographie = Photographie::where('url', $url)->first();
-                                $photographie->discount_id = $discountID;
-                                $photographie->save();
-                                break;
 
-                            case 'power-tools':
-                                $powertool = Powertool::where('url', $url)->first();
-                                $powertool->discount_id = $discountID;
-                                $powertool->save();
-                                break;
 
-                            case 'pressure-washers':
-                                $pressureWasher = PressureWasher::where('url', $url)->first();
-                                $pressureWasher->discount_id = $discountID;
-                                $pressureWasher->save();
-                                break;
-
-                            case 'printers':
-                                $printer = Printer::where('url', $url)->first();
-                                $printer->discount_id = $discountID;
-                                $printer->save();
-                                break;
 
                             case 'riads':
                                 $riad = Riad::where('url', $url)->first();
@@ -461,11 +306,7 @@ class DiscountController extends JsonApiController
                                 $riad->save();
                                 break;
 
-                            case 'routers':
-                                $router = Router::where('url', $url)->first();
-                                $router->discount_id = $discountID;
-                                $router->save();
-                                break;
+
 
                             case 'scooters':
                                 $scooter = Scooter::where('url', $url)->first();
@@ -479,11 +320,7 @@ class DiscountController extends JsonApiController
                                 $service->save();
                                 break;
 
-                            case 'sound-systems':
-                                $sonorisation = Sonorisation::where('url', $url)->first();
-                                $sonorisation->discount_id = $discountID;
-                                $sonorisation->save();
-                                break;
+
 
                             case 'surf':
                                 $surf = Surf::where('url', $url)->first();
@@ -491,11 +328,7 @@ class DiscountController extends JsonApiController
                                 $surf->save();
                                 break;
 
-                            case 'tablets':
-                                $tablette = Tablette::where('url', $url)->first();
-                                $tablette->discount_id = $discountID;
-                                $tablette->save();
-                                break;
+
 
                             case 'airport-taxis':
                                 $taxiAeroport = TaxiAeroport::where('url', $url)->first();
@@ -503,23 +336,9 @@ class DiscountController extends JsonApiController
                                 $taxiAeroport->save();
                                 break;
 
-                            case 'tennis':
-                                $tennis = Tennis::where('url', $url)->first();
-                                $tennis->discount_id = $discountID;
-                                $tennis->save();
-                                break;
 
-                            case 'tents':
-                                $tente = Tente::where('url', $url)->first();
-                                $tente->discount_id = $discountID;
-                                $tente->save();
-                                break;
 
-                            case 'lands':
-                                $terrain = Terrain::where('url', $url)->first();
-                                $terrain->discount_id = $discountID;
-                                $terrain->save();
-                                break;
+
 
                             case 'transportation':
                                 $transportation = Transportation::where('url', $url)->first();
@@ -568,11 +387,7 @@ class DiscountController extends JsonApiController
 
 
                     switch ($listing->category) {
-                        case 'billiard':
-                            $billiard = Billiard::where('url', $url)->first();
-                            $billiard->discount_id = $discountID;
-                            $billiard->save();
-                            break;
+
 
                         case 'apartments':
                             $apartment = Apartment::where('url', $url)->first();
@@ -586,11 +401,7 @@ class DiscountController extends JsonApiController
                             $activity->save();
                             break;
 
-                        case 'audio':
-                            $audio = Audio::where('url', $url)->first();
-                            $audio->discount_id = $discountID;
-                            $audio->save();
-                            break;
+
 
                         case 'boats':
                             $boat = Boat::where('url', $url)->first();
@@ -598,17 +409,7 @@ class DiscountController extends JsonApiController
                             $boat->save();
                             break;
 
-                        case 'boxing':
-                            $boxing = Boxing::where('url', $url)->first();
-                            $boxing->discount_id = $discountID;
-                            $boxing->save();
-                            break;
 
-                        case 'offices':
-                            $bureaux = Bureaux::where('url', $url)->first();
-                            $bureaux->discount_id = $discountID;
-                            $bureaux->save();
-                            break;
 
                         case 'cameras':
                             $camera = Camera::where('url', $url)->first();
@@ -616,11 +417,7 @@ class DiscountController extends JsonApiController
                             $camera->save();
                             break;
 
-                        case 'trucks':
-                            $camion = Camion::where('url', $url)->first();
-                            $camion->discount_id = $discountID;
-                            $camion->save();
-                            break;
+
 
                         case 'caravans':
                             $caravan = Caravan::where('url', $url)->first();
@@ -634,35 +431,11 @@ class DiscountController extends JsonApiController
                             $car->save();
                             break;
 
-                        case 'chargers':
-                            $charger = Charger::where('url', $url)->first();
-                            $charger->discount_id = $discountID;
-                            $charger->save();
-                            break;
 
-                        case 'clothes':
-                            $clothes = Clothes::where('url', $url)->first();
-                            $clothes->discount_id = $discountID;
-                            $clothes->save();
-                            break;
 
-                        case 'diving':
-                            $diving = Diving::where('url', $url)->first();
-                            $diving->discount_id = $discountID;
-                            $diving->save();
-                            break;
 
-                        case 'drones':
-                            $drone = Drone::where('url', $url)->first();
-                            $drone->discount_id = $discountID;
-                            $drone->save();
-                            break;
 
-                        case 'eclairage':
-                            $eclairage = Eclairage::where('url', $url)->first();
-                            $eclairage->discount_id = $discountID;
-                            $eclairage->save();
-                            break;
+
 
                         case 'electrical-tools':
                             $electricalTool = ElectricalTool::where('url', $url)->first();
@@ -670,89 +443,11 @@ class DiscountController extends JsonApiController
                             $electricalTool->save();
                             break;
 
-                        case 'engins':
-                            $engin = Engin::where('url', $url)->first();
-                            $engin->discount_id = $discountID;
-                            $engin->save();
-                            break;
 
-                        case 'football':
-                            $football = Football::where('url', $url)->first();
-                            $football->discount_id = $discountID;
-                            $football->save();
-                            break;
 
-                        case 'furniture':
-                            $furniture = Furniture::where('url', $url)->first();
-                            $furniture->discount_id = $discountID;
-                            $furniture->save();
-                            break;
 
-                        case 'gaming':
-                            $gaming = Gaming::where('url', $url)->first();
-                            $gaming->discount_id = $discountID;
-                            $gaming->save();
-                            break;
 
-                        case 'golf':
-                            $golf = Golf::where('url', $url)->first();
-                            $golf->discount_id = $discountID;
-                            $golf->save();
-                            break;
 
-                        case 'home-appliances':
-                            $houseAppliance = HouseAppliance::where('url', $url)->first();
-                            $houseAppliance->discount_id = $discountID;
-                            $houseAppliance->save();
-                            break;
-
-                        case 'hunting':
-                            $hunting = Hunting::where('url', $url)->first();
-                            $hunting->discount_id = $discountID;
-                            $hunting->save();
-                            break;
-
-                        case 'jewelry':
-                            $jewelry = Jewelry::where('url', $url)->first();
-                            $jewelry->discount_id = $discountID;
-                            $jewelry->save();
-                            break;
-
-                        case 'ladders':
-                            $ladder = Ladder::where('url', $url)->first();
-                            $ladder->discount_id = $discountID;
-                            $ladder->save();
-                            break;
-
-                        case 'laptops':
-                            $laptop = Laptop::where('url', $url)->first();
-                            $laptop->discount_id = $discountID;
-                            $laptop->save();
-                            break;
-
-                        case 'lighting':
-                            $lighting = Lighting::where('url', $url)->first();
-                            $lighting->discount_id = $discountID;
-                            $lighting->save();
-                            break;
-
-                        case 'books':
-                            $livre = Livre::where('url', $url)->first();
-                            $livre->discount_id = $discountID;
-                            $livre->save();
-                            break;
-
-                        case 'shops':
-                            $magasin = Magasin::where('url', $url)->first();
-                            $magasin->discount_id = $discountID;
-                            $magasin->save();
-                            break;
-
-                        case 'houses':
-                            $maison = Maison::where('url', $url)->first();
-                            $maison->discount_id = $discountID;
-                            $maison->save();
-                            break;
 
                         case 'mechanical-tools':
                             $mechanicalTool = MechanicalTool::where('url', $url)->first();
@@ -760,11 +455,7 @@ class DiscountController extends JsonApiController
                             $mechanicalTool->save();
                             break;
 
-                        case 'restaurants':
-                            $mobilier = Mobilier::where('url', $url)->first();
-                            $mobilier->discount_id = $discountID;
-                            $mobilier->save();
-                            break;
+
 
                         case 'motorcycles':
                             $moto = Moto::where('url', $url)->first();
@@ -772,41 +463,10 @@ class DiscountController extends JsonApiController
                             $moto->save();
                             break;
 
-                        case 'gym':
-                            $musculation = Musculation::where('url', $url)->first();
-                            $musculation->discount_id = $discountID;
-                            $musculation->save();
-                            break;
 
-                        case 'musical':
-                            $musical = Musical::where('url', $url)->first();
-                            $musical->discount_id = $discountID;
-                            $musical->save();
-                            break;
 
-                        case 'photography':
-                            $photographie = Photographie::where('url', $url)->first();
-                            $photographie->discount_id = $discountID;
-                            $photographie->save();
-                            break;
 
-                        case 'power-tools':
-                            $powertool = Powertool::where('url', $url)->first();
-                            $powertool->discount_id = $discountID;
-                            $powertool->save();
-                            break;
 
-                        case 'pressure-washers':
-                            $pressureWasher = PressureWasher::where('url', $url)->first();
-                            $pressureWasher->discount_id = $discountID;
-                            $pressureWasher->save();
-                            break;
-
-                        case 'printers':
-                            $printer = Printer::where('url', $url)->first();
-                            $printer->discount_id = $discountID;
-                            $printer->save();
-                            break;
 
                         case 'riads':
                             $riad = Riad::where('url', $url)->first();
@@ -814,11 +474,7 @@ class DiscountController extends JsonApiController
                             $riad->save();
                             break;
 
-                        case 'routers':
-                            $router = Router::where('url', $url)->first();
-                            $router->discount_id = $discountID;
-                            $router->save();
-                            break;
+
 
                         case 'scooters':
                             $scooter = Scooter::where('url', $url)->first();
@@ -832,11 +488,7 @@ class DiscountController extends JsonApiController
                             $service->save();
                             break;
 
-                        case 'sound-systems':
-                            $sonorisation = Sonorisation::where('url', $url)->first();
-                            $sonorisation->discount_id = $discountID;
-                            $sonorisation->save();
-                            break;
+
 
                         case 'surf':
                             $surf = Surf::where('url', $url)->first();
@@ -844,11 +496,7 @@ class DiscountController extends JsonApiController
                             $surf->save();
                             break;
 
-                        case 'tablets':
-                            $tablette = Tablette::where('url', $url)->first();
-                            $tablette->discount_id = $discountID;
-                            $tablette->save();
-                            break;
+
 
                         case 'airport-taxis':
                             $taxiAeroport = TaxiAeroport::where('url', $url)->first();
@@ -856,23 +504,9 @@ class DiscountController extends JsonApiController
                             $taxiAeroport->save();
                             break;
 
-                        case 'tennis':
-                            $tennis = Tennis::where('url', $url)->first();
-                            $tennis->discount_id = $discountID;
-                            $tennis->save();
-                            break;
 
-                        case 'tents':
-                            $tente = Tente::where('url', $url)->first();
-                            $tente->discount_id = $discountID;
-                            $tente->save();
-                            break;
 
-                        case 'lands':
-                            $terrain = Terrain::where('url', $url)->first();
-                            $terrain->discount_id = $discountID;
-                            $terrain->save();
-                            break;
+
 
                         case 'transportation':
                             $transportation = Transportation::where('url', $url)->first();

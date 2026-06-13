@@ -53,6 +53,7 @@ import ListingList from '../components/listings/list/listings-list';
 
 
 
+
 const categories = [
 
   { value: 'motorcycles', label: 'Motorcycles' },
@@ -116,7 +117,6 @@ const categories = [
 
 
 
-  { value: 'power-tools', label: 'Power Tools' },
 
 
 ];

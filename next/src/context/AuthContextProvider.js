@@ -10,22 +10,31 @@ import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";
 
 
+// Plural-to-singular map for SEO slugs
 const seoCategoryMap = {
-  villa:           'Villa',
-  car:             'Car',
-  apartment:       'Apartment',
-  motorcycle:      'Motorcycle',
-  surf:            'Surf',
-  transportation:  'Transportation',
-  bicycle:         'Bicycle',
-  boat:            'Boat',
-  'airport-taxi':  'Airport taxi',
-  riad:            'Riad',
-  scooter:         'Scooter',
-  caravan:         'Caravan',
-  'electrical-tool':'Electrical tool',
-  'mechanical-tool':'Mechanical tool',
-  camera:          'Camera',
+
+  cars:              'car',
+  villas:            'villa',
+  apartments:        'apartment',
+
+  motorcycles:       'motorcycle',
+  surf:              'surf',
+  transportation:    'transportation',
+  bicycles:          'bicycle',
+  boats:             'boat',
+  'airport-taxis':   'airport-taxi',
+  riads:             'riad',
+  scooters:          'scooter',
+
+  caravans:          'caravan',
+
+
+  'electrical-tools':'electrical-tool',
+
+
+  'mechanical-tools':'mechanical-tool',
+  cameras:           'camera',
+
 };
 
 

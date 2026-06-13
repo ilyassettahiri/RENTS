@@ -220,55 +220,20 @@ class StoreController extends JsonApiController
 
 
                 $categories = [
-                    'billiard' => array_filter($favorites->pluck('billiard_id')->toArray()),
-                    'boxing' => array_filter($favorites->pluck('boxing_id')->toArray()),
-                    'diving' => array_filter($favorites->pluck('diving_id')->toArray()),
-                    'football' => array_filter($favorites->pluck('football_id')->toArray()),
-                    'golf' => array_filter($favorites->pluck('golf_id')->toArray()),
-                    'hunting' => array_filter($favorites->pluck('hunting_id')->toArray()),
-                    'gym' => array_filter($favorites->pluck('musculation_id')->toArray()),
                     'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'tennis' => array_filter($favorites->pluck('tennis_id')->toArray()),
-                    'audio' => array_filter($favorites->pluck('audio_id')->toArray()),
                     'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
-                    'chargers' => array_filter($favorites->pluck('charger_id')->toArray()),
-                    'drones' => array_filter($favorites->pluck('drone_id')->toArray()),
-                    'gaming' => array_filter($favorites->pluck('gaming_id')->toArray()),
-                    'laptops' => array_filter($favorites->pluck('laptop_id')->toArray()),
-                    'lighting' => array_filter($favorites->pluck('lighting_id')->toArray()),
-                    'printers' => array_filter($favorites->pluck('printer_id')->toArray()),
-                    'routers' => array_filter($favorites->pluck('router_id')->toArray()),
-                    'tablets' => array_filter($favorites->pluck('tablette_id')->toArray()),
-                    'eclairage' => array_filter($favorites->pluck('eclairage_id')->toArray()),
-                    'restaurants' => array_filter($favorites->pluck('mobilier_id')->toArray()),
                     'tours' => array_filter($favorites->pluck('photographie_id')->toArray()),
-                    'sound-systems' => array_filter($favorites->pluck('sonorisation_id')->toArray()),
-                    'tents' => array_filter($favorites->pluck('tente_id')->toArray()),
-                    'clothes' => array_filter($favorites->pluck('clothes_id')->toArray()),
-                    'jewelry' => array_filter($favorites->pluck('jewelry_id')->toArray()),
                     'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                    'offices' => array_filter($favorites->pluck('bureaux_id')->toArray()),
-                    'shops' => array_filter($favorites->pluck('magasin_id')->toArray()),
-                    'houses' => array_filter($favorites->pluck('maison_id')->toArray()),
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                    'lands' => array_filter($favorites->pluck('terrain_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                     'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'books' => array_filter($favorites->pluck('livre_id')->toArray()),
-                    'musical' => array_filter($favorites->pluck('musical_id')->toArray()),
-                    'furniture' => array_filter($favorites->pluck('furniture_id')->toArray()),
-                    'home-appliances' => array_filter($favorites->pluck('houseappliance_id')->toArray()),
                     'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
                     'excursions' => array_filter($favorites->pluck('ladder_id')->toArray()),
                     'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
-                    'power-tools' => array_filter($favorites->pluck('powertool_id')->toArray()),
-                    'pressure-washers' => array_filter($favorites->pluck('pressurewasher_id')->toArray()),
                     'services' => array_filter($favorites->pluck('service_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                    'camtrucksion' => array_filter($favorites->pluck('camion_id')->toArray()),
                     'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
                     'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                    'engins' => array_filter($favorites->pluck('engin_id')->toArray()),
                     'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
                     'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
                     'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
@@ -394,61 +359,12 @@ class StoreController extends JsonApiController
                                     $result = ['id' => null]; // Initialize the result with default value
 
                                     switch ($listing->category) {
-                                        case 'billiard':
-                                            $billiard = Billiard::where('url', $listing->url)->first();
-                                            if ($billiard) {
-                                                $listing->billiard_id = $billiard->id;
-                                                $result['id'] = $billiard->id;
-                                            }
-                                            break;
 
-                                        case 'boxing':
-                                            $boxing = Boxing::where('url', $listing->url)->first();
-                                            if ($boxing) {
-                                                $listing->boxing_id = $boxing->id;
-                                                $result['id'] = $boxing->id;
-                                            }
-                                            break;
 
-                                        case 'diving':
-                                            $diving = Diving::where('url', $listing->url)->first();
-                                            if ($diving) {
-                                                $listing->diving_id = $diving->id;
-                                                $result['id'] = $diving->id;
-                                            }
-                                            break;
 
-                                        case 'football':
-                                            $football = Football::where('url', $listing->url)->first();
-                                            if ($football) {
-                                                $listing->football_id = $football->id;
-                                                $result['id'] = $football->id;
-                                            }
-                                            break;
 
-                                        case 'golf':
-                                            $golf = Golf::where('url', $listing->url)->first();
-                                            if ($golf) {
-                                                $listing->golf_id = $golf->id;
-                                                $result['id'] = $golf->id;
-                                            }
-                                            break;
 
-                                        case 'hunting':
-                                            $hunting = Hunting::where('url', $listing->url)->first();
-                                            if ($hunting) {
-                                                $listing->hunting_id = $hunting->id;
-                                                $result['id'] = $hunting->id;
-                                            }
-                                            break;
 
-                                        case 'gym':
-                                            $musculation = Musculation::where('url', $listing->url)->first();
-                                            if ($musculation) {
-                                                $listing->musculation_id = $musculation->id;
-                                                $result['id'] = $musculation->id;
-                                            }
-                                            break;
 
                                         case 'surf':
                                             $surf = Surf::where('url', $listing->url)->first();
@@ -458,21 +374,9 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'tennis':
-                                            $tennis = Tennis::where('url', $listing->url)->first();
-                                            if ($tennis) {
-                                                $listing->tennis_id = $tennis->id;
-                                                $result['id'] = $tennis->id;
-                                            }
-                                            break;
 
-                                        case 'audio':
-                                            $audio = Audio::where('url', $listing->url)->first();
-                                            if ($audio) {
-                                                $listing->audio_id = $audio->id;
-                                                $result['id'] = $audio->id;
-                                            }
-                                            break;
+
+
 
                                         case 'cameras':
                                             $camera = Camera::where('url', $listing->url)->first();
@@ -482,85 +386,11 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'chargers':
-                                            $charger = Charger::where('url', $listing->url)->first();
-                                            if ($charger) {
-                                                $listing->charger_id = $charger->id;
-                                                $result['id'] = $charger->id;
-                                            }
-                                            break;
 
-                                        case 'drones':
-                                            $drone = Drone::where('url', $listing->url)->first();
-                                            if ($drone) {
-                                                $listing->drone_id = $drone->id;
-                                                $result['id'] = $drone->id;
-                                            }
-                                            break;
 
-                                        case 'gaming':
-                                            $gaming = Gaming::where('url', $listing->url)->first();
-                                            if ($gaming) {
-                                                $listing->gaming_id = $gaming->id;
-                                                $result['id'] = $gaming->id;
-                                            }
-                                            break;
 
-                                        case 'laptops':
-                                            $laptop = Laptop::where('url', $listing->url)->first();
-                                            if ($laptop) {
-                                                $listing->laptop_id = $laptop->id;
-                                                $result['id'] = $laptop->id;
-                                            }
-                                            break;
 
-                                        case 'lighting':
-                                            $lighting = Lighting::where('url', $listing->url)->first();
-                                            if ($lighting) {
-                                                $listing->lighting_id = $lighting->id;
-                                                $result['id'] = $lighting->id;
-                                            }
-                                            break;
 
-                                        case 'printers':
-                                            $printer = Printer::where('url', $listing->url)->first();
-                                            if ($printer) {
-                                                $listing->printer_id = $printer->id;
-                                                $result['id'] = $printer->id;
-                                            }
-                                            break;
-
-                                        case 'routers':
-                                            $router = Router::where('url', $listing->url)->first();
-                                            if ($router) {
-                                                $listing->router_id = $router->id;
-                                                $result['id'] = $router->id;
-                                            }
-                                            break;
-
-                                        case 'tablets':
-                                            $tablette = Tablette::where('url', $listing->url)->first();
-                                            if ($tablette) {
-                                                $listing->tablette_id = $tablette->id;
-                                                $result['id'] = $tablette->id;
-                                            }
-                                            break;
-
-                                        case 'eclairage':
-                                            $eclairage = Eclairage::where('url', $listing->url)->first();
-                                            if ($eclairage) {
-                                                $listing->eclairage_id = $eclairage->id;
-                                                $result['id'] = $eclairage->id;
-                                            }
-                                            break;
-
-                                        case 'restaurants':
-                                            $mobilier = Mobilier::where('url', $listing->url)->first();
-                                            if ($mobilier) {
-                                                $listing->mobilier_id = $mobilier->id;
-                                                $result['id'] = $mobilier->id;
-                                            }
-                                            break;
 
                                         case 'tours':
                                             $photographie = Photographie::where('url', $listing->url)->first();
@@ -570,37 +400,9 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'sound-systems':
-                                            $sonorisation = Sonorisation::where('url', $listing->url)->first();
-                                            if ($sonorisation) {
-                                                $listing->sonorisation_id = $sonorisation->id;
-                                                $result['id'] = $sonorisation->id;
-                                            }
-                                            break;
 
-                                        case 'tents':
-                                            $tente = Tente::where('url', $listing->url)->first();
-                                            if ($tente) {
-                                                $listing->tente_id = $tente->id;
-                                                $result['id'] = $tente->id;
-                                            }
-                                            break;
 
-                                        case 'clothes':
-                                            $clothes = Clothes::where('url', $listing->url)->first();
-                                            if ($clothes) {
-                                                $listing->clothes_id = $clothes->id;
-                                                $result['id'] = $clothes->id;
-                                            }
-                                            break;
 
-                                        case 'jewelry':
-                                            $jewelry = Jewelry::where('url', $listing->url)->first();
-                                            if ($jewelry) {
-                                                $listing->jewelry_id = $jewelry->id;
-                                                $result['id'] = $jewelry->id;
-                                            }
-                                            break;
 
                                         case 'apartments':
                                             $apartment = Apartment::where('url', $listing->url)->first();
@@ -610,29 +412,9 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'offices':
-                                            $bureaux = Bureaux::where('url', $listing->url)->first();
-                                            if ($bureaux) {
-                                                $listing->bureaux_id = $bureaux->id;
-                                                $result['id'] = $bureaux->id;
-                                            }
-                                            break;
 
-                                        case 'shops':
-                                            $magasin = Magasin::where('url', $listing->url)->first();
-                                            if ($magasin) {
-                                                $listing->magasin_id = $magasin->id;
-                                                $result['id'] = $magasin->id;
-                                            }
-                                            break;
 
-                                        case 'houses':
-                                            $maison = Maison::where('url', $listing->url)->first();
-                                            if ($maison) {
-                                                $listing->maison_id = $maison->id;
-                                                $result['id'] = $maison->id;
-                                            }
-                                            break;
+
 
                                         case 'riads':
                                             $riad = Riad::where('url', $listing->url)->first();
@@ -642,13 +424,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'lands':
-                                            $terrain = Terrain::where('url', $listing->url)->first();
-                                            if ($terrain) {
-                                                $listing->terrain_id = $terrain->id;
-                                                $result['id'] = $terrain->id;
-                                            }
-                                            break;
+
 
                                         case 'villas':
                                             $villa = Villa::where('url', $listing->url)->first();
@@ -666,37 +442,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'books':
-                                            $livre = Livre::where('url', $listing->url)->first();
-                                            if ($livre) {
-                                                $listing->livre_id = $livre->id;
-                                                $result['id'] = $livre->id;
-                                            }
-                                            break;
 
-                                        case 'musical':
-                                            $musical = Musical::where('url', $listing->url)->first();
-                                            if ($musical) {
-                                                $listing->musical_id = $musical->id;
-                                                $result['id'] = $musical->id;
-                                            }
-                                            break;
-
-                                        case 'furniture':
-                                            $furniture = Furniture::where('url', $listing->url)->first();
-                                            if ($furniture) {
-                                                $listing->furniture_id = $furniture->id;
-                                                $result['id'] = $furniture->id;
-                                            }
-                                            break;
-
-                                        case 'home-appliances':
-                                            $houseappliance = Houseappliance::where('url', $listing->url)->first();
-                                            if ($houseappliance) {
-                                                $listing->houseappliance_id = $houseappliance->id;
-                                                $result['id'] = $houseappliance->id;
-                                            }
-                                            break;
 
                                         case 'electrical-tools':
                                             $electricaltool = Electricaltool::where('url', $listing->url)->first();
@@ -722,21 +468,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'power-tools':
-                                            $powertool = Powertool::where('url', $listing->url)->first();
-                                            if ($powertool) {
-                                                $listing->powertool_id = $powertool->id;
-                                                $result['id'] = $powertool->id;
-                                            }
-                                            break;
 
-                                        case 'pressure-washers':
-                                            $pressurewasher = Pressurewasher::where('url', $listing->url)->first();
-                                            if ($pressurewasher) {
-                                                $listing->pressurewasher_id = $pressurewasher->id;
-                                                $result['id'] = $pressurewasher->id;
-                                            }
-                                            break;
 
                                         case 'services':
                                             $service = Service::where('url', $listing->url)->first();
@@ -746,13 +478,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'jobs':
-                                                $service = Job::where('url', $listing->url)->first();
-                                                if ($service) {
-                                                    $listing->service_id = $service->id;
-                                                    $result['id'] = $service->id;
-                                                }
-                                                break;
+
 
                                         case 'boats':
                                             $boat = Boat::where('url', $listing->url)->first();
@@ -762,13 +488,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'trucks':
-                                            $camion = Camion::where('url', $listing->url)->first();
-                                            if ($camion) {
-                                                $listing->camion_id = $camion->id;
-                                                $result['id'] = $camion->id;
-                                            }
-                                            break;
+
 
                                         case 'caravans':
                                             $caravan = Caravan::where('url', $listing->url)->first();
@@ -786,13 +506,6 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'engins':
-                                            $engin = Engin::where('url', $listing->url)->first();
-                                            if ($engin) {
-                                                $listing->engin_id = $engin->id;
-                                                $result['id'] = $engin->id;
-                                            }
-                                            break;
 
                                         case 'motorcycles':
                                             $moto = Moto::where('url', $listing->url)->first();
