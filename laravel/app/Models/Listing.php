@@ -19,7 +19,7 @@ class Listing extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id', 'typea','onlinestore_id','user_id','title','status','picture','phone','price','category','url'];
+    protected $fillable = ['collection_id','discount_id', 'per','onlinestore_id','user_id','title','status','picture','phone','price','category','url'];
 
 
 

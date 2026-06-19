@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Activityimg;
+use App\Models\Activitiesimg;
 use App\Models\Reservation;
 
 
@@ -19,7 +19,7 @@ class Activity extends Model
 {
 
 
-    protected $fillable = ['typea','address','city','zip','country','phone','startdate','enddate','collection_id','discount_id', 'onlinestore_id','title','description','price','url','user_id','picture','type'];
+    protected $fillable = ['per','address','city','zip','country','phone','startdate','enddate','collection_id','discount_id', 'onlinestore_id','title','description','price','url','user_id','picture','type'];
 
 
 

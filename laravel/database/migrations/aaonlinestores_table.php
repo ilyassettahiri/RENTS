@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
 
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('profile_picture')->nullable();
             $table->string('name')->nullable();
@@ -30,12 +30,17 @@ return new class extends Migration
             $table->string('phone', 15)->nullable();
             $table->string('email')->nullable();
 
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
 
+
+            $table->string('patente_number')->nullable();      // Tax ID / Numéro de Patente (Morocco legal)
+            $table->string('cin_passport')->nullable();        // National ID or Passport Number for verification
+            $table->string('legal_document')->nullable();
 
             $table->string('zip', 10)->nullable();
             $table->string('country')->default('Morocco')->nullable();
 
+            $table->boolean('is_verified')->default(false);
 
             $table->text('description')->nullable();
 

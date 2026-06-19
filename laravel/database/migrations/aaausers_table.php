@@ -27,10 +27,14 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->boolean('verified')->default(false)->nullable();
 
+            $table->string('type')->default('customer');
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();
-            $table->string('type')->nullable();
+
+
+            $table->boolean('identity_verified')->default(false);
+            $table->boolean('business_verified')->default(false);
 
             $table->string('zip', 10)->nullable();
             $table->string('country')->default('Morocco')->nullable();

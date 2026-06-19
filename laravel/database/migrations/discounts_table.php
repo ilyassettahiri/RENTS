@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('code');
             $table->string('discountvalue');
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
             $table->string('typeb')->nullable();

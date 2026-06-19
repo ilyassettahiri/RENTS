@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Riadsimg;
 
-use App\Models\Riadimg;
+use App\Models\Riadsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

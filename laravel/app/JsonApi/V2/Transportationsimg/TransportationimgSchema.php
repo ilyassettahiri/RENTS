@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Transportationsimg;
 
-use App\Models\Transportationimg;
+use App\Models\Transportationsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

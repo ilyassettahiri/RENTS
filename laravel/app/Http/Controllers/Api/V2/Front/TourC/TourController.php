@@ -13,7 +13,7 @@ use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
-use App\Models\Mobiliersimg;
+
 
 use App\Models\Onlinestore;
 
@@ -31,11 +31,11 @@ use App\Models\Favorite;
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-use App\Models\Photographie  ;
-use App\Models\Photographiesimg;
 
 
-use App\Models\Billiard;
+
+
+
 use App\Models\Mobilier;
 
 
@@ -51,7 +51,7 @@ class TourController extends JsonApiController
         $responseData = Cache::remember('activities_index_data', 60, function () {
 
 
-                $services = Photographie::orderBy('created_at', 'desc')->get();
+                $services = Tour::orderBy('created_at', 'desc')->get();
 
 
 
@@ -75,7 +75,7 @@ class TourController extends JsonApiController
                             'title' => $service->title,
                             'price' => $service->price,
                             'currency' => $service->currency,
-                            'per' => $service->typea,
+                            'per' => $service->per,
                             'city' => $service->city,
                             'phone' => $service->phone,
 
@@ -83,7 +83,7 @@ class TourController extends JsonApiController
 
                             'averageRating' => $averageRating, // Include average rating
 
-                            'jobtype' => $service->brand_name,
+                            'jobtype' => $service->type,
 
                             'category' => 'tours',
                             'url' => $service->url,
@@ -135,7 +135,7 @@ class TourController extends JsonApiController
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
             // Create an array of objects containing the category 'services' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('photographie_id')->filter()->map(function ($serviceId) {
+            $favoriteIds = $favorites->pluck('tour_id')->filter()->map(function ($serviceId) {
                 return [
                     'category' => 'tours', // Hardcode 'services' as the category
                     'id' => $serviceId,       // The ID of the service

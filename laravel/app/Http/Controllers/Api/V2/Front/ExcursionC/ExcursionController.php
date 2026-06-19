@@ -20,12 +20,13 @@ use Illuminate\Support\Facades\Cache;
 
 use App\Models\Onlinestore;
 
+use App\Models\Excursion  ;
 
 use App\Models\Listing;
 
 use App\Models\User;
-use App\Models\Ladder  ;
-use App\Models\Laddersimg  ;
+
+use App\Models\Excursionsimg  ;
 
 
 use App\Models\Favorite;
@@ -37,7 +38,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-use App\Models\Billiard;
+
 use App\Models\Service;
 
 
@@ -53,7 +54,7 @@ class ExcursionController extends JsonApiController
         $responseData = Cache::remember('activities_index_data', 60, function () {
 
 
-                $services = Ladder::orderBy('created_at', 'desc')->get();
+                $services = Excursion::orderBy('created_at', 'desc')->get();
 
 
 
@@ -78,7 +79,7 @@ class ExcursionController extends JsonApiController
                             'title' => $service->title,
                             'price' => $service->price,
                             'currency' => $service->currency,
-                            'per' => $service->typea,
+                            'per' => $service->per,
                             'city' => $service->city,
                             'phone' => $service->phone,
 
@@ -86,7 +87,7 @@ class ExcursionController extends JsonApiController
 
                             'averageRating' => $averageRating, // Include average rating
 
-                            'jobtype' => $service->tool_type,
+                            'jobtype' => $service->type,
 
                             'category' => 'tours',
                             'url' => $service->url,
@@ -133,7 +134,7 @@ class ExcursionController extends JsonApiController
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
             // Create an array of objects containing the category 'excursions' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('ladder_id')->filter()->map(function ($serviceId) {
+            $favoriteIds = $favorites->pluck('excursion_id')->filter()->map(function ($serviceId) {
                 return [
                     'category' => 'excursions', // Hardcode 'excursions' as the category
                     'id' => $serviceId,       // The ID of the service

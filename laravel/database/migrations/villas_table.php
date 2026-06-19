@@ -22,7 +22,7 @@ return new class extends Migration
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
 
@@ -74,23 +74,15 @@ return new class extends Migration
             $table->string('entire_home')->nullable();
             $table->string('outdoor_dining_area')->nullable();
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('picture')->nullable();
             $table->date('startdate')->nullable();
             $table->date('enddate')->nullable();
 
-            $table->string('garage')->nullable();
-            $table->string('doorkeeper')->nullable();
             $table->string('security_system')->nullable();
             $table->string('equipped_kitchen')->nullable();
-            $table->string('wifi')->nullable();
-            //$table->string('tv')->nullable();
-            //$table->string('heating')->nullable();
-            $table->string('furniture')->nullable();
-            //$table->string('balcony')->nullable();
-            $table->string('air_conditioner')->nullable();
-            $table->string('washing_machine')->nullable();
+
             $table->string('pool')->nullable();
             $table->string('rooms')->nullable();
             $table->string('living_rooms')->nullable();
@@ -99,21 +91,6 @@ return new class extends Migration
             //$table->string('year_construction')->nullable();
             $table->string('bedrooms')->nullable();
             $table->string('bathrooms')->nullable();
-            //$table->string('garden')->nullable();
-            //$table->string('terrace')->nullable();
-            $table->string('housekeeping')->nullable();
-            $table->string('dishwasher')->nullable();
-            $table->string('barbecue')->nullable();
-            $table->string('fireplace')->nullable();
-            $table->string('refrigerator')->nullable();
-            $table->string('microwave')->nullable();
-            //$table->string('outdoor_furniture')->nullable();
-            //$table->string('ground_floor')->nullable();
-            $table->string('private_entrance')->nullable();
-            $table->string('hammam')->nullable();
-            $table->string('jacuzzi')->nullable();
-            $table->string('gym')->nullable();
-            $table->string('architecture')->nullable();
             $table->string('view')->nullable();
 
             $table->string('amenities')->nullable();

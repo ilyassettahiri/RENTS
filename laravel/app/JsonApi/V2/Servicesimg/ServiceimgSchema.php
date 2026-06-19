@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Servicesimg;
 
-use App\Models\Serviceimg;
+use App\Models\Servicesimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

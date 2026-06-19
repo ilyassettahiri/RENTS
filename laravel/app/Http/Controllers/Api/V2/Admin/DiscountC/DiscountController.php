@@ -27,67 +27,75 @@ use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
 
 
 
-use App\Models\Audio  ;
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -96,10 +104,10 @@ use App\Models\Service  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;

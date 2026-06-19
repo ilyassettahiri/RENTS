@@ -35,7 +35,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-use App\Models\Billiard;
+
 use App\Models\Service;
 
 
@@ -77,7 +77,7 @@ class ServiceController extends JsonApiController
                             'title' => $service->title,
                             'price' => $service->price,
                             'currency' => $service->currency,
-                            'per' => $service->typea,
+                            'per' => $service->per,
                             'city' => $service->city,
                             'phone' => $service->phone,
 

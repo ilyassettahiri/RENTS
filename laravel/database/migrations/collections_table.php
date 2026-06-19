@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('name')->nullable();
             $table->string('picture')->nullable();
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
             $table->string('typeb')->nullable();

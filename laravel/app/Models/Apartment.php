@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Apartmentimg;
+use App\Models\Apartmentsimg;
 use App\Models\Reservation;
 
 
@@ -19,7 +19,7 @@ class Apartment extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id','typea','address','city','zip','country','phone','onlinestore_id','startdate','enddate','title','description','price','url','user_id','picture','elevator'];
+    protected $fillable = ['collection_id','discount_id','per','address','city','zip','country','phone','onlinestore_id','startdate','enddate','title','description','price','url','user_id','picture','elevator'];
 
 
     public function servicesimg(): HasMany {

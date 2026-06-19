@@ -28,7 +28,7 @@ return new class extends Migration
 
 
             $table->string('thumb')->nullable();
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
 
 
 

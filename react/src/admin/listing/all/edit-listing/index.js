@@ -2455,7 +2455,6 @@ function EditListing() {
                                         { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
-                                        { value: "pressure-washers", label: t("Pressure Washers"), icon: PressurewashersIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
                                         { value: "tours", label: t("Tours"), icon: ToursIcon },

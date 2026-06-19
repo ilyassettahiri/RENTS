@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Mechanicaltoolsimg;
 
-use App\Models\Mechanicaltoolimg;
+use App\Models\Mechanicaltoolsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

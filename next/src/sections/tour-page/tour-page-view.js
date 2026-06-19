@@ -97,7 +97,6 @@ export default function TourPageView({ params, serviceData}) {
 
 
 
-
   const memoizedserviceData = useMemo(() => {
     const attributes = serviceData.data?.attributes || {};
     return {

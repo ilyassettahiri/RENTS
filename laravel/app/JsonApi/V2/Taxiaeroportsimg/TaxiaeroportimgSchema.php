@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Taxiaeroportsimg;
 
-use App\Models\Taxiaeroportimg;
+use App\Models\Taxiaeroportsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

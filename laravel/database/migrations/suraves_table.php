@@ -23,7 +23,7 @@ return new class extends Migration
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
 
@@ -73,7 +73,7 @@ return new class extends Migration
 
             $table->string('phone', 15)->nullable();
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('picture')->nullable();
 

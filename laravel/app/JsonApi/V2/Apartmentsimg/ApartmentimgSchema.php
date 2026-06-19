@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Apartmentsimg;
 
-use App\Models\Apartmentimg;
+use App\Models\Apartmentsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

@@ -29,7 +29,7 @@ use App\Models\Listingsimg;
 
 use App\Models\Listing;
 use App\Models\User;
-use App\Models\Job;
+
 
 
 use App\Models\Onlinestore;
@@ -45,64 +45,72 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 use App\Models\Reservation;
 
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
-use App\Models\Audio  ;
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -111,10 +119,10 @@ use App\Models\Service  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;
@@ -124,65 +132,72 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Billiardsimg;
-use App\Models\Boxingsimg;
-use App\Models\Divingsimg;
-use App\Models\Footballsimg;
-use App\Models\Golfsimg;
-use App\Models\Huntingsimg;
-use App\Models\Musculationsimg;
+
+
+
+
+
+
+
 use App\Models\Surfsimg;
-use App\Models\Tennisimg;
-use App\Models\Jobsimg;
 
-use App\Models\Audiosimg;
+
+
+
+
 use App\Models\Camerasimg;
-use App\Models\Chargersimg;
-use App\Models\Dronesimg;
-use App\Models\Gamingsimg;
-use App\Models\Laptopsimg;
-use App\Models\Lightingsimg;
-use App\Models\Printersimg;
-use App\Models\Routersimg;
-use App\Models\Tablettesimg;
 
-use App\Models\Eclairagesimg;
-use App\Models\Mobiliersimg;
-use App\Models\Photographiesimg;
-use App\Models\Sonorisationsimg;
-use App\Models\Tentesimg;
+use App\Models\Toursimg;
 
-use App\Models\Clothesimg;
-use App\Models\Jewelrysimg;
+use App\Models\Excursionsimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 use App\Models\Apartmentsimg;
-use App\Models\Bureauxsimg;
-use App\Models\Magasinsimg;
-use App\Models\Maisonsimg;
+
+
+
 use App\Models\Riadsimg;
-use App\Models\Terrainsimg;
+
 use App\Models\Villasimg;
 
 use App\Models\Activitiesimg;
-use App\Models\Livresimg;
-use App\Models\Musicalsimg;
 
-use App\Models\Furnituresimg;
-use App\Models\Houseappliancesimg;
+
+
+
+
 
 use App\Models\Electricaltoolsimg;
-use App\Models\Laddersimg;
+
 use App\Models\Mechanicaltoolsimg;
-use App\Models\Powertoolsimg;
-use App\Models\Pressurewashersimg;
+
+
 
 use App\Models\Servicesimg;
 
 use App\Models\Boatsimg;
-use App\Models\Camionsimg;
+
 use App\Models\Caravansimg;
 use App\Models\Carsimg;
-use App\Models\Enginsimg;
+
 use App\Models\Motosimg;
 use App\Models\Scootersimg;
 use App\Models\Taxiaeroportsimg;
@@ -222,13 +237,13 @@ class StoreController extends JsonApiController
                 $categories = [
                     'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
                     'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
-                    'tours' => array_filter($favorites->pluck('photographie_id')->toArray()),
+                    'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
                     'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                     'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
                     'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                    'excursions' => array_filter($favorites->pluck('ladder_id')->toArray()),
+                    'excursions' => array_filter($favorites->pluck('excursion_id')->toArray()),
                     'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'services' => array_filter($favorites->pluck('service_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
@@ -393,10 +408,10 @@ class StoreController extends JsonApiController
 
 
                                         case 'tours':
-                                            $photographie = Photographie::where('url', $listing->url)->first();
-                                            if ($photographie) {
-                                                $listing->photographie_id = $photographie->id;
-                                                $result['id'] = $photographie->id;
+                                            $tour = Tour::where('url', $listing->url)->first();
+                                            if ($tour) {
+                                                $listing->tour_id = $tour->id;
+                                                $result['id'] = $tour->id;
                                             }
                                             break;
 
@@ -453,10 +468,10 @@ class StoreController extends JsonApiController
                                             break;
 
                                         case 'excursions':
-                                            $ladder = Ladder::where('url', $listing->url)->first();
-                                            if ($ladder) {
-                                                $listing->ladder_id = $ladder->id;
-                                                $result['id'] = $ladder->id;
+                                            $excursion = Excursion::where('url', $listing->url)->first();
+                                            if ($excursion) {
+                                                $listing->excursion_id = $excursion->id;
+                                                $result['id'] = $excursion->id;
                                             }
                                             break;
 
@@ -559,24 +574,18 @@ class StoreController extends JsonApiController
 
 
                                 $getJobOrServiceType = function ($listing) {
-                                    if ($listing->category === 'jobs') {
-                                        $job = Job::where('url', $listing->url)->first();
-                                        return $job ? $job->responsibilities : null;
-                                    } elseif ($listing->category === 'services') {
+                                    if ($listing->category === 'services') {
                                         $service = Service::where('url', $listing->url)->first();
-                                        return $service ? $service->type_service : null;
+                                        return $service ? $service->responsibilities : null;
                                     } elseif ($listing->category === 'activities') {
                                         $activity = Activity::where('url', $listing->url)->first();
                                         return $activity ? $activity->type : null;
-                                    } elseif ($listing->category === 'restaurants') {
-                                        $restaurant = Mobilier::where('url', $listing->url)->first();
-                                        return $restaurant ? $restaurant->theme : null;
-                                    } elseif ($listing->category === 'excursions') {
-                                        $excursion = Ladder::where('url', $listing->url)->first();
-                                        return $excursion ? $excursion->tool_type : null;
+                                    }  elseif ($listing->category === 'excursions') {
+                                        $excursion = Excursion::where('url', $listing->url)->first();
+                                        return $excursion ? $excursion->type : null;
                                     } elseif ($listing->category === 'tours') {
-                                        $tour = Photographie::where('url', $listing->url)->first();
-                                        return $tour ? $tour->brand_name : null;
+                                        $tour = Tour::where('url', $listing->url)->first();
+                                        return $tour ? $tour->type : null;
                                     }
                                     return null; // Return null if category is not handled
                                 };
@@ -597,7 +606,7 @@ class StoreController extends JsonApiController
                                     'title' => $listing->title,
                                     'price' => $listing->price,
                                     'currency' => $listing->currency,
-                                    'per' => $listing->typea,
+                                    'per' => $listing->per,
                                     'url' => $listing->url,
 
                                     'city' => $listing->city,

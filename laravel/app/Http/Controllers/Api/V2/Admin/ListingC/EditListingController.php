@@ -23,67 +23,75 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 use App\Models\Listing;
 
 
-use App\Models\Job  ;
-use App\Models\Jobsimg  ;
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
-use App\Models\Audio  ;
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -92,10 +100,10 @@ use App\Models\Service  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;
@@ -105,64 +113,71 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Billiardsimg;
-use App\Models\Boxingsimg;
-use App\Models\Divingsimg;
-use App\Models\Footballsimg;
-use App\Models\Golfsimg;
-use App\Models\Huntingsimg;
-use App\Models\Musculationsimg;
+
+
+
+
+
+
+
 use App\Models\Surfsimg;
-use App\Models\Tennisimg;
 
-use App\Models\Audiosimg;
+
+
+
 use App\Models\Camerasimg;
-use App\Models\Chargersimg;
-use App\Models\Dronesimg;
-use App\Models\Gamingsimg;
-use App\Models\Laptopsimg;
-use App\Models\Lightingsimg;
-use App\Models\Printersimg;
-use App\Models\Routersimg;
-use App\Models\Tablettesimg;
 
-use App\Models\Eclairagesimg;
-use App\Models\Mobiliersimg;
-use App\Models\Photographiesimg;
-use App\Models\Sonorisationsimg;
-use App\Models\Tentesimg;
+use App\Models\Toursimg;
 
-use App\Models\Clothesimg;
-use App\Models\Jewelrysimg;
+use App\Models\Excursionsimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 use App\Models\Apartmentsimg;
-use App\Models\Bureauxsimg;
-use App\Models\Magasinsimg;
-use App\Models\Maisonsimg;
+
+
+
 use App\Models\Riadsimg;
-use App\Models\Terrainsimg;
+
 use App\Models\Villasimg;
 
 use App\Models\Activitiesimg;
-use App\Models\Livresimg;
-use App\Models\Musicalsimg;
 
-use App\Models\Furnituresimg;
-use App\Models\Houseappliancesimg;
+
+
+
+
 
 use App\Models\Electricaltoolsimg;
-use App\Models\Laddersimg;
+
 use App\Models\Mechanicaltoolsimg;
-use App\Models\Powertoolsimg;
-use App\Models\Pressurewashersimg;
+
+
 
 use App\Models\Servicesimg;
 
 use App\Models\Boatsimg;
-use App\Models\Camionsimg;
+
 use App\Models\Caravansimg;
 use App\Models\Carsimg;
-use App\Models\Enginsimg;
+
 use App\Models\Motosimg;
 use App\Models\Scootersimg;
 use App\Models\Taxiaeroportsimg;
@@ -234,7 +249,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
                                                             // QA fields
                                             'questiona' => $this->listingcategory->questiona,
@@ -313,7 +328,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -384,7 +399,7 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Photographie::where('url', $url)->first();
+                                $this->listingcategory = Tour::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
@@ -400,7 +415,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -430,17 +445,17 @@ class EditListingController extends Controller
                                             'day3title'       => $this->listingcategory->detailc,
                                             'day3desc' => $this->listingcategory->answerdetailc,
 
-                                            'day4title'        => $this->listingcategory->lenses,
-                                            'day4desc'  => $this->listingcategory->bag,
+                                            'day4title'        => $this->listingcategory->detaild,
+                                            'day4desc'  => $this->listingcategory->answerdetaild,
 
-                                            'day5title'      => $this->listingcategory->backdrop,
-                                            'day5desc' => $this->listingcategory->softbox,
+                                            'day5title'      => $this->listingcategory->detaile,
+                                            'day5desc' => $this->listingcategory->answerdetaile,
 
-                                            'day6title'   => $this->listingcategory->memory_card,
-                                            'day6desc'=> $this->listingcategory->burst_shooting,
+                                            'day6title'   => $this->listingcategory->detailf,
+                                            'day6desc'=> $this->listingcategory->answerdetailf,
 
-                                            'day7title' => $this->listingcategory->wifi_connectivity,
-                                            'day7desc' => $this->listingcategory->flashes,
+                                            'day7title' => $this->listingcategory->detailg,
+                                            'day7desc' => $this->listingcategory->answerdetailg,
 
 
 
@@ -449,13 +464,13 @@ class EditListingController extends Controller
 
 
                                             'tours' => [
-                                                'type' => $this->listingcategory->brand_name,
-                                                'duration' => $this->listingcategory->size,
-                                                'departure' => $this->listingcategory->battery,
-                                                'cancellation' => $this->listingcategory->lcd,
-                                                'includes' => explode(', ', $this->listingcategory->camera),
-                                                'language' => explode(', ', $this->listingcategory->sensor),
-                                                'bring' => explode(', ', $this->listingcategory->angle),
+                                                'type' => $this->listingcategory->type,
+                                                'duration' => $this->listingcategory->duration,
+                                                'departure' => $this->listingcategory->pickup,
+                                                'cancellation' => $this->listingcategory->cancellation,
+                                                'includes' => explode(', ', $this->listingcategory->not_included),
+                                                'language' => explode(', ', $this->listingcategory->language),
+                                                'bring' => explode(', ', $this->listingcategory->bring),
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 
@@ -467,7 +482,7 @@ class EditListingController extends Controller
 
                                             'zip' => $this->listingcategory->zip,'listingid' => $id,
                                             'category' => $this->category,
-                                            'images' => Photographiesimg::where('photographie_id', $this->listingcategory->id)->get()->map(function ($image) {
+                                            'images' => Toursimg::where('tour_id', $this->listingcategory->id)->get()->map(function ($image) {
                                                 return $image->picture;
                                             }),
                                         ],
@@ -508,7 +523,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -594,7 +609,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -694,7 +709,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -778,7 +793,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -873,7 +888,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -947,7 +962,7 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Ladder::where('url', $url)->first();
+                                $this->listingcategory = Excursion::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
@@ -963,7 +978,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1002,14 +1017,14 @@ class EditListingController extends Controller
 
 
                                             'excursions' => [
-                                                'excursionType' => $this->listingcategory->tool_type,
-                                                'duration' => $this->listingcategory->condition,
-                                                'meetingPoint' => $this->listingcategory->power_source,
-                                                'includes' => explode(', ', $this->listingcategory->material),
-                                                'notIncluded' => explode(', ', $this->listingcategory->height),
-                                                'groupSize' => $this->listingcategory->weight,
-                                                'languages' => explode(', ', $this->listingcategory->number_of_steps),
-                                                'accessibility' => $this->listingcategory->load_capacity,
+                                                'excursionType' => $this->listingcategory->type,
+                                                'duration' => $this->listingcategory->duration,
+                                                'meetingPoint' => $this->listingcategory->pickup,
+                                                'includes' => explode(', ', $this->listingcategory->includes),
+                                                'notIncluded' => explode(', ', $this->listingcategory->not_included),
+                                                'groupSize' => $this->listingcategory->max_persons,
+                                                'languages' => explode(', ', $this->listingcategory->language),
+                                                'accessibility' => $this->listingcategory->accessibility,
 
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
@@ -1018,7 +1033,7 @@ class EditListingController extends Controller
 
                                             'zip' => $this->listingcategory->zip,'listingid' => $id,
                                             'category' => $this->category,
-                                            'images' => Laddersimg::where('ladder_id', $this->listingcategory->id)->get()->map(function ($image) {
+                                            'images' => Excursionsimg::where('excursion_id', $this->listingcategory->id)->get()->map(function ($image) {
                                                 return $image->picture;
                                             }),
                                         ],
@@ -1055,7 +1070,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1136,7 +1151,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1215,7 +1230,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1297,7 +1312,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1382,7 +1397,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1463,7 +1478,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1545,7 +1560,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1624,7 +1639,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1708,7 +1723,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields
@@ -1793,7 +1808,7 @@ class EditListingController extends Controller
                                             'city' => $this->listingcategory->city,
                                             'phone' => $this->listingcategory->phone,
                                             'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->typea,
+                                            'per' => $this->listingcategory->per,
 
 
                                                             // QA fields

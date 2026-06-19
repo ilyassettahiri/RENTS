@@ -206,11 +206,11 @@ export default async function HomePage() {
 
         Property rentals span apartments, villas, riads, and houses in every neighborhood. Book a beachfront villa in Essaouira, a riad in Fez’s old quarter, or a modern apartment in Rabat. Each listing includes high-resolution photos, amenity details, and host profiles.
 
-        Need equipment? Our tool and equipment rentals cover power tools, mechanical tools, electrical tools, pressure washers, generators, ladders, and more. Contractors and DIY enthusiasts can find the exact gear they need for every project.
+        Need equipment? Our tool and equipment rentals cover power tools, mechanical tools, electrical tools, pressure washers, generators, and more. Contractors and DIY enthusiasts can find the exact gear they need for every project.
 
         For water sports, browse surfboard rentals and jet ski rentals along the Atlantic coast, or secure a boat charter for fishing or leisure in Dakhla’s lagoons. Kayaks, paddleboards, and windsurfing equipment are also widely available.
 
-        Electronics and camera rentals include DSLR cameras, mirrorless setups, drones for aerial photography, laptops, tablets, sound systems, and projectors—ideal for events, content creators, or business presentations.
+        Electronics and camera rentals include DSLR cameras, mirrorless setups, laptops, tablets, sound systems, and projectors—ideal for events, content creators, or business presentations.
 
         Planning a party or corporate event? Our event rentals feature tents, chairs, tables, lighting, sound systems, and décor to suit weddings, conferences, and festivals.
 

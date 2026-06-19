@@ -62,7 +62,7 @@ return new class extends Migration
             $table->text('answerb')->nullable();
             $table->text('answerc')->nullable();
 
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
 
@@ -75,13 +75,13 @@ return new class extends Migration
             $table->date('startdate')->nullable();
             $table->date('enddate')->nullable();
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('picture')->nullable();
 
             $table->string('brand_name')->nullable();
             $table->string('model')->nullable();
-            $table->string('year')->nullable();
+            $table->integer('year')->nullable();
             $table->string('weight')->nullable();
             $table->string('condition')->nullable();
             $table->string('insurance')->nullable();

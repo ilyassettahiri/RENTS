@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Boatimg;
+use App\Models\Boatsimg;
 use App\Models\Reservation;
 
 
@@ -20,7 +20,7 @@ class Boat extends Model
 
 
 
-    protected $fillable = ['collection_id','discount_id','typea','address','city','onlinestore_id','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
+    protected $fillable = ['collection_id','discount_id','per','address','city','onlinestore_id','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
 
 
     public function servicesimg(): HasMany {

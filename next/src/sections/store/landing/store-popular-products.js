@@ -35,13 +35,7 @@ export default function StorePopularProducts({
     Oujda: recentListingsOujda,
     Kenitra: recentListingsKenitra,
     Tetouan: recentListingsTetouan,
-    Salé: [],
-    Temara: [],
-    Safi: [],
-    Mohammedia: [],
-    Ouarzazate: [],
-    Errachidia: [],
-    laayoune: [],
+
   };
 
   // Create an array of cities sorted by number of listings (highest first)

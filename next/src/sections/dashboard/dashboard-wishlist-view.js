@@ -66,6 +66,8 @@ const categories = [
 
   'Tours',
 
+  'Excursions',
+
   'Riads',
 
   'Scooters',

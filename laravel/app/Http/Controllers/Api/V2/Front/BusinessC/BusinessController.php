@@ -33,7 +33,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-use App\Models\Billiard;
+
 use App\Models\Service;
 
 

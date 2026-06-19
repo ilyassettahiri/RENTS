@@ -45,7 +45,7 @@ class CustomerSchema extends Schema
 
 
             Str::make('url')->sortable(),
-            Str::make('billiard_id')->sortable(),
+
 
             Str::make('category')->sortable(),
 

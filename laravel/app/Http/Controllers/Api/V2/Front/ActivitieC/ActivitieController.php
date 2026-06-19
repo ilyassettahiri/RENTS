@@ -13,7 +13,7 @@ use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
-use App\Models\Mobiliersimg;
+
 
 use Illuminate\Support\Facades\Cache;
 
@@ -36,7 +36,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-use App\Models\Billiard;
+
 use App\Models\Mobilier;
 
 
@@ -75,7 +75,7 @@ class ActivitieController extends JsonApiController
                             'title' => $service->title,
                             'price' => $service->price,
                             'currency' => $service->currency,
-                            'per' => $service->typea,
+                            'per' => $service->per,
                             'city' => $service->city,
                             'phone' => $service->phone,
 

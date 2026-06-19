@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Scootersimg;
 
-use App\Models\Scooterimg;
+use App\Models\Scootersimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

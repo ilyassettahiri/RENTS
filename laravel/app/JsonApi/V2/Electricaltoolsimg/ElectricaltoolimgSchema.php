@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Electricaltoolsimg;
 
-use App\Models\Electricaltoolimg;
+use App\Models\Electricaltoolsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

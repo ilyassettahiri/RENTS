@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
 
 
-use App\Models\Photographie  ;
-use App\Models\Photographiesimg;
+
+
 use App\Models\Listing;
 use App\Models\Collection;
 

@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Boatsimg;
 
-use App\Models\Boatimg;
+use App\Models\Boatsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

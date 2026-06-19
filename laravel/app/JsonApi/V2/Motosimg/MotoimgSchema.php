@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Motosimg;
 
-use App\Models\Motoimg;
+use App\Models\Motosimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

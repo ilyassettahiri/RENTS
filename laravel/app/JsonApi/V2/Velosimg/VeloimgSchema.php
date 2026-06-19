@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Velosimg;
 
-use App\Models\Veloimg;
+use App\Models\Velosimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

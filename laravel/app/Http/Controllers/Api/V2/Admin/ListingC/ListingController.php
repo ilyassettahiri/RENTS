@@ -32,71 +32,78 @@ use App\Models\Listing;
 use App\Models\Onlinestore;
 
 
-use App\Models\Jobsimg  ;
 
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
 
-use App\Models\Job  ;
 
 
-use App\Models\Audio  ;
+
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -105,10 +112,10 @@ use App\Models\Service  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;
@@ -118,67 +125,70 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Billiardsimg;
-use App\Models\Boxingsimg;
-use App\Models\Divingsimg;
-use App\Models\Footballsimg;
-use App\Models\Golfsimg;
-use App\Models\Huntingsimg;
-use App\Models\Musculationsimg;
+
+
+
+
+
+
+
 use App\Models\Surfsimg;
-use App\Models\Tennisimg;
 
-use App\Models\Audiosimg;
+
+
+
 use App\Models\Camerasimg;
-use App\Models\Chargersimg;
-use App\Models\Dronesimg;
-use App\Models\Gamingsimg;
-use App\Models\Laptopsimg;
-use App\Models\Lightingsimg;
-use App\Models\Printersimg;
-use App\Models\Routersimg;
-use App\Models\Tablettesimg;
 
-use App\Models\Eclairagesimg;
-use App\Models\Mobiliersimg;
-use App\Models\Photographiesimg;
-use App\Models\Sonorisationsimg;
-use App\Models\Tentesimg;
+use App\Models\Toursimg;
+
+use App\Models\Excursionsimg;
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Listingsimg;
 
-use App\Models\Clothesimg;
-use App\Models\Jewelrysimg;
+
+
 
 use App\Models\Apartmentsimg;
-use App\Models\Bureauxsimg;
-use App\Models\Magasinsimg;
-use App\Models\Maisonsimg;
+
+
+
 use App\Models\Riadsimg;
-use App\Models\Terrainsimg;
+
 use App\Models\Villasimg;
 
 use App\Models\Activitiesimg;
-use App\Models\Livresimg;
-use App\Models\Musicalsimg;
 
-use App\Models\Furnituresimg;
-use App\Models\Houseappliancesimg;
+
+
+
+
 
 use App\Models\Electricaltoolsimg;
-use App\Models\Laddersimg;
+
 use App\Models\Mechanicaltoolsimg;
-use App\Models\Powertoolsimg;
-use App\Models\Pressurewashersimg;
+
+
 
 use App\Models\Servicesimg;
 
 use App\Models\Boatsimg;
-use App\Models\Camionsimg;
+
 use App\Models\Caravansimg;
 use App\Models\Carsimg;
-use App\Models\Enginsimg;
+
 use App\Models\Motosimg;
 use App\Models\Scootersimg;
 use App\Models\Taxiaeroportsimg;
@@ -200,24 +210,18 @@ class ListingController extends JsonApiController
         $listings = Listing::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
         $getJobOrServiceType = function ($listing) {
-            if ($listing->category === 'jobs') {
-                $job = Job::where('url', $listing->url)->first();
-                return $job ? $job->responsibilities : null;
-            } elseif ($listing->category === 'services') {
+            if ($listing->category === 'services') {
                 $service = Service::where('url', $listing->url)->first();
-                return $service ? $service->type_service : null;
-            } elseif ($listing->category === 'restaurants') {
-                $restaurant = Mobilier::where('url', $listing->url)->first();
-                return $restaurant ? $restaurant->theme : null;
+                return $service ? $job->type_service : null;
             } elseif ($listing->category === 'activities') {
                 $activitie = Activity::where('url', $listing->url)->first();
                 return $activitie ? $activitie->type : null;
             } elseif ($listing->category === 'tours') {
-                $tour = Photographie::where('url', $listing->url)->first();
-                return $tour ? $tour->brand_name : null;
+                $tour = Tour::where('url', $listing->url)->first();
+                return $tour ? $tour->type : null;
             } elseif ($listing->category === 'excursions') {
-                $excursion = Ladder::where('url', $listing->url)->first();
-                return $excursion ? $excursion->tool_type : null;
+                $excursion = Excursion::where('url', $listing->url)->first();
+                return $excursion ? $excursion->type : null;
             }
 
 
@@ -436,7 +440,6 @@ class ListingController extends JsonApiController
                     $imagePathssmall[] = $relativePath;
                     $imagePathsxlarge[] = $relativePath;
 
-                    // Save the first image path to the Billiard table
                     if ($index === 0) {
                         $thumb = $relativePath;
                     }
@@ -533,7 +536,7 @@ class ListingController extends JsonApiController
         $listing->price = $price;
         $listing->currency = $currency;
 
-        $listing->typea = $per;
+        $listing->per = $per;
 
 
         $listing->phone = $phone;
@@ -603,7 +606,7 @@ class ListingController extends JsonApiController
                                 $surf->title = $title;
                                 $surf->price = $price;
                                 $surf->currency = $currency;
-                                $surf->typea = $per;
+                                $surf->per = $per;
 
                                 $surf->phone = $phone;
 
@@ -693,7 +696,7 @@ class ListingController extends JsonApiController
                                 $camera->price = $price;
                                 $camera->currency = $currency;
 
-                                $camera->typea = $per;
+                                $camera->per = $per;
 
                                 $camera->phone = $phone;
 
@@ -776,87 +779,87 @@ class ListingController extends JsonApiController
             case 'tours':
 
 
-                $photographiesData = $request->input('data.attributes.tours');
+                $toursData = $request->input('data.attributes.tours');
 
-                                $photographie = new Photographie();
-                                $photographie->user_id = $user->id;
-                                $photographie->onlinestore_id = $onlinestore_id;
+                                $tour = new Tour();
+                                $tour->user_id = $user->id;
+                                $tour->onlinestore_id = $onlinestore_id;
 
-                                $photographie->title = $title;
-                                $photographie->price = $price;
-                                $photographie->currency = $currency;
+                                $tour->title = $title;
+                                $tour->price = $price;
+                                $tour->currency = $currency;
 
-                                $photographie->typea = $per;
+                                $tour->per = $per;
 
 
-                                $photographie->phone = $phone;
+                                $tour->phone = $phone;
 
-                                $photographie->address = $address;
-                                $photographie->city = $city;
-                                $photographie->country = $country;
-                                $photographie->zip = $zip;
-                                $photographie->description = $description;
-                                $photographie->url = $url;
-                                $photographie->picture = $thumb;
-                                $photographie->startdate  = $startdate ;
-                                $photographie->enddate = $enddate;
+                                $tour->address = $address;
+                                $tour->city = $city;
+                                $tour->country = $country;
+                                $tour->zip = $zip;
+                                $tour->description = $description;
+                                $tour->url = $url;
+                                $tour->picture = $thumb;
+                                $tour->startdate  = $startdate ;
+                                $tour->enddate = $enddate;
 
 
                                                                                 // QA fields
-                                $photographie->questiona   = $questiona;
-                                $photographie->answera     = $answera;
+                                $tour->questiona   = $questiona;
+                                $tour->answera     = $answera;
 
-                                $photographie->questionb   = $questionb;
-                                $photographie->answerb     = $answerb;
+                                $tour->questionb   = $questionb;
+                                $tour->answerb     = $answerb;
 
-                                $photographie->questionc   = $questionc;
-                                $photographie->answerc     = $answerc;
+                                $tour->questionc   = $questionc;
+                                $tour->answerc     = $answerc;
 
                                 // Policy fields
-                                $photographie->policiea    = $policiea;
-                                $photographie->policieb    = $policieb;
-                                $photographie->policiec    = $policiec;
-                                $photographie->policied    = $policied;
+                                $tour->policiea    = $policiea;
+                                $tour->policieb    = $policieb;
+                                $tour->policiec    = $policiec;
+                                $tour->policied    = $policied;
 
                                 // Itinerary fields
-                                $photographie->detaila = $day1title;
-                                $photographie->answerdetaila  = $day1desc;
+                                $tour->detaila = $day1title;
+                                $tour->answerdetaila  = $day1desc;
 
-                                $photographie->detailb = $day2title;
-                                $photographie->answerdetailb  = $day2desc;
+                                $tour->detailb = $day2title;
+                                $tour->answerdetailb  = $day2desc;
 
-                                $photographie->detailc = $day3title;
-                                $photographie->answerdetailc  = $day3desc;
+                                $tour->detailc = $day3title;
+                                $tour->answerdetailc  = $day3desc;
 
-                                $photographie->lenses = $day4title;
-                                $photographie->bag  = $day4desc;
+                                $tour->detaild = $day4title;
+                                $tour->answerdetaild  = $day4desc;
 
-                                $photographie->backdrop = $day5title;
-                                $photographie->softbox  = $day5desc;
+                                $tour->detaile = $day5title;
+                                $tour->answerdetaile  = $day5desc;
 
-                                $photographie->memory_card = $day6title;
-                                $photographie->burst_shooting  = $day6desc;
+                                $tour->detailf = $day6title;
+                                $tour->answerdetailf  = $day6desc;
 
-                                $photographie->wifi_connectivity = $day7title;
-                                $photographie->flashes  = $day7desc;
-
-
-                                // Storing additional data from photographiesData
-                                $photographie->size = $photographiesData['duration'] ?? null;
-                                $photographie->battery = $photographiesData['departure'] ?? null;
-                                $photographie->brand_name = $photographiesData['type'] ?? null;
-                                $photographie->camera = $photographiesData['includes'] ?? null;
-                                $photographie->lcd = $photographiesData['cancellation'] ?? null;
-
-                                $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
-                                $photographie->angle = is_array($photographiesData['bring']) ? implode(', ', $photographiesData['bring']) : $photographiesData['bring'];
+                                $tour->detailg = $day7title;
+                                $tour->answerdetailg  = $day7desc;
 
 
+                                // Storing additional data from toursData
+                                $tour->duration = $toursData['duration'] ?? null;
+                                $tour->pickup = $toursData['departure'] ?? null;
+                                $tour->type = $toursData['type'] ?? null;
+                                $tour->not_included = $toursData['includes'] ?? null;
+                                $tour->cancellation = $toursData['cancellation'] ?? null;
 
-                                $photographie->more_details = is_array($photographiesData['moreDetails']) ? implode(', ', $photographiesData['moreDetails']) : $photographiesData['moreDetails'];
+                                $tour->language = is_array($toursData['language']) ? implode(', ', $toursData['language']) : $toursData['language'];
+                                $tour->bring = is_array($toursData['bring']) ? implode(', ', $toursData['bring']) : $toursData['bring'];
 
 
-                                $photographie->save();
+
+                                $tour->more_details = is_array($toursData['moreDetails']) ? implode(', ', $toursData['moreDetails']) : $toursData['moreDetails'];
+
+
+                                $tour->save();
 
 
 
@@ -866,14 +869,14 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $photographiesimg = new Photographiesimg();
-                                    $photographiesimg->photographie_id = $photographie->id;
-                                    $photographiesimg->picture = $largePath;
-                                    $photographiesimg->picturesmall = $smallPath;
-                                    $photographiesimg->picturesxlarge = $xlargePath;
-                                    $photographiesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+                                    $toursimg = new Toursimg();
+                                    $toursimg->tour_id = $tour->id;
+                                    $toursimg->picture = $largePath;
+                                    $toursimg->picturesmall = $smallPath;
+                                    $toursimg->picturesxlarge = $xlargePath;
+                                    $toursimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $photographiesimg->save();
+                                    $toursimg->save();
                                 }
 
 
@@ -903,7 +906,7 @@ class ListingController extends JsonApiController
                                 $apartment->price = $price;
                                 $apartment->currency = $currency;
 
-                                $apartment->typea = $per;
+                                $apartment->per = $per;
 
                                 $apartment->phone = $phone;
 
@@ -1001,7 +1004,7 @@ class ListingController extends JsonApiController
                                 $riad->title = $title;
                                 $riad->price = $price;
                                 $riad->currency = $currency;
-                                $riad->typea = $per;
+                                $riad->per = $per;
                                 $riad->phone = $phone;
 
                                 $riad->address = $address;
@@ -1116,7 +1119,7 @@ class ListingController extends JsonApiController
                                 $villa->title = $title;
                                 $villa->price = $price;
                                 $villa->currency = $currency;
-                                $villa->typea = $per;
+                                $villa->per = $per;
                                 $villa->phone = $phone;
 
                                 $villa->address = $address;
@@ -1211,7 +1214,7 @@ class ListingController extends JsonApiController
                                 $activity->title = $title;
                                 $activity->price = $price;
                                 $activity->currency = $currency;
-                                $activity->typea = $per;
+                                $activity->per = $per;
                                 $activity->phone = $phone;
 
                                 $activity->address = $address;
@@ -1319,7 +1322,7 @@ class ListingController extends JsonApiController
                                 $electricaltool->title = $title;
                                 $electricaltool->price = $price;
                                 $electricaltool->currency = $currency;
-                                $electricaltool->typea = $per;
+                                $electricaltool->per = $per;
                                 $electricaltool->phone = $phone;
 
                                 $electricaltool->address = $address;
@@ -1410,84 +1413,84 @@ class ListingController extends JsonApiController
 
 
 
-                $laddersData = $request->input('data.attributes.excursions');
+                $excursionsData = $request->input('data.attributes.excursions');
 
 
 
 
-                                $ladder = new Ladder();
-                                $ladder->user_id = $user->id;
-                                $ladder->onlinestore_id = $onlinestore_id;
+                                $excursion = new Excursion();
+                                $excursion->user_id = $user->id;
+                                $excursion->onlinestore_id = $onlinestore_id;
 
-                                $ladder->title = $title;
-                                $ladder->price = $price;
-                                $ladder->currency = $currency;
-                                $ladder->typea = $per;
-                                $ladder->phone = $phone;
+                                $excursion->title = $title;
+                                $excursion->price = $price;
+                                $excursion->currency = $currency;
+                                $excursion->per = $per;
+                                $excursion->phone = $phone;
 
 
-                                $ladder->address = $address;
-                                $ladder->city = $city;
-                                $ladder->country = $country;
-                                $ladder->zip = $zip;
-                                $ladder->description = $description;
-                                $ladder->url = $url;
-                                $ladder->picture = $thumb;
-                                $ladder->startdate  = $startdate ;
-                                $ladder->enddate = $enddate;
+                                $excursion->address = $address;
+                                $excursion->city = $city;
+                                $excursion->country = $country;
+                                $excursion->zip = $zip;
+                                $excursion->description = $description;
+                                $excursion->url = $url;
+                                $excursion->picture = $thumb;
+                                $excursion->startdate  = $startdate ;
+                                $excursion->enddate = $enddate;
 
                                                                                 // QA fields
-                                $ladder->questiona   = $questiona;
-                                $ladder->answera     = $answera;
+                                $excursion->questiona   = $questiona;
+                                $excursion->answera     = $answera;
 
-                                $ladder->questionb   = $questionb;
-                                $ladder->answerb     = $answerb;
+                                $excursion->questionb   = $questionb;
+                                $excursion->answerb     = $answerb;
 
-                                $ladder->questionc   = $questionc;
-                                $ladder->answerc     = $answerc;
+                                $excursion->questionc   = $questionc;
+                                $excursion->answerc     = $answerc;
 
                                 // Policy fields
-                                $ladder->policiea    = $policiea;
-                                $ladder->policieb    = $policieb;
-                                $ladder->policiec    = $policiec;
-                                $ladder->policied    = $policied;
+                                $excursion->policiea    = $policiea;
+                                $excursion->policieb    = $policieb;
+                                $excursion->policiec    = $policiec;
+                                $excursion->policied    = $policied;
 
                                   // Highlight fields
-                                $ladder->detaila = $detaila;
-                                $ladder->answerdetaila  = $answerdetaila;
+                                $excursion->detaila = $detaila;
+                                $excursion->answerdetaila  = $answerdetaila;
 
-                                $ladder->detailb = $detailb;
-                                $ladder->answerdetailb  = $answerdetailb;
+                                $excursion->detailb = $detailb;
+                                $excursion->answerdetailb  = $answerdetailb;
 
-                                $ladder->detailc = $detailc;
-                                $ladder->answerdetailc  = $answerdetailc;
-
-
-                                // Storing additional data from laddersData
-                                $ladder->tool_type = $laddersData['excursionType'] ?? null;
-                                $ladder->condition = $laddersData['duration'] ?? null;
-                                $ladder->power_source = $laddersData['meetingPoint'] ?? null;
-
-                                $ladder->material = is_array($laddersData['includes']) ? implode(', ', $laddersData['includes']) : $laddersData['includes'];
-
-                                $ladder->height = is_array($laddersData['notIncluded']) ? implode(', ', $laddersData['notIncluded']) : $laddersData['notIncluded'];
+                                $excursion->detailc = $detailc;
+                                $excursion->answerdetailc  = $answerdetailc;
 
 
-                                $ladder->weight = $laddersData['groupSize'] ?? null;
+                                // Storing additional data from excursionsData
+                                $excursion->type = $excursionsData['excursionType'] ?? null;
+                                $excursion->duration = $excursionsData['duration'] ?? null;
+                                $excursion->pickup = $excursionsData['meetingPoint'] ?? null;
 
-                                $ladder->number_of_steps = is_array($laddersData['languages']) ? implode(', ', $laddersData['languages']) : $laddersData['languages'];
+                                $excursion->includes = is_array($excursionsData['includes']) ? implode(', ', $excursionsData['includes']) : $excursionsData['includes'];
+
+                                $excursion->not_included = is_array($excursionsData['notIncluded']) ? implode(', ', $excursionsData['notIncluded']) : $excursionsData['notIncluded'];
 
 
+                                $excursion->max_persons = $excursionsData['groupSize'] ?? null;
 
-                                $ladder->load_capacity = $laddersData['accessibility'] ?? null;
+                                $excursion->language = is_array($excursionsData['languages']) ? implode(', ', $excursionsData['languages']) : $excursionsData['languages'];
 
 
 
-                                $ladder->more_details = is_array($laddersData['moreDetails']) ? implode(', ', $laddersData['moreDetails']) : $laddersData['moreDetails'];
+                                $excursion->accessibility = $excursionsData['accessibility'] ?? null;
 
 
 
-                                $ladder->save();
+                                $excursion->more_details = is_array($excursionsData['moreDetails']) ? implode(', ', $excursionsData['moreDetails']) : $excursionsData['moreDetails'];
+
+
+
+                                $excursion->save();
 
 
 
@@ -1497,14 +1500,14 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $laddersimg = new Laddersimg();
-                                    $laddersimg->ladder_id = $ladder->id;
-                                    $laddersimg->picture = $largePath;
-                                    $laddersimg->picturesmall = $smallPath;
-                                    $laddersimg->picturesxlarge = $xlargePath;
-                                    $laddersimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+                                    $excursionsimg = new Excursionsimg();
+                                    $excursionsimg->excursion_id = $excursion->id;
+                                    $excursionsimg->picture = $largePath;
+                                    $excursionsimg->picturesmall = $smallPath;
+                                    $excursionsimg->picturesxlarge = $xlargePath;
+                                    $excursionsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $laddersimg->save();
+                                    $excursionsimg->save();
                                 }
 
 
@@ -1533,7 +1536,7 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->title = $title;
                                 $mechanicaltool->price = $price;
                                 $mechanicaltool->currency = $currency;
-                                $mechanicaltool->typea = $per;
+                                $mechanicaltool->per = $per;
                                 $mechanicaltool->phone = $phone;
 
 
@@ -1627,7 +1630,7 @@ class ListingController extends JsonApiController
                                 $service->title = $title;
                                 $service->price = $price;
                                 $service->currency = $currency;
-                                $service->typea = $per;
+                                $service->per = $per;
                                 $service->phone = $phone;
 
                                 $service->address = $address;
@@ -1714,7 +1717,7 @@ class ListingController extends JsonApiController
                                 $boat->title = $title;
                                 $boat->price = $price;
                                 $boat->currency = $currency;
-                                $boat->typea = $per;
+                                $boat->per = $per;
                                 $boat->phone = $phone;
 
                                 $boat->address = $address;
@@ -1805,7 +1808,7 @@ class ListingController extends JsonApiController
                                 $caravan->title = $title;
                                 $caravan->price = $price;
                                 $caravan->currency = $currency;
-                                $caravan->typea = $per;
+                                $caravan->per = $per;
                                 $caravan->phone = $phone;
 
                                 $caravan->address = $address;
@@ -1902,7 +1905,7 @@ class ListingController extends JsonApiController
                                 $car->title = $title;
                                 $car->price = $price;
                                 $car->currency = $currency;
-                                $car->typea = $per;
+                                $car->per = $per;
                                 $car->phone = $phone;
 
                                 $car->address = $address;
@@ -1996,7 +1999,7 @@ class ListingController extends JsonApiController
                                 $moto->title = $title;
                                 $moto->price = $price;
                                 $moto->currency = $currency;
-                                $moto->typea = $per;
+                                $moto->per = $per;
                                 $moto->phone = $phone;
 
                                 $moto->address = $address;
@@ -2091,7 +2094,7 @@ class ListingController extends JsonApiController
                                 $scooter->title = $title;
                                 $scooter->price = $price;
                                 $scooter->currency = $currency;
-                                $scooter->typea = $per;
+                                $scooter->per = $per;
                                 $scooter->phone = $phone;
 
                                 $scooter->address = $address;
@@ -2182,7 +2185,7 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->title = $title;
                                 $taxiaeroport->price = $price;
                                 $taxiaeroport->currency = $currency;
-                                $taxiaeroport->typea = $per;
+                                $taxiaeroport->per = $per;
                                 $taxiaeroport->phone = $phone;
 
                                 $taxiaeroport->address = $address;
@@ -2278,7 +2281,7 @@ class ListingController extends JsonApiController
                                 $transportation->price = $price;
                                 $transportation->currency = $currency;
                                 $transportation->phone = $phone;
-                                $transportation->typea = $per;
+                                $transportation->per = $per;
                                 $transportation->address = $address;
                                 $transportation->city = $city;
                                 $transportation->country = $country;
@@ -2372,7 +2375,7 @@ class ListingController extends JsonApiController
                                 $velo->title = $title;
                                 $velo->price = $price;
                                 $velo->currency = $currency;
-                                $velo->typea = $per;
+                                $velo->per = $per;
                                 $velo->phone = $phone;
 
                                 $velo->address = $address;
@@ -2613,7 +2616,7 @@ class ListingController extends JsonApiController
             $listing->title = $title;
             $listing->price = $price;
             $listing->currency = $currency;
-            $listing->typea = $per;
+            $listing->per = $per;
             $listing->phone = $phone;
 
             $listing->city = $city;
@@ -2679,7 +2682,7 @@ class ListingController extends JsonApiController
                                 $surf->title = $title;
                                 $surf->price = $price;
                                 $surf->currency = $currency;
-                                $surf->typea = $per;
+                                $surf->per = $per;
                                 $surf->phone = $phone;
 
                                 $surf->address = $address;
@@ -2774,7 +2777,7 @@ class ListingController extends JsonApiController
                                 $camera->title = $title;
                                 $camera->price = $price;
                                 $camera->currency = $currency;
-                                $camera->typea = $per;
+                                $camera->per = $per;
                                 $camera->phone = $phone;
 
                                 $camera->address = $address;
@@ -2859,94 +2862,94 @@ class ListingController extends JsonApiController
             case 'tours':
 
 
-                $photographiesData = $request->input('attributes.tours');
+                $toursData = $request->input('attributes.tours');
 
-                $photographie = Photographie::where('url', $url)->first();
+                $tour = Tour::where('url', $url)->first();
 
-                                $photographie->user_id = $user->id;
-                                $photographie->onlinestore_id = $onlinestore_id;
+                                $tour->user_id = $user->id;
+                                $tour->onlinestore_id = $onlinestore_id;
 
-                                $photographie->title = $title;
-                                $photographie->price = $price;
-                                $photographie->currency = $currency;
-                                $photographie->typea = $per;
-                                $photographie->phone = $phone;
+                                $tour->title = $title;
+                                $tour->price = $price;
+                                $tour->currency = $currency;
+                                $tour->per = $per;
+                                $tour->phone = $phone;
 
-                                $photographie->address = $address;
-                                $photographie->city = $city;
-                                $photographie->country = $country;
-                                $photographie->zip = $zip;
-                                $photographie->description = $description;
+                                $tour->address = $address;
+                                $tour->city = $city;
+                                $tour->country = $country;
+                                $tour->zip = $zip;
+                                $tour->description = $description;
 
-                                $photographie->picture = $thumb;
-                                $photographie->startdate  = $startdate ;
-                                $photographie->enddate = $enddate;
+                                $tour->picture = $thumb;
+                                $tour->startdate  = $startdate ;
+                                $tour->enddate = $enddate;
 
 
                                                                                 // QA fields
-                                $photographie->questiona   = $questiona;
-                                $photographie->answera     = $answera;
+                                $tour->questiona   = $questiona;
+                                $tour->answera     = $answera;
 
-                                $photographie->questionb   = $questionb;
-                                $photographie->answerb     = $answerb;
+                                $tour->questionb   = $questionb;
+                                $tour->answerb     = $answerb;
 
-                                $photographie->questionc   = $questionc;
-                                $photographie->answerc     = $answerc;
+                                $tour->questionc   = $questionc;
+                                $tour->answerc     = $answerc;
 
                                 // Policy fields
-                                $photographie->policiea    = $policiea;
-                                $photographie->policieb    = $policieb;
-                                $photographie->policiec    = $policiec;
-                                $photographie->policied    = $policied;
+                                $tour->policiea    = $policiea;
+                                $tour->policieb    = $policieb;
+                                $tour->policiec    = $policiec;
+                                $tour->policied    = $policied;
 
 
                                 // Itinerary fields
-                                $photographie->detaila = $day1title;
-                                $photographie->answerdetaila  = $day1desc;
+                                $tour->detaila = $day1title;
+                                $tour->answerdetaila  = $day1desc;
 
-                                $photographie->detailb = $day2title;
-                                $photographie->answerdetailb  = $day2desc;
+                                $tour->detailb = $day2title;
+                                $tour->answerdetailb  = $day2desc;
 
-                                $photographie->detailc = $day3title;
-                                $photographie->answerdetailc  = $day3desc;
+                                $tour->detailc = $day3title;
+                                $tour->answerdetailc  = $day3desc;
 
-                                $photographie->lenses = $day4title;
-                                $photographie->bag  = $day4desc;
+                                $tour->detaild = $day4title;
+                                $tour->answerdetaild  = $day4desc;
 
-                                $photographie->backdrop = $day5title;
-                                $photographie->softbox  = $day5desc;
+                                $tour->detaile = $day5title;
+                                $tour->answerdetaile  = $day5desc;
 
-                                $photographie->memory_card = $day6title;
-                                $photographie->burst_shooting  = $day6desc;
+                                $tour->detailf = $day6title;
+                                $tour->answerdetailf  = $day6desc;
 
-                                $photographie->wifi_connectivity = $day7title;
-                                $photographie->flashes  = $day7desc;
-
-
-
-                                // Storing additional data from photographiesData
+                                $tour->detailg = $day7title;
+                                $tour->answerdetailg  = $day7desc;
 
 
 
-
-                                $photographie->size = $photographiesData['duration'] ?? null;
-                                $photographie->battery = $photographiesData['departure'] ?? null;
-                                $photographie->brand_name = $photographiesData['type'] ?? null;
-                                $photographie->camera = $photographiesData['includes'] ?? null;
-                                $photographie->lcd = $photographiesData['cancellation'] ?? null;
-
-                                $photographie->sensor = is_array($photographiesData['language']) ? implode(', ', $photographiesData['language']) : $photographiesData['language'];
-                                $photographie->angle = is_array($photographiesData['bring']) ? implode(', ', $photographiesData['bring']) : $photographiesData['bring'];
+                                // Storing additional data from toursData
 
 
 
 
-                                $photographie->more_details = is_array($photographiesData['moreDetails']) ? implode(', ', $photographiesData['moreDetails']) : $photographiesData['moreDetails'];
+                                $tour->duration = $toursData['duration'] ?? null;
+                                $tour->pickup = $toursData['departure'] ?? null;
+                                $tour->type = $toursData['type'] ?? null;
+                                $tour->not_included = $toursData['includes'] ?? null;
+                                $tour->cancellation = $toursData['cancellation'] ?? null;
+
+                                $tour->language = is_array($toursData['language']) ? implode(', ', $toursData['language']) : $toursData['language'];
+                                $tour->bring = is_array($toursData['bring']) ? implode(', ', $toursData['bring']) : $toursData['bring'];
 
 
-                                $photographie->save();
 
-                                Photographiesimg::where('photographie_id', $photographie->id)->delete();
+
+                                $tour->more_details = is_array($toursData['moreDetails']) ? implode(', ', $toursData['moreDetails']) : $toursData['moreDetails'];
+
+
+                                $tour->save();
+
+                                Toursimg::where('tour_id', $tour->id)->delete();
 
 
 
@@ -2959,14 +2962,14 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $photographiesimg = new Photographiesimg();
-                                    $photographiesimg->photographie_id = $photographie->id;
-                                    $photographiesimg->picture = $largePath;
-                                    $photographiesimg->picturesmall = $smallPath;
-                                    $photographiesimg->picturesxlarge = $xlargePath;
-                                    $photographiesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+                                    $toursimg = new Toursimg();
+                                    $toursimg->tour_id = $tour->id;
+                                    $toursimg->picture = $largePath;
+                                    $toursimg->picturesmall = $smallPath;
+                                    $toursimg->picturesxlarge = $xlargePath;
+                                    $toursimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $photographiesimg->save();
+                                    $toursimg->save();
                                 }
 
 
@@ -2994,7 +2997,7 @@ class ListingController extends JsonApiController
                                 $apartment->title = $title;
                                 $apartment->price = $price;
                                 $apartment->currency = $currency;
-                                $apartment->typea = $per;
+                                $apartment->per = $per;
                                 $apartment->phone = $phone;
 
                                 $apartment->address = $address;
@@ -3095,7 +3098,7 @@ class ListingController extends JsonApiController
                                 $riad->title = $title;
                                 $riad->price = $price;
                                 $riad->currency = $currency;
-                                $riad->typea = $per;
+                                $riad->per = $per;
                                 $riad->phone = $phone;
 
                                 $riad->address = $address;
@@ -3213,7 +3216,7 @@ class ListingController extends JsonApiController
                                 $villa->title = $title;
                                 $villa->price = $price;
                                 $villa->currency = $currency;
-                                $villa->typea = $per;
+                                $villa->per = $per;
                                 $villa->phone = $phone;
 
                                 $villa->address = $address;
@@ -3310,7 +3313,7 @@ class ListingController extends JsonApiController
                                 $activity->price = $price;
                                 $activity->currency = $currency;
                                 $activity->phone = $phone;
-                                $activity->typea = $per;
+                                $activity->per = $per;
                                 $activity->address = $address;
                                 $activity->city = $city;
                                 $activity->country = $country;
@@ -3415,7 +3418,7 @@ class ListingController extends JsonApiController
                                 $electricaltool->title = $title;
                                 $electricaltool->price = $price;
                                 $electricaltool->currency = $currency;
-                                $electricaltool->typea = $per;
+                                $electricaltool->per = $per;
                                 $electricaltool->phone = $phone;
 
                                 $electricaltool->address = $address;
@@ -3509,91 +3512,91 @@ class ListingController extends JsonApiController
 
 
 
-                $laddersData = $request->input('attributes.excursions');
+                $excursionsData = $request->input('attributes.excursions');
 
 
 
 
-                $ladder = Ladder::where('url', $url)->first();
+                $excursion = Excursion::where('url', $url)->first();
 
-                                $ladder->user_id = $user->id;
-                                $ladder->onlinestore_id = $onlinestore_id;
+                                $excursion->user_id = $user->id;
+                                $excursion->onlinestore_id = $onlinestore_id;
 
-                                $ladder->title = $title;
-                                $ladder->price = $price;
-                                $ladder->currency = $currency;
-                                $ladder->typea = $per;
-                                $ladder->phone = $phone;
+                                $excursion->title = $title;
+                                $excursion->price = $price;
+                                $excursion->currency = $currency;
+                                $excursion->per = $per;
+                                $excursion->phone = $phone;
 
-                                $ladder->address = $address;
-                                $ladder->city = $city;
-                                $ladder->country = $country;
-                                $ladder->zip = $zip;
-                                $ladder->description = $description;
+                                $excursion->address = $address;
+                                $excursion->city = $city;
+                                $excursion->country = $country;
+                                $excursion->zip = $zip;
+                                $excursion->description = $description;
 
-                                $ladder->picture = $thumb;
-                                $ladder->startdate  = $startdate ;
-                                $ladder->enddate = $enddate;
+                                $excursion->picture = $thumb;
+                                $excursion->startdate  = $startdate ;
+                                $excursion->enddate = $enddate;
 
 
                                                                                 // QA fields
-                                $ladder->questiona   = $questiona;
-                                $ladder->answera     = $answera;
+                                $excursion->questiona   = $questiona;
+                                $excursion->answera     = $answera;
 
-                                $ladder->questionb   = $questionb;
-                                $ladder->answerb     = $answerb;
+                                $excursion->questionb   = $questionb;
+                                $excursion->answerb     = $answerb;
 
-                                $ladder->questionc   = $questionc;
-                                $ladder->answerc     = $answerc;
+                                $excursion->questionc   = $questionc;
+                                $excursion->answerc     = $answerc;
 
                                 // Policy fields
-                                $ladder->policiea    = $policiea;
-                                $ladder->policieb    = $policieb;
-                                $ladder->policiec    = $policiec;
-                                $ladder->policied    = $policied;
+                                $excursion->policiea    = $policiea;
+                                $excursion->policieb    = $policieb;
+                                $excursion->policiec    = $policiec;
+                                $excursion->policied    = $policied;
 
                                  // Highlight fields
-                                $ladder->detaila = $detaila;
-                                $ladder->answerdetaila  = $answerdetaila;
+                                $excursion->detaila = $detaila;
+                                $excursion->answerdetaila  = $answerdetaila;
 
-                                $ladder->detailb = $detailb;
-                                $ladder->answerdetailb  = $answerdetailb;
+                                $excursion->detailb = $detailb;
+                                $excursion->answerdetailb  = $answerdetailb;
 
-                                $ladder->detailc = $detailc;
-                                $ladder->answerdetailc  = $answerdetailc;
-
-
-
-                                // Storing additional data from laddersData
-
-                                  // Storing additional data from laddersData
-                                $ladder->tool_type = $laddersData['excursionType'] ?? null;
-                                $ladder->condition = $laddersData['duration'] ?? null;
-                                $ladder->power_source = $laddersData['meetingPoint'] ?? null;
-
-                                $ladder->material = is_array($laddersData['includes']) ? implode(', ', $laddersData['includes']) : $laddersData['includes'];
-
-                                $ladder->height = is_array($laddersData['notIncluded']) ? implode(', ', $laddersData['notIncluded']) : $laddersData['notIncluded'];
-
-
-                                $ladder->weight = $laddersData['groupSize'] ?? null;
-
-                                $ladder->number_of_steps = is_array($laddersData['languages']) ? implode(', ', $laddersData['languages']) : $laddersData['languages'];
+                                $excursion->detailc = $detailc;
+                                $excursion->answerdetailc  = $answerdetailc;
 
 
 
-                                $ladder->load_capacity = $laddersData['accessibility'] ?? null;
+                                // Storing additional data from excursionsData
+
+                                  // Storing additional data from excursionsData
+                                $excursion->type = $excursionsData['excursionType'] ?? null;
+                                $excursion->duration = $excursionsData['duration'] ?? null;
+                                $excursion->pickup = $excursionsData['meetingPoint'] ?? null;
+
+                                $excursion->includes = is_array($excursionsData['includes']) ? implode(', ', $excursionsData['includes']) : $excursionsData['includes'];
+
+                                $excursion->not_included = is_array($excursionsData['notIncluded']) ? implode(', ', $excursionsData['notIncluded']) : $excursionsData['notIncluded'];
+
+
+                                $excursion->max_persons = $excursionsData['groupSize'] ?? null;
+
+                                $excursion->language = is_array($excursionsData['languages']) ? implode(', ', $excursionsData['languages']) : $excursionsData['languages'];
 
 
 
-                                $ladder->more_details = is_array($laddersData['moreDetails']) ? implode(', ', $laddersData['moreDetails']) : $laddersData['moreDetails'];
+                                $excursion->accessibility = $excursionsData['accessibility'] ?? null;
+
+
+
+                                $excursion->more_details = is_array($excursionsData['moreDetails']) ? implode(', ', $excursionsData['moreDetails']) : $excursionsData['moreDetails'];
 
 
 
 
-                                $ladder->save();
+                                $excursion->save();
 
-                                Laddersimg::where('ladder_id', $ladder->id)->delete();
+                                Excursionsimg::where('excursion_id', $excursion->id)->delete();
 
 
 
@@ -3604,14 +3607,14 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $laddersimg = new Laddersimg();
-                                    $laddersimg->ladder_id = $ladder->id;
-                                    $laddersimg->picture = $largePath;
-                                    $laddersimg->picturesmall = $smallPath;
-                                    $laddersimg->picturesxlarge = $xlargePath;
-                                    $laddersimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+                                    $excursionsimg = new Excursionsimg();
+                                    $excursionsimg->excursion_id = $excursion->id;
+                                    $excursionsimg->picture = $largePath;
+                                    $excursionsimg->picturesmall = $smallPath;
+                                    $excursionsimg->picturesxlarge = $xlargePath;
+                                    $excursionsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $laddersimg->save();
+                                    $excursionsimg->save();
                                 }
 
 
@@ -3639,7 +3642,7 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->title = $title;
                                 $mechanicaltool->price = $price;
                                 $mechanicaltool->currency = $currency;
-                                $mechanicaltool->typea = $per;
+                                $mechanicaltool->per = $per;
                                 $mechanicaltool->phone = $phone;
 
                                 $mechanicaltool->address = $address;
@@ -3734,7 +3737,7 @@ class ListingController extends JsonApiController
                                 $service->title = $title;
                                 $service->price = $price;
                                 $service->currency = $currency;
-                                $service->typea = $per;
+                                $service->per = $per;
                                 $service->phone = $phone;
 
                                 $service->address = $address;
@@ -3825,7 +3828,7 @@ class ListingController extends JsonApiController
                                 $boat->title = $title;
                                 $boat->price = $price;
                                 $boat->currency = $currency;
-                                $boat->typea = $per;
+                                $boat->per = $per;
                                 $boat->phone = $phone;
 
                                 $boat->address = $address;
@@ -3920,7 +3923,7 @@ class ListingController extends JsonApiController
                                 $caravan->title = $title;
                                 $caravan->price = $price;
                                 $caravan->currency = $currency;
-                                $caravan->typea = $per;
+                                $caravan->per = $per;
                                 $caravan->phone = $phone;
 
                                 $caravan->address = $address;
@@ -4020,7 +4023,7 @@ class ListingController extends JsonApiController
                                 $car->title = $title;
                                 $car->price = $price;
                                 $car->currency = $currency;
-                                $car->typea = $per;
+                                $car->per = $per;
                                 $car->phone = $phone;
 
                                 $car->address = $address;
@@ -4116,7 +4119,7 @@ class ListingController extends JsonApiController
                                 $moto->title = $title;
                                 $moto->price = $price;
                                 $moto->currency = $currency;
-                                $moto->typea = $per;
+                                $moto->per = $per;
                                 $moto->phone = $phone;
 
                                 $moto->address = $address;
@@ -4212,7 +4215,7 @@ class ListingController extends JsonApiController
                                 $scooter->title = $title;
                                 $scooter->price = $price;
                                 $scooter->currency = $currency;
-                                $scooter->typea = $per;
+                                $scooter->per = $per;
                                 $scooter->phone = $phone;
 
                                 $scooter->address = $address;
@@ -4307,7 +4310,7 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->title = $title;
                                 $taxiaeroport->price = $price;
                                 $taxiaeroport->currency = $currency;
-                                $taxiaeroport->typea = $per;
+                                $taxiaeroport->per = $per;
                                 $taxiaeroport->phone = $phone;
 
                                 $taxiaeroport->address = $address;
@@ -4404,7 +4407,7 @@ class ListingController extends JsonApiController
                                 $transportation->title = $title;
                                 $transportation->price = $price;
                                 $transportation->currency = $currency;
-                                $transportation->typea = $per;
+                                $transportation->per = $per;
                                 $transportation->phone = $phone;
 
                                 $transportation->address = $address;
@@ -4503,7 +4506,7 @@ class ListingController extends JsonApiController
                                 $velo->price = $price;
                                 $velo->currency = $currency;
                                 $velo->phone = $phone;
-                                $velo->typea = $per;
+                                $velo->per = $per;
                                 $velo->address = $address;
                                 $velo->city = $city;
                                 $velo->country = $country;
@@ -4635,10 +4638,10 @@ class ListingController extends JsonApiController
 
 
                 case 'tours':
-                    $listingcategory = Photographie::where('url', $url)->first();
+                    $listingcategory = Tour::where('url', $url)->first();
                     break;
                 case 'excursions':
-                    $listingcategory = Ladder::where('url', $url)->first();
+                    $listingcategory = Excursion::where('url', $url)->first();
                     break;
 
 

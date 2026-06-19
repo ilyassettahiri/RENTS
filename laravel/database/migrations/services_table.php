@@ -24,7 +24,7 @@ return new class extends Migration
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
 
@@ -73,7 +73,7 @@ return new class extends Migration
             $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
             $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');            $table->boolean('featured')->default(false);
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('picture')->nullable();
 
@@ -81,26 +81,13 @@ return new class extends Migration
             $table->string('type_service',50)->nullable();
 
             $table->string('languages')->nullable();
-            $table->text('service_description')->nullable();
             $table->string('experience')->nullable();
-            $table->string('response_time')->nullable();
-            $table->string('last_delivery')->nullable();
             $table->string('package')->nullable();
             $table->string('delivery_time')->nullable();
             $table->string('skills')->nullable();
-            $table->string('revisions')->nullable();
             $table->string('certification')->nullable();
-            $table->string('cv')->nullable();
-            $table->string('level')->nullable();
-            $table->string('orders_queue')->nullable();
             $table->string('jobs_completed')->nullable();
-            $table->string('repeat_hire_rate')->nullable();
-            $table->string('portfolio')->nullable();
             $table->string('education')->nullable();
-            $table->string('verifications')->nullable();
-            $table->string('on_time')->nullable();
-            $table->string('recommendations')->nullable();
-            $table->string('preferred_freelancer')->nullable();
             $table->string('more_details')->nullable();
 
 

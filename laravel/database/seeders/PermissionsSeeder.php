@@ -117,41 +117,7 @@ class PermissionsSeeder extends Seeder
 
 
 
-        // Billiard permissions
-        Permission::create(['name' => 'view billiards']);
-        Permission::create(['name' => 'create billiards']);
-        Permission::create(['name' => 'edit billiards']);
-        Permission::create(['name' => 'delete billiards']);
 
-        // Boxing permissions
-        Permission::create(['name' => 'view boxings']);
-        Permission::create(['name' => 'create boxings']);
-        Permission::create(['name' => 'edit boxings']);
-        Permission::create(['name' => 'delete boxings']);
-
-        // Football permissions
-        Permission::create(['name' => 'view footballs']);
-        Permission::create(['name' => 'create footballs']);
-        Permission::create(['name' => 'edit footballs']);
-        Permission::create(['name' => 'delete footballs']);
-
-        // Golf permissions
-        Permission::create(['name' => 'view golfs']);
-        Permission::create(['name' => 'create golfs']);
-        Permission::create(['name' => 'edit golfs']);
-        Permission::create(['name' => 'delete golfs']);
-
-        // Huntings permissions
-        Permission::create(['name' => 'view huntings']);
-        Permission::create(['name' => 'create huntings']);
-        Permission::create(['name' => 'edit huntings']);
-        Permission::create(['name' => 'delete huntings']);
-
-        // Musculations permissions
-        Permission::create(['name' => 'view musculations']);
-        Permission::create(['name' => 'create musculations']);
-        Permission::create(['name' => 'edit musculations']);
-        Permission::create(['name' => 'delete musculations']);
 
         // Surfs permissions
         Permission::create(['name' => 'view surfs']);
@@ -159,19 +125,8 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit surfs']);
         Permission::create(['name' => 'delete surfs']);
 
-        // Tennis permissions
-        Permission::create(['name' => 'view tennis']);
-        Permission::create(['name' => 'create tennis']);
-        Permission::create(['name' => 'edit tennis']);
-        Permission::create(['name' => 'delete tennis']);
 
 
-
-        // Audios permissions
-        Permission::create(['name' => 'view audios']);
-        Permission::create(['name' => 'create audios']);
-        Permission::create(['name' => 'edit audios']);
-        Permission::create(['name' => 'delete audios']);
 
         // Cameras permissions
         Permission::create(['name' => 'view cameras']);
@@ -179,125 +134,27 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit cameras']);
         Permission::create(['name' => 'delete cameras']);
 
-        // Chargers permissions
-        Permission::create(['name' => 'view chargers']);
-        Permission::create(['name' => 'create chargers']);
-        Permission::create(['name' => 'edit chargers']);
-        Permission::create(['name' => 'delete chargers']);
 
-        // Drones permissions
-        Permission::create(['name' => 'view drones']);
-        Permission::create(['name' => 'create drones']);
-        Permission::create(['name' => 'edit drones']);
-        Permission::create(['name' => 'delete drones']);
+        // Cameras permissions
+        Permission::create(['name' => 'view tours']);
+        Permission::create(['name' => 'create tours']);
+        Permission::create(['name' => 'edit tours']);
+        Permission::create(['name' => 'delete tours']);
 
-        // Gamings permissions
-        Permission::create(['name' => 'view gamings']);
-        Permission::create(['name' => 'create gamings']);
-        Permission::create(['name' => 'edit gamings']);
-        Permission::create(['name' => 'delete gamings']);
 
-        // Laptops permissions
-        Permission::create(['name' => 'view laptops']);
-        Permission::create(['name' => 'create laptops']);
-        Permission::create(['name' => 'edit laptops']);
-        Permission::create(['name' => 'delete laptops']);
-
-        // Lightings permissions
-        Permission::create(['name' => 'view lightings']);
-        Permission::create(['name' => 'create lightings']);
-        Permission::create(['name' => 'edit lightings']);
-        Permission::create(['name' => 'delete lightings']);
-
-        // Printers permissions
-        Permission::create(['name' => 'view printers']);
-        Permission::create(['name' => 'create printers']);
-        Permission::create(['name' => 'edit printers']);
-        Permission::create(['name' => 'delete printers']);
-
-        // Routers permissions
-        Permission::create(['name' => 'view routers']);
-        Permission::create(['name' => 'create routers']);
-        Permission::create(['name' => 'edit routers']);
-        Permission::create(['name' => 'delete routers']);
-
-        // Tablettes permissions
-        Permission::create(['name' => 'view tablettes']);
-        Permission::create(['name' => 'create tablettes']);
-        Permission::create(['name' => 'edit tablettes']);
-        Permission::create(['name' => 'delete tablettes']);
+        Permission::create(['name' => 'view excursions']);
+        Permission::create(['name' => 'create excursions']);
+        Permission::create(['name' => 'edit excursions']);
+        Permission::create(['name' => 'delete excursions']);
 
 
 
-
-        // Eclairages permissions
-        Permission::create(['name' => 'view eclairages']);
-        Permission::create(['name' => 'create eclairages']);
-        Permission::create(['name' => 'edit eclairages']);
-        Permission::create(['name' => 'delete eclairages']);
-
-        // Mobiliers permissions
-        Permission::create(['name' => 'view mobiliers']);
-        Permission::create(['name' => 'create mobiliers']);
-        Permission::create(['name' => 'edit mobiliers']);
-        Permission::create(['name' => 'delete mobiliers']);
-
-        // Photographies permissions
-        Permission::create(['name' => 'view photographies']);
-        Permission::create(['name' => 'create photographies']);
-        Permission::create(['name' => 'edit photographies']);
-        Permission::create(['name' => 'delete photographies']);
-
-        // Sonorisations permissions
-        Permission::create(['name' => 'view sonorisations']);
-        Permission::create(['name' => 'create sonorisations']);
-        Permission::create(['name' => 'edit sonorisations']);
-        Permission::create(['name' => 'delete sonorisations']);
-
-        // Tentes permissions
-        Permission::create(['name' => 'view tentes']);
-        Permission::create(['name' => 'create tentes']);
-        Permission::create(['name' => 'edit tentes']);
-        Permission::create(['name' => 'delete tentes']);
-
-
-        // Clothes permissions
-        Permission::create(['name' => 'view clothes']);
-        Permission::create(['name' => 'create clothes']);
-        Permission::create(['name' => 'edit clothes']);
-        Permission::create(['name' => 'delete clothes']);
-
-        // Jewelrys permissions
-        Permission::create(['name' => 'view jewelrys']);
-        Permission::create(['name' => 'create jewelrys']);
-        Permission::create(['name' => 'edit jewelrys']);
-        Permission::create(['name' => 'delete jewelrys']);
-
-
-
-        // Apartments permissions
         Permission::create(['name' => 'view apartments']);
         Permission::create(['name' => 'create apartments']);
         Permission::create(['name' => 'edit apartments']);
         Permission::create(['name' => 'delete apartments']);
 
-        // Bureauxs permissions
-        Permission::create(['name' => 'view bureauxs']);
-        Permission::create(['name' => 'create bureauxs']);
-        Permission::create(['name' => 'edit bureauxs']);
-        Permission::create(['name' => 'delete bureauxs']);
 
-        // Magasins permissions
-        Permission::create(['name' => 'view magasins']);
-        Permission::create(['name' => 'create magasins']);
-        Permission::create(['name' => 'edit magasins']);
-        Permission::create(['name' => 'delete magasins']);
-
-        // Maisons permissions
-        Permission::create(['name' => 'view maisons']);
-        Permission::create(['name' => 'create maisons']);
-        Permission::create(['name' => 'edit maisons']);
-        Permission::create(['name' => 'delete maisons']);
 
         // Riads permissions
         Permission::create(['name' => 'view riads']);
@@ -305,11 +162,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit riads']);
         Permission::create(['name' => 'delete riads']);
 
-        // Terrains permissions
-        Permission::create(['name' => 'view terrains']);
-        Permission::create(['name' => 'create terrains']);
-        Permission::create(['name' => 'edit terrains']);
-        Permission::create(['name' => 'delete terrains']);
+
 
         // Villas permissions
         Permission::create(['name' => 'view villas']);
@@ -324,31 +177,10 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit activities']);
         Permission::create(['name' => 'delete activities']);
 
-        // Livres permissions
-        Permission::create(['name' => 'view livres']);
-        Permission::create(['name' => 'create livres']);
-        Permission::create(['name' => 'edit livres']);
-        Permission::create(['name' => 'delete livres']);
-
-        // Musicals permissions
-        Permission::create(['name' => 'view musicals']);
-        Permission::create(['name' => 'create musicals']);
-        Permission::create(['name' => 'edit musicals']);
-        Permission::create(['name' => 'delete musicals']);
 
 
 
-        // Furnitures permissions
-        Permission::create(['name' => 'view furnitures']);
-        Permission::create(['name' => 'create furnitures']);
-        Permission::create(['name' => 'edit furnitures']);
-        Permission::create(['name' => 'delete furnitures']);
 
-        // Houseappliances permissions
-        Permission::create(['name' => 'view houseappliances']);
-        Permission::create(['name' => 'create houseappliances']);
-        Permission::create(['name' => 'edit houseappliances']);
-        Permission::create(['name' => 'delete houseappliances']);
 
 
 
@@ -358,11 +190,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit electricaltools']);
         Permission::create(['name' => 'delete electricaltools']);
 
-        // Ladders permissions
-        Permission::create(['name' => 'view ladders']);
-        Permission::create(['name' => 'create ladders']);
-        Permission::create(['name' => 'edit ladders']);
-        Permission::create(['name' => 'delete ladders']);
+
 
         // Mechanicaltools permissions
         Permission::create(['name' => 'view mechanicaltools']);
@@ -370,17 +198,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit mechanicaltools']);
         Permission::create(['name' => 'delete mechanicaltools']);
 
-        // Powertools permissions
-        Permission::create(['name' => 'view powertools']);
-        Permission::create(['name' => 'create powertools']);
-        Permission::create(['name' => 'edit powertools']);
-        Permission::create(['name' => 'delete powertools']);
 
-        // Pressurewashers permissions
-        Permission::create(['name' => 'view pressurewashers']);
-        Permission::create(['name' => 'create pressurewashers']);
-        Permission::create(['name' => 'edit pressurewashers']);
-        Permission::create(['name' => 'delete pressurewashers']);
 
 
 
@@ -398,11 +216,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit boats']);
         Permission::create(['name' => 'delete boats']);
 
-        // Camions permissions
-        Permission::create(['name' => 'view camions']);
-        Permission::create(['name' => 'create camions']);
-        Permission::create(['name' => 'edit camions']);
-        Permission::create(['name' => 'delete camions']);
+
 
         // Caravans permissions
         Permission::create(['name' => 'view caravans']);
@@ -416,11 +230,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['name' => 'edit cars']);
         Permission::create(['name' => 'delete cars']);
 
-        // Engins permissions
-        Permission::create(['name' => 'view engins']);
-        Permission::create(['name' => 'create engins']);
-        Permission::create(['name' => 'edit engins']);
-        Permission::create(['name' => 'delete engins']);
+
 
         // Motos permissions
         Permission::create(['name' => 'view motos']);
@@ -527,137 +337,143 @@ class PermissionsSeeder extends Seeder
             'delete items',
 
 
-            'view billiards',
-            'create billiards',
-            'edit billiards',
-            'delete billiards',
 
-            'view boxings',
-            'create boxings',
-            'edit boxings',
-            'delete boxings',
 
-            'view footballs',
-            'create footballs',
-            'edit footballs',
-            'delete footballs',
 
-            'view golfs',
-            'create golfs',
-            'edit golfs',
-            'delete golfs',
 
-            'view huntings',
-            'create huntings',
-            'edit huntings',
-            'delete huntings',
 
-            'view musculations',
-            'create musculations',
-            'edit musculations',
-            'delete musculations',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view surfs',
             'create surfs',
             'edit surfs',
             'delete surfs',
 
-            'view tennis',
-            'create tennis',
-            'edit tennis',
-            'delete tennis',
 
 
 
 
-            'view audios',
-            'create audios',
-            'edit audios',
-            'delete audios',
+
+
+
+
+
+
+
+
 
             'view cameras',
             'create cameras',
             'edit cameras',
             'delete cameras',
 
-            'view chargers',
-            'create chargers',
-            'edit chargers',
-            'delete chargers',
-
-            'view drones',
-            'create drones',
-            'edit drones',
-            'delete drones',
-
-            'view gamings',
-            'create gamings',
-            'edit gamings',
-            'delete gamings',
-
-            'view laptops',
-            'create laptops',
-            'edit laptops',
-            'delete laptops',
-
-            'view lightings',
-            'create lightings',
-            'edit lightings',
-            'delete lightings',
-
-            'view printers',
-            'create printers',
-            'edit printers',
-            'delete printers',
-
-            'view routers',
-            'create routers',
-            'edit routers',
-            'delete routers',
-
-            'view tablettes',
-            'create tablettes',
-            'edit tablettes',
-            'delete tablettes',
 
 
 
 
-            'view eclairages',
-            'create eclairages',
-            'edit eclairages',
-            'delete eclairages',
-
-            'view mobiliers',
-            'create mobiliers',
-            'edit mobiliers',
-            'delete mobiliers',
-
-            'view photographies',
-            'create photographies',
-            'edit photographies',
-            'delete photographies',
-
-            'view sonorisations',
-            'create sonorisations',
-            'edit sonorisations',
-            'delete sonorisations',
-
-            'view tentes',
-            'create tentes',
-            'edit tentes',
-            'delete tentes',
+            'view tours',
+            'create tours',
+            'edit tours',
+            'delete tours',
 
 
-            'view clothes',
-            'create clothes',
-            'edit clothes',
-            'delete clothes',
 
-            'view jewelrys',
-            'create jewelrys',
-            'edit jewelrys',
-            'delete jewelrys',
+
+
+
+            'view excursions',
+            'create excursions',
+            'edit excursions',
+            'delete excursions',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -666,30 +482,30 @@ class PermissionsSeeder extends Seeder
             'edit apartments',
             'delete apartments',
 
-            'view bureauxs',
-            'create bureauxs',
-            'edit bureauxs',
-            'delete bureauxs',
 
-            'view magasins',
-            'create magasins',
-            'edit magasins',
-            'delete magasins',
 
-            'view maisons',
-            'create maisons',
-            'edit maisons',
-            'delete maisons',
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view riads',
             'create riads',
             'edit riads',
             'delete riads',
 
-            'view terrains',
-            'create terrains',
-            'edit terrains',
-            'delete terrains',
+
+
+
+
 
             'view villas',
             'create villas',
@@ -704,26 +520,26 @@ class PermissionsSeeder extends Seeder
             'edit activities',
             'delete activities',
 
-            'view livres',
-            'create livres',
-            'edit livres',
-            'delete livres',
-
-            'view musicals',
-            'create musicals',
-            'edit musicals',
-            'delete musicals',
 
 
-            'view furnitures',
-            'create furnitures',
-            'edit furnitures',
-            'delete furnitures',
 
-            'view houseappliances',
-            'create houseappliances',
-            'edit houseappliances',
-            'delete houseappliances',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
             'view electricaltools',
@@ -731,25 +547,25 @@ class PermissionsSeeder extends Seeder
             'edit electricaltools',
             'delete electricaltools',
 
-            'view ladders',
-            'create ladders',
-            'edit ladders',
-            'delete ladders',
+
+
+
+
 
             'view mechanicaltools',
             'create mechanicaltools',
             'edit mechanicaltools',
             'delete mechanicaltools',
 
-            'view powertools',
-            'create powertools',
-            'edit powertools',
-            'delete powertools',
 
-            'view pressurewashers',
-            'create pressurewashers',
-            'edit pressurewashers',
-            'delete pressurewashers',
+
+
+
+
+
+
+
+
 
 
             'view services',
@@ -764,10 +580,10 @@ class PermissionsSeeder extends Seeder
             'edit boats',
             'delete boats',
 
-            'view camions',
-            'create camions',
-            'edit camions',
-            'delete camions',
+
+
+
+
 
             'view caravans',
             'create caravans',
@@ -779,10 +595,10 @@ class PermissionsSeeder extends Seeder
             'edit cars',
             'delete cars',
 
-            'view engins',
-            'create engins',
-            'edit engins',
-            'delete engins',
+
+
+
+
 
             'view motos',
             'create motos',
@@ -890,137 +706,154 @@ class PermissionsSeeder extends Seeder
             'delete items',
 
 
-            'view billiards',
-            'create billiards',
-            'edit billiards',
-            'delete billiards',
 
-            'view boxings',
-            'create boxings',
-            'edit boxings',
-            'delete boxings',
 
-            'view footballs',
-            'create footballs',
-            'edit footballs',
-            'delete footballs',
 
-            'view golfs',
-            'create golfs',
-            'edit golfs',
-            'delete golfs',
 
-            'view huntings',
-            'create huntings',
-            'edit huntings',
-            'delete huntings',
 
-            'view musculations',
-            'create musculations',
-            'edit musculations',
-            'delete musculations',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view surfs',
             'create surfs',
             'edit surfs',
             'delete surfs',
 
-            'view tennis',
-            'create tennis',
-            'edit tennis',
-            'delete tennis',
 
 
 
 
-            'view audios',
-            'create audios',
-            'edit audios',
-            'delete audios',
+
+
+
+
+
+
+
+
 
             'view cameras',
             'create cameras',
             'edit cameras',
             'delete cameras',
 
-            'view chargers',
-            'create chargers',
-            'edit chargers',
-            'delete chargers',
 
-            'view drones',
-            'create drones',
-            'edit drones',
-            'delete drones',
 
-            'view gamings',
-            'create gamings',
-            'edit gamings',
-            'delete gamings',
 
-            'view laptops',
-            'create laptops',
-            'edit laptops',
-            'delete laptops',
-
-            'view lightings',
-            'create lightings',
-            'edit lightings',
-            'delete lightings',
-
-            'view printers',
-            'create printers',
-            'edit printers',
-            'delete printers',
-
-            'view routers',
-            'create routers',
-            'edit routers',
-            'delete routers',
-
-            'view tablettes',
-            'create tablettes',
-            'edit tablettes',
-            'delete tablettes',
+            'view tours',
+            'create tours',
+            'edit tours',
+            'delete tours',
 
 
 
 
-            'view eclairages',
-            'create eclairages',
-            'edit eclairages',
-            'delete eclairages',
-
-            'view mobiliers',
-            'create mobiliers',
-            'edit mobiliers',
-            'delete mobiliers',
-
-            'view photographies',
-            'create photographies',
-            'edit photographies',
-            'delete photographies',
-
-            'view sonorisations',
-            'create sonorisations',
-            'edit sonorisations',
-            'delete sonorisations',
-
-            'view tentes',
-            'create tentes',
-            'edit tentes',
-            'delete tentes',
 
 
-            'view clothes',
-            'create clothes',
-            'edit clothes',
-            'delete clothes',
+            'view excursions',
+            'create excursions',
+            'edit excursions',
+            'delete excursions',
 
-            'view jewelrys',
-            'create jewelrys',
-            'edit jewelrys',
-            'delete jewelrys',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1029,30 +862,30 @@ class PermissionsSeeder extends Seeder
             'edit apartments',
             'delete apartments',
 
-            'view bureauxs',
-            'create bureauxs',
-            'edit bureauxs',
-            'delete bureauxs',
 
-            'view magasins',
-            'create magasins',
-            'edit magasins',
-            'delete magasins',
 
-            'view maisons',
-            'create maisons',
-            'edit maisons',
-            'delete maisons',
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view riads',
             'create riads',
             'edit riads',
             'delete riads',
 
-            'view terrains',
-            'create terrains',
-            'edit terrains',
-            'delete terrains',
+
+
+
+
 
             'view villas',
             'create villas',
@@ -1067,26 +900,26 @@ class PermissionsSeeder extends Seeder
             'edit activities',
             'delete activities',
 
-            'view livres',
-            'create livres',
-            'edit livres',
-            'delete livres',
-
-            'view musicals',
-            'create musicals',
-            'edit musicals',
-            'delete musicals',
 
 
-            'view furnitures',
-            'create furnitures',
-            'edit furnitures',
-            'delete furnitures',
 
-            'view houseappliances',
-            'create houseappliances',
-            'edit houseappliances',
-            'delete houseappliances',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
             'view electricaltools',
@@ -1094,25 +927,25 @@ class PermissionsSeeder extends Seeder
             'edit electricaltools',
             'delete electricaltools',
 
-            'view ladders',
-            'create ladders',
-            'edit ladders',
-            'delete ladders',
+
+
+
+
 
             'view mechanicaltools',
             'create mechanicaltools',
             'edit mechanicaltools',
             'delete mechanicaltools',
 
-            'view powertools',
-            'create powertools',
-            'edit powertools',
-            'delete powertools',
 
-            'view pressurewashers',
-            'create pressurewashers',
-            'edit pressurewashers',
-            'delete pressurewashers',
+
+
+
+
+
+
+
+
 
 
             'view services',
@@ -1127,10 +960,10 @@ class PermissionsSeeder extends Seeder
             'edit boats',
             'delete boats',
 
-            'view camions',
-            'create camions',
-            'edit camions',
-            'delete camions',
+
+
+
+
 
             'view caravans',
             'create caravans',
@@ -1142,10 +975,10 @@ class PermissionsSeeder extends Seeder
             'edit cars',
             'delete cars',
 
-            'view engins',
-            'create engins',
-            'edit engins',
-            'delete engins',
+
+
+
+
 
             'view motos',
             'create motos',
@@ -1243,137 +1076,154 @@ class PermissionsSeeder extends Seeder
             'delete items',
 
 
-            'view billiards',
-            'create billiards',
-            'edit billiards',
-            'delete billiards',
 
-            'view boxings',
-            'create boxings',
-            'edit boxings',
-            'delete boxings',
 
-            'view footballs',
-            'create footballs',
-            'edit footballs',
-            'delete footballs',
 
-            'view golfs',
-            'create golfs',
-            'edit golfs',
-            'delete golfs',
 
-            'view huntings',
-            'create huntings',
-            'edit huntings',
-            'delete huntings',
 
-            'view musculations',
-            'create musculations',
-            'edit musculations',
-            'delete musculations',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view surfs',
             'create surfs',
             'edit surfs',
             'delete surfs',
 
-            'view tennis',
-            'create tennis',
-            'edit tennis',
-            'delete tennis',
 
 
 
 
-            'view audios',
-            'create audios',
-            'edit audios',
-            'delete audios',
+
+
+
+
+
+
+
+
 
             'view cameras',
             'create cameras',
             'edit cameras',
             'delete cameras',
 
-            'view chargers',
-            'create chargers',
-            'edit chargers',
-            'delete chargers',
-
-            'view drones',
-            'create drones',
-            'edit drones',
-            'delete drones',
-
-            'view gamings',
-            'create gamings',
-            'edit gamings',
-            'delete gamings',
-
-            'view laptops',
-            'create laptops',
-            'edit laptops',
-            'delete laptops',
-
-            'view lightings',
-            'create lightings',
-            'edit lightings',
-            'delete lightings',
-
-            'view printers',
-            'create printers',
-            'edit printers',
-            'delete printers',
-
-            'view routers',
-            'create routers',
-            'edit routers',
-            'delete routers',
-
-            'view tablettes',
-            'create tablettes',
-            'edit tablettes',
-            'delete tablettes',
 
 
 
 
-            'view eclairages',
-            'create eclairages',
-            'edit eclairages',
-            'delete eclairages',
-
-            'view mobiliers',
-            'create mobiliers',
-            'edit mobiliers',
-            'delete mobiliers',
-
-            'view photographies',
-            'create photographies',
-            'edit photographies',
-            'delete photographies',
-
-            'view sonorisations',
-            'create sonorisations',
-            'edit sonorisations',
-            'delete sonorisations',
-
-            'view tentes',
-            'create tentes',
-            'edit tentes',
-            'delete tentes',
 
 
-            'view clothes',
-            'create clothes',
-            'edit clothes',
-            'delete clothes',
 
-            'view jewelrys',
-            'create jewelrys',
-            'edit jewelrys',
-            'delete jewelrys',
+            'view tours',
+            'create tours',
+            'edit tours',
+            'delete tours',
+
+
+
+
+
+
+            'view excursions',
+            'create excursions',
+            'edit excursions',
+            'delete excursions',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1382,30 +1232,30 @@ class PermissionsSeeder extends Seeder
             'edit apartments',
             'delete apartments',
 
-            'view bureauxs',
-            'create bureauxs',
-            'edit bureauxs',
-            'delete bureauxs',
 
-            'view magasins',
-            'create magasins',
-            'edit magasins',
-            'delete magasins',
 
-            'view maisons',
-            'create maisons',
-            'edit maisons',
-            'delete maisons',
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view riads',
             'create riads',
             'edit riads',
             'delete riads',
 
-            'view terrains',
-            'create terrains',
-            'edit terrains',
-            'delete terrains',
+
+
+
+
 
             'view villas',
             'create villas',
@@ -1420,26 +1270,26 @@ class PermissionsSeeder extends Seeder
             'edit activities',
             'delete activities',
 
-            'view livres',
-            'create livres',
-            'edit livres',
-            'delete livres',
-
-            'view musicals',
-            'create musicals',
-            'edit musicals',
-            'delete musicals',
 
 
-            'view furnitures',
-            'create furnitures',
-            'edit furnitures',
-            'delete furnitures',
 
-            'view houseappliances',
-            'create houseappliances',
-            'edit houseappliances',
-            'delete houseappliances',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
             'view electricaltools',
@@ -1447,25 +1297,25 @@ class PermissionsSeeder extends Seeder
             'edit electricaltools',
             'delete electricaltools',
 
-            'view ladders',
-            'create ladders',
-            'edit ladders',
-            'delete ladders',
+
+
+
+
 
             'view mechanicaltools',
             'create mechanicaltools',
             'edit mechanicaltools',
             'delete mechanicaltools',
 
-            'view powertools',
-            'create powertools',
-            'edit powertools',
-            'delete powertools',
 
-            'view pressurewashers',
-            'create pressurewashers',
-            'edit pressurewashers',
-            'delete pressurewashers',
+
+
+
+
+
+
+
+
 
 
             'view services',
@@ -1480,10 +1330,10 @@ class PermissionsSeeder extends Seeder
             'edit boats',
             'delete boats',
 
-            'view camions',
-            'create camions',
-            'edit camions',
-            'delete camions',
+
+
+
+
 
             'view caravans',
             'create caravans',
@@ -1495,10 +1345,10 @@ class PermissionsSeeder extends Seeder
             'edit cars',
             'delete cars',
 
-            'view engins',
-            'create engins',
-            'edit engins',
-            'delete engins',
+
+
+
+
 
             'view motos',
             'create motos',
@@ -1554,106 +1404,107 @@ class PermissionsSeeder extends Seeder
             'view onlinestores',
 
 
-            'view billiards',
 
-            'view boxings',
+
+
 
             'view reservations',
 
 
 
 
-            'view footballs',
 
-            'view golfs',
 
-            'view huntings',
 
-            'view musculations',
+
+
+
+
 
             'view surfs',
 
-            'view tennis',
 
-            'view audios',
+
+
 
             'view cameras',
 
-            'view chargers',
 
-            'view drones',
 
-            'view gamings',
 
-            'view laptops',
+            'view tours',
+            'view excursions',
 
-            'view lightings',
 
-            'view printers',
 
-            'view routers',
 
-            'view tablettes',
 
-            'view eclairages',
 
-            'view mobiliers',
 
-            'view photographies',
 
-            'view sonorisations',
 
-            'view tentes',
 
-            'view clothes',
 
-            'view jewelrys',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             'view apartments',
 
-            'view bureauxs',
 
-            'view magasins',
 
-            'view maisons',
+
+
+
 
             'view riads',
 
-            'view terrains',
+
 
             'view villas',
 
             'view activities',
 
-            'view livres',
 
-            'view musicals',
 
-            'view furnitures',
 
-            'view houseappliances',
+
+
+
+
 
             'view electricaltools',
 
-            'view ladders',
+
 
             'view mechanicaltools',
 
-            'view powertools',
 
-            'view pressurewashers',
+
+
 
             'view services',
 
             'view boats',
 
-            'view camions',
+
 
             'view caravans',
 
             'view cars',
 
-            'view engins',
+
 
             'view motos',
 

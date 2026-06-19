@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Caravansimg;
 
-use App\Models\Caravanimg;
+use App\Models\Caravansimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

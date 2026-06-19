@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Villasimg;
 
-use App\Models\Villaimg;
+use App\Models\Villasimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

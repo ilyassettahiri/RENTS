@@ -38,64 +38,72 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 use App\Models\Service;
 
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
-use App\Models\Audio  ;
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -103,10 +111,10 @@ use App\Models\Pressurewasher  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;
@@ -116,64 +124,71 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Billiardsimg;
-use App\Models\Boxingsimg;
-use App\Models\Divingsimg;
-use App\Models\Footballsimg;
-use App\Models\Golfsimg;
-use App\Models\Huntingsimg;
-use App\Models\Musculationsimg;
+
+
+
+
+
+
+
 use App\Models\Surfsimg;
-use App\Models\Tennisimg;
 
-use App\Models\Audiosimg;
+
+
+
 use App\Models\Camerasimg;
-use App\Models\Chargersimg;
-use App\Models\Dronesimg;
-use App\Models\Gamingsimg;
-use App\Models\Laptopsimg;
-use App\Models\Lightingsimg;
-use App\Models\Printersimg;
-use App\Models\Routersimg;
-use App\Models\Tablettesimg;
 
-use App\Models\Eclairagesimg;
-use App\Models\Mobiliersimg;
-use App\Models\Photographiesimg;
-use App\Models\Sonorisationsimg;
-use App\Models\Tentesimg;
+use App\Models\Toursimg;
 
-use App\Models\Clothesimg;
-use App\Models\Jewelrysimg;
+use App\Models\Excursionsimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 use App\Models\Apartmentsimg;
-use App\Models\Bureauxsimg;
-use App\Models\Magasinsimg;
-use App\Models\Maisonsimg;
+
+
+
 use App\Models\Riadsimg;
-use App\Models\Terrainsimg;
+
 use App\Models\Villasimg;
 
 use App\Models\Activitiesimg;
-use App\Models\Livresimg;
-use App\Models\Musicalsimg;
 
-use App\Models\Furnituresimg;
-use App\Models\Houseappliancesimg;
+
+
+
+
 
 use App\Models\Electricaltoolsimg;
-use App\Models\Laddersimg;
+
 use App\Models\Mechanicaltoolsimg;
-use App\Models\Powertoolsimg;
-use App\Models\Pressurewashersimg;
+
+
 
 use App\Models\Servicesimg;
 
 use App\Models\Boatsimg;
-use App\Models\Camionsimg;
+
 use App\Models\Caravansimg;
 use App\Models\Carsimg;
-use App\Models\Enginsimg;
+
 use App\Models\Motosimg;
 use App\Models\Scootersimg;
 use App\Models\Taxiaeroportsimg;
@@ -208,7 +223,9 @@ class TourPageController extends JsonApiController
 
 
             $surf_ids = array_filter($favorites->pluck('surf_id')->toArray());
-            $camera_ids = array_filter($favorites->pluck('camera_id')->toArray());
+                        $camera_ids = array_filter($favorites->pluck('camera_id')->toArray());
+            $tour_ids = array_filter($favorites->pluck('tour_id')->toArray());
+            $excursion_ids = array_filter($favorites->pluck('excursion_id')->toArray());
             $apartment_ids = array_filter($favorites->pluck('apartment_id')->toArray());
            $riad_ids = array_filter($favorites->pluck('riad_id')->toArray());
             $villa_ids = array_filter($favorites->pluck('villa_id')->toArray());
@@ -254,7 +271,7 @@ class TourPageController extends JsonApiController
 
 
 
-        $service = Photographie::where('url', $url)->first();
+        $service = Tour::where('url', $url)->first();
 
         $reservations = $service->reservation()->orderBy('reservationstart')->get();
         $reviewslistings = $service->review()->orderBy('created_at')->get();
@@ -282,7 +299,7 @@ class TourPageController extends JsonApiController
 
                     'address' => $service->address,
                     'city' => $service->city,
-                    'per' => $service->typea,
+                    'per' => $service->per,
                     'currency' => $service->currency,
 
                     'phone' => $service->phone,
@@ -318,17 +335,17 @@ class TourPageController extends JsonApiController
                     'detailc'       => $service->detailc,
                     'answerdetailc' => $service->answerdetailc,
 
-                    'detaild'       => $service->lenses,
-                    'answerdetaild' => $service->bag,
+                    'detaild'       => $service->detaild,
+                    'answerdetaild' => $service->answerdetaild,
 
-                    'detaile'       => $service->backdrop,
-                    'answerdetaile' => $service->softbox,
+                    'detaile'       => $service->detaile,
+                    'answerdetaile' => $service->answerdetaile,
 
-                    'detailf'       => $service->memory_card,
-                    'answerdetailf' => $service->burst_shooting,
+                    'detailf'       => $service->detailf,
+                    'answerdetailf' => $service->answerdetailf,
 
-                    'detailg'       => $service->wifi_connectivity,
-                    'answerdetailg' => $service->flashes,
+                    'detailg'       => $service->detailg,
+                    'answerdetailg' => $service->answerdetailg,
 
 
 
@@ -404,7 +421,7 @@ class TourPageController extends JsonApiController
 
 
 
-                    'images' => Photographiesimg::where('photographie_id', $service->id)->get()->map(function ($image) {
+                    'images' => Toursimg::where('tour_id', $service->id)->get()->map(function ($image) {
 
 
                         return [
@@ -434,7 +451,7 @@ class TourPageController extends JsonApiController
 
 
 
-                    'recentlistings' => Photographie::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
+                    'recentlistings' => Tour::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
 
                         $user = User::where('id', $recentlisting->user_id)->first();
 
@@ -448,7 +465,7 @@ class TourPageController extends JsonApiController
                             'price' => $recentlisting->price,
                             'city' => $recentlisting->city,
 
-                            'per' => $recentlisting->typea,
+                            'per' => $recentlisting->per,
                             'currency' => $recentlisting->currency,
 
 
@@ -519,7 +536,7 @@ class TourPageController extends JsonApiController
     public function getTourpic(Request $request, $url)
     {
 
-        $listingCategory = Photographie::where('url', $url)->first();
+        $listingCategory = Tour::where('url', $url)->first();
 
         $images = $listingCategory->servicesimg->map(function ($image) {
 

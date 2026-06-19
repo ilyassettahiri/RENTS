@@ -45,7 +45,7 @@ class ReservationSchema extends Schema
             Str::make('reservationsend')->sortable(),
             Str::make('checkout_id')->sortable(),
             Str::make('url')->sortable(),
-            Str::make('billiard_id')->sortable(),
+
             Str::make('status')->sortable(),
             Str::make('category')->sortable(),
 

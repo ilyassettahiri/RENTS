@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Transportationimg;
+use App\Models\Transportationsimg;
 use App\Models\Reservation;
 
 
@@ -19,7 +19,7 @@ class Transportation extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id','typea','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
+    protected $fillable = ['collection_id','discount_id','per','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
 
 
     public function servicesimg(): HasMany {

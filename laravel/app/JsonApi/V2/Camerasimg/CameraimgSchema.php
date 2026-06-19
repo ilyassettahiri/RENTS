@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Camerasimg;
 
-use App\Models\Cameraimg;
+use App\Models\Camerasimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;

@@ -75,22 +75,18 @@ const categories = [
   { value: 'riads', label: 'Riads' },
 
   { value: 'scooters', label: 'Scooters' },
-  { value: 'diving', label: 'Diving' },
-  { value: 'trucks', label: 'Trucks' },
+  { value: 'excursions', label: 'Excursions' },
+  { value: 'tours', label: 'Tours' },
   { value: 'caravans', label: 'Caravans' },
 
-  { value: 'clothes', label: 'Clothes' },
-  { value: 'engins', label: 'Engins' },
-  { value: 'drones', label: 'Drones' },
-  { value: 'offices', label: 'Offices' },
+  { value: 'services', label: 'Services' },
+  { value: 'activities', label: 'Activities' },
   { value: 'electrical-tools', label: 'Electrical Tools' },
 
 
 
-  { value: 'home-appliances', label: 'Home Appliances' },
 
 
-  { value: 'houses', label: 'Houses' },
   { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
@@ -101,16 +97,12 @@ const categories = [
 
 
 
-  { value: 'tents', label: 'Tents' },
 
 
 
 
-  { value: 'sound-systems', label: 'Sound Systems' },
 
 
-  { value: 'power-tools', label: 'Power Tools' },
-  { value: 'pressure-washers', label: 'Pressure Washers' },
 
 ];
 

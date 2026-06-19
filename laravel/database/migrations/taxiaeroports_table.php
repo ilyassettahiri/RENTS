@@ -21,7 +21,7 @@ return new class extends Migration
             $table->decimal('price', 10, 2)->nullable();
             $table->date('startdate')->nullable();
             $table->date('enddate')->nullable();
-            $table->string('typea')->nullable();
+            $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
 
 
@@ -73,7 +73,7 @@ return new class extends Migration
 
             $table->string('phone', 15)->nullable();
 
-            $table->string('url');
+            $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('picture')->nullable();
 

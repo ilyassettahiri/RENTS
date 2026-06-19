@@ -34,64 +34,72 @@ use App\Models\Discount;
 
 
 
-use App\Models\Billiard;
-use App\Models\Boxing;
-use App\Models\Diving  ;
-use App\Models\Football  ;
-use App\Models\Golf  ;
-use App\Models\Hunting  ;
-use App\Models\Musculation  ;
+
+
+
+
+
+
+
 use App\Models\Surf  ;
-use App\Models\Tennis  ;
 
 
 
-use App\Models\Audio  ;
+
+
+
+
 use App\Models\Camera  ;
-use App\Models\Charger  ;
-use App\Models\Drone  ;
-use App\Models\Gaming  ;
-use App\Models\Laptop  ;
-use App\Models\Lighting  ;
-use App\Models\Printer  ;
-use App\Models\Router  ;
-use App\Models\Tablette  ;
+
+use App\Models\Tour  ;
+
+use App\Models\Excursion  ;
 
 
-use App\Models\Eclairage  ;
-use App\Models\Mobilier  ;
-use App\Models\Photographie  ;
-use App\Models\Sonorisation  ;
-use App\Models\Tente  ;
 
 
-use App\Models\Clothes  ;
-use App\Models\Jewelry  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 use App\Models\Apartment  ;
-use App\Models\Bureaux  ;
-use App\Models\Magasin  ;
+
+
 use App\Models\Maison  ;
 use App\Models\Riad  ;
-use App\Models\Terrain  ;
+
 use App\Models\Villa  ;
 
 
 use App\Models\Activity  ;
-use App\Models\Livre  ;
-use App\Models\Musical  ;
 
 
-use App\Models\Furniture  ;
-use App\Models\Houseappliance  ;
+
+
+
+
 
 
 use App\Models\Electricaltool  ;
-use App\Models\Ladder  ;
+
 use App\Models\Mechanicaltool  ;
-use App\Models\Powertool  ;
-use App\Models\Pressurewasher  ;
+
+
 
 
 
@@ -100,16 +108,16 @@ use App\Models\Service  ;
 
 
 use App\Models\Boat  ;
-use App\Models\Camion  ;
+
 use App\Models\Caravan  ;
 use App\Models\Car  ;
-use App\Models\Engin  ;
+
 use App\Models\Moto  ;
 use App\Models\Scooter  ;
 use App\Models\Taxiaeroport  ;
 use App\Models\Transportation  ;
 use App\Models\Velo  ;
-use App\Models\Job  ;
+
 
 
 
@@ -224,53 +232,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
 
-     // Bien et Sport
-
-     public function billiards(): HasMany {
 
 
-        return $this->hasMany(Billiards::class);
-    }
-
-
-    public function boxings(): HasMany {
-
-
-        return $this->hasMany(Boxings::class);
-    }
-
-    public function divings(): HasMany {
-
-
-        return $this->hasMany(Divings::class);
-    }
-
-    public function footballs(): HasMany {
-
-
-        return $this->hasMany(Footballs::class);
-    }
-
-
-    public function golfs(): HasMany {
-
-
-        return $this->hasMany(Golfs::class);
-    }
-
-
-    public function huntings(): HasMany {
-
-
-        return $this->hasMany(Huntings::class);
-    }
-
-
-    public function musculations(): HasMany {
-
-
-        return $this->hasMany(Musculations::class);
-    }
 
 
     public function surfs(): HasMany {
@@ -280,22 +243,11 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
 
-    public function tennis(): HasMany {
-
-
-        return $this->hasMany(Tennis::class);
-    }
 
 
 
 
-    // Electronique
 
-    public function audios(): HasMany {
-
-
-        return $this->hasMany(Audios::class);
-    }
 
     public function cameras(): HasMany {
 
@@ -303,114 +255,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Cameras::class);
     }
 
-    public function chargers(): HasMany {
-
-
-        return $this->hasMany(Chargers::class);
-    }
-
-    public function drones(): HasMany {
-
-
-        return $this->hasMany(Drones::class);
-    }
-
-    public function gamings(): HasMany {
-
-
-        return $this->hasMany(Gamings::class);
-    }
-
-    public function laptops(): HasMany {
-
-
-        return $this->hasMany(Laptops::class);
-    }
-
-    public function lightings(): HasMany {
-
-
-        return $this->hasMany(Lightings::class);
-    }
-
-    public function printers(): HasMany {
-
-
-        return $this->hasMany(Printers::class);
-    }
-
-    public function routers(): HasMany {
-
-
-        return $this->hasMany(Routers::class);
-    }
-
-    public function tablettes(): HasMany {
-
-
-        return $this->hasMany(Tablettes::class);
-    }
 
 
 
 
 
-    // Evenement
-
-    public function eclairages(): HasMany {
-
-
-        return $this->hasMany(Eclairages::class);
-    }
-
-
-    public function mobiliers(): HasMany {
-
-
-        return $this->hasMany(Mobiliers::class);
-    }
-
-
-    public function photographies(): HasMany {
-
-
-        return $this->hasMany(Photographies::class);
-    }
-
-
-    public function sonorisations(): HasMany {
-
-
-        return $this->hasMany(Sonorisations::class);
-    }
-
-
-    public function tentes(): HasMany {
-
-
-        return $this->hasMany(Tentes::class);
-    }
 
 
 
-    // Habillement
-
-
-    public function clothes(): HasMany {
-
-
-        return $this->hasMany(Clothes::class);
-    }
-
-    public function jewelrys(): HasMany {
-
-
-        return $this->hasMany(Jewelrys::class);
-    }
-
-
-
-    // Immobilier
 
 
     public function apartments(): HasMany {
@@ -419,24 +271,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Apartments::class);
     }
 
-    public function bureauxs(): HasMany {
 
 
-        return $this->hasMany(Bureauxs::class);
-    }
-
-    public function magasins(): HasMany {
-
-
-        return $this->hasMany(Magasins::class);
-    }
-
-
-    public function maisons(): HasMany {
-
-
-        return $this->hasMany(Maisons::class);
-    }
 
 
     public function riads(): HasMany {
@@ -474,37 +310,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
 
-    public function livres(): HasMany {
 
 
-        return $this->hasMany(Livres::class);
-    }
-
-
-
-    public function musicals(): HasMany {
-
-
-        return $this->hasMany(Musicals::class);
-    }
-
-
-
-    // Maison et Jardin
-
-
-    public function furnitures(): HasMany {
-
-
-        return $this->hasMany(Furnitures::class);
-    }
-
-
-    public function houseappliances(): HasMany {
-
-
-        return $this->hasMany(Houseappliances::class);
-    }
 
 
 
@@ -518,12 +325,6 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
 
-    public function ladders(): HasMany {
-
-
-        return $this->hasMany(Ladders::class);
-    }
-
 
     public function mechanicaltools(): HasMany {
 
@@ -531,21 +332,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Mechanicaltools::class);
     }
 
-
-
-    public function powertools(): HasMany {
-
-
-        return $this->hasMany(Powertools::class);
-    }
-
-
-
-    public function pressurewashers(): HasMany {
-
-
-        return $this->hasMany(Pressurewashers::class);
-    }
 
 
 
@@ -559,11 +345,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Service::class);
     }
 
-    public function jobs(): HasMany {
-
-
-        return $this->hasMany(Job::class);
-    }
 
 
     // Vehicules
@@ -576,11 +357,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
 
-    public function camions(): HasMany {
 
-
-        return $this->hasMany(Camions::class);
-    }
 
     public function caravans(): HasMany {
 
@@ -596,11 +373,6 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
 
-    public function engins(): HasMany {
-
-
-        return $this->hasMany(Engins::class);
-    }
 
 
     public function motos(): HasMany {

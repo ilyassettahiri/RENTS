@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Riadimg;
+use App\Models\Riadsimg;
 use App\Models\Reservation;
 
 
@@ -19,7 +19,7 @@ class Riad extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id','typea','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','doorkeeper'];
+    protected $fillable = ['collection_id','discount_id','per','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','doorkeeper'];
 
 
     public function servicesimg(): HasMany {

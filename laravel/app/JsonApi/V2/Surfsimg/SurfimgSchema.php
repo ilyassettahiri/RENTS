@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V2\Surfsimg;
 
-use App\Models\Surfimg;
+use App\Models\Surfsimg;
 use Carbon\Carbon;
 use LaravelJsonApi\Core\Resources\Relation;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
