@@ -84,7 +84,7 @@ use App\Models\Excursion  ;
 use App\Models\Apartment  ;
 
 
-use App\Models\Maison  ;
+
 use App\Models\Riad  ;
 
 use App\Models\Villa  ;
@@ -378,7 +378,7 @@ class ListingController extends JsonApiController
 
                         $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 90));
 
-                        $encodedImagexlarge = $imagelarge->encode(new WebpEncoder(quality: 90));
+                        $encodedImagexlarge = $imagexlarge->encode(new WebpEncoder(quality: 90));
 
 
                         $encodedImagesmall = $imagesmall->encode(new WebpEncoder(quality: 90));
@@ -2526,6 +2526,56 @@ class ListingController extends JsonApiController
         $per = $request->input('attributes.per');
 
 
+
+      // QA fields
+        $questiona   = $request->input('data.attributes.questiona');
+        $answera     = $request->input('data.attributes.answera');
+
+        $questionb   = $request->input('data.attributes.questionb');
+        $answerb     = $request->input('data.attributes.answerb');
+
+        $questionc   = $request->input('data.attributes.questionc');
+        $answerc     = $request->input('data.attributes.answerc');
+
+        // Policy fields
+        $policiea    = $request->input('data.attributes.policiea');
+        $policieb    = $request->input('data.attributes.policieb');
+        $policiec    = $request->input('data.attributes.policiec');
+        $policied    = $request->input('data.attributes.policied');
+
+        // Highlight fields
+        $detaila = $request->input('data.attributes.detaila');
+        $answerdetaila  = $request->input('data.attributes.answerdetaila');
+
+        $detailb = $request->input('data.attributes.detailb');
+        $answerdetailb  = $request->input('data.attributes.answerdetailb');
+
+        $detailc = $request->input('data.attributes.detailc');
+        $answerdetailc  = $request->input('data.attributes.answerdetailc');
+
+
+
+        // Itinerary fields
+        $day1title = $request->input('data.attributes.day1title');
+        $day1desc  = $request->input('data.attributes.day1desc');
+
+        $day2title = $request->input('data.attributes.day2title');
+        $day2desc  = $request->input('data.attributes.day2desc');
+
+        $day3title = $request->input('data.attributes.day3title');
+        $day3desc  = $request->input('data.attributes.day3desc');
+
+        $day4title = $request->input('data.attributes.day4title');
+        $day4desc  = $request->input('data.attributes.day4desc');
+
+        $day5title = $request->input('data.attributes.day5title');
+        $day5desc  = $request->input('data.attributes.day5desc');
+
+        $day6title = $request->input('data.attributes.day6title');
+        $day6desc  = $request->input('data.attributes.day6desc');
+
+        $day7title = $request->input('data.attributes.day7title');
+        $day7desc  = $request->input('data.attributes.day7desc');
 
 
 

@@ -150,7 +150,7 @@ class UploadController extends Controller
     {
         // Validate the request
         $request->validate([
-            'attachment' => 'required|image|max:6000000',
+            'attachment' => 'required|image|max:600000000000000',
         ]);
 
         // Get the authenticated user
@@ -221,7 +221,7 @@ class UploadController extends Controller
 
 
             $request->validate([
-                'attachment' => 'required|image|max:6000000',
+                'attachment' => 'required|image|max:6000000000000000',
             ]);
 
 
@@ -284,8 +284,8 @@ class UploadController extends Controller
 
         // Validate only if the fields are present in the request
         $request->validate([
-            'attachmentpicture' => 'nullable|image|max:6000000', // Validate only if attachmentpicture is present
-            'attachmentprofile' => 'nullable|image|max:6000000', // Validate only if attachmentprofile is present
+            'attachmentpicture' => 'nullable|image|max:60000000000000', // Validate only if attachmentpicture is present
+            'attachmentprofile' => 'nullable|image|max:600000000000000', // Validate only if attachmentprofile is present
         ]);
 
 
@@ -447,7 +447,7 @@ class UploadController extends Controller
 
         // Validate the files. Ensure 'data.attributes.images' contains an array of files.
         $request->validate([
-            'data.attributes.images.*' => 'required|image|max:6000000', // Validate each file in the array
+            'data.attributes.images.*' => 'required|image|max:60000000000', // Validate each file in the array
         ]);
 
 
@@ -509,7 +509,7 @@ class UploadController extends Controller
 
                             $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 90));
 
-                            $encodedImagexlarge = $imagelarge->encode(new WebpEncoder(quality: 90));
+                            $encodedImagexlarge = $imagexlarge->encode(new WebpEncoder(quality: 90));
 
 
                             $encodedImagesmall = $imagesmall->encode(new WebpEncoder(quality: 90));

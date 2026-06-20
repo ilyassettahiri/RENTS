@@ -31,6 +31,7 @@
     "Policy 4": "Policy 4",
 
     "Casablanca": "Casablanca",
+    "casablanca": "casablanca",
     "Marrakech": "Marrakech",
     "Fes": "Fes",
     "Sale": "Sale",
@@ -70,6 +71,10 @@
     "Ouarzazate": "Ouarzazate",
     "Zagora": "Zagora",
     "Taghazout": "Taghazout",
+    "Tamraght": "Tamraght",
+    "motorcycles": "motos",
+    
+    "Imsouane": "Imsouane",
     "Essaouira": "Essaouira",
     "Taroudant": "Taroudant",
     "El Kelaa Des Sraghna": "El Kelaa Des Sraghna",

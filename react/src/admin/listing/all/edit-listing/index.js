@@ -1828,7 +1828,8 @@ function EditListing() {
     
   }, [selectedCategory.value]);
 
-
+  // This returns the trimmed string if it exists, otherwise an empty string
+  const safeTrim = (str) => (str && typeof str === 'string' ? str.trim() : "");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -1840,7 +1841,7 @@ function EditListing() {
     setIsSubmitting(true);
 
 
-    if (selectedCategory.value.trim().length < 1) {
+    if (safeTrim(selectedCategory?.value).length < 1) {
 
       setIsSubmitting(false);
 
@@ -1863,7 +1864,7 @@ function EditListing() {
     const imgPattern = /<img\b[^>]*>/i;
 
     if (
-      title.text.trim().length < 1 ||
+      safeTrim(title?.text).length < 1 ||
       title.text.length > 255 ||
       urlPattern.test(title.text)
     ) {
@@ -1872,7 +1873,7 @@ function EditListing() {
         ...title,
         error: true,
         textError:
-          title.text.trim().length < 1
+          safeTrim(title?.text).length < 1
             ? "The Title name is required."
             : title.text.length > 255
             ? "The Title cannot exceed 255 characters."
@@ -1920,7 +1921,7 @@ function EditListing() {
 
       // Check for Address
       if (
-        address.address.value.trim().length < 1 ||
+        safeTrim(address.address.value).length < 1 ||
         address.address.value.length > 255 ||
         urlPattern.test(address.address.value)
       ) {
@@ -1931,7 +1932,7 @@ function EditListing() {
             ...prevAddress.address,
             error: true,
             textError:
-              address.address.value.trim().length < 1
+              safeTrim(address.address.value).length < 1
                 ? "Address is required."
                 : address.address.value.length > 255
                 ? "Address cannot exceed 255 characters."
@@ -1945,7 +1946,7 @@ function EditListing() {
 
       // Check for ZIP code
       if (
-        address.zip.value.trim().length < 1 ||
+        safeTrim(address.zip.value).length < 1 ||
         address.zip.value.length > 255 ||
         urlPattern.test(address.zip.value)
       ) {
@@ -1956,7 +1957,7 @@ function EditListing() {
             ...prevAddress.zip,
             error: true,
             textError:
-              address.zip.value.trim().length < 1
+              safeTrim(address.zip.value).length < 1
                 ? "ZIP code is required."
                 : address.zip.value.length > 255
                 ? "ZIP code cannot exceed 255 characters."
@@ -1972,7 +1973,7 @@ function EditListing() {
         const field = highlight[key];
 
         // allow empty values
-        if (field.value.trim().length === 0) {
+        if (safeTrim(field.value).length === 0) {
           continue;
         }
 
@@ -1998,7 +1999,7 @@ function EditListing() {
         const field = qa[key];
 
         // allow empty values
-        if (field.value.trim().length === 0) {
+        if (safeTrim(field.value).length === 0) {
           continue;
         }
 
@@ -2025,7 +2026,7 @@ function EditListing() {
         const field = policy[key];
 
         // allow empty values
-        if (field.value.trim().length === 0) {
+        if (safeTrim(field.value).length === 0) {
           continue;
         }
 
@@ -2051,7 +2052,7 @@ function EditListing() {
 
     for (const key in itinerary) {
       const field = itinerary[key];
-      const value = field.value.trim();
+      const value = safeTrim(field.value);
 
       // skip empty values (optional fields)
       if (value.length === 0) {
@@ -2102,7 +2103,7 @@ function EditListing() {
 
 
     
-    if (pricing.price.value.trim().length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
+    if (safeTrim(pricing.price.value).length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
       setIsSubmitting(false);
     
       setPricing((prevPricing) => ({
@@ -2110,7 +2111,7 @@ function EditListing() {
         price: {
           ...prevPricing.price,
           error: true,
-          textError: pricing.price.value.trim().length < 1
+          textError: safeTrim(pricing.price.value).length < 1
             ? "Price is required."
             : isNaN(pricing.price.value) || Number(pricing.price.value) <= 0
             ? "Price must be a positive number."
@@ -2121,7 +2122,7 @@ function EditListing() {
     }
     
     if (
-      pricing.phone.value.trim().length < 1 ||
+      safeTrim(pricing.phone.value).length < 1 ||
       !/^\d+$/.test(pricing.phone.value) ||
       pricing.phone.value.length < 10 ||
       pricing.phone.value.length > 15
@@ -2133,7 +2134,7 @@ function EditListing() {
         phone: {
           ...prevPricing.phone,
           error: true,
-          textError: pricing.phone.value.trim().length < 1
+          textError: safeTrim(pricing.phone.value).length < 1
             ? "Phone number is required."
             : !/^\d+$/.test(pricing.phone.value)
             ? "Phone number must contain only digits."

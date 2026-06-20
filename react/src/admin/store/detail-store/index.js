@@ -749,7 +749,7 @@ function DetailStore() {
                                         { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
                                         { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
                                         { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
-                                        { value: "houses", label: t("Houses"), icon: MaisonsIcon },
+                                       
                                         { value: "riads", label: t("Riads"), icon: RiadsIcon },
                                         { value: "villas", label: t("Villas"), icon: VillasIcon },
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
@@ -758,7 +758,6 @@ function DetailStore() {
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                                        { value: "tennis", label: t("Tennis"), icon: TennisIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
                                         { value: "tours", label: t("Tours"), icon: ToursIcon },
 

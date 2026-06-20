@@ -88,7 +88,7 @@ use App\Models\Excursion  ;
 use App\Models\Apartment  ;
 
 
-use App\Models\Maison  ;
+
 use App\Models\Riad  ;
 
 use App\Models\Villa  ;

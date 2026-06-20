@@ -7,6 +7,9 @@
 
     "Casablanca": "Casablanca",
     "Marrakech": "Marrakech",
+    "Tamraght": "Tamraght",
+    
+    "Imsouane": "Imsouane",
     "Fes": "Fès",
     "Sale": "Salé",
     "Tangier": "Tanger",
@@ -104,6 +107,8 @@
     "Electrical Tools": "Outils électriques",
     "Mechanical Tools": "Outils mécaniques",
     "Motorcycles": "Motos",
+    "motorcycles": "motos",
+    "casablanca": "casablanca",
     "Tours": "Visites",
     "Riads": "Riads",
     "Scooters": "Scooters",
