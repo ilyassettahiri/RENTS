@@ -146,6 +146,17 @@ class UploadController extends Controller
     }
 
 
+    function generateUniqueFileNameListing($category, $extension = 'webp', $city )
+    {
+
+        $uniqueId = uniqid();
+
+        return $category . '-for-rent-in-' . $city . '_' . $uniqueId . '.' . $extension;
+
+
+    }
+
+
     public function upload(Request $request)
     {
         // Validate the request
@@ -445,10 +456,10 @@ class UploadController extends Controller
 
 
 
-        // Validate the files. Ensure 'data.attributes.images' contains an array of files.
-        $request->validate([
-            'data.attributes.images.*' => 'required|image|max:60000000000', // Validate each file in the array
-        ]);
+                // Validate the files. Ensure 'data.attributes.images' contains an array of files.
+                $request->validate([
+                    'data.attributes.images.*' => 'required|image|max:60000000000', // Validate each file in the array
+                ]);
 
 
 
@@ -467,8 +478,11 @@ class UploadController extends Controller
 
                 $category = $request->input('selectedCategory');
 
+                $city = $request->input('city');
 
-                /*$manager = new ImageManager(new Driver());
+
+
+                $manager = new ImageManager(new Driver());
 
                 if ($request->hasFile('attachment')) {
                     $files = $request->file('attachment');
@@ -498,7 +512,7 @@ class UploadController extends Controller
 
 
 
-                            $fileNamelarge = $this->generateUniqueFileName('webp');
+                            $fileNamelarge = $this->generateUniqueFileNameListing($category, $extension = 'webp', $city);
 
                             $fileNamesmall = str_replace('.webp', 'small.webp', $fileNamelarge);
 
@@ -554,12 +568,12 @@ class UploadController extends Controller
                             Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                         }
                     }
-                }*/
+                }
 
 
 
 
-                if ($request->hasFile('attachment')) {
+                /*if ($request->hasFile('attachment')) {
                     $files = $request->file('attachment');
 
                     foreach ($files as $index => $file) {
@@ -573,7 +587,7 @@ class UploadController extends Controller
                             $thumb = $relativePath;
                         }
                     }
-                }
+                }*/
 
 
 

@@ -641,12 +641,12 @@ class EditListingController extends Controller
                                                 'doorkeeper' => $this->listingcategory->doorkeeper,
                                                 'securitySystem' => explode(', ', $this->listingcategory->security_system),
                                                 'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
-                                                'wifi' => $this->listingcategory->wifi,
-                                                'tv' => $this->listingcategory->tv,
-                                                'heating' => $this->listingcategory->heating,
-                                                'furniture' => $this->listingcategory->furniture,
-                                                'air_conditioner' => $this->listingcategory->air_conditioner,
-                                                'washing_machine' => $this->listingcategory->washing_machine,
+
+
+
+
+
+
                                                 'pool' => $this->listingcategory->pool,
                                                 'rooms' => $this->listingcategory->rooms,
                                                 'livingRooms' => $this->listingcategory->living_rooms,
@@ -654,18 +654,6 @@ class EditListingController extends Controller
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'garden' => $this->listingcategory->garden,
-                                                'terrace' => $this->listingcategory->terrace,
-                                                'housekeeping' => $this->listingcategory->housekeeping,
-                                                'dishwasher' => $this->listingcategory->dishwasher,
-                                                'barbecue' => $this->listingcategory->barbecue,
-                                                'refrigerator' => $this->listingcategory->refrigerator,
-                                                'microwave' => $this->listingcategory->microwave,
-                                                'private_entrance' => $this->listingcategory->private_entrance,
-                                                'hammam' => $this->listingcategory->hammam,
-                                                'jacuzzi' => $this->listingcategory->jacuzzi,
-                                                'gym' => $this->listingcategory->gym,
-                                                'restaurant' => $this->listingcategory->restaurant,
-                                                'spa' => $this->listingcategory->spa,
                                                 'moreDetails' => explode(', ', $this->listingcategory->more_details),
                                             ],
 

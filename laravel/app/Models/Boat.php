@@ -23,6 +23,26 @@ class Boat extends Model
     protected $fillable = ['collection_id','discount_id','per','address','city','onlinestore_id','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
 
 
+
+    public function listing()
+    {
+        // Remove the database-style method from the relation definition
+        return $this->morphOne(Listing::class, 'listable');
+    }
+
+    /**
+     * Automatically boot cleanup events
+     */
+    protected static function booted()
+    {
+        static::deleting(function ($model) {
+            // This ensures when the Car/Surf dies, Eloquent deletes the attached Listing row
+            if ($model->listing) {
+                $model->listing->delete();
+            }
+        });
+    }
+
     public function servicesimg(): HasMany {
 
 

@@ -293,12 +293,12 @@ class ListingController extends JsonApiController
 
 
 
-    function generateUniqueFileName($category, $extension = 'webp')
+    function generateUniqueFileName($category, $extension = 'webp', $city )
     {
 
         $uniqueId = uniqid();
 
-        return $category . '-for-rent_' . $uniqueId . '.' . $extension;
+        return $category . '-for-rent-in-' . $city . '_' . $uniqueId . '.' . $extension;
 
 
     }
@@ -336,6 +336,7 @@ class ListingController extends JsonApiController
 
 
             $category = $request->input('data.attributes.category');
+            $city = strtolower($request->input('data.attributes.city'));
 
             $manager = new ImageManager(new Driver());
 
@@ -367,7 +368,7 @@ class ListingController extends JsonApiController
 
 
 
-                        $fileNamelarge = $this->generateUniqueFileName($category,'webp');
+                        $fileNamelarge = $this->generateUniqueFileName($category,'webp',$city);
 
                         $fileNamesmall = str_replace('.webp', 'small.webp', $fileNamelarge);
 
@@ -456,7 +457,7 @@ class ListingController extends JsonApiController
         $address = $request->input('data.attributes.address');
 
 
-        $city = strtolower($request->input('data.attributes.city'));
+
 
         $country = $request->input('data.attributes.country');
         $zip = $request->input('data.attributes.zip');
@@ -528,53 +529,6 @@ class ListingController extends JsonApiController
 
 
 
-
-
-        $listing = new Listing();
-        $listing->category = $category;
-        $listing->title = $title;
-        $listing->price = $price;
-        $listing->currency = $currency;
-
-        $listing->per = $per;
-
-
-        $listing->phone = $phone;
-
-        $listing->city = $city;
-        $listing->zip = $zip;
-        $listing->description = $description;
-
-
-        $listing->picture = $thumb;
-        $listing->url = $url;
-
-        $listing->user_id = $user->id;
-
-
-
-        $listing->onlinestore_id = $onlinestore_id;
-
-
-
-
-        $listing->save();
-
-        foreach ($imagePathslarge as $index => $largePath) {
-
-            $smallPath = $imagePathssmall[$index];
-            $xlargePath = $imagePathsxlarge[$index];
-
-
-            $listingsimg = new Listingsimg();
-            $listingsimg->listing_id = $listing->id;
-            $listingsimg->picture = $largePath;
-            $listingsimg->picturesmall = $smallPath;
-            $listingsimg->picturesxlarge = $xlargePath;
-            $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-            $listingsimg->save();
-        }
 
 
         switch ($category) {
@@ -651,6 +605,23 @@ class ListingController extends JsonApiController
                                 $surf->save();
 
 
+                                $listing = $surf->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
 
                                 foreach ($imagePathslarge as $index => $largePath) {
 
@@ -666,6 +637,18 @@ class ListingController extends JsonApiController
                                     $surfsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $surfsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
+
+
                                 }
 
 
@@ -747,6 +730,24 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $camera->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -761,6 +762,17 @@ class ListingController extends JsonApiController
                                     $camerasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $camerasimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -863,6 +875,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $tour->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -877,6 +908,17 @@ class ListingController extends JsonApiController
                                     $toursimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $toursimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -962,6 +1004,24 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $apartment->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -976,6 +1036,16 @@ class ListingController extends JsonApiController
                                     $apartmentsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $apartmentsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1040,12 +1110,12 @@ class ListingController extends JsonApiController
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
                                 $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
-                                $riad->wifi = $riadsData['wifi'] ?? null;
-                                $riad->tv = $riadsData['tv'] ?? null;
-                                $riad->heating = $riadsData['heating'] ?? null;
-                                $riad->furniture = $riadsData['furniture'] ?? null;
-                                $riad->air_conditioner = $riadsData['air_conditioner'] ?? null;
-                                $riad->washing_machine = $riadsData['washing_machine'] ?? null;
+
+
+
+
+
+
                                 $riad->pool = $riadsData['pool'] ?? null;
                                 $riad->rooms = $riadsData['rooms'] ?? null;
                                 $riad->living_rooms = $riadsData['livingRooms'] ?? null;
@@ -1054,19 +1124,19 @@ class ListingController extends JsonApiController
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
                                 $riad->bathrooms = $riadsData['bathrooms'] ?? null;
                                 $riad->garden = $riadsData['garden'] ?? null;
-                                $riad->terrace = $riadsData['terrace'] ?? null;
-                                $riad->housekeeping = $riadsData['housekeeping'] ?? null;
-                                $riad->dishwasher = $riadsData['dishwasher'] ?? null;
-                                $riad->barbecue = $riadsData['barbecue'] ?? null;
-                                $riad->refrigerator = $riadsData['refrigerator'] ?? null;
-                                $riad->microwave = $riadsData['microwave'] ?? null;
-                                $riad->private_entrance = $riadsData['private_entrance'] ?? null;
-                                $riad->hammam = $riadsData['hammam'] ?? null;
-                                $riad->jacuzzi = $riadsData['jacuzzi'] ?? null;
-                                $riad->gym = $riadsData['gym'] ?? null;
 
-                                $riad->restaurant = $riadsData['restaurant'] ?? null;
-                                $riad->spa = $riadsData['spa'] ?? null;
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1075,6 +1145,25 @@ class ListingController extends JsonApiController
 
 
                                 $riad->save();
+
+
+
+                                $listing = $riad->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
 
 
 
@@ -1092,6 +1181,16 @@ class ListingController extends JsonApiController
                                     $riadsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $riadsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1173,6 +1272,24 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $villa->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1187,6 +1304,16 @@ class ListingController extends JsonApiController
                                     $villasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $villasimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1278,6 +1405,24 @@ class ListingController extends JsonApiController
                                 $activity->save();
 
 
+                                $listing = $activity->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
 
 
                                 foreach ($imagePathslarge as $index => $largePath) {
@@ -1294,6 +1439,16 @@ class ListingController extends JsonApiController
                                     $activitiesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $activitiesimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1380,6 +1535,25 @@ class ListingController extends JsonApiController
                                 $electricaltool->save();
 
 
+
+                                $listing = $electricaltool->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1394,6 +1568,16 @@ class ListingController extends JsonApiController
                                     $electricaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $electricaltoolsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1494,6 +1678,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $excursion->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1508,6 +1711,16 @@ class ListingController extends JsonApiController
                                     $excursionsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $excursionsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1591,6 +1804,26 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $mechanicaltool->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1605,6 +1838,16 @@ class ListingController extends JsonApiController
                                     $mechanicaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $mechanicaltoolsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1677,6 +1920,24 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $service->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
 
                                 foreach ($imagePathslarge as $index => $largePath) {
 
@@ -1692,6 +1953,16 @@ class ListingController extends JsonApiController
                                     $servicesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $servicesimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1768,6 +2039,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $boat->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
 
                                 foreach ($imagePathslarge as $index => $largePath) {
 
@@ -1783,6 +2073,16 @@ class ListingController extends JsonApiController
                                     $boatsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $boatsimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1865,6 +2165,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $caravan->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1879,6 +2198,17 @@ class ListingController extends JsonApiController
                                     $caravansimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $caravansimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -1957,6 +2287,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $car->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -1971,6 +2320,17 @@ class ListingController extends JsonApiController
                                     $carsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $carsimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2051,6 +2411,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $moto->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
 
                                 foreach ($imagePathslarge as $index => $largePath) {
 
@@ -2066,6 +2445,16 @@ class ListingController extends JsonApiController
                                     $motosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $motosimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2142,6 +2531,24 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $scooter->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
 
 
                                 foreach ($imagePathslarge as $index => $largePath) {
@@ -2158,6 +2565,17 @@ class ListingController extends JsonApiController
                                     $scootersimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $scootersimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2240,6 +2658,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $taxiaeroport->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -2254,6 +2691,17 @@ class ListingController extends JsonApiController
                                     $taxiaeroportsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $taxiaeroportsimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2335,6 +2783,25 @@ class ListingController extends JsonApiController
 
 
 
+                                $listing = $transportation->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -2349,6 +2816,17 @@ class ListingController extends JsonApiController
                                     $transportationsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $transportationsimg->save();
+
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2420,6 +2898,26 @@ class ListingController extends JsonApiController
                                 $velo->save();
 
 
+
+                                $listing = $velo->listing()->create([
+                                    'category'       => $category,
+                                    'title'          => $title,
+                                    'price'          => $price,
+                                    'currency'       => $currency,
+                                    'per'            => $per,
+                                    'phone'          => $phone,
+                                    'city'           => $city,
+                                    'zip'            => $zip,
+                                    'description'    => $description,
+                                    'picture'        => $thumb,
+                                    'url'            => $url,
+                                    'user_id'        => $user->id,
+                                    'onlinestore_id' => $onlinestore_id,
+                                ]);
+
+
+
+
                                 foreach ($imagePathslarge as $index => $largePath) {
 
                                     $smallPath = $imagePathssmall[$index];
@@ -2434,6 +2932,16 @@ class ListingController extends JsonApiController
                                     $velosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
                                     $velosimg->save();
+
+
+                                    $listingsimg = new Listingsimg();
+                                    $listingsimg->listing_id = $listing->id;
+                                    $listingsimg->picture = $largePath;
+                                    $listingsimg->picturesmall = $smallPath;
+                                    $listingsimg->picturesxlarge = $xlargePath;
+                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
+
+                                    $listingsimg->save();
                                 }
 
 
@@ -2450,6 +2958,8 @@ class ListingController extends JsonApiController
                 // Default code
                 break;
         }
+
+
 
 
         // Return a JSON:API compliant response
@@ -3080,7 +3590,7 @@ class ListingController extends JsonApiController
 
 
 
-                                                                // Storing additional data from apartmentsData
+
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
                                 $apartment->surface = $apartmentsData['surface'] ?? null;
 
@@ -3185,12 +3695,12 @@ class ListingController extends JsonApiController
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
                                 $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
-                                $riad->wifi = $riadsData['wifi'] ?? null;
-                                $riad->tv = $riadsData['tv'] ?? null;
-                                $riad->heating = $riadsData['heating'] ?? null;
-                                $riad->furniture = $riadsData['furniture'] ?? null;
-                                $riad->air_conditioner = $riadsData['air_conditioner'] ?? null;
-                                $riad->washing_machine = $riadsData['washing_machine'] ?? null;
+
+
+
+
+
+
                                 $riad->pool = $riadsData['pool'] ?? null;
                                 $riad->rooms = $riadsData['rooms'] ?? null;
                                 $riad->living_rooms = $riadsData['livingRooms'] ?? null;
@@ -3199,19 +3709,19 @@ class ListingController extends JsonApiController
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
                                 $riad->bathrooms = $riadsData['bathrooms'] ?? null;
                                 $riad->garden = $riadsData['garden'] ?? null;
-                                $riad->terrace = $riadsData['terrace'] ?? null;
-                                $riad->housekeeping = $riadsData['housekeeping'] ?? null;
-                                $riad->dishwasher = $riadsData['dishwasher'] ?? null;
-                                $riad->barbecue = $riadsData['barbecue'] ?? null;
-                                $riad->refrigerator = $riadsData['refrigerator'] ?? null;
-                                $riad->microwave = $riadsData['microwave'] ?? null;
-                                $riad->private_entrance = $riadsData['private_entrance'] ?? null;
-                                $riad->hammam = $riadsData['hammam'] ?? null;
-                                $riad->jacuzzi = $riadsData['jacuzzi'] ?? null;
-                                $riad->gym = $riadsData['gym'] ?? null;
 
-                                $riad->restaurant = $riadsData['restaurant'] ?? null;
-                                $riad->spa = $riadsData['spa'] ?? null;
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

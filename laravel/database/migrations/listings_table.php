@@ -84,7 +84,7 @@ return new class extends Migration
 
 
 
-
+            $table->morphs('listable');
 
 
 
@@ -101,4 +101,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('listings');
     }
+
+
+
 };

@@ -24,6 +24,11 @@ class Listing extends Model
 
 
 
+    public function listable()
+    {
+        return $this->morphTo();
+    }
+
 
     public function listingsimg(): HasMany {
 

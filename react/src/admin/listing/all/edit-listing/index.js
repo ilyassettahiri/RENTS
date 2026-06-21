@@ -2182,6 +2182,8 @@ function EditListing() {
             });
         
             formData.append('selectedCategory', selectedCategory.value);
+            
+            formData.append('city', address.city.value);
         
             // Send the file upload request only if there are valid files
              response = await CrudService.imageUploadListing(formData);

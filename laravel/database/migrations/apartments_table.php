@@ -91,6 +91,9 @@ return new class extends Migration
             $table->string('bathrooms')->nullable();
             $table->string('terrace')->nullable();
 
+            $table->string('amenities')->nullable();
+
+
             $table->string('service')->nullable();
 
             $table->string('facilities')->nullable();
