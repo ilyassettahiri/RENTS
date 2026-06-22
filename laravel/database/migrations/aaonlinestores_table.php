@@ -44,6 +44,8 @@ return new class extends Migration
 
             $table->text('description')->nullable();
 
+            $table->string('meta_description')->nullable();
+
             $table->string('picture')->nullable();
 
 

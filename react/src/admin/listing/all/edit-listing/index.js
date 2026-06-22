@@ -777,6 +777,7 @@ function EditListing() {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
 
+
     let error = false;
     let textError = "";
 
@@ -1998,6 +1999,7 @@ function EditListing() {
      for (const key in qa) {
         const field = qa[key];
 
+
         // allow empty values
         if (safeTrim(field.value).length === 0) {
           continue;
@@ -2638,6 +2640,19 @@ function EditListing() {
                             />
                           </SoftBox>
                         </Card>
+
+
+
+                        <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                                        <SoftBox p={3}>
+                                          <Policy 
+                                            policy={policy} 
+                                            onPolicyChange={handlePolicyChange}  
+                                          />
+                                        </SoftBox>
+                        </Card>
+                                  
+                        
           
 
 

@@ -30,6 +30,7 @@ return new class extends Migration
             $table->foreignId('guarantee_id')->nullable();
 
 
+            $table->string('meta_description')->nullable();
             $table->string('secteur')->nullable();
 
             $table->string('adults_count')->nullable();

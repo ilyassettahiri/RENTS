@@ -337,6 +337,15 @@ class FavoriteController extends JsonApiController
                                 });
 
 
+                            case 'excursions':
+                                return Excursionsimg::where('excursion_id', $favorite->excursion_id)->get()->map(function ($image) {
+                                    return [
+                                        'picturesmall' => $image->picturesmall,
+                                        'alttext' => $image->alttext,
+                                    ];
+                                });
+
+
 
 
 
@@ -884,23 +893,23 @@ class FavoriteController extends JsonApiController
 
 
 
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
+                        $favorite = Favorite::create([
+                            'user_id' => $authuser->id,
+                            'seller_id' => $listingcategory->user_id,
+                            'price' => $listingcategory->price,
+                            'title' => $listingcategory->title,
 
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
+                            'city' => $listingcategory->city,
+                            'listing_old' => $listingcategory->created_at,
 
 
-                        'url' => $url,
-                        'service_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
+                            'url' => $url,
+                            'service_id' => $id,
+                            'picture' => $listingcategory->picture,
+                            'category' => $category,
+                            'status' => 'active',
 
-                    ]);
+                        ]);
 
 
 
@@ -909,6 +918,50 @@ class FavoriteController extends JsonApiController
 
 
                         break;
+
+
+
+
+
+
+
+                    case 'excursions':
+
+
+
+
+
+
+                        $listingcategory = Excursion::find($id);
+
+
+
+                        $favorite = Favorite::create([
+                            'user_id' => $authuser->id,
+                            'seller_id' => $listingcategory->user_id,
+                            'price' => $listingcategory->price,
+                            'title' => $listingcategory->title,
+
+                            'city' => $listingcategory->city,
+                            'listing_old' => $listingcategory->created_at,
+
+
+                            'url' => $url,
+                            'excursion_id' => $id,
+                            'picture' => $listingcategory->picture,
+                            'category' => $category,
+                            'status' => 'active',
+
+                        ]);
+
+
+
+
+
+
+
+                        break;
+
 
 
 

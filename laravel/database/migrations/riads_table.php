@@ -72,6 +72,7 @@ return new class extends Migration
             $table->string('zip', 10)->nullable();
             $table->string('country')->default('Morocco')->nullable();
 
+            $table->string('meta_description')->nullable();
 
             $table->string('phone', 15)->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();

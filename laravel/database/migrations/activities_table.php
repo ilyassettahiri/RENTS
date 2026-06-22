@@ -70,6 +70,7 @@ return new class extends Migration
             $table->string('phone', 15)->nullable();
             $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
+            $table->string('meta_description')->nullable();
 
 
             $table->string('url')->unique()->nullable();

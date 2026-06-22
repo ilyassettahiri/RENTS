@@ -212,7 +212,7 @@ class ListingController extends JsonApiController
         $getJobOrServiceType = function ($listing) {
             if ($listing->category === 'services') {
                 $service = Service::where('url', $listing->url)->first();
-                return $service ? $job->type_service : null;
+                return $service ? $service->type_service : null;
             } elseif ($listing->category === 'activities') {
                 $activitie = Activity::where('url', $listing->url)->first();
                 return $activitie ? $activitie->type : null;
@@ -3038,54 +3038,56 @@ class ListingController extends JsonApiController
 
 
       // QA fields
-        $questiona   = $request->input('data.attributes.questiona');
-        $answera     = $request->input('data.attributes.answera');
+        $questiona   = $request->input('attributes.questiona');
+        $answera     = $request->input('attributes.answera');
 
-        $questionb   = $request->input('data.attributes.questionb');
-        $answerb     = $request->input('data.attributes.answerb');
+        $questionb   = $request->input('attributes.questionb');
+        $answerb     = $request->input('attributes.answerb');
 
-        $questionc   = $request->input('data.attributes.questionc');
+        $questionc   = $request->input('attributes.questionc');
         $answerc     = $request->input('data.attributes.answerc');
 
         // Policy fields
-        $policiea    = $request->input('data.attributes.policiea');
-        $policieb    = $request->input('data.attributes.policieb');
-        $policiec    = $request->input('data.attributes.policiec');
-        $policied    = $request->input('data.attributes.policied');
+        $policiea    = $request->input('attributes.policiea');
+        $policieb    = $request->input('attributes.policieb');
+        $policiec    = $request->input('attributes.policiec');
+        $policied    = $request->input('attributes.policied');
+
+
 
         // Highlight fields
-        $detaila = $request->input('data.attributes.detaila');
-        $answerdetaila  = $request->input('data.attributes.answerdetaila');
+        $detaila = $request->input('attributes.detaila');
+        $answerdetaila  = $request->input('attributes.answerdetaila');
 
-        $detailb = $request->input('data.attributes.detailb');
-        $answerdetailb  = $request->input('data.attributes.answerdetailb');
+        $detailb = $request->input('attributes.detailb');
+        $answerdetailb  = $request->input('attributes.answerdetailb');
 
-        $detailc = $request->input('data.attributes.detailc');
-        $answerdetailc  = $request->input('data.attributes.answerdetailc');
+        $detailc = $request->input('attributes.detailc');
+        $answerdetailc  = $request->input('attributes.answerdetailc');
 
 
 
         // Itinerary fields
-        $day1title = $request->input('data.attributes.day1title');
-        $day1desc  = $request->input('data.attributes.day1desc');
+        $day1title = $request->input('attributes.day1title');
+        $day1desc  = $request->input('attributes.day1desc');
 
-        $day2title = $request->input('data.attributes.day2title');
-        $day2desc  = $request->input('data.attributes.day2desc');
+        $day2title = $request->input('attributes.day2title');
+        $day2desc  = $request->input('attributes.day2desc');
 
-        $day3title = $request->input('data.attributes.day3title');
-        $day3desc  = $request->input('data.attributes.day3desc');
+        $day3title = $request->input('attributes.day3title');
+        $day3desc  = $request->input('attributes.day3desc');
 
-        $day4title = $request->input('data.attributes.day4title');
-        $day4desc  = $request->input('data.attributes.day4desc');
+        $day4title = $request->input('attributes.day4title');
+        $day4desc  = $request->input('attributes.day4desc');
 
-        $day5title = $request->input('data.attributes.day5title');
-        $day5desc  = $request->input('data.attributes.day5desc');
+        $day5title = $request->input('attributes.day5title');
+        $day5desc  = $request->input('attributes.day5desc');
 
-        $day6title = $request->input('data.attributes.day6title');
-        $day6desc  = $request->input('data.attributes.day6desc');
+        $day6title = $request->input('attributes.day6title');
+        $day6desc  = $request->input('attributes.day6desc');
 
-        $day7title = $request->input('data.attributes.day7title');
-        $day7desc  = $request->input('data.attributes.day7desc');
+        $day7title = $request->input('attributes.day7title');
+        $day7desc  = $request->input('attributes.day7desc');
 
 
 
@@ -3106,6 +3108,12 @@ class ListingController extends JsonApiController
         $listing = Listing::findOrFail($id);
 
 
+        // 🚀 2. INTRODUCE MORPH RELATION: Instantly grab the specific category model record
+        $listable = $listing->listable;
+
+        if (!$listable) {
+            return response()->json(['error' => 'Associated category item not found.'], 404);
+        }
 
 
 

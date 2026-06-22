@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('currency')->default('DH')->nullable();
 
 
+            $table->string('meta_description')->nullable();
             $table->string('zip', 10)->nullable();
             $table->string('country')->default('Morocco')->nullable();
 
