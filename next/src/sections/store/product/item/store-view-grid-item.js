@@ -61,7 +61,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
 
 
 
-  const { id, category, url, city, jobtype, title  } = product.attributes;
+  const { id, category, url, city, title  } = product.attributes;
 
 
 
@@ -158,7 +158,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
           <Box sx={{ position: 'relative',  }}>
 
 
-            <CarouselBasic1 data={product.attributes.images} category={category} title={title} url={url} city={city} type={type} paths={paths}/>
+            <CarouselBasic1 data={product.attributes.images} category={category} title={title} url={url} city={city}  paths={paths}/>
 
           </Box>
 
@@ -220,7 +220,7 @@ StoreViewGridItem.propTypes = {
       city: PropTypes.string,
       per: PropTypes.string,
 
-      jobtype: PropTypes.string.isRequired,
+
 
       type: PropTypes.string,
 
@@ -323,7 +323,7 @@ CarouselBasic1.propTypes = {
 
   category: PropTypes.string.isRequired,
   city: PropTypes.string.isRequired,
-  type: PropTypes.string.isRequired,
+
   title: PropTypes.string.isRequired,
   paths: PropTypes.object.isRequired,
 

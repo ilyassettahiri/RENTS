@@ -188,7 +188,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
 
           <Box sx={{ position: 'relative',  }}>
-            <CarouselBasic1 data={images} category={category} url={url} city={city} type={type} title={title} paths={paths}/>
+            <CarouselBasic1 data={images} category={category} url={url} city={city}  title={title} paths={paths}/>
 
             {/* Price and Favorite at the Top */}
             <Stack
@@ -489,7 +489,7 @@ ServiceItem.propTypes = {
       price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       city: PropTypes.string.isRequired,
       phone: PropTypes.string.isRequired,
-      jobtype: PropTypes.string.isRequired,
+
       per: PropTypes.string.isRequired,
 
       category: PropTypes.string.isRequired,
@@ -619,7 +619,7 @@ CarouselBasic1.propTypes = {
 
   category: PropTypes.string.isRequired,
   city: PropTypes.string.isRequired,
-  type: PropTypes.string.isRequired,
+
   paths: PropTypes.object.isRequired,
 
   title: PropTypes.string.isRequired,

@@ -392,7 +392,7 @@ JobItem.propTypes = {
       picture: PropTypes.string.isRequired,
 
       phone: PropTypes.string.isRequired,
-      jobtype: PropTypes.string.isRequired,
+
       per: PropTypes.string.isRequired,
 
       category: PropTypes.string.isRequired,

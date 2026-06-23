@@ -74,7 +74,7 @@ const StyledButton = styled((props) => (
 
 export default function ListingHeader({ tour, seller, favorites = [], onFavoriteToggle }) {
   const { attributes } = tour;
-  const { title, city,phone, created_at, average_rating, total_reviews,category,url, id, jobtype } = attributes;
+  const { title, city,phone, created_at, average_rating, total_reviews,category,url, id } = attributes;
   const { name, profile_image, id: sellerId, url: sellerUrl, created_at : sellerCreated_at  } = seller;
 
 
@@ -500,7 +500,7 @@ ListingHeader.propTypes = {
       url: PropTypes.string.isRequired,
       id: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
-      jobtype: PropTypes.string.isRequired,
+
 
       created_at: PropTypes.string.isRequired,
       average_rating: PropTypes.number.isRequired,

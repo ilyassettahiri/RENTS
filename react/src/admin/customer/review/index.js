@@ -369,7 +369,7 @@ function ListReview() {
 
 
 
-  const clickOpenHandler = (category, url, jobtype, city) => {
+  const clickOpenHandler = (category, url, city) => {
     
     // Build the full URL based on category
     const baseUrl = category === 'services'

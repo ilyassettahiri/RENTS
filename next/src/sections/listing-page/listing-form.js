@@ -269,7 +269,7 @@ ListingForm.propTypes = {
       title: PropTypes.string.isRequired,
 
       city: PropTypes.string.isRequired,
-      jobtype: PropTypes.string.isRequired,
+
 
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,

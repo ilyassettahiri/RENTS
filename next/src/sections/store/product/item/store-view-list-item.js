@@ -67,7 +67,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
 
 
-  const { id, category, url, city, jobtype, title } = product.attributes;
+  const { id, category, url, city, title } = product.attributes;
 
 
 
@@ -161,7 +161,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
               overflow: 'hidden', // Ensure the carousel respects the borderRadius
             }}
           >
-            <CarouselBasic1 data={product.attributes.images} category={category} title={title} url={url} city={city} type={type} paths={paths}/>
+            <CarouselBasic1 data={product.attributes.images} category={category} title={title} url={url} city={city}  paths={paths}/>
           </Box>
 
           <Stack spacing={1}>
@@ -239,7 +239,7 @@ StoreViewListItem.propTypes = {
       images: PropTypes.array.isRequired,
       id: PropTypes.number,
       city: PropTypes.string,
-      jobtype: PropTypes.string.isRequired,
+
 
       type: PropTypes.string,
       url: PropTypes.string, // Added missing prop validation
@@ -337,7 +337,7 @@ CarouselBasic1.propTypes = {
   data: PropTypes.array.isRequired,
 
   city: PropTypes.string.isRequired,
-  type: PropTypes.string.isRequired,
+
   category: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   paths: PropTypes.object.isRequired,

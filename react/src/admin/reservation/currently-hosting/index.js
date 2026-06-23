@@ -378,7 +378,7 @@ function ListCurrentlyHosting() {
 
 
 
-  const clickOpenHandler = (category, url, jobtype, city) => {
+  const clickOpenHandler = (category, url, city) => {
     
    
     // Build the full URL based on category

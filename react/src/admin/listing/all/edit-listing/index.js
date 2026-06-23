@@ -201,7 +201,7 @@ function EditListing() {
 
 
 
-  const clickOpenHandler = (category, url, jobtype, city) => {
+  const clickOpenHandler = (category, url, city) => {
     
    
     // Build the full URL based on category
@@ -2432,7 +2432,7 @@ function EditListing() {
             title="Delete"
             clickAddHandler={clickDeleteHandler}
             
-            clickOpenHandler={() => clickOpenHandler(category, url, jobtype, city)}
+            clickOpenHandler={() => clickOpenHandler(category, url, city)}
 
             statusOptions={[
               { value: 'pending', label: 'Pending' },
