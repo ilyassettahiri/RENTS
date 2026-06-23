@@ -338,7 +338,7 @@ class ListingController extends JsonApiController
             $category = $request->input('data.attributes.category');
             $city = strtolower($request->input('data.attributes.city'));
 
-            $manager = new ImageManager(new Driver());
+            /*$manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -424,14 +424,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }
+            }*/
 
 
 
 
 
 
-            /*if ($request->hasFile('data.attributes.images')) {
+            if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -445,7 +445,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }*/
+            }
 
 
 
@@ -454,6 +454,7 @@ class ListingController extends JsonApiController
 
         $description = $request->input('data.attributes.description');
         $title = $request->input('data.attributes.title');
+        $seo = $request->input('data.attributes.seo');
         $address = $request->input('data.attributes.address');
 
 
@@ -558,6 +559,7 @@ class ListingController extends JsonApiController
                                 $surf->onlinestore_id = $onlinestore_id;
 
                                 $surf->title = $title;
+                                $surf->meta_description = $seo;
                                 $surf->price = $price;
                                 $surf->currency = $currency;
                                 $surf->per = $per;
@@ -676,6 +678,7 @@ class ListingController extends JsonApiController
                                 $camera->onlinestore_id = $onlinestore_id;
 
                                 $camera->title = $title;
+                                $camera->meta_description = $seo;
                                 $camera->price = $price;
                                 $camera->currency = $currency;
 
@@ -798,6 +801,7 @@ class ListingController extends JsonApiController
                                 $tour->onlinestore_id = $onlinestore_id;
 
                                 $tour->title = $title;
+                                $tour->meta_description = $seo;
                                 $tour->price = $price;
                                 $tour->currency = $currency;
 
@@ -945,6 +949,7 @@ class ListingController extends JsonApiController
                                 $apartment->onlinestore_id = $onlinestore_id;
 
                                 $apartment->title = $title;
+                                $apartment->meta_description = $seo;
                                 $apartment->price = $price;
                                 $apartment->currency = $currency;
 
@@ -1072,6 +1077,7 @@ class ListingController extends JsonApiController
                                 $riad->onlinestore_id = $onlinestore_id;
 
                                 $riad->title = $title;
+                                $riad->meta_description = $seo;
                                 $riad->price = $price;
                                 $riad->currency = $currency;
                                 $riad->per = $per;
@@ -1216,6 +1222,7 @@ class ListingController extends JsonApiController
                                 $villa->onlinestore_id = $onlinestore_id;
 
                                 $villa->title = $title;
+                                $villa->meta_description = $seo;
                                 $villa->price = $price;
                                 $villa->currency = $currency;
                                 $villa->per = $per;
@@ -1339,6 +1346,7 @@ class ListingController extends JsonApiController
                                 $activity->onlinestore_id = $onlinestore_id;
 
                                 $activity->title = $title;
+                                $activity->meta_description = $seo;
                                 $activity->price = $price;
                                 $activity->currency = $currency;
                                 $activity->per = $per;
@@ -1475,6 +1483,7 @@ class ListingController extends JsonApiController
                                 $electricaltool->onlinestore_id = $onlinestore_id;
 
                                 $electricaltool->title = $title;
+                                $electricaltool->meta_description = $seo;
                                 $electricaltool->price = $price;
                                 $electricaltool->currency = $currency;
                                 $electricaltool->per = $per;
@@ -1607,6 +1616,7 @@ class ListingController extends JsonApiController
                                 $excursion->onlinestore_id = $onlinestore_id;
 
                                 $excursion->title = $title;
+                                $excursion->meta_description = $seo;
                                 $excursion->price = $price;
                                 $excursion->currency = $currency;
                                 $excursion->per = $per;
@@ -1747,6 +1757,7 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->onlinestore_id = $onlinestore_id;
 
                                 $mechanicaltool->title = $title;
+                                $mechanicaltool->meta_description = $seo;
                                 $mechanicaltool->price = $price;
                                 $mechanicaltool->currency = $currency;
                                 $mechanicaltool->per = $per;
@@ -1871,6 +1882,7 @@ class ListingController extends JsonApiController
                                 $service->onlinestore_id = $onlinestore_id;
 
                                 $service->title = $title;
+                                $service->meta_description = $seo;
                                 $service->price = $price;
                                 $service->currency = $currency;
                                 $service->per = $per;
@@ -1986,6 +1998,7 @@ class ListingController extends JsonApiController
                                 $boat->onlinestore_id = $onlinestore_id;
 
                                 $boat->title = $title;
+                                $boat->meta_description = $seo;
                                 $boat->price = $price;
                                 $boat->currency = $currency;
                                 $boat->per = $per;
@@ -2106,6 +2119,7 @@ class ListingController extends JsonApiController
                                 $caravan->onlinestore_id = $onlinestore_id;
 
                                 $caravan->title = $title;
+                                $caravan->meta_description = $seo;
                                 $caravan->price = $price;
                                 $caravan->currency = $currency;
                                 $caravan->per = $per;
@@ -2233,6 +2247,7 @@ class ListingController extends JsonApiController
                                 $car->onlinestore_id = $onlinestore_id;
 
                                 $car->title = $title;
+                                $car->meta_description = $seo;
                                 $car->price = $price;
                                 $car->currency = $currency;
                                 $car->per = $per;
@@ -2357,6 +2372,7 @@ class ListingController extends JsonApiController
                                 $moto->onlinestore_id = $onlinestore_id;
 
                                 $moto->title = $title;
+                                $moto->meta_description = $seo;
                                 $moto->price = $price;
                                 $moto->currency = $currency;
                                 $moto->per = $per;
@@ -2481,6 +2497,7 @@ class ListingController extends JsonApiController
                                 $scooter->onlinestore_id = $onlinestore_id;
 
                                 $scooter->title = $title;
+                                $scooter->meta_description = $seo;
                                 $scooter->price = $price;
                                 $scooter->currency = $currency;
                                 $scooter->per = $per;
@@ -2601,6 +2618,7 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->onlinestore_id = $onlinestore_id;
 
                                 $taxiaeroport->title = $title;
+                                $taxiaeroport->meta_description = $seo;
                                 $taxiaeroport->price = $price;
                                 $taxiaeroport->currency = $currency;
                                 $taxiaeroport->per = $per;
@@ -2726,6 +2744,7 @@ class ListingController extends JsonApiController
                                 $transportation->onlinestore_id = $onlinestore_id;
 
                                 $transportation->title = $title;
+                                $transportation->meta_description = $seo;
                                 $transportation->price = $price;
                                 $transportation->currency = $currency;
                                 $transportation->phone = $phone;
@@ -2851,6 +2870,7 @@ class ListingController extends JsonApiController
                                 $velo->onlinestore_id = $onlinestore_id;
 
                                 $velo->title = $title;
+                                $velo->meta_description = $seo;
                                 $velo->price = $price;
                                 $velo->currency = $currency;
                                 $velo->per = $per;
@@ -3020,6 +3040,7 @@ class ListingController extends JsonApiController
         $category = $request->input('attributes.category');
         $description = $request->input('attributes.description');
         $title = $request->input('attributes.title');
+        $seo = $request->input('attributes.seo');
         $address = $request->input('attributes.address');
 
         $city = strtolower($request->input('attributes.city'));
@@ -3182,6 +3203,7 @@ class ListingController extends JsonApiController
 
             $listing->category = $category;
             $listing->title = $title;
+
             $listing->price = $price;
             $listing->currency = $currency;
             $listing->per = $per;
@@ -3248,6 +3270,7 @@ class ListingController extends JsonApiController
                                 $surf->onlinestore_id = $onlinestore_id;
 
                                 $surf->title = $title;
+                                $surf->meta_description = $seo;
                                 $surf->price = $price;
                                 $surf->currency = $currency;
                                 $surf->per = $per;
@@ -3343,6 +3366,7 @@ class ListingController extends JsonApiController
                                 $camera->onlinestore_id = $onlinestore_id;
 
                                 $camera->title = $title;
+                                $camera->meta_description = $seo;
                                 $camera->price = $price;
                                 $camera->currency = $currency;
                                 $camera->per = $per;
@@ -3438,6 +3462,7 @@ class ListingController extends JsonApiController
                                 $tour->onlinestore_id = $onlinestore_id;
 
                                 $tour->title = $title;
+                                $tour->meta_description = $seo;
                                 $tour->price = $price;
                                 $tour->currency = $currency;
                                 $tour->per = $per;
@@ -3563,6 +3588,7 @@ class ListingController extends JsonApiController
                                 $apartment->onlinestore_id = $onlinestore_id;
 
                                 $apartment->title = $title;
+                                $apartment->meta_description = $seo;
                                 $apartment->price = $price;
                                 $apartment->currency = $currency;
                                 $apartment->per = $per;
@@ -3664,6 +3690,7 @@ class ListingController extends JsonApiController
                                 $riad->onlinestore_id = $onlinestore_id;
 
                                 $riad->title = $title;
+                                $riad->meta_description = $seo;
                                 $riad->price = $price;
                                 $riad->currency = $currency;
                                 $riad->per = $per;
@@ -3782,6 +3809,7 @@ class ListingController extends JsonApiController
                                 $villa->onlinestore_id = $onlinestore_id;
 
                                 $villa->title = $title;
+                                $villa->meta_description = $seo;
                                 $villa->price = $price;
                                 $villa->currency = $currency;
                                 $villa->per = $per;
@@ -3878,6 +3906,7 @@ class ListingController extends JsonApiController
                                 $activity->onlinestore_id = $onlinestore_id;
 
                                 $activity->title = $title;
+                                $activity->meta_description = $seo;
                                 $activity->price = $price;
                                 $activity->currency = $currency;
                                 $activity->phone = $phone;
@@ -3984,6 +4013,7 @@ class ListingController extends JsonApiController
                                 $electricaltool->onlinestore_id = $onlinestore_id;
 
                                 $electricaltool->title = $title;
+                                $electricaltool->meta_description = $seo;
                                 $electricaltool->price = $price;
                                 $electricaltool->currency = $currency;
                                 $electricaltool->per = $per;
@@ -4091,6 +4121,7 @@ class ListingController extends JsonApiController
                                 $excursion->onlinestore_id = $onlinestore_id;
 
                                 $excursion->title = $title;
+                                $excursion->meta_description = $seo;
                                 $excursion->price = $price;
                                 $excursion->currency = $currency;
                                 $excursion->per = $per;
@@ -4208,6 +4239,7 @@ class ListingController extends JsonApiController
                                 $mechanicaltool->onlinestore_id = $onlinestore_id;
 
                                 $mechanicaltool->title = $title;
+                                $mechanicaltool->meta_description = $seo;
                                 $mechanicaltool->price = $price;
                                 $mechanicaltool->currency = $currency;
                                 $mechanicaltool->per = $per;
@@ -4303,6 +4335,7 @@ class ListingController extends JsonApiController
                                 $service->onlinestore_id = $onlinestore_id;
 
                                 $service->title = $title;
+                                $service->meta_description = $seo;
                                 $service->price = $price;
                                 $service->currency = $currency;
                                 $service->per = $per;
@@ -4394,6 +4427,7 @@ class ListingController extends JsonApiController
                                 $boat->onlinestore_id = $onlinestore_id;
 
                                 $boat->title = $title;
+                                $boat->meta_description = $seo;
                                 $boat->price = $price;
                                 $boat->currency = $currency;
                                 $boat->per = $per;
@@ -4489,6 +4523,7 @@ class ListingController extends JsonApiController
                                 $caravan->onlinestore_id = $onlinestore_id;
 
                                 $caravan->title = $title;
+                                $caravan->meta_description = $seo;
                                 $caravan->price = $price;
                                 $caravan->currency = $currency;
                                 $caravan->per = $per;
@@ -4589,6 +4624,7 @@ class ListingController extends JsonApiController
                                 $car->onlinestore_id = $onlinestore_id;
 
                                 $car->title = $title;
+                                $car->meta_description = $seo;
                                 $car->price = $price;
                                 $car->currency = $currency;
                                 $car->per = $per;
@@ -4685,6 +4721,7 @@ class ListingController extends JsonApiController
                                 $moto->onlinestore_id = $onlinestore_id;
 
                                 $moto->title = $title;
+                                $moto->meta_description = $seo;
                                 $moto->price = $price;
                                 $moto->currency = $currency;
                                 $moto->per = $per;
@@ -4781,6 +4818,7 @@ class ListingController extends JsonApiController
                                 $scooter->onlinestore_id = $onlinestore_id;
 
                                 $scooter->title = $title;
+                                $scooter->meta_description = $seo;
                                 $scooter->price = $price;
                                 $scooter->currency = $currency;
                                 $scooter->per = $per;
@@ -4876,6 +4914,7 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->onlinestore_id = $onlinestore_id;
 
                                 $taxiaeroport->title = $title;
+                                $taxiaeroport->meta_description = $seo;
                                 $taxiaeroport->price = $price;
                                 $taxiaeroport->currency = $currency;
                                 $taxiaeroport->per = $per;
@@ -4973,6 +5012,7 @@ class ListingController extends JsonApiController
                                 $transportation->onlinestore_id = $onlinestore_id;
 
                                 $transportation->title = $title;
+                                $transportation->meta_description = $seo;
                                 $transportation->price = $price;
                                 $transportation->currency = $currency;
                                 $transportation->per = $per;
@@ -5071,6 +5111,7 @@ class ListingController extends JsonApiController
                                 $velo->onlinestore_id = $onlinestore_id;
 
                                 $velo->title = $title;
+                                $velo->meta_description = $seo;
                                 $velo->price = $price;
                                 $velo->currency = $currency;
                                 $velo->phone = $phone;

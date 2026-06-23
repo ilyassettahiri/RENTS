@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
 
-import TourPageView from 'src/sections/tour-page/tour-page-view';
+import ActivitiePageView from 'src/sections/activitie-page/activitie-page-view';
 import PropTypes from 'prop-types';
 
 // --- Helper Functions and Constants ---
@@ -25,9 +25,9 @@ function stripHtmlTags(html) {
 }
 
 // --- Deduplicated Data Fetching Function ---
-async function getTourData(url) {
+async function getActivityData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/tours/${url}`;
+  const listingEndpoint = `${API_URL}/activities/${url}`;
 
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
@@ -45,7 +45,7 @@ async function getTourData(url) {
     const res = await fetch(listingEndpoint, {
       method: 'GET',
       headers,
-      next: { revalidate: 3600 }, // Caches data for 1 hour
+      next: { revalidate: 3600 }, // Caches the data for 1 hour
     });
 
     if (!res.ok) {
@@ -54,7 +54,7 @@ async function getTourData(url) {
 
     return res.json();
   } catch (error) {
-    console.error('Failed to fetch tour data:', error);
+    console.error('Failed to fetch activity data:', error);
     return null;
   }
 }
@@ -62,15 +62,16 @@ async function getTourData(url) {
 // --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { city, type, url } = params;
-  const tourData = await getTourData(url);
+  const activityData = await getActivityData(url);
+
   const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
 
   let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Meilleur Circuit ${type} à ${displayCity} - Expériences sur Rents.ma`;
-  let listingDescription = `Découvrez les meilleurs circuits ${type} à ${displayCity}. Réservez votre prochaine aventure avec des annonces de confiance sur Rents.ma.`;
+  let listingTitle = `Meilleure Activité ${type} à ${displayCity} - Expérience sur Rents.ma`;
+  let listingDescription = `Découvrez la meilleure activité ${type} à ${displayCity}. Réservez votre prochaine aventure avec des annonces de confiance sur Rents.ma.`;
 
-  if (tourData?.data?.attributes) {
-    const attributes = tourData.data.attributes;
+  if (activityData?.data?.attributes) {
+    const attributes = activityData.data.attributes;
     listingTitle = attributes.title || listingTitle;
     const plainDescription = stripHtmlTags(attributes.description || '');
     listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
@@ -82,31 +83,36 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: listingDescription,
-    keywords: `Circuit ${type} à ${displayCity}, Tours ${type} à ${displayCity}, Meilleurs circuits à ${displayCity}`,
+    keywords: `Activités ${type} à ${displayCity}, Loisirs ${type} à ${displayCity}, Meilleures activités à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/tours/${city}/${type}/${url}`,
+      url: `https://rents.ma/fr/activities/${city}/${url}`,
       title: `${listingTitle}`,
       description: listingDescription,
       images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
     },
-    twitter: { card: 'summary_large_image', title: `${listingTitle}`, description: listingDescription, image: listingPicture },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${listingTitle}`,
+      description: listingDescription,
+      image: listingPicture,
+    },
     alternates: {
-      canonical: `https://rents.ma/fr/tours/${city}/${type}/${url}`,
+      canonical: `https://rents.ma/fr/activities/${city}/${url}`,
       languages: {
-        en: `https://rents.ma/en/tours/${city}/${type}/${url}`,
+        en: `https://rents.ma/en/activities/${city}/${url}`,
 
-        fr: `https://rents.ma/fr/tours/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/activities/${city}/${url}`,
       },
     },
   };
 }
 
 // --- Page Component ---
-export default async function TourPage({ params }) {
+export default async function ActivitiePage({ params }) {
   const { city, type, url } = params;
-  const serviceData = await getTourData(url);
+  const serviceData = await getActivityData(url);
 
   if (!serviceData || !serviceData.data) {
     notFound();
@@ -116,38 +122,41 @@ export default async function TourPage({ params }) {
   const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
 
   // --- Start of SEO & Schema Variable Generation ---
-  const listingTitle = attributes.title || `Circuit ${type} inoubliable`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Découvrez cette incroyable expérience de circuit.`;
+  const listingTitle = attributes.title || `Activité à ${displayCity}`;
+  const listingDescription = stripHtmlTags(attributes.description) || `Découvrez cette activité à ${displayCity}.`;
   const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-  const seoH2 = `Vivez un circuit ${type} exceptionnel au départ de ${displayCity}`;
+  const seoH2 = `Explorez ${type} à ${displayCity}: Une Expérience Inoubliable`;
 
-  const tourSchema = {
+  const activitySchema = {
     "@context": "https://schema.org",
-    "@type": "TouristTrip",
+    "@type": "Event",
     "name": listingTitle,
     "description": listingDescription.substring(0, 250),
     "image": listingPicture,
-    "touristType": type,
-    "provider": {
-      "@type": "Organization",
-      "name": attributes.seller?.name || "Rents.ma Tours",
-      "url": "https://rents.ma",
+    "startDate": new Date().toISOString(),
+    "endDate": "2026-12-31T23:59:59Z",
+    "location": {
+      "@type": "Place",
+      "name": displayCity,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": attributes.city || city,
+        "addressCountry": "MA",
+      },
     },
     "offers": {
       "@type": "Offer",
+      "url": `https://rents.ma/fr/activities/${city}/${url}`,
       "price": attributes.price || "0",
       "priceCurrency": "MAD",
       "availability": "https://schema.org/InStock",
-      "url": `https://rents.ma/fr/tours/${city}/${type}/${url}`,
+      "validFrom": new Date().toISOString(),
     },
-    "itinerary": {
-      "@type": "ItemList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "item": { "@type": "TouristAttraction", "name": `Circuit à ${displayCity}` },
-      }],
+    "organizer": {
+      "@type": "Organization",
+      "name": attributes.seller?.name || "RENTS.ma",
+      "url": "https://rents.ma",
     },
   };
 
@@ -156,19 +165,35 @@ export default async function TourPage({ params }) {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
-      { "@type": "ListItem", "position": 2, "name": "Circuits", "item": `https://rents.ma/fr/tours` },
-      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/tours/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/tours/${city}/${type}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/tours/${city}/${type}/${url}` },
+      { "@type": "ListItem", "position": 2, "name": "Activités", "item": "https://rents.ma/fr/activities" },
+      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/activities/${city}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/activities/${city}/${type}` },
+      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/activities/${city}/${url}` },
     ],
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": attributes.seller?.name || "RENTS.ma",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": attributes.address || "Adresse non fournie",
+      "addressLocality": attributes.city || city,
+      "postalCode": attributes.zip || "Code postal non fourni",
+      "addressCountry": "MA",
+    },
+    "url": `https://rents.ma/fr/activities/${city}/${url}`,
+    "telephone": attributes.phone ? `+212${attributes.phone}` : "",
   };
   // --- End of SEO & Schema Variable Generation ---
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
       {/* JSON-LD Schemas */}
-      <Script id="tour-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tourSchema) }} />
+      <Script id="activity-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(activitySchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
       {/* Visually Hidden Semantic HTML for SEO */}
       <article style={visuallyHidden}>
@@ -177,12 +202,12 @@ export default async function TourPage({ params }) {
         <p>{listingDescription}</p>
       </article>
 
-      <TourPageView params={params} serviceData={serviceData} />
+      <ActivitiePageView params={params} serviceData={serviceData} />
     </MainLayout>
   );
 }
 
-TourPage.propTypes = {
+ActivitiePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,

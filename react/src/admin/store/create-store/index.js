@@ -106,6 +106,15 @@ function CreateStore() {
   });
 
 
+  
+    const [seo, setSeo] = useState({
+      text: "",
+      error: false,
+      textError: "",
+    });
+  
+
+
   const [phone, setPhone] = useState({
     text: "0631724613",
     error: false,
@@ -157,6 +166,28 @@ function CreateStore() {
           : "",
     });
   };
+
+
+
+
+  const changeSeoHandler = (e) => {
+    const newText = e.target.value;
+  
+    setSeo((prevSeo) => ({
+      ...prevSeo,
+      text: newText,
+      error: newText.trim().length === 0 || newText.length > 255 || urlPattern.test(newText),
+      textError: newText.trim().length === 0
+        ? "The Seo is required."
+        : newText.length > 255
+        ? "The Seo cannot exceed 255 characters."
+        : urlPattern.test(newText)
+        ? "The Seo cannot contain a URL."
+        : "",
+    }));
+  };
+  
+  
   
   const changePhoneHandler = (e) => {
     const newValue = e.target.value;
@@ -309,6 +340,27 @@ function CreateStore() {
     }
 
 
+           
+      if (
+        seo.text.trim().length < 1 ||
+        seo.text.length > 255 ||
+        urlPattern.test(seo.text)
+      ) {
+        setIsSubmitting(false);
+        setSeo({
+          ...seo,
+          error: true,
+          textError:
+            seo.text.trim().length < 1
+              ? "The Seo name is required."
+              : seo.text.length > 255
+              ? "The Seo cannot exceed 255 characters."
+              : "The Seo cannot contain a URL.",
+        });
+        return;
+      }
+      
+
 
     if (selectedCategory.value.trim().length < 1) {
 
@@ -446,6 +498,7 @@ function CreateStore() {
     const formData = new FormData();
     formData.append("data[attributes][name]", name.text);
     formData.append('data[attributes][category]', selectedCategory.value);
+    formData.append('data[attributes][seo]', seo.text);
 
     formData.append("data[attributes][phone]", phone.text);
 
@@ -670,6 +723,30 @@ function CreateStore() {
           
         </Grid>
         
+
+            <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+              <SoftBox p={3}>
+
+                    
+
+                     <FormField
+                          type="text"
+                          placeholder="Eg: apartment for rent..."
+                          label={t("Meta Description")}
+                          name="seo"
+                          value={seo.text}
+                          onChange={changeSeoHandler}
+                          error={seo.error}
+                        />
+                        {seo.error && (
+                          <SoftTypography variant="caption" color="error" fontWeight="light">
+                            {seo.textError}
+                          </SoftTypography>
+                        )}
+
+
+              </SoftBox>
+            </Card>
 
 
 

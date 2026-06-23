@@ -241,6 +241,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -320,6 +321,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -407,6 +409,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -515,6 +518,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -601,6 +605,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -689,6 +694,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -773,6 +779,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -868,6 +875,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -958,6 +966,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1050,6 +1059,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1131,6 +1141,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1210,6 +1221,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1292,6 +1304,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1377,6 +1390,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1458,6 +1472,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1540,6 +1555,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1619,6 +1635,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1703,6 +1720,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,
@@ -1788,6 +1806,7 @@ class EditListingController extends Controller
                                         'id' => $this->listingcategory->id,
                                         'attributes' => [
                                             'title' => $this->listingcategory->title,
+                                            'seo' => $this->listingcategory->meta_description,
                                             'price' => $this->listingcategory->price,
                                             'description' => $this->listingcategory->description,
                                             'startdate' => $this->listingcategory->startdate,

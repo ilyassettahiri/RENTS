@@ -29,7 +29,7 @@ const FilterTime = dynamic(() => import('src/sections/components/listings/filter
   loading: () => <div style={{ height: 52, background: '#f0f0f0', borderRadius: 4 }} />, // skeleton
 });
 
-export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
+export default function ListingForm({ tour, action = 'Book Now' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
 
@@ -44,34 +44,6 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
 
 
 
-  const formatJobType = (jobtypee) => {
-    if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
-    return jobtypee
-    .toLowerCase()
-    .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
-    .trim()
-    .replace(/\s+/g, "-") // Replace spaces with hyphens
-    .replace(/-+/g, "-");
-  };
-
-
-  const type = category === 'services' || category === 'jobs'
-    ? formatJobType(jobtype)
-    : `${category}-for-rent`;
-
-
-  const getHref = () => {
-    if (category === 'services') {
-      return `${paths.career.root}/${city}/${type}/${url}`;
-    }
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${type}/${url}`;
-    }
-
-
-
-    return `${paths.travel.tour}/${city}/${category}/${type}/${url}`;
-  };
 
 
 
@@ -129,8 +101,12 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
 
 
 
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography sx={{ typography: 'h1' }}>Price</Typography>
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="center"
+              sx={{ width: '100%', textAlign: 'center' }}
+            >
               <ProductPrice
                 price={price}
                 per={per}
@@ -245,36 +221,29 @@ export default function ListingForm({ tour, action = 'Book via WhatsApp' }) {
 
             <Button
 
-              // href={`${paths.travel.checkout}/${category}/${url}`}
+              href={`${paths.travel.checkout}/${category}/${url}`}
 
               size="large"
               variant="contained"
               color="primary"
               onClick={() => {
 
-                // sessionStorage.setItem('startDate', startDate);
+                sessionStorage.setItem('startDate', startDate);
 
-                // sessionStorage.setItem('endDate', endDate);
+                sessionStorage.setItem('endDate', endDate);
 
 
-                const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
+                //const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+                //const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
 
-                window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+                //window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 
 
               }}
               sx={{ typography: 'subtitle0', mt: 2,  py: 3.5 }}
             >
 
-              {t(action)} ( <ProductPrice
-
-                    price={price}
-
-                    per={per}
-                    sx={{ typography: 'subtitle0' }}
-
-                    /> )
+              {t(action)}
             </Button>
           </Stack>
 

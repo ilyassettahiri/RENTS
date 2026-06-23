@@ -202,28 +202,14 @@ function EditListing() {
 
 
   const clickOpenHandler = (category, url, jobtype, city) => {
-    const formatJobType = (jobtype) => {
-      if (!jobtype) return ""; // Return an empty string if jobtype is null or undefined
-      return jobtype
-      .toLowerCase()
-      .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
-      .trim()
-      .replace(/\s+/g, "-") // Replace spaces with hyphens
-      .replace(/-+/g, "-"); 
-    };
-  
-    // Determine the type based on category
-    const type = (category === 'services' || category === 'jobs')
-      ? formatJobType(jobtype)
-      : `${category}-for-rent`;
-  
+    
    
     // Build the full URL based on category
     const baseUrl = category === 'services'
-      ? `en/${city}/${type}/${url}`
+      ? `en/${city}/${url}`
       : category === 'jobs'
-      ? `en/${city}/${type}/${url}`
-      : `en/${city}/${category}/${type}/${url}`; // Default URL for other categories
+      ? `en/${city}/${url}`
+      : `en/${city}/${category}/${url}`; // Default URL for other categories
     
       window.open(`https://rents.ma/${baseUrl}`, '_blank'); 
   };
@@ -607,6 +593,12 @@ function EditListing() {
 
 
 
+    const [seo, setSeo] = useState({
+      text: "",
+      error: false,
+      textError: "",
+    });
+
   const [address, setAddress] = useState({
     address: { value: "", error: false, textError: "" },
     city: { value: "", error: false, textError: "" },
@@ -910,6 +902,26 @@ function EditListing() {
   
 
 
+  const changeSeoHandler = (e) => {
+    const newText = e.target.value;
+  
+    setSeo((prevSeo) => ({
+      ...prevSeo,
+      text: newText,
+      error: newText.trim().length === 0 || newText.length > 255 || urlPattern.test(newText),
+      textError: newText.trim().length === 0
+        ? "The Seo is required."
+        : newText.length > 255
+        ? "The Seo cannot exceed 255 characters."
+        : urlPattern.test(newText)
+        ? "The Seo cannot contain a URL."
+        : "",
+    }));
+  };
+  
+  
+
+
 
   const changeDescriptionHandler = (newText) => {
     
@@ -1034,6 +1046,7 @@ function EditListing() {
         // Common fields
         const {
           title,
+          seo,
           description,
           startdate,
           enddate,
@@ -1098,6 +1111,8 @@ function EditListing() {
   
         // Set common data
         setTitle({ text: title, error: false, textError: "" });
+        setSeo({ text: seo, error: false, textError: "" });
+
         
 
         setDescription({
@@ -1887,6 +1902,29 @@ function EditListing() {
 
 
     if (
+      safeTrim(seo?.text).length < 1 ||
+      seo.text.length > 255 ||
+      urlPattern.test(seo.text)
+    ) {
+      setIsSubmitting(false);
+      setSeo({
+        ...seo,
+        error: true,
+        textError:
+          safeTrim(seo?.text).length < 1
+            ? "The Seo name is required."
+            : seo.text.length > 255
+            ? "The Seo cannot exceed 255 characters."
+            : "The Seo cannot contain a URL.",
+      });
+      return;
+    }
+    
+
+    
+
+
+    if (
       descNoTags.length < 1 ||
       urlPattern.test(description.value) ||
       imgPattern.test(description.value)
@@ -2204,6 +2242,7 @@ function EditListing() {
           attributes: {
               category: selectedCategory.value,
               title: title.text,
+              seo: seo.text,
               description: description.value,
               startdate: formattedStartDate,
               enddate: formattedEndDate,
@@ -2672,6 +2711,32 @@ function EditListing() {
                             />
                           </SoftBox>
                         </Card>
+
+
+                        <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+                          <SoftBox p={3}>
+
+                                
+
+                                <FormField
+                                      type="text"
+                                      placeholder="Eg: apartment for rent..."
+                                      label={t("Meta Description")}
+                                      name="seo"
+                                      value={seo.text}
+                                      onChange={changeSeoHandler}
+                                      error={seo.error}
+                                    />
+                                    {seo.error && (
+                                      <SoftTypography variant="caption" color="error" fontWeight="light">
+                                        {seo.textError}
+                                      </SoftTypography>
+                                    )}
+
+
+                          </SoftBox>
+                        </Card>
+
 
 
 

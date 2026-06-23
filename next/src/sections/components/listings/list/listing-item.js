@@ -88,7 +88,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
   const formattedDuration = dayjs(new Date(created_at)).fromNow();
 
-  const type = `${category}-for-rent`;
+
 
 
   const [opencall, setOpencall] = useState(null);
@@ -150,7 +150,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
         }}>
           {/* Carousel of Images */}
           <Box sx={{ position: 'relative' }}>
-            <CarouselBasic1 data={images} category={category} title={title} url={url} city={city} type={type} paths={paths}/>
+            <CarouselBasic1 data={images} category={category} title={title} url={url} city={city}  paths={paths}/>
 
             {/* Price and Favorite at the Top */}
             <Stack
@@ -220,7 +220,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                   <Link
                     component={RouterLink}
-                    href={`${paths.travel.tour}/${city}/${category}/${type}/${url}`}
+                    href={`${paths.travel.tour}/${city}/${category}/${url}`}
                     color="inherit"
                   >
                     <TextMaxLine sx={{ typography: 'bodyh6' }}  line={1}>
@@ -329,7 +329,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
                     onClick={() => {
                       const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                      const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${paths.travel.tour}/${city}/${category}/${type}/${url}`);
+                      const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${paths.travel.tour}/${city}/${category}/${url}`);
 
                       window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 
@@ -431,7 +431,7 @@ ListingsItem.defaultProps = {
 
 // CarouselBasic1 Component
 
-function CarouselBasic1({ data, category,title, url, city, type, paths }) {
+function CarouselBasic1({ data, category,title, url, city, paths }) {
   const carousel = useCarousel({
     axis: 'x',
 
@@ -448,7 +448,7 @@ function CarouselBasic1({ data, category,title, url, city, type, paths }) {
 
             <Link
               key={index}
-              href={`${paths.travel.tour}/${city}/${category}/${type}/${url}`}
+              href={`${paths.travel.tour}/${city}/${category}/${url}`}
               component={RouterLink}
 
             >
@@ -493,7 +493,6 @@ CarouselBasic1.propTypes = {
   data: PropTypes.array.isRequired,
   category: PropTypes.string.isRequired,
   city: PropTypes.string.isRequired,
-  type: PropTypes.string.isRequired,
   url: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   paths: PropTypes.object.isRequired,

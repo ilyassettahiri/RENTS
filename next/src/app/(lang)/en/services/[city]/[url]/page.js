@@ -86,18 +86,18 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/en/services/${city}/${type}/${url}`,
+      url: `https://rents.ma/en/services/${city}/${url}`,
       title: `${listingTitle}`,
       description: listingDescription,
       images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
     },
     twitter: { card: 'summary_large_image', title: `${listingTitle}`, description: listingDescription, image: listingPicture },
     alternates: {
-      canonical: `https://rents.ma/en/services/${city}/${type}/${url}`,
+      canonical: `https://rents.ma/en/services/${city}/${url}`,
       languages: {
-        en: `https://rents.ma/en/services/${city}/${type}/${url}`,
+        en: `https://rents.ma/en/services/${city}/${url}`,
 
-        fr: `https://rents.ma/fr/services/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/services/${city}/${url}`,
       },
     },
   };
@@ -160,7 +160,7 @@ export default async function ServicePage({ params }) {
       { "@type": "ListItem", "position": 2, "name": "Services", "item": `https://rents.ma/en/services` },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/services/${city}` },
       { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/services/${city}/${type}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/services/${city}/${type}/${url}` },
+      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/services/${city}/${url}` },
     ],
   };
   // --- End of SEO & Schema Variable Generation ---

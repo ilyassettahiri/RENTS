@@ -44,6 +44,7 @@ class OnlinestoreController extends JsonApiController
                     'id' => $onlinestore->id,
                     'attributes' => [
                         'name' => $onlinestore->name,
+                        'seo' => $onlinestore->meta_description,
                         'phone' => $onlinestore->phone,
                         'id' => $onlinestore->id,
 
@@ -235,7 +236,7 @@ class OnlinestoreController extends JsonApiController
 
 
         // Handle image uploads
-     /* if ($request->hasFile('data.attributes.picture')) {
+      /*if ($request->hasFile('data.attributes.picture')) {
             $picturefile = $request->file('data.attributes.picture');
             $picturePath = Storage::disk('public')->put('images', $picturefile, 'public');
             $picturerelativePath = '/' . str_replace('storage/', '', $picturePath); // Ensure the path is relative
@@ -253,6 +254,8 @@ class OnlinestoreController extends JsonApiController
 
         // Retrieve other input values
         $name = $request->input('data.attributes.name');
+        $seo = $request->input('data.attributes.seo');
+
         $description = $request->input('data.attributes.description');
 
         $phone = preg_replace('/\D/', '', $request->input('data.attributes.phone'));
@@ -286,6 +289,7 @@ class OnlinestoreController extends JsonApiController
         // Create a new Onlinestore instance
         $onlinestore = new Onlinestore();
         $onlinestore->name = $name;
+        $onlinestore->meta_description = $seo;
         $onlinestore->phone = $phone;
         $onlinestore->email = $email;
         $onlinestore->type = $type;
@@ -374,6 +378,8 @@ class OnlinestoreController extends JsonApiController
 
 
         $name = $request->input('attributes.name');
+        $seo = $request->input('attributes.seo');
+
         $description = $request->input('attributes.description');
 
         $phone = preg_replace('/\D/', '', $request->input('attributes.phone'));
@@ -413,6 +419,7 @@ class OnlinestoreController extends JsonApiController
 
 
         $onlinestore->name = $name;
+        $onlinestore->meta_description = $seo;
         $onlinestore->phone = $phone;
         $onlinestore->email = $email;
         $onlinestore->type = $type;

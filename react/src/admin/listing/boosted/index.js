@@ -360,28 +360,14 @@ function ListBoosted() {
 
 
   const clickOpenHandler = (category, url, jobtype, city) => {
-    const formatJobType = (jobtype) => {
-      if (!jobtype) return ""; // Return an empty string if jobtype is null or undefined
-      return jobtype
-      .toLowerCase()
-      .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
-      .trim()
-      .replace(/\s+/g, "-") // Replace spaces with hyphens
-      .replace(/-+/g, "-"); 
-    };
-  
-    // Determine the type based on category
-    const type = (category === 'services' || category === 'jobs')
-      ? formatJobType(jobtype)
-      : `${category}-for-rent`;
-  
+    
    
     // Build the full URL based on category
     const baseUrl = category === 'services'
-      ? `en/${city}/${type}/${url}`
+      ? `en/${city}/${url}`
       : category === 'jobs'
-      ? `en/${city}/${type}/${url}`
-      : `en/${city}/${category}/${type}/${url}`; // Default URL for other categories
+      ? `en/${city}/${url}`
+      : `en/${city}/${category}/${url}`; // Default URL for other categories
     
       window.open(`https://rents.ma/${baseUrl}`, '_blank'); 
   };

@@ -73,19 +73,6 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const router = useRouter();
 
-  const formatJobType = (jobtypee) => {
-    if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
-    return jobtypee
-    .toLowerCase()
-    .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
-    .trim()
-    .replace(/\s+/g, "-") // Replace spaces with hyphens
-    .replace(/-+/g, "-");
-  };
-
-  // Usage
-  const type = formatJobType(jobtype);
-
 
 
 
@@ -112,11 +99,11 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const getHref = () => {
     if (category === 'services') {
-      return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
+      return `${paths.career.root}/${city}/${url}`;  // Correct URL for services category
     }
 
     if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.job.root}/${city}/${url}`;  // Correct URL for jobs category
     }
     return ''; // Default return value if no conditions are met
 
@@ -308,7 +295,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
                     onClick={() => {
                         const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                        const message = encodeURIComponent(`Hello, I'm contacting you about this job on RENTS.ma : "${title}" - https://rents.ma${paths.job.root}/${city}/${type}/${url}`);
+                        const message = encodeURIComponent(`Hello, I'm contacting you about this job on RENTS.ma : "${title}" - https://rents.ma${paths.job.root}/${city}/${url}`);
 
                         window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 

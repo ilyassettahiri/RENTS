@@ -94,19 +94,6 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
   const router = useRouter();
 
-  const formatJobType = (jobtypee) => {
-    if (!jobtypee) return ""; // Return an empty string if jobtype is null or undefined
-    return jobtypee
-    .toLowerCase()
-    .replace(/[^a-z0-9\u00C0-\u017F\s-]/g, "-") // Replace special characters with hyphens
-    .trim()
-    .replace(/\s+/g, "-") // Replace spaces with hyphens
-    .replace(/-+/g, "-");
-  };
-
-  // Usage
-  const type = formatJobType(jobtype);
-
 
 
 
@@ -133,20 +120,20 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
   const getHref = () => {
     if (category === 'services') {
-      return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
+      return `${paths.career.root}/${city}/${url}`;  // Correct URL for services category
     }
 
 
     if (category === 'tours') {
-      return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.tour.tours}/${city}/${url}`;  // Correct URL for jobs category
     }
 
     if (category === 'excursions') {
-      return `${paths.excursion.excursions}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.excursion.excursions}/${city}/${url}`;  // Correct URL for jobs category
     }
 
     if (category === 'activities') {
-      return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.activitie.activities}/${city}/${url}`;  // Correct URL for jobs category
     }
 
     return ''; // Default return value if no conditions are met
@@ -538,21 +525,21 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
 
   const getHref = () => {
     if (category === 'services') {
-      return `${paths.career.root}/${city}/${type}/${url}`;  // Correct URL for services category
+      return `${paths.career.root}/${city}/${url}`;  // Correct URL for services category
     }
 
 
 
     if (category === 'tours') {
-      return `${paths.tour.tours}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.tour.tours}/${city}/${url}`;  // Correct URL for jobs category
     }
 
      if (category === 'excursions') {
-      return `${paths.excursion.excursions}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.excursion.excursions}/${city}/${url}`;  // Correct URL for jobs category
     }
 
     if (category === 'activities') {
-      return `${paths.activitie.activities}/${city}/${type}/${url}`;  // Correct URL for jobs category
+      return `${paths.activitie.activities}/${city}/${url}`;  // Correct URL for jobs category
     }
 
     return ''; // Default return value if no conditions are met
