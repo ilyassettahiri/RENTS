@@ -291,7 +291,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'excursions',
@@ -397,7 +397,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'excursions',
@@ -565,7 +565,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'excursions',
@@ -735,7 +735,7 @@ class SearchExcursionController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'excursions',

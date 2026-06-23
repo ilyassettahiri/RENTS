@@ -350,7 +350,7 @@ class ExcursionPageController extends JsonApiController
 
                     'category' => "excursions",
 
-                    'jobtype' => $service->tool_type,
+                    'type' => $service->type,
 
 
 
@@ -364,7 +364,7 @@ class ExcursionPageController extends JsonApiController
 
                     'specifications' => [
 
-                        'excursion_type' => $service->tool_type,
+                        'excursion_type' => $service->type,
 
                         'duration' => $service->condition,
                         'meeting_point' => $service->power_source,
@@ -479,7 +479,7 @@ class ExcursionPageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->tool_type,
+                            'type' => $recentlisting->type,
 
 
                             'images' => $recentlisting->servicesimg->map(function ($image) {

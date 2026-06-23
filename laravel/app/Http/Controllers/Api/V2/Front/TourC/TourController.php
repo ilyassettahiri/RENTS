@@ -83,7 +83,7 @@ class TourController extends JsonApiController
 
                             'averageRating' => $averageRating, // Include average rating
 
-                            'jobtype' => $service->type,
+                            'type' => $service->type,
 
                             'category' => 'tours',
                             'url' => $service->url,

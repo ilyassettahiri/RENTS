@@ -345,7 +345,7 @@ class ActivitiePageController extends JsonApiController
 
                     'category' => "activities",
 
-                    'jobtype' => $service->type,
+                    'type' => $service->type,
 
 
 
@@ -469,7 +469,7 @@ class ActivitiePageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->type,
+                            'type' => $recentlisting->type,
 
 
                             'images' => $recentlisting->servicesimg->map(function ($image) {

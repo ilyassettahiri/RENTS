@@ -141,7 +141,7 @@ function ListListing() {
           category: row.attributes.category,
           city: row.attributes.city,
           url: row.attributes.url,
-          jobtype: row.attributes.jobtype,
+         
           picture: row.attributes.picture,
         }));
     
@@ -293,7 +293,7 @@ function ListListing() {
             clickOpenHandler(
               params.row.category,  // Pass category
               params.row.url,       // Pass URL
-              params.row.jobtype,   // Pass jobtype
+              
               params.row.city        // Pass city
             )
           }

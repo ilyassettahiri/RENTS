@@ -79,7 +79,7 @@ return new class extends Migration
             $table->string('picture')->nullable();
 
 
-            $table->string('type_service',50)->nullable();
+            $table->string('type',50)->nullable();
 
             $table->string('languages')->nullable();
             $table->string('experience')->nullable();

@@ -209,29 +209,11 @@ class ListingController extends JsonApiController
         $user = Auth::user();
         $listings = Listing::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
-        $getJobOrServiceType = function ($listing) {
-            if ($listing->category === 'services') {
-                $service = Service::where('url', $listing->url)->first();
-                return $service ? $service->type_service : null;
-            } elseif ($listing->category === 'activities') {
-                $activitie = Activity::where('url', $listing->url)->first();
-                return $activitie ? $activitie->type : null;
-            } elseif ($listing->category === 'tours') {
-                $tour = Tour::where('url', $listing->url)->first();
-                return $tour ? $tour->type : null;
-            } elseif ($listing->category === 'excursions') {
-                $excursion = Excursion::where('url', $listing->url)->first();
-                return $excursion ? $excursion->type : null;
-            }
-
-
-            return null; // Return null if not jobs or services
-        };
 
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $listings->map(function ($listing) use ($user, $getJobOrServiceType) {
-                $jobtype = $getJobOrServiceType($listing);
+
 
 
                 return [
@@ -250,7 +232,7 @@ class ListingController extends JsonApiController
                         'user_id' => $listing->user_id,
                         'created_at' => $listing->created_at,
                         'updated_at' => $listing->updated_at,
-                        'jobtype' => $jobtype,
+
                     ],
                     'relationships' => [
                         'user' => [
@@ -338,7 +320,7 @@ class ListingController extends JsonApiController
             $category = $request->input('data.attributes.category');
             $city = strtolower($request->input('data.attributes.city'));
 
-            /*$manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -424,14 +406,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }*/
+            }
 
 
 
 
 
 
-            if ($request->hasFile('data.attributes.images')) {
+            /*if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -445,7 +427,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }
+            }*/
 
 
 
@@ -1918,7 +1900,7 @@ class ListingController extends JsonApiController
                                 // Storing additional data from servicesData
                                 $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
                                 $service->experience = $servicesData['experience'] ?? null;
-                                $service->type_service = $servicesData['type'] ?? null;
+                                $service->type = $servicesData['type'] ?? null;
                                 $service->education = $servicesData['education'] ?? null;
                                 $service->delivery_time = $servicesData['deliveryTime'] ?? null;
 
@@ -4373,7 +4355,7 @@ class ListingController extends JsonApiController
                                 // Storing additional data from servicesData
                                 $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
                                 $service->experience = $servicesData['experience'] ?? null;
-                                $service->type_service = $servicesData['type'] ?? null;
+                                $service->type = $servicesData['type'] ?? null;
                                 $service->education = $servicesData['education'] ?? null;
                                 $service->delivery_time = $servicesData['deliveryTime'] ?? null;
 

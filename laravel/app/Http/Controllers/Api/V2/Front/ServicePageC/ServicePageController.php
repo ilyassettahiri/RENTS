@@ -342,7 +342,7 @@ class ServicePageController extends JsonApiController
 
                     'category' => "services",
 
-                    'jobtype' => $service->type_service,
+                    'type' => $service->type,
 
 
 
@@ -356,7 +356,7 @@ class ServicePageController extends JsonApiController
 
                     'specifications' => [
 
-                        'type_service' => $service->type_service,
+                        'type' => $service->type,
 
                         'languages' => $service->languages,
                         'experience' => $service->experience,
@@ -462,7 +462,7 @@ class ServicePageController extends JsonApiController
                             'created_at' => $recentlisting->created_at->toIso8601String(),
                             'picture' => $recentlisting->picture,
                             'phone' => $recentlisting->phone,
-                            'jobtype' => $recentlisting->type_service,
+                            'type' => $recentlisting->type,
 
 
                             'images' => $recentlisting->servicesimg->map(function ($image) {

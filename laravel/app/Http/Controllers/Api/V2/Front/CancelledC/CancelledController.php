@@ -213,40 +213,6 @@ class CancelledController extends JsonApiController
         $articles = Article::all();
 
 
-        $getJobOrServiceType = function ($listing) {
-            $removeSpecialCharacters = function ($string) {
-                // Replace special characters with hyphens, keep accented characters
-                $string = preg_replace('/[^a-zA-Z0-9\p{L}\s-]/u', '-', $string); // Allow letters, digits, spaces, hyphens, and accented characters
-
-                // Replace multiple hyphens with a single hyphen
-                $string = preg_replace('/-+/', '-', $string);
-
-                // Replace spaces with hyphens, trim, and convert to lowercase
-                return strtolower(trim(preg_replace('/\s+/', '-', $string), '-'));
-            };
-
-            if ($listing->category === 'jobs') {
-                $job = Job::where('url', $listing->url)->first();
-                return $job ? $removeSpecialCharacters($job->responsibilities) : null;
-            } elseif ($listing->category === 'services') {
-                $service = Service::where('url', $listing->url)->first();
-                return $service ? $removeSpecialCharacters($service->type_service) : null;
-            } elseif ($listing->category === 'restaurants') {
-                $restaurant = Mobilier::where('url', $listing->url)->first();
-                return $restaurant ? $removeSpecialCharacters($restaurant->theme) : null;
-            } elseif ($listing->category === 'activities') {
-                $activitie = Activity::where('url', $listing->url)->first();
-                return $activitie ? $removeSpecialCharacters($activitie->type) : null;
-            } elseif ($listing->category === 'tours') {
-                $tour = Tour::where('url', $listing->url)->first();
-                return $tour ? $removeSpecialCharacters($tour->brand_name) : null;
-            } elseif ($listing->category === 'excursions') {
-                $excursion = Excursion::where('url', $listing->url)->first();
-                return $excursion ? $removeSpecialCharacters($excursion->tool_type) : null;
-            }
-
-            return null; // Return null if not jobs or services
-        };
 
 
 
@@ -254,9 +220,8 @@ class CancelledController extends JsonApiController
 
         // Ensure JSON:API compliance
         return response()->json([
-            'listings' => $listings->map(function ($listing) use ($getJobOrServiceType) {
+            'listings' => $listings->map(function ($listing) {
 
-                $jobtype = $getJobOrServiceType($listing);
 
                 return [
                     'type' => 'listings',
@@ -267,7 +232,7 @@ class CancelledController extends JsonApiController
                         'title' => $listing->title,
                         'city' => $listing->city,
                         'price' => $listing->price,
-                        'type' => $jobtype,
+
                         'status' => $listing->status,
                         'picture' => $listing->picture,
                         'id' => $listing->id,

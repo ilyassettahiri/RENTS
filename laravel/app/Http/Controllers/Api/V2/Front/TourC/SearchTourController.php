@@ -288,7 +288,7 @@ class SearchTourController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'tours',
@@ -393,7 +393,7 @@ class SearchTourController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'tours',
@@ -560,7 +560,7 @@ class SearchTourController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'tours',
@@ -730,7 +730,7 @@ class SearchTourController extends JsonApiController
 
                         'phone' => $service->phone,
                         'averageRating' => $averageRating, // Include average rating
-                        'jobtype' => $service->type,
+                        'type' => $service->type,
 
 
                         'category' => 'tours',

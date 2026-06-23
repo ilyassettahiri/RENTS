@@ -85,7 +85,7 @@ class ServiceController extends JsonApiController
 
                             'averageRating' => $averageRating, // Include average rating
 
-                            'jobtype' => $service->type_service,
+                            'type' => $service->type,
 
                             'category' => 'services',
                             'url' => $service->url,

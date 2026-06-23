@@ -83,7 +83,7 @@ class ActivitieController extends JsonApiController
 
                             'averageRating' => $averageRating, // Include average rating
 
-                            'jobtype' => $service->type,
+                            'type' => $service->type,
 
                             'category' => 'activities',
                             'url' => $service->url,

@@ -194,7 +194,7 @@ function EditListing() {
 
   const category= data?.category;
   const url= data?.url;
-  const jobtype= data?.jobtype;
+  
   const city= data?.city;
 
 

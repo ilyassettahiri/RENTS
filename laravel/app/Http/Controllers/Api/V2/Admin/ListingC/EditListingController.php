@@ -1175,13 +1175,12 @@ class EditListingController extends Controller
                                             'id' => $this->listingcategory->id,
                                             'url' => $this->listingcategory->url,
                                             'created_at' => $this->listingcategory->created_at,
-                                            'jobtype' => $this->listingcategory->type_service,
 
 
                                             'services' => [
                                                 'languages' => explode(', ', $this->listingcategory->languages),
                                                 'experience' => $this->listingcategory->experience,
-                                                'type' => $this->listingcategory->type_service,
+                                                'type' => $this->listingcategory->type,
 
                                                 'education' => $this->listingcategory->education,
                                                 'deliveryTime' => $this->listingcategory->delivery_time,
