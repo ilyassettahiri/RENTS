@@ -11,7 +11,7 @@ class Reviewsimg extends Model
 {
 
 
-    protected $fillable = ['reviews_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function reviewsimg(): BelongsTo {
 

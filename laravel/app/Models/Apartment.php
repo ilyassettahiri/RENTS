@@ -19,7 +19,7 @@ class Apartment extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id','per','address','city','zip','country','phone','onlinestore_id','startdate','enddate','title','description','price','url','user_id','picture','elevator'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

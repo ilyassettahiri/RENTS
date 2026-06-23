@@ -14,12 +14,7 @@ class Invoice extends Model
 
 
 
-
-    protected $fillable = [
-        'name',
-
-        'user_id',
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

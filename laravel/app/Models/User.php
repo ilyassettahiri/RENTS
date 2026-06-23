@@ -127,14 +127,8 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasRoles, Notifiable;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'profile_image',
-        'phone_number',
-        'address','city','zip','country', 'first_name', 'last_name',
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
     protected $hidden = [
         'password',

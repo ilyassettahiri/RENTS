@@ -11,7 +11,7 @@ class Caravansimg extends Model
 {
 
 
-    protected $fillable = ['caravan_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function caravansimg(): BelongsTo {
 

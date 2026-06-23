@@ -16,16 +16,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Collection extends Model
 {
-    protected $fillable = [
-        'name',
-        'picture',
-        'description',
-        'per',
-        'typeb',
+       protected $guarded = ['id', 'created_at', 'updated_at'];
 
-        'user_id',
-        'onlinestore_id',
-    ];
 
     public function items(): HasMany
     {

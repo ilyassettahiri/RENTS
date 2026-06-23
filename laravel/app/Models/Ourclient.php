@@ -12,10 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Ourclient extends Model
 {
 
-    protected $fillable = [
-        'name',
-        'picture',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
 
 }

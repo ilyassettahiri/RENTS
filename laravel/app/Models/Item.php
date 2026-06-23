@@ -25,15 +25,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Item extends Model
 {
-    protected $fillable = [
-        'name',
-        'status',
-        'excerpt',
-        'description',
-        'image',
-        'is_on_homepage',
-        'date_at',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
     protected $casts = [
         'status'         => ItemStatus::class,

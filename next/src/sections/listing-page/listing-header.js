@@ -161,9 +161,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
       return `${paths.excursion.excursions}/${city}/${url}`;  // Correct URL for jobs category
     }
 
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${url}`;
-    }
+
 
 
 

@@ -16,10 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Tag extends Model
 {
-    protected $fillable = [
-        'name',
-        'color',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
     public function items(): BelongsToMany
     {

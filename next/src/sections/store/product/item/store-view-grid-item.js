@@ -66,14 +66,11 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
 
 
 
-
   const getHref = () => {
     if (category === 'services') {
       return `${paths.career.root}/${city}/${url}`;
     }
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${url}`;
-    }
+
 
 
 

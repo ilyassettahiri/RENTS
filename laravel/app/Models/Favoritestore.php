@@ -14,11 +14,7 @@ class Favoritestore extends Model
 {
 
 
-    protected $fillable = [ 'seller_id','user_id','title','status','listing_old','category','url',
-
-    'name' ,'picture','address','city','zip','country','profile_picture','onlinestore_id'
-
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
     public function user(): BelongsTo {

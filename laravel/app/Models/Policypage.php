@@ -17,7 +17,7 @@ class Policypage extends Model
 
 
 
-    protected $fillable = ['privacy', 'termcondition'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

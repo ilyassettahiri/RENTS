@@ -19,7 +19,7 @@ use App\Models\Reservation;
 class Tour extends Model
 {
 
-    protected $fillable = ['collection_id','discount_id','per','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

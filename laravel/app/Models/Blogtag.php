@@ -15,7 +15,7 @@ use App\Models\Article;
 class Blogtag extends Model
 {
 
-    protected $fillable = ['name'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

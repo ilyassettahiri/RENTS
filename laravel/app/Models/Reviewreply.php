@@ -15,18 +15,8 @@ class Reviewreply extends Model
 
 
 
-    protected $fillable = [
+       protected $guarded = ['id', 'created_at', 'updated_at'];
 
-
-        'review_id',
-        'user_id',
-        'message',
-        'name',
-        'email',
-
-
-
-    ];
 
 
     public function user(): belongsTo {

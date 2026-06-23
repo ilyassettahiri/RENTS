@@ -11,7 +11,7 @@ class Scootersimg extends Model
 {
 
 
-    protected $fillable = ['scooter_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function scootersimg(): BelongsTo {
 

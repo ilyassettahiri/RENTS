@@ -18,12 +18,7 @@ class Faq extends Model
 {
 
 
-    protected $fillable = [
-        'question',
-        'answer',
-        'faqsubject_id',
-
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

@@ -12,7 +12,7 @@ class Blogcategory extends Model
 {
 
 
-    protected $fillable = ['name', 'thumb'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

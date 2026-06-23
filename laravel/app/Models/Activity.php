@@ -19,7 +19,7 @@ class Activity extends Model
 {
 
 
-    protected $fillable = ['per','address','city','zip','country','phone','startdate','enddate','collection_id','discount_id', 'onlinestore_id','title','description','price','url','user_id','picture','type'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

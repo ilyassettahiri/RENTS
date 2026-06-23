@@ -12,7 +12,7 @@ class Carsimg extends Model
 
 
 
-    protected $fillable = ['car_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function carsimg(): BelongsTo {
 

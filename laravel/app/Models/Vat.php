@@ -13,16 +13,8 @@ class Vat extends Model
 {
 
 
-    protected $fillable = [
-        'name',
-        'city',
-        'state',
-        'percentage',
-        'applies_to',
-        'requirements',
-        'purchaseamount',
-        'user_id',
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
 
 

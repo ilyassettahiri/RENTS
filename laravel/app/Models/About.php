@@ -12,16 +12,8 @@ class About extends Model
 {
 
 
-    protected $fillable = [
-        'large_picture',
-        'profile_picture',
-        'title',
-        'content',
-        'job',
-        'successful_hiring',
-        'partner',
-        'employee',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
 
 

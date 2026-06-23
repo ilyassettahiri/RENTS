@@ -16,10 +16,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Category extends Model
 {
-    protected $fillable = [
-        'name',
-        'description',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
     public function items(): HasMany
     {

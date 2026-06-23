@@ -11,16 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class Shipping extends Model
 {
-    protected $fillable = [
-        'name',
-        'city',
-        'state',
-        'cost',
-        'applies_to',
-        'requirements',
-        'purchaseamount',
-        'user_id',
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
 
 

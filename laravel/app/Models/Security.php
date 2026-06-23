@@ -13,6 +13,6 @@ class Security extends Model
 {
 
 
-    protected $fillable = ['name','password' ,'status'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 }

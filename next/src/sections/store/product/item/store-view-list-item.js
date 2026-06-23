@@ -70,14 +70,11 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
   const { id, category, url, city, title } = product.attributes;
 
 
-
   const getHref = () => {
     if (category === 'services') {
       return `${paths.career.root}/${city}/${url}`;
     }
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${url}`;
-    }
+
 
 
     if (category === 'activities') {

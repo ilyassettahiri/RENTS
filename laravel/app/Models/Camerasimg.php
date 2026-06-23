@@ -11,7 +11,7 @@ class Camerasimg extends Model
 {
 
 
-    protected $fillable = ['camera_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function camerasimg(): BelongsTo {
 

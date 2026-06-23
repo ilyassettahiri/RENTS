@@ -14,7 +14,7 @@ class Guarantee extends Model
 
 
 
-    protected $fillable = ['user_id','name','email' ,'status'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

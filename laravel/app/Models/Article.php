@@ -30,10 +30,8 @@ class Article extends Model
 
 
 
-    protected $fillable = ['blog_id', 'title','actor','url', 'content', 'category', 'tag', 'thumb', 'blogcategory_id'
-                            , 'author_id'
+    protected $guarded = ['id', 'created_at', 'updated_at'];
 
-                            ];
 
 
 

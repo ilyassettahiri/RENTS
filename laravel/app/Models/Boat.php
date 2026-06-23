@@ -20,7 +20,7 @@ class Boat extends Model
 
 
 
-    protected $fillable = ['collection_id','discount_id','per','address','city','onlinestore_id','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','brand_name'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

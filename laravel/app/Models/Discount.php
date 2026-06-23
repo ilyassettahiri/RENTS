@@ -15,14 +15,7 @@ class Discount extends Model
 
 
 
-    protected $fillable = [
-        'code',
-        'discountvalue',
-        'applies_to',
-        'requirements',
-        'purchaseamount',
-        'user_id',
-    ];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

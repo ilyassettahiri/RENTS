@@ -12,7 +12,7 @@ class Motosimg extends Model
 
 
 
-    protected $fillable = ['moto_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function motosimg(): BelongsTo {
 

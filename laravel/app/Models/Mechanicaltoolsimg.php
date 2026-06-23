@@ -11,7 +11,7 @@ class Mechanicaltoolsimg extends Model
 {
 
 
-    protected $fillable = ['mechanicaltool_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function mechanicaltoolsimg(): BelongsTo {
 

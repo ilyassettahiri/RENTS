@@ -11,7 +11,7 @@ class Taxiaeroportsimg extends Model
 {
 
 
-    protected $fillable = ['taxiaeroport_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function taxiaeroportsimg(): BelongsTo {
 

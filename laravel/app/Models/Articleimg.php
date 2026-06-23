@@ -16,7 +16,7 @@ class Articleimg extends Model
 
 
 
-    protected $fillable = ['article_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function article(): BelongsTo {
 

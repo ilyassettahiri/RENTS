@@ -18,13 +18,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Customer extends Model
 {
-    protected $fillable = ['name','email' ,'address','city','zip','country','phone','status','user_id','category','listings_thumb','listings_title','listings_price','url',
+       protected $guarded = ['id', 'created_at', 'updated_at'];
 
-    'listing_id' ,'surf_id','camera_id','tour_id','excursion_id', 'apartment_id','riad_id','villa_id','activity_id','electricaltool_id','mechanicaltool_id','service_id',
-
-    'boat_id','caravan_id','car_id','moto_id','scooter_id','taxiaeroport_id','transportation_id','velo_id',
-
-    ];
 
 
     public function user(): BelongsTo {

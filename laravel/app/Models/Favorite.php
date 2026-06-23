@@ -13,15 +13,8 @@ class Favorite extends Model
 {
 
 
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
-    protected $fillable = [ 'seller_id','user_id','title','status','listing_old','city','picture','price','category','url',
-
-    'surf_id','camera_id','tour_id','excursion_id', 'apartment_id','riad_id','villa_id','activity_id','electricaltool_id','mechanicaltool_id',
-
-    'service_id','boat_id','caravan_id','car_id','moto_id','scooter_id','taxiaeroport_id','transportation_id','velo_id',
-
-
-];
 
 
     public function user(): BelongsTo {

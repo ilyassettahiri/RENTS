@@ -19,7 +19,7 @@ class Villa extends Model
 {
 
 
-    protected $fillable = ['collection_id','discount_id','per','onlinestore_id','address','city','zip','country','phone','startdate','enddate','title','description','price','url','user_id','picture','garage'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

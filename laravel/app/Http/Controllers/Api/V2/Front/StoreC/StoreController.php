@@ -573,26 +573,9 @@ class StoreController extends JsonApiController
 
 
 
-                                $getJobOrServiceType = function ($listing) {
-                                    if ($listing->category === 'services') {
-                                        $service = Service::where('url', $listing->url)->first();
-                                        return $service ? $service->responsibilities : null;
-                                    } elseif ($listing->category === 'activities') {
-                                        $activity = Activity::where('url', $listing->url)->first();
-                                        return $activity ? $activity->type : null;
-                                    }  elseif ($listing->category === 'excursions') {
-                                        $excursion = Excursion::where('url', $listing->url)->first();
-                                        return $excursion ? $excursion->type : null;
-                                    } elseif ($listing->category === 'tours') {
-                                        $tour = Tour::where('url', $listing->url)->first();
-                                        return $tour ? $tour->type : null;
-                                    }
-                                    return null; // Return null if category is not handled
-                                };
 
 
 
-                                $jobtype = $getJobOrServiceType($listing);
 
 
                             return [
@@ -612,7 +595,7 @@ class StoreController extends JsonApiController
                                     'city' => $listing->city,
 
 
-                                    'jobtype' => $jobtype,
+
                                     'created_at' => $listing->created_at,
                                     //'listing_city' => $listing->city,
 

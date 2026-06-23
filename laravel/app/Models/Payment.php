@@ -12,6 +12,6 @@ class Payment extends Model
 {
 
 
-    protected $fillable = ['name','email' ,'status'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 }

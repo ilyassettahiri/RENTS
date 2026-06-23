@@ -17,26 +17,7 @@ class Review extends Model
 {
 
 
-    protected $fillable = ['like','rating','name','email' ,'description','status','user_id','onlinestore_id' ,'category','listings_thumb','listings_title','listings_price','url',
-
-    'listing_id','surf_id','camera_id','tour_id','excursion_id',
-
-    'apartment_id','riad_id','villa_id',
-
-    'activity_id',
-
-
-
-    'electricaltool_id','mechanicaltool_id',
-
-    'service_id',
-
-    'boat_id','caravan_id','car_id','moto_id','scooter_id','taxiaeroport_id','transportation_id','velo_id',
-
-
-
-
-];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

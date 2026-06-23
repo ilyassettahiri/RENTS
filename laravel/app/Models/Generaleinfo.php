@@ -12,31 +12,7 @@ class Generaleinfo extends Model
 {
 
 
-    protected $fillable = [
-        'name',
-        'address',
-        'city',
-        'state',
-        'country',
-        'zip',
-        'phone',
-        'email',
-        'website',
-        'facebook',
-        'twitter',
-        'instagram',
-        'linkedin',
-        'pinterest',
-        'telegram',
-        'tiktok',
-        'youtube',
-        'picture1',
-        'picture2',
-        'picture3',
-        'picture4',
-        'description',
-    ];
-
+     protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 

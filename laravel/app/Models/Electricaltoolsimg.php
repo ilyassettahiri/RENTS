@@ -11,7 +11,7 @@ class Electricaltoolsimg extends Model
 {
 
 
-    protected $fillable = ['electricaltool_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function electricaltoolsimg(): BelongsTo {
 

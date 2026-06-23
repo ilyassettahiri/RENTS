@@ -9,10 +9,8 @@ class Conversation extends Model
 {
     use HasFactory;
 
-    protected $fillable=[
-        'receiver_id',
-        'sender_id'
-    ];
+       protected $guarded = ['id', 'created_at', 'updated_at'];
+
 
 
     public function messages()

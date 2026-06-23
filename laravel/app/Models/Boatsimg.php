@@ -12,7 +12,7 @@ class Boatsimg extends Model
 
 
 
-    protected $fillable = ['boat_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function boatsimg(): BelongsTo {
 

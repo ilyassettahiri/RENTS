@@ -9,7 +9,7 @@ class Landingpageimg extends Model
 {
 
 
-    protected $fillable = ['landingpage_id','picture', 'alttext','picturesmall','picturesxlarge'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
     public function landingpageimg(): BelongsTo {
 

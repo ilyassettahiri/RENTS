@@ -111,7 +111,7 @@ class Onlinestore extends Model
 {
 
 
-    protected $fillable = ['verified','status','featured','per','url','profile_picture','user_id','name','email','phone','type','description' ,'picture','address','city','zip','country'];
+   protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
 
