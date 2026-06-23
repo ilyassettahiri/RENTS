@@ -90,7 +90,7 @@ export default function ServiceItem({ job, favorites = [], onFavoriteToggle }) {
 
   const { attributes } = job;
 
-  const { title, city,phone,jobtype, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
+  const { title, city,phone, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
 
   const router = useRouter();
 
@@ -517,7 +517,7 @@ ServiceItem.defaultProps = {
 
 // CarouselBasic1 Component
 
-function CarouselBasic1({ data, category, title, url, city, type, paths }) {
+function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({
     autoplay: false,
   });

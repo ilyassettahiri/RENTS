@@ -257,7 +257,7 @@ StoreViewListItem.defaultProps = {
 };
 
 
-function CarouselBasic1({ data, category, title, url, city, type, paths }) {
+function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({
     autoplay: false,
   });
@@ -269,9 +269,7 @@ function CarouselBasic1({ data, category, title, url, city, type, paths }) {
     if (category === 'services') {
       return `${paths.career.root}/${city}/${url}`;
     }
-    if (category === 'jobs') {
-      return `${paths.job.root}/${city}/${url}`;
-    }
+
 
 
     if (category === 'activities') {

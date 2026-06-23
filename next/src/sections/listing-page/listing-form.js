@@ -40,7 +40,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
   const paths = getPaths(currentLang.value);
 
   const { attributes } = tour;
-  const { price,per,city,jobtype, title, category, url, startdate, enddate, reservations, phone } = attributes;
+  const { price,per,city, title, category, url, startdate, enddate, reservations, phone } = attributes;
 
 
 
@@ -233,10 +233,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                 sessionStorage.setItem('endDate', endDate);
 
 
-                //const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                //const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`);
 
-                //window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
 
 
               }}

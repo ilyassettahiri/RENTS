@@ -68,7 +68,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const { attributes } = job;
 
-  const { title, city,phone,jobtype, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
+  const { title, city,phone, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
 
 
   const router = useRouter();
@@ -201,9 +201,7 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
                                   </Link>
 
 
-                                  <Typography variant="body2" sx={{ color: 'info.main' }}>
-                                    {jobtype}
-                                  </Typography>
+
 
                                   <Stack direction="row"  spacing={1} >
                                     <Typography sx={{ typography: 'caption',color: 'text.disabled' }}>
