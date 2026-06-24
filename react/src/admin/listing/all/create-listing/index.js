@@ -470,7 +470,7 @@ function CreateListing() {
       bathrooms: '',
       view: '',
       facilities: [],
-      amenities: [],
+      kitchen: [],
       services: [],
       moreDetails: [],
 

@@ -446,25 +446,26 @@ function EditListing() {
  
   
 
+   
 
-  const [riadsData, setRiadsData] = useState({
 
-    surface: '',
+    const [riadsData, setRiadsData] = useState({
 
-    securitySystem: [],
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    view: '',
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
+      surface: '',
+      
+      securitySystem: [],
+      rooms: '',
+      livingRooms: '',
+      bedrooms: '',
+      bathrooms: '',
+      view: '',
+      facilities: [],
+      kitchen: [],
+      services: [],
+      moreDetails: [],
 
-  });
+    });
 
-  
   
 
   const [scootersData, setScootersData] = useState({
@@ -1318,7 +1319,7 @@ function EditListing() {
               surface: fetchedData.riads.surface || '',
 
               facilities: fetchedData.riads.facilities || [],
-              amenities: fetchedData.riads.amenities || [],
+              kitchen: fetchedData.riads.kitchen || [],
               services: fetchedData.riads.services || [],
               moreDetails: fetchedData.riads.moreDetails || [],
             });

@@ -24,14 +24,14 @@ class UsersSeeder extends Seeder
             'name' => 'ilyass',
             'email' => 'contact.us.forum@gmail.com',
             'password' => 'secret',
-            'profile_image' => env('APP_URL').'logo/admin.jpg'
+            'profile_image' => '/logo/admin.jpg'
         ])->assignRole('seller');
 
         User::create([
             'name' => 'ilyassett',
             'email' => 'ilyass.ettahiri.20@gmail.com',
             'password' => 'secret',
-            'profile_image' => env('APP_URL').'logo/creator.jpg'
+            'profile_image' => '/logo/creator.jpg'
         ])->assignRole('super-admin');
 
 

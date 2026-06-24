@@ -212,7 +212,7 @@ class ListingController extends JsonApiController
 
         // Ensure JSON:API compliance
         return response()->json([
-            'data' => $listings->map(function ($listing) use ($user, $getJobOrServiceType) {
+            'data' => $listings->map(function ($listing) use ($user) {
 
 
 
@@ -1097,9 +1097,12 @@ class ListingController extends JsonApiController
                                 $riad->entire_home = $riadsData['entire_home'] ?? null;
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
-                                $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
 
 
+
+                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
+                                $riad->services = is_array($riadsData['services']) ? implode(', ', $riadsData['services']) : $riadsData['services'];
+                                $riad->facilities = is_array($riadsData['facilities']) ? implode(', ', $riadsData['facilities']) : $riadsData['facilities'];
 
 
 
@@ -2397,7 +2400,10 @@ class ListingController extends JsonApiController
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
                                 $moto->speed = $motosData['speed'] ?? null;
-                                $moto->toolkit = $motosData['toolkit'] ?? null;
+
+
+                                $moto->toolkit = is_array($motosData['toolkit']) ? implode(', ', $motosData['toolkit']) : $motosData['toolkit'];
+
                                 $moto->intercom = $motosData['intercom'] ?? null;
 
 
@@ -3048,7 +3054,9 @@ class ListingController extends JsonApiController
         $answerb     = $request->input('attributes.answerb');
 
         $questionc   = $request->input('attributes.questionc');
-        $answerc     = $request->input('data.attributes.answerc');
+        $answerc     = $request->input('attributes.answerc');
+
+
 
         // Policy fields
         $policiea    = $request->input('attributes.policiea');
@@ -3712,6 +3720,11 @@ class ListingController extends JsonApiController
                                 $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
                                 $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
+
+
+                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
+                                $riad->services = is_array($riadsData['services']) ? implode(', ', $riadsData['services']) : $riadsData['services'];
+                                $riad->facilities = is_array($riadsData['facilities']) ? implode(', ', $riadsData['facilities']) : $riadsData['facilities'];
 
 
 
@@ -4746,7 +4759,9 @@ class ListingController extends JsonApiController
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
                                 $moto->speed = $motosData['speed'] ?? null;
-                                $moto->toolkit = $motosData['toolkit'] ?? null;
+
+                                $moto->toolkit = is_array($motosData['toolkit']) ? implode(', ', $motosData['toolkit']) : $motosData['toolkit'];
+
                                 $moto->intercom = $motosData['intercom'] ?? null;
 
 

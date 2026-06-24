@@ -277,9 +277,9 @@ class EditListingController extends Controller
                                                 'surfCategory' => $this->listingcategory->surf_category,
                                                 'surfTypes' => $this->listingcategory->board_types,
                                                 'surfingSize' => $this->listingcategory->board_size,
-                                                'surfWetsuits' => explode(', ', $this->listingcategory->wetsuits),
-                                                'surfOther' => explode(', ', $this->listingcategory->surf_other),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'surfWetsuits' => $this->listingcategory->wetsuits,
+                                                'surfOther' => $this->listingcategory->surf_other,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -361,10 +361,10 @@ class EditListingController extends Controller
                                                 'exposureControl' => $this->listingcategory->exposure_control,
                                                 'imageResolution' => $this->listingcategory->image_resolution,
                                                 'condition' => $this->listingcategory->condition,
-                                                'connectivity' => explode(', ', $this->listingcategory->connectivity),
+                                                'connectivity' => $this->listingcategory->connectivity,
                                                 'memory' => $this->listingcategory->memory,
                                                 'lens' => $this->listingcategory->lens,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -471,10 +471,10 @@ class EditListingController extends Controller
                                                 'duration' => $this->listingcategory->duration,
                                                 'departure' => $this->listingcategory->pickup,
                                                 'cancellation' => $this->listingcategory->cancellation,
-                                                'includes' => explode(', ', $this->listingcategory->not_included),
-                                                'language' => explode(', ', $this->listingcategory->language),
-                                                'bring' => explode(', ', $this->listingcategory->bring),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'includes' => $this->listingcategory->not_included,
+                                                'language' => $this->listingcategory->language,
+                                                'bring' => $this->listingcategory->bring,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -559,11 +559,11 @@ class EditListingController extends Controller
                                                 'livingRooms' => $this->listingcategory->living_rooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
-                                                'securitySystem' => explode(', ', $this->listingcategory->security_system),
-                                                'kitchen' => explode(', ', $this->listingcategory->equipped_kitchen),
-                                                'service' => explode(', ', $this->listingcategory->service),
-                                                'facilities' => explode(', ', $this->listingcategory->facilities),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'securitySystem' => $this->listingcategory->security_system,
+                                                'kitchen' => $this->listingcategory->equipped_kitchen,
+                                                'service' => $this->listingcategory->service,
+                                                'facilities' => $this->listingcategory->facilities,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -644,7 +644,7 @@ class EditListingController extends Controller
                                             'riads' => [
                                                 'entire_home' => $this->listingcategory->entire_home,
                                                 'doorkeeper' => $this->listingcategory->doorkeeper,
-                                                'securitySystem' => explode(', ', $this->listingcategory->security_system),
+                                                'securitySystem' => $this->listingcategory->security_system,
                                                 'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
 
 
@@ -659,7 +659,7 @@ class EditListingController extends Controller
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'garden' => $this->listingcategory->garden,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -734,11 +734,11 @@ class EditListingController extends Controller
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
                                                 'view' => $this->listingcategory->view,
-                                                'securitySystem' => explode(', ', $this->listingcategory->security_system),
-                                                'facilities' => explode(', ', $this->listingcategory->facilities),
-                                                'amenities' => explode(', ', $this->listingcategory->amenities),
-                                                'services' => explode(', ', $this->listingcategory->services),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'securitySystem' => $this->listingcategory->security_system,
+                                                'facilities' => $this->listingcategory->facilities,
+                                                'amenities' => $this->listingcategory->amenities,
+                                                'services' => $this->listingcategory->services,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -825,14 +825,14 @@ class EditListingController extends Controller
 
                                             'activities' => [
                                                 'type' => $this->listingcategory->type,
-                                                'equipment' => explode(', ', $this->listingcategory->equipment),
+                                                'equipment' => $this->listingcategory->equipment,
                                                 'ageRequirement' => $this->listingcategory->age_requirement,
                                                 'duration' => $this->listingcategory->duration,
                                                 'language' => $this->listingcategory->language,
                                                 'cancellation' => $this->listingcategory->cancellation,
-                                                'safetyEquipment' => explode(', ', $this->listingcategory->safety_equipment),
+                                                'safetyEquipment' => $this->listingcategory->safety_equipment,
                                                 'monitor' => $this->listingcategory->monitor,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -915,20 +915,20 @@ class EditListingController extends Controller
                                                 'toolType' => $this->listingcategory->tool_type,
                                                 'condition' => $this->listingcategory->condition,
                                                 'voltage' => $this->listingcategory->voltage,
-                                                'amperage' => explode(', ', $this->listingcategory->amperage),
-                                                'cordLength' => explode(', ', $this->listingcategory->cord_length),
-                                                'batteryLife' => explode(', ', $this->listingcategory->battery_life),
+                                                'amperage' => $this->listingcategory->amperage,
+                                                'cordLength' => $this->listingcategory->cord_length,
+                                                'batteryLife' => $this->listingcategory->battery_life,
                                                 'display' => $this->listingcategory->display,
                                                 'frequency' => $this->listingcategory->frequency,
-                                                'temperature' => explode(', ', $this->listingcategory->temperature),
+                                                'temperature' => $this->listingcategory->temperature,
                                                 'voltageSensingRanges' => $this->listingcategory->voltage_sensing_ranges,
                                                 'detector' => $this->listingcategory->detector,
                                                 'operatingAltitude' => $this->listingcategory->operating_altitude,
                                                 'compatible' => $this->listingcategory->compatible,
-                                                'bindingAngle' => explode(', ', $this->listingcategory->bending_angle),
+                                                'bindingAngle' => $this->listingcategory->bending_angle,
                                                 'accessories' => $this->listingcategory->accessories,
                                                 'style' => $this->listingcategory->style,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1017,13 +1017,13 @@ class EditListingController extends Controller
                                                 'excursionType' => $this->listingcategory->type,
                                                 'duration' => $this->listingcategory->duration,
                                                 'meetingPoint' => $this->listingcategory->pickup,
-                                                'includes' => explode(', ', $this->listingcategory->includes),
-                                                'notIncluded' => explode(', ', $this->listingcategory->not_included),
+                                                'includes' => $this->listingcategory->includes,
+                                                'notIncluded' => $this->listingcategory->not_included,
                                                 'groupSize' => $this->listingcategory->max_persons,
-                                                'languages' => explode(', ', $this->listingcategory->language),
+                                                'languages' => $this->listingcategory->language,
                                                 'accessibility' => $this->listingcategory->accessibility,
 
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1106,7 +1106,7 @@ class EditListingController extends Controller
                                                 'style' => $this->listingcategory->style,
                                                 'cuttingWidth' => $this->listingcategory->cutting_width,
                                                 'carburetorType' => $this->listingcategory->carburetor_type,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1178,13 +1178,13 @@ class EditListingController extends Controller
 
 
                                             'services' => [
-                                                'languages' => explode(', ', $this->listingcategory->languages),
+                                                'languages' => $this->listingcategory->languages,
                                                 'experience' => $this->listingcategory->experience,
                                                 'type' => $this->listingcategory->type,
 
                                                 'education' => $this->listingcategory->education,
                                                 'deliveryTime' => $this->listingcategory->delivery_time,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1263,10 +1263,10 @@ class EditListingController extends Controller
                                                 'berthsInCabin' => $this->listingcategory->berths_in_cabin,
                                                 'dailyCruisingTime' => $this->listingcategory->cruising_time,
                                                 'length' => $this->listingcategory->length,
-                                                'security' => explode(', ', $this->listingcategory->security),
-                                                'navigation' => explode(', ', $this->listingcategory->navigation),
-                                                'kitchenEquipment' => explode(', ', $this->listingcategory->kitchen_equipment),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'security' => $this->listingcategory->security,
+                                                'navigation' => $this->listingcategory->navigation,
+                                                'kitchenEquipment' => $this->listingcategory->kitchen_equipment,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1350,11 +1350,11 @@ class EditListingController extends Controller
 
 
                                                 'fuelType' => $this->listingcategory->fuel_type,
-                                                'kitchenEquipment' => explode(', ', $this->listingcategory->kitchen_equipment),
+                                                'kitchenEquipment' => $this->listingcategory->kitchen_equipment,
                                                 'toilet' => $this->listingcategory->toilet,
-                                                'furniture' => explode(', ', $this->listingcategory->furniture),
-                                                'accessories' => explode(', ', $this->listingcategory->accessories),
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'furniture' => $this->listingcategory->furniture,
+                                                'accessories' => $this->listingcategory->accessories,
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1435,7 +1435,7 @@ class EditListingController extends Controller
                                                 'numberOfDoors' => $this->listingcategory->number_of_doors,
                                                 'condition' => $this->listingcategory->condition,
                                                 'seats' => $this->listingcategory->seats,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1518,7 +1518,7 @@ class EditListingController extends Controller
                                                     'speed' => $this->listingcategory->speed,
                                                     'toolkit' => $this->listingcategory->toolkit,
                                                     'intercom' => $this->listingcategory->intercom,
-                                                    'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                    'moreDetails' => $this->listingcategory->more_details,
                                                 ],
 
 
@@ -1597,7 +1597,7 @@ class EditListingController extends Controller
                                                 'speed' => $this->listingcategory->maximum_speed,
 
 
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1682,7 +1682,7 @@ class EditListingController extends Controller
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
                                                 'storage' => $this->listingcategory->storage,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1766,9 +1766,9 @@ class EditListingController extends Controller
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
                                                 'condition' => $this->listingcategory->condition,
-                                                'duration' => explode(', ', $this->listingcategory->duration),
+                                                'duration' => $this->listingcategory->duration,
                                                 'gearbox' => $this->listingcategory->gearbox,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1845,13 +1845,13 @@ class EditListingController extends Controller
                                                 'bikeType' => $this->listingcategory->bike_type,
                                                 'seatpost' => $this->listingcategory->seatpost,
                                                 'condition' => $this->listingcategory->condition,
-                                                'storage' => explode(', ', $this->listingcategory->storage),
+                                                'storage' => $this->listingcategory->storage,
 
 
 
                                                 'fork' => $this->listingcategory->fork,
                                                 'gear' => $this->listingcategory->gear,
-                                                'moreDetails' => explode(', ', $this->listingcategory->more_details),
+                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
