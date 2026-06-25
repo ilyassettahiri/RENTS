@@ -529,12 +529,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
         open={collapse10}
         onClick={() => setCollapse10(!collapse10)}
       >
-        <OneSelect
-          name="voltageSensingRanges"
-          options={ElectricaltoolsVoltagesensingranges}
-          value={initiallistingsData.voltageSensingRanges}
-          onChange={(option) => handleSelectChange("voltageSensingRanges", option.value)}
-        />
+        
 
 
 
@@ -581,12 +576,7 @@ function Electricaltools({ onDataChange, initialState, isOpen }) {
         open={collapse12}
         onClick={() => setCollapse12(!collapse12)}
       >
-        <OneSelect
-          name="operatingAltitude"
-          options={ElectricaltoolsOperatingaltitude}
-          value={initiallistingsData.operatingAltitude}
-          onChange={(option) => handleSelectChange("operatingAltitude", option.value)}
-        />
+        
 
 
 

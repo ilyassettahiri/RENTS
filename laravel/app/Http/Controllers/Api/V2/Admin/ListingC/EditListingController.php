@@ -561,8 +561,9 @@ class EditListingController extends Controller
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'securitySystem' => $this->listingcategory->security_system,
                                                 'kitchen' => $this->listingcategory->equipped_kitchen,
-                                                'service' => $this->listingcategory->service,
+                                                'services' => $this->listingcategory->services,
                                                 'facilities' => $this->listingcategory->facilities,
+                                                'amenities' => $this->listingcategory->amenities,
                                                 'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
@@ -642,23 +643,22 @@ class EditListingController extends Controller
 
 
                                             'riads' => [
-                                                'entire_home' => $this->listingcategory->entire_home,
-                                                'doorkeeper' => $this->listingcategory->doorkeeper,
                                                 'securitySystem' => $this->listingcategory->security_system,
-                                                'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
 
 
 
+                                                'kitchen' => $this->listingcategory->equipped_kitchen,
+                                                'services' => $this->listingcategory->services,
+                                                'facilities' => $this->listingcategory->facilities,
+                                                'amenities' => $this->listingcategory->amenities,
+                                                'view' => $this->listingcategory->view,
 
 
-
-                                                'pool' => $this->listingcategory->pool,
                                                 'rooms' => $this->listingcategory->rooms,
                                                 'livingRooms' => $this->listingcategory->living_rooms,
                                                 'surface' => $this->listingcategory->surface,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
-                                                'garden' => $this->listingcategory->garden,
                                                 'moreDetails' => $this->listingcategory->more_details,
                                             ],
 

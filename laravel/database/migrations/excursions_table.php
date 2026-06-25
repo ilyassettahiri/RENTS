@@ -95,7 +95,7 @@ return new class extends Migration
             $table->string('accessibility')->nullable();
             $table->string('language')->nullable();
             $table->string('cancellation')->nullable();
-            $table->integer('max_persons')->nullable();
+            $table->string('max_persons')->nullable();
             $table->string('more_details')->nullable();
 
             $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');

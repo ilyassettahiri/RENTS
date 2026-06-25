@@ -1561,8 +1561,9 @@ class ListingFrontController extends JsonApiController
                                         'bedrooms' => $listingcategory->bedrooms,
                                         'security_system' => $listingcategory->security_system,
                                         'equipped_kitchen' => $listingcategory->equipped_kitchen,
-                                        'service' => $listingcategory->service,
+                                        'services' => $listingcategory->services,
                                         'facilities' => $listingcategory->facilities,
+                                        'amenities' => $listingcategory->amenities,
                                         'more_details' => $listingcategory->more_details,
 
                                     ],
@@ -2055,17 +2056,21 @@ class ListingFrontController extends JsonApiController
 
 
                                     'specifications' => [
-                                        'entire_home' => $listingcategory->entire_home,
-                                        'doorkeeper' => $listingcategory->doorkeeper,
                                         'security_system' => $listingcategory->security_system,
                                         'equipped_kitchen' => $listingcategory->equipped_kitchen,
-                                        'pool' => $listingcategory->pool,
                                         'rooms' => $listingcategory->rooms,
+                                        'view' => $listingcategory->view,
+
                                         'living_rooms' => $listingcategory->living_rooms,
                                         'surface' => $listingcategory->surface,
                                         'bedrooms' => $listingcategory->bedrooms,
                                         'bathrooms' => $listingcategory->bathrooms,
-                                        'garden' => $listingcategory->garden,
+
+                                        'services' => $listingcategory->services,
+                                        'facilities' => $listingcategory->facilities,
+                                        'amenities' => $listingcategory->amenities,
+
+
                                         'more_details' => $listingcategory->more_details,
 
                                     ],

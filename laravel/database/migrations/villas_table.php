@@ -84,12 +84,10 @@ return new class extends Migration
             $table->string('security_system')->nullable();
             $table->string('equipped_kitchen')->nullable();
 
-            $table->string('pool')->nullable();
             $table->string('rooms')->nullable();
             $table->string('living_rooms')->nullable();
             $table->string('surface')->nullable();
             $table->string('floors')->nullable();
-            //$table->string('year_construction')->nullable();
             $table->string('bedrooms')->nullable();
             $table->string('bathrooms')->nullable();
             $table->string('view')->nullable();

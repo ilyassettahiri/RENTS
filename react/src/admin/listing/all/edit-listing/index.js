@@ -233,22 +233,28 @@ function EditListing() {
 
   });
   
-  const [apartmentsData, setApartmentsData] = useState({
+    const [apartmentsData, setApartmentsData] = useState({
 
-    surface: '',
+      surface: '', 
 
-    facilities: [],
-    service: [],
-    kitchen: [],
-    securitySystem: [],
-    livingRooms: '',
-    bathrooms: '',
-    rooms: '',
-    bedrooms: '',
-    moreDetails: [],
+      
+      
+      kitchen: [],
+      securitySystem: [],
+      livingRooms: '',
+      bathrooms: '',
+      rooms: '',
+      bedrooms: '',
+     
 
-  });
-  
+      facilities: [],
+      amenities: [],
+      services: [],
+      moreDetails: [],
+
+    });
+    
+    
  
   
 
@@ -448,11 +454,15 @@ function EditListing() {
 
    
 
+    
+    
+
 
     const [riadsData, setRiadsData] = useState({
 
       surface: '',
-      
+      kitchen: [],
+
       securitySystem: [],
       rooms: '',
       livingRooms: '',
@@ -460,7 +470,7 @@ function EditListing() {
       bathrooms: '',
       view: '',
       facilities: [],
-      kitchen: [],
+      amenities: [],
       services: [],
       moreDetails: [],
 
@@ -1291,7 +1301,9 @@ function EditListing() {
               surface: fetchedData.apartments.surface || '',
 
               facilities: fetchedData.apartments.facilities || [],
-              service: fetchedData.apartments.service || [],
+              amenities: fetchedData.apartments.amenities || [],
+
+              services: fetchedData.apartments.services || [],
               kitchen: fetchedData.apartments.kitchen || [],
               securitySystem: fetchedData.apartments.securitySystem || [],
               livingRooms: fetchedData.apartments.livingRooms || '',
@@ -1317,9 +1329,10 @@ function EditListing() {
               view: fetchedData.riads.view || '',
 
               surface: fetchedData.riads.surface || '',
+              kitchen: fetchedData.riads.kitchen || [],
 
               facilities: fetchedData.riads.facilities || [],
-              kitchen: fetchedData.riads.kitchen || [],
+              amenities: fetchedData.riads.amenities || [],
               services: fetchedData.riads.services || [],
               moreDetails: fetchedData.riads.moreDetails || [],
             });

@@ -979,9 +979,10 @@ class ListingController extends JsonApiController
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
                                 $apartment->security_system = is_array($apartmentsData['securitySystem']) ? implode(', ', $apartmentsData['securitySystem']) : $apartmentsData['securitySystem'];
                                 $apartment->equipped_kitchen = is_array($apartmentsData['kitchen']) ? implode(', ', $apartmentsData['kitchen']) : $apartmentsData['kitchen'];
-                                $apartment->service = is_array($apartmentsData['service']) ? implode(', ', $apartmentsData['service']) : $apartmentsData['service'];
+                                $apartment->services = is_array($apartmentsData['services']) ? implode(', ', $apartmentsData['services']) : $apartmentsData['services'];
                                 $apartment->facilities = is_array($apartmentsData['facilities']) ? implode(', ', $apartmentsData['facilities']) : $apartmentsData['facilities'];
 
+                                $apartment->amenities = is_array($apartmentsData['amenities']) ? implode(', ', $apartmentsData['amenities']) : $apartmentsData['amenities'];
 
                                 $apartment->more_details = is_array($apartmentsData['moreDetails']) ? implode(', ', $apartmentsData['moreDetails']) : $apartmentsData['moreDetails'];
 
@@ -1093,28 +1094,28 @@ class ListingController extends JsonApiController
                                 $riad->policied    = $policied;
 
 
-                                // Storing additional data from riadsData
-                                $riad->entire_home = $riadsData['entire_home'] ?? null;
-                                $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
+
+
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
 
 
 
-                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
+                                $riad->amenities = is_array($riadsData['amenities']) ? implode(', ', $riadsData['amenities']) : $riadsData['amenities'];
                                 $riad->services = is_array($riadsData['services']) ? implode(', ', $riadsData['services']) : $riadsData['services'];
                                 $riad->facilities = is_array($riadsData['facilities']) ? implode(', ', $riadsData['facilities']) : $riadsData['facilities'];
 
 
+                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
+
+                                $riad->view = $riadsData['view'] ?? null;
 
 
-                                $riad->pool = $riadsData['pool'] ?? null;
                                 $riad->rooms = $riadsData['rooms'] ?? null;
                                 $riad->living_rooms = $riadsData['livingRooms'] ?? null;
                                 $riad->surface = $riadsData['surface'] ?? null;
 
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
                                 $riad->bathrooms = $riadsData['bathrooms'] ?? null;
-                                $riad->garden = $riadsData['garden'] ?? null;
 
 
 
@@ -3623,9 +3624,10 @@ class ListingController extends JsonApiController
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
                                 $apartment->security_system = is_array($apartmentsData['securitySystem']) ? implode(', ', $apartmentsData['securitySystem']) : $apartmentsData['securitySystem'];
                                 $apartment->equipped_kitchen = is_array($apartmentsData['kitchen']) ? implode(', ', $apartmentsData['kitchen']) : $apartmentsData['kitchen'];
-                                $apartment->service = is_array($apartmentsData['service']) ? implode(', ', $apartmentsData['service']) : $apartmentsData['service'];
+                                $apartment->services = is_array($apartmentsData['services']) ? implode(', ', $apartmentsData['services']) : $apartmentsData['services'];
                                 $apartment->facilities = is_array($apartmentsData['facilities']) ? implode(', ', $apartmentsData['facilities']) : $apartmentsData['facilities'];
 
+                                $apartment->amenities = is_array($apartmentsData['amenities']) ? implode(', ', $apartmentsData['amenities']) : $apartmentsData['amenities'];
 
                                 $apartment->more_details = is_array($apartmentsData['moreDetails']) ? implode(', ', $apartmentsData['moreDetails']) : $apartmentsData['moreDetails'];
 
@@ -3715,11 +3717,9 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from riadsData
-                                $riad->entire_home = $riadsData['entire_home'] ?? null;
-                                $riad->doorkeeper = $riadsData['doorkeeper'] ?? null;
+
+
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
-                                $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
 
 
                                 $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
@@ -3728,17 +3728,17 @@ class ListingController extends JsonApiController
 
 
 
+                                $riad->amenities = is_array($riadsData['amenities']) ? implode(', ', $riadsData['amenities']) : $riadsData['amenities'];
+
+                                $riad->view = $riadsData['view'] ?? null;
 
 
-
-                                $riad->pool = $riadsData['pool'] ?? null;
                                 $riad->rooms = $riadsData['rooms'] ?? null;
                                 $riad->living_rooms = $riadsData['livingRooms'] ?? null;
                                 $riad->surface = $riadsData['surface'] ?? null;
 
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
                                 $riad->bathrooms = $riadsData['bathrooms'] ?? null;
-                                $riad->garden = $riadsData['garden'] ?? null;
 
 
 

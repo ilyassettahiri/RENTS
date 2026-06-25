@@ -174,14 +174,19 @@ function CreateListing() {
 
       surface: '', 
 
-      facilities: [],
-      service: [],
+      
+      
       kitchen: [],
       securitySystem: [],
       livingRooms: '',
       bathrooms: '',
       rooms: '',
       bedrooms: '',
+     
+
+      facilities: [],
+      amenities: [],
+      services: [],
       moreDetails: [],
 
     });
@@ -462,7 +467,8 @@ function CreateListing() {
     const [riadsData, setRiadsData] = useState({
 
       surface: '',
-      
+      kitchen: [],
+
       securitySystem: [],
       rooms: '',
       livingRooms: '',
@@ -470,7 +476,7 @@ function CreateListing() {
       bathrooms: '',
       view: '',
       facilities: [],
-      kitchen: [],
+      amenities: [],
       services: [],
       moreDetails: [],
 
@@ -1804,6 +1810,7 @@ function CreateListing() {
 
 
     try {
+      
       await CrudService.createListing(formData);
       navigate("/listing/all", {
         state: { value: true, text: "The Listing was successfully created" },

@@ -94,7 +94,7 @@ return new class extends Migration
             $table->string('duration')->nullable();
             $table->string('language')->nullable();
             $table->string('cancellation')->nullable();
-            $table->integer('max_persons')->nullable();
+            $table->string('max_persons')->nullable();
 
             $table->string('not_included')->nullable();
 

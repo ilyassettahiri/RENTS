@@ -264,12 +264,7 @@ function Cameras({ onDataChange, initialState, isOpen }) {
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
-        <OneSelect
-          name="exposureControl"
-          options={CameraExposureControl}
-          value={initiallistingsData.exposureControl}
-          onChange={(option) => handleSelectChange("exposureControl", option.value)}
-        />
+        
 
 
 

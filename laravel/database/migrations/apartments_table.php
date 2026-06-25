@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2)->nullable();
-            $table->string('garden_view')->nullable();
+
             $table->string('url')->unique()->nullable();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('onlinestore_id')->nullable();
@@ -78,23 +78,20 @@ return new class extends Migration
             $table->string('meta_description')->nullable();
             $table->string('phone', 15)->nullable();
 
-            $table->string('elevator')->nullable();
-            $table->string('doorkeeper')->nullable();
             $table->string('security_system')->nullable();
             $table->string('equipped_kitchen')->nullable();
-            $table->string('parking')->nullable();
+            $table->string('view')->nullable();
+
             $table->string('rooms')->nullable();
             $table->string('living_rooms')->nullable();
             $table->string('surface')->nullable();
-            //$table->string('year_construction')->nullable();
             $table->string('bedrooms')->nullable();
             $table->string('bathrooms')->nullable();
-            $table->string('terrace')->nullable();
 
             $table->string('amenities')->nullable();
 
 
-            $table->string('service')->nullable();
+            $table->string('services')->nullable();
 
             $table->string('facilities')->nullable();
 

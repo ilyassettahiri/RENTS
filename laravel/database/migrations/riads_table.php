@@ -81,22 +81,22 @@ return new class extends Migration
             $table->date('startdate')->nullable();
             $table->date('enddate')->nullable();
 
-            $table->string('doorkeeper')->nullable();
             $table->string('security_system')->nullable();
             $table->string('equipped_kitchen')->nullable();
-            $table->string('pool')->nullable();
             $table->string('rooms')->nullable();
             $table->string('living_rooms')->nullable();
             $table->string('surface')->nullable();
             $table->string('bedrooms')->nullable();
             $table->string('bathrooms')->nullable();
             $table->string('garden')->nullable();
+            $table->string('view')->nullable();
 
-            $table->string('more_details')->nullable();
+            $table->string('services')->nullable();
 
             $table->string('amenities')->nullable();
 
             $table->string('facilities')->nullable();
+            $table->string('more_details')->nullable();
 
             $table->timestamps();
         });

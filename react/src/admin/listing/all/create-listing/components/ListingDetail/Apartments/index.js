@@ -73,7 +73,7 @@ const ApartmentFacilities = [
   { value: 'Garden View', label: 'Garden View' },
   { value: 'Terrace', label: 'Terrace' }
 ];
-const ApartmentService = [
+const ApartmentServices = [
   { value: 'Doorkeeper', label: 'Doorkeeper' },
   { value: 'Housekeeping', label: 'Housekeeping' }
 ];
@@ -188,15 +188,15 @@ function Apartments({ onDataChange, initialState, isOpen }) {
       </CollapseList>
       <CollapseList
         image={<img src={icon9} style={{ width: "40px" }} />}
-        title="Service"
+        title="Services"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >
         <MultSelect
-          name="service"
-          options={ApartmentService}
-          value={initiallistingsData.service}
-          onChange={(options) => handleSelectChange("service", options)}
+          name="services"
+          options={ApartmentServices}
+          value={initiallistingsData.services}
+          onChange={(options) => handleSelectChange("services", options)}
         />
       </CollapseList>
       <CollapseList

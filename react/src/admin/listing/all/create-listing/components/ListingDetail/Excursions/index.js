@@ -285,10 +285,10 @@ function Excursions({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="condition"
+            name="duration"
             placeholder="Eg: 4 hours, 1 day"
-            value={initiallistingsData.condition}
-            onChange={(e) => handleSelectChange("condition", e.target.value)}
+            value={initiallistingsData.duration}
+            onChange={(e) => handleSelectChange("duration", e.target.value)}
           />
 
 
