@@ -16,22 +16,6 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('seller_id');
-            $table->string('category')->nullable();
-            $table->string('picture')->nullable();
-            $table->string('title')->nullable();
-
-            $table->string('name')->nullable();
-
-            $table->string('address')->nullable();
-            $table->string('zip', 10)->nullable();
-            $table->string('country')->default('Morocco')->nullable();
-
-            $table->string('profile_picture')->nullable();
-
-
-
-            $table->string('listing_old')->nullable();
-            $table->string('city')->nullable();
 
 
             $table->string('url')->unique()->nullable();

@@ -54,7 +54,6 @@ export default function CheckoutView({ params }) {
   const [departureDay, setDepartureDay] = useState([today, today]); // Set default values
 
 
-  const [files, setFiles] = useState([]); // State for files
 
 
   // Fetch reservation data using React Query
@@ -148,11 +147,18 @@ export default function CheckoutView({ params }) {
         payload.append(key, value);
       });
 
+      // 🚀 FIX: Extract and format dates to match what Laravel expects
+      if (departureDay && departureDay[0] && departureDay[1]) {
+        // Format dates as YYYY-MM-DD to avoid timezone conversions shifts
+        const startDateString = departureDay[0].toISOString().split('T')[0];
+        const endDateString = departureDay[1].toISOString().split('T')[0];
 
-      // Append files
-      files.forEach((file, index) => {
-        payload.append(`files[${index}]`, file);
-      });
+        payload.append('reservationstart', startDateString);
+        payload.append('reservationsend', endDateString);
+      }
+
+
+
 
       // Send the request
       const response = await CrudService.createReservationFront(payload, category, url);

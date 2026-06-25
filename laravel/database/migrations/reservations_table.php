@@ -23,11 +23,7 @@ return new class extends Migration
             $table->date('reservationstart')->nullable();
             $table->date('reservationsend')->nullable();
             $table->string('checkout_id')->nullable();
-            $table->string('category')->nullable();
-            $table->string('listings_thumb')->nullable();
-            $table->string('listings_title')->nullable();
-            $table->string('listings_price')->nullable();
-            $table->string('url')->unique()->nullable();
+
 
             $table->string('phone', 15)->nullable();
 
@@ -37,9 +33,9 @@ return new class extends Migration
             $table->string('address')->nullable();
             $table->string('city')->nullable();
 
-            $table->string('total_paid')->nullable();
+            $table->decimal('total_paid')->nullable();
 
-            $table->string('total_vat')->nullable();
+            $table->decimal('total_vat')->nullable();
 
             $table->string('adults')->nullable();
             $table->string('children')->nullable();
@@ -66,66 +62,12 @@ return new class extends Migration
 
 
 
-            $table->foreignId('surf_id')->nullable();
-
-
-
-
-            $table->foreignId('camera_id')->nullable();
-
-            $table->foreignId('tour_id')->nullable();
-
-
-            $table->foreignId('excursion_id')->nullable();
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-            $table->foreignId('apartment_id')->nullable();
-
-
-
-            $table->foreignId('riad_id')->nullable();
-
-            $table->foreignId('villa_id')->nullable();
-
-            $table->foreignId('activity_id')->nullable();
-
-
-
-
-
-
-            $table->foreignId('electricaltool_id')->nullable();
-
-            $table->foreignId('mechanicaltool_id')->nullable();
-
-
-
-            $table->foreignId('service_id')->nullable();
-
-            $table->foreignId('boat_id')->nullable();
-
-            $table->foreignId('caravan_id')->nullable();
-            $table->foreignId('car_id')->nullable();
-
-            $table->foreignId('moto_id')->nullable();
-            $table->foreignId('scooter_id')->nullable();
-            $table->foreignId('taxiaeroport_id')->nullable();
-            $table->foreignId('transportation_id')->nullable();
-            $table->foreignId('velo_id')->nullable();
 
 
 

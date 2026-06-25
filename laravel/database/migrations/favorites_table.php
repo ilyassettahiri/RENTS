@@ -18,16 +18,6 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('seller_id');
-            $table->string('category')->nullable();
-            $table->string('picture')->nullable();
-            $table->string('title')->nullable();
-
-            $table->string('listing_old')->nullable();
-            $table->string('city')->nullable();
-
-
-            $table->decimal('price', 10, 2)->nullable();
-            $table->string('url')->unique()->nullable();
             $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
             $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
 
@@ -70,6 +60,7 @@ return new class extends Migration
 
 
 
+            $table->foreignId('listing_id')->nullable();
 
 
 
