@@ -162,10 +162,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
 
-    public function onlinestore(): HasMany {
-
-
-        return $this->hasMany(Onlinestore::class);
+    public function onlinestore(): \Illuminate\Database\Eloquent\Relations\HasOne {
+        return $this->hasOne(Onlinestore::class);
     }
 
 

@@ -18,7 +18,7 @@ return new class extends Migration
 
 
 
-
+            $table->string('navigation')->nullable();
 
             $table->string('boat_type')->nullable();
             $table->string('brand_name')->nullable();

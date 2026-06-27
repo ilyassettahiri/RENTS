@@ -117,82 +117,6 @@ use App\Models\Velo  ;
 
 
 
-
-
-
-
-
-
-
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
-
-
-
-
-
-
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
-
-
-
-use App\Models\Servicesimg;
-
-use App\Models\Boatsimg;
-
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
-
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
-
-
-
-
-
-
 class SearchExcursionController extends JsonApiController
 {
 
@@ -217,18 +141,16 @@ class SearchExcursionController extends JsonApiController
 
 
 
-
-
         if ($authuser) {
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-            // Create an array of objects containing the category 'excursions' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('excursion_id')->filter()->map(function ($serviceId) {
+            // 🌟 Updated to use your unified dynamic database schema reference (listing_id)
+            $favoriteIds = $favorites->map(function ($favorite) {
                 return [
-                    'category' => 'excursions', // Hardcode 'excursions' as the category
-                    'id' => $serviceId,       // The ID of the service
+                    'category' => $favorite->category ?? 'listing',
+                    'id'       => $favorite->listing_id,
                 ];
-            })->values()->toArray(); // Use values() to reindex the array correctly
+            })->toArray();
         }
 
 
@@ -239,220 +161,81 @@ class SearchExcursionController extends JsonApiController
 
 
 
-
-        if ($request->has('searchCategories')) {
-
-            $category = strtolower($request->input('searchCategories'));
-
-
-
-
-            $query = Excursion::query();
-
-
-
-            // Apply location search if present
-            if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
-
-                $query->where('city', 'like', '%' . $request->input('searchLocation') . '%');
-            }
-
-
-            $query->orderBy('created_at', 'desc');
-
-
-            $services = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-
-
-            $servicesData = $services->map(function ($service) {
-                $user = User::where('id', $service->user_id)->first();
-                $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                $totalReviews = $reviews->count();
-                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                return [
-                    'type' => 'excursions',
-                    'id' => $service->id,
-                    'attributes' => [
-                        'title' => $service->title,
-                        'price' => $service->price,
-                        'currency' => $service->currency,
-                        'description' => $service->description,
-
-                        'per' => $service->per,
-                        'city' => $service->city,
-                        'id' => $service->id,
-
-                        'phone' => $service->phone,
-                        'averageRating' => $averageRating, // Include average rating
-                        'type' => $service->type,
-
-
-                        'category' => 'excursions',
-                        'url' => $service->url,
-                        'created_at' => $service->created_at,
-                        'picture' => $service->picture,
-
-                        'images' => Excursionsimg::where('excursion_id', $service->id)->get()->map(function ($image) {
-                            return [
-
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        }),
-
-                        'seller' => [
-                            'name' => $userStore ? $userStore->name : $user->name,
-                            'id' => $user->id,
-
-                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                            'created_at' => $user->created_at->toIso8601String(),
-
-                        ],
-
-
-
-                    ],
-                ];
-            });
-
-
-
-
-            // Ensure JSON:API compliance
-            $responseData = [
-                'data' => $servicesData,
-                'pagination' => [
-                    'total' => $services->total(),
-                    'perPage' => $services->perPage(),
-                    'currentPage' => $services->currentPage(),
-                    'lastPage' => $services->lastPage(),
-                ],
-            ];
-
-            // Conditionally add 'favorites' key if user is authenticated
-            if (isset($favoriteIds)) {
-                $responseData['favorites'] = $favoriteIds;
-            }
-
-            return response()->json($responseData);
-
-
-
-
-
-        } else {
-
-
-            $query = Excursion::query();
-
-            if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
-
-                Log::info('Search Location:', ['location' => $request->input('searchLocation')]);
-
-                $query->where(function($q) use ($request) {
-                    $q->where('title', 'like', '%' . $request->input('searchKeyword') . '%')
-                      ->where('city', 'like', '%' . $request->input('searchLocation') . '%');
-                });
-            } else {
-                $query->where('title', 'like', '%' . $request->input('searchKeyword') . '%');
-            }
-
-
-            $query->orderBy('created_at', 'desc');
-
-            $services = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-            $servicesData = $services->map(function ($service) {
-
-                $user = User::where('id', $service->user_id)->first();
-
-                $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                $totalReviews = $reviews->count();
-                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                return [
-                    'type' => 'excursions',
-                    'id' => $service->id,
-                    'attributes' => [
-                        'title' => $service->title,
-                        'price' => $service->price,
-                        'currency' => $service->currency,
-                        'description' => $service->description,
-
-                        'per' => $service->per,
-                        'city' => $service->city,
-                        'id' => $service->id,
-
-                        'phone' => $service->phone,
-                        'averageRating' => $averageRating, // Include average rating
-                        'type' => $service->type,
-
-
-                        'category' => 'excursions',
-                        'url' => $service->url,
-                        'created_at' => $service->created_at,
-                        'picture' => $service->picture,
-
-                        'images' => $service->servicesimg->map(function ($image) {
-                            return [
-
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        }),
-
-                        'seller' => [
-                            'name' => $userStore ? $userStore->name : $user->name,
-                            'id' => $user->id,
-
-                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                            'created_at' => $user->created_at->toIso8601String(),
-
-                        ],
-
-                    ],
-                ];
-            });
-
-
-
-
-            // Ensure JSON:API compliance
-            $responseData = [
-                'data' => $servicesData,
-                'pagination' => [
-                    'total' => $services->total(),
-                    'perPage' => $services->perPage(),
-                    'currentPage' => $services->currentPage(),
-                    'lastPage' => $services->lastPage(),
-                ],
-            ];
-
-            // Conditionally add 'favorites' key if user is authenticated
-            if (isset($favoriteIds)) {
-                $responseData['favorites'] = $favoriteIds;
-            }
-
-            return response()->json($responseData);
-
-
-
-
-
+        // 🌍 Querying your centralized table filtered strictly down to excursions
+        $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+            ->where('category', 'excursions');
+
+        if (!empty($searchKeyword)) {
+            $query->where('title', 'like', '%' . $searchKeyword . '%');
         }
+
+        $query->orderBy('created_at', 'desc');
+
+        $listings = $query->paginate($perPage, ['*'], 'page', $page);
+
+        $listingsData = $listings->map(function ($listing) {
+            $user = $listing->user;
+            $userStore = $user ? $user->onlinestore : null;
+
+            // 📊 Aggregate review calculations
+            $totalReviews = $listing->review->count();
+            $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5; // Default fallback matching your logic
+
+            return [
+                'type' => 'listings', // Matches structural consistency key
+                'id' => $listing->id,
+                'attributes' => [
+                    'title' => $listing->title,
+                    'price' => $listing->price,
+                    'currency' => $listing->currency ?? 'MAD',
+                    'description' => $listing->description,
+                    'per' => $listing->per ?? 'day',
+                    'city' => $listing->city,
+                    'id' => $listing->id,
+                    'phone' => $listing->phone,
+                    'averageRating' => round($averageRating, 1),
+                    'type' => $listing->type, // Dynamic subtype string fallback
+                    'category' => 'excursions',
+                    'url' => $listing->url,
+                    'created_at' => $listing->created_at,
+                    'picture' => $listing->picture,
+
+                    // Maps polymorphic images out of the unified gallery relationship
+                    'images' => $listing->listingsimg->map(function ($image) {
+                        return [
+                            'picturesmall' => $image->picturesmall,
+                            'alttext' => $image->alttext,
+                        ];
+                    }),
+
+                    // Merchant Profile Data Block
+                    'seller' => [
+                        'id' => $user->id ?? null,
+                        'name' => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                        'created_at' => $user ? $user->created_at->toIso8601String() : null,
+                    ],
+                ],
+            ];
+        });
+
+        $responseData = [
+            'data' => $listingsData,
+            'pagination' => [
+                'total' => $listings->total(),
+                'perPage' => $listings->perPage(),
+                'currentPage' => $listings->currentPage(),
+                'lastPage' => $listings->lastPage(),
+            ],
+        ];
+
+        if (!empty($favoriteIds)) {
+            $responseData['favorites'] = $favoriteIds;
+        }
+
+        return response()->json($responseData);
+
+
 
 
 

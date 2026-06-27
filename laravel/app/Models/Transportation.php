@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Transportationsimg;
+
 use App\Models\Reservation;
 
 
@@ -43,11 +43,7 @@ class Transportation extends Model
         });
     }
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Transportationsimg::class);
-    }
 
 
 

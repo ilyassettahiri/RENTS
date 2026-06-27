@@ -136,16 +136,6 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
 
 
 
@@ -166,40 +156,50 @@ use App\Models\Excursionsimg;
 
 
 
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
 
 
 
 
 
 
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
 
 
 
-use App\Models\Servicesimg;
 
 
-use App\Models\Boatsimg;
 
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
 
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

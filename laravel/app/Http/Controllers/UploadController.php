@@ -56,79 +56,6 @@ use App\Models\Velo  ;
 
 
 
-
-
-
-
-
-
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
-
-
-
-
-
-
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
-
-
-
-use App\Models\Servicesimg;
-
-use App\Models\Boatsimg;
-
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
-
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
-
-
-
-
 use App\Models\User;
 
 
@@ -161,7 +88,7 @@ class UploadController extends Controller
     {
         // Validate the request
         $request->validate([
-            'attachment' => 'required|image|max:600000000000000',
+            'attachment' => 'required|image|max:6000',
         ]);
 
         // Get the authenticated user
@@ -221,6 +148,9 @@ class UploadController extends Controller
         $user->profile_image = $relativePath;
         $user->save();
 
+        unlink($fileNamelarge);
+
+
         return response()->json(compact('relativePath'), 201);
     }
 
@@ -232,7 +162,7 @@ class UploadController extends Controller
 
 
             $request->validate([
-                'attachment' => 'required|image|max:6000000000000000',
+                'attachment' => 'required|image|max:6000',
             ]);
 
 
@@ -279,6 +209,7 @@ class UploadController extends Controller
         $relativePath = $fileNamelarge;
 
 
+        unlink($fileNamelarge);
 
 
 
@@ -295,8 +226,8 @@ class UploadController extends Controller
 
         // Validate only if the fields are present in the request
         $request->validate([
-            'attachmentpicture' => 'nullable|image|max:60000000000000', // Validate only if attachmentpicture is present
-            'attachmentprofile' => 'nullable|image|max:600000000000000', // Validate only if attachmentprofile is present
+            'attachmentpicture' => 'nullable|image|max:6000', // Validate only if attachmentpicture is present
+            'attachmentprofile' => 'nullable|image|max:6000', // Validate only if attachmentprofile is present
         ]);
 
 
@@ -378,6 +309,8 @@ class UploadController extends Controller
                     $picturerelativePath = $relativePathlarge;
 
 
+                    unlink($fileNamelarge);
+
 
 
 
@@ -429,6 +362,7 @@ class UploadController extends Controller
                     $profil_picturerelativePath = $relativePathsmall;
 
 
+                    unlink($fileNamesmall);
 
 
 
@@ -458,7 +392,7 @@ class UploadController extends Controller
 
                 // Validate the files. Ensure 'data.attributes.images' contains an array of files.
                 $request->validate([
-                    'data.attributes.images.*' => 'required|image|max:60000000000', // Validate each file in the array
+                    'data.attributes.images.*' => 'required|image|max:6000', // Validate each file in the array
                 ]);
 
 
@@ -482,7 +416,7 @@ class UploadController extends Controller
 
 
 
-                $manager = new ImageManager(new Driver());
+                /*$manager = new ImageManager(new Driver());
 
                 if ($request->hasFile('attachment')) {
                     $files = $request->file('attachment');
@@ -564,16 +498,20 @@ class UploadController extends Controller
                                 $thumb = $relativePathsmall;
                             }
 
+                            unlink($fileNamelarge);
+                            unlink($fileNamexlarge);
+                            unlink($fileNamesmall);
+
                         } catch (\Exception $e) {
                             Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                         }
                     }
-                }
+                }*/
 
 
 
 
-                /*if ($request->hasFile('attachment')) {
+                if ($request->hasFile('attachment')) {
                     $files = $request->file('attachment');
 
                     foreach ($files as $index => $file) {
@@ -587,7 +525,7 @@ class UploadController extends Controller
                             $thumb = $relativePath;
                         }
                     }
-                }*/
+                }
 
 
 

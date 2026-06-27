@@ -1154,18 +1154,7 @@ function EditListing() {
           phone: { value: phone, error: false, textError: "" },
         });
 
-        setHighlight({
-          detaila:   { value: detaila,   error: false, textError: "" },
-          answerdetaila:  { value: answerdetaila,  error: false, textError: "" },
-
-          detailb:   { value: detailb,   error: false, textError: "" },
-          answerdetailb:  { value: answerdetailb,  error: false, textError: "" },
-
-          detailc:   { value: detailc,   error: false, textError: "" },
-          answerdetailc:  { value: answerdetailc,  error: false, textError: "" },
-
-         
-        });
+        
 
         setQa({
           questiona: { value: questiona, error: false, textError: "" },
@@ -1185,29 +1174,7 @@ function EditListing() {
           policied: { value: policied, error: false, textError: "" },
         });
 
-        setItinerary({
-          day1title: { value: day1title, error: false, textError: "" },
-          day1desc:  { value: day1desc,  error: false, textError: "" },
-
-          day2title: { value: day2title, error: false, textError: "" },
-          day2desc:  { value: day2desc,  error: false, textError: "" },
-
-          day3title: { value: day3title, error: false, textError: "" },
-          day3desc:  { value: day3desc,  error: false, textError: "" },
-
-          day4title: { value: day4title, error: false, textError: "" },
-          day4desc:  { value: day4desc,  error: false, textError: "" },
-
-          day5title: { value: day5title, error: false, textError: "" },
-          day5desc:  { value: day5desc,  error: false, textError: "" },
-
-          day6title: { value: day6title, error: false, textError: "" },
-          day6desc:  { value: day6desc,  error: false, textError: "" },
-
-          day7title: { value: day7title, error: false, textError: "" },
-          day7desc:  { value: day7desc,  error: false, textError: "" },
-        });
-
+       
         
         setIds({ listingid });
         setDateRange([dayjs(startdate), dayjs(enddate)]);
@@ -1287,6 +1254,30 @@ function EditListing() {
               
               moreDetails: fetchedData.tours.moreDetails || [],
             });
+
+             setItinerary({
+              day1title: { value: fetchedData.tours.day1title, error: false, textError: "" },
+              day1desc:  { value: fetchedData.tours.day1desc,  error: false, textError: "" },
+
+              day2title: { value: fetchedData.tours.day2title, error: false, textError: "" },
+              day2desc:  { value: fetchedData.tours.day2desc,  error: false, textError: "" },
+
+              day3title: { value: fetchedData.tours.day3title, error: false, textError: "" },
+              day3desc:  { value: fetchedData.tours.day3desc,  error: false, textError: "" },
+
+              day4title: { value: fetchedData.tours.day4title, error: false, textError: "" },
+              day4desc:  { value: fetchedData.tours.day4desc,  error: false, textError: "" },
+
+              day5title: { value: fetchedData.tours.day5title, error: false, textError: "" },
+              day5desc:  { value: fetchedData.tours.day5desc,  error: false, textError: "" },
+
+              day6title: { value: fetchedData.tours.day6title, error: false, textError: "" },
+              day6desc:  { value: fetchedData.tours.day6desc,  error: false, textError: "" },
+
+              day7title: { value: fetchedData.tours.day7title, error: false, textError: "" },
+              day7desc:  { value: fetchedData.tours.day7desc,  error: false, textError: "" },
+            });
+
 
             break;
           }
@@ -1376,6 +1367,19 @@ function EditListing() {
               moreDetails: fetchedData.activities.moreDetails || [],
             });
 
+            setHighlight({
+              detaila:   { value: fetchedData.activities.detaila,   error: false, textError: "" },
+              answerdetaila:  { value: fetchedData.activities.answerdetaila,  error: false, textError: "" },
+
+              detailb:   { value: fetchedData.activities.detailb,   error: false, textError: "" },
+              answerdetailb:  { value: fetchedData.activities.answerdetailb,  error: false, textError: "" },
+
+              detailc:   { value: fetchedData.activities.detailc,   error: false, textError: "" },
+              answerdetailc:  { value: fetchedData.activities.answerdetailc,  error: false, textError: "" },
+
+            
+            });
+
 
             break;
           }
@@ -1420,6 +1424,20 @@ function EditListing() {
               accessibility: fetchedData.excursions.accessibility || '',
               
               moreDetails: fetchedData.excursions.moreDetails || [],
+            });
+
+
+             setHighlight({
+              detaila:   { value: fetchedData.excursions.detaila,   error: false, textError: "" },
+              answerdetaila:  { value: fetchedData.excursions.answerdetaila,  error: false, textError: "" },
+
+              detailb:   { value: fetchedData.excursions.detailb,   error: false, textError: "" },
+              answerdetailb:  { value: fetchedData.excursions.answerdetailb,  error: false, textError: "" },
+
+              detailc:   { value: fetchedData.excursions.detailc,   error: false, textError: "" },
+              answerdetailc:  { value: fetchedData.excursions.answerdetailc,  error: false, textError: "" },
+
+            
             });
 
             break;

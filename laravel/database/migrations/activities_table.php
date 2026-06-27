@@ -18,6 +18,22 @@ return new class extends Migration
 
 
 
+            $table->string('detaila')->nullable();
+            $table->string('detailb')->nullable();
+            $table->string('detailc')->nullable();
+            $table->string('detaild')->nullable();
+            $table->string('detaile')->nullable();
+            $table->string('detailf')->nullable();
+            $table->string('detailg')->nullable();
+            $table->string('answerdetaila')->nullable();
+            $table->string('answerdetailb')->nullable();
+            $table->string('answerdetailc')->nullable();
+            $table->string('answerdetaild')->nullable();
+            $table->string('answerdetaile')->nullable();
+            $table->string('answerdetailf')->nullable();
+            $table->string('answerdetailg')->nullable();
+
+
 
 
 

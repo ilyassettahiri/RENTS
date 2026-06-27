@@ -132,16 +132,16 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Surfsimg;
 
 
 
 
-use App\Models\Camerasimg;
 
-use App\Models\Toursimg;
 
-use App\Models\Excursionsimg;
+
+
+
+
 
 
 
@@ -161,39 +161,39 @@ use App\Models\Listingsimg;
 
 
 
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
 
 
 
 
 
 
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
 
 
 
-use App\Models\Servicesimg;
 
-use App\Models\Boatsimg;
 
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
 
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -402,6 +402,12 @@ class ListingController extends JsonApiController
                             $thumb = $relativePathsmall;
                         }
 
+
+                        unlink($fileNamelarge);
+                        unlink($fileNamexlarge);
+                        unlink($fileNamesmall);
+
+
                     } catch (\Exception $e) {
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
@@ -442,7 +448,6 @@ class ListingController extends JsonApiController
 
 
 
-        $country = $request->input('data.attributes.country');
         $zip = $request->input('data.attributes.zip');
 
         $currency = $request->input('data.attributes.currency');
@@ -537,42 +542,6 @@ class ListingController extends JsonApiController
 
 
                                 $surf = new Surf();
-                                $surf->user_id = $user->id;
-                                $surf->onlinestore_id = $onlinestore_id;
-
-                                $surf->title = $title;
-                                $surf->meta_description = $seo;
-                                $surf->price = $price;
-                                $surf->currency = $currency;
-                                $surf->per = $per;
-
-                                $surf->phone = $phone;
-
-                                $surf->address = $address;
-                                $surf->city = $city;
-                                $surf->country = $country;
-                                $surf->zip = $zip;
-                                $surf->description = $description;
-                                $surf->url = $url;
-                                $surf->picture = $thumb;
-                                $surf->startdate  = $startdate ;
-                                $surf->enddate = $enddate;
-
-                                                // QA fields
-                                $surf->questiona   = $questiona;
-                                $surf->answera     = $answera;
-
-                                $surf->questionb   = $questionb;
-                                $surf->answerb     = $answerb;
-
-                                $surf->questionc   = $questionc;
-                                $surf->answerc     = $answerc;
-
-                                // Policy fields
-                                $surf->policiea    = $policiea;
-                                $surf->policieb    = $policieb;
-                                $surf->policiec    = $policiec;
-                                $surf->policied    = $policied;
 
                                 // Storing additional data from surfsData
                                 $surf->surf_category = $surfsData['surfCategory'] ?? null;
@@ -603,6 +572,34 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
+
+
                                 ]);
 
 
@@ -613,14 +610,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $surfsimg = new Surfsimg();
-                                    $surfsimg->surf_id = $surf->id;
-                                    $surfsimg->picture = $largePath;
-                                    $surfsimg->picturesmall = $smallPath;
-                                    $surfsimg->picturesxlarge = $xlargePath;
-                                    $surfsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $surfsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -656,43 +646,9 @@ class ListingController extends JsonApiController
 
 
                                 $camera = new Camera();
-                                $camera->user_id = $user->id;
-                                $camera->onlinestore_id = $onlinestore_id;
 
-                                $camera->title = $title;
-                                $camera->meta_description = $seo;
-                                $camera->price = $price;
-                                $camera->currency = $currency;
 
-                                $camera->per = $per;
 
-                                $camera->phone = $phone;
-
-                                $camera->address = $address;
-                                $camera->city = $city;
-                                $camera->country = $country;
-                                $camera->zip = $zip;
-                                $camera->description = $description;
-                                $camera->url = $url;
-                                $camera->picture = $thumb;
-                                $camera->startdate  = $startdate ;
-                                $camera->enddate = $enddate;
-
-                                                // QA fields
-                                $camera->questiona   = $questiona;
-                                $camera->answera     = $answera;
-
-                                $camera->questionb   = $questionb;
-                                $camera->answerb     = $answerb;
-
-                                $camera->questionc   = $questionc;
-                                $camera->answerc     = $answerc;
-
-                                // Policy fields
-                                $camera->policiea    = $policiea;
-                                $camera->policieb    = $policieb;
-                                $camera->policiec    = $policiec;
-                                $camera->policied    = $policied;
 
                                 // Storing additional data from camerasData
                                 $camera->photo_size = $camerasData['photoSize'] ?? null;
@@ -716,7 +672,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $camera->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -729,6 +685,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -738,15 +720,6 @@ class ListingController extends JsonApiController
                                     $smallPath = $imagePathssmall[$index];
                                     $xlargePath = $imagePathsxlarge[$index];
 
-
-                                    $camerasimg = new Camerasimg();
-                                    $camerasimg->camera_id = $camera->id;
-                                    $camerasimg->picture = $largePath;
-                                    $camerasimg->picturesmall = $smallPath;
-                                    $camerasimg->picturesxlarge = $xlargePath;
-                                    $camerasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $camerasimg->save();
 
 
 
@@ -779,45 +752,10 @@ class ListingController extends JsonApiController
                 $toursData = $request->input('data.attributes.tours');
 
                                 $tour = new Tour();
-                                $tour->user_id = $user->id;
-                                $tour->onlinestore_id = $onlinestore_id;
-
-                                $tour->title = $title;
-                                $tour->meta_description = $seo;
-                                $tour->price = $price;
-                                $tour->currency = $currency;
-
-                                $tour->per = $per;
 
 
-                                $tour->phone = $phone;
-
-                                $tour->address = $address;
-                                $tour->city = $city;
-                                $tour->country = $country;
-                                $tour->zip = $zip;
-                                $tour->description = $description;
-                                $tour->url = $url;
-                                $tour->picture = $thumb;
-                                $tour->startdate  = $startdate ;
-                                $tour->enddate = $enddate;
 
 
-                                                                                // QA fields
-                                $tour->questiona   = $questiona;
-                                $tour->answera     = $answera;
-
-                                $tour->questionb   = $questionb;
-                                $tour->answerb     = $answerb;
-
-                                $tour->questionc   = $questionc;
-                                $tour->answerc     = $answerc;
-
-                                // Policy fields
-                                $tour->policiea    = $policiea;
-                                $tour->policieb    = $policieb;
-                                $tour->policiec    = $policiec;
-                                $tour->policied    = $policied;
 
                                 // Itinerary fields
                                 $tour->detaila = $day1title;
@@ -862,7 +800,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $tour->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -875,6 +813,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -885,15 +849,6 @@ class ListingController extends JsonApiController
                                     $smallPath = $imagePathssmall[$index];
                                     $xlargePath = $imagePathsxlarge[$index];
 
-
-                                    $toursimg = new Toursimg();
-                                    $toursimg->tour_id = $tour->id;
-                                    $toursimg->picture = $largePath;
-                                    $toursimg->picturesmall = $smallPath;
-                                    $toursimg->picturesxlarge = $xlargePath;
-                                    $toursimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $toursimg->save();
 
 
 
@@ -927,48 +882,6 @@ class ListingController extends JsonApiController
 
 
                                 $apartment = new Apartment();
-                                $apartment->user_id = $user->id;
-                                $apartment->onlinestore_id = $onlinestore_id;
-
-                                $apartment->title = $title;
-                                $apartment->meta_description = $seo;
-                                $apartment->price = $price;
-                                $apartment->currency = $currency;
-
-                                $apartment->per = $per;
-
-                                $apartment->phone = $phone;
-
-                                $apartment->address = $address;
-                                $apartment->city = $city;
-                                $apartment->country = $country;
-                                $apartment->zip = $zip;
-                                $apartment->description = $description;
-                                $apartment->url = $url;
-                                $apartment->picture = $thumb;
-                                $apartment->startdate  = $startdate ;
-                                $apartment->enddate = $enddate;
-
-                                                                                // QA fields
-                                $apartment->questiona   = $questiona;
-                                $apartment->answera     = $answera;
-
-                                $apartment->questionb   = $questionb;
-                                $apartment->answerb     = $answerb;
-
-                                $apartment->questionc   = $questionc;
-                                $apartment->answerc     = $answerc;
-
-                                // Policy fields
-                                $apartment->policiea    = $policiea;
-                                $apartment->policieb    = $policieb;
-                                $apartment->policiec    = $policiec;
-                                $apartment->policied    = $policied;
-
-
-
-                                                                // Storing additional data from apartmentsData
-
 
 
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
@@ -993,7 +906,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $apartment->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1006,6 +919,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1016,14 +955,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $apartmentsimg = new Apartmentsimg();
-                                    $apartmentsimg->apartment_id = $apartment->id;
-                                    $apartmentsimg->picture = $largePath;
-                                    $apartmentsimg->picturesmall = $smallPath;
-                                    $apartmentsimg->picturesxlarge = $xlargePath;
-                                    $apartmentsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $apartmentsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1056,43 +988,6 @@ class ListingController extends JsonApiController
 
 
                                 $riad = new Riad();
-                                $riad->user_id = $user->id;
-                                $riad->onlinestore_id = $onlinestore_id;
-
-                                $riad->title = $title;
-                                $riad->meta_description = $seo;
-                                $riad->price = $price;
-                                $riad->currency = $currency;
-                                $riad->per = $per;
-                                $riad->phone = $phone;
-
-                                $riad->address = $address;
-                                $riad->city = $city;
-                                $riad->country = $country;
-                                $riad->zip = $zip;
-                                $riad->description = $description;
-                                $riad->url = $url;
-                                $riad->picture = $thumb;
-                                $riad->startdate  = $startdate ;
-                                $riad->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $riad->questiona   = $questiona;
-                                $riad->answera     = $answera;
-
-                                $riad->questionb   = $questionb;
-                                $riad->answerb     = $answerb;
-
-                                $riad->questionc   = $questionc;
-                                $riad->answerc     = $answerc;
-
-                                // Policy fields
-                                $riad->policiea    = $policiea;
-                                $riad->policieb    = $policieb;
-                                $riad->policiec    = $policiec;
-                                $riad->policied    = $policied;
-
 
 
 
@@ -1141,7 +1036,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $riad->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1154,6 +1049,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1165,14 +1086,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $riadsimg = new Riadsimg();
-                                    $riadsimg->riad_id = $riad->id;
-                                    $riadsimg->picture = $largePath;
-                                    $riadsimg->picturesmall = $smallPath;
-                                    $riadsimg->picturesxlarge = $xlargePath;
-                                    $riadsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $riadsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1204,43 +1118,6 @@ class ListingController extends JsonApiController
                 $villasData = $request->input('data.attributes.villas');
 
                                 $villa = new Villa();
-                                $villa->user_id = $user->id;
-                                $villa->onlinestore_id = $onlinestore_id;
-
-                                $villa->title = $title;
-                                $villa->meta_description = $seo;
-                                $villa->price = $price;
-                                $villa->currency = $currency;
-                                $villa->per = $per;
-                                $villa->phone = $phone;
-
-                                $villa->address = $address;
-                                $villa->city = $city;
-                                $villa->country = $country;
-                                $villa->zip = $zip;
-                                $villa->description = $description;
-                                $villa->url = $url;
-                                $villa->picture = $thumb;
-                                $villa->startdate  = $startdate ;
-                                $villa->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $villa->questiona   = $questiona;
-                                $villa->answera     = $answera;
-
-                                $villa->questionb   = $questionb;
-                                $villa->answerb     = $answerb;
-
-                                $villa->questionc   = $questionc;
-                                $villa->answerc     = $answerc;
-
-                                // Policy fields
-                                $villa->policiea    = $policiea;
-                                $villa->policieb    = $policieb;
-                                $villa->policiec    = $policiec;
-                                $villa->policied    = $policied;
-
 
 
                                 $villa->rooms = $villasData['rooms'] ?? null;
@@ -1266,7 +1143,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $villa->listing()->create([
-                                    'category'       => $category,
+                                     'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1279,6 +1156,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1289,14 +1192,6 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $villasimg = new Villasimg();
-                                    $villasimg->villa_id = $villa->id;
-                                    $villasimg->picture = $largePath;
-                                    $villasimg->picturesmall = $smallPath;
-                                    $villasimg->picturesxlarge = $xlargePath;
-                                    $villasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $villasimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1328,42 +1223,7 @@ class ListingController extends JsonApiController
 
 
                                 $activity = new Activity();
-                                $activity->user_id = $user->id;
-                                $activity->onlinestore_id = $onlinestore_id;
 
-                                $activity->title = $title;
-                                $activity->meta_description = $seo;
-                                $activity->price = $price;
-                                $activity->currency = $currency;
-                                $activity->per = $per;
-                                $activity->phone = $phone;
-
-                                $activity->address = $address;
-                                $activity->city = $city;
-                                $activity->country = $country;
-                                $activity->zip = $zip;
-                                $activity->description = $description;
-                                $activity->url = $url;
-                                $activity->picture = $thumb;
-                                $activity->startdate  = $startdate ;
-                                $activity->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $activity->questiona   = $questiona;
-                                $activity->answera     = $answera;
-
-                                $activity->questionb   = $questionb;
-                                $activity->answerb     = $answerb;
-
-                                $activity->questionc   = $questionc;
-                                $activity->answerc     = $answerc;
-
-                                // Policy fields
-                                $activity->policiea    = $policiea;
-                                $activity->policieb    = $policieb;
-                                $activity->policiec    = $policiec;
-                                $activity->policied    = $policied;
 
                                 // Highlight fields
                                 $activity->detaila = $detaila;
@@ -1400,7 +1260,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $activity->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1413,6 +1273,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1425,14 +1311,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $activitiesimg = new Activitiesimg();
-                                    $activitiesimg->activity_id = $activity->id;
-                                    $activitiesimg->picture = $largePath;
-                                    $activitiesimg->picturesmall = $smallPath;
-                                    $activitiesimg->picturesxlarge = $xlargePath;
-                                    $activitiesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $activitiesimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1465,42 +1344,6 @@ class ListingController extends JsonApiController
 
 
                                 $electricaltool = new Electricaltool();
-                                $electricaltool->user_id = $user->id;
-                                $electricaltool->onlinestore_id = $onlinestore_id;
-
-                                $electricaltool->title = $title;
-                                $electricaltool->meta_description = $seo;
-                                $electricaltool->price = $price;
-                                $electricaltool->currency = $currency;
-                                $electricaltool->per = $per;
-                                $electricaltool->phone = $phone;
-
-                                $electricaltool->address = $address;
-                                $electricaltool->city = $city;
-                                $electricaltool->country = $country;
-                                $electricaltool->zip = $zip;
-                                $electricaltool->description = $description;
-                                $electricaltool->url = $url;
-                                $electricaltool->picture = $thumb;
-                                $electricaltool->startdate  = $startdate ;
-                                $electricaltool->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $electricaltool->questiona   = $questiona;
-                                $electricaltool->answera     = $answera;
-
-                                $electricaltool->questionb   = $questionb;
-                                $electricaltool->answerb     = $answerb;
-
-                                $electricaltool->questionc   = $questionc;
-                                $electricaltool->answerc     = $answerc;
-
-                                // Policy fields
-                                $electricaltool->policiea    = $policiea;
-                                $electricaltool->policieb    = $policieb;
-                                $electricaltool->policiec    = $policiec;
-                                $electricaltool->policied    = $policied;
 
 
                                 // Storing additional data from electricaltoolsData
@@ -1532,7 +1375,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $electricaltool->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1545,6 +1388,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1555,14 +1424,6 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $electricaltoolsimg = new Electricaltoolsimg();
-                                    $electricaltoolsimg->electricaltool_id = $electricaltool->id;
-                                    $electricaltoolsimg->picture = $largePath;
-                                    $electricaltoolsimg->picturesmall = $smallPath;
-                                    $electricaltoolsimg->picturesxlarge = $xlargePath;
-                                    $electricaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $electricaltoolsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1598,42 +1459,6 @@ class ListingController extends JsonApiController
 
 
                                 $excursion = new Excursion();
-                                $excursion->user_id = $user->id;
-                                $excursion->onlinestore_id = $onlinestore_id;
-
-                                $excursion->title = $title;
-                                $excursion->meta_description = $seo;
-                                $excursion->price = $price;
-                                $excursion->currency = $currency;
-                                $excursion->per = $per;
-                                $excursion->phone = $phone;
-
-
-                                $excursion->address = $address;
-                                $excursion->city = $city;
-                                $excursion->country = $country;
-                                $excursion->zip = $zip;
-                                $excursion->description = $description;
-                                $excursion->url = $url;
-                                $excursion->picture = $thumb;
-                                $excursion->startdate  = $startdate ;
-                                $excursion->enddate = $enddate;
-
-                                                                                // QA fields
-                                $excursion->questiona   = $questiona;
-                                $excursion->answera     = $answera;
-
-                                $excursion->questionb   = $questionb;
-                                $excursion->answerb     = $answerb;
-
-                                $excursion->questionc   = $questionc;
-                                $excursion->answerc     = $answerc;
-
-                                // Policy fields
-                                $excursion->policiea    = $policiea;
-                                $excursion->policieb    = $policieb;
-                                $excursion->policiec    = $policiec;
-                                $excursion->policied    = $policied;
 
                                   // Highlight fields
                                 $excursion->detaila = $detaila;
@@ -1675,7 +1500,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $excursion->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1688,6 +1513,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1699,14 +1550,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $excursionsimg = new Excursionsimg();
-                                    $excursionsimg->excursion_id = $excursion->id;
-                                    $excursionsimg->picture = $largePath;
-                                    $excursionsimg->picturesmall = $smallPath;
-                                    $excursionsimg->picturesxlarge = $xlargePath;
-                                    $excursionsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $excursionsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1739,43 +1583,6 @@ class ListingController extends JsonApiController
 
 
                                 $mechanicaltool = new Mechanicaltool();
-                                $mechanicaltool->user_id = $user->id;
-                                $mechanicaltool->onlinestore_id = $onlinestore_id;
-
-                                $mechanicaltool->title = $title;
-                                $mechanicaltool->meta_description = $seo;
-                                $mechanicaltool->price = $price;
-                                $mechanicaltool->currency = $currency;
-                                $mechanicaltool->per = $per;
-                                $mechanicaltool->phone = $phone;
-
-
-                                $mechanicaltool->address = $address;
-                                $mechanicaltool->city = $city;
-                                $mechanicaltool->country = $country;
-                                $mechanicaltool->zip = $zip;
-                                $mechanicaltool->description = $description;
-                                $mechanicaltool->url = $url;
-                                $mechanicaltool->picture = $thumb;
-                                $mechanicaltool->startdate  = $startdate ;
-                                $mechanicaltool->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $mechanicaltool->questiona   = $questiona;
-                                $mechanicaltool->answera     = $answera;
-
-                                $mechanicaltool->questionb   = $questionb;
-                                $mechanicaltool->answerb     = $answerb;
-
-                                $mechanicaltool->questionc   = $questionc;
-                                $mechanicaltool->answerc     = $answerc;
-
-                                // Policy fields
-                                $mechanicaltool->policiea    = $policiea;
-                                $mechanicaltool->policieb    = $policieb;
-                                $mechanicaltool->policiec    = $policiec;
-                                $mechanicaltool->policied    = $policied;
 
 
 
@@ -1802,7 +1609,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $mechanicaltool->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1815,6 +1622,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1827,14 +1660,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $mechanicaltoolsimg = new Mechanicaltoolsimg();
-                                    $mechanicaltoolsimg->mechanicaltool_id = $mechanicaltool->id;
-                                    $mechanicaltoolsimg->picture = $largePath;
-                                    $mechanicaltoolsimg->picturesmall = $smallPath;
-                                    $mechanicaltoolsimg->picturesxlarge = $xlargePath;
-                                    $mechanicaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $mechanicaltoolsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1864,41 +1690,7 @@ class ListingController extends JsonApiController
 
 
                                 $service = new Service();
-                                $service->user_id = $user->id;
-                                $service->onlinestore_id = $onlinestore_id;
 
-                                $service->title = $title;
-                                $service->meta_description = $seo;
-                                $service->price = $price;
-                                $service->currency = $currency;
-                                $service->per = $per;
-                                $service->phone = $phone;
-
-                                $service->address = $address;
-                                $service->city = $city;
-                                $service->country = $country;
-                                $service->zip = $zip;
-                                $service->description = $description;
-                                $service->url = $url;
-                                $service->picture = $thumb;
-                                $service->startdate  = $startdate ;
-                                $service->enddate = $enddate;
-
-                                                                                // QA fields
-                                $service->questiona   = $questiona;
-                                $service->answera     = $answera;
-
-                                $service->questionb   = $questionb;
-                                $service->answerb     = $answerb;
-
-                                $service->questionc   = $questionc;
-                                $service->answerc     = $answerc;
-
-                                // Policy fields
-                                $service->policiea    = $policiea;
-                                $service->policieb    = $policieb;
-                                $service->policiec    = $policiec;
-                                $service->policied    = $policied;
 
 
                                 // Storing additional data from servicesData
@@ -1919,7 +1711,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $service->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -1932,6 +1724,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -1943,14 +1761,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $servicesimg = new Servicesimg();
-                                    $servicesimg->service_id = $service->id;
-                                    $servicesimg->picture = $largePath;
-                                    $servicesimg->picturesmall = $smallPath;
-                                    $servicesimg->picturesxlarge = $xlargePath;
-                                    $servicesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $servicesimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -1979,42 +1790,6 @@ class ListingController extends JsonApiController
                 $boatsData = $request->input('data.attributes.boats');
 
                                 $boat = new Boat();
-                                $boat->user_id = $user->id;
-
-                                $boat->onlinestore_id = $onlinestore_id;
-
-                                $boat->title = $title;
-                                $boat->meta_description = $seo;
-                                $boat->price = $price;
-                                $boat->currency = $currency;
-                                $boat->per = $per;
-                                $boat->phone = $phone;
-
-                                $boat->address = $address;
-                                $boat->city = $city;
-                                $boat->country = $country;
-                                $boat->zip = $zip;
-                                $boat->description = $description;
-                                $boat->url = $url;
-                                $boat->picture = $thumb;
-                                $boat->startdate  = $startdate ;
-                                $boat->enddate = $enddate;
-
-                                                                                // QA fields
-                                $boat->questiona   = $questiona;
-                                $boat->answera     = $answera;
-
-                                $boat->questionb   = $questionb;
-                                $boat->answerb     = $answerb;
-
-                                $boat->questionc   = $questionc;
-                                $boat->answerc     = $answerc;
-
-                                // Policy fields
-                                $boat->policiea    = $policiea;
-                                $boat->policieb    = $policieb;
-                                $boat->policiec    = $policiec;
-                                $boat->policied    = $policied;
 
 
                                 // Storing additional data from boatsData
@@ -2039,7 +1814,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $boat->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2052,6 +1827,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2064,14 +1865,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $boatsimg = new Boatsimg();
-                                    $boatsimg->boat_id = $boat->id;
-                                    $boatsimg->picture = $largePath;
-                                    $boatsimg->picturesmall = $smallPath;
-                                    $boatsimg->picturesxlarge = $xlargePath;
-                                    $boatsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $boatsimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -2101,43 +1895,6 @@ class ListingController extends JsonApiController
 
 
                                 $caravan = new Caravan();
-                                $caravan->user_id = $user->id;
-                                $caravan->onlinestore_id = $onlinestore_id;
-
-                                $caravan->title = $title;
-                                $caravan->meta_description = $seo;
-                                $caravan->price = $price;
-                                $caravan->currency = $currency;
-                                $caravan->per = $per;
-                                $caravan->phone = $phone;
-
-                                $caravan->address = $address;
-                                $caravan->city = $city;
-                                $caravan->country = $country;
-                                $caravan->zip = $zip;
-                                $caravan->description = $description;
-                                $caravan->url = $url;
-                                $caravan->picture = $thumb;
-                                $caravan->startdate  = $startdate ;
-                                $caravan->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $caravan->questiona   = $questiona;
-                                $caravan->answera     = $answera;
-
-                                $caravan->questionb   = $questionb;
-                                $caravan->answerb     = $answerb;
-
-                                $caravan->questionc   = $questionc;
-                                $caravan->answerc     = $answerc;
-
-                                // Policy fields
-                                $caravan->policiea    = $policiea;
-                                $caravan->policieb    = $policieb;
-                                $caravan->policiec    = $policiec;
-                                $caravan->policied    = $policied;
-
 
                                 // Storing additional data from caravansData
                                 $caravan->gearbox = $caravansData['gearbox'] ?? null;
@@ -2166,7 +1923,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $caravan->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2179,6 +1936,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2190,14 +1973,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $caravansimg = new Caravansimg();
-                                    $caravansimg->caravan_id = $caravan->id;
-                                    $caravansimg->picture = $largePath;
-                                    $caravansimg->picturesmall = $smallPath;
-                                    $caravansimg->picturesxlarge = $xlargePath;
-                                    $caravansimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $caravansimg->save();
 
 
 
@@ -2229,42 +2005,6 @@ class ListingController extends JsonApiController
 
 
                                 $car = new Car();
-                                $car->user_id = $user->id;
-                                $car->onlinestore_id = $onlinestore_id;
-
-                                $car->title = $title;
-                                $car->meta_description = $seo;
-                                $car->price = $price;
-                                $car->currency = $currency;
-                                $car->per = $per;
-                                $car->phone = $phone;
-
-                                $car->address = $address;
-                                $car->city = $city;
-                                $car->country = $country;
-                                $car->zip = $zip;
-                                $car->description = $description;
-                                $car->url = $url;
-                                $car->picture = $thumb;
-                                $car->startdate  = $startdate ;
-                                $car->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $car->questiona   = $questiona;
-                                $car->answera     = $answera;
-
-                                $car->questionb   = $questionb;
-                                $car->answerb     = $answerb;
-
-                                $car->questionc   = $questionc;
-                                $car->answerc     = $answerc;
-
-                                // Policy fields
-                                $car->policiea    = $policiea;
-                                $car->policieb    = $policieb;
-                                $car->policiec    = $policiec;
-                                $car->policied    = $policied;
 
 
 
@@ -2289,7 +2029,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $car->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2302,6 +2042,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2313,14 +2079,6 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $carsimg = new Carsimg();
-                                    $carsimg->car_id = $car->id;
-                                    $carsimg->picture = $largePath;
-                                    $carsimg->picturesmall = $smallPath;
-                                    $carsimg->picturesxlarge = $xlargePath;
-                                    $carsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $carsimg->save();
 
 
 
@@ -2354,48 +2112,11 @@ class ListingController extends JsonApiController
 
 
                                 $moto = new Moto();
-                                $moto->user_id = $user->id;
-                                $moto->onlinestore_id = $onlinestore_id;
-
-                                $moto->title = $title;
-                                $moto->meta_description = $seo;
-                                $moto->price = $price;
-                                $moto->currency = $currency;
-                                $moto->per = $per;
-                                $moto->phone = $phone;
-
-                                $moto->address = $address;
-                                $moto->city = $city;
-                                $moto->country = $country;
-                                $moto->zip = $zip;
-                                $moto->description = $description;
-                                $moto->url = $url;
-                                $moto->picture = $thumb;
-                                $moto->startdate  = $startdate ;
-                                $moto->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $moto->questiona   = $questiona;
-                                $moto->answera     = $answera;
-
-                                $moto->questionb   = $questionb;
-                                $moto->answerb     = $answerb;
-
-                                $moto->questionc   = $questionc;
-                                $moto->answerc     = $answerc;
-
-                                // Policy fields
-                                $moto->policiea    = $policiea;
-                                $moto->policieb    = $policieb;
-                                $moto->policiec    = $policiec;
-                                $moto->policied    = $policied;
-
 
 
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
-                                $moto->children_price = $motosData['motoTypes'] ?? null;
+
                                 $moto->brand_name = $motosData['brand'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
@@ -2417,7 +2138,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $moto->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2430,6 +2151,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2442,14 +2189,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $motosimg = new Motosimg();
-                                    $motosimg->moto_id = $moto->id;
-                                    $motosimg->picture = $largePath;
-                                    $motosimg->picturesmall = $smallPath;
-                                    $motosimg->picturesxlarge = $xlargePath;
-                                    $motosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $motosimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -2482,44 +2222,6 @@ class ListingController extends JsonApiController
 
 
                                 $scooter = new Scooter();
-                                $scooter->user_id = $user->id;
-                                $scooter->onlinestore_id = $onlinestore_id;
-
-                                $scooter->title = $title;
-                                $scooter->meta_description = $seo;
-                                $scooter->price = $price;
-                                $scooter->currency = $currency;
-                                $scooter->per = $per;
-                                $scooter->phone = $phone;
-
-                                $scooter->address = $address;
-                                $scooter->city = $city;
-                                $scooter->country = $country;
-                                $scooter->zip = $zip;
-                                $scooter->description = $description;
-                                $scooter->url = $url;
-                                $scooter->picture = $thumb;
-                                $scooter->startdate  = $startdate ;
-                                $scooter->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $scooter->questiona   = $questiona;
-                                $scooter->answera     = $answera;
-
-                                $scooter->questionb   = $questionb;
-                                $scooter->answerb     = $answerb;
-
-                                $scooter->questionc   = $questionc;
-                                $scooter->answerc     = $answerc;
-
-                                // Policy fields
-                                $scooter->policiea    = $policiea;
-                                $scooter->policieb    = $policieb;
-                                $scooter->policiec    = $policiec;
-                                $scooter->policied    = $policied;
-
-
 
 
                                 // Storing additional data from scootersData
@@ -2538,7 +2240,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $scooter->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2551,6 +2253,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2563,14 +2291,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $scootersimg = new Scootersimg();
-                                    $scootersimg->scooter_id = $scooter->id;
-                                    $scootersimg->picture = $largePath;
-                                    $scootersimg->picturesmall = $smallPath;
-                                    $scootersimg->picturesxlarge = $xlargePath;
-                                    $scootersimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $scootersimg->save();
 
 
 
@@ -2603,43 +2324,6 @@ class ListingController extends JsonApiController
 
 
                                 $taxiaeroport = new Taxiaeroport();
-                                $taxiaeroport->user_id = $user->id;
-                                $taxiaeroport->onlinestore_id = $onlinestore_id;
-
-                                $taxiaeroport->title = $title;
-                                $taxiaeroport->meta_description = $seo;
-                                $taxiaeroport->price = $price;
-                                $taxiaeroport->currency = $currency;
-                                $taxiaeroport->per = $per;
-                                $taxiaeroport->phone = $phone;
-
-                                $taxiaeroport->address = $address;
-                                $taxiaeroport->city = $city;
-                                $taxiaeroport->country = $country;
-                                $taxiaeroport->zip = $zip;
-                                $taxiaeroport->description = $description;
-                                $taxiaeroport->url = $url;
-                                $taxiaeroport->picture = $thumb;
-                                $taxiaeroport->startdate  = $startdate ;
-                                $taxiaeroport->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $taxiaeroport->questiona   = $questiona;
-                                $taxiaeroport->answera     = $answera;
-
-                                $taxiaeroport->questionb   = $questionb;
-                                $taxiaeroport->answerb     = $answerb;
-
-                                $taxiaeroport->questionc   = $questionc;
-                                $taxiaeroport->answerc     = $answerc;
-
-                                // Policy fields
-                                $taxiaeroport->policiea    = $policiea;
-                                $taxiaeroport->policieb    = $policieb;
-                                $taxiaeroport->policiec    = $policiec;
-                                $taxiaeroport->policied    = $policied;
-
 
 
                                 // Storing additional data from taxiaeroportsData
@@ -2647,8 +2331,6 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
                                 $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
                                 $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
-                                $taxiaeroport->detailc = $taxiaeroportsData['driverContact'] ?? null;
-                                $taxiaeroport->answerdetailc = $taxiaeroportsData['taxiType'] ?? null;
 
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
@@ -2666,7 +2348,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $taxiaeroport->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2679,6 +2361,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2690,14 +2398,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $taxiaeroportsimg = new Taxiaeroportsimg();
-                                    $taxiaeroportsimg->taxiaeroport_id = $taxiaeroport->id;
-                                    $taxiaeroportsimg->picture = $largePath;
-                                    $taxiaeroportsimg->picturesmall = $smallPath;
-                                    $taxiaeroportsimg->picturesxlarge = $xlargePath;
-                                    $taxiaeroportsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $taxiaeroportsimg->save();
 
 
 
@@ -2729,43 +2430,6 @@ class ListingController extends JsonApiController
 
 
                                 $transportation = new Transportation();
-                                $transportation->user_id = $user->id;
-                                $transportation->onlinestore_id = $onlinestore_id;
-
-                                $transportation->title = $title;
-                                $transportation->meta_description = $seo;
-                                $transportation->price = $price;
-                                $transportation->currency = $currency;
-                                $transportation->phone = $phone;
-                                $transportation->per = $per;
-                                $transportation->address = $address;
-                                $transportation->city = $city;
-                                $transportation->country = $country;
-                                $transportation->zip = $zip;
-                                $transportation->description = $description;
-                                $transportation->url = $url;
-                                $transportation->picture = $thumb;
-                                $transportation->startdate  = $startdate ;
-                                $transportation->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $transportation->questiona   = $questiona;
-                                $transportation->answera     = $answera;
-
-                                $transportation->questionb   = $questionb;
-                                $transportation->answerb     = $answerb;
-
-                                $transportation->questionc   = $questionc;
-                                $transportation->answerc     = $answerc;
-
-                                // Policy fields
-                                $transportation->policiea    = $policiea;
-                                $transportation->policieb    = $policieb;
-                                $transportation->policiec    = $policiec;
-                                $transportation->policied    = $policied;
-
-
 
 
                                 $transportation->model = $transportationsData['model'] ?? null;
@@ -2792,7 +2456,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $transportation->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2805,6 +2469,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2816,14 +2506,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $transportationsimg = new Transportationsimg();
-                                    $transportationsimg->transportation_id = $transportation->id;
-                                    $transportationsimg->picture = $largePath;
-                                    $transportationsimg->picturesmall = $smallPath;
-                                    $transportationsimg->picturesxlarge = $xlargePath;
-                                    $transportationsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $transportationsimg->save();
 
 
 
@@ -2855,44 +2538,6 @@ class ListingController extends JsonApiController
                 $velosData = $request->input('data.attributes.velos');
 
                                 $velo = new Velo();
-                                $velo->user_id = $user->id;
-                                $velo->onlinestore_id = $onlinestore_id;
-
-                                $velo->title = $title;
-                                $velo->meta_description = $seo;
-                                $velo->price = $price;
-                                $velo->currency = $currency;
-                                $velo->per = $per;
-                                $velo->phone = $phone;
-
-                                $velo->address = $address;
-                                $velo->city = $city;
-                                $velo->country = $country;
-                                $velo->zip = $zip;
-                                $velo->description = $description;
-                                $velo->url = $url;
-                                $velo->picture = $thumb;
-                                $velo->startdate  = $startdate ;
-                                $velo->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $velo->questiona   = $questiona;
-                                $velo->answera     = $answera;
-
-                                $velo->questionb   = $questionb;
-                                $velo->answerb     = $answerb;
-
-                                $velo->questionc   = $questionc;
-                                $velo->answerc     = $answerc;
-
-                                // Policy fields
-                                $velo->policiea    = $policiea;
-                                $velo->policieb    = $policieb;
-                                $velo->policiec    = $policiec;
-                                $velo->policied    = $policied;
-
-
 
                                 $velo->bike_type = $velosData['bikeType'] ?? null;
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
@@ -2909,7 +2554,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $velo->listing()->create([
-                                    'category'       => $category,
+                                      'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -2922,6 +2567,32 @@ class ListingController extends JsonApiController
                                     'url'            => $url,
                                     'user_id'        => $user->id,
                                     'onlinestore_id' => $onlinestore_id,
+
+
+                                    'meta_description' => $seo,
+
+                                    'address' => $address,
+
+
+
+                                    'startdate'  => $startdate,
+                                    'enddate' => $enddate,
+
+
+                                    'questiona'   => $questiona,
+                                    'answera'     => $answera,
+
+                                    'questionb'   => $questionb,
+                                    'answerb'     => $answerb,
+
+                                    'questionc'   => $questionc,
+                                    'answerc'     => $answerc,
+
+
+                                    'policiea'    => $policiea,
+                                    'policieb'    => $policieb,
+                                    'policiec'    => $policiec,
+                                    'policied'    => $policied,
                                 ]);
 
 
@@ -2933,14 +2604,7 @@ class ListingController extends JsonApiController
                                     $xlargePath = $imagePathsxlarge[$index];
 
 
-                                    $velosimg = new Velosimg();
-                                    $velosimg->velo_id = $velo->id;
-                                    $velosimg->picture = $largePath;
-                                    $velosimg->picturesmall = $smallPath;
-                                    $velosimg->picturesxlarge = $xlargePath;
-                                    $velosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
 
-                                    $velosimg->save();
 
 
                                     $listingsimg = new Listingsimg();
@@ -3033,7 +2697,6 @@ class ListingController extends JsonApiController
         $address = $request->input('attributes.address');
 
         $city = strtolower($request->input('attributes.city'));
-        $country = $request->input('attributes.country');
         $zip = $request->input('attributes.zip');
 
         $startdate = $request->input('attributes.startdate');
@@ -3168,8 +2831,8 @@ class ListingController extends JsonApiController
 
 
 
-        // Fetch the remaining images in the database that match the oldimagePathslarge
-        $remainingImages = Listingsimg::where('listing_id', $listing->id)
+            // Fetch the remaining images in the database that match the oldimagePathslarge
+            $remainingImages = Listingsimg::where('listing_id', $listing->id)
             ->whereIn('picture', $oldimagePathslarge) // Only keep images that are in oldimagePathslarge
             ->get();
 
@@ -3192,26 +2855,36 @@ class ListingController extends JsonApiController
 
 
 
-            $listing->category = $category;
-            $listing->title = $title;
+           $listing->category         = $category;
+            $listing->title            = $title;
+            $listing->price            = $price;
+            $listing->currency         = $currency;
+            $listing->per              = $per;
+            $listing->phone            = $phone;
+            $listing->city             = $city;
+            $listing->zip              = $zip;
+            $listing->description      = $description;
+            $listing->picture          = $imagePathssmall[0] ?? null;
+            $listing->user_id          = $user->id;
+            $listing->onlinestore_id   = $onlinestore_id;
+            $listing->meta_description = $seo;
+            $listing->address          = $address;
+            $listing->startdate        = $startdate;
+            $listing->enddate          = $enddate;
 
-            $listing->price = $price;
-            $listing->currency = $currency;
-            $listing->per = $per;
-            $listing->phone = $phone;
+            // QA fields
+            $listing->questiona   = $questiona;
+            $listing->answera     = $answera;
+            $listing->questionb   = $questionb;
+            $listing->answerb     = $answerb;
+            $listing->questionc   = $questionc;
+            $listing->answerc     = $answerc;
 
-            $listing->city = $city;
-            $listing->zip = $zip;
-
-            $listing->description = $description;
-
-
-
-            $listing->picture = $imagePathssmall[0];
-
-
-            $listing->user_id = $user->id;
-            $listing->onlinestore_id = $onlinestore_id;
+            // Policy fields
+            $listing->policiea    = $policiea;
+            $listing->policieb    = $policieb;
+            $listing->policiec    = $policiec;
+            $listing->policied    = $policied;
 
             $listing->save();
 
@@ -3221,7 +2894,7 @@ class ListingController extends JsonApiController
         foreach ($imagePathslarge as $index => $largePath) {
 
             $smallPath = $imagePathssmall[$index];
-                        $xlargePath = $imagePathsxlarge[$index];
+            $xlargePath = $imagePathsxlarge[$index];
 
 
             $listingsimg = new Listingsimg();
@@ -3251,48 +2924,11 @@ class ListingController extends JsonApiController
             case 'surf':
 
 
-                $surfsData = $request->input('attributes.surfs');
+                                $surfsData = $request->input('attributes.surfs');
 
 
 
-                $surf = Surf::where('url', $url)->first();
-
-                                $surf->user_id = $user->id;
-                                $surf->onlinestore_id = $onlinestore_id;
-
-                                $surf->title = $title;
-                                $surf->meta_description = $seo;
-                                $surf->price = $price;
-                                $surf->currency = $currency;
-                                $surf->per = $per;
-                                $surf->phone = $phone;
-
-                                $surf->address = $address;
-                                $surf->city = $city;
-                                $surf->country = $country;
-                                $surf->zip = $zip;
-                                $surf->description = $description;
-
-                                $surf->picture = $thumb;
-                                $surf->startdate  = $startdate ;
-                                $surf->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $surf->questiona   = $questiona;
-                                $surf->answera     = $answera;
-
-                                $surf->questionb   = $questionb;
-                                $surf->answerb     = $answerb;
-
-                                $surf->questionc   = $questionc;
-                                $surf->answerc     = $answerc;
-
-                                // Policy fields
-                                $surf->policiea    = $policiea;
-                                $surf->policieb    = $policieb;
-                                $surf->policiec    = $policiec;
-                                $surf->policied    = $policied;
+                                $surf = $listable;
 
 
 
@@ -3310,27 +2946,7 @@ class ListingController extends JsonApiController
 
                                 $surf->save();
 
-                                Surfsimg::where('surf_id', $surf->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $surfsimg = new Surfsimg();
-                                    $surfsimg->surf_id = $surf->id;
-                                    $surfsimg->picture = $largePath;
-                                    $surfsimg->picturesmall = $smallPath;
-                                    $surfsimg->picturesxlarge = $xlargePath;
-                                    $surfsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $surfsimg->save();
-                                }
 
 
 
@@ -3346,49 +2962,12 @@ class ListingController extends JsonApiController
             case 'cameras':
 
 
-                $camerasData = $request->input('attributes.cameras');
+                                $camerasData = $request->input('attributes.cameras');
 
 
 
 
-                $camera = Camera::where('url', $url)->first();
-
-                                $camera->user_id = $user->id;
-                                $camera->onlinestore_id = $onlinestore_id;
-
-                                $camera->title = $title;
-                                $camera->meta_description = $seo;
-                                $camera->price = $price;
-                                $camera->currency = $currency;
-                                $camera->per = $per;
-                                $camera->phone = $phone;
-
-                                $camera->address = $address;
-                                $camera->city = $city;
-                                $camera->country = $country;
-                                $camera->zip = $zip;
-                                $camera->description = $description;
-
-                                $camera->picture = $thumb;
-                                $camera->startdate  = $startdate ;
-                                $camera->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $camera->questiona   = $questiona;
-                                $camera->answera     = $answera;
-
-                                $camera->questionb   = $questionb;
-                                $camera->answerb     = $answerb;
-
-                                $camera->questionc   = $questionc;
-                                $camera->answerc     = $answerc;
-
-                                // Policy fields
-                                $camera->policiea    = $policiea;
-                                $camera->policieb    = $policieb;
-                                $camera->policiec    = $policiec;
-                                $camera->policied    = $policied;
+                                $camera = $listable;
 
 
                                 // Storing additional data from camerasData
@@ -3410,26 +2989,7 @@ class ListingController extends JsonApiController
 
                                 $camera->save();
 
-                                Camerasimg::where('camera_id', $camera->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $camerasimg = new Camerasimg();
-                                    $camerasimg->camera_id = $camera->id;
-                                    $camerasimg->picture = $largePath;
-                                    $camerasimg->picturesmall = $smallPath;
-                                    $camerasimg->picturesxlarge = $xlargePath;
-                                    $camerasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $camerasimg->save();
-                                }
 
 
 
@@ -3445,46 +3005,10 @@ class ListingController extends JsonApiController
             case 'tours':
 
 
-                $toursData = $request->input('attributes.tours');
+                                $toursData = $request->input('attributes.tours');
 
-                $tour = Tour::where('url', $url)->first();
+                                $tour = $listable;
 
-                                $tour->user_id = $user->id;
-                                $tour->onlinestore_id = $onlinestore_id;
-
-                                $tour->title = $title;
-                                $tour->meta_description = $seo;
-                                $tour->price = $price;
-                                $tour->currency = $currency;
-                                $tour->per = $per;
-                                $tour->phone = $phone;
-
-                                $tour->address = $address;
-                                $tour->city = $city;
-                                $tour->country = $country;
-                                $tour->zip = $zip;
-                                $tour->description = $description;
-
-                                $tour->picture = $thumb;
-                                $tour->startdate  = $startdate ;
-                                $tour->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $tour->questiona   = $questiona;
-                                $tour->answera     = $answera;
-
-                                $tour->questionb   = $questionb;
-                                $tour->answerb     = $answerb;
-
-                                $tour->questionc   = $questionc;
-                                $tour->answerc     = $answerc;
-
-                                // Policy fields
-                                $tour->policiea    = $policiea;
-                                $tour->policieb    = $policieb;
-                                $tour->policiec    = $policiec;
-                                $tour->policied    = $policied;
 
 
                                 // Itinerary fields
@@ -3533,28 +3057,7 @@ class ListingController extends JsonApiController
 
                                 $tour->save();
 
-                                Toursimg::where('tour_id', $tour->id)->delete();
 
-
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $toursimg = new Toursimg();
-                                    $toursimg->tour_id = $tour->id;
-                                    $toursimg->picture = $largePath;
-                                    $toursimg->picturesmall = $smallPath;
-                                    $toursimg->picturesxlarge = $xlargePath;
-                                    $toursimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $toursimg->save();
-                                }
 
 
 
@@ -3569,49 +3072,11 @@ class ListingController extends JsonApiController
             case 'apartments':
 
 
-                $apartmentsData = $request->input('attributes.apartments');
+                                $apartmentsData = $request->input('attributes.apartments');
 
 
 
-                $apartment = Apartment::where('url', $url)->first();
-
-                                $apartment->user_id = $user->id;
-                                $apartment->onlinestore_id = $onlinestore_id;
-
-                                $apartment->title = $title;
-                                $apartment->meta_description = $seo;
-                                $apartment->price = $price;
-                                $apartment->currency = $currency;
-                                $apartment->per = $per;
-                                $apartment->phone = $phone;
-
-                                $apartment->address = $address;
-                                $apartment->city = $city;
-                                $apartment->country = $country;
-                                $apartment->zip = $zip;
-                                $apartment->description = $description;
-
-                                $apartment->picture = $thumb;
-                                $apartment->startdate  = $startdate ;
-                                $apartment->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $apartment->questiona   = $questiona;
-                                $apartment->answera     = $answera;
-
-                                $apartment->questionb   = $questionb;
-                                $apartment->answerb     = $answerb;
-
-                                $apartment->questionc   = $questionc;
-                                $apartment->answerc     = $answerc;
-
-                                // Policy fields
-                                $apartment->policiea    = $policiea;
-                                $apartment->policieb    = $policieb;
-                                $apartment->policiec    = $policiec;
-                                $apartment->policied    = $policied;
-
+                                $apartment = $listable;
 
 
 
@@ -3635,25 +3100,7 @@ class ListingController extends JsonApiController
 
                                 $apartment->save();
 
-                                Apartmentsimg::where('apartment_id', $apartment->id)->delete();
 
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $apartmentsimg = new Apartmentsimg();
-                                    $apartmentsimg->apartment_id = $apartment->id;
-                                    $apartmentsimg->picture = $largePath;
-                                    $apartmentsimg->picturesmall = $smallPath;
-                                    $apartmentsimg->picturesxlarge = $xlargePath;
-                                    $apartmentsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $apartmentsimg->save();
-                                }
 
 
 
@@ -3673,50 +3120,10 @@ class ListingController extends JsonApiController
 
 
 
-                $riadsData = $request->input('attributes.riads');
+                                $riadsData = $request->input('attributes.riads');
 
 
-                $riad = Riad::where('url', $url)->first();
-
-                                $riad->user_id = $user->id;
-                                $riad->onlinestore_id = $onlinestore_id;
-
-                                $riad->title = $title;
-                                $riad->meta_description = $seo;
-                                $riad->price = $price;
-                                $riad->currency = $currency;
-                                $riad->per = $per;
-                                $riad->phone = $phone;
-
-                                $riad->address = $address;
-                                $riad->city = $city;
-                                $riad->country = $country;
-                                $riad->zip = $zip;
-                                $riad->description = $description;
-
-                                $riad->picture = $thumb;
-                                $riad->startdate  = $startdate ;
-                                $riad->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $riad->questiona   = $questiona;
-                                $riad->answera     = $answera;
-
-                                $riad->questionb   = $questionb;
-                                $riad->answerb     = $answerb;
-
-                                $riad->questionc   = $questionc;
-                                $riad->answerc     = $answerc;
-
-                                // Policy fields
-                                $riad->policiea    = $policiea;
-                                $riad->policieb    = $policieb;
-                                $riad->policiec    = $policiec;
-                                $riad->policied    = $policied;
-
-
-
+                                $riad = $listable;
 
 
                                 $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
@@ -3761,26 +3168,7 @@ class ListingController extends JsonApiController
 
                                 $riad->save();
 
-                                Riadsimg::where('riad_id', $riad->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $riadsimg = new Riadsimg();
-                                    $riadsimg->riad_id = $riad->id;
-                                    $riadsimg->picture = $largePath;
-                                    $riadsimg->picturesmall = $smallPath;
-                                    $riadsimg->picturesxlarge = $xlargePath;
-                                    $riadsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $riadsimg->save();
-                                }
 
 
 
@@ -3796,46 +3184,9 @@ class ListingController extends JsonApiController
 
 
 
-                $villasData = $request->input('attributes.villas');
+                                $villasData = $request->input('attributes.villas');
 
-                $villa = Villa::where('url', $url)->first();
-
-                                $villa->user_id = $user->id;
-                                $villa->onlinestore_id = $onlinestore_id;
-
-                                $villa->title = $title;
-                                $villa->meta_description = $seo;
-                                $villa->price = $price;
-                                $villa->currency = $currency;
-                                $villa->per = $per;
-                                $villa->phone = $phone;
-
-                                $villa->address = $address;
-                                $villa->city = $city;
-                                $villa->country = $country;
-                                $villa->zip = $zip;
-                                $villa->description = $description;
-
-                                $villa->picture = $thumb;
-                                $villa->startdate  = $startdate ;
-                                $villa->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $villa->questiona   = $questiona;
-                                $villa->answera     = $answera;
-
-                                $villa->questionb   = $questionb;
-                                $villa->answerb     = $answerb;
-
-                                $villa->questionc   = $questionc;
-                                $villa->answerc     = $answerc;
-
-                                // Policy fields
-                                $villa->policiea    = $policiea;
-                                $villa->policieb    = $policieb;
-                                $villa->policiec    = $policiec;
-                                $villa->policied    = $policied;
+                                $villa = $listable;
 
 
 
@@ -3858,27 +3209,7 @@ class ListingController extends JsonApiController
                                 $villa->save();
 
 
-                                Villasimg::where('villa_id', $villa->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $villasimg = new Villasimg();
-                                    $villasimg->villa_id = $villa->id;
-                                    $villasimg->picture = $largePath;
-                                    $villasimg->picturesmall = $smallPath;
-                                    $villasimg->picturesxlarge = $xlargePath;
-                                    $villasimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $villasimg->save();
-                                }
 
 
                 break;
@@ -3892,46 +3223,11 @@ class ListingController extends JsonApiController
 
 
 
-                $activitiesData = $request->input('attributes.activities');
+                                $activitiesData = $request->input('attributes.activities');
 
 
-                $activity = Activity::where('url', $url)->first();
+                                $activity = $listable;
 
-                                $activity->user_id = $user->id;
-                                $activity->onlinestore_id = $onlinestore_id;
-
-                                $activity->title = $title;
-                                $activity->meta_description = $seo;
-                                $activity->price = $price;
-                                $activity->currency = $currency;
-                                $activity->phone = $phone;
-                                $activity->per = $per;
-                                $activity->address = $address;
-                                $activity->city = $city;
-                                $activity->country = $country;
-                                $activity->zip = $zip;
-                                $activity->description = $description;
-
-                                $activity->picture = $thumb;
-                                $activity->startdate  = $startdate ;
-                                $activity->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $activity->questiona   = $questiona;
-                                $activity->answera     = $answera;
-
-                                $activity->questionb   = $questionb;
-                                $activity->answerb     = $answerb;
-
-                                $activity->questionc   = $questionc;
-                                $activity->answerc     = $answerc;
-
-                                // Policy fields
-                                $activity->policiea    = $policiea;
-                                $activity->policieb    = $policieb;
-                                $activity->policiec    = $policiec;
-                                $activity->policied    = $policied;
 
                                 // Highlight fields
                                 $activity->detaila = $detaila;
@@ -3962,27 +3258,7 @@ class ListingController extends JsonApiController
 
                                 $activity->save();
 
-                                Activitiesimg::where('activity_id', $activity->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $activitiesimg = new Activitiesimg();
-                                    $activitiesimg->activity_id = $activity->id;
-                                    $activitiesimg->picture = $largePath;
-                                    $activitiesimg->picturesmall = $smallPath;
-                                    $activitiesimg->picturesxlarge = $xlargePath;
-                                    $activitiesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $activitiesimg->save();
-                                }
 
 
                 break;
@@ -3998,48 +3274,11 @@ class ListingController extends JsonApiController
 
 
 
-                $electricaltoolsData = $request->input('attributes.electricaltools');
+                                $electricaltoolsData = $request->input('attributes.electricaltools');
 
 
 
-                $electricaltool = Electricaltool::where('url', $url)->first();
-
-                                $electricaltool->user_id = $user->id;
-                                $electricaltool->onlinestore_id = $onlinestore_id;
-
-                                $electricaltool->title = $title;
-                                $electricaltool->meta_description = $seo;
-                                $electricaltool->price = $price;
-                                $electricaltool->currency = $currency;
-                                $electricaltool->per = $per;
-                                $electricaltool->phone = $phone;
-
-                                $electricaltool->address = $address;
-                                $electricaltool->city = $city;
-                                $electricaltool->country = $country;
-                                $electricaltool->zip = $zip;
-                                $electricaltool->description = $description;
-
-                                $electricaltool->picture = $thumb;
-                                $electricaltool->startdate  = $startdate ;
-                                $electricaltool->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $electricaltool->questiona   = $questiona;
-                                $electricaltool->answera     = $answera;
-
-                                $electricaltool->questionb   = $questionb;
-                                $electricaltool->answerb     = $answerb;
-
-                                $electricaltool->questionc   = $questionc;
-                                $electricaltool->answerc     = $answerc;
-
-                                // Policy fields
-                                $electricaltool->policiea    = $policiea;
-                                $electricaltool->policieb    = $policieb;
-                                $electricaltool->policiec    = $policiec;
-                                $electricaltool->policied    = $policied;
+                                $electricaltool = $listable;
 
 
 
@@ -4069,27 +3308,7 @@ class ListingController extends JsonApiController
 
                                 $electricaltool->save();
 
-                                Electricaltoolsimg::where('electricaltool_id', $electricaltool->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $electricaltoolsimg = new Electricaltoolsimg();
-                                    $electricaltoolsimg->electricaltool_id = $electricaltool->id;
-                                    $electricaltoolsimg->picture = $largePath;
-                                    $electricaltoolsimg->picturesmall = $smallPath;
-                                    $electricaltoolsimg->picturesxlarge = $xlargePath;
-                                    $electricaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $electricaltoolsimg->save();
-                                }
 
 
 
@@ -4105,49 +3324,13 @@ class ListingController extends JsonApiController
 
 
 
-                $excursionsData = $request->input('attributes.excursions');
+                                $excursionsData = $request->input('attributes.excursions');
 
 
 
 
-                $excursion = Excursion::where('url', $url)->first();
+                                $excursion = $listable;
 
-                                $excursion->user_id = $user->id;
-                                $excursion->onlinestore_id = $onlinestore_id;
-
-                                $excursion->title = $title;
-                                $excursion->meta_description = $seo;
-                                $excursion->price = $price;
-                                $excursion->currency = $currency;
-                                $excursion->per = $per;
-                                $excursion->phone = $phone;
-
-                                $excursion->address = $address;
-                                $excursion->city = $city;
-                                $excursion->country = $country;
-                                $excursion->zip = $zip;
-                                $excursion->description = $description;
-
-                                $excursion->picture = $thumb;
-                                $excursion->startdate  = $startdate ;
-                                $excursion->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $excursion->questiona   = $questiona;
-                                $excursion->answera     = $answera;
-
-                                $excursion->questionb   = $questionb;
-                                $excursion->answerb     = $answerb;
-
-                                $excursion->questionc   = $questionc;
-                                $excursion->answerc     = $answerc;
-
-                                // Policy fields
-                                $excursion->policiea    = $policiea;
-                                $excursion->policieb    = $policieb;
-                                $excursion->policiec    = $policiec;
-                                $excursion->policied    = $policied;
 
                                  // Highlight fields
                                 $excursion->detaila = $detaila;
@@ -4190,26 +3373,7 @@ class ListingController extends JsonApiController
 
                                 $excursion->save();
 
-                                Excursionsimg::where('excursion_id', $excursion->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $excursionsimg = new Excursionsimg();
-                                    $excursionsimg->excursion_id = $excursion->id;
-                                    $excursionsimg->picture = $largePath;
-                                    $excursionsimg->picturesmall = $smallPath;
-                                    $excursionsimg->picturesxlarge = $xlargePath;
-                                    $excursionsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $excursionsimg->save();
-                                }
 
 
                 break;
@@ -4224,48 +3388,11 @@ class ListingController extends JsonApiController
 
 
 
-                $mechanicaltoolsData = $request->input('attributes.mechanicaltools');
+                                $mechanicaltoolsData = $request->input('attributes.mechanicaltools');
 
 
 
-                $mechanicaltool = Mechanicaltool::where('url', $url)->first();
-
-                                $mechanicaltool->user_id = $user->id;
-                                $mechanicaltool->onlinestore_id = $onlinestore_id;
-
-                                $mechanicaltool->title = $title;
-                                $mechanicaltool->meta_description = $seo;
-                                $mechanicaltool->price = $price;
-                                $mechanicaltool->currency = $currency;
-                                $mechanicaltool->per = $per;
-                                $mechanicaltool->phone = $phone;
-
-                                $mechanicaltool->address = $address;
-                                $mechanicaltool->city = $city;
-                                $mechanicaltool->country = $country;
-                                $mechanicaltool->zip = $zip;
-                                $mechanicaltool->description = $description;
-
-                                $mechanicaltool->picture = $thumb;
-                                $mechanicaltool->startdate  = $startdate ;
-                                $mechanicaltool->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $mechanicaltool->questiona   = $questiona;
-                                $mechanicaltool->answera     = $answera;
-
-                                $mechanicaltool->questionb   = $questionb;
-                                $mechanicaltool->answerb     = $answerb;
-
-                                $mechanicaltool->questionc   = $questionc;
-                                $mechanicaltool->answerc     = $answerc;
-
-                                // Policy fields
-                                $mechanicaltool->policiea    = $policiea;
-                                $mechanicaltool->policieb    = $policieb;
-                                $mechanicaltool->policiec    = $policiec;
-                                $mechanicaltool->policied    = $policied;
+                                $mechanicaltool = $listable;
 
 
                                 // Storing additional data from mechanicaltoolsData
@@ -4288,26 +3415,6 @@ class ListingController extends JsonApiController
 
                                 $mechanicaltool->save();
 
-                                Mechanicaltoolsimg::where('mechanicaltool_id', $mechanicaltool->id)->delete();
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $mechanicaltoolsimg = new Mechanicaltoolsimg();
-                                    $mechanicaltoolsimg->mechanicaltool_id = $mechanicaltool->id;
-                                    $mechanicaltoolsimg->picture = $largePath;
-                                    $mechanicaltoolsimg->picturesmall = $smallPath;
-                                    $mechanicaltoolsimg->picturesxlarge = $xlargePath;
-                                    $mechanicaltoolsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $mechanicaltoolsimg->save();
-                                }
 
 
 
@@ -4321,47 +3428,10 @@ class ListingController extends JsonApiController
 
 
 
-                $servicesData = $request->input('attributes.services');
+                                $servicesData = $request->input('attributes.services');
 
 
-                $service = Service::where('url', $url)->first();
-
-                                $service->user_id = $user->id;
-                                $service->onlinestore_id = $onlinestore_id;
-
-                                $service->title = $title;
-                                $service->meta_description = $seo;
-                                $service->price = $price;
-                                $service->currency = $currency;
-                                $service->per = $per;
-                                $service->phone = $phone;
-
-                                $service->address = $address;
-                                $service->city = $city;
-                                $service->country = $country;
-                                $service->zip = $zip;
-                                $service->description = $description;
-
-                                $service->picture = $thumb;
-                                $service->startdate  = $startdate ;
-                                $service->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $service->questiona   = $questiona;
-                                $service->answera     = $answera;
-
-                                $service->questionb   = $questionb;
-                                $service->answerb     = $answerb;
-
-                                $service->questionc   = $questionc;
-                                $service->answerc     = $answerc;
-
-                                // Policy fields
-                                $service->policiea    = $policiea;
-                                $service->policieb    = $policieb;
-                                $service->policiec    = $policiec;
-                                $service->policied    = $policied;
+                                $service = $listable;
 
 
 
@@ -4379,27 +3449,7 @@ class ListingController extends JsonApiController
 
                                 $service->save();
 
-                                Servicesimg::where('service_id', $service->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $servicesimg = new Servicesimg();
-                                    $servicesimg->service_id = $service->id;
-                                    $servicesimg->picture = $largePath;
-                                    $servicesimg->picturesmall = $smallPath;
-                                    $servicesimg->picturesxlarge = $xlargePath;
-                                    $servicesimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $servicesimg->save();
-                                }
 
 
                 break;
@@ -4413,47 +3463,9 @@ class ListingController extends JsonApiController
 
 
 
-                $boatsData = $request->input('attributes.boats');
+                                $boatsData = $request->input('attributes.boats');
 
-                $boat = Boat::where('url', $url)->first();
-
-                                $boat->user_id = $user->id;
-
-                                $boat->onlinestore_id = $onlinestore_id;
-
-                                $boat->title = $title;
-                                $boat->meta_description = $seo;
-                                $boat->price = $price;
-                                $boat->currency = $currency;
-                                $boat->per = $per;
-                                $boat->phone = $phone;
-
-                                $boat->address = $address;
-                                $boat->city = $city;
-                                $boat->country = $country;
-                                $boat->zip = $zip;
-                                $boat->description = $description;
-
-                                $boat->picture = $thumb;
-                                $boat->startdate  = $startdate ;
-                                $boat->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $boat->questiona   = $questiona;
-                                $boat->answera     = $answera;
-
-                                $boat->questionb   = $questionb;
-                                $boat->answerb     = $answerb;
-
-                                $boat->questionc   = $questionc;
-                                $boat->answerc     = $answerc;
-
-                                // Policy fields
-                                $boat->policiea    = $policiea;
-                                $boat->policieb    = $policieb;
-                                $boat->policiec    = $policiec;
-                                $boat->policied    = $policied;
+                                $boat = $listable;
 
 
 
@@ -4475,27 +3487,7 @@ class ListingController extends JsonApiController
 
                                 $boat->save();
 
-                                Boatsimg::where('boat_id', $boat->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $boatsimg = new Boatsimg();
-                                    $boatsimg->boat_id = $boat->id;
-                                    $boatsimg->picture = $largePath;
-                                    $boatsimg->picturesmall = $smallPath;
-                                    $boatsimg->picturesxlarge = $xlargePath;
-                                    $boatsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $boatsimg->save();
-                                }
 
 
                 break;
@@ -4509,47 +3501,11 @@ class ListingController extends JsonApiController
 
 
 
-                $caravansData = $request->input('attributes.caravans');
+                                $caravansData = $request->input('attributes.caravans');
 
 
-                $caravan = Caravan::where('url', $url)->first();
+                                $caravan = $listable;
 
-                                $caravan->user_id = $user->id;
-                                $caravan->onlinestore_id = $onlinestore_id;
-
-                                $caravan->title = $title;
-                                $caravan->meta_description = $seo;
-                                $caravan->price = $price;
-                                $caravan->currency = $currency;
-                                $caravan->per = $per;
-                                $caravan->phone = $phone;
-
-                                $caravan->address = $address;
-                                $caravan->city = $city;
-                                $caravan->country = $country;
-                                $caravan->zip = $zip;
-                                $caravan->description = $description;
-
-                                $caravan->picture = $thumb;
-                                $caravan->startdate  = $startdate ;
-                                $caravan->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $caravan->questiona   = $questiona;
-                                $caravan->answera     = $answera;
-
-                                $caravan->questionb   = $questionb;
-                                $caravan->answerb     = $answerb;
-
-                                $caravan->questionc   = $questionc;
-                                $caravan->answerc     = $answerc;
-
-                                // Policy fields
-                                $caravan->policiea    = $policiea;
-                                $caravan->policieb    = $policieb;
-                                $caravan->policiec    = $policiec;
-                                $caravan->policied    = $policied;
 
 
 
@@ -4576,26 +3532,7 @@ class ListingController extends JsonApiController
 
                                 $caravan->save();
 
-                                Caravansimg::where('caravan_id', $caravan->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $caravansimg = new Caravansimg();
-                                    $caravansimg->caravan_id = $caravan->id;
-                                    $caravansimg->picture = $largePath;
-                                    $caravansimg->picturesmall = $smallPath;
-                                    $caravansimg->picturesxlarge = $xlargePath;
-                                    $caravansimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $caravansimg->save();
-                                }
 
 
                 break;
@@ -4608,49 +3545,12 @@ class ListingController extends JsonApiController
 
 
 
-                $carsData = $request->input('attributes.cars');
+                                $carsData = $request->input('attributes.cars');
 
 
 
 
-                $car = Car::where('url', $url)->first();
-
-                                $car->user_id = $user->id;
-                                $car->onlinestore_id = $onlinestore_id;
-
-                                $car->title = $title;
-                                $car->meta_description = $seo;
-                                $car->price = $price;
-                                $car->currency = $currency;
-                                $car->per = $per;
-                                $car->phone = $phone;
-
-                                $car->address = $address;
-                                $car->city = $city;
-                                $car->country = $country;
-                                $car->zip = $zip;
-                                $car->description = $description;
-
-                                $car->picture = $thumb;
-                                $car->startdate  = $startdate ;
-                                $car->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $car->questiona   = $questiona;
-                                $car->answera     = $answera;
-
-                                $car->questionb   = $questionb;
-                                $car->answerb     = $answerb;
-
-                                $car->questionc   = $questionc;
-                                $car->answerc     = $answerc;
-
-                                // Policy fields
-                                $car->policiea    = $policiea;
-                                $car->policieb    = $policieb;
-                                $car->policiec    = $policiec;
-                                $car->policied    = $policied;
+                                $car = $listable;
 
 
 
@@ -4671,25 +3571,6 @@ class ListingController extends JsonApiController
 
                                 $car->save();
 
-                                Carsimg::where('car_id', $car->id)->delete();
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $carsimg = new Carsimg();
-                                    $carsimg->car_id = $car->id;
-                                    $carsimg->picture = $largePath;
-                                    $carsimg->picturesmall = $smallPath;
-                                    $carsimg->picturesxlarge = $xlargePath;
-                                    $carsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $carsimg->save();
-                                }
 
 
 
@@ -4705,56 +3586,19 @@ class ListingController extends JsonApiController
 
 
 
-                $motosData = $request->input('attributes.motos');
+                                $motosData = $request->input('attributes.motos');
 
 
 
 
-                $moto = Moto::where('url', $url)->first();
-
-                                $moto->user_id = $user->id;
-                                $moto->onlinestore_id = $onlinestore_id;
-
-                                $moto->title = $title;
-                                $moto->meta_description = $seo;
-                                $moto->price = $price;
-                                $moto->currency = $currency;
-                                $moto->per = $per;
-                                $moto->phone = $phone;
-
-                                $moto->address = $address;
-                                $moto->city = $city;
-                                $moto->country = $country;
-                                $moto->zip = $zip;
-                                $moto->description = $description;
-
-                                $moto->picture = $thumb;
-                                $moto->startdate  = $startdate ;
-                                $moto->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $moto->questiona   = $questiona;
-                                $moto->answera     = $answera;
-
-                                $moto->questionb   = $questionb;
-                                $moto->answerb     = $answerb;
-
-                                $moto->questionc   = $questionc;
-                                $moto->answerc     = $answerc;
-
-                                // Policy fields
-                                $moto->policiea    = $policiea;
-                                $moto->policieb    = $policieb;
-                                $moto->policiec    = $policiec;
-                                $moto->policied    = $policied;
+                                $moto = $listable;
 
 
 
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
                                 $moto->brand_name = $motosData['brand'] ?? null;
-                                $moto->children_price = $motosData['motoTypes'] ?? null;
+
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
@@ -4771,25 +3615,7 @@ class ListingController extends JsonApiController
 
                                 $moto->save();
 
-                                Motosimg::where('moto_id', $moto->id)->delete();
 
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $motosimg = new Motosimg();
-                                    $motosimg->moto_id = $moto->id;
-                                    $motosimg->picture = $largePath;
-                                    $motosimg->picturesmall = $smallPath;
-                                    $motosimg->picturesxlarge = $xlargePath;
-                                    $motosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $motosimg->save();
-                                }
 
 
 
@@ -4805,49 +3631,11 @@ class ListingController extends JsonApiController
 
 
 
-                $scootersData = $request->input('attributes.scooters');
+                                $scootersData = $request->input('attributes.scooters');
 
 
 
-                $scooter = Scooter::where('url', $url)->first();
-
-                                $scooter->user_id = $user->id;
-                                $scooter->onlinestore_id = $onlinestore_id;
-
-                                $scooter->title = $title;
-                                $scooter->meta_description = $seo;
-                                $scooter->price = $price;
-                                $scooter->currency = $currency;
-                                $scooter->per = $per;
-                                $scooter->phone = $phone;
-
-                                $scooter->address = $address;
-                                $scooter->city = $city;
-                                $scooter->country = $country;
-                                $scooter->zip = $zip;
-                                $scooter->description = $description;
-
-                                $scooter->picture = $thumb;
-                                $scooter->startdate  = $startdate ;
-                                $scooter->enddate = $enddate;
-
-
-
-                                                                                // QA fields
-                                $scooter->questiona   = $questiona;
-                                $scooter->answera     = $answera;
-
-                                $scooter->questionb   = $questionb;
-                                $scooter->answerb     = $answerb;
-
-                                $scooter->questionc   = $questionc;
-                                $scooter->answerc     = $answerc;
-
-                                // Policy fields
-                                $scooter->policiea    = $policiea;
-                                $scooter->policieb    = $policieb;
-                                $scooter->policiec    = $policiec;
-                                $scooter->policied    = $policied;
+                                $scooter = $listable;
 
 
 
@@ -4866,26 +3654,7 @@ class ListingController extends JsonApiController
 
                                 $scooter->save();
 
-                                Scootersimg::where('scooter_id', $scooter->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $scootersimg = new Scootersimg();
-                                    $scootersimg->scooter_id = $scooter->id;
-                                    $scootersimg->picture = $largePath;
-                                    $scootersimg->picturesmall = $smallPath;
-                                    $scootersimg->picturesxlarge = $xlargePath;
-                                    $scootersimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $scootersimg->save();
-                                }
 
 
 
@@ -4901,48 +3670,11 @@ class ListingController extends JsonApiController
 
 
 
-                $taxiaeroportsData = $request->input('attributes.taxiaeroports');
+                                $taxiaeroportsData = $request->input('attributes.taxiaeroports');
 
 
 
-                $taxiaeroport = Taxiaeroport::where('url', $url)->first();
-
-                                $taxiaeroport->user_id = $user->id;
-                                $taxiaeroport->onlinestore_id = $onlinestore_id;
-
-                                $taxiaeroport->title = $title;
-                                $taxiaeroport->meta_description = $seo;
-                                $taxiaeroport->price = $price;
-                                $taxiaeroport->currency = $currency;
-                                $taxiaeroport->per = $per;
-                                $taxiaeroport->phone = $phone;
-
-                                $taxiaeroport->address = $address;
-                                $taxiaeroport->city = $city;
-                                $taxiaeroport->country = $country;
-                                $taxiaeroport->zip = $zip;
-                                $taxiaeroport->description = $description;
-
-                                $taxiaeroport->picture = $thumb;
-                                $taxiaeroport->startdate  = $startdate ;
-                                $taxiaeroport->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $taxiaeroport->questiona   = $questiona;
-                                $taxiaeroport->answera     = $answera;
-
-                                $taxiaeroport->questionb   = $questionb;
-                                $taxiaeroport->answerb     = $answerb;
-
-                                $taxiaeroport->questionc   = $questionc;
-                                $taxiaeroport->answerc     = $answerc;
-
-                                // Policy fields
-                                $taxiaeroport->policiea    = $policiea;
-                                $taxiaeroport->policieb    = $policieb;
-                                $taxiaeroport->policiec    = $policiec;
-                                $taxiaeroport->policied    = $policied;
+                                $taxiaeroport = $listable;
 
 
 
@@ -4951,8 +3683,6 @@ class ListingController extends JsonApiController
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
                                 $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
                                 $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
-                                $taxiaeroport->detailc = $taxiaeroportsData['driverContact'] ?? null;
-                                $taxiaeroport->answerdetailc = $taxiaeroportsData['taxiType'] ?? null;
 
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
@@ -4965,26 +3695,7 @@ class ListingController extends JsonApiController
 
 
                                 $taxiaeroport->save();
-                                Taxiaeroportsimg::where('taxiaeroport_id', $taxiaeroport->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $taxiaeroportsimg = new Taxiaeroportsimg();
-                                    $taxiaeroportsimg->taxiaeroport_id = $taxiaeroport->id;
-                                    $taxiaeroportsimg->picture = $largePath;
-                                    $taxiaeroportsimg->picturesmall = $smallPath;
-                                    $taxiaeroportsimg->picturesxlarge = $xlargePath;
-                                    $taxiaeroportsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $taxiaeroportsimg->save();
-                                }
 
 
 
@@ -4999,48 +3710,12 @@ class ListingController extends JsonApiController
 
 
 
-                $transportationsData = $request->input('attributes.transportations');
+                                $transportationsData = $request->input('attributes.transportations');
 
 
 
-                $transportation = Transportation::where('url', $url)->first();
+                                $transportation = $listable;
 
-                                $transportation->user_id = $user->id;
-                                $transportation->onlinestore_id = $onlinestore_id;
-
-                                $transportation->title = $title;
-                                $transportation->meta_description = $seo;
-                                $transportation->price = $price;
-                                $transportation->currency = $currency;
-                                $transportation->per = $per;
-                                $transportation->phone = $phone;
-
-                                $transportation->address = $address;
-                                $transportation->city = $city;
-                                $transportation->country = $country;
-                                $transportation->zip = $zip;
-                                $transportation->description = $description;
-
-                                $transportation->picture = $thumb;
-                                $transportation->startdate  = $startdate ;
-                                $transportation->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $transportation->questiona   = $questiona;
-                                $transportation->answera     = $answera;
-
-                                $transportation->questionb   = $questionb;
-                                $transportation->answerb     = $answerb;
-
-                                $transportation->questionc   = $questionc;
-                                $transportation->answerc     = $answerc;
-
-                                // Policy fields
-                                $transportation->policiea    = $policiea;
-                                $transportation->policieb    = $policieb;
-                                $transportation->policiec    = $policiec;
-                                $transportation->policied    = $policied;
 
 
 
@@ -5064,27 +3739,7 @@ class ListingController extends JsonApiController
 
                                 $transportation->save();
 
-                                Transportationsimg::where('transportation_id', $transportation->id)->delete();
 
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $transportationsimg = new Transportationsimg();
-                                    $transportationsimg->transportation_id = $transportation->id;
-                                    $transportationsimg->picture = $largePath;
-                                    $transportationsimg->picturesmall = $smallPath;
-                                    $transportationsimg->picturesxlarge = $xlargePath;
-                                    $transportationsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $transportationsimg->save();
-                                }
 
 
                 break;
@@ -5100,45 +3755,10 @@ class ListingController extends JsonApiController
 
 
 
-                $velosData = $request->input('attributes.velos');
+                                $velosData = $request->input('attributes.velos');
 
-                $velo = Velo::where('url', $url)->first();
+                                $velo = $listable;
 
-                                $velo->user_id = $user->id;
-                                $velo->onlinestore_id = $onlinestore_id;
-
-                                $velo->title = $title;
-                                $velo->meta_description = $seo;
-                                $velo->price = $price;
-                                $velo->currency = $currency;
-                                $velo->phone = $phone;
-                                $velo->per = $per;
-                                $velo->address = $address;
-                                $velo->city = $city;
-                                $velo->country = $country;
-                                $velo->zip = $zip;
-                                $velo->description = $description;
-
-                                $velo->picture = $thumb;
-                                $velo->startdate  = $startdate ;
-                                $velo->enddate = $enddate;
-
-
-                                                                                // QA fields
-                                $velo->questiona   = $questiona;
-                                $velo->answera     = $answera;
-
-                                $velo->questionb   = $questionb;
-                                $velo->answerb     = $answerb;
-
-                                $velo->questionc   = $questionc;
-                                $velo->answerc     = $answerc;
-
-                                // Policy fields
-                                $velo->policiea    = $policiea;
-                                $velo->policieb    = $policieb;
-                                $velo->policiec    = $policiec;
-                                $velo->policied    = $policied;
 
 
 
@@ -5156,26 +3776,7 @@ class ListingController extends JsonApiController
 
                                 $velo->save();
 
-                                Velosimg::where('velo_id', $velo->id)->delete();
 
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-                                    $velosimg = new Velosimg();
-                                    $velosimg->velo_id = $velo->id;
-                                    $velosimg->picture = $largePath;
-                                    $velosimg->picturesmall = $smallPath;
-                                    $velosimg->picturesxlarge = $xlargePath;
-                                    $velosimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $velosimg->save();
-                                }
 
 
 

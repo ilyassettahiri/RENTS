@@ -133,16 +133,6 @@ use App\Models\Velo  ;
 
 
 
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
 
 
 
@@ -163,39 +153,49 @@ use App\Models\Excursionsimg;
 
 
 
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
 
 
 
 
 
 
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
 
 
 
-use App\Models\Servicesimg;
 
-use App\Models\Boatsimg;
 
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
 
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 use App\Models\Generaleinfo;
 
@@ -453,15 +453,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'surf_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -517,15 +517,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'camera_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -578,15 +578,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'tour_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -639,15 +639,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'apartment_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -703,15 +703,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'riad_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -766,15 +766,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'villa_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -828,15 +828,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'activity_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -890,15 +890,14 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'electricaltool_id' =>$listingcategory->id,
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -953,15 +952,14 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'mechanicaltool_id' =>$listingcategory->id,
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -1013,15 +1011,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'service_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -1075,15 +1073,14 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'boat_id' =>$listingcategory->id,
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -1135,15 +1132,15 @@ class DetailListingFrontController extends JsonApiController
                                 'email' => $validatedData['email'],
                                 'url' =>$url ,
                                 'category' =>$category ,
-                                'listings_thumb' =>$listingcategory->picture ,
-                                'listings_title' =>$listingcategory->title ,
-                                'listings_price' =>$listingcategory->price ,
+
+
+
 
                                 'description' =>$validatedData['description'],
 
 
 
-                                'caravan_id' =>$listingcategory->id,
+
                                 'user_id'=> $listingcategory->user_id,
 
                                 'onlinestore_id'=> $listingcategory->user_id,
@@ -1195,15 +1192,14 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'car_id' =>$listingcategory->id,
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,
@@ -1257,15 +1253,15 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'moto_id' =>$listingcategory->id,
+
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,
@@ -1318,15 +1314,15 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'scooter_id' =>$listingcategory->id,
+
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,
@@ -1380,15 +1376,15 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'taxiaeroport_id' =>$listingcategory->id,
+
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,
@@ -1441,15 +1437,15 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'transportation_id' =>$listingcategory->id,
+
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,
@@ -1504,15 +1500,15 @@ class DetailListingFrontController extends JsonApiController
                             'email' => $validatedData['email'],
                             'url' =>$url ,
                             'category' =>$category ,
-                            'listings_thumb' =>$listingcategory->picture ,
-                            'listings_title' =>$listingcategory->title ,
-                            'listings_price' =>$listingcategory->price ,
+
+
+
 
                             'description' =>$validatedData['description'],
 
 
 
-                            'velo_id' =>$listingcategory->id,
+
                             'user_id'=> $listingcategory->user_id,
 
                             'onlinestore_id'=> $listingcategory->user_id,

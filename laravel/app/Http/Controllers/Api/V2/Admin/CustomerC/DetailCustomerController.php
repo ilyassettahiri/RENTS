@@ -30,26 +30,33 @@ class DetailCustomerController extends JsonApiController
 {
 
 
+
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $customers = Customer::where('user_id', $user->id)->get();
+
+        // ✅ Eager-load the central listing relationship
+        $customers = Customer::with('listing')
+            ->where('user_id', $user->id)
+            ->get();
 
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $customers->map(function ($customer) use ($user) {
+                $listing = $customer->listing;
+
                 return [
                     'type' => 'customers',
                     'id' => $customer->id,
                     'attributes' => [
-                        'name' => $customer->name,
-                        'email' => $customer->email,
-                        'title' => $customer->listings_title,
-                        'price' => $customer->listings_price,
-
-                        'id' => $customer->id,
+                        'name'       => $customer->name,
+                        'email'      => $customer->email,
+                        'id'         => $customer->id,
                         'created_at' => $customer->created_at,
 
+                        // 🌍 Read dynamically from the unified listings table
+                        'title'      => $listing->title ?? 'N/A',
+                        'price'      => $listing->price ?? 0,
                     ],
                     'relationships' => [
                         'user' => [
@@ -63,8 +70,6 @@ class DetailCustomerController extends JsonApiController
             }),
         ]);
     }
-
-
 
 
 

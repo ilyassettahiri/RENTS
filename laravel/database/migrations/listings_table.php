@@ -27,8 +27,14 @@ return new class extends Migration
             $table->string('city')->nullable();
             $table->string('per')->nullable();
             $table->string('currency')->default('DH')->nullable();
+            $table->string('meta_description')->nullable();
+
+            $table->string('address')->nullable();
 
 
+
+            $table->date('startdate')->nullable();
+            $table->date('enddate')->nullable();
 
             $table->string('zip', 10)->nullable();
 
@@ -66,12 +72,7 @@ return new class extends Migration
             $table->string('policieb')->nullable();
             $table->string('policiec')->nullable();
             $table->string('policied')->nullable();
-            $table->string('detaila')->nullable();
-            $table->string('detailb')->nullable();
-            $table->string('detailc')->nullable();
-            $table->string('answerdetaila')->nullable();
-            $table->string('answerdetailb')->nullable();
-            $table->string('answerdetailc')->nullable();
+
 
             $table->string('questiona')->nullable();
             $table->string('questionb')->nullable();

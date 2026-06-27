@@ -19,15 +19,20 @@ return new class extends Migration
 
 
 
-            $table->string('daya')->nullable();
-            $table->string('dayb')->nullable();
-            $table->string('dayc')->nullable();
-            $table->string('dayd')->nullable();
-
-            $table->string('daydesca')->nullable();
-            $table->string('daydescb')->nullable();
-            $table->string('daydescc')->nullable();
-            $table->string('daydescd')->nullable();
+            $table->string('detaila')->nullable();
+            $table->string('detailb')->nullable();
+            $table->string('detailc')->nullable();
+            $table->string('detaild')->nullable();
+            $table->string('detaile')->nullable();
+            $table->string('detailf')->nullable();
+            $table->string('detailg')->nullable();
+            $table->string('answerdetaila')->nullable();
+            $table->string('answerdetailb')->nullable();
+            $table->string('answerdetailc')->nullable();
+            $table->string('answerdetaild')->nullable();
+            $table->string('answerdetaile')->nullable();
+            $table->string('answerdetailf')->nullable();
+            $table->string('answerdetailg')->nullable();
 
 
 

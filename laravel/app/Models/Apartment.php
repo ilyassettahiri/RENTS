@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Apartmentsimg;
+
 use App\Models\Reservation;
 
 
@@ -44,11 +44,7 @@ class Apartment extends Model
     }
 
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Apartmentsimg::class);
-    }
 
 
     public function collection(): BelongsTo {

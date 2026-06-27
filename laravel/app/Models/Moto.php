@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Motosimg;
+
 use App\Models\Reservation;
 
 
@@ -42,11 +42,7 @@ class Moto extends Model
         });
     }
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Motosimg::class);
-    }
 
 
 

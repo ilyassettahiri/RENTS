@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Toursimg;
+
 use App\Models\Reservation;
 
 
@@ -43,11 +43,7 @@ class Tour extends Model
         });
     }
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Toursimg::class);
-    }
 
 
 

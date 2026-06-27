@@ -13,7 +13,7 @@ use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
-use App\Models\Servicesimg;
+
 
 use Illuminate\Support\Facades\Cache;
 
@@ -48,116 +48,109 @@ class ExcursionController extends JsonApiController
 {
 
 
+
+
     public function index(JsonApiRoute $route, Store $store)
     {
 
-        $responseData = Cache::remember('activities_index_data', 60, function () {
 
 
-                $services = Excursion::orderBy('created_at', 'desc')->get();
+            $responseData = Cache::remember('excursions_page_data', 60, function () {
 
 
+                                    $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+                                        ->where('category', 'excursions') // 🏍️ Filter the centralized table here
+                                        ->orderBy('created_at', 'desc')
+                                        ->take(16)
+                                        ->get();
 
+                                $listingsData = $listings->map(function ($listing) {
+                                    $user = $listing->user;
+                                    $userStore = $user ? $user->onlinestore : null;
 
+                                    // 📊 Aggregate review calculations
+                                    $totalReviews = $listing->review->count();
+                                    $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 0;
 
+                                    return [
+                                        'type' => 'listings', // Consistent structural fallback type
+                                        'id'   => $listing->id,
+                                        'attributes' => [
+                                            'title'         => $listing->title,
+                                            'price'         => $listing->price,
+                                            'currency'      => $listing->currency ?? 'MAD',
+                                            'per'           => $listing->per ?? 'day',
+                                            'city'          => $listing->city,
+                                            'id'            => $listing->id,
+                                            'phone'         => $listing->phone,
+                                            'category'      => 'excursions',
+                                            'url'           => $listing->url,
+                                            'picture'       => $listing->picture,
+                                            'created_at'    => $listing->created_at,
+                                            'averageRating' => round($averageRating, 1),
 
+                                            // Map polymorphic or generic gallery relationships
+                                            'images' => $listing->listingsimg->map(function ($image) {
+                                                return [
+                                                    'picturesmall' => $image->picturesmall,
+                                                    'alttext'      => $image->alttext,
+                                                ];
+                                            }),
 
+                                            // Merchant Profile Data Block
+                                            'seller' => [
+                                                'id'            => $user->id ?? null,
+                                                'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                                                'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                                                'created_at'    => $user ? $user->created_at->toIso8601String() : null,
+                                            ],
+                                        ],
+                                    ];
+                                });
 
-
-                $servicesData = $services->map(function ($service) {
-                    $user = User::where('id', $service->user_id)->first();
-                    $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-                    $reviews = $service->review()->orderBy('created_at')->get();
-                    $totalReviews = $reviews->count();
-                    $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0;
-
-                    return [
-                        'type' => 'excursions',
-                        'id' => $service->id,
-                        'attributes' => [
-                            'title' => $service->title,
-                            'price' => $service->price,
-                            'currency' => $service->currency,
-                            'per' => $service->per,
-                            'city' => $service->city,
-                            'phone' => $service->phone,
-
-                            'id' => $service->id,
-
-                            'averageRating' => $averageRating, // Include average rating
-
-                            'type' => $service->type,
-
-                            'category' => 'tours',
-                            'url' => $service->url,
-                            'created_at' => $service->created_at,
-                            'picture' => $service->picture,
-
-                            'images' => $service->servicesimg->map(function ($image) {
                                 return [
-
-                                    'picturesmall' => $image->picturesmall,
-                                    'alttext' => $image->alttext,
+                                    'data' => $listingsData,
                                 ];
-                            }),
-
-                            'seller' => [
-                                'name' => $userStore ? $userStore->name : $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-                        ],
-                    ];
-                });
-
-
-
-            return [
-                'data' => $servicesData,
-            ];
-        });
-
-
-        $authuser = Auth::user();
-
-
-        $favoriteIds = [];
-
-
-        if ($authuser) {
-            $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-            // Create an array of objects containing the category 'excursions' and the corresponding service IDs
-            $favoriteIds = $favorites->pluck('excursion_id')->filter()->map(function ($serviceId) {
-                return [
-                    'category' => 'excursions', // Hardcode 'excursions' as the category
-                    'id' => $serviceId,       // The ID of the service
-                ];
-            })->values()->toArray(); // Use values() to reindex the array correctly
-
-             $responseData['favorites'] = $favoriteCategories;
-        }
+            });
 
 
 
 
 
 
+                    $authuser = Auth::user();
 
 
 
-        return response()->json($responseData);
+                    if ($authuser) {
+                                $favorites = Favorite::where('user_id', $authuser->id)->get();
+
+                                // 🌟 Simplified structure mapping directly to the polymorphic global table model
+                                $favoriteCategories = $favorites->map(function ($favorite) {
+                                    return [
+                                        'category' => $favorite->category ?? 'excursions',
+                                        'id'       => $favorite->listing_id, // Refactored table reference matching your unified schema
+                                    ];
+                                })->toArray();
+
+                                $responseData['favorites'] = $favoriteCategories;
+                    }
+
+
+
+
+                    return response()->json($responseData);
+
 
 
 
 
 
     }
+
+
+
+
+
 
 }

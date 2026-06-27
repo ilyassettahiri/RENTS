@@ -13,7 +13,7 @@ use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
-use App\Models\Servicesimg;
+
 use Illuminate\Support\Facades\Cache;
 
 

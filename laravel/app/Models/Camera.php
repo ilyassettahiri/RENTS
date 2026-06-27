@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Camerasimg;
+
 use App\Models\Reservation;
 
 
@@ -42,11 +42,7 @@ class Camera extends Model
         });
     }
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Camerasimg::class);
-    }
 
 
 

@@ -18,6 +18,8 @@ use Carbon\Carbon;
 
 
 use App\Models\Reservation;
+use App\Models\Collection;
+
 
 
 
@@ -33,12 +35,16 @@ class DashboardFrontController extends JsonApiController
 {
 
 
-    public function index(JsonApiRoute $route, Store $store)
+
+   public function index(JsonApiRoute $route, Store $store)
     {
-        $reservations = Reservation::all();
+        // ✅ Eager-load listing relation to avoid running an N+1 queries loop across all reservations
+        $reservations = Reservation::with('listing')->get();
 
         return response()->json([
             'data' => $reservations->map(function ($reservation) {
+                $listing = $reservation->listing;
+
                 return [
                     'type' => 'reservations',
                     'id' => $reservation->id,
@@ -50,13 +56,8 @@ class DashboardFrontController extends JsonApiController
                         'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
                         'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
                         'checkout_id' => $reservation->checkout_id,
-                        'category' => $reservation->category,
-                        'listings_thumb' => $reservation->listings_thumb,
-                        'listings_title' => $reservation->listings_title,
-                        'listings_price' => $reservation->listings_price,
                         'id' => $reservation->id,
 
-                        'url' => $reservation->url,
                         'phone' => $reservation->phone,
                         'zip' => $reservation->zip,
                         'country' => $reservation->country,
@@ -70,6 +71,13 @@ class DashboardFrontController extends JsonApiController
                         'onlinestore_id' => $reservation->onlinestore_id,
                         'created_at' => $reservation->created_at,
                         'updated_at' => $reservation->updated_at,
+
+                        // 🌍 Read dynamically from the central listings table
+                        'category' => $listing->category ?? 'N/A',
+                        'listings_thumb' => $listing->picture ?? null,
+                        'listings_title' => $listing->title ?? 'N/A',
+                        'listings_price' => $listing->price ?? 0,
+                        'url' => $listing->url ?? '#',
                     ],
                     'relationships' => [
                         'user' => [
@@ -84,28 +92,18 @@ class DashboardFrontController extends JsonApiController
         ]);
     }
 
-
-
     public function show(JsonApiRoute $route, Store $store)
     {
+        $reservationId = $route->resourceId();
 
-
-         $reservationId = $route->resourceId();
-
-
-
-        $reservation = Reservation::find($reservationId);
-
+        // ✅ Lazy eager load the unified central listing record
+        $reservation = Reservation::with('listing')->find($reservationId);
 
         if (!$reservation) {
             return response()->json(['error' => 'reservation not found'], 404);
         }
 
-
-
-
-
-
+        $listing = $reservation->listing;
 
         return response()->json([
             'data' => [
@@ -119,11 +117,6 @@ class DashboardFrontController extends JsonApiController
                     'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
                     'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
                     'checkout_id' => $reservation->checkout_id,
-                    'category' => $reservation->category,
-                    'listings_thumb' => $reservation->listings_thumb,
-                    'listings_title' => $reservation->listings_title,
-                    'listings_price' => $reservation->listings_price,
-                    'url' => $reservation->url,
                     'phone' => $reservation->phone,
                     'zip' => $reservation->zip,
                     'country' => $reservation->country,
@@ -139,62 +132,47 @@ class DashboardFrontController extends JsonApiController
                     'onlinestore_id' => $reservation->onlinestore_id,
                     'created_at' => $reservation->created_at,
                     'updated_at' => $reservation->updated_at,
+
+                    // 🌍 Read dynamically from the central listings table
+                    'category' => $listing->category ?? 'N/A',
+                    'listings_thumb' => $listing->picture ?? null,
+                    'listings_title' => $listing->title ?? 'N/A',
+                    'listings_price' => $listing->price ?? 0,
+                    'url' => $listing->url ?? '#',
                 ],
-
             ],
-
         ]);
-
-
-
-
-
     }
-
-
 
     public function store(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
+        $request = app('request');
 
-        // Validate the request
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
+            'data.attributes.picture' => 'sometimes|image|max:2048',
         ]);
 
-        // Initialize an array to hold the image paths
         $picturerelativePath = null;
 
-                // Handle image uploads
-                if ($request->hasFile('data.attributes.picture')) {
-                    $picturefile = $request->file('data.attributes.picture');
-                    $picturePath = Storage::disk('public')->put('images', $picturefile);
-                    $picturerelativePath = '/' . $picturePath; // Prepend '/' to make it a relative path
-                }
-
+        if ($request->hasFile('data.attributes.picture')) {
+            $picturefile = $request->file('data.attributes.picture');
+            $picturePath = Storage::disk('public')->put('images', $picturefile);
+            $picturerelativePath = '/' . $picturePath;
+        }
 
         $name = $request->input('data.attributes.name');
         $description = $request->input('data.attributes.description');
 
-
-
         $collection = new Collection();
         $collection->description = $description;
         $collection->name = $name;
-
         $collection->picture = $picturerelativePath;
-
         $collection->user_id = $user->id;
         $collection->save();
 
-
-
-
-
-        // Return a JSON:API compliant response
         return response()->json([
             'data' => [
                 'type' => 'collections',
@@ -202,9 +180,7 @@ class DashboardFrontController extends JsonApiController
                 'attributes' => [
                     'name' => $collection->name,
                     'picture' => $collection->picture,
-
                     'created_at' => $collection->created_at,
-
                 ],
                 'relationships' => [
                     'user' => [
@@ -215,44 +191,35 @@ class DashboardFrontController extends JsonApiController
                     ],
                 ],
             ]
-        ], 201); // 201 Created status code
+        ], 201);
     }
-
-
-
-
-
 
     public function update(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
+        $request = app('request');
 
-        // Validate the request
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
+            'data.attributes.picture' => 'sometimes|image|max:2048',
         ]);
 
         $collection = Collection::findOrFail($route->resourceId());
 
-        // Handle image uploads
         if ($request->hasFile('data.attributes.picture')) {
-            // Delete the old picture if exists
             if ($collection->picture) {
                 Storage::disk('public')->delete(str_replace('/storage/', '', $collection->picture));
             }
             $pictureFile = $request->file('data.attributes.picture');
             $picturePath = Storage::disk('public')->put('images', $pictureFile);
-            $collection->picture = '/' . $picturePath; // Prepend '/' to make it a relative path
+            $collection->picture = '/' . $picturePath;
         }
 
         $collection->name = $request->input('data.attributes.name');
         $collection->description = $request->input('data.attributes.description');
         $collection->save();
 
-        // Return a JSON:API compliant response
         return response()->json([
             'data' => [
                 'type' => 'collections',
@@ -271,7 +238,7 @@ class DashboardFrontController extends JsonApiController
                     ],
                 ],
             ]
-        ], 200); // 200 OK status code
+        ], 200);
     }
 
     public function sshow(JsonApiRoute $route, Store $store)
@@ -300,6 +267,7 @@ class DashboardFrontController extends JsonApiController
             ]
         ]);
     }
+
 
 
 

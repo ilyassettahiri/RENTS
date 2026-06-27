@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\Review;
 use App\Models\Favorite;
-use App\Models\Excursionsimg;
+
 use App\Models\Reservation;
 
 
@@ -44,11 +44,7 @@ class Excursion extends Model
         });
     }
 
-    public function servicesimg(): HasMany {
 
-
-        return $this->hasMany(Excursionsimg::class);
-    }
 
 
 

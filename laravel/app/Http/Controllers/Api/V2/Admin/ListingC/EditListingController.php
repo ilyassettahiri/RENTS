@@ -115,81 +115,6 @@ use App\Models\Velo  ;
 
 
 
-
-
-
-
-
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
-
-
-
-
-
-
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
-
-
-
-use App\Models\Servicesimg;
-
-use App\Models\Boatsimg;
-
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
-
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
-
-
-
-
-
-
-
 class EditListingController extends Controller
 {
 
@@ -205,9 +130,20 @@ class EditListingController extends Controller
 
     public function getListing(Request $request, $id)
     {
-        $this->listing = Listing::where('id', $id)->first();
+
+
+
+        $this->listing = Listing::with(['listable', 'listingsimg'])->where('id', $id)->first();
+
+        if (!$this->listing) {
+            return response()->json(['error' => 'Listing not found'], 404);
+        }
+
+
         $this->category = $this->listing->category;
-        $url = $this->listing->url;
+
+        $this->listingcategory = $this->listing->listable;
+
 
 
 
@@ -216,61 +152,48 @@ class EditListingController extends Controller
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
             case 'surf':
 
 
 
-                                $this->listingcategory = Surf::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
+
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
 
                                             'surfs' => [
@@ -284,15 +207,20 @@ class EditListingController extends Controller
 
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
+
                                             'category' => $this->category,
-                                            'images' => Surfsimg::where('surf_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -313,45 +241,44 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Camera::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
                                             'cameras' => [
                                                 'photoSize' => $this->listingcategory->photo_size,
@@ -369,15 +296,19 @@ class EditListingController extends Controller
 
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Camerasimg::where('camera_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
                                         ],
                                     ],
                                 ]);
@@ -401,69 +332,46 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Tour::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
-
-
-                                            // Itinerary fields
-                                            'day1title'       => $this->listingcategory->detaila,
-                                            'day1desc' => $this->listingcategory->answerdetaila,
-
-                                            'day2title'       => $this->listingcategory->detailb,
-                                            'day2desc' => $this->listingcategory->answerdetailb,
-
-                                            'day3title'       => $this->listingcategory->detailc,
-                                            'day3desc' => $this->listingcategory->answerdetailc,
-
-                                            'day4title'        => $this->listingcategory->detaild,
-                                            'day4desc'  => $this->listingcategory->answerdetaild,
-
-                                            'day5title'      => $this->listingcategory->detaile,
-                                            'day5desc' => $this->listingcategory->answerdetaile,
-
-                                            'day6title'   => $this->listingcategory->detailf,
-                                            'day6desc'=> $this->listingcategory->answerdetailf,
-
-                                            'day7title' => $this->listingcategory->detailg,
-                                            'day7desc' => $this->listingcategory->answerdetailg,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
 
                                             'tours' => [
@@ -474,20 +382,48 @@ class EditListingController extends Controller
                                                 'includes' => $this->listingcategory->not_included,
                                                 'language' => $this->listingcategory->language,
                                                 'bring' => $this->listingcategory->bring,
+
+                                                'day1title'       => $this->listingcategory->detaila,
+                                                'day1desc' => $this->listingcategory->answerdetaila,
+
+                                                'day2title'       => $this->listingcategory->detailb,
+                                                'day2desc' => $this->listingcategory->answerdetailb,
+
+                                                'day3title'       => $this->listingcategory->detailc,
+                                                'day3desc' => $this->listingcategory->answerdetailc,
+
+                                                'day4title'        => $this->listingcategory->detaild,
+                                                'day4desc'  => $this->listingcategory->answerdetaild,
+
+                                                'day5title'      => $this->listingcategory->detaile,
+                                                'day5desc' => $this->listingcategory->answerdetaile,
+
+                                                'day6title'   => $this->listingcategory->detailf,
+                                                'day6desc'=> $this->listingcategory->answerdetailf,
+
+                                                'day7title' => $this->listingcategory->detailg,
+                                                'day7desc' => $this->listingcategory->answerdetailg,
+
+
+
                                                 'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Toursimg::where('tour_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
                                         ],
                                     ],
                                 ]);
@@ -510,45 +446,44 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Apartment::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
                                             'apartments' => [
 
@@ -568,15 +503,19 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Apartmentsimg::where('apartment_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
                                         ],
                                     ],
                                 ]);
@@ -598,48 +537,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Riad::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'riads' => [
@@ -663,11 +601,16 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Riadsimg::where('riad_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -686,45 +629,44 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Villa::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
                                             'villas' => [
                                                 'rooms' => $this->listingcategory->rooms,
@@ -743,15 +685,21 @@ class EditListingController extends Controller
 
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Villasimg::where('villa_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -771,56 +719,45 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Activity::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
-
-                                            // Highlight fields
-                                            'detaila'       => $this->listingcategory->detaila,
-                                            'answerdetaila' => $this->listingcategory->answerdetaila,
-
-                                            'detailb'       => $this->listingcategory->detailb,
-                                            'answerdetailb' => $this->listingcategory->answerdetailb,
-
-                                            'detailc'       => $this->listingcategory->detailc,
-                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
 
 
                                             'activities' => [
@@ -832,20 +769,38 @@ class EditListingController extends Controller
                                                 'cancellation' => $this->listingcategory->cancellation,
                                                 'safetyEquipment' => $this->listingcategory->safety_equipment,
                                                 'monitor' => $this->listingcategory->monitor,
+
+                                                 // Highlight fields
+                                                'detaila'       => $this->listingcategory->detaila,
+                                                'answerdetaila' => $this->listingcategory->answerdetaila,
+
+                                                'detailb'       => $this->listingcategory->detailb,
+                                                'answerdetailb' => $this->listingcategory->answerdetailb,
+
+                                                'detailc'       => $this->listingcategory->detailc,
+                                                'answerdetailc' => $this->listingcategory->answerdetailc,
+
+
+
                                                 'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
 
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Activitiesimg::where('activity_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -867,48 +822,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Electricaltool::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'electricaltools' => [
@@ -933,11 +887,16 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Electricaltoolsimg::where('electricaltool_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -958,59 +917,49 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Excursion::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
-
-
-                                            'detaila'       => $this->listingcategory->detaila,
-                                            'answerdetaila' => $this->listingcategory->answerdetaila,
-
-                                            'detailb'       => $this->listingcategory->detailb,
-                                            'answerdetailb' => $this->listingcategory->answerdetailb,
-
-                                            'detailc'       => $this->listingcategory->detailc,
-                                            'answerdetailc' => $this->listingcategory->answerdetailc,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'excursions' => [
@@ -1023,16 +972,33 @@ class EditListingController extends Controller
                                                 'languages' => $this->listingcategory->language,
                                                 'accessibility' => $this->listingcategory->accessibility,
 
+                                                'detaila'       => $this->listingcategory->detaila,
+                                                'answerdetaila' => $this->listingcategory->answerdetaila,
+
+                                                'detailb'       => $this->listingcategory->detailb,
+                                                'answerdetailb' => $this->listingcategory->answerdetailb,
+
+                                                'detailc'       => $this->listingcategory->detailc,
+                                                'answerdetailc' => $this->listingcategory->answerdetailc,
+
+
+
                                                 'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Excursionsimg::where('excursion_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1051,48 +1017,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Mechanicaltool::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'mechanicaltools' => [
@@ -1110,11 +1075,17 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Mechanicaltoolsimg::where('mechanicaltool_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1133,48 +1104,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Service::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'services' => [
@@ -1188,11 +1158,17 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Servicesimg::where('service_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1212,48 +1188,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Boat::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'boats' => [
@@ -1271,11 +1246,16 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Boatsimg::where('boat_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1295,48 +1275,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Caravan::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'caravans' => [
@@ -1359,11 +1338,17 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Caravansimg::where('caravan_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1381,48 +1366,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Car::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'cars' => [
@@ -1439,11 +1423,16 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Carsimg::where('car_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1463,48 +1452,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Moto::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'motos' => [
@@ -1523,11 +1511,16 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Motosimg::where('moto_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1546,48 +1539,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Scooter::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
                                             'scooters' => [
                                                 'condition' => $this->listingcategory->condition,
@@ -1601,11 +1593,16 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Scootersimg::where('scooter_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1626,48 +1623,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Taxiaeroport::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'taxiaeroports' => [
@@ -1687,11 +1683,16 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Taxiaeroportsimg::where('taxiaeroport_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1711,48 +1712,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Transportation::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'transportations' => [
@@ -1772,11 +1772,16 @@ class EditListingController extends Controller
                                             ],
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Transportationsimg::where('transportation_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);
@@ -1797,48 +1802,47 @@ class EditListingController extends Controller
 
 
 
-                                $this->listingcategory = Velo::where('url', $url)->first();
 
                                 return response()->json([
                                     'data' => [
                                         'type' => $this->category,
-                                        'id' => $this->listingcategory->id,
+                                        'id' => $this->listing->id,
                                         'attributes' => [
-                                            'title' => $this->listingcategory->title,
-                                            'seo' => $this->listingcategory->meta_description,
-                                            'price' => $this->listingcategory->price,
-                                            'description' => $this->listingcategory->description,
-                                            'startdate' => $this->listingcategory->startdate,
-                                            'enddate' => $this->listingcategory->enddate,
-                                            'address' => $this->listingcategory->address,
-                                            'city' => $this->listingcategory->city,
-                                            'phone' => $this->listingcategory->phone,
-                                            'currency' => $this->listingcategory->currency,
-                                            'per' => $this->listingcategory->per,
+                                            'title' => $this->listing->title,
+                                            'seo' => $this->listing->meta_description,
+                                            'price' => $this->listing->price,
+                                            'description' => $this->listing->description,
+                                            'startdate' => $this->listing->startdate,
+                                            'enddate' => $this->listing->enddate,
+                                            'address' => $this->listing->address,
+                                            'city' => $this->listing->city,
+                                            'phone' => $this->listing->phone,
+                                            'currency' => $this->listing->currency,
+                                            'per' => $this->listing->per,
 
 
                                                             // QA fields
-                                            'questiona' => $this->listingcategory->questiona,
-                                            'answera'   => $this->listingcategory->answera,
+                                            'questiona' => $this->listing->questiona,
+                                            'answera'   => $this->listing->answera,
 
-                                            'questionb' => $this->listingcategory->questionb,
-                                            'answerb'   => $this->listingcategory->answerb,
+                                            'questionb' => $this->listing->questionb,
+                                            'answerb'   => $this->listing->answerb,
 
-                                            'questionc' => $this->listingcategory->questionc,
-                                            'answerc'   => $this->listingcategory->answerc,
+                                            'questionc' => $this->listing->questionc,
+                                            'answerc'   => $this->listing->answerc,
 
                                             // Policy fields
-                                            'policiea'  => $this->listingcategory->policiea,
-                                            'policieb'  => $this->listingcategory->policieb,
-                                            'policiec'  => $this->listingcategory->policiec,
-                                            'policied'  => $this->listingcategory->policied,
+                                            'policiea'  => $this->listing->policiea,
+                                            'policieb'  => $this->listing->policieb,
+                                            'policiec'  => $this->listing->policiec,
+                                            'policied'  => $this->listing->policied,
 
 
-                                            'status' => $this->listingcategory->status,
-                                            'country' => $this->listingcategory->country,
-                                            'id' => $this->listingcategory->id,
-                                            'url' => $this->listingcategory->url,
-                                            'created_at' => $this->listingcategory->created_at,
+                                            'status' => $this->listing->status,
+                                            'country' => $this->listing->country,
+                                            'id' => $this->listing->id,
+                                            'url' => $this->listing->url,
+                                            'created_at' => $this->listing->created_at,
 
 
                                             'velos' => [
@@ -1856,11 +1860,16 @@ class EditListingController extends Controller
 
 
 
-                                            'zip' => $this->listingcategory->zip,'listingid' => $id,
+                                            'zip' => $this->listing->zip,
                                             'category' => $this->category,
-                                            'images' => Velosimg::where('velo_id', $this->listingcategory->id)->get()->map(function ($image) {
+
+
+
+                                            'images' => $this->listing->listingsimg->map(function ($image) {
                                                 return $image->picture;
                                             }),
+
+
                                         ],
                                     ],
                                 ]);

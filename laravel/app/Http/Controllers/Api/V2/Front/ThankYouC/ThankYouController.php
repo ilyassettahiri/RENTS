@@ -48,44 +48,38 @@ class ThankYouController extends JsonApiController
 
     public function getThankYou(Request $request, $checkout_id)
     {
+        // ✅ Eager-load the central listing record linked to this checkout sequence
+        $reservation = Reservation::with('listing')->where('checkout_id', $checkout_id)->first();
 
+        if (!$reservation) {
+            return response()->json(['error' => 'Reservation not found'], 404);
+        }
 
-        $reservation = Reservation::where('checkout_id', $checkout_id)->first();
-
+        $listing = $reservation->listing;
 
         return response()->json([
             'data' => [
-                'type' => $reservation->category,
+                // If you removed category from reservation, look it up dynamically via $listing->category
+                'type' => $reservation->category ?? ($listing->category ?? 'listing'),
                 'id' => $reservation->id,
                 'attributes' => [
-
                     'name' => $reservation->name,
-                    'title' => $reservation->listings_title,
-                    'price' => $reservation->listings_price,
-
                     'startdate' => $reservation->reservationstart,
                     'enddate' => $reservation->reservationsend,
 
-                    'picture' => $reservation->listings_thumb,
-
-                    // Adding default values for city, address, country, and zip
+                    // Fallbacks to handle empty strings or unset profile locations cleanly
                     'city' => $reservation->city ?? 'Casablanca',
                     'address' => $reservation->address ?? 'Center Ville',
                     'country' => $reservation->country ?? 'Morocco',
                     'zip' => $reservation->zip ?? '9000',
 
-
-
-
+                    // 🌍 Dynamic specs from your unified central listings table
+                    'title' => $listing->title ?? 'N/A',
+                    'price' => $listing->price ?? 0,
+                    'picture' => $listing->picture ?? null,
                 ],
             ],
         ]);
-
-
-
-
-
     }
-
 
 }

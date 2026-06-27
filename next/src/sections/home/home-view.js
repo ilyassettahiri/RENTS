@@ -183,6 +183,7 @@ export default function HomeView({ homeData }) {
 
 
 
+
   const router = useRouter();
 
 
@@ -230,8 +231,7 @@ export default function HomeView({ homeData }) {
 
 
 
-      velos: attributes.filter((item) => item.type === 'velos'),
-
+     velos: homeData.data || [],
 
 
 

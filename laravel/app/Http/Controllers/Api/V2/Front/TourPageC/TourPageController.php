@@ -32,175 +32,6 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-
-
-
-use App\Models\Service;
-
-
-
-
-
-
-
-
-
-use App\Models\Surf  ;
-
-
-
-
-
-
-
-use App\Models\Camera  ;
-
-use App\Models\Tour  ;
-
-use App\Models\Excursion  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartment  ;
-
-
-
-use App\Models\Riad  ;
-
-use App\Models\Villa  ;
-
-
-use App\Models\Activity  ;
-
-
-
-
-
-
-
-
-use App\Models\Electricaltool  ;
-
-use App\Models\Mechanicaltool  ;
-
-
-
-
-
-
-
-
-use App\Models\Boat  ;
-
-use App\Models\Caravan  ;
-use App\Models\Car  ;
-
-use App\Models\Moto  ;
-use App\Models\Scooter  ;
-use App\Models\Taxiaeroport  ;
-use App\Models\Transportation  ;
-use App\Models\Velo  ;
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Surfsimg;
-
-
-
-
-use App\Models\Camerasimg;
-
-use App\Models\Toursimg;
-
-use App\Models\Excursionsimg;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartmentsimg;
-
-
-
-use App\Models\Riadsimg;
-
-use App\Models\Villasimg;
-
-use App\Models\Activitiesimg;
-
-
-
-
-
-
-use App\Models\Electricaltoolsimg;
-
-use App\Models\Mechanicaltoolsimg;
-
-
-
-use App\Models\Servicesimg;
-
-use App\Models\Boatsimg;
-
-use App\Models\Caravansimg;
-use App\Models\Carsimg;
-
-use App\Models\Motosimg;
-use App\Models\Scootersimg;
-use App\Models\Taxiaeroportsimg;
-use App\Models\Transportationsimg;
-use App\Models\Velosimg;
-
-
-
-
-
-
-
 class TourPageController extends JsonApiController
 {
 
@@ -208,81 +39,43 @@ class TourPageController extends JsonApiController
     public function getTour(Request $request, $url)
     {
 
-        $authuser = Auth::user();
 
+
+        $authuser = Auth::user();
+        $favoriteIds = [];
 
         if ($authuser) {
-
-
             $favorites = Favorite::where('user_id', $authuser->id)->get();
 
-
-
-
-
-
-
-            $surf_ids = array_filter($favorites->pluck('surf_id')->toArray());
-                        $camera_ids = array_filter($favorites->pluck('camera_id')->toArray());
-            $tour_ids = array_filter($favorites->pluck('tour_id')->toArray());
-            $excursion_ids = array_filter($favorites->pluck('excursion_id')->toArray());
-            $apartment_ids = array_filter($favorites->pluck('apartment_id')->toArray());
-           $riad_ids = array_filter($favorites->pluck('riad_id')->toArray());
-            $villa_ids = array_filter($favorites->pluck('villa_id')->toArray());
-            $activity_ids = array_filter($favorites->pluck('activity_id')->toArray());
-            $electricaltool_ids = array_filter($favorites->pluck('electricaltool_id')->toArray());
-            $mechanicaltool_ids = array_filter($favorites->pluck('mechanicaltool_id')->toArray());
-            $service_ids = array_filter($favorites->pluck('service_id')->toArray());
-            $boat_ids = array_filter($favorites->pluck('boat_id')->toArray());
-            $caravan_ids = array_filter($favorites->pluck('caravan_id')->toArray());
-            $car_ids = array_filter($favorites->pluck('car_id')->toArray());
-            $moto_ids = array_filter($favorites->pluck('moto_id')->toArray());
-            $scooter_ids = array_filter($favorites->pluck('scooter_id')->toArray());
-            $taxiaeroport_ids = array_filter($favorites->pluck('taxiaeroport_id')->toArray());
-            $transportation_ids = array_filter($favorites->pluck('transportation_id')->toArray());
-            $velo_ids = array_filter($favorites->pluck('velo_id')->toArray());
-
-
-
-
-            $favoriteIds = array_merge(
-                $surf_ids,
-                $camera_ids,
-                $apartment_ids,
-                $riad_ids,
-                $villa_ids,
-                $activity_ids,
-                $electricaltool_ids,
-                $mechanicaltool_ids,
-                $service_ids,
-                $boat_ids,
-                $caravan_ids,
-                $car_ids,
-                $moto_ids,
-                $scooter_ids,
-                $taxiaeroport_ids,
-                $transportation_ids,
-                $velo_ids
-            );
-
-
+            // 🌟 Use your centralized table schema reference (listing_id)
+            $favoriteIds = $favorites->map(function ($favorite) {
+                return [
+                    'category' => $favorite->category ?? 'listing',
+                    'id'       => $favorite->listing_id,
+                ];
+            })->toArray();
         }
 
+        // 🌍 Fetch the main activity listing using eager loading optimization
+        $listing = Listing::with([
+            'user.onlinestore',
+            'reservation',
+            'review.reviewreply',
+            'listingsimg'
+        ])
+        ->where('category', 'tours')
+        ->where('url', $url)
+        ->firstOrFail(); // Throws 404 naturally if bad URL path requested
 
+        $reservations = $listing->reservation()->orderBy('reservationstart')->get();
+        $reviewslistings = $listing->review()->orderBy('created_at')->get();
 
+        $user = $listing->user;
+        $userStore = $user ? $user->onlinestore : null;
 
-        $service = Tour::where('url', $url)->first();
-
-        $reservations = $service->reservation()->orderBy('reservationstart')->get();
-        $reviewslistings = $service->review()->orderBy('created_at')->get();
-        $user = User::where('id', $service->user_id)->first();
-
-
-        $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-            // Calculate total reviews and average rating
-            $totalReviews = $reviewslistings->count();
-            $averageRating = $totalReviews > 0 ? $reviewslistings->avg('rating') : 0;
+        // Calculate total reviews and average rating
+        $totalReviews = $reviewslistings->count();
+        $averageRating = $totalReviews > 0 ? $reviewslistings->avg('rating') : 0;
 
 
 
@@ -291,118 +84,110 @@ class TourPageController extends JsonApiController
             $listingsData = [
 
 
-                'type' => $service,
-                'id' => $service->id,
+                'type' => $listing,
+                'id' => $listing->id,
                 'attributes' => [
-                    'title' => $service->title,
-                    'description' => $service->description,
-
-                    'address' => $service->address,
-                    'city' => $service->city,
-                    'per' => $service->per,
-                    'currency' => $service->currency,
-
-                    'phone' => $service->phone,
-                    'price' => $service->price,
-
-                    'startdate' => $service->startdate,
-
-                    'enddate' => $service->enddate,
-
-                    'picture' => $service->picture,
-
-                       // QA fields
-                                    'questiona'   => $service->questiona,
-                                    'answera'     => $service->answera,
-                                    'questionb'   => $service->questionb,
-                                    'answerb'     => $service->answerb,
-                                    'questionc'   => $service->questionc,
-                                    'answerc'     => $service->answerc,
-
-                                    // Policy fields
-                                    'policiea'    => $service->policiea,
-                                    'policieb'    => $service->policieb,
-                                    'policiec'    => $service->policiec,
-                                    'policied'    => $service->policied,
-
-                    // Itinerary fields
-                    'detaila'       => $service->detaila,
-                    'answerdetaila' => $service->answerdetaila,
-
-                    'detailb'       => $service->detailb,
-                    'answerdetailb' => $service->answerdetailb,
-
-                    'detailc'       => $service->detailc,
-                    'answerdetailc' => $service->answerdetailc,
-
-                    'detaild'       => $service->detaild,
-                    'answerdetaild' => $service->answerdetaild,
-
-                    'detaile'       => $service->detaile,
-                    'answerdetaile' => $service->answerdetaile,
-
-                    'detailf'       => $service->detailf,
-                    'answerdetailf' => $service->answerdetailf,
-
-                    'detailg'       => $service->detailg,
-                    'answerdetailg' => $service->answerdetailg,
 
 
 
+                        'title' => $listing->title,
+                        'description' => $listing->description,
+                        'address' => $listing->address,
+                        'city' => $listing->city,
+                        'per' => $listing->per ?? 'day',
+                        'currency' => $listing->currency ?? 'MAD',
+                        'phone' => $listing->phone,
+                        'price' => $listing->price,
+                        'startdate' => $listing->startdate,
+                        'enddate' => $listing->enddate,
+                        'picture' => $listing->picture,
+                        'id' => $listing->id,
 
-                    'id' => $service->id,
+                        // QA fields
+                        'questiona'   => $listing->questiona,
+                        'answera'     => $listing->answera,
+                        'questionb'   => $listing->questionb,
+                        'answerb'     => $listing->answerb,
+                        'questionc'   => $listing->questionc,
+                        'answerc'     => $listing->answerc,
 
-                    'category' => "tours",
-
-                    'type' => $service->type,
-
-
-
-                    'country' => $service->country,
-                    'zip' => $service->zip,
-                    'url' => $url,
+                        // Policy fields
+                        'policiea'    => $listing->policiea,
+                        'policieb'    => $listing->policieb,
+                        'policiec'    => $listing->policiec,
+                        'policied'    => $listing->policied,
 
 
-                    'created_at' => $service->created_at,
+
+                        'category' => "tours",
+                        'type' => $listing->type,
+                        'country' => $listing->country,
+                        'zip' => $listing->zip,
+                        'url' => $url,
+                        'created_at' => $listing->created_at,
+
+
+                        // Itinerary fields
+                        'detaila'       => $listing->detaila,
+                        'answerdetaila' => $listing->answerdetaila,
+
+                        'detailb'       => $listing->detailb,
+                        'answerdetailb' => $listing->answerdetailb,
+
+                        'detailc'       => $listing->detailc,
+                        'answerdetailc' => $listing->answerdetailc,
+
+                        'detaild'       => $listing->detaild,
+                        'answerdetaild' => $listing->answerdetaild,
+
+                        'detaile'       => $listing->detaile,
+                        'answerdetaile' => $listing->answerdetaile,
+
+                        'detailf'       => $listing->detailf,
+                        'answerdetailf' => $listing->answerdetailf,
+
+                        'detailg'       => $listing->detailg,
+                        'answerdetailg' => $listing->answerdetailg,
+
+
 
 
 
 
                     'specifications' => [
 
-                                        'type' => $service->brand_name,
-                                        'duration' => $service->size,
-                                        'departure_and_return' => $service->battery,
-                                        'cancellation' => $service->lcd,
-                                        'includes' => $service->camera,
-                                        'language' => $service->sensor,
-                                        'what_to_bring' => $service->angle,
+                                        'type' => $listing->brand_name,
+                                        'duration' => $listing->size,
+                                        'departure_and_return' => $listing->battery,
+                                        'cancellation' => $listing->lcd,
+                                        'includes' => $listing->camera,
+                                        'language' => $listing->sensor,
+                                        'what_to_bring' => $listing->angle,
 
-                                        'more_details' => $service->more_details,
+                                        'more_details' => $listing->more_details,
 
                     ],
 
 
-                    'reservations' => $reservations->map(function ($reservation) {
-                        return [
-                            'start' => $reservation->reservationstart,
-                            'end' => $reservation->reservationsend,
-                        ];
-                    }),
-
-                    'reviewslistings' => $reviewslistings->map(function ($review) {
-                        return [
-                            'id' => $review->id, // Ensure id is included
-
-                            'name' => $review->name,
-                            'rating' => $review->rating,
-                            'message' => $review->description,
-                            'helpful' => $review->like,
-
-                            'created_at' => $review->created_at->toIso8601String(),
 
 
-                            'replies' => $review->reviewreply->map(function ($reply) {
+                'reservations' => $reservations->map(function ($reservation) {
+                    return [
+                        'start' => $reservation->reservationstart,
+                        'end' => $reservation->reservationsend,
+                    ];
+                }),
+
+                'reviewslistings' => $reviewslistings->map(function ($review) {
+                    return [
+                        'id' => $review->id,
+                        'name' => $review->name,
+                        'rating' => $review->rating,
+                        'message' => $review->description,
+                        'helpful' => $review->like,
+                        'created_at' => $review->created_at->toIso8601String(),
+
+                        'replies' => $review->reviewreply->map(function ($reply) {
                             return [
                                 'id' => $reply->id,
                                 'name' => $reply->name,
@@ -411,117 +196,80 @@ class TourPageController extends JsonApiController
                                 'created_at' => $reply->created_at->toIso8601String(),
                             ];
                         }),
+                    ];
+                }),
 
+                // 📸 Polymorphic image collection from listing media relationship mapping
+                'images' => $listing->listingsimg->map(function ($image) {
+                    return [
+                        'picture' => $image->picture,
+                        'alttext' => $image->alttext,
+                    ];
+                }),
 
-
-
-                        ];
-                    }),
-
-
-
-
-                    'images' => Toursimg::where('tour_id', $service->id)->get()->map(function ($image) {
-
-
-                        return [
-                            'picture' => $image->picture,
-                            'alttext' => $image->alttext,
-                        ];
-                    }),
-
-
-
-                    'seller' => [
-                        'name' => $userStore ? $userStore->name : $user->name,
-                        'id' => $user->id,
-
-                        'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                        'created_at' => $user->created_at->toIso8601String(),
-                        'url' => $userStore ? $userStore->url : null,  // Add the store URL here
-
-                    ],
-
-
-                    'total_reviews' => $totalReviews,
-                    'average_rating' => round($averageRating, 1), // Rounded to one decimal place
-
-
-
-
-
-                    'recentlistings' => Tour::orderBy('created_at', 'desc')->take(20)->get()->map(function ($recentlisting) {
-
-                        $user = User::where('id', $recentlisting->user_id)->first();
-
-                        $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-                        return [
-
-                            'attributes' => [
-
-                            'title' => $recentlisting->title,
-                            'price' => $recentlisting->price,
-                            'city' => $recentlisting->city,
-
-                            'per' => $recentlisting->per,
-                            'currency' => $recentlisting->currency,
-
-
-                            'id' => $recentlisting->id,
-                            'category' => 'tours',
-                            'url' => $recentlisting->url,
-                            'created_at' => $recentlisting->created_at->toIso8601String(),
-                            'picture' => $recentlisting->picture,
-                            'phone' => $recentlisting->phone,
-
-
-                            'type' => $recentlisting->brand_name,
-                            'images' => $recentlisting->servicesimg->map(function ($image) {
-                                return [
-
-                                    'picturesmall' => $image->picturesmall,
-                                    'alttext' => $image->alttext,
-                                ];
-                            }),
-
-                            'seller' => [
-                                'name' => $userStore ? $userStore->name : $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-                            ],
-
-                        ];
-                    }),
-
-
-
-
-
-
-
+                'seller' => [
+                    'name' => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                    'id' => $user->id ?? null,
+                    'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                    'created_at' => $user ? $user->created_at->toIso8601String() : null,
+                    'url' => $userStore ? $userStore->url : null,
                 ],
 
-            ];
+                'total_reviews' => $totalReviews,
+                'average_rating' => round($averageRating, 1),
 
+                // 🗂️ Fetch recent tours to display inside recommendation sidebars
+                'recentlistings' => Listing::with(['user.onlinestore', 'listingsimg'])
+                    ->where('category', 'tours')
+                    ->orderBy('created_at', 'desc')
+                    ->take(20)
+                    ->get()
+                    ->map(function ($recentlisting) {
+                        $recentUser = $recentlisting->user;
+                        $recentStore = $recentUser ? $recentUser->onlinestore : null;
 
+                        return [
+                            'attributes' => [
+                                'title' => $recentlisting->title,
+                                'price' => $recentlisting->price,
+                                'city' => $recentlisting->city,
+                                'per' => $recentlisting->per ?? 'day',
+                                'currency' => $recentlisting->currency ?? 'MAD',
+                                'id' => $recentlisting->id,
+                                'category' => 'tours',
+                                'url' => $recentlisting->url,
+                                'created_at' => $recentlisting->created_at->toIso8601String(),
+                                'picture' => $recentlisting->picture,
+                                'phone' => $recentlisting->phone,
+                                'type' => $recentlisting->type,
 
-                        // Build the response data
-                        $responseData = [
-                            'data' => $listingsData,
+                                'images' => $recentlisting->listingsimg->map(function ($image) {
+                                    return [
+                                        'picturesmall' => $image->picturesmall,
+                                        'alttext' => $image->alttext,
+                                    ];
+                                }),
+
+                                'seller' => [
+                                    'name' => $recentStore ? $recentStore->name : ($recentUser->name ?? 'Partner Rents'),
+                                    'id' => $recentUser->id ?? null,
+                                    'profile_image' => $recentStore ? $recentStore->profile_picture : ($recentUser->profile_image ?? null),
+                                    'created_at' => $recentUser ? $recentUser->created_at->toIso8601String() : null,
+                                ],
+                            ],
                         ];
+                    }),
+            ],
+        ];
 
-                        // Conditionally add 'favorites' if the user is authenticated
-                        if (isset($favoriteIds)) {
-                            $responseData['favorites'] = $favoriteIds;
-                        }
+        $responseData = [
+            'data' => $listingsData,
+        ];
+
+        if (!empty($favoriteIds)) {
+            $responseData['favorites'] = $favoriteIds;
+        }
+
 
                         // Return the JSON response
                         return response()->json($responseData);
@@ -536,24 +284,26 @@ class TourPageController extends JsonApiController
     public function getTourpic(Request $request, $url)
     {
 
-        $listingCategory = Tour::where('url', $url)->first();
 
-        $images = $listingCategory->servicesimg->map(function ($image) {
-
-
-            return $image->picturesxlarge;
-        });
-
+        // 🌍 Pointed directly to your centralized schema
+        $listingCategory = Listing::with('listingsimg')
+            ->where('category', 'tours')
+            ->where('url', $url)
+            ->first();
 
         if ($listingCategory) {
+            $images = $listingCategory->listingsimg->map(function ($image) {
+                return $image->picturesxlarge;
+            });
+
             return response()->json([
-
-
                 'images' => $images,
             ]);
-        } else {
-            return response()->json(['message' => 'Invalid category or no listing found'], 404);
         }
+
+        return response()->json(['message' => 'Invalid category or no listing found'], 404);
+
+
 
 
     }

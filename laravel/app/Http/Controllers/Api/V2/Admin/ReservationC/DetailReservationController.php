@@ -31,36 +31,36 @@ class DetailReservationController extends JsonApiController
 {
 
 
+
+
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $reservations = Reservation::where('user_id', $user->id)->get();
+
+        // ✅ Eager-load the central listing relationship
+        $reservations = Reservation::with('listing')
+                           ->where('user_id', $user->id)
+                           ->get();
 
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
+                $listing = $reservation->listing;
+
                 return [
                     'type' => 'reservations',
                     'id' => $reservation->id,
                     'attributes' => [
-
-                        'name' => $reservation->name,
-
+                        'name'             => $reservation->name,
                         'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                        'reservationsend' => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                        'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                        'status'           => $reservation->status,
+                        'id'               => $reservation->id,
+                        'created_at'       => $reservation->created_at,
 
-
-
-                        'name' => $reservation->name,
-
-
-                        'title' => $reservation->listings_title,
-                        'price' => $reservation->listings_price,
-                        'status' => $reservation->status,
-
-                        'id' => $reservation->id,
-                        'created_at' => $reservation->created_at,
-
+                        // 🌍 Pull assets dynamically from the central listings table
+                        'title'            => $listing->title ?? 'N/A',
+                        'price'            => $listing->price ?? 0,
                     ],
                     'relationships' => [
                         'user' => [
@@ -75,29 +75,30 @@ class DetailReservationController extends JsonApiController
         ]);
     }
 
-
-
-
     public function show(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $id = $route->model()->id; // Fetch the ID from the route model
-        $reservation = Reservation::where('user_id', $user->id)->findOrFail($id);
+        $id = $route->model()->id;
+
+        // ✅ Lazy eager load the listing table for this individual row
+        $reservation = Reservation::with('listing')->where('user_id', $user->id)->findOrFail($id);
+        $listing = $reservation->listing;
 
         return response()->json([
             'data' => [
                 'type' => 'reservations',
                 'id' => $reservation->id,
                 'attributes' => [
-                    'name' => $reservation->name,
-                    'picture' => $reservation->listings_thumb,
+                    'name'             => $reservation->name,
                     'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                    'reservationsend' => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'status'           => $reservation->status,
+                    'created_at'       => $reservation->created_at->toIso8601String(),
 
-                    'title' => $reservation->listings_title,
-                    'price' => $reservation->listings_price,
-                    'status' => $reservation->status,
-                    'created_at' => $reservation->created_at->toIso8601String(),
+                    // 🌍 Central listings table specs
+                    'title'            => $listing->title ?? 'N/A',
+                    'price'            => $listing->price ?? 0,
+                    'picture'          => $listing->picture ?? null,
                 ],
                 'relationships' => [
                     'user' => [
@@ -111,14 +112,11 @@ class DetailReservationController extends JsonApiController
         ]);
     }
 
-
-
-
-
     public function updateStatus(Request $request, $id)
     {
         $reservation = Reservation::where('user_id', Auth::id())->findOrFail($id);
         $status = $request->input('status');
+
         if (in_array($status, ['active', 'pending'])) {
             $reservation->status = $status;
             $reservation->save();
@@ -134,10 +132,6 @@ class DetailReservationController extends JsonApiController
             ],
         ]);
     }
-
-
-
-
 
 
 

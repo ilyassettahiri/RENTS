@@ -33,26 +33,33 @@ class CustomerController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $customers = Customer::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
+
+        // ✅ Eager-load the unified listing relationship to replace embedded columns
+        $customers = Customer::with('listing')
+            ->where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $customers->map(function ($customer) use ($user) {
+                $listing = $customer->listing;
+
                 return [
                     'type' => 'customers',
                     'id' => $customer->id,
                     'attributes' => [
-                        'name' => $customer->name,
-                        'email' => $customer->email,
-                        'title' => $customer->listings_title,
-                        'price' => $customer->listings_price,
-                        'phone' => $customer->phone,
-                        'status' => $customer->status ?? 'Active',
-                        'picture' => $customer->listings_thumb,
-
-                        'id' => $customer->id,
+                        'name'       => $customer->name,
+                        'email'      => $customer->email,
+                        'phone'      => $customer->phone,
+                        'status'     => $customer->status ?? 'Active',
+                        'id'         => $customer->id,
                         'created_at' => $customer->created_at,
 
+                        // 🌍 Dynamically derived fields from the central listings table
+                        'title'      => $listing->title ?? 'N/A',
+                        'price'      => $listing->price ?? 0,
+                        'picture'    => $listing->picture ?? null,
                     ],
                     'relationships' => [
                         'user' => [
@@ -67,39 +74,31 @@ class CustomerController extends JsonApiController
         ]);
     }
 
-
-
     public function show(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
 
-        $customer = Customer::findOrFail($route->resourceId());
-
+        // ✅ Lazy eager load the listing relation for the single record
+        $customer = Customer::with('listing')->findOrFail($route->resourceId());
+        $listing = $customer->listing;
 
         return response()->json([
             'data' => [
                 'type' => 'customers',
                 'id' => $customer->id,
                 'attributes' => [
-
-
-                    'picture' => $customer->listings_thumb,
-                    'name' => $customer->name,
-                    'email' => $customer->email,
-                    'title' => $customer->listings_title,
-                    'price' => $customer->listings_price,
-
-                    'status' => $customer->status,
-
-
-                    'id' => $customer->id,
-
-
-
-                    'user_id' => $customer->user_id,
+                    'name'       => $customer->name,
+                    'email'      => $customer->email,
+                    'status'     => $customer->status,
+                    'id'         => $customer->id,
+                    'user_id'    => $customer->user_id,
                     'created_at' => $customer->created_at,
                     'updated_at' => $customer->updated_at,
+
+                    // 🌍 Central listings table specs
+                    'title'      => $listing->title ?? 'N/A',
+                    'price'      => $listing->price ?? 0,
+                    'picture'    => $listing->picture ?? null,
                 ],
                 'relationships' => [
                     'user' => [
@@ -111,44 +110,28 @@ class CustomerController extends JsonApiController
                 ],
             ]
         ]);
-
-
     }
 
-
-
-    public function delete(JsonApiRoute $route, Store $store )
+    public function delete(JsonApiRoute $route, Store $store)
     {
-
-
-
-        $request = app('request');
-
-
         $id = $route->resourceId();
 
+        // ✅ Renamed variable from $listing to $customer to make the context accurate
+        $customer = Customer::find($id);
 
-            $listing = Customer::find($id);
+        if ($customer) {
+            $customer->delete();
+            return response()->json(['message' => 'Customer deleted successfully'], 200);
+        }
 
-            // Check if listing exists
-            if ($listing) {
-                $listing->delete(); // Delete the listing
-                return response()->json(['message' => 'Listing deleted successfully'], 200);
-            }
-
-            // Return error if listing not found
-            return response()->json(['message' => 'Listing not found'], 404);
-
+        return response()->json(['message' => 'Customer not found'], 404);
     }
-
-
-
-
 
     public function updateStatus(Request $request, $id)
     {
         $reservation = Customer::where('user_id', Auth::id())->findOrFail($id);
         $status = $request->input('status');
+
         if (in_array($status, ['active', 'pending'])) {
             $reservation->status = $status;
             $reservation->save();
@@ -156,16 +139,15 @@ class CustomerController extends JsonApiController
 
         return response()->json([
             'data' => [
-                'type' => 'reservations',
-
+                // ✅ Matches type structure safely
+                'type' => 'customers',
+                'id'   => $reservation->id,
                 'attributes' => [
                     'status' => $reservation->status,
                 ],
             ],
         ]);
     }
-
-
 
 
 }

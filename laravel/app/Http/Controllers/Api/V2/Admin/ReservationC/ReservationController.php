@@ -31,40 +31,39 @@ class ReservationController extends JsonApiController
 {
 
 
-    public function index(JsonApiRoute $route, Store $store)
+
+   public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $reservations = Reservation::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
+
+        // ✅ Eager-load the unified listing relationship to handle title, price, and picture dynamically
+        $reservations = Reservation::with('listing')
+                           ->where('user_id', $user->id)
+                           ->orderBy('created_at', 'desc')
+                           ->get();
 
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
+                $listing = $reservation->listing;
+
                 return [
                     'type' => 'reservations',
                     'id' => $reservation->id,
                     'attributes' => [
-
-                        'name' => $reservation->name,
-
+                        'name'             => $reservation->name,
+                        'email'            => $reservation->email,
+                        'phone'            => $reservation->phone,
+                        'status'           => $reservation->status,
+                        'id'               => $reservation->id,
+                        'created_at'       => $reservation->created_at,
                         'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                        'reservationsend' => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                        'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
 
-
-
-                        'email' => $reservation->email,
-                        'picture' => $reservation->listings_thumb,
-
-                        'phone' => $reservation->phone,
-
-                        'title' => $reservation->listings_title,
-                        'price' => $reservation->listings_price,
-
-
-                        'status' => $reservation->status,
-
-                        'id' => $reservation->id,
-                        'created_at' => $reservation->created_at,
-
+                        // 🌍 Read directly from the unified central listings table
+                        'title'            => $listing->title ?? 'N/A',
+                        'price'            => $listing->price ?? 0,
+                        'picture'          => $listing->picture ?? null,
                     ],
                     'relationships' => [
                         'user' => [
@@ -79,37 +78,36 @@ class ReservationController extends JsonApiController
         ]);
     }
 
-
-
-
     public function show(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $id = $route->model()->id; // Fetch the ID from the route model
-        $reservation = Reservation::where('user_id', $user->id)->findOrFail($id);
+        $id = $route->model()->id;
+
+        // ✅ Lazy eager load the listing table for this individual reservation record
+        $reservation = Reservation::with('listing')->where('user_id', $user->id)->findOrFail($id);
+        $listing = $reservation->listing;
 
         return response()->json([
             'data' => [
                 'type' => 'reservations',
                 'id' => $reservation->id,
                 'attributes' => [
-                    'name' => $reservation->name,
-                    'picture' => $reservation->listings_thumb,
+                    'name'             => $reservation->name,
                     'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                    'reservationsend' => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'status'           => $reservation->status,
+                    'created_at'       => $reservation->created_at->toIso8601String(),
+                    'email'            => $reservation->email,
+                    'address'          => $reservation->address,
+                    'city'             => $reservation->city,
+                    'zip'              => $reservation->zip,
+                    'country'          => $reservation->country,
+                    'phone'            => $reservation->phone,
 
-                    'title' => $reservation->listings_title,
-                    'price' => $reservation->listings_price,
-                    'status' => $reservation->status,
-                    'created_at' => $reservation->created_at->toIso8601String(),
-
-                    'email' => $reservation->email,
-                    'address' => $reservation->address,
-                    'city' => $reservation->city,
-                    'zip' => $reservation->zip,
-                    'country' => $reservation->country,
-                    'phone' => $reservation->phone,
-
+                    // 🌍 Pull global metrics dynamically from the central listings table
+                    'title'            => $listing->title ?? 'N/A',
+                    'price'            => $listing->price ?? 0,
+                    'picture'          => $listing->picture ?? null,
                 ],
                 'relationships' => [
                     'user' => [
@@ -123,14 +121,11 @@ class ReservationController extends JsonApiController
         ]);
     }
 
-
-
-
-
     public function updateStatus(Request $request, $id)
     {
         $reservation = Reservation::where('user_id', Auth::id())->findOrFail($id);
         $status = $request->input('status');
+
         if (in_array($status, ['active', 'pending'])) {
             $reservation->status = $status;
             $reservation->save();
@@ -147,34 +142,20 @@ class ReservationController extends JsonApiController
         ]);
     }
 
-
-
-
-
-    public function delete(JsonApiRoute $route, Store $store )
+    public function delete(JsonApiRoute $route, Store $store)
     {
-
-
-
-        $request = app('request');
-
-
         $id = $route->resourceId();
 
+        // ✅ Contextual variable renaming from $listing to $reservation to avoid developer confusion
+        $reservation = Reservation::find($id);
 
-            $listing = Reservation::find($id);
+        if ($reservation) {
+            $reservation->delete();
+            return response()->json(['message' => 'Reservation deleted successfully'], 200);
+        }
 
-            // Check if listing exists
-            if ($listing) {
-                $listing->delete(); // Delete the listing
-                return response()->json(['message' => 'Listing deleted successfully'], 200);
-            }
-
-            // Return error if listing not found
-            return response()->json(['message' => 'Listing not found'], 404);
-
+        return response()->json(['message' => 'Reservation not found'], 404);
     }
-
 
 
 }

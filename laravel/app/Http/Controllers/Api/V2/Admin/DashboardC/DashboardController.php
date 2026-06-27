@@ -52,20 +52,21 @@ class DashboardController extends JsonApiController
             ->count();
 
 
-            // Calculate the total revenue from reservations today
-        $totalRevenueToday = Reservation::where('user_id', $user->id)
-        ->whereDate('created_at', Carbon::today())
-        ->sum('listings_price');
 
-        // Calculate the total revenue from reservations this month
-        $totalRevenueThisMonth = Reservation::where('user_id', $user->id)
-        ->whereYear('created_at', Carbon::now()->year)
-        ->whereMonth('created_at', Carbon::now()->month)
-        ->sum('listings_price');
+            // 💰 Total revenue today (Using join to pull prices directly from the central listings table)
+        $totalRevenueToday = Reservation::join('listings', 'reservations.listing_id', '=', 'listings.id')
+            ->where('reservations.user_id', $user->id)
+            ->whereDate('reservations.created_at', Carbon::today())
+            ->sum('listings.price');
 
+        // 💰 Total revenue this month
+        $totalRevenueThisMonth = Reservation::join('listings', 'reservations.listing_id', '=', 'listings.id')
+            ->where('reservations.user_id', $user->id)
+            ->whereYear('reservations.created_at', Carbon::now()->year)
+            ->whereMonth('reservations.created_at', Carbon::now()->month)
+            ->sum('listings.price');
 
-
-        // Get the number of reservations for each day this month
+        // 📊 History sets
         $currentMonthReservations = Reservation::select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
             ->where('user_id', $user->id)
             ->whereYear('created_at', Carbon::now()->year)
@@ -73,7 +74,6 @@ class DashboardController extends JsonApiController
             ->groupBy(DB::raw('DATE(created_at)'))
             ->get();
 
-        // Get the number of reservations for each day last month
         $lastMonthReservations = Reservation::select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
             ->where('user_id', $user->id)
             ->whereYear('created_at', Carbon::now()->year)
@@ -81,18 +81,15 @@ class DashboardController extends JsonApiController
             ->groupBy(DB::raw('DATE(created_at)'))
             ->get();
 
-
-                // Get the number of reservations for each month in the current year
         $reservationsPerMonthThisYear = Reservation::select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as count'))
-        ->where('user_id', $user->id)
-        ->whereYear('created_at', Carbon::now()->year)
-        ->groupBy(DB::raw('MONTH(created_at)'))
-        ->get();
-
+            ->where('user_id', $user->id)
+            ->whereYear('created_at', Carbon::now()->year)
+            ->groupBy(DB::raw('MONTH(created_at)'))
+            ->get();
 
         $listings = Listing::where('user_id', $user->id)
-        ->limit(5)
-        ->get();
+            ->limit(5)
+            ->get();
 
 
         return response()->json([

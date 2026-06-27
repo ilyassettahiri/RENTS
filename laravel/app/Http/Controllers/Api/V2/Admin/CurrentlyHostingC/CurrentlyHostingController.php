@@ -30,10 +30,14 @@ class CurrentlyHostingController extends JsonApiController
 {
 
 
+
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $reservations = Reservation::where('user_id', $user->id)
+
+        // ✅ Eager-load the unified listing relationship to get clean title, price, and picture
+        $reservations = Reservation::with('listing')
+                           ->where('user_id', $user->id)
                            ->where('status', 'active')
                            ->orderBy('created_at', 'desc')
                            ->get();
@@ -41,25 +45,23 @@ class CurrentlyHostingController extends JsonApiController
         // Ensure JSON:API compliance
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
+                $listing = $reservation->listing;
+
                 return [
                     'type' => 'reservations',
                     'id' => $reservation->id,
                     'attributes' => [
-
-                        'name' => $reservation->name,
-
-                        'email' => $reservation->email,
-                        'picture' => $reservation->listings_thumb,
-
-                        'phone' => $reservation->phone,
-
-                        'title' => $reservation->listings_title,
-                        'price' => $reservation->listings_price,
-                        'status' => $reservation->status,
-
-                        'id' => $reservation->id,
+                        'name'       => $reservation->name,
+                        'email'      => $reservation->email,
+                        'phone'      => $reservation->phone,
+                        'status'     => $reservation->status,
+                        'id'         => $reservation->id,
                         'created_at' => $reservation->created_at,
 
+                        // 🌍 Pulling data dynamically from the unified listings table
+                        'title'      => $listing->title ?? 'N/A',
+                        'price'      => $listing->price ?? 0,
+                        'picture'    => $listing->picture ?? null,
                     ],
                     'relationships' => [
                         'user' => [
@@ -73,7 +75,6 @@ class CurrentlyHostingController extends JsonApiController
             }),
         ]);
     }
-
 
 
 

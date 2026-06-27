@@ -52,10 +52,6 @@ class ReviewSchema extends Schema
             Str::make('status')->sortable(),
             Str::make('category')->sortable(),
 
-            Str::make('listings_thumb')->sortable(),
-            Str::make('listings_title')->sortable(),
-            Str::make('listings_price')->sortable(),
-            Str::make('listings_description')->sortable(),
 
 
 
