@@ -1498,7 +1498,7 @@ class EditListingController extends Controller
                                             'motos' => [
                                                     'condition' => $this->listingcategory->condition,
                                                     'brand' => $this->listingcategory->brand_name,
-                                                    'motoTypes' => $this->listingcategory->children_price,
+                                                    'motoTypes' => $this->listingcategory->type,
 
                                                     'gearbox' => $this->listingcategory->gearbox,
                                                     'insurance' => $this->listingcategory->insurance,
@@ -1669,10 +1669,10 @@ class EditListingController extends Controller
                                             'taxiaeroports' => [
 
                                                 'model' => $this->listingcategory->model,
-                                                'driverName' => $this->listingcategory->brand_name,
-                                                'vehicleNumber' => $this->listingcategory->year,
-                                                'driverContact' => $this->listingcategory->detailc,
-                                                'taxiType' => $this->listingcategory->answerdetailc,
+                                                'driverName' => $this->listingcategory->driver_name,
+                                                'vehicleNumber' => $this->listingcategory->vehicle_number,
+                                                'driverContact' => $this->listingcategory->driver_contact,
+                                                'taxiType' => $this->listingcategory->type,
 
 
                                                 'passengers' => $this->listingcategory->passengers,

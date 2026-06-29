@@ -465,7 +465,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
 
     // Listing Front
-    Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListing']);
+    Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListingsFront']);
 
     Route::get('listingpic/{category}/{url}', [DetailListingFrontController::class, 'getListingpic']);
 

@@ -173,10 +173,8 @@ class ListingFrontController extends JsonApiController
 
 
 
-    public function getListing(Request $request, $category, $url)
+    public function getListingsFront(Request $request, $category, $url)
     {
-
-
 
 
 
@@ -647,7 +645,7 @@ class ListingFrontController extends JsonApiController
 
 
                                         'brand' => $listingcategory->brand_name,
-                                        'type' => $listingcategory->children_price,
+                                        'type' => $listingcategory->type,
                                         'condition' => $listingcategory->condition,
 
 
@@ -719,10 +717,10 @@ class ListingFrontController extends JsonApiController
 
 
                                         'model' => $listingcategory->model,
-                                        'type' => $listingcategory->answerdetailc,
-                                        'driver_name' => $listingcategory->brand_name,
-                                        'vehicle_number' => $listingcategory->year,
-                                        'driver_contact' => $listingcategory->detailc,
+                                        'type' => $listingcategory->taxiType,
+                                        'driverName' => $listingcategory->driver_name,
+                                        'vehicleNumber' => $listingcategory->vehicle_number,
+                                        'driverContact' => $listingcategory->driverContact,
 
 
 

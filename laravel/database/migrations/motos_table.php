@@ -34,6 +34,8 @@ return new class extends Migration
 
             $table->string('speed')->nullable();
 
+            $table->string('type')->nullable();
+
             $table->string('toolkit')->nullable();
 
 

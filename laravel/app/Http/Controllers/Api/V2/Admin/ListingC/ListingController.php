@@ -320,7 +320,7 @@ class ListingController extends JsonApiController
             $category = $request->input('data.attributes.category');
             $city = strtolower($request->input('data.attributes.city'));
 
-            /*$manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -412,14 +412,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }*/
+            }
 
 
 
 
 
 
-            if ($request->hasFile('data.attributes.images')) {
+            /*if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -433,7 +433,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }
+            }*/
 
 
 
@@ -2117,6 +2117,8 @@ class ListingController extends JsonApiController
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
 
+                                $moto->type = $motosData['motoTypes'] ?? null;
+
                                 $moto->brand_name = $motosData['brand'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
@@ -2329,9 +2331,12 @@ class ListingController extends JsonApiController
                                 // Storing additional data from taxiaeroportsData
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
-                                $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
-                                $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->type = $taxiaeroportsData['taxiType'] ?? null;
 
+                                $taxiaeroport->driver_name = $taxiaeroportsData['driverName'] ?? null;
+                                $taxiaeroport->vehicle_number = $taxiaeroportsData['vehicleNumber'] ?? null;
+
+                                $taxiaeroport->driver_contact = $taxiaeroportsData['driverContact'] ?? null;
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
@@ -2348,7 +2353,7 @@ class ListingController extends JsonApiController
 
 
                                 $listing = $taxiaeroport->listing()->create([
-                                      'category'       => $category,
+                                    'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -3595,9 +3600,13 @@ class ListingController extends JsonApiController
 
 
 
+
+
+
                                 // Storing additional data from motosData
                                 $moto->condition = $motosData['condition'] ?? null;
                                 $moto->brand_name = $motosData['brand'] ?? null;
+                                $moto->type = $motosData['motoTypes'] ?? null;
 
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
@@ -3678,12 +3687,15 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from taxiaeroportsData
+                                 // Storing additional data from taxiaeroportsData
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
-                                $taxiaeroport->brand_name = $taxiaeroportsData['driverName'] ?? null;
-                                $taxiaeroport->year = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->type = $taxiaeroportsData['taxiType'] ?? null;
 
+                                $taxiaeroport->driver_name = $taxiaeroportsData['driverName'] ?? null;
+                                $taxiaeroport->vehicle_number = $taxiaeroportsData['vehicleNumber'] ?? null;
+
+                                $taxiaeroport->driver_contact = $taxiaeroportsData['driverContact'] ?? null;
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
@@ -3691,6 +3703,9 @@ class ListingController extends JsonApiController
 
 
                                 $taxiaeroport->more_details = is_array($taxiaeroportsData['moreDetails']) ? implode(', ', $taxiaeroportsData['moreDetails']) : $taxiaeroportsData['moreDetails'];
+
+
+
 
 
 
@@ -3819,137 +3834,45 @@ class ListingController extends JsonApiController
 
     public function deleteListing(Request $request, $id)
     {
+        // 1. Find the centralized listing record
+        $listing = Listing::with('listingsimg')->find($id);
 
-        $listing = Listing::find($id);
-
-
-
-        $category = $listing->category;
-        $url = $listing->url;
-
-
-
-        if ($listing) {
-
-            switch ($category) {
-
-
-
-                case 'surf':
-                    $listingcategory = Surf::where('url', $url)->first();
-                    break;
-
-                case 'cameras':
-                    $listingcategory = Camera::where('url', $url)->first();
-                    break;
-
-
-                case 'tours':
-                    $listingcategory = Tour::where('url', $url)->first();
-                    break;
-                case 'excursions':
-                    $listingcategory = Excursion::where('url', $url)->first();
-                    break;
-
-
-
-                case 'apartments':
-                    $listingcategory = Apartment::where('url', $url)->first();
-
-
-
-                    break;
-
-                case 'riads':
-                    $listingcategory = Riad::where('url', $url)->first();
-                    break;
-
-                case 'villas':
-                    $listingcategory = Villa::where('url', $url)->first();
-                    break;
-                case 'activities':
-                    $listingcategory = Activity::where('url', $url)->first();
-                    break;
-
-
-                case 'electrical-tools':
-                    $listingcategory = Electricaltool::where('url', $url)->first();
-                    break;
-
-                case 'mechanical-tools':
-                    $listingcategory = Mechanicaltool::where('url', $url)->first();
-                    break;
-
-                case 'services':
-                    $listingcategory = Service::where('url', $url)->first();
-                    break;
-                case 'boats':
-                    $listingcategory = Boat::where('url', $url)->first();
-                    break;
-
-                case 'caravans':
-                    $listingcategory = Caravan::where('url', $url)->first();
-                    break;
-                case 'cars':
-                    $listingcategory = Car::where('url', $url)->first();
-                    break;
-
-                case 'motorcycles':
-                    $listingcategory = Moto::where('url', $url)->first();
-                    break;
-                case 'scooters':
-                    $listingcategory = Scooter::where('url', $url)->first();
-                    break;
-                case 'airport-taxis':
-                    $listingcategory = Taxiaeroport::where('url', $url)->first();
-                    break;
-                case 'transportation':
-                    $listingcategory = Transportation::where('url', $url)->first();
-                    break;
-                case 'bicycles':
-                    $listingcategory = Velo::where('url', $url)->first();
-                    break;
-                default:
-                    $listingcategory = null;
-            }
-
-
-
-
-                    $images = $listingcategory->servicesimg;
-                    if ($images) {
-                        foreach ($images as $image) {
-
-
-                            Storage::disk('spaces')->delete('storage/listinglarge/' . $image->picture);
-                            Storage::disk('spaces')->delete('storage/listingsmall/' . $image->picturesmall);
-                            Storage::disk('spaces')->delete('storage/listingxlarge/' . $image->picturesxlarge);
-
-
-                        }
-
-                        // Delete the image records from the database
-                        $listingcategory->servicesimg()->delete();
-                    }
-
-
-
-
-
-                $listing->delete();
-
-
-
-                if ($listingcategory) {
-
-                    $listingcategory->delete();
-                }
-
-                return response()->json(['message' => 'Listing deleted successfully'], 200);
+        if (!$listing) {
+            return response()->json(['message' => 'Listing not found'], 404);
         }
 
+        // 2. Loop through and delete physical files from DigitalOcean Spaces using the new relation name
+        $images = $listing->listingsimg;
+        if ($images && $images->isNotEmpty()) {
+            foreach ($images as $image) {
+                if ($image->picture) {
+                    Storage::disk('spaces')->delete('storage/listinglarge/' . $image->picture);
+                }
+                if ($image->picturesmall) {
+                    Storage::disk('spaces')->delete('storage/listingsmall/' . $image->picturesmall);
+                }
+                if (isset($image->picturesxlarge) && $image->picturesxlarge) {
+                    Storage::disk('spaces')->delete('storage/listingxlarge/' . $image->picturesxlarge);
+                }
+            }
 
-        return response()->json(['message' => 'Listing not found'], 404);
+            // 3. Purge image rows from your polymorphic/global media table
+            $listing->listingsimg()->delete();
+        }
+
+        // 4. Delete related system data if applicable (e.g., reservations, reviews)
+        // If your database uses onDelete('cascade') migrations for these relationships, you can skip this step.
+        if (method_exists($listing, 'reservation')) {
+            $listing->reservation()->delete();
+        }
+        if (method_exists($listing, 'review')) {
+            $listing->review()->delete();
+        }
+
+        // 5. Delete the main listing row itself
+        $listing->delete();
+
+        return response()->json(['message' => 'Listing deleted successfully'], 200);
     }
 
 

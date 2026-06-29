@@ -58,19 +58,6 @@ use App\JsonApi\V2\Villas\VillaSchema;
 use App\JsonApi\V2\Onlinestores\OnlinestoreSchema;
 
 
-use App\JsonApi\V2\Activitiesimg\ActivityimgSchema;
-use App\JsonApi\V2\Apartmentsimg\ApartmentimgSchema;
-use App\JsonApi\V2\Carsimg\CarimgSchema;
-use App\JsonApi\V2\Mechanicaltoolsimg\MechanicaltoolimgSchema;
-use App\JsonApi\V2\Motosimg\MotoimgSchema;
-use App\JsonApi\V2\Riadsimg\RiadimgSchema;
-use App\JsonApi\V2\Scootersimg\ScooterimgSchema;
-use App\JsonApi\V2\Servicesimg\ServiceimgSchema;
-use App\JsonApi\V2\Surfsimg\SurfimgSchema;
-use App\JsonApi\V2\Taxiaeroportsimg\TaxiaeroportimgSchema;
-use App\JsonApi\V2\Transportationsimg\TransportationimgSchema;
-use App\JsonApi\V2\Velosimg\VeloimgSchema;
-use App\JsonApi\V2\Villasimg\VillaimgSchema;
 
 
 
@@ -201,21 +188,6 @@ class Server extends BaseServer
             VeloSchema::class,
             VillaSchema::class,
 
-
-
-            ActivityimgSchema::class,
-            ApartmentimgSchema::class,
-            CarimgSchema::class,
-            MechanicaltoolimgSchema::class,
-            MotoimgSchema::class,
-            RiadimgSchema::class,
-            ScooterimgSchema::class,
-            ServiceimgSchema::class,
-            SurfimgSchema::class,
-            TaxiaeroportimgSchema::class,
-            TransportationimgSchema::class,
-            VeloimgSchema::class,
-            VillaimgSchema::class,
 
 
 

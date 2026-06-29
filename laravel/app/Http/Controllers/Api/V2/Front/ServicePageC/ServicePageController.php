@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V2\Front\listingPageC;
+namespace App\Http\Controllers\Api\V2\Front\ServicePageC;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -34,11 +34,11 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-class listingPageController extends JsonApiController
+class ServicePageController extends JsonApiController
 {
 
 
-    public function getlisting(Request $request, $url)
+    public function getService(Request $request, $url)
     {
 
 
@@ -260,7 +260,7 @@ class listingPageController extends JsonApiController
     }
 
 
-    public function getlistingpic(Request $request, $url)
+    public function getServicepic(Request $request, $url)
     {
 
 

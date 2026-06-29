@@ -17,8 +17,11 @@ return new class extends Migration
 
 
             $table->string('brand_name')->nullable();
+            $table->string('type')->nullable();
+            $table->string('driver_name')->nullable();
+            $table->string('driver_contact')->nullable();
             $table->string('model')->nullable();
-            $table->string('year')->nullable();
+            $table->string('vehicle_number')->nullable();
             $table->string('passengers')->nullable();
             $table->string('luggage')->nullable();
             $table->string('storage')->nullable();
