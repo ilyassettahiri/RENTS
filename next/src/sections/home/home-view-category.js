@@ -93,16 +93,6 @@ const categories = [
   { value: 'cameras', label: 'Cameras' },
 
 
-  { value: 'electrical-tools', label: 'Electrical Tools' },
-
-
-
-
-
-
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
-
-
 
 
 
@@ -146,14 +136,6 @@ const seoCategoryMap = {
 
 
 
-  'electrical-tools':'electrical-tool',
-
-
-
-
-
-
-  'mechanical-tools':'mechanical-tool',
 
   cameras:           'camera',
 

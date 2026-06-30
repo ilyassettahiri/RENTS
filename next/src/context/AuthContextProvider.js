@@ -29,10 +29,7 @@ const seoCategoryMap = {
   caravans:          'caravan',
 
 
-  'electrical-tools':'electrical-tool',
 
-
-  'mechanical-tools':'mechanical-tool',
   cameras:           'camera',
 
 };

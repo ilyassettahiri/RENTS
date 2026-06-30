@@ -80,10 +80,6 @@ return new class extends Migration
 
 
 
-            $table->foreignId('electricaltool_id')->nullable();
-
-            $table->foreignId('mechanicaltool_id')->nullable();
-
 
 
             $table->foreignId('service_id')->nullable();

@@ -92,9 +92,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -143,8 +143,7 @@ class SearchController extends JsonApiController
                 'riads' => Riadsimg::class,
                 'villas' => Villasimg::class,
                 'activities' => Activitiesimg::class,
-                'electrical-tools' => Electricaltoolsimg::class,
-                'mechanical-tools' => Mechanicaltoolsimg::class,
+
 
                 'boats' => Boatsimg::class,
                 'caravans' => Caravansimg::class,
@@ -181,8 +180,6 @@ class SearchController extends JsonApiController
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                     'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                    'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                     'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
                     'cars' => array_filter($favorites->pluck('car_id')->toArray()),
@@ -227,8 +224,7 @@ class SearchController extends JsonApiController
                     'riads' => Riad::query(),
                     'villas' => Villa::query(),
                     'activities' => Activity::query(),
-                    'electrical-tools' => Electricaltool::query(),
-                    'mechanical-tools' => Mechanicaltool::query(),
+
 
                     'boats' => Boat::query(),
                     'caravans' => Caravan::query(),
@@ -278,8 +274,7 @@ class SearchController extends JsonApiController
                         'riads' => 'riad_id',
                         'villas' => 'villa_id',
                         'activities' => 'activity_id',
-                        'electrical-tools' => 'electricaltool_id',
-                        'mechanical-tools' => 'mechanicaltool_id',
+
                         'boats' => 'boat_id',
                         'caravans' => 'caravan_id',
                         'cars' => 'car_id',
@@ -487,8 +482,6 @@ class SearchController extends JsonApiController
                             'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                             'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                             'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                            'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                            'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                             'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                             'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
                             'cars' => array_filter($favorites->pluck('car_id')->toArray()),
@@ -681,8 +674,6 @@ class SearchController extends JsonApiController
                             'riads' => Riad::query(),
                             'villas' => Villa::query(),
                             'activities' => Activity::query(),
-                            'electrical-tools' => Electricaltool::query(),
-                            'mechanical-tools' => Mechanicaltool::query(),
 
                             'boats' => Boat::query(),
                             'caravans' => Caravan::query(),
@@ -732,8 +723,6 @@ class SearchController extends JsonApiController
                                 'riads' => 'riad_id',
                                 'villas' => 'villa_id',
                                 'activities' => 'activity_id',
-                                'electrical-tools' => 'electricaltool_id',
-                                'mechanical-tools' => 'mechanicaltool_id',
 
                                 'boats' => 'boat_id',
                                 'caravans' => 'caravan_id',
@@ -832,8 +821,6 @@ class SearchController extends JsonApiController
                         'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                         'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                         'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                        'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                        'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                         'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                         'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
                         'cars' => array_filter($favorites->pluck('car_id')->toArray()),
@@ -909,8 +896,6 @@ class SearchController extends JsonApiController
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                     'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
-                    'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                     'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
                     'cars' => array_filter($favorites->pluck('car_id')->toArray()),
@@ -954,8 +939,6 @@ class SearchController extends JsonApiController
                 'riads' => Riad::query(),
                 'villas' => Villa::query(),
                 'activities' => Activity::query(),
-                'electrical-tools' => Electricaltool::query(),
-                'mechanical-tools' => Mechanicaltool::query(),
 
                 'boats' => Boat::query(),
                 'caravans' => Caravan::query(),
@@ -1005,8 +988,6 @@ class SearchController extends JsonApiController
                     'riads' => 'riad_id',
                     'villas' => 'villa_id',
                     'activities' => 'activity_id',
-                    'electrical-tools' => 'electricaltool_id',
-                    'mechanical-tools' => 'mechanicaltool_id',
 
                     'boats' => 'boat_id',
                     'caravans' => 'caravan_id',

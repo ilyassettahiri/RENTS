@@ -67,9 +67,7 @@ import Villas from 'admin/listing/all/create-listing/components/ListingDetail/Vi
 import Activities from 'admin/listing/all/create-listing/components/ListingDetail/Activities';
 
 
-import Electricaltools from 'admin/listing/all/create-listing/components/ListingDetail/Electricaltools';
 import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
-import Mechanicaltools from 'admin/listing/all/create-listing/components/ListingDetail/Mechanicaltools';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
 
@@ -98,9 +96,7 @@ const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
 const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
-const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
@@ -130,9 +126,7 @@ export {
   ActivitiesIcon,
  
   
-  ElectricaltoolsIcon,
   ExcursionsIcon,
-  MechanicaltoolsIcon,
   
  
   ServicesIcon,
@@ -330,29 +324,7 @@ function EditListing() {
   
 
   
-  
-  const [electricaltoolsData, setElectricaltoolsData] = useState({
-    toolType: '',
-    condition: '',
-    voltage: '',
-    amperage: [],
-    cordLength: [],
-    batteryLife: [],
-    display: '',
-    frequency: '',
-    temperature: [],
-    voltageSensingRanges: '',
-    detector: '',
-    operatingAltitude: '',
-    compatible: '',
-    bindingAngle: [],
-    accessories: '',
-    style: '',
-    moreDetails: [],
 
-  });
-
-  
 
 
   
@@ -386,25 +358,7 @@ function EditListing() {
 
 
 
-  
-  
 
-  const [mechanicaltoolsData, setMechanicaltoolsData] = useState({
-    toolType: '',
-    condition: '',
-    powerSource: '',
-    voltage: '',
-    batteryLife: '',
-    bladeDiameter: '',
-    material: '',
-    style: '',
-    cuttingWidth: '',
-    carburetorType: '',
-    moreDetails: [],
-
-  });
-
-  
  
   
 
@@ -1385,31 +1339,7 @@ function EditListing() {
           }
           
           
-          case 'electrical-tools': {
-            
-
-            setElectricaltoolsData({
-              toolType: fetchedData.electricaltools.toolType || '',
-              condition: fetchedData.electricaltools.condition || '',
-              voltage: fetchedData.electricaltools.voltage || '',
-              amperage: fetchedData.electricaltools.amperage || [],
-              cordLength: fetchedData.electricaltools.cordLength || [],
-              batteryLife: fetchedData.electricaltools.batteryLife || [],
-              display: fetchedData.electricaltools.display || '',
-              frequency: fetchedData.electricaltools.frequency || '',
-              temperature: fetchedData.electricaltools.temperature || [],
-              voltageSensingRanges: fetchedData.electricaltools.voltageSensingRanges || '',
-              detector: fetchedData.electricaltools.detector || '',
-              operatingAltitude: fetchedData.electricaltools.operatingAltitude || '',
-              compatible: fetchedData.electricaltools.compatible || '',
-              bindingAngle: fetchedData.electricaltools.bindingAngle || [],
-              accessories: fetchedData.electricaltools.accessories || '',
-              style: fetchedData.electricaltools.style || '',
-              moreDetails: fetchedData.electricaltools.moreDetails || [],
-            });
-
-            break;
-          }
+          
           case 'excursions': {
             
 
@@ -1442,25 +1372,7 @@ function EditListing() {
 
             break;
           }
-          case 'mechanical-tools': {
-            
-
-            setMechanicaltoolsData({
-              toolType: fetchedData.mechanicaltools.toolType || '',
-              condition: fetchedData.mechanicaltools.condition || '',
-              powerSource: fetchedData.mechanicaltools.powerSource || '',
-              voltage: fetchedData.mechanicaltools.voltage || '',
-              batteryLife: fetchedData.mechanicaltools.batteryLife || '',
-              bladeDiameter: fetchedData.mechanicaltools.bladeDiameter || '',
-              material: fetchedData.mechanicaltools.material || '',
-              style: fetchedData.mechanicaltools.style || '',
-              cuttingWidth: fetchedData.mechanicaltools.cuttingWidth || '',
-              carburetorType: fetchedData.mechanicaltools.carburetorType || '',
-              moreDetails: fetchedData.mechanicaltools.moreDetails || [],
-            });
-
-            break;
-          }
+          
          
          
           case 'services': {
@@ -1728,12 +1640,6 @@ function EditListing() {
  
   
   
-  const updateElectricaltoolsData = (field, value) => {
-    setElectricaltoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
   const updateExcursionsData = (field, value) => {
     setExcursionsData(prevData => ({
@@ -1742,13 +1648,7 @@ function EditListing() {
     }));
   };
   
-  const updateMechanicaltoolsData = (field, value) => {
-    setMechanicaltoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
+
   
   
   
@@ -1842,12 +1742,8 @@ function EditListing() {
         return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={true}/>;
       case 'activities':
         return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={true}/>;
-      case 'electrical-tools':
-        return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={true}/>;
       case 'excursions':
         return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={true}/>;
-      case 'mechanical-tools':
-        return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={true}/>;
       case 'services':
         return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={true}/>;
 
@@ -2350,9 +2246,7 @@ function EditListing() {
             
             ...(selectedCategory.value === 'villas' && { villas: villasData }),
             ...(selectedCategory.value === 'activities' && { activities: activitiesData }),
-            ...(selectedCategory.value === 'electrical-tools' && { electricaltools: electricaltoolsData }),
             ...(selectedCategory.value === 'excursions' && { excursions: excursionsData }),
-            ...(selectedCategory.value === 'mechanical-tools' && { mechanicaltools: mechanicaltoolsData }),
             ...(selectedCategory.value === 'services' && { services: servicesData }),
            
 
@@ -2528,9 +2422,7 @@ function EditListing() {
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
                                         
                                         { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
-                                        { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                                        { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
                                         { value: "tours", label: t("Tours"), icon: ToursIcon },

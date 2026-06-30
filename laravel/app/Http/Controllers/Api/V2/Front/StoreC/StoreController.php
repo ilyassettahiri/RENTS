@@ -106,9 +106,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -242,9 +242,7 @@ class StoreController extends JsonApiController
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
                     'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'electrical-tools' => array_filter($favorites->pluck('electricaltool_id')->toArray()),
                     'excursions' => array_filter($favorites->pluck('excursion_id')->toArray()),
-                    'mechanical-tools' => array_filter($favorites->pluck('mechanicaltool_id')->toArray()),
                     'services' => array_filter($favorites->pluck('service_id')->toArray()),
                     'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
                     'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
@@ -459,13 +457,7 @@ class StoreController extends JsonApiController
 
 
 
-                                        case 'electrical-tools':
-                                            $electricaltool = Electricaltool::where('url', $listing->url)->first();
-                                            if ($electricaltool) {
-                                                $listing->electricaltool_id = $electricaltool->id;
-                                                $result['id'] = $electricaltool->id;
-                                            }
-                                            break;
+
 
                                         case 'excursions':
                                             $excursion = Excursion::where('url', $listing->url)->first();
@@ -475,13 +467,7 @@ class StoreController extends JsonApiController
                                             }
                                             break;
 
-                                        case 'mechanical-tools':
-                                            $mechanicaltool = Mechanicaltool::where('url', $listing->url)->first();
-                                            if ($mechanicaltool) {
-                                                $listing->mechanicaltool_id = $mechanicaltool->id;
-                                                $result['id'] = $mechanicaltool->id;
-                                            }
-                                            break;
+
 
 
 

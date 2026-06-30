@@ -147,26 +147,6 @@ class Reservation extends Model
 
 
 
-    // Materiels
-
-
-    public function electricaltool(): belongsTo {
-
-
-        return $this->belongsTo(Electricaltool::class);
-    }
-
-
-
-
-
-    public function mechanicaltool(): belongsTo {
-
-
-        return $this->belongsTo(Mechanicaltool::class);
-    }
-
-
 
 
 

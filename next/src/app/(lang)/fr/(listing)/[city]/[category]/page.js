@@ -43,9 +43,7 @@ const categoryTranslationsAr = {
 
   caravans: 'Caravanes',
 
-  'electrical-tools': 'Outils électriques',
 
-  'mechanical-tools': 'Outils mécaniques',
 
   cameras: 'Appareils photo',
 
@@ -70,8 +68,7 @@ const pluralCategoryMap = {
   riad:              'riads',
   scooter:           'scooters',
   caravan:           'caravans',
-  'electrical-tool': 'electrical-tools',
-  'mechanical-tool': 'mechanical-tools',
+
   camera:            'cameras',
 };
 

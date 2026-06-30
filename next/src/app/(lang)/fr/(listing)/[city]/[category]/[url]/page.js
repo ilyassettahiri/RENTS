@@ -40,9 +40,7 @@ const categoryTranslationsFr = {
 
   caravans: 'Caravanes',
 
-  'electrical-tools': 'Outils électriques',
 
-  'mechanical-tools': 'Outils mécaniques',
 
 
   tours: 'visites',

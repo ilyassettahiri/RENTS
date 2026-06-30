@@ -74,15 +74,6 @@ const config = {
       { value: 'cameras', label: 'Cameras' },
 
 
-      { value: 'electrical-tools', label: 'Electrical Tools' },
-
-
-
-
-
-
-      { value: 'mechanical-tools', label: 'Mechanical Tools' },
-
 
 
 
@@ -127,14 +118,6 @@ const config = {
 
 
 
-      'electrical-tools':'electrical-tool',
-
-
-
-
-
-
-      'mechanical-tools':'mechanical-tool',
 
       cameras:           'camera',
 
@@ -182,35 +165,34 @@ const config = {
         ...listings.flatMap((listing) =>
           languages.flatMap((lang) => {
 
-            const categoryForRent = `${listing.attributes.category}-for-rent`;
 
             const paths = [ ];
 
 
             if (listing.attributes.category === 'services') {
               paths.push({
-                loc: `/${lang}/services/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                loc: `/${lang}/services/${listing.attributes.city}/${listing.attributes.url}`,
                 changefreq: 'daily',
                 priority: 1,
 
               });
             } else if (listing.attributes.category === 'activities') {
               paths.push({
-                  loc: `/${lang}/activities/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  loc: `/${lang}/activities/${listing.attributes.city}/${listing.attributes.url}`,
                   changefreq: 'daily',
                   priority: 1,
 
               });
             } else if (listing.attributes.category === 'tours') {
               paths.push({
-                  loc: `/${lang}/tours/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  loc: `/${lang}/tours/${listing.attributes.city}/${listing.attributes.url}`,
                   changefreq: 'daily',
                   priority: 1,
 
               });
             } else if (listing.attributes.category === 'excursions') {
               paths.push({
-                  loc: `/${lang}/excursions/${listing.attributes.city}/${listing.attributes.type}/${listing.attributes.url}`,
+                  loc: `/${lang}/excursions/${listing.attributes.city}/${listing.attributes.url}`,
                   changefreq: 'daily',
                   priority: 1,
 
@@ -222,7 +204,7 @@ const config = {
 
             } else {
               paths.push({
-                loc: `/${lang}/${listing.attributes.city}/${listing.attributes.category}/${categoryForRent}/${listing.attributes.url}`,
+                loc: `/${lang}/${listing.attributes.city}/${listing.attributes.category}/${listing.attributes.url}`,
                 changefreq: 'daily',
                 priority: 1,
 
@@ -301,19 +283,13 @@ const config = {
         cities.flatMap(city =>
           categories.flatMap(category => {
 
-            const categoryForRent = `${category.value}-for-rent`;
             const seoRental = `${seoCategoryMap[category.value]}-rentals`;
 
 
             return [
 
 
-                {
-                  loc: `/${lang}/${city.value}/${category.value}/${categoryForRent}`,
 
-
-
-                },
 
 
                 {

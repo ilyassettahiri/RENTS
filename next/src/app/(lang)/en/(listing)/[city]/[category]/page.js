@@ -63,9 +63,7 @@ const pluralCategoryMap = {
 
   caravan:           'caravans',
 
-  'electrical-tool': 'electrical-tools',
 
-  'mechanical-tool': 'mechanical-tools',
 
   camera:            'cameras',
 

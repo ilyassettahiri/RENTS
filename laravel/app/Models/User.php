@@ -95,9 +95,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -310,19 +310,11 @@ class User extends Authenticatable implements MustVerifyEmail
     // Materiels
 
 
-    public function electricaltools(): HasMany {
-
-
-        return $this->hasMany(Electricaltools::class);
-    }
 
 
 
-    public function mechanicaltools(): HasMany {
 
 
-        return $this->hasMany(Mechanicaltools::class);
-    }
 
 
 

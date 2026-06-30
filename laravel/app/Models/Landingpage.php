@@ -240,21 +240,13 @@ class Landingpage extends Model
     // Materiels
 
 
-    public function electricaltools(): HasMany {
-
-
-        return $this->hasMany(Electricaltool::class);
-    }
 
 
 
 
 
-    public function mechanicaltools(): HasMany {
 
 
-        return $this->hasMany(Mechanicaltool::class);
-    }
 
 
 

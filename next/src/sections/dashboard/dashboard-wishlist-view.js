@@ -58,9 +58,7 @@ const categories = [
   'Caravans',
   'Cars',
 
-  'Electrical-Tools',
 
-  'Mechanical-Tools',
 
   'Motorcycles',
 

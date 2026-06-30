@@ -17,16 +17,7 @@ export const pageLinks = [
     ],
   },
 
-  {
-    order: '2',
-    subheader: 'MaterielProfessionnel',
-    items: [
-      { value: 'electrical-tools', title: 'Electrical Tools',  },
 
-      { value: 'mechanical-tools', title: 'Mechanical Tools',  },
-      { value: 'power-tools', title: 'Power Tools',  },
-    ],
-  },
 
   {
     order: '3',

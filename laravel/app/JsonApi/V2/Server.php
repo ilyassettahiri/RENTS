@@ -43,8 +43,7 @@ use App\JsonApi\V2\Boats\BoatSchema;
 use App\JsonApi\V2\Cameras\CameraSchema;
 use App\JsonApi\V2\Caravans\CaravanSchema;
 use App\JsonApi\V2\Cars\CarSchema;
-use App\JsonApi\V2\Electricaltools\ElectricaltoolSchema;
-use App\JsonApi\V2\Mechanicaltools\MechanicaltoolSchema;
+
 use App\JsonApi\V2\Motos\MotoSchema;
 use App\JsonApi\V2\Riads\RiadSchema;
 use App\JsonApi\V2\Scooters\ScooterSchema;
@@ -176,8 +175,7 @@ class Server extends BaseServer
             CameraSchema::class,
             CaravanSchema::class,
             CarSchema::class,
-            ElectricaltoolSchema::class,
-            MechanicaltoolSchema::class,
+
             MotoSchema::class,
             RiadSchema::class,
             ScooterSchema::class,

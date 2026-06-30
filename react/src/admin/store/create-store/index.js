@@ -34,11 +34,9 @@ const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
 const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 
 
-const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
@@ -65,9 +63,9 @@ export {
   VillasIcon,
   ActivitiesIcon,
  
-  ElectricaltoolsIcon,
+ 
   ExcursionsIcon,
-  MechanicaltoolsIcon,
+ 
   
   ServicesIcon,
 
@@ -613,9 +611,7 @@ function CreateStore() {
                               { value: "villas", label: t("Villas"), icon: VillasIcon },
                               { value: "services", label: t("Services"), icon: ServicesIcon },
                               { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
-                              { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                               { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                              { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                               
                               { value: "surf", label: t("Surf"), icon: SurfsIcon },
                               { value: "activities", label: t("Activities"), icon: ActivitiesIcon },

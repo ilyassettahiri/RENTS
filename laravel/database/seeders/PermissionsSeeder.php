@@ -184,21 +184,6 @@ class PermissionsSeeder extends Seeder
 
 
 
-        // Electricaltools permissions
-        Permission::create(['name' => 'view electricaltools']);
-        Permission::create(['name' => 'create electricaltools']);
-        Permission::create(['name' => 'edit electricaltools']);
-        Permission::create(['name' => 'delete electricaltools']);
-
-
-
-        // Mechanicaltools permissions
-        Permission::create(['name' => 'view mechanicaltools']);
-        Permission::create(['name' => 'create mechanicaltools']);
-        Permission::create(['name' => 'edit mechanicaltools']);
-        Permission::create(['name' => 'delete mechanicaltools']);
-
-
 
 
 
@@ -542,20 +527,20 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view electricaltools',
-            'create electricaltools',
-            'edit electricaltools',
-            'delete electricaltools',
 
 
 
 
 
 
-            'view mechanicaltools',
-            'create mechanicaltools',
-            'edit mechanicaltools',
-            'delete mechanicaltools',
+
+
+
+
+
+
+
+
 
 
 
@@ -922,20 +907,20 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view electricaltools',
-            'create electricaltools',
-            'edit electricaltools',
-            'delete electricaltools',
 
 
 
 
 
 
-            'view mechanicaltools',
-            'create mechanicaltools',
-            'edit mechanicaltools',
-            'delete mechanicaltools',
+
+
+
+
+
+
+
+
 
 
 
@@ -1292,20 +1277,20 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view electricaltools',
-            'create electricaltools',
-            'edit electricaltools',
-            'delete electricaltools',
 
 
 
 
 
 
-            'view mechanicaltools',
-            'create mechanicaltools',
-            'edit mechanicaltools',
-            'delete mechanicaltools',
+
+
+
+
+
+
+
+
 
 
 
@@ -1484,11 +1469,11 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view electricaltools',
 
 
 
-            'view mechanicaltools',
+
+
 
 
 

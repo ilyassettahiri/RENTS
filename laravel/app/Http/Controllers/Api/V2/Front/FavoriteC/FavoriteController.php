@@ -103,9 +103,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -311,21 +311,7 @@ class FavoriteController extends JsonApiController
 
 
 
-                            case 'electrical-tools':
-                                return Electricaltoolsimg::where('electricaltool_id', $favorite->electricaltool_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
 
-                            case 'mechanical-tools':
-                                return Mechanicaltoolsimg::where('mechanicaltool_id', $favorite->mechanicaltool_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
 
 
                             case 'services':
@@ -791,92 +777,6 @@ class FavoriteController extends JsonApiController
 
                         break;
 
-
-
-
-
-
-
-
-                    case 'electrical-tools':
-
-
-
-
-
-
-                        $listingcategory = Electricaltool::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'electricaltool_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'mechanical-tools':
-
-
-
-
-
-                        $listingcategory = Mechanicaltool::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'mechanicaltool_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
 
 
 

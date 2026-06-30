@@ -81,13 +81,7 @@ const categories = [
 
   { value: 'services', label: 'Services' },
   { value: 'activities', label: 'Activities' },
-  { value: 'electrical-tools', label: 'Electrical Tools' },
 
-
-
-
-
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 

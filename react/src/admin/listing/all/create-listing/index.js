@@ -54,8 +54,6 @@ import Villas from 'admin/listing/all/create-listing/components/ListingDetail/Vi
 import Activities from 'admin/listing/all/create-listing/components/ListingDetail/Activities';
 
 
-import Electricaltools from 'admin/listing/all/create-listing/components/ListingDetail/Electricaltools';
-import Mechanicaltools from 'admin/listing/all/create-listing/components/ListingDetail/Mechanicaltools';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
 
@@ -88,8 +86,6 @@ const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ElectricaltoolsIcon = `${imagePath}/categories/Electricaltools.svg`;
-const MechanicaltoolsIcon = `${imagePath}/categories/Mechanicaltools.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
@@ -118,8 +114,7 @@ export {
  
   VillasIcon,
   ActivitiesIcon,
-  ElectricaltoolsIcon,
-  MechanicaltoolsIcon,
+
  
   ServicesIcon,
 
@@ -236,30 +231,6 @@ function CreateListing() {
    
 
     
-    const [electricaltoolsData, setElectricaltoolsData] = useState({
-      toolType: '',
-      condition: '',
-      voltage: '',
-      amperage: [],
-      cordLength: [],
-      batteryLife: [],
-      display: '',
-      frequency: '',
-      temperature: [],
-      voltageSensingRanges: '',
-      detector: '',
-      operatingAltitude: '',
-      compatible: '',
-      bindingAngle: [],
-      accessories: '',
-      style: '',
-      moreDetails: [],
-
-    });
-  
-    
-
-    
     
     
     
@@ -278,21 +249,6 @@ function CreateListing() {
 
  
     
-
-    const [mechanicaltoolsData, setMechanicaltoolsData] = useState({
-      toolType: '',
-      condition: '',
-      powerSource: '',
-      voltage: '',
-      batteryLife: '',
-      bladeDiameter: '',
-      material: '',
-      style: '',
-      cuttingWidth: '',
-      carburetorType: '',
-      moreDetails: [],
-
-    });
 
     
     
@@ -1088,21 +1044,7 @@ function CreateListing() {
   
   
   
-  const updateElectricaltoolsData = (field, value) => {
-    setElectricaltoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
- 
-  
-  const updateMechanicaltoolsData = (field, value) => {
-    setMechanicaltoolsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
   
  
   
@@ -1201,12 +1143,8 @@ function CreateListing() {
             return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={false}/>;
           case 'activities':
             return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={false}/>;
-          case 'electrical-tools':
-            return <Electricaltools onDataChange={updateElectricaltoolsData} initialState={electricaltoolsData} isOpen={false}/>;
           case 'excursions':
             return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={false}/>;
-          case 'mechanical-tools':
-            return <Mechanicaltools onDataChange={updateMechanicaltoolsData} initialState={mechanicaltoolsData} isOpen={false}/>;
           case 'services':
             return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={false}/>;
     
@@ -1724,21 +1662,13 @@ function CreateListing() {
       
       
       
-      case 'electrical-tools':
-        Object.keys(electricaltoolsData).forEach(key => {
-          formData.append(`data[attributes][electricaltools][${key}]`, electricaltoolsData[key]);
-        });
-        break;
+      
       case 'excursions':
         Object.keys(excursionsData).forEach(key => {
           formData.append(`data[attributes][excursions][${key}]`, excursionsData[key]);
         });
         break;
-      case 'mechanical-tools':
-        Object.keys(mechanicaltoolsData).forEach(key => {
-          formData.append(`data[attributes][mechanicaltools][${key}]`, mechanicaltoolsData[key]);
-        });
-        break;
+      
       
      
       case 'services':
@@ -1871,9 +1801,7 @@ function CreateListing() {
                             { value: "services", label: t("Services"), icon: ServicesIcon },
                             
                             { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
-                            { value: "electrical-tools", label: t("Electrical Tools"), icon: ElectricaltoolsIcon },
                             { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                            { value: "mechanical-tools", label: t("Mechanical Tools"), icon: MechanicaltoolsIcon },
                             
                             { value: "surf", label: t("Surf"), icon: SurfsIcon },
                             { value: "activities", label: t("Activities"), icon: ActivitiesIcon },

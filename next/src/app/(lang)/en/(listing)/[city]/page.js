@@ -61,13 +61,7 @@ const categories = [
 
   { value: 'caravans', label: 'Caravans' },
 
-  { value: 'electrical-tools', label: 'Electrical Tools' },
 
-
-
-
-
-  { value: 'mechanical-tools', label: 'Mechanical Tools' },
 
 
 

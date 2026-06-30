@@ -52,6 +52,13 @@ return new class extends Migration
             $table->string('more_details')->nullable();
 
 
+            $table->index('type');
+
+            $table->boolean('has_meals')->default(false)->index();
+            $table->boolean('has_guide_or_monitor')->default(false)->index();
+            $table->boolean('has_insurance')->default(false)->index();
+
+
 
             $table->timestamps();
         });

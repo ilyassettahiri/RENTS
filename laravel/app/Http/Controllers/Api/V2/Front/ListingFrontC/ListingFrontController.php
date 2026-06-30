@@ -100,9 +100,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -437,91 +437,6 @@ class ListingFrontController extends JsonApiController
 
                 break;
 
-
-
-
-
-
-
-
-            case 'electrical-tools':
-
-
-
-
-
-
-                        $specifications = [
-
-
-                                        'tool_type' => $listingcategory->listable?->tool_type,
-                                        'condition' => $listingcategory->listable?->condition,
-                                        'voltage' => $listingcategory->listable?->voltage,
-                                        'amperage' => $listingcategory->listable?->amperage,
-                                        'cord_length' => $listingcategory->listable?->cord_length,
-                                        'battery_life' => $listingcategory->listable?->battery_life,
-                                        'display' => $listingcategory->listable?->display,
-                                        'frequency' => $listingcategory->listable?->frequency,
-                                        'temperature' => $listingcategory->listable?->temperature,
-                                        'voltage_sensing_ranges' => $listingcategory->listable?->voltage_sensing_ranges,
-                                        'detector' => $listingcategory->listable?->detector,
-                                        'operating_altitude' => $listingcategory->listable?->operating_altitude,
-                                        'compatible' => $listingcategory->listable?->compatible,
-                                        'bending_angle' => $listingcategory->listable?->bending_angle,
-                                        'accessories' => $listingcategory->listable?->accessories,
-                                        'style' => $listingcategory->listable?->style,
-                                        'more_details' => $listingcategory->listable?->more_details,
-
-
-
-                        ];
-
-
-
-
-
-
-                break;
-
-
-
-
-
-
-
-
-
-            case 'mechanical-tools':
-
-
-
-
-
-                        $specifications = [
-
-
-                                        'tool_type' => $listingcategory->listable?->tool_type,
-                                        'condition' => $listingcategory->listable?->condition,
-                                        'power_source' => $listingcategory->listable?->power_source,
-                                        'voltage' => $listingcategory->listable?->voltage,
-                                        'battery_life' => $listingcategory->listable?->battery_life,
-                                        'blade_diameter' => $listingcategory->listable?->blade_diameter,
-                                        'material' => $listingcategory->listable?->material,
-                                        'style' => $listingcategory->listable?->style,
-                                        'cutting_width' => $listingcategory->listable?->cutting_width,
-                                        'carburetor_type' => $listingcategory->listable?->carburetor_type,
-                                        'more_details' => $listingcategory->listable?->more_details,
-
-
-
-                        ];
-
-
-
-
-
-
-                break;
 
 
 

@@ -91,9 +91,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -275,26 +275,6 @@ class DiscountController extends JsonApiController
 
 
 
-                            case 'electrical-tools':
-                                $electricalTool = ElectricalTool::where('url', $url)->first();
-                                $electricalTool->discount_id = $discountID;
-                                $electricalTool->save();
-                                break;
-
-
-
-
-
-
-
-
-
-                            case 'mechanical-tools':
-                                $mechanicalTool = MechanicalTool::where('url', $url)->first();
-                                $mechanicalTool->discount_id = $discountID;
-                                $mechanicalTool->save();
-                                break;
-
 
 
                             case 'motorcycles':
@@ -444,24 +424,6 @@ class DiscountController extends JsonApiController
 
 
 
-
-                        case 'electrical-tools':
-                            $electricalTool = ElectricalTool::where('url', $url)->first();
-                            $electricalTool->discount_id = $discountID;
-                            $electricalTool->save();
-                            break;
-
-
-
-
-
-
-
-                        case 'mechanical-tools':
-                            $mechanicalTool = MechanicalTool::where('url', $url)->first();
-                            $mechanicalTool->discount_id = $discountID;
-                            $mechanicalTool->save();
-                            break;
 
 
 

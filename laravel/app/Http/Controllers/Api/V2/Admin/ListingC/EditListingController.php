@@ -87,9 +87,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -818,100 +818,6 @@ class EditListingController extends Controller
 
 
 
-            case 'electrical-tools':
-
-
-
-
-                                return response()->json([
-                                    'data' => [
-                                        'type' => $this->category,
-                                        'id' => $this->listing->id,
-                                        'attributes' => [
-                                            'title' => $this->listing->title,
-                                            'seo' => $this->listing->meta_description,
-                                            'price' => $this->listing->price,
-                                            'description' => $this->listing->description,
-                                            'startdate' => $this->listing->startdate,
-                                            'enddate' => $this->listing->enddate,
-                                            'address' => $this->listing->address,
-                                            'city' => $this->listing->city,
-                                            'phone' => $this->listing->phone,
-                                            'currency' => $this->listing->currency,
-                                            'per' => $this->listing->per,
-
-
-                                                            // QA fields
-                                            'questiona' => $this->listing->questiona,
-                                            'answera'   => $this->listing->answera,
-
-                                            'questionb' => $this->listing->questionb,
-                                            'answerb'   => $this->listing->answerb,
-
-                                            'questionc' => $this->listing->questionc,
-                                            'answerc'   => $this->listing->answerc,
-
-                                            // Policy fields
-                                            'policiea'  => $this->listing->policiea,
-                                            'policieb'  => $this->listing->policieb,
-                                            'policiec'  => $this->listing->policiec,
-                                            'policied'  => $this->listing->policied,
-
-
-                                            'status' => $this->listing->status,
-                                            'country' => $this->listing->country,
-                                            'id' => $this->listing->id,
-                                            'url' => $this->listing->url,
-                                            'created_at' => $this->listing->created_at,
-
-
-                                            'electricaltools' => [
-                                                'toolType' => $this->listingcategory->tool_type,
-                                                'condition' => $this->listingcategory->condition,
-                                                'voltage' => $this->listingcategory->voltage,
-                                                'amperage' => $this->listingcategory->amperage,
-                                                'cordLength' => $this->listingcategory->cord_length,
-                                                'batteryLife' => $this->listingcategory->battery_life,
-                                                'display' => $this->listingcategory->display,
-                                                'frequency' => $this->listingcategory->frequency,
-                                                'temperature' => $this->listingcategory->temperature,
-                                                'voltageSensingRanges' => $this->listingcategory->voltage_sensing_ranges,
-                                                'detector' => $this->listingcategory->detector,
-                                                'operatingAltitude' => $this->listingcategory->operating_altitude,
-                                                'compatible' => $this->listingcategory->compatible,
-                                                'bindingAngle' => $this->listingcategory->bending_angle,
-                                                'accessories' => $this->listingcategory->accessories,
-                                                'style' => $this->listingcategory->style,
-                                                'moreDetails' => $this->listingcategory->more_details,
-                                            ],
-
-
-
-                                            'zip' => $this->listing->zip,
-                                            'category' => $this->category,
-
-
-
-                                            'images' => $this->listing->listingsimg->map(function ($image) {
-                                                return $image->picture;
-                                            }),
-
-
-                                        ],
-                                    ],
-                                ]);
-
-
-
-
-
-
-                break;
-
-
-
-
-
 
             case 'excursions':
 
@@ -1010,91 +916,6 @@ class EditListingController extends Controller
 
 
 
-
-
-
-            case 'mechanical-tools':
-
-
-
-
-                                return response()->json([
-                                    'data' => [
-                                        'type' => $this->category,
-                                        'id' => $this->listing->id,
-                                        'attributes' => [
-                                            'title' => $this->listing->title,
-                                            'seo' => $this->listing->meta_description,
-                                            'price' => $this->listing->price,
-                                            'description' => $this->listing->description,
-                                            'startdate' => $this->listing->startdate,
-                                            'enddate' => $this->listing->enddate,
-                                            'address' => $this->listing->address,
-                                            'city' => $this->listing->city,
-                                            'phone' => $this->listing->phone,
-                                            'currency' => $this->listing->currency,
-                                            'per' => $this->listing->per,
-
-
-                                                            // QA fields
-                                            'questiona' => $this->listing->questiona,
-                                            'answera'   => $this->listing->answera,
-
-                                            'questionb' => $this->listing->questionb,
-                                            'answerb'   => $this->listing->answerb,
-
-                                            'questionc' => $this->listing->questionc,
-                                            'answerc'   => $this->listing->answerc,
-
-                                            // Policy fields
-                                            'policiea'  => $this->listing->policiea,
-                                            'policieb'  => $this->listing->policieb,
-                                            'policiec'  => $this->listing->policiec,
-                                            'policied'  => $this->listing->policied,
-
-
-                                            'status' => $this->listing->status,
-                                            'country' => $this->listing->country,
-                                            'id' => $this->listing->id,
-                                            'url' => $this->listing->url,
-                                            'created_at' => $this->listing->created_at,
-
-
-                                            'mechanicaltools' => [
-                                                'toolType' => $this->listingcategory->tool_type,
-                                                'condition' => $this->listingcategory->condition,
-                                                'powerSource' => $this->listingcategory->power_source,
-                                                'voltage' => $this->listingcategory->voltage,
-                                                'batteryLife' => $this->listingcategory->battery_life,
-                                                'bladeDiameter' => $this->listingcategory->blade_diameter,
-                                                'material' => $this->listingcategory->material,
-                                                'style' => $this->listingcategory->style,
-                                                'cuttingWidth' => $this->listingcategory->cutting_width,
-                                                'carburetorType' => $this->listingcategory->carburetor_type,
-                                                'moreDetails' => $this->listingcategory->more_details,
-                                            ],
-
-
-                                            'zip' => $this->listing->zip,
-                                            'category' => $this->category,
-
-
-
-
-                                            'images' => $this->listing->listingsimg->map(function ($image) {
-                                                return $image->picture;
-                                            }),
-
-
-                                        ],
-                                    ],
-                                ]);
-
-
-
-
-
-                break;
 
 
 

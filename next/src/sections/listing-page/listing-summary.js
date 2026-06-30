@@ -141,36 +141,6 @@ function renderSpecificationsByCategory(category, specifications) {
 
 
 
-    case 'electrical-tools':
-      return validSpecifications.map(([key, value]) => (
-        <OverviewItem
-          key={key}
-          icon={`${imageBaseUrl}/categoryicons/electricaltools/${key}.svg`}
-          label={formatLabel(key)}
-          text={formatLabel(value)}
-        />
-      ));
-
-
-
-
-
-
-
-
-
-
-
-    case 'mechanical-tools':
-      return validSpecifications.map(([key, value]) => (
-        <OverviewItem
-          key={key}
-          icon={`${imageBaseUrl}/categoryicons/mechanicaltools/${key}.svg`}
-          label={formatLabel(key)}
-          text={formatLabel(value)}
-        />
-      ));
-
 
 
     case 'motorcycles':

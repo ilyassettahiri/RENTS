@@ -99,9 +99,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -126,72 +126,7 @@ use App\Models\Velo  ;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 use App\Models\Listingsimg;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1334,119 +1269,6 @@ class ListingController extends JsonApiController
 
 
 
-            case 'electrical-tools':
-
-
-
-
-                $electricaltoolsData = $request->input('data.attributes.electricaltools');
-
-
-
-                                $electricaltool = new Electricaltool();
-
-
-                                // Storing additional data from electricaltoolsData
-                                $electricaltool->tool_type = $electricaltoolsData['toolType'] ?? null;
-                                $electricaltool->condition = $electricaltoolsData['condition'] ?? null;
-                                $electricaltool->voltage = $electricaltoolsData['voltage'] ?? null;
-                                $electricaltool->amperage = is_array($electricaltoolsData['amperage']) ? implode(', ', $electricaltoolsData['amperage']) : $electricaltoolsData['amperage'];
-                                $electricaltool->cord_length = is_array($electricaltoolsData['cordLength']) ? implode(', ', $electricaltoolsData['cordLength']) : $electricaltoolsData['cordLength'];
-                                $electricaltool->battery_life = is_array($electricaltoolsData['batteryLife']) ? implode(', ', $electricaltoolsData['batteryLife']) : $electricaltoolsData['batteryLife'];
-                                $electricaltool->display = $electricaltoolsData['display'] ?? null;
-                                $electricaltool->frequency = $electricaltoolsData['frequency'] ?? null;
-                                $electricaltool->temperature = is_array($electricaltoolsData['temperature']) ? implode(', ', $electricaltoolsData['temperature']) : $electricaltoolsData['temperature'];
-                                $electricaltool->voltage_sensing_ranges = $electricaltoolsData['voltageSensingRanges'] ?? null;
-                                $electricaltool->detector = $electricaltoolsData['detector'] ?? null;
-                                $electricaltool->operating_altitude = $electricaltoolsData['operatingAltitude'] ?? null;
-                                $electricaltool->compatible = $electricaltoolsData['compatible'] ?? null;
-                                $electricaltool->bending_angle = is_array($electricaltoolsData['bindingAngle']) ? implode(', ', $electricaltoolsData['bindingAngle']) : $electricaltoolsData['bindingAngle'];
-                                $electricaltool->accessories = $electricaltoolsData['accessories'] ?? null;
-                                $electricaltool->style = $electricaltoolsData['style'] ?? null;
-
-
-
-                                $electricaltool->more_details = is_array($electricaltoolsData['moreDetails']) ? implode(', ', $electricaltoolsData['moreDetails']) : $electricaltoolsData['moreDetails'];
-
-
-
-                                $electricaltool->save();
-
-
-
-                                $listing = $electricaltool->listing()->create([
-                                      'category'       => $category,
-                                    'title'          => $title,
-                                    'price'          => $price,
-                                    'currency'       => $currency,
-                                    'per'            => $per,
-                                    'phone'          => $phone,
-                                    'city'           => $city,
-                                    'zip'            => $zip,
-                                    'description'    => $description,
-                                    'picture'        => $thumb,
-                                    'url'            => $url,
-                                    'user_id'        => $user->id,
-                                    'onlinestore_id' => $onlinestore_id,
-
-
-                                    'meta_description' => $seo,
-
-                                    'address' => $address,
-
-
-
-                                    'startdate'  => $startdate,
-                                    'enddate' => $enddate,
-
-
-                                    'questiona'   => $questiona,
-                                    'answera'     => $answera,
-
-                                    'questionb'   => $questionb,
-                                    'answerb'     => $answerb,
-
-                                    'questionc'   => $questionc,
-                                    'answerc'     => $answerc,
-
-
-                                    'policiea'    => $policiea,
-                                    'policieb'    => $policieb,
-                                    'policiec'    => $policiec,
-                                    'policied'    => $policied,
-                                ]);
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-
-
-                                    $listingsimg = new Listingsimg();
-                                    $listingsimg->listing_id = $listing->id;
-                                    $listingsimg->picture = $largePath;
-                                    $listingsimg->picturesmall = $smallPath;
-                                    $listingsimg->picturesxlarge = $xlargePath;
-                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $listingsimg->save();
-                                }
-
-
-
-
-
-
-                break;
-
-
-
-
-
 
             case 'excursions':
 
@@ -1569,114 +1391,6 @@ class ListingController extends JsonApiController
                 break;
 
 
-
-
-
-
-            case 'mechanical-tools':
-
-
-
-
-                $mechanicaltoolsData = $request->input('data.attributes.mechanicaltools');
-
-
-
-                                $mechanicaltool = new Mechanicaltool();
-
-
-
-                                // Storing additional data from mechanicaltoolsData
-                                $mechanicaltool->tool_type = $mechanicaltoolsData['toolType'] ?? null;
-                                $mechanicaltool->condition = $mechanicaltoolsData['condition'] ?? null;
-                                $mechanicaltool->power_source = $mechanicaltoolsData['powerSource'] ?? null;
-                                $mechanicaltool->voltage = $mechanicaltoolsData['voltage'] ?? null;
-                                $mechanicaltool->battery_life = $mechanicaltoolsData['batteryLife'] ?? null;
-                                $mechanicaltool->blade_diameter = $mechanicaltoolsData['bladeDiameter'] ?? null;
-                                $mechanicaltool->material = $mechanicaltoolsData['material'] ?? null;
-                                $mechanicaltool->style = $mechanicaltoolsData['style'] ?? null;
-                                $mechanicaltool->cutting_width = $mechanicaltoolsData['cuttingWidth'] ?? null;
-                                $mechanicaltool->carburetor_type = $mechanicaltoolsData['carburetorType'] ?? null;
-
-
-
-                                $mechanicaltool->more_details = is_array($mechanicaltoolsData['moreDetails']) ? implode(', ', $mechanicaltoolsData['moreDetails']) : $mechanicaltoolsData['moreDetails'];
-
-
-
-                                $mechanicaltool->save();
-
-
-
-                                $listing = $mechanicaltool->listing()->create([
-                                      'category'       => $category,
-                                    'title'          => $title,
-                                    'price'          => $price,
-                                    'currency'       => $currency,
-                                    'per'            => $per,
-                                    'phone'          => $phone,
-                                    'city'           => $city,
-                                    'zip'            => $zip,
-                                    'description'    => $description,
-                                    'picture'        => $thumb,
-                                    'url'            => $url,
-                                    'user_id'        => $user->id,
-                                    'onlinestore_id' => $onlinestore_id,
-
-
-                                    'meta_description' => $seo,
-
-                                    'address' => $address,
-
-
-
-                                    'startdate'  => $startdate,
-                                    'enddate' => $enddate,
-
-
-                                    'questiona'   => $questiona,
-                                    'answera'     => $answera,
-
-                                    'questionb'   => $questionb,
-                                    'answerb'     => $answerb,
-
-                                    'questionc'   => $questionc,
-                                    'answerc'     => $answerc,
-
-
-                                    'policiea'    => $policiea,
-                                    'policieb'    => $policieb,
-                                    'policiec'    => $policiec,
-                                    'policied'    => $policied,
-                                ]);
-
-
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-
-
-
-                                    $listingsimg = new Listingsimg();
-                                    $listingsimg->listing_id = $listing->id;
-                                    $listingsimg->picture = $largePath;
-                                    $listingsimg->picturesmall = $smallPath;
-                                    $listingsimg->picturesxlarge = $xlargePath;
-                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $listingsimg->save();
-                                }
-
-
-
-
-                break;
 
 
 
@@ -3274,56 +2988,6 @@ class ListingController extends JsonApiController
 
 
 
-            case 'electrical-tools':
-
-
-
-
-                                $electricaltoolsData = $request->input('attributes.electricaltools');
-
-
-
-                                $electricaltool = $listable;
-
-
-
-                                // Storing additional data from electricaltoolsData
-                                $electricaltool->tool_type = $electricaltoolsData['toolType'] ?? null;
-                                $electricaltool->condition = $electricaltoolsData['condition'] ?? null;
-                                $electricaltool->voltage = $electricaltoolsData['voltage'] ?? null;
-                                $electricaltool->amperage = is_array($electricaltoolsData['amperage']) ? implode(', ', $electricaltoolsData['amperage']) : $electricaltoolsData['amperage'];
-                                $electricaltool->cord_length = is_array($electricaltoolsData['cordLength']) ? implode(', ', $electricaltoolsData['cordLength']) : $electricaltoolsData['cordLength'];
-                                $electricaltool->battery_life = is_array($electricaltoolsData['batteryLife']) ? implode(', ', $electricaltoolsData['batteryLife']) : $electricaltoolsData['batteryLife'];
-                                $electricaltool->display = $electricaltoolsData['display'] ?? null;
-                                $electricaltool->frequency = $electricaltoolsData['frequency'] ?? null;
-                                $electricaltool->temperature = is_array($electricaltoolsData['temperature']) ? implode(', ', $electricaltoolsData['temperature']) : $electricaltoolsData['temperature'];
-                                $electricaltool->voltage_sensing_ranges = $electricaltoolsData['voltageSensingRanges'] ?? null;
-                                $electricaltool->detector = $electricaltoolsData['detector'] ?? null;
-                                $electricaltool->operating_altitude = $electricaltoolsData['operatingAltitude'] ?? null;
-                                $electricaltool->compatible = $electricaltoolsData['compatible'] ?? null;
-                                $electricaltool->bending_angle = is_array($electricaltoolsData['bindingAngle']) ? implode(', ', $electricaltoolsData['bindingAngle']) : $electricaltoolsData['bindingAngle'];
-                                $electricaltool->accessories = $electricaltoolsData['accessories'] ?? null;
-                                $electricaltool->style = $electricaltoolsData['style'] ?? null;
-
-
-
-                                $electricaltool->more_details = is_array($electricaltoolsData['moreDetails']) ? implode(', ', $electricaltoolsData['moreDetails']) : $electricaltoolsData['moreDetails'];
-
-
-
-                                $electricaltool->save();
-
-
-
-
-
-                break;
-
-
-
-
-
-
             case 'excursions':
 
 
@@ -3384,46 +3048,6 @@ class ListingController extends JsonApiController
                 break;
 
 
-
-
-
-
-            case 'mechanical-tools':
-
-
-
-
-                                $mechanicaltoolsData = $request->input('attributes.mechanicaltools');
-
-
-
-                                $mechanicaltool = $listable;
-
-
-                                // Storing additional data from mechanicaltoolsData
-                                $mechanicaltool->tool_type = $mechanicaltoolsData['toolType'] ?? null;
-                                $mechanicaltool->condition = $mechanicaltoolsData['condition'] ?? null;
-                                $mechanicaltool->power_source = $mechanicaltoolsData['powerSource'] ?? null;
-                                $mechanicaltool->voltage = $mechanicaltoolsData['voltage'] ?? null;
-                                $mechanicaltool->battery_life = $mechanicaltoolsData['batteryLife'] ?? null;
-                                $mechanicaltool->blade_diameter = $mechanicaltoolsData['bladeDiameter'] ?? null;
-                                $mechanicaltool->material = $mechanicaltoolsData['material'] ?? null;
-                                $mechanicaltool->style = $mechanicaltoolsData['style'] ?? null;
-                                $mechanicaltool->cutting_width = $mechanicaltoolsData['cuttingWidth'] ?? null;
-                                $mechanicaltool->carburetor_type = $mechanicaltoolsData['carburetorType'] ?? null;
-
-
-
-                                $mechanicaltool->more_details = is_array($mechanicaltoolsData['moreDetails']) ? implode(', ', $mechanicaltoolsData['moreDetails']) : $mechanicaltoolsData['moreDetails'];
-
-
-
-                                $mechanicaltool->save();
-
-
-
-
-                break;
 
 
 

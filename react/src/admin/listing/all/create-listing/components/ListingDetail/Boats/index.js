@@ -90,15 +90,15 @@ const BoatsCruiseCapacity = [
 ];
 
 const BoatsNumberOfCabins = [
-  { value: '1 Cabin', label: '1 Cabin' },
-  { value: '2 Cabins', label: '2 Cabins' },
-  { value: '3+ Cabins', label: '3+ Cabins' }
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' }
 ];
 
 const BoatsBerthsInCabin = [
-  { value: '1 berth', label: '1 berth' },
-  { value: '2 berths', label: '2 berths' },
-  { value: '3+ berths', label: '3+ berths' }
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' }
 ];
 
 const BoatsDailyCruisingTime = [

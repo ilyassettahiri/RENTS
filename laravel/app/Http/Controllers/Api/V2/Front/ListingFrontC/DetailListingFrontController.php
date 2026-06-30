@@ -100,9 +100,9 @@ use App\Models\Activity  ;
 
 
 
-use App\Models\Electricaltool  ;
 
-use App\Models\Mechanicaltool  ;
+
+
 
 
 
@@ -274,22 +274,6 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-            case 'electrical-tools':
-                $listingCategory = Electricaltool::where('url', $url)->first();
-                $images = $listingCategory->servicesimg->map(function ($image) {
-
-                    return $image->picturesxlarge;
-                });
-                break;
-
-
-            case 'mechanical-tools':
-                $listingCategory = Mechanicaltool::where('url', $url)->first();
-                $images = $listingCategory->servicesimg->map(function ($image) {
-
-                    return $image->picturesxlarge;
-                });
-                break;
 
 
 
@@ -873,126 +857,6 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-
-
-
-                        case 'electrical-tools':
-
-
-
-                            $listingcategory = Electricaltool::where('url', $url)->first();
-
-
-
-                            $review = Review::create([
-                                'name' => $validatedData['name'],
-                                'rating' => $validatedData['rating'],
-                                'email' => $validatedData['email'],
-                                'url' =>$url ,
-                                'category' =>$category ,
-
-
-
-
-                                'description' =>$validatedData['description'],
-
-
-
-                                'user_id'=> $listingcategory->user_id,
-
-                                'onlinestore_id'=> $listingcategory->user_id,
-
-
-                            ]);
-
-
-
-
-                            return response()->json([
-                                'data' => [
-                                    'type' => $category,
-                                    'id' => $review->id,
-                                    'attributes' => [
-                                        'name' => $review->name,
-                                        'rating' => $review->rating,
-                                        'description' => $review->description,
-                                        'created_at' => $review->created_at->toIso8601String(),
-
-
-
-
-
-                                    ],
-                                ],
-                            ]);
-
-
-
-
-
-
-                            break;
-
-
-
-
-
-
-                        case 'mechanical-tools':
-
-
-
-                            $listingcategory = Mechanicaltool::where('url', $url)->first();
-
-
-
-                            $review = Review::create([
-                                'name' => $validatedData['name'],
-                                'rating' => $validatedData['rating'],
-                                'email' => $validatedData['email'],
-                                'url' =>$url ,
-                                'category' =>$category ,
-
-
-
-
-                                'description' =>$validatedData['description'],
-
-
-
-                                'user_id'=> $listingcategory->user_id,
-
-                                'onlinestore_id'=> $listingcategory->user_id,
-
-
-                            ]);
-
-
-
-
-                            return response()->json([
-                                'data' => [
-                                    'type' => $category,
-                                    'id' => $review->id,
-                                    'attributes' => [
-                                        'name' => $review->name,
-                                        'rating' => $review->rating,
-                                        'description' => $review->description,
-                                        'created_at' => $review->created_at->toIso8601String(),
-
-
-
-
-
-                                    ],
-                                ],
-                            ]);
-
-
-
-
-
-                            break;
 
 
 
