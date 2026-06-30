@@ -68,7 +68,8 @@ class ActivitiePageController extends JsonApiController
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
-            'listingsimg'
+            'listingsimg',
+            'listable'
         ])
         ->where('category', 'activities')
         ->where('url', $url)
@@ -132,15 +133,15 @@ class ActivitiePageController extends JsonApiController
                 'created_at' => $listing->created_at,
 
                 'specifications' => [
-                    'type' => $listing->type,
-                    'equipment' => $listing->equipment,
-                    'age_requirement' => $listing->age_requirement,
-                    'duration' => $listing->duration,
-                    'language' => $listing->language,
-                    'cancellation' => $listing->cancellation,
-                    'safety_equipment' => $listing->safety_equipment,
-                    'monitor' => $listing->monitor,
-                    'more_details' => $listing->more_details,
+                    'type' => $listing->listable?->type,
+                    'equipment' => $listing->listable?->equipment,
+                    'age_requirement' => $listing->listable?->age_requirement,
+                    'duration' => $listing->listable?->duration,
+                    'language' => $listing->listable?->language,
+                    'cancellation' => $listing->listable?->cancellation,
+                    'safety_equipment' => $listing->listable?->safety_equipment,
+                    'monitor' => $listing->listable?->monitor,
+                    'more_details' => $listing->listable?->more_details,
                 ],
 
                 'reservations' => $reservations->map(function ($reservation) {

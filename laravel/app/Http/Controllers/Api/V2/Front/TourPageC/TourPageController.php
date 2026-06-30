@@ -61,7 +61,8 @@ class TourPageController extends JsonApiController
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
-            'listingsimg'
+            'listingsimg',
+            'listable'
         ])
         ->where('category', 'tours')
         ->where('url', $url)
@@ -156,15 +157,15 @@ class TourPageController extends JsonApiController
 
                     'specifications' => [
 
-                                        'type' => $listing->brand_name,
-                                        'duration' => $listing->size,
-                                        'departure_and_return' => $listing->battery,
-                                        'cancellation' => $listing->lcd,
-                                        'includes' => $listing->camera,
-                                        'language' => $listing->sensor,
-                                        'what_to_bring' => $listing->angle,
+                                        'type' => $listing->listable?->brand_name,
+                                        'duration' => $listing->listable?->size,
+                                        'departure_and_return' => $listing->listable?->battery,
+                                        'cancellation' => $listing->listable?->lcd,
+                                        'includes' => $listing->listable?->camera,
+                                        'language' => $listing->listable?->sensor,
+                                        'what_to_bring' => $listing->listable?->angle,
 
-                                        'more_details' => $listing->more_details,
+                                        'more_details' => $listing->listable?->more_details,
 
                     ],
 

@@ -63,7 +63,8 @@ class ServicePageController extends JsonApiController
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
-            'listingsimg'
+            'listingsimg',
+            'listable'
         ])
         ->where('category', 'services')
         ->where('url', $url)
@@ -134,16 +135,16 @@ class ServicePageController extends JsonApiController
 
                     'specifications' => [
 
-                        'type' => $listing->type,
+                        'type' => $listing->listable?->type,
 
-                        'languages' => $listing->languages,
-                        'experience' => $listing->experience,
+                        'languages' => $listing->listable?->languages,
+                        'experience' => $listing->listable?->experience,
 
 
-                        'education' => $listing->education,
+                        'education' => $listing->listable?->education,
 
-                        'delivery_time' => $listing->delivery_time,
-                        'more_details' => $listing->more_details,
+                        'delivery_time' => $listing->listable?->delivery_time,
+                        'more_details' => $listing->listable?->more_details,
 
                     ],
 

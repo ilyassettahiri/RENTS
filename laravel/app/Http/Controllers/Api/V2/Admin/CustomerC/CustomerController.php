@@ -34,8 +34,8 @@ class CustomerController extends JsonApiController
     {
         $user = Auth::user();
 
-        // ✅ Eager-load the unified listing relationship to replace embedded columns
-        $customers = Customer::with('listing')
+        // ✅ Nested Eager-load listing and its child table data (listable)
+        $customers = Customer::with(['listing.listable'])
             ->where('user_id', $user->id)
             ->orderBy('created_at', 'desc')
             ->get();

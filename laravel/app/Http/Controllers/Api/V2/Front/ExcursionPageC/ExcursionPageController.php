@@ -61,7 +61,8 @@ class ExcursionPageController extends JsonApiController
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
-            'listingsimg'
+            'listingsimg',
+            'listable'
         ])
         ->where('category', 'excursions')
         ->where('url', $url)
@@ -132,25 +133,25 @@ class ExcursionPageController extends JsonApiController
 
                                 'specifications' => [
 
-                                    'excursion_type' => $listing->type,
+                                    'excursion_type' => $listing->listable?->type,
 
-                                    'duration' => $listing->condition,
-                                    'meeting_point' => $listing->power_source,
-
-
-                                    'includes' => $listing->material,
-
-                                    'not_included' => $listing->height,
+                                    'duration' => $listing->listable?->condition,
+                                    'meeting_point' => $listing->listable?->power_source,
 
 
-                                    'group_size' => $listing->weight,
+                                    'includes' => $listing->listable?->material,
 
-                                    'languages' => $listing->number_of_steps,
-
-                                    'accessibility' => $listing->load_capacity,
+                                    'not_included' => $listing->listable?->height,
 
 
-                                    'more_details' => $listing->more_details,
+                                    'group_size' => $listing->listable?->weight,
+
+                                    'languages' => $listing->listable?->number_of_steps,
+
+                                    'accessibility' => $listing->listable?->load_capacity,
+
+
+                                    'more_details' => $listing->listable?->more_details,
 
                                 ],
 

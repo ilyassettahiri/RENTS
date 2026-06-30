@@ -201,7 +201,8 @@ class ListingFrontController extends JsonApiController
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
-            'listingsimg'
+            'listingsimg',
+            'listable'
         ])
         ->where('category', $category)
         ->where('url', $url)
@@ -241,12 +242,12 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'surf_category' => $listingcategory->surf_category,
-                                        'board_types' => $listingcategory->board_types,
-                                        'board_size' => $listingcategory->board_size,
-                                        'wetsuits' => $listingcategory->wetsuits,
-                                        'surf_other' => $listingcategory->surf_other,
-                                        'more_details' => $listingcategory->more_details,
+                                        'surf_category' => $listingcategory->listable?->surf_category,
+                                        'board_types' => $listingcategory->listable?->board_types,
+                                        'board_size' => $listingcategory->listable?->board_size,
+                                        'wetsuits' => $listingcategory->listable?->wetsuits,
+                                        'surf_other' => $listingcategory->listable?->surf_other,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -283,17 +284,17 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'model' => $listingcategory->photo_size,
-                                        'sensor_size' => $listingcategory->sensor_size,
-                                        'image_stabilization' => $listingcategory->image_stabilization,
-                                        'shutter_speed' => $listingcategory->shutter_speed,
-                                        'exposure_control' => $listingcategory->exposure_control,
-                                        'image_resolution' => $listingcategory->image_resolution,
-                                        'condition' => $listingcategory->condition,
-                                        'connectivity' => $listingcategory->connectivity,
-                                        'memory' => $listingcategory->memory,
-                                        'lens' => $listingcategory->lens,
-                                        'more_details' => $listingcategory->more_details,
+                                        'model' => $listingcategory->listable?->photo_size,
+                                        'sensor_size' => $listingcategory->listable?->sensor_size,
+                                        'image_stabilization' => $listingcategory->listable?->image_stabilization,
+                                        'shutter_speed' => $listingcategory->listable?->shutter_speed,
+                                        'exposure_control' => $listingcategory->listable?->exposure_control,
+                                        'image_resolution' => $listingcategory->listable?->image_resolution,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'connectivity' => $listingcategory->listable?->connectivity,
+                                        'memory' => $listingcategory->listable?->memory,
+                                        'lens' => $listingcategory->listable?->lens,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
                                     ];
 
@@ -334,18 +335,18 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'surface' => $listingcategory->surface,
+                                        'surface' => $listingcategory->listable?->surface,
 
-                                        'rooms' => $listingcategory->rooms,
-                                        'living_rooms' => $listingcategory->living_rooms,
-                                        'bathrooms' => $listingcategory->bathrooms,
-                                        'bedrooms' => $listingcategory->bedrooms,
-                                        'security_system' => $listingcategory->security_system,
-                                        'equipped_kitchen' => $listingcategory->equipped_kitchen,
-                                        'services' => $listingcategory->services,
-                                        'facilities' => $listingcategory->facilities,
-                                        'amenities' => $listingcategory->amenities,
-                                        'more_details' => $listingcategory->more_details,
+                                        'rooms' => $listingcategory->listable?->rooms,
+                                        'living_rooms' => $listingcategory->listable?->living_rooms,
+                                        'bathrooms' => $listingcategory->listable?->bathrooms,
+                                        'bedrooms' => $listingcategory->listable?->bedrooms,
+                                        'security_system' => $listingcategory->listable?->security_system,
+                                        'equipped_kitchen' => $listingcategory->listable?->equipped_kitchen,
+                                        'services' => $listingcategory->listable?->services,
+                                        'facilities' => $listingcategory->listable?->facilities,
+                                        'amenities' => $listingcategory->listable?->amenities,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
                         ];
@@ -372,22 +373,22 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'security_system' => $listingcategory->security_system,
-                                        'equipped_kitchen' => $listingcategory->equipped_kitchen,
-                                        'rooms' => $listingcategory->rooms,
-                                        'view' => $listingcategory->view,
+                                        'security_system' => $listingcategory->listable?->security_system,
+                                        'equipped_kitchen' => $listingcategory->listable?->equipped_kitchen,
+                                        'rooms' => $listingcategory->listable?->rooms,
+                                        'view' => $listingcategory->listable?->view,
 
-                                        'living_rooms' => $listingcategory->living_rooms,
-                                        'surface' => $listingcategory->surface,
-                                        'bedrooms' => $listingcategory->bedrooms,
-                                        'bathrooms' => $listingcategory->bathrooms,
+                                        'living_rooms' => $listingcategory->listable?->living_rooms,
+                                        'surface' => $listingcategory->listable?->surface,
+                                        'bedrooms' => $listingcategory->listable?->bedrooms,
+                                        'bathrooms' => $listingcategory->listable?->bathrooms,
 
-                                        'services' => $listingcategory->services,
-                                        'facilities' => $listingcategory->facilities,
-                                        'amenities' => $listingcategory->amenities,
+                                        'services' => $listingcategory->listable?->services,
+                                        'facilities' => $listingcategory->listable?->facilities,
+                                        'amenities' => $listingcategory->listable?->amenities,
 
 
-                                        'more_details' => $listingcategory->more_details,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -413,17 +414,17 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'surface' => $listingcategory->surface,
-                                        'rooms' => $listingcategory->rooms,
-                                        'living_rooms' => $listingcategory->living_rooms,
-                                        'bedrooms' => $listingcategory->bedrooms,
-                                        'bathrooms' => $listingcategory->bathrooms,
-                                        'view' => $listingcategory->view,
-                                        'security_system' => $listingcategory->security_system,
-                                        'facilities' => $listingcategory->facilities,
-                                        'amenities' => $listingcategory->amenities,
-                                        'services' => $listingcategory->services,
-                                        'more_details' => $listingcategory->more_details,
+                                        'surface' => $listingcategory->listable?->surface,
+                                        'rooms' => $listingcategory->listable?->rooms,
+                                        'living_rooms' => $listingcategory->listable?->living_rooms,
+                                        'bedrooms' => $listingcategory->listable?->bedrooms,
+                                        'bathrooms' => $listingcategory->listable?->bathrooms,
+                                        'view' => $listingcategory->listable?->view,
+                                        'security_system' => $listingcategory->listable?->security_system,
+                                        'facilities' => $listingcategory->listable?->facilities,
+                                        'amenities' => $listingcategory->listable?->amenities,
+                                        'services' => $listingcategory->listable?->services,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -453,23 +454,23 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'tool_type' => $listingcategory->tool_type,
-                                        'condition' => $listingcategory->condition,
-                                        'voltage' => $listingcategory->voltage,
-                                        'amperage' => $listingcategory->amperage,
-                                        'cord_length' => $listingcategory->cord_length,
-                                        'battery_life' => $listingcategory->battery_life,
-                                        'display' => $listingcategory->display,
-                                        'frequency' => $listingcategory->frequency,
-                                        'temperature' => $listingcategory->temperature,
-                                        'voltage_sensing_ranges' => $listingcategory->voltage_sensing_ranges,
-                                        'detector' => $listingcategory->detector,
-                                        'operating_altitude' => $listingcategory->operating_altitude,
-                                        'compatible' => $listingcategory->compatible,
-                                        'bending_angle' => $listingcategory->bending_angle,
-                                        'accessories' => $listingcategory->accessories,
-                                        'style' => $listingcategory->style,
-                                        'more_details' => $listingcategory->more_details,
+                                        'tool_type' => $listingcategory->listable?->tool_type,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'voltage' => $listingcategory->listable?->voltage,
+                                        'amperage' => $listingcategory->listable?->amperage,
+                                        'cord_length' => $listingcategory->listable?->cord_length,
+                                        'battery_life' => $listingcategory->listable?->battery_life,
+                                        'display' => $listingcategory->listable?->display,
+                                        'frequency' => $listingcategory->listable?->frequency,
+                                        'temperature' => $listingcategory->listable?->temperature,
+                                        'voltage_sensing_ranges' => $listingcategory->listable?->voltage_sensing_ranges,
+                                        'detector' => $listingcategory->listable?->detector,
+                                        'operating_altitude' => $listingcategory->listable?->operating_altitude,
+                                        'compatible' => $listingcategory->listable?->compatible,
+                                        'bending_angle' => $listingcategory->listable?->bending_angle,
+                                        'accessories' => $listingcategory->listable?->accessories,
+                                        'style' => $listingcategory->listable?->style,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -499,17 +500,17 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'tool_type' => $listingcategory->tool_type,
-                                        'condition' => $listingcategory->condition,
-                                        'power_source' => $listingcategory->power_source,
-                                        'voltage' => $listingcategory->voltage,
-                                        'battery_life' => $listingcategory->battery_life,
-                                        'blade_diameter' => $listingcategory->blade_diameter,
-                                        'material' => $listingcategory->material,
-                                        'style' => $listingcategory->style,
-                                        'cutting_width' => $listingcategory->cutting_width,
-                                        'carburetor_type' => $listingcategory->carburetor_type,
-                                        'more_details' => $listingcategory->more_details,
+                                        'tool_type' => $listingcategory->listable?->tool_type,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'power_source' => $listingcategory->listable?->power_source,
+                                        'voltage' => $listingcategory->listable?->voltage,
+                                        'battery_life' => $listingcategory->listable?->battery_life,
+                                        'blade_diameter' => $listingcategory->listable?->blade_diameter,
+                                        'material' => $listingcategory->listable?->material,
+                                        'style' => $listingcategory->listable?->style,
+                                        'cutting_width' => $listingcategory->listable?->cutting_width,
+                                        'carburetor_type' => $listingcategory->listable?->carburetor_type,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -536,16 +537,16 @@ class ListingFrontController extends JsonApiController
 
                         $specifications = [
 
-                                        'boat_type' => $listingcategory->boat_type,
-                                        'capacity' => $listingcategory->capacity,
-                                        'cabins' => $listingcategory->cabins,
-                                        'berths_in_cabin' => $listingcategory->berths_in_cabin,
-                                        'cruising_time' => $listingcategory->cruising_time,
-                                        'length' => $listingcategory->length,
-                                        'security' => $listingcategory->security,
-                                        'navigation' => $listingcategory->navigation,
-                                        'kitchen_equipment' => $listingcategory->kitchen_equipment,
-                                        'more_details' => $listingcategory->more_details,
+                                        'boat_type' => $listingcategory->listable?->boat_type,
+                                        'capacity' => $listingcategory->listable?->capacity,
+                                        'cabins' => $listingcategory->listable?->cabins,
+                                        'berths_in_cabin' => $listingcategory->listable?->berths_in_cabin,
+                                        'cruising_time' => $listingcategory->listable?->cruising_time,
+                                        'length' => $listingcategory->listable?->length,
+                                        'security' => $listingcategory->listable?->security,
+                                        'navigation' => $listingcategory->listable?->navigation,
+                                        'kitchen_equipment' => $listingcategory->listable?->kitchen_equipment,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -573,19 +574,19 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'model' => $listingcategory->model,
-                                        'sleeping_spaces' => $listingcategory->bedlinen,
-                                        'pets' => $listingcategory->minimum_age,
-                                        'insurance' => $listingcategory->year,
+                                        'model' => $listingcategory->listable?->model,
+                                        'sleeping_spaces' => $listingcategory->listable?->bedlinen,
+                                        'pets' => $listingcategory->listable?->minimum_age,
+                                        'insurance' => $listingcategory->listable?->year,
 
 
-                                        'gearbox' => $listingcategory->gearbox,
-                                        'fuel_type' => $listingcategory->fuel_type,
-                                        'kitchen_equipment' => $listingcategory->kitchen_equipment,
-                                        'toilet' => $listingcategory->toilet,
-                                        'furniture' => $listingcategory->furniture,
-                                        'accessories' => $listingcategory->accessories,
-                                        'more_details' => $listingcategory->more_details,
+                                        'gearbox' => $listingcategory->listable?->gearbox,
+                                        'fuel_type' => $listingcategory->listable?->fuel_type,
+                                        'kitchen_equipment' => $listingcategory->listable?->kitchen_equipment,
+                                        'toilet' => $listingcategory->listable?->toilet,
+                                        'furniture' => $listingcategory->listable?->furniture,
+                                        'accessories' => $listingcategory->listable?->accessories,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -609,14 +610,14 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'model' => $listingcategory->model,
-                                        'transmission' => $listingcategory->transmission,
-                                        'fuel_type' => $listingcategory->fuel_type,
-                                        'number_of_doors' => $listingcategory->number_of_doors,
-                                        'condition' => $listingcategory->condition,
-                                        'insurance' => $listingcategory->year,
-                                        'seats' => $listingcategory->seats,
-                                        'more_details' => $listingcategory->more_details,
+                                        'model' => $listingcategory->listable?->model,
+                                        'transmission' => $listingcategory->listable?->transmission,
+                                        'fuel_type' => $listingcategory->listable?->fuel_type,
+                                        'number_of_doors' => $listingcategory->listable?->number_of_doors,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'insurance' => $listingcategory->listable?->year,
+                                        'seats' => $listingcategory->listable?->seats,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -644,18 +645,18 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'brand' => $listingcategory->brand_name,
-                                        'type' => $listingcategory->type,
-                                        'condition' => $listingcategory->condition,
+                                        'brand' => $listingcategory->listable?->brand_name,
+                                        'type' => $listingcategory->listable?->type,
+                                        'condition' => $listingcategory->listable?->condition,
 
 
-                                        'gearbox' => $listingcategory->gearbox,
-                                        'insurance' => $listingcategory->insurance,
-                                        'power' => $listingcategory->power,
-                                        'speed' => $listingcategory->speed,
-                                        'toolkit' => $listingcategory->toolkit,
-                                        'intercom' => $listingcategory->intercom,
-                                        'more_details' => $listingcategory->more_details,
+                                        'gearbox' => $listingcategory->listable?->gearbox,
+                                        'insurance' => $listingcategory->listable?->insurance,
+                                        'power' => $listingcategory->listable?->power,
+                                        'speed' => $listingcategory->listable?->speed,
+                                        'toolkit' => $listingcategory->listable?->toolkit,
+                                        'intercom' => $listingcategory->listable?->intercom,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -683,12 +684,12 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'model' => $listingcategory->model,
-                                        'power' => $listingcategory->weight_capacity,
-                                        'maximum_speed' => $listingcategory->maximum_speed,
+                                        'model' => $listingcategory->listable?->model,
+                                        'power' => $listingcategory->listable?->weight_capacity,
+                                        'maximum_speed' => $listingcategory->listable?->maximum_speed,
 
-                                        'condition' => $listingcategory->condition,
-                                        'more_details' => $listingcategory->more_details,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -716,19 +717,19 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'model' => $listingcategory->model,
-                                        'type' => $listingcategory->taxiType,
-                                        'driverName' => $listingcategory->driver_name,
-                                        'vehicleNumber' => $listingcategory->vehicle_number,
-                                        'driverContact' => $listingcategory->driverContact,
+                                        'model' => $listingcategory->listable?->model,
+                                        'type' => $listingcategory->listable?->taxiType,
+                                        'driverName' => $listingcategory->listable?->driver_name,
+                                        'vehicleNumber' => $listingcategory->listable?->vehicle_number,
+                                        'driverContact' => $listingcategory->listable?->driverContact,
 
 
 
 
-                                        'passengers' => $listingcategory->passengers,
-                                        'luggage' => $listingcategory->luggage,
-                                        'storage' => $listingcategory->storage,
-                                        'more_details' => $listingcategory->more_details,
+                                        'passengers' => $listingcategory->listable?->passengers,
+                                        'luggage' => $listingcategory->listable?->luggage,
+                                        'storage' => $listingcategory->listable?->storage,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -756,18 +757,18 @@ class ListingFrontController extends JsonApiController
 
 
 
-                                        'model' => $listingcategory->model,
-                                        'driver_name' => $listingcategory->food_allowed,
-                                        'vehicle_number' => $listingcategory->year,
-                                        'type' => $listingcategory->type,
+                                        'model' => $listingcategory->listable?->model,
+                                        'driver_name' => $listingcategory->listable?->food_allowed,
+                                        'vehicle_number' => $listingcategory->listable?->year,
+                                        'type' => $listingcategory->listable?->type,
 
 
-                                        'passengers' => $listingcategory->passengers,
-                                        'luggage' => $listingcategory->luggage,
-                                        'condition' => $listingcategory->condition,
-                                        'duration' => $listingcategory->duration,
-                                        'gearbox' => $listingcategory->gearbox,
-                                        'more_details' => $listingcategory->more_details,
+                                        'passengers' => $listingcategory->listable?->passengers,
+                                        'luggage' => $listingcategory->listable?->luggage,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'duration' => $listingcategory->listable?->duration,
+                                        'gearbox' => $listingcategory->listable?->gearbox,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
 
@@ -793,13 +794,13 @@ class ListingFrontController extends JsonApiController
                         $specifications = [
 
 
-                                        'bike_type' => $listingcategory->bike_type,
-                                        'seatpost' => $listingcategory->seatpost,
-                                        'condition' => $listingcategory->condition,
-                                        'storage' => $listingcategory->storage,
-                                        'fork' => $listingcategory->fork,
-                                        'gear' => $listingcategory->gear,
-                                        'more_details' => $listingcategory->more_details,
+                                        'bike_type' => $listingcategory->listable?->bike_type,
+                                        'seatpost' => $listingcategory->listable?->seatpost,
+                                        'condition' => $listingcategory->listable?->condition,
+                                        'storage' => $listingcategory->listable?->storage,
+                                        'fork' => $listingcategory->listable?->fork,
+                                        'gear' => $listingcategory->listable?->gear,
+                                        'more_details' => $listingcategory->listable?->more_details,
 
 
                         ];
