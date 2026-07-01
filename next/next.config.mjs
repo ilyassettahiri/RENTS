@@ -15,7 +15,7 @@ const seoCategoryMap = {
   caravans:          'caravan',
 
 
-  cameras:           'camera',
+
 };
 
 

@@ -45,7 +45,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -249,11 +249,6 @@ class DiscountController extends JsonApiController
 
 
 
-                            case 'cameras':
-                                $camera = Camera::where('url', $url)->first();
-                                $camera->discount_id = $discountID;
-                                $camera->save();
-                                break;
 
 
 
@@ -399,11 +394,6 @@ class DiscountController extends JsonApiController
 
 
 
-                        case 'cameras':
-                            $camera = Camera::where('url', $url)->first();
-                            $camera->discount_id = $discountID;
-                            $camera->save();
-                            break;
 
 
 

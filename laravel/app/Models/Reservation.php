@@ -80,11 +80,7 @@ class Reservation extends Model
 
 
 
-    public function camera(): belongsTo {
 
-
-        return $this->belongsTo(Camera::class);
-    }
 
 
 

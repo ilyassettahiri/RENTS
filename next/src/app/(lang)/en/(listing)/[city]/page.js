@@ -67,7 +67,6 @@ const categories = [
 
 
 
-  { value: 'cameras', label: 'Cameras' },
 
 
 
@@ -316,7 +315,7 @@ export default async function HomeCityPage({ params }) {
 
                   Office and coworking space rentals in ${city} cater to digital nomads and entrepreneurs, featuring high-speed internet, meeting rooms, and 24/7 access. Contractors can find all the heavy equipment they need—excavators, generators, pressure washers and more—with delivery and certified maintenance included.
 
-                  For events of every scale, browse tents, tables, chairs, lighting rigs and sound systems; our event-rental partners handle setup and teardown. Media and tech pros can rent DSLR cameras, drones, laptops, tablets, projectors and sound gear—to livestream, shoot, or present—backed by insurance and tech support.
+                  For events of every scale, browse tents, tables, chairs, lighting rigs and sound systems; our event-rental partners handle setup and teardown. Media and tech pros can rent , drones, laptops, tablets, projectors and sound gear—to livestream, shoot, or present—backed by insurance and tech support.
 
                   Sports enthusiasts can rent golf clubs at championship courses, tennis rackets at local clubs, football gear for pickup matches, and home-gym equipment for private use.
 

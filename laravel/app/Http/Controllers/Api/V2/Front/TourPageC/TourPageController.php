@@ -161,7 +161,7 @@ class TourPageController extends JsonApiController
                                         'duration' => $listing->listable?->size,
                                         'departure_and_return' => $listing->listable?->battery,
                                         'cancellation' => $listing->listable?->lcd,
-                                        'includes' => $listing->listable?->camera,
+
                                         'language' => $listing->listable?->sensor,
                                         'what_to_bring' => $listing->listable?->angle,
 

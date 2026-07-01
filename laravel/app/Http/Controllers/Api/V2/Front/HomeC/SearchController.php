@@ -46,7 +46,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -136,7 +136,7 @@ class SearchController extends JsonApiController
             $mapping = [
 
                 'surf' => Surfsimg::class,
-                'cameras' => Camerasimg::class,
+
 
                 'tours' => toursimg::class,
                 'apartments' => Apartmentsimg::class,
@@ -175,7 +175,7 @@ class SearchController extends JsonApiController
                 // Create an associative array of category names and their respective IDs
                 $categories = [
                     'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
+
                     'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
                     'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
@@ -218,7 +218,7 @@ class SearchController extends JsonApiController
 
                 $query = match($category) {
                     'surf' => Surf::query(),
-                    'cameras' => Camera::query(),
+
                     'tours' => Tour::query(),
                     'apartments' => Apartment::query(),
                     'riads' => Riad::query(),
@@ -267,7 +267,7 @@ class SearchController extends JsonApiController
 
                         'surf' => 'surf_id',
 
-                        'cameras' => 'camera_id',
+
 
                         'tours' => 'tour_id',
                         'apartments' => 'apartment_id',
@@ -476,7 +476,6 @@ class SearchController extends JsonApiController
                         // Create an associative array of category names and their respective IDs
                         $categories = [
                             'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                            'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
                             'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
                             'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                             'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
@@ -667,7 +666,7 @@ class SearchController extends JsonApiController
 
                             'surf' => Surf::query(),
 
-                            'cameras' => Camera::query(),
+
 
                             'tours' => Tour::query(),
                             'apartments' => Apartment::query(),
@@ -716,7 +715,7 @@ class SearchController extends JsonApiController
 
                                 'surf' => 'surf_id',
 
-                                'cameras' => 'camera_id',
+
 
                                 'tours' => 'tour_id',
                                 'apartments' => 'apartment_id',
@@ -815,7 +814,6 @@ class SearchController extends JsonApiController
                     // Create an associative array of category names and their respective IDs
                     $categories = [
                         'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                        'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
                         'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
                         'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                         'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
@@ -890,7 +888,6 @@ class SearchController extends JsonApiController
                 // Create an associative array of category names and their respective IDs
                 $categories = [
                     'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
                     'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
                     'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
@@ -932,7 +929,6 @@ class SearchController extends JsonApiController
 
             $query = match($category) {
                 'surf' => Surf::query(),
-                'cameras' => Camera::query(),
 
                 'tours' => Tour::query(),
                 'apartments' => Apartment::query(),
@@ -981,7 +977,6 @@ class SearchController extends JsonApiController
 
                     'surf' => 'surf_id',
 
-                    'cameras' => 'camera_id',
 
                     'tours' => 'tour_id',
                     'apartments' => 'apartment_id',

@@ -52,7 +52,6 @@ import CrudService from "services/cruds-service";
 import Surfs from 'admin/listing/all/create-listing/components/ListingDetail/Surfs';
 
 
-import Cameras from 'admin/listing/all/create-listing/components/ListingDetail/Cameras';
 import HighLight from "admin/listing/all/create-listing/components/HighLight";
 
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
@@ -87,7 +86,6 @@ const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
 
-const CamerasIcon = `${imagePath}/categories/Cameras.svg`;
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 
@@ -113,7 +111,6 @@ export {
   
   SurfsIcon,
   
-  CamerasIcon,
   
   ToursIcon,
   ApartmentsIcon,
@@ -268,20 +265,6 @@ function EditListing() {
   
 
 
-  const [camerasData, setCamerasData] = useState({
-    photoSize: '',
-    sensorSize: '',
-    imageStabilization: '',
-    shutterSpeed: '',
-    exposureControl: '',
-    imageResolution: '',
-    condition: '',
-    connectivity: [],
-    memory: '',
-    lens: '',
-    moreDetails: [],
-
-  });
   
  
   
@@ -1164,27 +1147,7 @@ function EditListing() {
           }
           
           
-          case 'cameras': {
-            
-
-            setCamerasData({
-              photoSize: fetchedData.cameras.photoSize || '',
-              sensorSize: fetchedData.cameras.sensorSize || '',
-              imageStabilization: fetchedData.cameras.imageStabilization || '',
-              shutterSpeed: fetchedData.cameras.shutterSpeed || '',
-              exposureControl: fetchedData.cameras.exposureControl || '',
-              imageResolution: fetchedData.cameras.imageResolution || '',
-              condition: fetchedData.cameras.condition || '',
-              connectivity: fetchedData.cameras.connectivity || [],
-              memory: fetchedData.cameras.memory || '',
-              lens: fetchedData.cameras.lens || '',
-              moreDetails: fetchedData.cameras.moreDetails || [],
-            });
-
-
-            break;
-          }
-          
+         
          
           
           
@@ -1568,15 +1531,7 @@ function EditListing() {
   };
   
  
-  
-  
-  const updateCamerasData = (field, value) => {
-    setCamerasData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
+
   
   
   
@@ -1730,8 +1685,6 @@ function EditListing() {
     switch (selectedCategory.value) {
       case 'surf':
         return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={true}/>;
-      case 'cameras':
-        return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={true}/>;
       case 'tours':
         return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={true}/>;
       case 'apartments':
@@ -2236,7 +2189,6 @@ function EditListing() {
          
             ...(selectedCategory.value === 'surf' && { surfs: surfsData }),
             
-            ...(selectedCategory.value === 'cameras' && { cameras: camerasData }),
             
             ...(selectedCategory.value === 'tours' && { tours: toursData }),
             ...(selectedCategory.value === 'apartments' && { apartments: apartmentsData }),
@@ -2421,7 +2373,6 @@ function EditListing() {
                                         { value: "villas", label: t("Villas"), icon: VillasIcon },
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
                                         
-                                        { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },

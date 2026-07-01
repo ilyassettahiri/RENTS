@@ -60,7 +60,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -236,7 +236,6 @@ class StoreController extends JsonApiController
 
                 $categories = [
                     'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'cameras' => array_filter($favorites->pluck('camera_id')->toArray()),
                     'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
                     'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
                     'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
@@ -389,15 +388,6 @@ class StoreController extends JsonApiController
 
 
 
-
-
-                                        case 'cameras':
-                                            $camera = Camera::where('url', $listing->url)->first();
-                                            if ($camera) {
-                                                $listing->camera_id = $camera->id;
-                                                $result['id'] = $camera->id;
-                                            }
-                                            break;
 
 
 

@@ -56,7 +56,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -252,13 +252,7 @@ class FavoriteController extends JsonApiController
                                 });
 
 
-                            case 'cameras':
-                                return Camerasimg::where('camera_id', $favorite->camera_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
+
 
 
 
@@ -529,46 +523,6 @@ class FavoriteController extends JsonApiController
 
 
 
-
-
-
-
-
-                    case 'cameras':
-
-
-
-
-
-                        $listingcategory = Camera::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'camera_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
 
 
 

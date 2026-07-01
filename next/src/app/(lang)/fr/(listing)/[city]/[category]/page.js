@@ -45,7 +45,7 @@ const categoryTranslationsAr = {
 
 
 
-  cameras: 'Appareils photo',
+
 
   tours: 'visites',
 
@@ -69,7 +69,7 @@ const pluralCategoryMap = {
   scooter:           'scooters',
   caravan:           'caravans',
 
-  camera:            'cameras',
+
 };
 
 

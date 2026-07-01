@@ -54,7 +54,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -245,13 +245,6 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-            case 'cameras':
-                $listingCategory = Camera::where('url', $url)->first();
-                $images = $listingCategory->servicesimg->map(function ($image) {
-
-                    return $image->picturesxlarge;
-                });
-                break;
 
 
 
@@ -482,66 +475,6 @@ class DetailListingFrontController extends JsonApiController
 
 
 
-
-
-
-
-
-                        case 'cameras':
-
-
-
-                            $listingcategory = Camera::where('url', $url)->first();
-
-
-
-                            $review = Review::create([
-                                'name' => $validatedData['name'],
-                                'rating' => $validatedData['rating'],
-                                'email' => $validatedData['email'],
-                                'url' =>$url ,
-                                'category' =>$category ,
-
-
-
-
-                                'description' =>$validatedData['description'],
-
-
-
-
-                                'user_id'=> $listingcategory->user_id,
-
-                                'onlinestore_id'=> $listingcategory->user_id,
-
-
-                            ]);
-
-
-
-
-                            return response()->json([
-                                'data' => [
-                                    'type' => $category,
-                                    'id' => $review->id,
-                                    'attributes' => [
-                                        'name' => $review->name,
-                                        'rating' => $review->rating,
-                                        'description' => $review->description,
-                                        'created_at' => $review->created_at->toIso8601String(),
-
-
-
-
-
-                                    ],
-                                ],
-                            ]);
-
-
-
-
-                            break;
 
 
 

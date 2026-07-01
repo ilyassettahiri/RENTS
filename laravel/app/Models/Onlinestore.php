@@ -35,7 +35,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -218,11 +218,7 @@ class Onlinestore extends Model
 
 
 
-    public function cameras(): HasMany {
 
-
-        return $this->hasMany(Camera::class);
-    }
 
 
 

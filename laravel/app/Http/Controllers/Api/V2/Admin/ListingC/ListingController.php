@@ -54,7 +54,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -255,7 +255,7 @@ class ListingController extends JsonApiController
             $category = $request->input('data.attributes.category');
             $city = strtolower($request->input('data.attributes.city'));
 
-            /*$manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -347,14 +347,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }*/
+            }
 
 
 
 
 
 
-            if ($request->hasFile('data.attributes.images')) {
+            /*if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -368,7 +368,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }
+            }*/
 
 
 
@@ -567,111 +567,6 @@ class ListingController extends JsonApiController
                 break;
 
 
-
-
-
-
-
-            case 'cameras':
-
-
-                $camerasData = $request->input('data.attributes.cameras');
-
-
-
-
-                                $camera = new Camera();
-
-
-
-
-                                // Storing additional data from camerasData
-                                $camera->photo_size = $camerasData['photoSize'] ?? null;
-                                $camera->sensor_size = $camerasData['sensorSize'] ?? null;
-                                $camera->image_stabilization = $camerasData['imageStabilization'] ?? null;
-                                $camera->shutter_speed = $camerasData['shutterSpeed'] ?? null;
-                                $camera->exposure_control = $camerasData['exposureControl'] ?? null;
-                                $camera->image_resolution = $camerasData['imageResolution'] ?? null;
-                                $camera->condition = $camerasData['condition'] ?? null;
-                                $camera->connectivity = is_array($camerasData['connectivity']) ? implode(', ', $camerasData['connectivity']) : $camerasData['connectivity'];
-                                $camera->memory = $camerasData['memory'] ?? null;
-                                $camera->lens = $camerasData['lens'] ?? null;
-
-
-                                $camera->more_details = is_array($camerasData['moreDetails']) ? implode(', ', $camerasData['moreDetails']) : $camerasData['moreDetails'];
-
-
-
-                                $camera->save();
-
-
-
-                                $listing = $camera->listing()->create([
-                                      'category'       => $category,
-                                    'title'          => $title,
-                                    'price'          => $price,
-                                    'currency'       => $currency,
-                                    'per'            => $per,
-                                    'phone'          => $phone,
-                                    'city'           => $city,
-                                    'zip'            => $zip,
-                                    'description'    => $description,
-                                    'picture'        => $thumb,
-                                    'url'            => $url,
-                                    'user_id'        => $user->id,
-                                    'onlinestore_id' => $onlinestore_id,
-
-
-                                    'meta_description' => $seo,
-
-                                    'address' => $address,
-
-
-
-                                    'startdate'  => $startdate,
-                                    'enddate' => $enddate,
-
-
-                                    'questiona'   => $questiona,
-                                    'answera'     => $answera,
-
-                                    'questionb'   => $questionb,
-                                    'answerb'     => $answerb,
-
-                                    'questionc'   => $questionc,
-                                    'answerc'     => $answerc,
-
-
-                                    'policiea'    => $policiea,
-                                    'policieb'    => $policieb,
-                                    'policiec'    => $policiec,
-                                    'policied'    => $policied,
-                                ]);
-
-
-
-                                foreach ($imagePathslarge as $index => $largePath) {
-
-                                    $smallPath = $imagePathssmall[$index];
-                                    $xlargePath = $imagePathsxlarge[$index];
-
-
-
-
-                                    $listingsimg = new Listingsimg();
-                                    $listingsimg->listing_id = $listing->id;
-                                    $listingsimg->picture = $largePath;
-                                    $listingsimg->picturesmall = $smallPath;
-                                    $listingsimg->picturesxlarge = $xlargePath;
-                                    $listingsimg->alttext = "{$title} - {$category} for rent in {$city} - RENTS.ma" ;
-
-                                    $listingsimg->save();
-                                }
-
-
-
-
-                break;
 
 
 
@@ -2673,47 +2568,6 @@ class ListingController extends JsonApiController
                 break;
 
 
-
-
-
-
-
-            case 'cameras':
-
-
-                                $camerasData = $request->input('attributes.cameras');
-
-
-
-
-                                $camera = $listable;
-
-
-                                // Storing additional data from camerasData
-                                $camera->photo_size = $camerasData['photoSize'] ?? null;
-                                $camera->sensor_size = $camerasData['sensorSize'] ?? null;
-                                $camera->image_stabilization = $camerasData['imageStabilization'] ?? null;
-                                $camera->shutter_speed = $camerasData['shutterSpeed'] ?? null;
-                                $camera->exposure_control = $camerasData['exposureControl'] ?? null;
-                                $camera->image_resolution = $camerasData['imageResolution'] ?? null;
-                                $camera->condition = $camerasData['condition'] ?? null;
-                                $camera->connectivity = is_array($camerasData['connectivity']) ? implode(', ', $camerasData['connectivity']) : $camerasData['connectivity'];
-                                $camera->memory = $camerasData['memory'] ?? null;
-                                $camera->lens = $camerasData['lens'] ?? null;
-
-
-                                $camera->more_details = is_array($camerasData['moreDetails']) ? implode(', ', $camerasData['moreDetails']) : $camerasData['moreDetails'];
-
-
-
-                                $camera->save();
-
-
-
-
-
-
-                break;
 
 
 

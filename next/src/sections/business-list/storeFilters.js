@@ -14,7 +14,7 @@ export const STORE_CATEGORIES = [
 
   { value: 'boats',         label: 'Boats' },
 
-  { value: 'cameras',       label: 'Cameras' },
+
 
   { value: 'caravans',      label: 'Caravans' },
 

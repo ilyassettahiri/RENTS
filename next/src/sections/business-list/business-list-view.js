@@ -87,7 +87,7 @@ const categories = [
 
 
 
-  { value: 'cameras', label: 'Cameras' },
+
 
 
 

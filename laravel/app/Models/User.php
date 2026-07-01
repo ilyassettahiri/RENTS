@@ -49,7 +49,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -239,13 +239,6 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
 
-
-
-    public function cameras(): HasMany {
-
-
-        return $this->hasMany(Cameras::class);
-    }
 
 
 

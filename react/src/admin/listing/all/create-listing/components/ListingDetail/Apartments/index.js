@@ -84,7 +84,6 @@ const ApartmentKitchen = [
 ];
 const ApartmentSecuritySystem = [
   { value: 'Alarm Systems', label: 'Alarm Systems' },
-  { value: 'Surveillance Cameras (CCTV)', label: 'Surveillance Cameras (CCTV)' },
   { value: 'Smart Home Security Systems', label: 'Smart Home Security Systems' },
   { value: 'Access Control Systems', label: 'Access Control Systems' },
   { value: 'Motion Sensor Lights', label: 'Motion Sensor Lights' },

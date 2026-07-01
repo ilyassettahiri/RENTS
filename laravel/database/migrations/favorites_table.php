@@ -38,7 +38,6 @@ return new class extends Migration
 
 
 
-            $table->foreignId('camera_id')->nullable();
 
             $table->foreignId('tour_id')->nullable();
 

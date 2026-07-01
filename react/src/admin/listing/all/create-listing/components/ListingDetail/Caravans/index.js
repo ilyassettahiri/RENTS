@@ -45,7 +45,6 @@ export {
 const MoreDetails = [
   { value: 'GPS', label: 'GPS' },
   { value: 'Speed Regulator', label: 'Speed Regulator' },
-  { value: 'Rearview Camera', label: 'Rearview Camera' },
   { value: 'Board Computer', label: 'Board Computer' },
   { value: 'Air Conditioning', label: 'Air Conditioning' },
   { value: 'Heating System', label: 'Heating System' },
@@ -125,7 +124,6 @@ const CaravanFurniture = [
 
 const CaravanAccessories = [
   { value: 'GPS', label: 'GPS' },
-  { value: 'Camera', label: 'Camera' },
   { value: 'TV', label: 'TV' },
   { value: 'Mosquito Net', label: 'Mosquito Net' },
   { value: 'Bicycle Rack', label: 'Bicycle Rack' },

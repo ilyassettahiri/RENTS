@@ -119,7 +119,6 @@ const BoatsSecurity = [
   { value: 'Fire extinguishers', label: 'Fire extinguishers' },
   { value: 'First aid kit', label: 'First aid kit' },
   { value: 'Emergency beacon', label: 'Emergency beacon' },
-  { value: 'Security camera', label: 'Security camera' }
 ];
 
 const BoatsNavigation = [

@@ -104,12 +104,12 @@ const pageLinks = [
     subheader: 'Electronic',
     items: [
 
-      { value: 'cameras', title: 'Cameras',  },
+
 
       { value: 'boats', title: 'Boats',  },
 
       { value: 'airport-taxis', title: 'Airport Taxis',  },
-      { value: 'pressure-washers', title: 'Pressure Washers',  },
+
 
     ],
   },

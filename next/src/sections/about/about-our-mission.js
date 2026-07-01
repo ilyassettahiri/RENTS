@@ -44,7 +44,7 @@ export default function AboutOurMission({ profilePicture, third, last }) {
             <br /><br />
             <strong>Experiences:</strong> Explore Morocco like never before. From guided tours and adventure activities to local experiences, RENTS.ma helps you book unforgettable moments.
             <br /><br />
-            <strong>Equipment Rentals:</strong> Need a tool, camera, or sports gear? We have a selection of equipment rentals available to make sure you’re fully equipped for any project or adventure.
+            <strong>Equipment Rentals:</strong> Need a tool, or sports gear? We have a selection of equipment rentals available to make sure you’re fully equipped for any project or adventure.
           </Typography>
         </Grid>
 

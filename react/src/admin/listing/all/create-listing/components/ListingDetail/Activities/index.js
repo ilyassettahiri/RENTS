@@ -88,7 +88,6 @@ const ActivityEquipment = [
   { value: 'Surfboard', label: 'Surfboard' },
   { value: 'Ski/Snowboard Equipment', label: 'Ski/Snowboard Equipment' },
   { value: 'Binoculars', label: 'Binoculars' },
-  { value: 'Camera', label: 'Camera' },
   { value: 'Backpack', label: 'Backpack' },
   { value: 'Tent', label: 'Tent' },
   { value: 'Sleeping Bag', label: 'Sleeping Bag' }

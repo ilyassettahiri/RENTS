@@ -101,13 +101,6 @@ public function surfs(): HasMany {
 
 
 
-public function cameras(): HasMany {
-
-
-    return $this->hasMany(Camera::class);
-}
-
-
 
 
 

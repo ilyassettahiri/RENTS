@@ -42,7 +42,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -222,59 +222,6 @@ class DetailListingController extends Controller
 
 
 
-
-
-            case 'cameras':
-
-                $this->listingcategory = Camera::where('url', $url)->first();
-                            $this->reservations = $this->listingcategory->reservation()->orderBy('reservationstart')->get();
-
-
-
-
-                                            return response()->json([
-                                                'data' => [
-                                                    'type' => $this->category,
-                                                    'id' => $this->listingcategory->id,
-                                                    'attributes' => [
-                                                        'title' => $this->listingcategory->title,
-                                                        'price' => $this->listingcategory->price,
-                                                        'description' => $this->listingcategory->description,
-                                                        'startdate' => $this->listingcategory->startdate,
-                                                        'enddate' => $this->listingcategory->enddate,
-                                                        'address' => $this->listingcategory->address,
-                                                        'city' => $this->listingcategory->city,
-                                                        'country' => $this->listingcategory->country,
-                                                        'created_at' => $this->listingcategory->created_at,
-                                                        'status' => $this->listingcategory->status,
-                                                        'url' => $this->listingcategory->url,
-                                                        'id' => $this->listingcategory->id,
-
-                                                        'zip' => $this->listingcategory->zip,
-                                                        'category' => $this->category,
-                                                        'reservations' => $this->reservations->map(function ($reservation) {
-                                                            return [
-                                                                'start' => $reservation->reservationstart,
-                                                                'end' => $reservation->reservationsend, 'id' => $reservation->id,
-                                                                'name' => $reservation->name,  // Include reservation name
-
-                                                            ];
-                                                        }),
-
-
-
-                                                        'images' => Camerasimg::where('camera_id', $this->listingcategory->id)->get()->map(function ($image) {
-                                                            return $image->picture;
-                                                        }),
-                                                    ],
-                                                ],
-                                            ]);
-
-
-
-
-
-                break;
 
 
 

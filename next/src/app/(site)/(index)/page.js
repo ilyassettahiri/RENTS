@@ -210,7 +210,7 @@ export default async function HomePage() {
 
         For water sports, browse surfboard rentals and jet ski rentals along the Atlantic coast, or secure a boat charter for fishing or leisure in Dakhla’s lagoons. Kayaks, paddleboards, and windsurfing equipment are also widely available.
 
-        Electronics and camera rentals include DSLR cameras, mirrorless setups, laptops, tablets, sound systems, and projectors—ideal for events, content creators, or business presentations.
+        Electronics and  rentals include DSLR , mirrorless setups, laptops, tablets, sound systems, and projectors—ideal for events, content creators, or business presentations.
 
         Planning a party or corporate event? Our event rentals feature tents, chairs, tables, lighting, sound systems, and décor to suit weddings, conferences, and festivals.
 

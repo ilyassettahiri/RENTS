@@ -90,7 +90,7 @@ const categories = [
 
   { value: 'caravans', label: 'Caravans' },
 
-  { value: 'cameras', label: 'Cameras' },
+
 
 
 
@@ -137,14 +137,13 @@ const seoCategoryMap = {
 
 
 
-  cameras:           'camera',
 
 
 
 
 
 
-  'power-tools':     'power-tool',
+
 
 
 };

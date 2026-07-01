@@ -40,7 +40,6 @@ use App\JsonApi\V2\Reservations\ReservationSchema;
 use App\JsonApi\V2\Activities\ActivitySchema;
 use App\JsonApi\V2\Apartments\ApartmentSchema;
 use App\JsonApi\V2\Boats\BoatSchema;
-use App\JsonApi\V2\Cameras\CameraSchema;
 use App\JsonApi\V2\Caravans\CaravanSchema;
 use App\JsonApi\V2\Cars\CarSchema;
 
@@ -172,7 +171,6 @@ class Server extends BaseServer
             ActivitySchema::class,
             ApartmentSchema::class,
             BoatSchema::class,
-            CameraSchema::class,
             CaravanSchema::class,
             CarSchema::class,
 

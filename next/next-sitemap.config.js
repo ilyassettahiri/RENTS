@@ -71,7 +71,7 @@ const config = {
 
       { value: 'caravans', label: 'Caravans' },
 
-      { value: 'cameras', label: 'Cameras' },
+
 
 
 
@@ -119,7 +119,7 @@ const config = {
 
 
 
-      cameras:           'camera',
+
 
 
 

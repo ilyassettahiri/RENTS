@@ -34,9 +34,7 @@ const seoCategoryMap = {
   riad:            'Riad',
   scooter:         'Scooter',
   caravan:         'Caravan',
-  'electrical-tool':'Electrical tool',
-  'mechanical-tool':'Mechanical tool',
-  camera:          'Camera',
+
 };
 
 

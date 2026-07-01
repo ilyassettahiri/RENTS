@@ -41,7 +41,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -232,91 +232,6 @@ class EditListingController extends Controller
 
 
 
-
-
-
-
-
-            case 'cameras':
-
-
-
-
-                                return response()->json([
-                                    'data' => [
-                                        'type' => $this->category,
-                                        'id' => $this->listing->id,
-                                        'attributes' => [
-                                            'title' => $this->listing->title,
-                                            'seo' => $this->listing->meta_description,
-                                            'price' => $this->listing->price,
-                                            'description' => $this->listing->description,
-                                            'startdate' => $this->listing->startdate,
-                                            'enddate' => $this->listing->enddate,
-                                            'address' => $this->listing->address,
-                                            'city' => $this->listing->city,
-                                            'phone' => $this->listing->phone,
-                                            'currency' => $this->listing->currency,
-                                            'per' => $this->listing->per,
-
-
-                                                            // QA fields
-                                            'questiona' => $this->listing->questiona,
-                                            'answera'   => $this->listing->answera,
-
-                                            'questionb' => $this->listing->questionb,
-                                            'answerb'   => $this->listing->answerb,
-
-                                            'questionc' => $this->listing->questionc,
-                                            'answerc'   => $this->listing->answerc,
-
-                                            // Policy fields
-                                            'policiea'  => $this->listing->policiea,
-                                            'policieb'  => $this->listing->policieb,
-                                            'policiec'  => $this->listing->policiec,
-                                            'policied'  => $this->listing->policied,
-
-
-                                            'status' => $this->listing->status,
-                                            'country' => $this->listing->country,
-
-                                            'cameras' => [
-                                                'photoSize' => $this->listingcategory->photo_size,
-                                                'sensorSize' => $this->listingcategory->sensor_size,
-                                                'imageStabilization' => $this->listingcategory->image_stabilization,
-                                                'shutterSpeed' => $this->listingcategory->shutter_speed,
-                                                'exposureControl' => $this->listingcategory->exposure_control,
-                                                'imageResolution' => $this->listingcategory->image_resolution,
-                                                'condition' => $this->listingcategory->condition,
-                                                'connectivity' => $this->listingcategory->connectivity,
-                                                'memory' => $this->listingcategory->memory,
-                                                'lens' => $this->listingcategory->lens,
-                                                'moreDetails' => $this->listingcategory->more_details,
-                                            ],
-
-
-
-                                            'id' => $this->listing->id,
-                                            'url' => $this->listing->url,
-                                            'created_at' => $this->listing->created_at,
-
-                                            'zip' => $this->listing->zip,
-                                            'category' => $this->category,
-
-
-
-                                            'images' => $this->listing->listingsimg->map(function ($image) {
-                                                return $image->picture;
-                                            }),
-
-                                        ],
-                                    ],
-                                ]);
-
-
-
-
-                break;
 
 
 

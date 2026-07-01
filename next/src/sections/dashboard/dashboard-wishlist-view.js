@@ -53,7 +53,7 @@ const categories = [
 
   'Boats',
 
-  'Cameras',
+
 
   'Caravans',
   'Cars',

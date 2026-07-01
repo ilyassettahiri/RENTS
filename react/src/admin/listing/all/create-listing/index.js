@@ -39,7 +39,6 @@ import FormField from "admin/components/FormField";
 import Surfs from 'admin/listing/all/create-listing/components/ListingDetail/Surfs';
 
 
-import Cameras from 'admin/listing/all/create-listing/components/ListingDetail/Cameras';
 
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
 import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
@@ -74,7 +73,6 @@ const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
 
-const CamerasIcon = `${imagePath}/categories/Cameras.svg`;
 
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
@@ -102,7 +100,6 @@ export {
   
   SurfsIcon,
   
-  CamerasIcon,
   
   
   ToursIcon,
@@ -205,20 +202,6 @@ function CreateListing() {
     
   
 
-    const [camerasData, setCamerasData] = useState({
-      photoSize: '',
-      sensorSize: '',
-      imageStabilization: '',
-      shutterSpeed: '',
-      exposureControl: '',
-      imageResolution: '',
-      condition: '',
-      connectivity: [],
-      memory: '',
-      lens: '',
-      moreDetails: [],
-
-    });
     
 
 
@@ -966,14 +949,7 @@ function CreateListing() {
   
   
  
-  
-  const updateCamerasData = (field, value) => {
-    setCamerasData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
+ 
   
   
 
@@ -1131,8 +1107,6 @@ function CreateListing() {
       switch (selectedCategory.value) {
           case 'surf':
             return <Surfs onDataChange={updateSurfsData} initialState={surfsData} isOpen={false}/>;
-          case 'cameras':
-            return <Cameras onDataChange={updateCamerasData} initialState={camerasData} isOpen={false}/>;
           case 'tours':
             return <Tours onDataChange={updateToursData} initialState={toursData} isOpen={false}/>;
           case 'apartments':
@@ -1613,12 +1587,7 @@ function CreateListing() {
         });
         break;
       
-      
-      case 'cameras':
-        Object.keys(camerasData).forEach(key => {
-          formData.append(`data[attributes][cameras][${key}]`, camerasData[key]);
-        });
-        break;
+     
       
       
       
@@ -1800,7 +1769,6 @@ function CreateListing() {
                             { value: "villas", label: t("Villas"), icon: VillasIcon },
                             { value: "services", label: t("Services"), icon: ServicesIcon },
                             
-                            { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
                             { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                             
                             { value: "surf", label: t("Surf"), icon: SurfsIcon },

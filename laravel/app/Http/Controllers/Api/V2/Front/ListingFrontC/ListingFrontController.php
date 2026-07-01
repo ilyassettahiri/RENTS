@@ -54,7 +54,7 @@ use App\Models\Surf  ;
 
 
 
-use App\Models\Camera  ;
+
 
 use App\Models\Tour  ;
 
@@ -270,53 +270,6 @@ class ListingFrontController extends JsonApiController
 
 
 
-
-
-
-
-
-            case 'cameras':
-
-
-
-
-
-                        $specifications = [
-
-
-                                        'model' => $listingcategory->listable?->photo_size,
-                                        'sensor_size' => $listingcategory->listable?->sensor_size,
-                                        'image_stabilization' => $listingcategory->listable?->image_stabilization,
-                                        'shutter_speed' => $listingcategory->listable?->shutter_speed,
-                                        'exposure_control' => $listingcategory->listable?->exposure_control,
-                                        'image_resolution' => $listingcategory->listable?->image_resolution,
-                                        'condition' => $listingcategory->listable?->condition,
-                                        'connectivity' => $listingcategory->listable?->connectivity,
-                                        'memory' => $listingcategory->listable?->memory,
-                                        'lens' => $listingcategory->listable?->lens,
-                                        'more_details' => $listingcategory->listable?->more_details,
-
-                                    ];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                break;
 
 
 

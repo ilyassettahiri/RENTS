@@ -128,14 +128,10 @@ class PermissionsSeeder extends Seeder
 
 
 
-        // Cameras permissions
-        Permission::create(['name' => 'view cameras']);
-        Permission::create(['name' => 'create cameras']);
-        Permission::create(['name' => 'edit cameras']);
-        Permission::create(['name' => 'delete cameras']);
 
 
-        // Cameras permissions
+
+
         Permission::create(['name' => 'view tours']);
         Permission::create(['name' => 'create tours']);
         Permission::create(['name' => 'edit tours']);
@@ -370,10 +366,10 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view cameras',
-            'create cameras',
-            'edit cameras',
-            'delete cameras',
+
+
+
+
 
 
 
@@ -739,10 +735,10 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view cameras',
-            'create cameras',
-            'edit cameras',
-            'delete cameras',
+
+
+
+
 
 
 
@@ -1109,10 +1105,10 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view cameras',
-            'create cameras',
-            'edit cameras',
-            'delete cameras',
+
+
+
+
 
 
 
@@ -1412,7 +1408,7 @@ class PermissionsSeeder extends Seeder
 
 
 
-            'view cameras',
+
 
 
 

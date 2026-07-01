@@ -66,7 +66,7 @@ export const pageLinks = [
     subheader: 'Electronic',
     items: [
 
-      { value: 'cameras', title: 'Cameras',  },
+
 
 
       { value: 'motorcycles', title: 'Motorcycles',  },

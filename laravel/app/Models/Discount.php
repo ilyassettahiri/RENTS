@@ -126,11 +126,7 @@ class Discount extends Model
 
 
 
-    public function cameras(): HasMany {
 
-
-        return $this->hasMany(Camera::class);
-    }
 
 
 

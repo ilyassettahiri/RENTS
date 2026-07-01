@@ -34,7 +34,6 @@ const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
 // Define the dynamic paths for each image
 const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
-const CamerasIcon = `${imagePath}/categories/Cameras.svg`;
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
 const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 const RiadsIcon = `${imagePath}/categories/Riads.svg`;
@@ -56,7 +55,6 @@ export {
   
   SurfsIcon,
   
-  CamerasIcon,
  
   
   ToursIcon,
@@ -804,7 +802,6 @@ function DetailStore() {
                                         { value: "riads", label: t("Riads"), icon: RiadsIcon },
                                         { value: "villas", label: t("Villas"), icon: VillasIcon },
                                         { value: "services", label: t("Services"), icon: ServicesIcon },
-                                        { value: "cameras", label: t("Cameras"), icon: CamerasIcon },
                                         { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                         { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                         { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
