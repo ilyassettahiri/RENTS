@@ -209,6 +209,50 @@ function EditListing() {
 
 
 
+
+
+        const [motosData, setMotosData] = useState({
+      
+          brand: '',
+          model: '',
+          
+          year: '',
+
+          type: '',
+
+          gearbox: '',
+          autonomy: '',
+          
+          power: '',
+          speed: '',
+
+
+          clothing: '',
+
+
+          engine_cc: '', 
+
+          insurance: '',
+          
+                  
+                  
+              
+              
+            
+
+      
+          includes_top_box: false,
+          has_surf_rack: false, 
+          requires_motorcycle_license: false,
+
+
+          more_details: '',
+
+        });
+
+
+
+
  
 
   const [activitiesData, setActivitiesData] = useState({
@@ -343,23 +387,6 @@ function EditListing() {
 
 
  
-  
-
-  const [motosData, setMotosData] = useState({
-    motoTypes: '',
-    brand: '',
-
-    condition: '',
-    gearbox: '',
-    
-    insurance: '',
-    power: '',
-    speed: '',
-    toolkit: [],
-    intercom: '',
-    moreDetails: [],
-
-  });
   
   
 
@@ -1419,16 +1446,26 @@ function EditListing() {
           case 'motorcycles': {
             
             setMotosData({
-              condition: fetchedData.motos.condition || '',
-              motoTypes: fetchedData.motos.motoTypes || '',
+              
               brand: fetchedData.motos.brand || '',
+              model: fetchedData.motos.model || '',
+              year: fetchedData.motos.year || '',
+              type: fetchedData.motos.type || '',
               gearbox: fetchedData.motos.gearbox || '',
-              insurance: fetchedData.motos.insurance || '',
+              autonomy: fetchedData.motos.autonomy || '',
               power: fetchedData.motos.power || '',
               speed: fetchedData.motos.speed || '',
-              toolkit: fetchedData.motos.toolkit || '',
-              intercom: fetchedData.motos.intercom || '',
-              moreDetails: fetchedData.motos.moreDetails || [],
+              clothing: fetchedData.motos.clothing || '',
+              engine_cc: fetchedData.motos.engine_cc || '',
+              insurance: fetchedData.motos.insurance || '',
+              
+              // Fallback directly to false for boolean checkboxes
+              includes_top_box: fetchedData.motos.includes_top_box ?? false,
+              has_surf_rack: fetchedData.motos.has_surf_rack ?? false,
+              requires_motorcycle_license: fetchedData.motos.requires_motorcycle_license ?? false,
+              
+              more_details: fetchedData.motos.more_details || '',
+
             });
 
             break;
@@ -2355,31 +2392,43 @@ function EditListing() {
 
                                       value={{ value: selectedCategory.value, label: t(selectedCategory.value) }}
                                       options={[
-                            
-                                        
-                                        { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                                        { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
-                                        { value: "cars", label: t("Cars"), icon: CarsIcon },
-                                        { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
-                                        { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
-                                        { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
-                                        { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
-                                        { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
-                                        { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
+                                                                  
+                                                { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
                                       
-                                       
-                                        { value: "riads", label: t("Riads"), icon: RiadsIcon },
-                                        
-                                        { value: "villas", label: t("Villas"), icon: VillasIcon },
-                                        { value: "services", label: t("Services"), icon: ServicesIcon },
-                                        
-                                        { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                                        { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                                        { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
-                                        { value: "tours", label: t("Tours"), icon: ToursIcon },
-
-
+                                                { value: "cars", label: t("Cars"), icon: CarsIcon },
+                                      
+                                                { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
+                                      
+                                                { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
+                                      
+                                                { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
+                                      
+                                                { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
+                                      
+                                                { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
+                                                                  
+                                                                  
+                                                { value: "riads", label: t("Riads"), icon: RiadsIcon },
+                                                                  
+                                                { value: "villas", label: t("Villas"), icon: VillasIcon },
+                                      
+                                                { value: "services", label: t("Services"), icon: ServicesIcon },
+                                                                  
+                                                { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
+                                                                  
+                                                { value: "surf", label: t("Surf"), icon: SurfsIcon },
+                                      
+                                                { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
+                                                                  
+                                                { value: "tours", label: t("Tours"), icon: ToursIcon },
+                                      
+                                                { value: "boats", label: t("Boats"), icon: BoatsIcon },
+                                                                  
+                                                { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
+                                      
+                                      
                                       ]}
+                                      
 
 
 

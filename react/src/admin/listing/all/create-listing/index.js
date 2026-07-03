@@ -145,6 +145,45 @@ function CreateListing() {
 
 
 
+        const [motosData, setMotosData] = useState({
+      
+          brand: '',
+          model: '',
+          
+          year: '',
+
+          type: '',
+
+          gearbox: '',
+          autonomy: '',
+          
+          power: '',
+          speed: '',
+
+
+          clothing: '',
+
+
+          engine_cc: '', 
+
+          insurance: '',
+          
+                  
+                  
+              
+              
+            
+
+      
+          includes_top_box: false,
+          has_surf_rack: false, 
+          requires_motorcycle_license: false,
+
+
+          more_details: '',
+
+        });
+
 
 
    
@@ -236,22 +275,6 @@ function CreateListing() {
     
     
 
-    const [motosData, setMotosData] = useState({
-      motoTypes: '',
-      brand: '',
-
-      condition: '',
-      gearbox: '',
-      
-      insurance: '',
-      power: '',
-      speed: '',
-      toolkit: [],
-      intercom: '',
-      moreDetails: [],
-
-    });
-
 
 
     const [transportationsData, setTransportationsData] = useState({
@@ -268,7 +291,7 @@ function CreateListing() {
       
       duration: [],
       
-      moreDetails: [],
+      more_details: [],
 
     });
     
@@ -1752,29 +1775,39 @@ function CreateListing() {
                           placeholder={t("Select Category")}
                           options={[
                             
-
-                            { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                            { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
-                            { value: "cars", label: t("Cars"), icon: CarsIcon },
                             { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
+
+                            { value: "cars", label: t("Cars"), icon: CarsIcon },
+
                             { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
+
                             { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
+
                             { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
+
                             { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
+
                             { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
                             
                             
                             { value: "riads", label: t("Riads"), icon: RiadsIcon },
                             
                             { value: "villas", label: t("Villas"), icon: VillasIcon },
+
                             { value: "services", label: t("Services"), icon: ServicesIcon },
                             
                             { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                             
                             { value: "surf", label: t("Surf"), icon: SurfsIcon },
+
                             { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
                             
                             { value: "tours", label: t("Tours"), icon: ToursIcon },
+
+                            { value: "boats", label: t("Boats"), icon: BoatsIcon },
+
+                            { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
+
 
                           ]}
 

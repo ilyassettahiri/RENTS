@@ -1723,33 +1723,34 @@ class ListingController extends JsonApiController
                                 $moto = new Moto();
 
 
-                                // Storing additional data from motosData
-                                $moto->condition = $motosData['condition'] ?? null;
-
-                                $moto->type = $motosData['motoTypes'] ?? null;
-
-                                $moto->brand_name = $motosData['brand'] ?? null;
+                                $moto->brand = $motosData['brand'] ?? null;
+                                $moto->model = $motosData['model'] ?? null;
+                                $moto->type = $motosData['type'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
-                                $moto->insurance = $motosData['insurance'] ?? null;
+                                $moto->autonomy = $motosData['autonomy'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
-                                $moto->speed = $motosData['speed'] ?? null;
+                                $moto->clothing = $motosData['clothing'] ?? null;
+                                $moto->insurance = $motosData['insurance'] ?? null;
+                                $moto->more_details = $motosData['more_details'] ?? null; // Now handles direct string input flawlessly
 
+                                // 2. NUMERIC DATA TYPE CASTING
+                                // Cleanly casts strings into integers for your unsignedSmallInteger columns
+                                $moto->year = isset($motosData['year']) && $motosData['year'] !== '' ? (int)$motosData['year'] : null;
+                                $moto->speed = isset($motosData['speed']) && $motosData['speed'] !== '' ? (int)$motosData['speed'] : null;
+                                $moto->engine_cc = isset($motosData['engine_cc']) && $motosData['engine_cc'] !== '' ? (int)$motosData['engine_cc'] : null;
 
-                                $moto->toolkit = is_array($motosData['toolkit']) ? implode(', ', $motosData['toolkit']) : $motosData['toolkit'];
-
-                                $moto->intercom = $motosData['intercom'] ?? null;
-
-
-                                $moto->more_details = is_array($motosData['moreDetails']) ? implode(', ', $motosData['moreDetails']) : $motosData['moreDetails'];
-
-
+                                // 3. BOOLEAN DATA FLAGGING
+                                // Validates and stores the checkbox states securely as 0 or 1
+                                $moto->includes_top_box = filter_var($motosData['includes_top_box'] ?? false, FILTER_VALIDATE_BOOLEAN);
+                                $moto->has_surf_rack = filter_var($motosData['has_surf_rack'] ?? false, FILTER_VALIDATE_BOOLEAN);
+                                $moto->requires_motorcycle_license = filter_var($motosData['requires_motorcycle_license'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
                                 $moto->save();
 
 
 
                                 $listing = $moto->listing()->create([
-                                      'category'       => $category,
+                                    'category'       => $category,
                                     'title'          => $title,
                                     'price'          => $price,
                                     'currency'       => $currency,
@@ -3081,22 +3082,29 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from motosData
-                                $moto->condition = $motosData['condition'] ?? null;
-                                $moto->brand_name = $motosData['brand'] ?? null;
-                                $moto->type = $motosData['motoTypes'] ?? null;
 
+
+                                $moto->brand = $motosData['brand'] ?? null;
+                                $moto->model = $motosData['model'] ?? null;
+                                $moto->type = $motosData['type'] ?? null;
                                 $moto->gearbox = $motosData['gearbox'] ?? null;
-                                $moto->insurance = $motosData['insurance'] ?? null;
+                                $moto->autonomy = $motosData['autonomy'] ?? null;
                                 $moto->power = $motosData['power'] ?? null;
-                                $moto->speed = $motosData['speed'] ?? null;
+                                $moto->clothing = $motosData['clothing'] ?? null;
+                                $moto->insurance = $motosData['insurance'] ?? null;
+                                $moto->more_details = $motosData['more_details'] ?? null; // Now handles direct string input flawlessly
 
-                                $moto->toolkit = is_array($motosData['toolkit']) ? implode(', ', $motosData['toolkit']) : $motosData['toolkit'];
+                                // 2. NUMERIC DATA TYPE CASTING
+                                // Cleanly casts strings into integers for your unsignedSmallInteger columns
+                                $moto->year = isset($motosData['year']) && $motosData['year'] !== '' ? (int)$motosData['year'] : null;
+                                $moto->speed = isset($motosData['speed']) && $motosData['speed'] !== '' ? (int)$motosData['speed'] : null;
+                                $moto->engine_cc = isset($motosData['engine_cc']) && $motosData['engine_cc'] !== '' ? (int)$motosData['engine_cc'] : null;
 
-                                $moto->intercom = $motosData['intercom'] ?? null;
-
-
-                                $moto->more_details = is_array($motosData['moreDetails']) ? implode(', ', $motosData['moreDetails']) : $motosData['moreDetails'];
+                                // 3. BOOLEAN DATA FLAGGING
+                                // Validates and stores the checkbox states securely as 0 or 1
+                                $moto->includes_top_box = filter_var($motosData['includes_top_box'] ?? false, FILTER_VALIDATE_BOOLEAN);
+                                $moto->has_surf_rack = filter_var($motosData['has_surf_rack'] ?? false, FILTER_VALIDATE_BOOLEAN);
+                                $moto->requires_motorcycle_license = filter_var($motosData['requires_motorcycle_license'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
 
 

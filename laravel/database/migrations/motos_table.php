@@ -16,30 +16,48 @@ return new class extends Migration
 
 
 
-            $table->string('brand_name')->nullable();
+            $table->string('brand')->nullable();
             $table->string('model')->nullable();
-            $table->integer('year')->nullable();
-            $table->string('weight')->nullable();
-            $table->string('condition')->nullable();
-            $table->string('insurance')->nullable();
-            $table->string('gearbox')->nullable();
-            $table->string('autonomy')->nullable();
-            $table->string('handguards')->nullable();
-            $table->string('intercom')->nullable();
-            $table->string('passenger_helmet')->nullable();
-            $table->string('clothing')->nullable();
-            $table->string('more_details')->nullable();
 
-            $table->string('power')->nullable();
-
-            $table->string('speed')->nullable();
+            $table->unsignedSmallInteger('year')->nullable();
 
             $table->string('type')->nullable();
 
-            $table->string('toolkit')->nullable();
+            $table->string('gearbox')->nullable();
+            $table->string('autonomy')->nullable();
+
+            $table->string('power')->nullable();
+            $table->unsignedSmallInteger('speed')->nullable();
 
 
 
+            $table->string('clothing')->nullable();
+
+            $table->unsignedSmallInteger('engine_cc')->nullable()->index();
+
+            $table->string('insurance')->nullable();
+
+
+
+
+
+
+
+
+
+
+
+            $table->index(['brand', 'model']);
+            $table->index('type');
+            $table->index('gearbox');
+
+
+            $table->boolean('includes_top_box')->default(true)->index();
+            $table->boolean('has_surf_rack')->default(true)->index();
+            $table->boolean('requires_motorcycle_license')->default(false)->index();
+
+
+            $table->string('more_details')->nullable();
 
             $table->timestamps();
         });

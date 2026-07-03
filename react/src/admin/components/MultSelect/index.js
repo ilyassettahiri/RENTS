@@ -7,12 +7,11 @@ const MultSelect = ({ name, options, value, onChange }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
 
 
-
   // Ensure the value is always in the correct format
   useEffect(() => {
     if (Array.isArray(value)) {
+      setSelectedOptions(value.filter(Boolean));
       
-      setSelectedOptions(value);
     } else if (typeof value === 'string') {
       const processedValue = value.split(',').map((item) => item.trim());
       

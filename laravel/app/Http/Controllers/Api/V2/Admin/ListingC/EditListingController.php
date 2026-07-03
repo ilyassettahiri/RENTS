@@ -1232,17 +1232,22 @@ class EditListingController extends Controller
 
 
                                             'motos' => [
-                                                    'condition' => $this->listingcategory->condition,
-                                                    'brand' => $this->listingcategory->brand_name,
-                                                    'motoTypes' => $this->listingcategory->type,
+                                                    'brand'                       => $this->listingcategory->brand,
+                                                    'model'                       => $this->listingcategory->model,
+                                                    'year'                        => $this->listingcategory->year,
+                                                    'type'                        => $this->listingcategory->type,
+                                                    'gearbox'                     => $this->listingcategory->gearbox,
+                                                    'autonomy'                    => $this->listingcategory->autonomy,
+                                                    'power'                       => $this->listingcategory->power,
+                                                    'speed'                       => $this->listingcategory->speed,
+                                                    'clothing'                    => $this->listingcategory->clothing,
+                                                    'engine_cc'                   => $this->listingcategory->engine_cc,
+                                                    'insurance'                   => $this->listingcategory->insurance,
+                                                    'includes_top_box'            => $this->listingcategory->includes_top_box,
+                                                    'has_surf_rack'               => $this->listingcategory->has_surf_rack,
+                                                    'requires_motorcycle_license' => $this->listingcategory->requires_motorcycle_license,
+                                                    'more_details'                => $this->listingcategory->more_details,
 
-                                                    'gearbox' => $this->listingcategory->gearbox,
-                                                    'insurance' => $this->listingcategory->insurance,
-                                                    'power' => $this->listingcategory->power,
-                                                    'speed' => $this->listingcategory->speed,
-                                                    'toolkit' => $this->listingcategory->toolkit,
-                                                    'intercom' => $this->listingcategory->intercom,
-                                                    'moreDetails' => $this->listingcategory->more_details,
                                                 ],
 
 

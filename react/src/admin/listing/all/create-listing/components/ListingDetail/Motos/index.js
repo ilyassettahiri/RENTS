@@ -28,9 +28,9 @@ const icon6 = `${imagePath}/categoryicons/motos/maximum_speed.svg`;
 const icon7 = `${imagePath}/categoryicons/motos/power_in_watts.svg`;
 const icon8 = `${imagePath}/categoryicons/motos/toolkit.svg`;
 const icon9 = `${imagePath}/categoryicons/motos/transmission.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/cars/more_details.svg`;
 const icon12 = `${imagePath}/categoryicons/mobiliers/brand.svg`;
-const icon13 = `${imagePath}/categoryicons/motos/motocycle.svg`;
+const icon11 = `${imagePath}/categoryicons/motos/motocycle.svg`;
 
 
 
@@ -44,9 +44,9 @@ export {
   icon7,
   icon8,
   icon9,
-  icon30,
-  icon12,
-  icon13
+  icon10,
+  icon11,
+  icon12
 };
 
 
@@ -64,9 +64,6 @@ const MoreDetails = [
   { value: 'Integrated Dash Cam', label: 'Integrated Dash Cam' },
   { value: 'Alarm System', label: 'Alarm System' },
   { value: 'Quick Shifter', label: 'Quick Shifter' },
-  { value: 'Custom Seat', label: 'Custom Seat' },
-  { value: 'Luggage System', label: 'Luggage System' },
-  { value: 'Carbon Fiber Components', label: 'Carbon Fiber Components' }
 ];
 
 
@@ -76,19 +73,21 @@ const MotorcyclePower = [
   { value: 'Diesel', label: 'Diesel' },
   { value: 'Electric', label: 'Electric' }
 ];
-const MotorcycleSpeed = [
-  { value: '60 mph (97 km/h)', label: '60 mph (97 km/h)' },
-  { value: '100 mph (161 km/h)', label: '100 mph (161 km/h)' },
-  { value: '150 mph (241 km/h)', label: '150 mph (241 km/h)' },
-  { value: '200 mph (322 km/h)', label: '200 mph (322 km/h)' },
-  { value: '250 mph (402 km/h)', label: '250 mph (402 km/h)' }
+
+
+
+
+const MotorcycleClothing = [
+  { value: 'No Riding Gear Included', label: 'No Riding Gear Included' },
+  { value: 'Riding Gloves Included', label: 'Riding Gloves Included' },
+  { value: 'Protective Mesh/Textile Jacket', label: 'Protective Mesh/Textile Jacket' },
+  { value: 'Full Gear Set (Jacket- Gloves- Boots)', label: 'Full Gear Set (Jacket- Gloves- Boots)' },
+  { value: 'Waterproof Rain Suit', label: 'Waterproof Rain Suit' },
+  { value: 'High-Visibility Safety Vest', label: 'High-Visibility Safety Vest' },
+  { value: '1 Helmet Included', label: '1 Helmet Included' },
+  { value: '2 Helmets Included', label: '2 Helmets Included' },
 ];
-const MotorcycleCondition = [
-  { value: 'Excellent', label: 'Excellent' },
-  { value: 'Good', label: 'Good' },
-  { value: 'Fair', label: 'Fair' },
-  { value: 'Poor', label: 'Poor' }
-];
+
 
 
 const MotorcyclemotoTypes = [
@@ -96,37 +95,15 @@ const MotorcyclemotoTypes = [
   { value: 'cruiser', label: 'Cruiser' },
   { value: 'touring', label: 'Touring' },
   { value: 'standard', label: 'Standard' },
-  { value: 'dual-sport', label: 'Dual-Sport' },
   { value: 'off-road', label: 'Off-Road' },
   { value: 'dirt-bike', label: 'Dirt Bike' },
   { value: 'scooter', label: 'Scooter' },
   { value: 'moped', label: 'Moped' },
   { value: 'cafe-racer', label: 'Cafe Racer' },
-  { value: 'bagger', label: 'Bagger' },
-  { value: 'chopper', label: 'Chopper' },
-  { value: 'bobber', label: 'Bobber' },
-  { value: 'electric', label: 'Electric' },
-  { value: 'quad', label: 'Quad' },
   { value: 'enduro', label: 'Enduro' }
 ];
 
-const Motorcyclebrand = [
-  { value: 'honda', label: 'Honda' },
-  { value: 'yamaha', label: 'Yamaha' },
-  { value: 'suzuki', label: 'Suzuki' },
-  { value: 'kawasaki', label: 'Kawasaki' },
-  { value: 'ducati', label: 'Ducati' },
-  { value: 'bmw', label: 'BMW' },
-  { value: 'triumph', label: 'Triumph' },
-  { value: 'harley-davidson', label: 'Harley-Davidson' },
-  { value: 'aprilia', label: 'Aprilia' },
-  { value: 'ktm', label: 'KTM' },
-  { value: 'royal-enfield', label: 'Royal Enfield' },
-  { value: 'indian', label: 'Indian' },
-  { value: 'mv-agusta', label: 'MV Agusta' },
-  { value: 'norton', label: 'Norton' },
-  { value: 'other', label: 'Other' }
-];
+
 
 
 const MotorcycleInsurance = [
@@ -137,36 +114,14 @@ const MotorcycleInsurance = [
   { value: 'Medical Payments/PIP', label: 'Medical Payments/PIP' },
   { value: 'Accessory Coverage', label: 'Accessory Coverage' },
   { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
-  { value: 'Rental Reimbursement', label: 'Rental Reimbursement' }
 ];
-const MotorcycleToolkit = [
-  { value: 'Screwdrivers', label: 'Screwdrivers' },
-  { value: 'Wrenches', label: 'Wrenches' },
-  { value: 'Socket Set', label: 'Socket Set' },
-  { value: 'Adjustable Wrench', label: 'Adjustable Wrench' },
-  { value: 'Pliers', label: 'Pliers' },
-  { value: 'Hex Key Set', label: 'Hex Key Set' },
-  { value: 'Tire Pressure Gauge', label: 'Tire Pressure Gauge' },
-  { value: 'Tire Repair Kit', label: 'Tire Repair Kit' },
-  { value: 'Chain Maintenance Tools', label: 'Chain Maintenance Tools' },
-  { value: 'Spark Plug Wrench', label: 'Spark Plug Wrench' },
-  { value: 'Electrical Tape', label: 'Electrical Tape' },
-  { value: 'Fuse Kit', label: 'Fuse Kit' },
-  { value: 'Multi-Tool', label: 'Multi-Tool' },
-  { value: 'First Aid Kit', label: 'First Aid Kit' },
-  { value: 'Manual', label: 'Manual' }
-];
+
 const MotorcycleGearbox = [
-  { value: 'Fixed', label: 'Fixed' },
-  { value: 'Freewheeling', label: 'Freewheeling' },
-  { value: 'Slider', label: 'Slider' }
+  { value: 'Manual', label: 'Manual' },
+  { value: 'Automatic', label: 'Automatic' },
+  
 ];
-const MotorcycleIntercom = [
-  { value: 'Wired Intercom', label: 'Wired Intercom' },
-  { value: 'Helmet-Mounted Communication Device', label: 'Helmet-Mounted Communication Device' },
-  { value: 'Integrated Motorcycle Communication System', label: 'Integrated Motorcycle Communication System' },
-  { value: 'Third-Party Accessories', label: 'Third-Party Accessories' }
-];
+
 
 function Motos({ onDataChange, initialState, isOpen }) {
 
@@ -179,9 +134,11 @@ function Motos({ onDataChange, initialState, isOpen }) {
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse7, setCollapse7] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
   const [collapse8, setCollapse8] = useState(isOpen);
   const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+  const [collapse11, setCollapse11] = useState(isOpen);
+  const [collapse12, setCollapse12] = useState(isOpen);
 
 
 
@@ -200,55 +157,108 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
 
 
-      <CollapseList
-        image={<img src={icon13} style={{ width: '40px' }} />}
-        title="Type"
-        open={collapse8}
-        onClick={() => setCollapse8(!collapse8)}
-      >
-        <OneSelect
-          name="motoTypes"
-          options={MotorcyclemotoTypes}
-          value={initiallistingsData.motoTypes}
-          onChange={(option) => handleSelectChange("motoTypes", option.value)}
-        />
-      </CollapseList>
-
-
-
-      <CollapseList
-        image={<img src={icon12} style={{ width: '40px' }} />}
-        title="Brand"
-        open={collapse9}
-        onClick={() => setCollapse9(!collapse9)}
-      >
-        <OneSelect
-          name="brand"
-          options={Motorcyclebrand}
-          value={initiallistingsData.brand}
-          onChange={(option) => handleSelectChange("brand", option.value)}
-        />
-      </CollapseList>
-
-
+      {/* Brand */}
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Condition"
+        title="Brand"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
-        <OneSelect
-          name="condition"
-          options={MotorcycleCondition}
-          value={initiallistingsData.condition}
-          onChange={(option) => handleSelectChange("condition", option.value)}
-        />
+        
+
+         <FormField
+            
+            type="text"
+            name="brand"
+            placeholder="Eg: Yamaha"
+            value={initiallistingsData.brand}
+            onChange={(e) => handleSelectChange("brand", e.target.value)}
+          />
+
+
+
       </CollapseList>
+
+
+      {/* Model */}
       <CollapseList
-        image={<img src={icon8} style={{ width: '40px' }} />}
-        title="Gearbox"
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Model"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
+      >
+        
+
+         <FormField
+            
+            type="text"
+            name="model"
+            placeholder="Eg: Nmax"
+            value={initiallistingsData.model}
+            onChange={(e) => handleSelectChange("model", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+
+      {/* Year */}
+      <CollapseList
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Year"
+        open={collapse3}
+        onClick={() => setCollapse3(!collapse3)}
+      >
+        
+
+         <FormField
+            
+            type="text"
+            name="year"
+            placeholder="Eg: 2026"
+            value={initiallistingsData.year}
+            onChange={(e) => handleSelectChange("year", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+      {/* Type */}
+      <CollapseList
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="Type"
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
+      >
+        <OneSelect
+          name="type"
+          options={MotorcyclemotoTypes}
+          value={initiallistingsData.type}
+          onChange={(option) => handleSelectChange("type", option.value)}
+        />
+      </CollapseList>
+
+
+
+
+
+
+
+      
+
+
+
+      {/* Gearbox */}
+      <CollapseList
+        image={<img src={icon5} style={{ width: '40px' }} />}
+        title="Gearbox"
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
       >
         <OneSelect
           name="gearbox"
@@ -257,24 +267,44 @@ function Motos({ onDataChange, initialState, isOpen }) {
           onChange={(option) => handleSelectChange("gearbox", option.value)}
         />
       </CollapseList>
+
+
+
+      {/* Autonomy */}
       <CollapseList
-        image={<img src={icon4} style={{ width: '40px' }} />}
-        title="Insurance"
-        open={collapse3}
-        onClick={() => setCollapse3(!collapse3)}
+        image={<img src={icon6} style={{ width: '40px' }} />}
+        title="Autonomy"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
       >
-        <OneSelect
-          name="insurance"
-          options={MotorcycleInsurance}
-          value={initiallistingsData.insurance}
-          onChange={(option) => handleSelectChange("insurance", option.value)}
-        />
+        
+
+
+          <FormField
+            
+            type="text"
+            name="autonomy"
+            placeholder="Eg: 200km per full thank"
+            value={initiallistingsData.autonomy}
+            onChange={(e) => handleSelectChange("autonomy", e.target.value)}
+          />
+
+
+
+
       </CollapseList>
+
+
+
+
+
+
+      {/* Power */}
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
         title="Power"
-        open={collapse4}
-        onClick={() => setCollapse4(!collapse4)}
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         <OneSelect
           name="power"
@@ -283,11 +313,14 @@ function Motos({ onDataChange, initialState, isOpen }) {
           onChange={(option) => handleSelectChange("power", option.value)}
         />
       </CollapseList>
+
+
+      {/* Speed */}
       <CollapseList
-        image={<img src={icon6} style={{ width: '40px' }} />}
+        image={<img src={icon8} style={{ width: '40px' }} />}
         title="Speed"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
       >
         
 
@@ -305,56 +338,92 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
+
+
+      {/* Clothing */}
       <CollapseList
-        image={<img src={icon8} style={{ width: '40px' }} />}
-        title="Toolkit"
-        open={collapse6}
-        onClick={() => setCollapse6(!collapse6)}
-      >
-        <MultSelect
-          name="toolkit"
-          options={MotorcycleToolkit}
-          value={initiallistingsData.toolkit}
-          onChange={(options) => handleSelectChange("toolkit", options)}
-        />
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Intercom"
-        open={collapse7}
-        onClick={() => setCollapse7(!collapse7)}
+        image={<img src={icon9} style={{ width: '40px' }} />}
+        title="Clothing"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
       >
         
 
+        <MultSelect
+          name="clothing"
+          options={MotorcycleClothing}
+          value={initiallistingsData.clothing}
+          onChange={(options) => handleSelectChange("clothing", options)}
+        />
 
+
+      </CollapseList>
+
+
+
+
+
+
+      {/*  Engine cc */}
+      <CollapseList
+        image={<img src={icon10} style={{ width: '40px' }} />}
+        title="Engine"
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
+      >
+        
 
 
           <FormField
             
             type="text"
-            name="intercom"
-            placeholder="Eg: Wired Intercoms"
-            value={initiallistingsData.intercom}
-            onChange={(e) => handleSelectChange("intercom", e.target.value)}
+            name="engine_cc"
+            placeholder="Eg: 50cc"
+            value={initiallistingsData.engine_cc}
+            onChange={(e) => handleSelectChange("engine_cc", e.target.value)}
           />
-
 
 
 
 
       </CollapseList>
 
+
+
+
+      {/* Insurance */}
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon11} style={{ width: '40px' }} />}
+        title="Insurance"
+        open={collapse11}
+        onClick={() => setCollapse11(!collapse11)}
+      >
+        <OneSelect
+          name="insurance"
+          options={MotorcycleInsurance}
+          value={initiallistingsData.insurance}
+          onChange={(option) => handleSelectChange("insurance", option.value)}
+        />
+      </CollapseList>
+
+
+
+      
+      {/* More Details */}
+      <CollapseList
+        image={<img src={icon12} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse12}
+        onClick={() => setCollapse12(!collapse12)}
       >
         <MultSelect
-          name="moreDetails"
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

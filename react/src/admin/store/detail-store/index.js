@@ -786,29 +786,46 @@ function DetailStore() {
                                     <SoftSelect
 
                                       value={{ value: selectedCategory.value, label: t(selectedCategory.value)  }}
+
                                       options={[
-                            
-                                        
-                                        { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                                        { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
-                                        { value: "cars", label: t("Cars"), icon: CarsIcon },
-                                        { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
-                                        { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
-                                        { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
-                                        { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
-                                        { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
-                                        { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
-                                       
-                                        { value: "riads", label: t("Riads"), icon: RiadsIcon },
-                                        { value: "villas", label: t("Villas"), icon: VillasIcon },
-                                        { value: "services", label: t("Services"), icon: ServicesIcon },
-                                        { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                                        { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                                        { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
-                                        { value: "tours", label: t("Tours"), icon: ToursIcon },
-
-
+                                                                            
+                                            { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
+                                                
+                                            { value: "cars", label: t("Cars"), icon: CarsIcon },
+                                                
+                                            { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
+                                                
+                                            { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
+                                                
+                                            { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
+                                                
+                                            { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
+                                                
+                                            { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
+                                                                            
+                                                                            
+                                            { value: "riads", label: t("Riads"), icon: RiadsIcon },
+                                                                            
+                                            { value: "villas", label: t("Villas"), icon: VillasIcon },
+                                                
+                                            { value: "services", label: t("Services"), icon: ServicesIcon },
+                                                                            
+                                            { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
+                                                                            
+                                            { value: "surf", label: t("Surf"), icon: SurfsIcon },
+                                                
+                                            { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
+                                                                            
+                                            { value: "tours", label: t("Tours"), icon: ToursIcon },
+                                                
+                                            { value: "boats", label: t("Boats"), icon: BoatsIcon },
+                                                                            
+                                            { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
+                                                
+                                                
                                       ]}
+                                                
+
 
 
 
