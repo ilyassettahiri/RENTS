@@ -16,16 +16,26 @@ return new class extends Migration
 
 
 
-            $table->string('surf_category')->nullable();
-            $table->string('surf_board_kite')->nullable();
-            $table->string('board_types')->nullable();
+            $table->string('brand')->nullable();
+            $table->string('type')->nullable();
+            $table->string('board_type')->nullable();
             $table->string('board_size')->nullable();
-            $table->string('wetsuits')->nullable();
-            $table->string('paddleboarding')->nullable();
+
+            $table->string('volume')->nullable();
+            $table->string('fin_system')->nullable();
+
+            $table->string('wetsuit')->nullable();
+
+            $table->string('accessories')->nullable();
+
+
+            $table->string('condition')->nullable();
+
+            $table->string('includes')->nullable();
             $table->string('more_details')->nullable();
 
-            $table->string('surf_other')->nullable();
 
+            $table->index(['type', 'brand']);
 
             $table->timestamps();
         });

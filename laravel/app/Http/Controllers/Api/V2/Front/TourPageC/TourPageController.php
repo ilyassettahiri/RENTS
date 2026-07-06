@@ -157,13 +157,20 @@ class TourPageController extends JsonApiController
 
                     'specifications' => [
 
-                                        'type' => $listing->listable?->brand_name,
-                                        'duration' => $listing->listable?->size,
-                                        'departure_and_return' => $listing->listable?->battery,
-                                        'cancellation' => $listing->listable?->lcd,
+                                        'type' => $listing->listable?->type,
+                                        'duration' => $listing->listable?->duration,
+                                        'pickup' => $listing->listable?->pickup,
+                                        'max_persons' => $listing->listable?->max_persons,
 
-                                        'language' => $listing->listable?->sensor,
-                                        'what_to_bring' => $listing->listable?->angle,
+                                        'includes' => $listing->listable?->includes,
+                                        'not_included' => $listing->listable?->not_included,
+
+                                        'bring' => $listing->listable?->bring,
+                                        'accessibility' => $listing->listable?->accessibility,
+                                        'language' => $listing->listable?->language,
+
+                                        'cancellation' => $listing->listable?->cancellation,
+                                        'insurance' => $listing->listable?->insurance,
 
                                         'more_details' => $listing->listable?->more_details,
 

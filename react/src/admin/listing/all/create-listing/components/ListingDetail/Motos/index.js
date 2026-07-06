@@ -68,7 +68,7 @@ const MoreDetails = [
 
 
 
-const MotorcyclePower = [
+const MotorcycleFuel = [
   { value: 'Gasoline', label: 'Gasoline' },
   { value: 'Diesel', label: 'Diesel' },
   { value: 'Electric', label: 'Electric' }
@@ -116,7 +116,7 @@ const MotorcycleInsurance = [
   { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
 ];
 
-const MotorcycleGearbox = [
+const MotorcycleTransmission = [
   { value: 'Manual', label: 'Manual' },
   { value: 'Automatic', label: 'Automatic' },
   
@@ -253,18 +253,18 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
 
 
-      {/* Gearbox */}
+      {/* Transmission */}
       <CollapseList
         image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Gearbox"
+        title="Transmission"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
         <OneSelect
-          name="gearbox"
-          options={MotorcycleGearbox}
-          value={initiallistingsData.gearbox}
-          onChange={(option) => handleSelectChange("gearbox", option.value)}
+          name="transmission"
+          options={MotorcycleTransmission}
+          value={initiallistingsData.transmission}
+          onChange={(option) => handleSelectChange("transmission", option.value)}
         />
       </CollapseList>
 
@@ -299,18 +299,18 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
 
 
-      {/* Power */}
+      {/* Fuel */}
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Power"
+        title="Fuel"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
         <OneSelect
-          name="power"
-          options={MotorcyclePower}
-          value={initiallistingsData.power}
-          onChange={(option) => handleSelectChange("power", option.value)}
+          name="fuel"
+          options={MotorcycleFuel}
+          value={initiallistingsData.fuel}
+          onChange={(option) => handleSelectChange("fuel", option.value)}
         />
       </CollapseList>
 
@@ -367,7 +367,7 @@ function Motos({ onDataChange, initialState, isOpen }) {
 
 
 
-      {/*  Engine cc */}
+      {/*  Engine */}
       <CollapseList
         image={<img src={icon10} style={{ width: '40px' }} />}
         title="Engine"
@@ -380,10 +380,10 @@ function Motos({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="engine_cc"
+            name="engine"
             placeholder="Eg: 50cc"
-            value={initiallistingsData.engine_cc}
-            onChange={(e) => handleSelectChange("engine_cc", e.target.value)}
+            value={initiallistingsData.engine}
+            onChange={(e) => handleSelectChange("engine", e.target.value)}
           />
 
 

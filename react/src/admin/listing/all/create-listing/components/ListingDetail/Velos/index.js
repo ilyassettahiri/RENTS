@@ -28,7 +28,10 @@ const icon4 = `${imagePath}/categoryicons/velos/helmet.svg`;
 const icon5 = `${imagePath}/categoryicons/velos/seatpost.svg`;
 const icon6 = `${imagePath}/categoryicons/velos/storage.svg`;
 const icon7 = `${imagePath}/categoryicons/velos/bike_type.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon8 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon9 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/cars/more_details.svg`;
+
 
 export {
   icon1,
@@ -38,7 +41,9 @@ export {
   icon5,
   icon6,
   icon7,
-  icon30
+  icon8,
+  icon9,
+  icon10,
 };
 
 
@@ -121,6 +126,13 @@ const BikeFork = [
   { value: 'Tapered Fork', label: 'Tapered Fork' }
 ];
 
+
+const BikePropulsion = [
+  { value: 'Electric', label: 'Electric' },
+  { value: 'Manual', label: 'Manual' },
+  
+];
+
 const BikeGear = [
   { value: 'Single-Speed', label: 'Single-Speed' },
   { value: 'Fixed Gear', label: 'Fixed Gear' },
@@ -147,8 +159,10 @@ function Velos({ onDataChange, initialState, isOpen }) {
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse6, setCollapse6] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
-
+  const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
 
   useEffect(() => {
     setInitiallistingsData(initialState);
@@ -162,31 +176,65 @@ function Velos({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
+
+
       <CollapseList
-        image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Type"
+        image={<img src={icon1} style={{ width: '40px' }} />}
+        title="Brand"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="brand"
+            placeholder="Eg: Mercedes-Benz E-Class"
+            value={initiallistingsData.brand}
+            onChange={(e) => handleSelectChange("brand", e.target.value)}
+          />
+
+
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Type"
+        open={collapse2}
+        onClick={() => setCollapse2(!collapse2)}
       >
         
 
           
 
                   <OneSelect
-                    name="bikeType"
+                    name="type"
                     options={BikeType}
-                    value={initiallistingsData.bikeType}
-                    onChange={(option) => handleSelectChange("bikeType", option.value)}
+                    value={initiallistingsData.type}
+                    onChange={(option) => handleSelectChange("type", option.value)}
                   />
 
 
 
       </CollapseList>
+
+
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
+        image={<img src={icon3} style={{ width: '40px' }} />}
         title="Seatpost"
-        open={collapse2}
-        onClick={() => setCollapse2(!collapse2)}
+        open={collapse3}
+        onClick={() => setCollapse3(!collapse3)}
       >
         
 
@@ -203,31 +251,95 @@ function Velos({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Condition"
-        open={collapse3}
-        onClick={() => setCollapse3(!collapse3)}
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="Propulsion"
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
       >
 
 
         
 
                   <OneSelect
-                    name="condition"
-                    options={BikeCondition}
-                    value={initiallistingsData.condition}
-                    onChange={(option) => handleSelectChange("condition", option.value)}
+                    name="propulsion"
+                    options={BikePropulsion}
+                    value={initiallistingsData.propulsion}
+                    onChange={(option) => handleSelectChange("propulsion", option.value)}
                   />
 
 
 
       </CollapseList>
+
+
+
+
       <CollapseList
-        image={<img src={icon6} style={{ width: '40px' }} />}
+              image={<img src={icon5} style={{ width: '40px' }} />}
+              title="Autonomy"
+              open={collapse5}
+              onClick={() => setCollapse5(!collapse5)}
+      >
+              
+      
+      
+                <FormField
+                  
+                  type="text"
+                  name="autonomy"
+                  placeholder="Eg: Mercedes-Benz E-Class"
+                  value={initiallistingsData.autonomy}
+                  onChange={(e) => handleSelectChange("autonomy", e.target.value)}
+                />
+      
+      
+      
+      
+      
+      </CollapseList>
+
+
+
+
+
+
+
+
+      <CollapseList
+              image={<img src={icon6} style={{ width: '40px' }} />}
+              title="Battery Capacity"
+              open={collapse6}
+              onClick={() => setCollapse6(!collapse6)}
+      >
+              
+      
+      
+                <FormField
+                  
+                  type="text"
+                  name="battery_capacity"
+                  placeholder="Eg: Mercedes-Benz E-Class"
+                  value={initiallistingsData.battery_capacity}
+                  onChange={(e) => handleSelectChange("battery_capacity", e.target.value)}
+                />
+      
+      
+      
+      
+      
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon7} style={{ width: '40px' }} />}
         title="Storage"
-        open={collapse4}
-        onClick={() => setCollapse4(!collapse4)}
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         <MultSelect
           name="storage"
@@ -236,11 +348,14 @@ function Velos({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("storage", options)}
         />
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon2} style={{ width: '40px' }} />}
+        image={<img src={icon8} style={{ width: '40px' }} />}
         title="Fork"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
       >
         
 
@@ -256,11 +371,13 @@ function Velos({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
+        image={<img src={icon9} style={{ width: '40px' }} />}
         title="Gear"
-        open={collapse6}
-        onClick={() => setCollapse6(!collapse6)}
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
       >
         
 
@@ -276,17 +393,18 @@ function Velos({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
 
+
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon10} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
       >
         <MultSelect
-          name="moreDetails"
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

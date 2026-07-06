@@ -16,37 +16,25 @@ return new class extends Migration
 
 
 
+            $table->string('brand')->nullable();
+
+            $table->string('type')->nullable();
 
 
-            $table->string('navigation')->nullable();
-
-            $table->string('boat_type')->nullable();
-            $table->string('brand_name')->nullable();
             $table->unsignedSmallInteger('capacity')->nullable();
             $table->unsignedSmallInteger('cabins')->nullable();
             $table->unsignedSmallInteger('bathrooms')->nullable();
-            $table->string('cruising_time')->nullable();
             $table->decimal('length')->nullable();
+
+            $table->string('cruising_time')->nullable();
             $table->string('security')->nullable();
             $table->text('kitchen_equipment')->nullable();
-            $table->unsignedSmallInteger('berths_in_cabin')->nullable();
 
             $table->string('more_details')->nullable();
 
 
-            $table->index('boat_type');
-            $table->index('brand_name');
+            $table->index(['type', 'brand']);
 
-
-            $table->text('security_features_list')->nullable();
-
-            $table->text('navigation_equipment_list')->nullable();
-
-
-
-            $table->boolean('includes_captain_or_skipper')->default(false)->index();
-            $table->boolean('requires_license')->default(true)->index();
-            $table->boolean('has_fuel_included')->default(false);
 
 
 

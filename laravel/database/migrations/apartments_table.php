@@ -18,15 +18,17 @@ return new class extends Migration
 
 
 
-            $table->string('security_system')->nullable();
-            $table->string('equipped_kitchen')->nullable();
-            $table->string('view')->nullable();
+
 
             $table->unsignedSmallInteger('rooms')->nullable();
             $table->unsignedSmallInteger('living_rooms')->nullable();
             $table->unsignedInteger('surface')->nullable();
             $table->unsignedSmallInteger('bedrooms')->nullable()->index();;
             $table->unsignedSmallInteger('bathrooms')->nullable();
+
+            $table->string('security_system')->nullable();
+            $table->string('equipped_kitchen')->nullable();
+            $table->string('view')->nullable();
 
             $table->string('amenities')->nullable();
 
@@ -36,13 +38,17 @@ return new class extends Migration
             $table->string('facilities')->nullable();
 
 
-
-            $table->string('more_details')->nullable();
-
+            $table->unsignedTinyInteger('floors')->nullable();
 
             $table->boolean('has_elevator')->default(false)->index();
             $table->boolean('has_parking')->default(false)->index();
             $table->boolean('is_furnished_kitchen')->default(false);
+
+
+
+            $table->index(['surface', 'rooms']);
+            $table->string('more_details')->nullable();
+
 
 
             $table->timestamps();

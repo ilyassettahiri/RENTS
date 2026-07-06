@@ -17,16 +17,24 @@ return new class extends Migration
 
 
 
-            $table->string('brand_name')->nullable();
+            $table->string('brand')->nullable();
             $table->string('model')->nullable();
-            $table->string('year')->nullable();
+            $table->unsignedSmallInteger('year')->nullable();
             $table->string('transmission')->nullable();
-            $table->string('fuel_type')->nullable();
-            $table->string('seats')->nullable();
-            $table->string('condition')->nullable();
-            $table->string('gearbox')->nullable();
-            $table->string('air_conditioner')->nullable();
-            $table->string('number_of_doors')->nullable();
+            $table->string('fuel')->nullable();
+            $table->unsignedSmallInteger('seats')->nullable();
+
+
+            $table->string('insurance')->nullable();
+
+
+
+
+            $table->index(['brand', 'model']);
+
+            $table->index('transmission');
+
+            $table->string('amenities')->nullable();
 
             $table->string('more_details')->nullable();
 

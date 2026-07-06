@@ -271,6 +271,9 @@ function renderSpecificationsByCategory(category, specifications) {
 }
 
 function formatLabel(label) {
+  if (label === null || label === undefined) return '-';
+  if (typeof label === 'boolean') return label ? 'Yes' : 'No';
+  if (typeof label !== 'string') return String(label);
   return label.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
 }
 

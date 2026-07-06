@@ -22,7 +22,12 @@ const icon5 = `${imagePath}/categoryicons/activities/type.svg`;
 const icon6 = `${imagePath}/categoryicons/activities/equipment.svg`;
 const icon7 = `${imagePath}/categoryicons/activities/cancellation.svg`;
 const icon8 = `${imagePath}/categoryicons/activities/monitor.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon9 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/cars/more_details.svg`;
+
+const icon11 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon12 = `${imagePath}/categoryicons/cars/more_details.svg`;
+
 
 export {
   icon1,
@@ -33,8 +38,10 @@ export {
   icon6,
   icon7,
   icon8,
-  
-  icon30
+  icon9,
+  icon10,
+  icon11,
+  icon12,
 };
 
 
@@ -52,7 +59,7 @@ const MoreDetails = [
 
 
 
-const toursEquipment = [
+const Equipment = [
   
   { value: 'Hiking Boots', label: 'Hiking Boots' },
   { value: 'Binoculars', label: 'Binoculars' },
@@ -80,19 +87,54 @@ const toursLanguage = [
   { value: 'Dutch', label: 'Dutch' },
   
 ];
-const toursSafetyEquipment = [
-  { value: '1 Stop', label: '1 Stop' },
-  { value: '2', label: '2 Stops' },
-  { value: '3', label: '3 Stops' },
-  { value: '4', label: '4 Stops' },
-  { value: '5', label: '5 Stops' },
-];
 
-const toursCancellation = [
+
+const Cancellation = [
   { value: 'Full Refund Available', label: 'Full Refund Available' },
   { value: 'Partial Refund Available', label: 'Partial Refund Available' },
   { value: 'No Refund', label: 'No Refund' }
-  
+];
+
+
+export const Includes = [
+  { value: 'Hotel Pickup & Drop-off', label: 'Hotel Pickup & Drop-off' },
+  { value: 'Professional Guide', label: 'Professional Guide' },
+  { value: 'Safety Equipment Included', label: 'Safety Equipment Included' },
+  { value: 'Lunch / Traditional Meal', label: 'Lunch / Traditional Meal' },
+  { value: 'Bottled Water & Snacks', label: 'Bottled Water & Snacks' },
+  { value: 'Entry Fees & Tickets', label: 'Entry Fees & Tickets' },
+  { value: 'Driver & Fuel', label: 'Driver & Fuel' },
+  { value: 'Photos & Videos', label: 'Photos & Videos' },
+];
+
+export const Notincluded = [
+  { value: 'Tips & Gratuities', label: 'Tips & Gratuities' },
+  { value: 'Drinks & Alcoholic Beverages', label: 'Drinks & Alcoholic Beverages' },
+  { value: 'Personal Expenses', label: 'Personal Expenses' },
+  { value: 'Souvenirs', label: 'Souvenirs' },
+  { value: 'Travel & Medical Insurance', label: 'Travel & Medical Insurance' },
+  { value: 'Optional Activities/Add-ons', label: 'Optional Activities/Add-ons' },
+];
+
+export const Accessibility = [
+  { value: 'Wheelchair Accessible', label: 'Wheelchair Accessible' },
+  { value: 'Stroller Accessible', label: 'Stroller Accessible' },
+  { value: 'Service Animals Allowed', label: 'Service Animals Allowed' },
+  { value: 'Near Public Transportation', label: 'Near Public Transportation' },
+  { value: 'Infant Seats Available', label: 'Infant Seats Available' },
+  { value: 'Not Recommended for Pregnant Travelers', label: 'Not Recommended for Pregnant Travelers' },
+  { value: 'Suitable for All Physical Fitness Levels', label: 'Suitable for All Physical Fitness Levels' },
+];
+
+
+export const Insurance = [
+  { value: 'Comprehensive Travel Insurance Included', label: 'Comprehensive Travel Insurance Included' },
+  { value: 'Basic Public Liability Insurance Included', label: 'Basic Public Liability Insurance Included' },
+  { value: 'Third-Party Liability Cover', label: 'Third-Party Liability Cover' },
+  { value: 'Medical Assistance & Emergency Evacuation Cover', label: 'Medical Assistance & Emergency Evacuation Cover' },
+  { value: 'Equipment Damage Insurance Included', label: 'Equipment Damage Insurance Included' },
+  { value: 'Optional Add-on Insurance Available on Site', label: 'Optional Add-on Insurance Available on Site' },
+  { value: 'Insurance Not Included (Personal coverage required)', label: 'Insurance Not Included (Personal coverage required)' },
 ];
 
 
@@ -109,7 +151,10 @@ function Tours({ onDataChange, initialState, isOpen }) {
   const [collapse6, setCollapse6] = useState(isOpen);
   const [collapse7, setCollapse7] = useState(isOpen);
   const [collapse8, setCollapse8] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+  const [collapse11, setCollapse11] = useState(isOpen);
+  const [collapse12, setCollapse12] = useState(isOpen);
 
 
   useEffect(() => {
@@ -124,8 +169,10 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
+        image={<img src={icon1} style={{ width: '40px' }} />}
         title="Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
@@ -147,6 +194,8 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
         title="Duration"
@@ -171,11 +220,67 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon6} style={{ width: '40px' }} />}
-        title="Includes"
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Pickup"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
+      >
+        
+
+
+
+
+          <FormField
+            
+            type="text"
+            name="pickup"
+            placeholder="Eg: 3 days 2 nights"
+            value={initiallistingsData.pickup}
+            onChange={(e) => handleSelectChange("pickup", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="Max Persons"
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
+      >
+        
+
+
+
+
+          <FormField
+            
+            type="text"
+            name="max_persons"
+            placeholder="Eg: 3 days 2 nights"
+            value={initiallistingsData.max_persons}
+            onChange={(e) => handleSelectChange("max_persons", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: '40px' }} />}
+        title="Includes"
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
       >
         
 
@@ -190,11 +295,63 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
+        image={<img src={icon6} style={{ width: '40px' }} />}
+        title="Not Included"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
+      >
+        
+
+          <FormField
+            
+            type="text"
+            name="not_included"
+            placeholder="Eg: Pickup and drop-off"
+            value={initiallistingsData.not_included}
+            onChange={(e) => handleSelectChange("not_included", e.target.value)}
+          />
+
+
+      </CollapseList>
+
+      <CollapseList
+        image={<img src={icon7} style={{ width: '40px' }} />}
+        title="What to bring"
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
+      >
+        <MultSelect
+          name="bring"
+          options={Equipment}
+          value={initiallistingsData.bring}
+          onChange={(options) => handleSelectChange("bring", options)}
+        />
+      </CollapseList>
+      
+
+      <CollapseList
+        image={<img src={icon8} style={{ width: '40px' }} />}
+        title="Accessibility"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        <MultSelect
+          name="accessibility"
+          options={Accessibility}
+          value={initiallistingsData.accessibility}
+          onChange={(options) => handleSelectChange("accessibility", options)}
+        />
+      </CollapseList>
+
+
+      <CollapseList
+        image={<img src={icon9} style={{ width: '40px' }} />}
         title="Language"
-        open={collapse4}
-        onClick={() => setCollapse4(!collapse4)}
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
       >
         <MultSelect
           name="language"
@@ -203,25 +360,12 @@ function Tours({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("language", options)}
         />
       </CollapseList>
+
       <CollapseList
-        image={<img src={icon4} style={{ width: '40px' }} />}
-        title="What to bring"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
-      >
-        <MultSelect
-          name="bring"
-          options={toursEquipment}
-          value={initiallistingsData.bring}
-          onChange={(options) => handleSelectChange("bring", options)}
-        />
-      </CollapseList>
-      
-      <CollapseList
-        image={<img src={icon7} style={{ width: '40px' }} />}
+        image={<img src={icon10} style={{ width: '40px' }} />}
         title="Cancellation"
-        open={collapse8}
-        onClick={() => setCollapse8(!collapse8)}
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
       >
         
 
@@ -231,7 +375,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
                           <OneSelect
                             name="cancellation"
-                            options={toursCancellation}
+                            options={Cancellation}
                             value={initiallistingsData.cancellation}
                             onChange={(option) => handleSelectChange("cancellation", option.value)}
                           />
@@ -240,26 +384,21 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       
-
+      
       <CollapseList
-        image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Departure and return"
-        open={collapse7}
-        onClick={() => setCollapse7(!collapse7)}
+        image={<img src={icon11} style={{ width: "40px" }} />}
+        title="Insurance"
+        open={collapse11}
+        onClick={() => setCollapse11(!collapse11)}
       >
         
 
-
-
-          <FormField
-            
-            type="text"
-            name="departure"
-            placeholder="Eg: We pick up all travelers from their accommodations at 10 AM for morning tour and 4 PM for afternoon tour "
-            value={initiallistingsData.departure}
-            onChange={(e) => handleSelectChange("departure", e.target.value)}
-          />
-
+                <OneSelect
+                  name="insurance"
+                  options={Insurance}
+                  value={initiallistingsData.insurance}
+                  onChange={(option) => handleSelectChange("insurance", option.value)}
+                />
 
 
       </CollapseList>
@@ -267,16 +406,16 @@ function Tours({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon12} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse12}
+        onClick={() => setCollapse12(!collapse12)}
       >
         <MultSelect
-          name="moreDetails"
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

@@ -133,22 +133,29 @@ class ExcursionPageController extends JsonApiController
 
                                 'specifications' => [
 
-                                    'excursion_type' => $listing->listable?->type,
+                                    'type' => $listing->listable?->type,
 
-                                    'duration' => $listing->listable?->condition,
-                                    'meeting_point' => $listing->listable?->power_source,
-
-
-                                    'includes' => $listing->listable?->material,
-
-                                    'not_included' => $listing->listable?->height,
+                                    'duration' => $listing->listable?->duration,
+                                    'pickup' => $listing->listable?->pickup,
 
 
-                                    'group_size' => $listing->listable?->weight,
+                                    'equipment' => $listing->listable?->equipment,
 
-                                    'languages' => $listing->listable?->number_of_steps,
+                                    'insurance' => $listing->listable?->insurance,
 
-                                    'accessibility' => $listing->listable?->load_capacity,
+
+                                    'age_requirement' => $listing->listable?->age_requirement,
+
+                                    'accessibility' => $listing->listable?->accessibility,
+
+                                    'language' => $listing->listable?->language,
+
+
+                                    'cancellation' => $listing->listable?->cancellation,
+                                    'max_persons' => $listing->listable?->max_persons,
+
+                                    'includes' => $listing->listable?->includes,
+                                    'not_included' => $listing->listable?->not_included,
 
 
                                     'more_details' => $listing->listable?->more_details,

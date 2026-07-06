@@ -16,17 +16,33 @@ return new class extends Migration
 
 
 
+            $table->string('brand')->nullable();
 
-            $table->string('bike_type')->nullable();
-            $table->string('brand_name')->nullable();
+            $table->string('type')->nullable();
+
+
+
+            $table->string('propulsion')->nullable();
+
+
+            $table->unsignedSmallInteger('autonomy')->nullable();
+            $table->unsignedSmallInteger('battery_capacity')->nullable();
+
             $table->string('seatpost')->nullable();
-            $table->string('condition')->nullable();
-            $table->string('helmet')->nullable();
+
+
             $table->string('storage')->nullable();
+
             $table->string('fork')->nullable();
+
             $table->string('gear')->nullable();
 
             $table->string('more_details')->nullable();
+
+            $table->index('brand');
+            $table->index(['propulsion', 'type']);
+
+
 
             $table->timestamps();
         });

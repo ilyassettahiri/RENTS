@@ -220,17 +220,17 @@ function EditListing() {
 
           type: '',
 
-          gearbox: '',
+          transmission: '',
           autonomy: '',
           
-          power: '',
+          fuel: '',
           speed: '',
 
 
           clothing: '',
 
 
-          engine_cc: '', 
+          engine: '', 
 
           insurance: '',
           
@@ -252,165 +252,371 @@ function EditListing() {
 
 
 
+        const [carsData, setCarsData] = useState({
 
- 
+          brand: '',
 
-  const [activitiesData, setActivitiesData] = useState({
-    type: '',
-    equipment: [],
-    ageRequirement: '',
-    duration: '',
-    language: [],
-    cancellation: '',
-    safetyEquipment: [],
-    monitor: '',
-    moreDetails: [],
+          model: '',
 
-  });
-  
-    const [apartmentsData, setApartmentsData] = useState({
+          year: '',
 
-      surface: '', 
+          transmission: '',
 
-      
-      
-      kitchen: [],
-      securitySystem: [],
-      livingRooms: '',
-      bathrooms: '',
-      rooms: '',
-      bedrooms: '',
-     
+          fuel: '',
+         
+          seats: '',
+          
+          insurance: '',
 
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
+          amenities: '',
 
-    });
+          more_details: '',
+
+
+        });
+
+
+
+        const [scootersData, setScootersData] = useState({
+
+
+          
+          brand: '',
+          model: '',
+          
+          year: '',
+
+          
+
+          transmission: '',
+          autonomy: '',
+          
+          fuel: '',
+          speed: '',
+          charging_time: '',
+                  
+              
+          foldable: false,
+
+          more_details: '',
+
+        });
+
+
+
+
+
+
+        const [taxiaeroportsData, setTaxiaeroportsData] = useState({
+
+          brand: '',
+         
+          model: '',
+
+          type: '',
+
+          driver_name: '',
+          driver_contact: '', 
+          passengers: '',
+          luggage: '',  
+
+          storage: '',
+          language: '',
+          
+          more_details: '',
+
+        });
+
+
+
+
+
+
+        const [transportationsData, setTransportationsData] = useState({
+
+          
+          brand: '',
+         
+          model: '',
+
+          type: '',
+
+          year: '',
+
+          passengers: '',
+          luggage: '',
+          
+          
+          duration: '',
+          driver_name: '',
+          driver_contact: '',
+          language: '',
+          
+          amenities: '',
+          
+          more_details: '',
+
+        });
+        
+
+
+
+        const [velosData, setVelosData] = useState({
+          brand: '',
+          type: '',
+          propulsion: '',
+          autonomy: '',
+          battery_capacity: '',
+          seatpost: '',
+          storage: '',
+          fork: '',
+          gear: '',
+          more_details: '',
+
+
+        });
+        
+    
+        
+    
+        
+                
+        
+            
+        const [apartmentsData, setApartmentsData] = useState({
+
+          rooms: '', 
+
+          
+          
+          living_rooms: '',
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+        
+
+          view: '',
+          amenities: '',
+          services: '',
+          facilities: '',
+          more_details: '',
+          
+
+        });
+
+
+
+
+
+
+
+        const [riadsData, setRiadsData] = useState({
+
+          rooms: '',
+          living_rooms: '',
+
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+          view: '',
+          services: '',
+          amenities: '',
+          facilities: '',
+          more_details: '',
+
+        });
+
+   
     
     
+
+            
+        const [villasData, setVillasData] = useState({
+
+          rooms: '',
+          living_rooms: '',
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+          view: '',
+          amenities: '',
+          facilities: '',
+          services: '',
+          more_details: '',
+
+        });
+        
+    
+
+
+    
+        const [servicesData, setServicesData] = useState({
+
+
+          type: '',
+          experience: '',
+          education: '',
+          
+          package: '',
+          
+          delivery_time: '',
+          certification: '',
+          languages: '',
+          availability: '',
+          more_details: '',
+
+        });
+
+
+
+
+
+        const [excursionsData, setExcursionsData] = useState({
+          type: '',
+          duration: '',
+          pickup: '',
+          equipment: '',
+          insurance: '',
+          age_requirement: '',
+          accessibility: '',
+          language: '',
+          cancellation: '',
+          max_persons: '',
+          includes: '',
+          not_included: '',
+          
+          more_details: '',
+
+        });
+  
+    
+            
+
+
+        const [surfsData, setSurfsData] = useState({
+          brand: '',
+          type: '',
+          board_type: '',
+          board_size: '',
+          volume: '',
+          fin_system: '',
+
+          
+          wetsuit: '',
+          
+          accessories: '',
+          
+          condition: '',
+          includes: '',
+          more_details: '',
+          
+
+        });
+
+                
+        
+
+        const [activitiesData, setActivitiesData] = useState({
+          type: '',
+          duration: '',
+          includes: '',
+          not_included: '',
+
+          
+
+          accessibility: '',
+          age_requirement: '',
+          language: '',
+          cancellation: '',
+
+          equipment: '',
+          monitor: '',
+          insurance: '',
+         
+
+          more_details: '',
+
+        });
+
+   
+
+
+ 
+
+        
+        const [toursData, setToursData] = useState({
+          
+          
+          type: '',
+          
+          duration: '',
+          pickup: '',
+          max_persons: '',
+          includes: '',
+          
+          not_included: '',
+          bring: '',
+          accessibility: '',
+          
+          language: '',
+          cancellation: '',
+          insurance: '',
+                    
+          
+          more_details: '',
+
+        });
+
+   
  
   
+        const [boatsData, setBoatsData] = useState({
+          brand: '',
+          type: '',
+          capacity: '',
+          cabins: '',
+          bathrooms: '',
+          length: '',
+          cruising_time: '',
+          security: '',
+          kitchen_equipment: '',
+          more_details: '',
 
-  const [boatsData, setBoatsData] = useState({
-    boatsType: '',
-    cruiseCapacity: '',
-    numberOfCabins: '',
-    berthsInCabin: '',
-    dailyCruisingTime: '',
-    length: '',
-    security: [],
-    navigation: [],
-    kitchenEquipment: [],
-    moreDetails: [],
-
-  });
-  
+        });
+        
 
 
   
  
-  
-  const [caravansData, setCaravansData] = useState({
-    gearbox: '',
+    
+        const [caravansData, setCaravansData] = useState({
+          brand: '',
 
-    model: '',
-    sleepingSpaces: '',
-    pets: '',
-    insurance: '',
+          model: '',
+          transmission: '',
+          fuel: '',
+          kitchen_equipment: '',
 
-    fuelType: '',
-    kitchenEquipment: [],
-    toilet: '',
-    furniture: [],
-    accessories: [],
-    moreDetails: [],
+          seats: '',
+          beds: '',
+          minimum_age: '',
+          accessories: '',
+          furniture: '',
+          more_details: '',
 
-  });
-  
-
-  const [carsData, setCarsData] = useState({
-
-    model: '',
-    transmission: '',
-    fuelType: '',
-    numberOfDoors: '',
-    condition: '',
-    seats: '',
-    insurance: '',
-    moreDetails: [],
-
-
-  });
+        });
+        
   
  
-  
-
-
-  
-
-  
-
-
-
-  
-  
-  
-
-
-
- 
-
-  
-      
-
-    const [excursionsData, setExcursionsData] = useState({
-      excursionType: '',
-      duration: '',
-      meetingPoint: '',
-      includes: [],
-      notIncluded: [],
-      groupSize: '',
-      languages: [],
-      accessibility: '',
-      
-      moreDetails: [],
-
-    });
-
- 
-  
-
-
-
-
-
- 
-  
-  
-
-  
-  const [toursData, setToursData] = useState({
-      
-      
-
-      type: '',
-      duration: '',
-      
-      includes: '',
-      language: [],
-      bring: [],
-      departure: '',
-      
-      cancellation: '',
-      
-      
-      moreDetails: [],
-
-  });
-
-  
   
 
  
@@ -422,136 +628,19 @@ function EditListing() {
     
 
 
-    const [riadsData, setRiadsData] = useState({
 
-      surface: '',
-      kitchen: [],
 
-      securitySystem: [],
-      rooms: '',
-      livingRooms: '',
-      bedrooms: '',
-      bathrooms: '',
-      view: '',
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
 
-    });
+
+
 
   
-
-  const [scootersData, setScootersData] = useState({
-
-
-
-    model: '',
-    power: '',
-    speed: '',
-
-
-    condition: '',
-    moreDetails: [],
-
-  });
-
-  
-    
-  const [servicesData, setServicesData] = useState({
-    languages: [],
-    experience: '',
-    type: '',
-    
-    education: '',
-    
-    deliveryTime: '',
-    moreDetails: [],
-
-  });
-
-
-
-  const [surfsData, setSurfsData] = useState({
-    surfCategory: '',
-    surfTypes: '',
-    surfingSize: '',
-    surfWetsuits: [],
-    surfOther: [],
-    moreDetails: [],
-
-  });
-
-
-
-  const [taxiaeroportsData, setTaxiaeroportsData] = useState({
-
-    model: '',
-    driverName: '',
-    vehicleNumber: '', 
-    driverContact: '',
-    taxiType: '',  
-
-    passengers: '',
-    luggage: '',
-    storage: '',
-    moreDetails: [],
-
-  });
   
  
 
+
+
  
-
-
-
-  const [transportationsData, setTransportationsData] = useState({
-
-    model: '',
-    driverName: '',
-    vehicleNumber: '',
-    type: '',
-    
-    condition: '',
-    gearbox: '',
-    passengers: '',
-    luggage: '',
-    
-    duration: [],
-    
-    moreDetails: [],
-
-  });
-  
-  const [velosData, setVelosData] = useState({
-    bikeType: '',
-    seatpost: '',
-    condition: '',
-    storage: [],
-    fork: '',
-    gear: '',
-    moreDetails: [],
-
-  });
-
-  
-  const [villasData, setVillasData] = useState({
-
-    surface: '',
-
-    rooms: '',
-    livingRooms: '',
-    bedrooms: '',
-    bathrooms: '',
-    view: '',
-    securitySystem: [],
-    facilities: [],
-    amenities: [],
-    services: [],
-    moreDetails: [],
-
-  });
-  
   
  
   const [ids, setIds] = useState({
@@ -1162,12 +1251,20 @@ function EditListing() {
             
 
             setSurfsData({
-              surfCategory: fetchedData.surfs.surfCategory || '',
-              surfTypes: fetchedData.surfs.surfTypes || '',
-              surfingSize: fetchedData.surfs.surfingSize || '',
-              surfWetsuits: fetchedData.surfs.surfWetsuits || [],
-              surfOther: fetchedData.surfs.surfOther || [],
-              moreDetails: fetchedData.surfs.moreDetails || [],
+              brand: fetchedData.surfs.brand || '',
+              type: fetchedData.surfs.type || '',
+              board_type: fetchedData.surfs.board_type || '',
+              board_size: fetchedData.surfs.board_size || '',
+              volume: fetchedData.surfs.volume || '',
+              fin_system: fetchedData.surfs.fin_system || '',
+
+              wetsuit: fetchedData.surfs.wetsuit || '',
+              accessories: fetchedData.surfs.accessories || '',
+              condition: fetchedData.surfs.condition || '',
+              includes: fetchedData.surfs.includes || '',
+              
+              more_details: fetchedData.surfs.more_details || '',
+
             });
 
             break;
@@ -1188,15 +1285,20 @@ function EditListing() {
             setToursData({
               type: fetchedData.tours.type || '',
               duration: fetchedData.tours.duration || '',
+              pickup: fetchedData.tours.pickup || '',
+              max_persons: fetchedData.tours.max_persons || '',
               includes: fetchedData.tours.includes || '',
-              language: fetchedData.tours.language || [],
-              bring: fetchedData.tours.bring || [],
               
-              departure: fetchedData.tours.departure || '',
+              not_included: fetchedData.tours.not_included || '',
 
+              bring: fetchedData.tours.bring || '',
+
+              accessibility: fetchedData.tours.accessibility || '',
+              language: fetchedData.tours.language || '',
               cancellation: fetchedData.tours.cancellation || '',
+              insurance: fetchedData.tours.insurance || '',
               
-              moreDetails: fetchedData.tours.moreDetails || [],
+              more_details: fetchedData.tours.more_details || '',
             });
 
              setItinerary({
@@ -1233,19 +1335,22 @@ function EditListing() {
             setApartmentsData({
 
               
+              rooms: fetchedData.apartments.rooms || '',
+
+              living_rooms: fetchedData.apartments.living_rooms || '',
               surface: fetchedData.apartments.surface || '',
 
-              facilities: fetchedData.apartments.facilities || [],
-              amenities: fetchedData.apartments.amenities || [],
-
-              services: fetchedData.apartments.services || [],
-              kitchen: fetchedData.apartments.kitchen || [],
-              securitySystem: fetchedData.apartments.securitySystem || [],
-              livingRooms: fetchedData.apartments.livingRooms || '',
-              bathrooms: fetchedData.apartments.bathrooms || '',
-              rooms: fetchedData.apartments.rooms || '',
+              floors: fetchedData.apartments.floors || '',
               bedrooms: fetchedData.apartments.bedrooms || '',
-              moreDetails: fetchedData.apartments.moreDetails || [],
+              bathrooms: fetchedData.apartments.bathrooms || '',
+              security_system: fetchedData.apartments.security_system || '',
+              equipped_kitchen: fetchedData.apartments.equipped_kitchen || '',
+              view: fetchedData.apartments.view || '',
+              amenities: fetchedData.apartments.amenities || '',
+              services: fetchedData.apartments.services || '',
+              facilities: fetchedData.apartments.facilities || '',
+              more_details: fetchedData.apartments.more_details || '',
+              
             });
 
             break;
@@ -1256,20 +1361,21 @@ function EditListing() {
             
 
             setRiadsData({
-              securitySystem: fetchedData.riads.securitySystem || [],
               rooms: fetchedData.riads.rooms || '',
-              livingRooms: fetchedData.riads.livingRooms || '',
+              living_rooms: fetchedData.riads.living_rooms || '',
+              surface: fetchedData.riads.surface || '',
+              floors: fetchedData.riads.floors || '',
               bedrooms: fetchedData.riads.bedrooms || '',
               bathrooms: fetchedData.riads.bathrooms || '',
+
+              security_system: fetchedData.riads.security_system || '',
+              equipped_kitchen: fetchedData.riads.equipped_kitchen || '',
+
               view: fetchedData.riads.view || '',
-
-              surface: fetchedData.riads.surface || '',
-              kitchen: fetchedData.riads.kitchen || [],
-
-              facilities: fetchedData.riads.facilities || [],
-              amenities: fetchedData.riads.amenities || [],
-              services: fetchedData.riads.services || [],
-              moreDetails: fetchedData.riads.moreDetails || [],
+              services: fetchedData.riads.services || '',
+              amenities: fetchedData.riads.amenities || '',
+              facilities: fetchedData.riads.facilities || '',
+              more_details: fetchedData.riads.more_details || '',
             });
 
             break;
@@ -1280,18 +1386,20 @@ function EditListing() {
 
             setVillasData({
               rooms: fetchedData.villas.rooms || '',
-              livingRooms: fetchedData.villas.livingRooms || '',
+              living_rooms: fetchedData.villas.living_rooms || '',
+              surface: fetchedData.villas.surface || '',
+              floors: fetchedData.villas.floors || '',
               bedrooms: fetchedData.villas.bedrooms || '',
               bathrooms: fetchedData.villas.bathrooms || '',
+              security_system: fetchedData.villas.security_system || '',
+
+              equipped_kitchen: fetchedData.villas.equipped_kitchen || '',
+
               view: fetchedData.villas.view || '',
-              securitySystem: fetchedData.villas.securitySystem || [],
-              facilities: fetchedData.villas.facilities || [],
-
-              surface: fetchedData.villas.surface || '',
-
-              amenities: fetchedData.villas.amenities || [],
-              services: fetchedData.villas.services || [],
-              moreDetails: fetchedData.villas.moreDetails || [],
+              amenities: fetchedData.villas.amenities || '',
+              facilities: fetchedData.villas.facilities || '',
+              services: fetchedData.villas.services || '',
+              more_details: fetchedData.villas.more_details || '',
             });
 
             break;
@@ -1301,14 +1409,18 @@ function EditListing() {
 
             setActivitiesData({
               type: fetchedData.activities.type || '',
-              equipment: fetchedData.activities.equipment || [],
-              ageRequirement: fetchedData.activities.ageRequirement || '',
               duration: fetchedData.activities.duration || '',
-              language: fetchedData.activities.language || [],
+              includes: fetchedData.activities.includes || '',
+              not_included: fetchedData.activities.not_included || '',
+              accessibility: fetchedData.activities.accessibility || '',
+              age_requirement: fetchedData.activities.age_requirement || '',
+              language: fetchedData.activities.language || '',
               cancellation: fetchedData.activities.cancellation || '',
-              safetyEquipment: fetchedData.activities.safetyEquipment || [],
+              equipment: fetchedData.activities.equipment || '',
               monitor: fetchedData.activities.monitor || '',
-              moreDetails: fetchedData.activities.moreDetails || [],
+              insurance: fetchedData.activities.insurance || '',
+              
+              more_details: fetchedData.activities.more_details || '',
             });
 
             setHighlight({
@@ -1334,16 +1446,21 @@ function EditListing() {
             
 
             setExcursionsData({
-              excursionType: fetchedData.excursions.excursionType || '',
+              type: fetchedData.excursions.type || '',
               duration: fetchedData.excursions.duration || '',
-              meetingPoint: fetchedData.excursions.meetingPoint || '',
-              includes: fetchedData.excursions.includes || [],
-              notIncluded: fetchedData.excursions.notIncluded || [],
-              groupSize: fetchedData.excursions.groupSize || '',
-              languages: fetchedData.excursions.languages || [],
+              pickup: fetchedData.excursions.pickup || '',
+              equipment: fetchedData.excursions.equipment || '',
+              insurance: fetchedData.excursions.insurance || '',
+              age_requirement: fetchedData.excursions.age_requirement || '',
               accessibility: fetchedData.excursions.accessibility || '',
+              language: fetchedData.excursions.language || '',
               
-              moreDetails: fetchedData.excursions.moreDetails || [],
+              cancellation: fetchedData.excursions.cancellation || '',
+              max_persons: fetchedData.excursions.max_persons || '',
+              includes: fetchedData.excursions.includes || '',
+              not_included: fetchedData.excursions.not_included || '',
+              
+              more_details: fetchedData.excursions.more_details || '',
             });
 
 
@@ -1369,12 +1486,16 @@ function EditListing() {
             
 
             setServicesData({
-              languages: fetchedData.services.languages || [],
-              experience: fetchedData.services.experience || '',
               type: fetchedData.services.type || '',
+              experience: fetchedData.services.experience || '',
               education: fetchedData.services.education || '',
-              deliveryTime: fetchedData.services.deliveryTime || '',
-              moreDetails: fetchedData.services.moreDetails || [],
+              package: fetchedData.services.package || '',
+              delivery_time: fetchedData.services.delivery_time || '',
+              certification: fetchedData.services.certification || '',
+              languages: fetchedData.services.languages || '',
+              availability: fetchedData.services.availability || '',
+              
+              more_details: fetchedData.services.more_details || '',
             });
 
             break;
@@ -1387,16 +1508,16 @@ function EditListing() {
             
 
               setBoatsData({
-                boatsType: fetchedData.boats.boatType || '',
-                cruiseCapacity: fetchedData.boats.cruiseCapacity || '',
-                numberOfCabins: fetchedData.boats.numberOfCabins || '',
-                berthsInCabin: fetchedData.boats.berthsInCabin || '',
-                dailyCruisingTime: fetchedData.boats.dailyCruisingTime || '',
+                brand: fetchedData.boats.brand || '',
+                type: fetchedData.boats.type || '',
+                capacity: fetchedData.boats.capacity || '',
+                cabins: fetchedData.boats.cabins || '',
+                bathrooms: fetchedData.boats.bathrooms || '',
                 length: fetchedData.boats.length || '',
-                security: fetchedData.boats.security || [],
-                navigation: fetchedData.boats.navigation || [],
-                kitchenEquipment: fetchedData.boats.kitchenEquipment || [],
-                moreDetails: fetchedData.boats.moreDetails || [],
+                cruising_time: fetchedData.boats.cruising_time || '',
+                security: fetchedData.boats.security || '',
+                kitchen_equipment: fetchedData.boats.kitchen_equipment || '',
+                more_details: fetchedData.boats.more_details || '',
               });
 
               
@@ -1409,19 +1530,19 @@ function EditListing() {
             
             setCaravansData({
 
+              brand: fetchedData.caravans.brand || '',
               model: fetchedData.caravans.model || '',
-              sleepingSpaces: fetchedData.caravans.sleepingSpaces || '',
-              pets: fetchedData.caravans.pets || '',
-              insurance: fetchedData.caravans.insurance || '',
+              transmission: fetchedData.caravans.transmission || '',
+              fuel: fetchedData.caravans.fuel || '',
 
 
-              gearbox: fetchedData.caravans.gearbox || '',
-              fuelType: fetchedData.caravans.fuelType || '',
-              kitchenEquipment: fetchedData.caravans.kitchenEquipment || [],
-              toilet: fetchedData.caravans.toilet || '',
-              furniture: fetchedData.caravans.furniture || [],
-              accessories: fetchedData.caravans.accessories || [],
-              moreDetails: fetchedData.caravans.moreDetails || [],
+              kitchen_equipment: fetchedData.caravans.kitchen_equipment || '',
+              seats: fetchedData.caravans.seats || '',
+              beds: fetchedData.caravans.beds || '',
+              minimum_age: fetchedData.caravans.minimum_age || '',
+              accessories: fetchedData.caravans.accessories || '',
+              furniture: fetchedData.caravans.furniture || '',
+              more_details: fetchedData.caravans.more_details || '',
             });
 
             break;
@@ -1430,14 +1551,25 @@ function EditListing() {
             
 
             setCarsData({
-              transmission: fetchedData.cars.transmission || '',
+
+              brand: fetchedData.cars.brand || '',
+
               model: fetchedData.cars.model || '',
-              insurance: fetchedData.cars.insurance || '',
-              fuelType: fetchedData.cars.fuelType || '',
-              numberOfDoors: fetchedData.cars.numberOfDoors || '',
-              condition: fetchedData.cars.condition || '',
+
+              year: fetchedData.cars.year || '',
+
+              transmission: fetchedData.cars.transmission || '',
+
+              fuel: fetchedData.cars.fuel || '',
+              
               seats: fetchedData.cars.seats || '',
-              moreDetails: fetchedData.cars.moreDetails || [],
+              
+              insurance: fetchedData.cars.insurance || '',
+
+              amenities: fetchedData.cars.amenities || '',
+
+              more_details: fetchedData.cars.more_details || '',
+
             });
 
             break;
@@ -1451,12 +1583,12 @@ function EditListing() {
               model: fetchedData.motos.model || '',
               year: fetchedData.motos.year || '',
               type: fetchedData.motos.type || '',
-              gearbox: fetchedData.motos.gearbox || '',
+              gearbox: fetchedData.motos.transmission || '',
               autonomy: fetchedData.motos.autonomy || '',
-              power: fetchedData.motos.power || '',
+              power: fetchedData.motos.fuel || '',
               speed: fetchedData.motos.speed || '',
               clothing: fetchedData.motos.clothing || '',
-              engine_cc: fetchedData.motos.engine_cc || '',
+              engine_cc: fetchedData.motos.engine || '',
               insurance: fetchedData.motos.insurance || '',
               
               // Fallback directly to false for boolean checkboxes
@@ -1475,13 +1607,30 @@ function EditListing() {
 
             setScootersData({
 
+
+              brand: fetchedData.scooters.brand || '',
+
               model: fetchedData.scooters.model || '',
-              power: fetchedData.scooters.power || '',
+
+
+              year: fetchedData.scooters.year || '',
+
               speed: fetchedData.scooters.speed || '',
 
+              fuel: fetchedData.scooters.fuel || '',
 
-              condition: fetchedData.scooters.condition || '',
-              moreDetails: fetchedData.scooters.moreDetails || [],
+              charging_time: fetchedData.scooters.charging_time || '',
+
+              autonomy: fetchedData.scooters.autonomy || '',
+              
+              foldable: fetchedData.scooters.foldable || '',
+
+              transmission: fetchedData.scooters.transmission || '',
+
+
+              more_details: fetchedData.scooters.more_details || '',
+
+
             });
             break;
           }
@@ -1490,16 +1639,28 @@ function EditListing() {
             setTaxiaeroportsData({
 
 
+
+              brand: fetchedData.taxiaeroports.brand || '',
+
               model: fetchedData.taxiaeroports.model || '',
-              driverName: fetchedData.taxiaeroports.driverName || '',
-              vehicleNumber: fetchedData.taxiaeroports.vehicleNumber || '',
-              driverContact: fetchedData.taxiaeroports.driverContact || '',
-              taxiType: fetchedData.taxiaeroports.taxiType || '',
+
+              type: fetchedData.taxiaeroports.type || '',
+
+              driver_name: fetchedData.taxiaeroports.driver_name || '',
+
+
+              driver_contact: fetchedData.taxiaeroports.driver_contact || '',
+
 
               passengers: fetchedData.taxiaeroports.passengers || '',
+
               luggage: fetchedData.taxiaeroports.luggage || '',
+
               storage: fetchedData.taxiaeroports.storage || '',
-              moreDetails: fetchedData.taxiaeroports.moreDetails || [],
+
+              language: fetchedData.taxiaeroports.language || '',
+
+              more_details: fetchedData.taxiaeroports.more_details || '',
             });
 
             
@@ -1509,18 +1670,24 @@ function EditListing() {
             
             setTransportationsData({
 
+              brand: fetchedData.transportations.brand || '',
               model: fetchedData.transportations.model || '',
-              driverName: fetchedData.transportations.driverName || '',
-              vehicleNumber: fetchedData.transportations.vehicleNumber || '',
+              year: fetchedData.transportations.year || '',
               type: fetchedData.transportations.type || '',
 
 
               passengers: fetchedData.transportations.passengers || '',
               luggage: fetchedData.transportations.luggage || '',
-              condition: fetchedData.transportations.condition || '',
-              duration: fetchedData.transportations.duration || [],
-              gearbox: fetchedData.transportations.gearbox || '',
-              moreDetails: fetchedData.transportations.moreDetails || [],
+              duration: fetchedData.transportations.duration || '',
+              driver_name: fetchedData.transportations.driver_name || '',
+              driver_contact: fetchedData.transportations.driver_contact || '',
+
+
+              language: fetchedData.transportations.language || '',
+              amenities: fetchedData.transportations.amenities || '',
+
+
+              more_details: fetchedData.transportations.more_details || '',
             });
             
             break;
@@ -1528,13 +1695,16 @@ function EditListing() {
           case 'bicycles': {
             
             setVelosData({
-              bikeType: fetchedData.velos.bikeType || '',
+              brand: fetchedData.velos.brand || '',
+              type: fetchedData.velos.type || '',
+              propulsion: fetchedData.velos.propulsion || '',
+              autonomy: fetchedData.velos.autonomy || '',
+              battery_capacity: fetchedData.velos.battery_capacity || '',
               seatpost: fetchedData.velos.seatpost || '',
-              condition: fetchedData.velos.condition || '',
-              storage: fetchedData.velos.storage || [],
+              storage: fetchedData.velos.storage || '',
               fork: fetchedData.velos.fork || '',
               gear: fetchedData.velos.gear || '',
-              moreDetails: fetchedData.velos.moreDetails || [],
+              more_details: fetchedData.velos.more_details || '',
             });
             
             break;

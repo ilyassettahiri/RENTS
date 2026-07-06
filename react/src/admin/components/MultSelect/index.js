@@ -1,50 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Checkbox, FormControlLabel, Box } from '@mui/material';
 import SoftTypography from "components/SoftTypography";
 
 const MultSelect = ({ name, options, value, onChange }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
+  const isMounted = useRef(false);
 
 
-  // Ensure the value is always in the correct format
+  
+
+  // Sync incoming value → local state
   useEffect(() => {
     if (Array.isArray(value)) {
-      setSelectedOptions(value.filter(Boolean));
-      
-    } else if (typeof value === 'string') {
-      const processedValue = value.split(',').map((item) => item.trim());
-      
-      setSelectedOptions(processedValue);
+      setSelectedOptions(value);
+    } else if (typeof value === 'string' && value !== '') {
+      setSelectedOptions(value.split(',').map((item) => item.trim()));
     } else {
-      
       setSelectedOptions([]);
     }
   }, [value]);
 
-
-
+  
+  useEffect(() => {
+    if (!isMounted.current) {
+      isMounted.current = true;
+      return;
+    }
+    onChange(selectedOptions.join(', ')); // 👈 changed from selectedOptions to selectedOptions.join(', ')
+  }, [selectedOptions]);
+  
 
   const updateSelectedOptions = (optionValue) => {
-    setSelectedOptions((prev) => {
-      const newSelected = prev.includes(optionValue)
-        ? prev.filter((value) => value !== optionValue)
-        : [...prev, optionValue];
-      return newSelected;
-    });
+    setSelectedOptions((prev) =>
+      prev.includes(optionValue)
+        ? prev.filter((v) => v !== optionValue)
+        : [...prev, optionValue]
+    );
   };
-
-  useEffect(() => {
-    onChange(selectedOptions);
-  }, [selectedOptions, onChange]);
 
   const isChecked = (optionValue) => selectedOptions.includes(optionValue);
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', py: 5, px: 2 }}>
       {options.map((option) => (
-        <Box key={option.value} sx={{ maxWidth: '100%' }}
-        onClick={() => updateSelectedOptions(option.value)}
+        <Box
+          key={option.value}
+          sx={{ maxWidth: '100%' }}
+          onClick={() => updateSelectedOptions(option.value)}
         >
           <FormControlLabel
             control={
@@ -62,8 +65,7 @@ const MultSelect = ({ name, options, value, onChange }) => {
                   bgcolor: isChecked(option.value) ? '#1e90ff' : 'transparent',
                   px: 2,
                   py: 1.5,
-                  m:0.5,
-
+                  m: 0.5,
                   borderRadius: 2,
                   cursor: 'pointer',
                   fontWeight: 'bold',
@@ -71,16 +73,14 @@ const MultSelect = ({ name, options, value, onChange }) => {
                   textAlign: 'center',
                 }}
               >
-
-                  <SoftTypography component="label" variant="caption"  textTransform="capitalize"
+                <SoftTypography
+                  component="label"
+                  variant="caption"
+                  textTransform="capitalize"
                   color={isChecked(option.value) ? 'white' : 'inherit'}
-                  >
-
-                    {option.label}
-
-
-                  </SoftTypography>
-
+                >
+                  {option.label}
+                </SoftTypography>
               </Box>
             }
           />
@@ -98,8 +98,7 @@ MultSelect.propTypes = {
       label: PropTypes.string.isRequired,
     })
   ).isRequired,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.array]), // Allow string or array
-
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
   onChange: PropTypes.func.isRequired,
 };
 

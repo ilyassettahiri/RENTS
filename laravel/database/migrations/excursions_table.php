@@ -23,34 +23,33 @@ return new class extends Migration
             $table->string('detailb')->nullable();
             $table->string('detailc')->nullable();
             $table->string('detaild')->nullable();
-            $table->string('detaile')->nullable();
-            $table->string('detailf')->nullable();
-            $table->string('detailg')->nullable();
+
             $table->string('answerdetaila')->nullable();
             $table->string('answerdetailb')->nullable();
             $table->string('answerdetailc')->nullable();
             $table->string('answerdetaild')->nullable();
-            $table->string('answerdetaile')->nullable();
-            $table->string('answerdetailf')->nullable();
-            $table->string('answerdetailg')->nullable();
 
 
 
             $table->string('type')->nullable();
-            $table->string('equipment')->nullable();
-            $table->string('insurance')->nullable();
-            $table->string('age_requirement')->nullable();
             $table->string('duration')->nullable();
             $table->string('pickup')->nullable();
-            $table->string('includes')->nullable();
 
-            $table->string('not_included')->nullable();
-
+            $table->string('equipment')->nullable();
+            $table->string('insurance')->nullable();
+            $table->unsignedTinyInteger('age_requirement')->nullable();
 
             $table->string('accessibility')->nullable();
             $table->string('language')->nullable();
             $table->string('cancellation')->nullable();
-            $table->string('max_persons')->nullable();
+            $table->unsignedSmallInteger('max_persons')->nullable();
+
+            $table->string('includes')->nullable();
+
+            $table->string('not_included')->nullable();
+
+            $table->index(['type', 'max_persons']);
+
             $table->string('more_details')->nullable();
 
 

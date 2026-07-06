@@ -17,21 +17,29 @@ return new class extends Migration
 
 
 
+
+
+            $table->unsignedSmallInteger('rooms')->nullable();
+            $table->unsignedSmallInteger('living_rooms')->nullable();
+            $table->unsignedInteger('surface')->nullable();
+            $table->unsignedTinyInteger('floors')->nullable();
+            $table->unsignedSmallInteger('bedrooms')->nullable();
+            $table->unsignedSmallInteger('bathrooms')->nullable();
+
+            // Single String Characteristics
             $table->string('security_system')->nullable();
             $table->string('equipped_kitchen')->nullable();
-
-            $table->string('rooms')->nullable();
-            $table->string('living_rooms')->nullable();
-            $table->string('surface')->nullable();
-            $table->string('floors')->nullable();
-            $table->string('bedrooms')->nullable();
-            $table->string('bathrooms')->nullable();
             $table->string('view')->nullable();
+
 
             $table->string('amenities')->nullable();
 
             $table->string('facilities')->nullable();
             $table->string('services')->nullable();
+
+
+            $table->index(['surface', 'rooms']);
+
 
 
             $table->string('more_details')->nullable();

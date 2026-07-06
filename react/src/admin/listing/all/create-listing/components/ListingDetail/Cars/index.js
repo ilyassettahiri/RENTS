@@ -20,10 +20,10 @@ const icon3 = `${imagePath}/categoryicons/cars/car_fuel_type.svg`;
 const icon4 = `${imagePath}/categoryicons/cars/car_number_of_doors.svg`;
 const icon5 = `${imagePath}/categoryicons/cars/car_seat.svg`;
 const icon6 = `${imagePath}/categoryicons/cars/car_transmission.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
-const icon10 = `${imagePath}/categoryicons/cars/model.svg`;
+const icon7 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon8 = `${imagePath}/categoryicons/cars/model.svg`;
 
-const icon11 = `${imagePath}/categoryicons/motos/insurance.svg`;
+const icon9 = `${imagePath}/categoryicons/motos/insurance.svg`;
 
 
 export {
@@ -33,8 +33,9 @@ export {
   icon4,
   icon5,
   icon6,
-  icon30,
-  icon11
+  icon7,
+  icon8,
+  icon9,
 };
 
 
@@ -43,32 +44,38 @@ const CarTransmission = [
   { value: 'Automatic', label: 'Automatic' }
 ];
 
-const CarFuelType = [
+const CarFuel = [
   { value: 'Gasoline', label: 'Gasoline' },
   { value: 'Diesel', label: 'Diesel' },
   { value: 'Electric', label: 'Electric' },
   { value: 'Hybrid', label: 'Hybrid' }
 ];
 
-const CarNumberofDoors = [
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
-  { value: '5', label: '5' }
-];
+
 
 const CarSeats = [
-  { value: '1 to 2 passengers', label: '1 to 2 passengers' },
-  { value: '3 to 5 passengers', label: '3 to 5 passengers' },
-  { value: '6 or more', label: '6 or more' }
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4' },
+  { value: '5', label: '5' },
+  { value: '6', label: '6' },
+  { value: '7', label: '7' },
+
 ];
 
-const CarCondition = [
-  { value: 'New', label: 'New' },
-  { value: 'Excellent', label: 'Excellent' },
-  { value: 'Good', label: 'Good' }
-];
+
 
 const MoreDetails = [
+  
+  { value: 'Heated Seats', label: 'Heated Seats' },
+  { value: 'Parking Sensors', label: 'Parking Sensors' },
+  { value: 'Keyless Entry', label: 'Keyless Entry' },
+  { value: 'Remote Start', label: 'Remote Start' },
+  { value: 'Alloy Wheels', label: 'Alloy Wheels' }
+];
+
+const CarAmenities = [
   { value: 'GPS', label: 'GPS' },
   { value: 'Speed Regulator', label: 'Speed Regulator' },
   { value: 'Rearview Camera', label: 'Rearview Camera' },
@@ -77,12 +84,6 @@ const MoreDetails = [
   { value: 'Leather Seats', label: 'Leather Seats' },
   { value: 'Sunroof', label: 'Sunroof' },
   { value: 'Bluetooth Connectivity', label: 'Bluetooth Connectivity' },
-  { value: 'Cruise Control', label: 'Cruise Control' },
-  { value: 'Heated Seats', label: 'Heated Seats' },
-  { value: 'Parking Sensors', label: 'Parking Sensors' },
-  { value: 'Keyless Entry', label: 'Keyless Entry' },
-  { value: 'Remote Start', label: 'Remote Start' },
-  { value: 'Alloy Wheels', label: 'Alloy Wheels' }
 ];
 
 const CarInsurance = [
@@ -106,10 +107,12 @@ function Cars({ onDataChange, initialState, isOpen }) {
   const [collapse3, setCollapse3] = useState(isOpen);
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
-  const [collapse10, setCollapse10] = useState(isOpen);
+  const [collapse6, setCollapse6] = useState(isOpen);
+  const [collapse7, setCollapse7] = useState(isOpen);
 
-  const [collapse11, setCollapse11] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+
+  const [collapse9, setCollapse9] = useState(isOpen);
 
 
   useEffect(() => {
@@ -126,33 +129,88 @@ function Cars({ onDataChange, initialState, isOpen }) {
     <SoftBox mt={3}>
 
 
+
+
+         {/* Brand  */}
+        <CollapseList
+          image={<img src={icon1} style={{ width: "40px" }} />}
+          title="Brand"
+          open={collapse1}
+          onClick={() => setCollapse1(!collapse1)}
+        >
+          
+
+
+            <FormField
+              
+              type="text"
+              name="brand"
+              placeholder="Eg: Peugeot"
+              value={initiallistingsData.brand}
+              onChange={(e) => handleSelectChange("brand", e.target.value)}
+            />
+
+
+
+        </CollapseList>
+
+
+
+
+       {/* Model */}
+        <CollapseList
+          image={<img src={icon2} style={{ width: "40px" }} />}
+          title="Model"
+          open={collapse2}
+          onClick={() => setCollapse2(!collapse2)}
+        >
+          
+
+
+            <FormField
+              
+              type="text"
+              name="model"
+              placeholder="Eg: Peugeot 208"
+              value={initiallistingsData.model}
+              onChange={(e) => handleSelectChange("model", e.target.value)}
+            />
+
+
+
+        </CollapseList>
+
+
+         {/* Year */}
+        <CollapseList
+          image={<img src={icon3} style={{ width: "40px" }} />}
+          title="Year"
+          open={collapse3}
+          onClick={() => setCollapse3(!collapse3)}
+        >
+          
+
+
+            <FormField
+              
+              type="text"
+              name="year"
+              placeholder="Eg: 2026"
+              value={initiallistingsData.year}
+              onChange={(e) => handleSelectChange("year", e.target.value)}
+            />
+
+
+
+        </CollapseList>
+
+
+       {/* Transmission */}
       <CollapseList
-        image={<img src={icon10} style={{ width: "40px" }} />}
-        title="Brand & Model"
-        open={collapse10}
-        onClick={() => setCollapse10(!collapse10)}
-      >
-        
-
-
-          <FormField
-            
-            type="text"
-            name="model"
-            placeholder="Eg: Peugeot 208"
-            value={initiallistingsData.model}
-            onChange={(e) => handleSelectChange("model", e.target.value)}
-          />
-
-
-
-      </CollapseList>
-
-      <CollapseList
-        image={<img src={icon6} style={{ width: "40px" }} />}
+        image={<img src={icon4} style={{ width: "40px" }} />}
         title="Transmission"
-        open={collapse1}
-        onClick={() => setCollapse1(!collapse1)}
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
       >
         <OneSelect
           name="transmission"
@@ -161,37 +219,30 @@ function Cars({ onDataChange, initialState, isOpen }) {
           onChange={(option) => handleSelectChange("transmission", option.value)}
         />
       </CollapseList>
-      <CollapseList
-        image={<img src={icon3} style={{ width: "40px" }} />}
-        title="Fuel Type"
-        open={collapse2}
-        onClick={() => setCollapse2(!collapse2)}
-      >
-        <OneSelect
-          name="fuelType"
-          options={CarFuelType}
-          value={initiallistingsData.fuelType}
-          onChange={(option) => handleSelectChange("fuelType", option.value)}
-        />
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon4} style={{ width: "40px" }} />}
-        title="Number of Doors"
-        open={collapse3}
-        onClick={() => setCollapse3(!collapse3)}
-      >
-        <OneSelect
-          name="numberOfDoors"
-          options={CarNumberofDoors}
-          value={initiallistingsData.numberOfDoors}
-          onChange={(option) => handleSelectChange("numberOfDoors", option.value)}
-        />
-      </CollapseList>
+
+
+      {/* Fuel */}
       <CollapseList
         image={<img src={icon5} style={{ width: "40px" }} />}
+        title="Fuel"
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
+      >
+        <OneSelect
+          name="fuel"
+          options={CarFuel}
+          value={initiallistingsData.fuel}
+          onChange={(option) => handleSelectChange("fuel", option.value)}
+        />
+      </CollapseList>
+
+
+      {/* Seats */}
+      <CollapseList
+        image={<img src={icon6} style={{ width: "40px" }} />}
         title="Seats"
-        open={collapse4}
-        onClick={() => setCollapse4(!collapse4)}
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
       >
         
 
@@ -208,47 +259,53 @@ function Cars({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+      
+      {/* Insurance */}
       <CollapseList
-        image={<img src={icon2} style={{ width: "40px" }} />}
-        title="Condition"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
-      >
-        <OneSelect
-          name="condition"
-          options={CarCondition}
-          value={initiallistingsData.condition}
-          onChange={(option) => handleSelectChange("condition", option.value)}
-        />
-      </CollapseList>
-
-
-            <CollapseList
-              image={<img src={icon11} style={{ width: '40px' }} />}
+              image={<img src={icon7} style={{ width: '40px' }} />}
               title="Insurance"
-              open={collapse11}
-              onClick={() => setCollapse11(!collapse11)}
-            >
+              open={collapse7}
+              onClick={() => setCollapse7(!collapse7)}
+      >
               <OneSelect
                 name="insurance"
                 options={CarInsurance}
                 value={initiallistingsData.insurance}
                 onChange={(option) => handleSelectChange("insurance", option.value)}
               />
-            </CollapseList>
+      </CollapseList>
 
 
+
+        {/* amenities */}
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
-        title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        image={<img src={icon8} style={{ width: "40px" }} />}
+        title="Amenities"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
       >
         <MultSelect
-          name="moreDetails"
+          name="amenities"
+          options={CarAmenities}
+          value={initiallistingsData.amenities}
+          onChange={(options) => handleSelectChange("amenities", options)}
+        />
+      </CollapseList>
+
+
+       {/* More Details */}
+      <CollapseList
+        image={<img src={icon9} style={{ width: "40px" }} />}
+        title="More Details"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        <MultSelect
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

@@ -17,16 +17,23 @@ return new class extends Migration
 
 
 
-            $table->string('type',50)->nullable();
+            $table->string('type')->nullable();
 
-            $table->string('languages')->nullable();
-            $table->string('experience')->nullable();
+
+            $table->unsignedTinyInteger('experience')->nullable();
+             $table->string('education')->nullable();
+
             $table->string('package')->nullable();
             $table->string('delivery_time')->nullable();
-            $table->string('skills')->nullable();
+
             $table->string('certification')->nullable();
-            $table->string('jobs_completed')->nullable();
-            $table->string('education')->nullable();
+
+
+            $table->string('languages')->nullable();
+
+            $table->string('availability')->nullable();
+
+            $table->index(['type']);
             $table->string('more_details')->nullable();
 
 

@@ -23,7 +23,9 @@ const icon5 = `${imagePath}/categoryicons/scooters/electric_scooter.svg`;
 const icon6 = `${imagePath}/categoryicons/scooters/foldable.svg`;
 const icon7 = `${imagePath}/categoryicons/scooters/maximum_speed.svg`;
 const icon8 = `${imagePath}/categoryicons/scooters/weight_capacity.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon9 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/cars/more_details.svg`;
+
 
 export {
   icon1,
@@ -34,7 +36,9 @@ export {
   icon6,
   icon7,
   icon8,
-  icon30
+  icon9,
+  icon10,
+
 };
 
 
@@ -50,36 +54,37 @@ const MoreDetails = [
   { value: 'Adjustable Suspension', label: 'Adjustable Suspension' },
   { value: 'Integrated Dash Cam', label: 'Integrated Dash Cam' },
   
-  
-  { value: 'USB Charging Port', label: 'USB Charging Port' },
-  { value: 'Smartphone App Integration', label: 'Smartphone App Integration' },
-  { value: 'Regenerative Braking System', label: 'Regenerative Braking System' },
-  { value: 'Tire Pressure Monitoring', label: 'Tire Pressure Monitoring System' }
+
 ];
 
 
-const ScooterPower = [
+const ScooterFuel = [
   { value: 'Gasoline', label: 'Gasoline' },
   { value: 'Diesel', label: 'Diesel' },
   { value: 'Electric', label: 'Electric' }
 ];
 
-const ElectricScooterCondition = [
-  { value: 'Excellent', label: 'Excellent' },
-  { value: 'Good', label: 'Good' },
-  { value: 'Fair', label: 'Fair' },
-  { value: 'Poor', label: 'Poor' }
+const MotorcycleTransmission = [
+  { value: 'Manual', label: 'Manual' },
+  { value: 'Automatic', label: 'Automatic' },
+  
 ];
+
 
 function Scooters({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   
   const [collapse1, setCollapse1] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse2, setCollapse2] = useState(isOpen);
+  const [collapse3, setCollapse3] = useState(isOpen);
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
   const [collapse6, setCollapse6] = useState(isOpen);
+  const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
 
 
   useEffect(() => {
@@ -99,20 +104,46 @@ function Scooters({ onDataChange, initialState, isOpen }) {
 
 
 
+
+
+
+      {/* Brand */}
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Brand & Model"
-        open={collapse6}
-        onClick={() => setCollapse6(!collapse6)}
+        image={<img src={icon1} style={{ width: '40px' }} />}
+        title="Brand"
+        open={collapse1}
+        onClick={() => setCollapse1(!collapse1)}
       >
+        
+
+         <FormField
+            
+            type="text"
+            name="brand"
+            placeholder="Eg: Yamaha"
+            value={initiallistingsData.brand}
+            onChange={(e) => handleSelectChange("brand", e.target.value)}
+          />
 
 
 
-          <FormField
+      </CollapseList>
+
+
+      {/* Model */}
+      <CollapseList
+        image={<img src={icon2} style={{ width: '40px' }} />}
+        title="Model"
+        open={collapse2}
+        onClick={() => setCollapse2(!collapse2)}
+      >
+        
+
+         <FormField
             
             type="text"
             name="model"
-            placeholder="Eg: Vespa Primavera"
+            placeholder="Eg: Nmax"
             value={initiallistingsData.model}
             onChange={(e) => handleSelectChange("model", e.target.value)}
           />
@@ -124,26 +155,62 @@ function Scooters({ onDataChange, initialState, isOpen }) {
 
 
 
+      {/* Year */}
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Power"
-        open={collapse4}
-        onClick={() => setCollapse4(!collapse4)}
+        title="Year"
+        open={collapse3}
+        onClick={() => setCollapse3(!collapse3)}
       >
-        <OneSelect
-          name="power"
-          options={ScooterPower}
-          value={initiallistingsData.power}
-          onChange={(option) => handleSelectChange("power", option.value)}
-        />
+        
+
+         <FormField
+            
+            type="text"
+            name="year"
+            placeholder="Eg: 2026"
+            value={initiallistingsData.year}
+            onChange={(e) => handleSelectChange("year", e.target.value)}
+          />
+
+
+
       </CollapseList>
 
 
 
 
+            {/* Autonomy */}
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Max Speed"
+              image={<img src={icon4} style={{ width: '40px' }} />}
+              title="Autonomy"
+              open={collapse4}
+              onClick={() => setCollapse4(!collapse4)}
+      >
+              
+      
+      
+                <FormField
+                  
+                  type="text"
+                  name="autonomy"
+                  placeholder="Eg: 200km per full thank"
+                  value={initiallistingsData.autonomy}
+                  onChange={(e) => handleSelectChange("autonomy", e.target.value)}
+                />
+      
+      
+      
+      
+      </CollapseList>
+      
+      
+
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: '40px' }} />}
+        title="Charging Time"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
@@ -153,8 +220,67 @@ function Scooters({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
+            name="charging_time"
+            placeholder="Eg: 2"
+            value={initiallistingsData.charging_time}
+            onChange={(e) => handleSelectChange("charging_time", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+            {/* Transmission */}
+      <CollapseList
+              image={<img src={icon6} style={{ width: '40px' }} />}
+              title="Transmission"
+              open={collapse6}
+              onClick={() => setCollapse6(!collapse6)}
+      >
+              <OneSelect
+                name="transmission"
+                options={MotorcycleTransmission}
+                value={initiallistingsData.transmission}
+                onChange={(option) => handleSelectChange("transmission", option.value)}
+              />
+      </CollapseList>
+      
+
+
+
+
+      <CollapseList
+        image={<img src={icon7} style={{ width: '40px' }} />}
+        title="Fuel"
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
+      >
+        <OneSelect
+          name="fuel"
+          options={ScooterFuel}
+          value={initiallistingsData.fuel}
+          onChange={(option) => handleSelectChange("fuel", option.value)}
+        />
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon8} style={{ width: '40px' }} />}
+        title="Speed"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+
+
+
+          <FormField
+            
+            type="text"
             name="speed"
-            placeholder="Eg: 120km/h"
+            placeholder="Eg: 120"
             value={initiallistingsData.speed}
             onChange={(e) => handleSelectChange("speed", e.target.value)}
           />
@@ -166,33 +292,18 @@ function Scooters({ onDataChange, initialState, isOpen }) {
 
 
 
-
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Condition"
-        open={collapse1}
-        onClick={() => setCollapse1(!collapse1)}
-      >
-        <OneSelect
-          name="condition"
-          options={ElectricScooterCondition}
-          value={initiallistingsData.condition}
-          onChange={(option) => handleSelectChange("condition", option.value)}
-        />
-      </CollapseList>
-
-      <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon10} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
       >
-        <MultSelect
-          name="moreDetails"
-          options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
-        />
+               <MultSelect
+                  name="more_details"
+                  options={MoreDetails}
+                  value={initiallistingsData.more_details}
+                  onChange={(options) => handleSelectChange("more_details", options)}
+                />
       </CollapseList>
     </SoftBox>
   );

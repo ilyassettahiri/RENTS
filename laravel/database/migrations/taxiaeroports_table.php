@@ -16,18 +16,22 @@ return new class extends Migration
 
 
 
-            $table->string('brand_name')->nullable();
+            $table->string('brand')->nullable();
+            $table->string('model')->nullable();
+
             $table->string('type')->nullable();
+
             $table->string('driver_name')->nullable();
             $table->string('driver_contact')->nullable();
-            $table->string('model')->nullable();
-            $table->string('vehicle_number')->nullable();
-            $table->string('passengers')->nullable();
-            $table->string('luggage')->nullable();
+            $table->unsignedTinyInteger('passengers')->nullable();
+            $table->unsignedTinyInteger('luggage')->nullable();
             $table->string('storage')->nullable();
             $table->string('language')->nullable();
             $table->string('more_details')->nullable();
 
+
+            $table->index(['brand', 'model']);
+            $table->index('type');
 
             $table->timestamps();
         });

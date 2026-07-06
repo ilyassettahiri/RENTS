@@ -15,23 +15,29 @@ return new class extends Migration
             $table->id();
 
 
-            $table->string('brand_name')->nullable();
+            $table->string('brand')->nullable();
             $table->string('model')->nullable();
-            $table->string('year')->nullable();
+            $table->unsignedSmallInteger('year')->nullable();
             $table->string('type')->nullable();
-            $table->string('passengers')->nullable();
-            $table->string('luggage')->nullable();
-            $table->string('condition')->nullable();
+            $table->unsignedTinyInteger('passengers')->nullable();
+            $table->unsignedTinyInteger('luggage')->nullable();
             $table->string('duration')->nullable();
-            $table->string('ac')->nullable();
-            $table->string('aux')->nullable();
-            $table->string('bluetooth')->nullable();
-            $table->string('usb')->nullable();
-            $table->string('tv')->nullable();
-            $table->string('alcohol_friendly')->nullable();
-            $table->string('food_allowed')->nullable();
-            $table->string('wheelchair_accessible')->nullable();
-            $table->string('gearbox')->nullable();
+
+
+            $table->string('driver_name')->nullable();
+            $table->string('driver_contact')->nullable();
+            $table->string('language')->nullable();
+            $table->string('amenities')->nullable();
+
+
+            $table->boolean('alcohol_friendly')->default(true);
+            $table->boolean('food_allowed')->default(true);
+            $table->boolean('wheelchair_accessible')->default(true);
+
+
+            $table->index(['brand', 'model']);
+            $table->index('type');
+
             $table->string('more_details')->nullable();
 
 

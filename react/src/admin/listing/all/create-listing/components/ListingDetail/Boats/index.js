@@ -57,13 +57,7 @@ const MoreDetails = [
   { value: 'Boat Ladder', label: 'Boat Ladder' },
   { value: 'Towing Hook', label: 'Towing Hook' },
   { value: 'Swim Platform', label: 'Swim Platform' },
-  { value: 'Outboard Motor', label: 'Outboard Motor' },
-  { value: 'Depth Finder', label: 'Depth Finder' },
-  { value: 'Water Ski Equipment', label: 'Water Ski Equipment' },
-  { value: 'Wakeboard Rack', label: 'Wakeboard Rack' },
-  { value: 'Fuel Tank', label: 'Fuel Tank' },
-  { value: 'Windlass', label: 'Windlass' },
-  { value: 'Boat Grill', label: 'Boat Grill' }
+ 
 ];
 
 
@@ -83,7 +77,7 @@ const BoatsType = [
   { value: 'Kayak', label: 'Kayak' }
 ];
 
-const BoatsCruiseCapacity = [
+const CruiseCapacity = [
   { value: '1-3 passengers', label: '1-3 passengers' },
   { value: '3-6 passengers', label: '3-6 passengers' },
   { value: '10+ passengers', label: '10+ passengers' }
@@ -95,19 +89,25 @@ const BoatsNumberOfCabins = [
   { value: '3', label: '3' }
 ];
 
+const Bathrooms = [
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' }
+];
+
 const BoatsBerthsInCabin = [
   { value: '1', label: '1' },
   { value: '2', label: '2' },
   { value: '3', label: '3' }
 ];
 
-const BoatsDailyCruisingTime = [
+const DailyCruisingTime = [
   { value: '4 hours', label: '4 hours' },
   { value: '6 hours', label: '6 hours' },
   { value: '8 hours', label: '8 hours' }
 ];
 
-const BoatsLength = [
+const Length = [
   { value: '10 meters', label: '10 meters' },
   { value: '12 meters', label: '12 meters' },
   { value: '15 meters+', label: '15 meters+' }
@@ -121,13 +121,7 @@ const BoatsSecurity = [
   { value: 'Emergency beacon', label: 'Emergency beacon' },
 ];
 
-const BoatsNavigation = [
-  { value: 'GPS', label: 'GPS' },
-  { value: 'Chart plotter', label: 'Chart plotter' },
-  { value: 'Radar', label: 'Radar' },
-  { value: 'Depth sounder', label: 'Depth sounder' },
-  { value: 'Compass', label: 'Compass' }
-];
+
 
 const BoatsKitchenEquipment = [
   { value: 'Stove', label: 'Stove' },
@@ -155,7 +149,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
   const [collapse7, setCollapse7] = useState(isOpen);
   const [collapse8, setCollapse8] = useState(isOpen);
   const [collapse9, setCollapse9] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
 
 
   useEffect(() => {
@@ -170,24 +164,54 @@ function Boats({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
       <CollapseList
-        image={<img src={icon11} style={{ width: "40px" }} />}
-        title="Boats Type"
+        image={<img src={icon1} style={{ width: "40px" }} />}
+        title="Brand"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
-        <OneSelect
-          name="boatsType"
-          options={BoatsType}
-          value={initiallistingsData.boatsType}
-          onChange={(option) => handleSelectChange("boatsType", option.value)}
-        />
+          <FormField
+            
+            type="text"
+            name="brand"
+            placeholder="Eg: 5 passengers"
+            value={initiallistingsData.brand}
+            onChange={(e) => handleSelectChange("brand", e.target.value)}
+          />
+
       </CollapseList>
+
+
+
+
       <CollapseList
-        image={<img src={icon1} style={{ width: "40px" }} />}
-        title="Capacity"
+        image={<img src={icon2} style={{ width: "40px" }} />}
+        title="Type"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
+      >
+          <FormField
+            
+            type="text"
+            name="type"
+            placeholder="Eg: 5 passengers"
+            value={initiallistingsData.type}
+            onChange={(e) => handleSelectChange("type", e.target.value)}
+          />
+
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon3} style={{ width: "40px" }} />}
+        title="Capacity"
+        open={collapse3}
+        onClick={() => setCollapse3(!collapse3)}
       >
        
 
@@ -196,47 +220,58 @@ function Boats({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="cruiseCapacity"
+            name="capacity"
             placeholder="Eg: 5 passengers"
-            value={initiallistingsData.cruiseCapacity}
-            onChange={(e) => handleSelectChange("cruiseCapacity", e.target.value)}
+            value={initiallistingsData.capacity}
+            onChange={(e) => handleSelectChange("capacity", e.target.value)}
           />
 
 
 
 
       </CollapseList>
+
+
+
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: "40px" }} />}
+        image={<img src={icon4} style={{ width: "40px" }} />}
         title="Number of Cabins"
-        open={collapse3}
-        onClick={() => setCollapse3(!collapse3)}
-      >
-        <OneSelect
-          name="numberOfCabins"
-          options={BoatsNumberOfCabins}
-          value={initiallistingsData.numberOfCabins}
-          onChange={(option) => handleSelectChange("numberOfCabins", option.value)}
-        />
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon10} style={{ width: "40px" }} />}
-        title="Berths in Cabin"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
         <OneSelect
-          name="berthsInCabin"
-          options={BoatsBerthsInCabin}
-          value={initiallistingsData.berthsInCabin}
-          onChange={(option) => handleSelectChange("berthsInCabin", option.value)}
+          name="cabins"
+          options={BoatsNumberOfCabins}
+          value={initiallistingsData.cabins}
+          onChange={(option) => handleSelectChange("cabins", option.value)}
         />
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon2} style={{ width: "40px" }} />}
-        title="Daily Cruising Time"
+        image={<img src={icon5} style={{ width: "40px" }} />}
+        title="bathrooms"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
+      >
+        <OneSelect
+          name="bathrooms"
+          options={Bathrooms}
+          value={initiallistingsData.bathrooms}
+          onChange={(option) => handleSelectChange("bathrooms", option.value)}
+        />
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon6} style={{ width: "40px" }} />}
+        title="Daily Cruising Time"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
       >
         
 
@@ -244,20 +279,23 @@ function Boats({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="dailyCruisingTime"
+            name="cruising_time"
             placeholder="Eg: 30min"
-            value={initiallistingsData.dailyCruisingTime}
-            onChange={(e) => handleSelectChange("dailyCruisingTime", e.target.value)}
+            value={initiallistingsData.cruising_time}
+            onChange={(e) => handleSelectChange("cruising_time", e.target.value)}
           />
 
 
 
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon4} style={{ width: "40px" }} />}
+        image={<img src={icon7} style={{ width: "40px" }} />}
         title="Length"
-        open={collapse6}
-        onClick={() => setCollapse6(!collapse6)}
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         
 
@@ -275,11 +313,13 @@ function Boats({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon6} style={{ width: "40px" }} />}
+        image={<img src={icon8} style={{ width: "40px" }} />}
         title="Security"
-        open={collapse7}
-        onClick={() => setCollapse7(!collapse7)}
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
       >
         <MultSelect
           name="security"
@@ -288,21 +328,11 @@ function Boats({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("security", options)}
         />
       </CollapseList>
+
+
+      
       <CollapseList
         image={<img src={icon9} style={{ width: "40px" }} />}
-        title="Navigation"
-        open={collapse8}
-        onClick={() => setCollapse8(!collapse8)}
-      >
-        <MultSelect
-          name="navigation"
-          options={BoatsNavigation}
-          value={initiallistingsData.navigation}
-          onChange={(options) => handleSelectChange("navigation", options)}
-        />
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon3} style={{ width: "40px" }} />}
         title="Kitchen Equipment"
         open={collapse9}
         onClick={() => setCollapse9(!collapse9)}
@@ -314,19 +344,24 @@ function Boats({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("kitchenEquipment", options)}
         />
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon10} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
       >
         <MultSelect
-          name="moreDetails"
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
+
+
+
     </SoftBox>
   );
 }

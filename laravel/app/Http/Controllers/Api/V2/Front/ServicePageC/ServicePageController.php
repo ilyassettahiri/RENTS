@@ -137,13 +137,18 @@ class ServicePageController extends JsonApiController
 
                         'type' => $listing->listable?->type,
 
-                        'languages' => $listing->listable?->languages,
                         'experience' => $listing->listable?->experience,
-
-
                         'education' => $listing->listable?->education,
 
+
+                        'package' => $listing->listable?->package,
+
                         'delivery_time' => $listing->listable?->delivery_time,
+                        'certification' => $listing->listable?->certification,
+
+                        'languages' => $listing->listable?->languages,
+
+                        'availability' => $listing->listable?->availability,
                         'more_details' => $listing->listable?->more_details,
 
                     ],

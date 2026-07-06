@@ -197,12 +197,19 @@ class EditListingController extends Controller
 
 
                                             'surfs' => [
-                                                'surfCategory' => $this->listingcategory->surf_category,
-                                                'surfTypes' => $this->listingcategory->board_types,
-                                                'surfingSize' => $this->listingcategory->board_size,
-                                                'surfWetsuits' => $this->listingcategory->wetsuits,
-                                                'surfOther' => $this->listingcategory->surf_other,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'brand' => $this->listingcategory->brand,
+                                                'type' => $this->listingcategory->type,
+                                                'board_type' => $this->listingcategory->board_type,
+                                                'board_size' => $this->listingcategory->board_size,
+                                                'volume' => $this->listingcategory->volume,
+                                                'fin_system' => $this->listingcategory->fin_system,
+
+                                                'wetsuit' => $this->listingcategory->wetsuit,
+                                                'accessories' => $this->listingcategory->accessories,
+                                                'condition' => $this->listingcategory->condition,
+                                                'includes' => $this->listingcategory->includes,
+                                                'more_details' => $this->listingcategory->more_details,
+
                                             ],
 
 
@@ -292,11 +299,16 @@ class EditListingController extends Controller
                                             'tours' => [
                                                 'type' => $this->listingcategory->type,
                                                 'duration' => $this->listingcategory->duration,
-                                                'departure' => $this->listingcategory->pickup,
-                                                'cancellation' => $this->listingcategory->cancellation,
-                                                'includes' => $this->listingcategory->not_included,
-                                                'language' => $this->listingcategory->language,
+                                                'pickup' => $this->listingcategory->pickup,
+                                                'max_persons' => $this->listingcategory->max_persons,
+                                                'includes' => $this->listingcategory->includes,
+                                                'not_included' => $this->listingcategory->not_included,
                                                 'bring' => $this->listingcategory->bring,
+                                                'accessibility' => $this->listingcategory->accessibility,
+                                                'language' => $this->listingcategory->language,
+                                                'cancellation' => $this->listingcategory->cancellation,
+                                                'insurance' => $this->listingcategory->insurance,
+
 
                                                 'day1title'       => $this->listingcategory->detaila,
                                                 'day1desc' => $this->listingcategory->answerdetaila,
@@ -321,7 +333,7 @@ class EditListingController extends Controller
 
 
 
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -404,17 +416,20 @@ class EditListingController extends Controller
 
                                                 'rooms' => $this->listingcategory->rooms,
 
-                                                'surface' => $this->listingcategory->surface,
+                                                'living_rooms' => $this->listingcategory->living_rooms,
 
-                                                'livingRooms' => $this->listingcategory->living_rooms,
-                                                'bathrooms' => $this->listingcategory->bathrooms,
+                                                'surface' => $this->listingcategory->surface,
+                                                'floors' => $this->listingcategory->floors,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
-                                                'securitySystem' => $this->listingcategory->security_system,
-                                                'kitchen' => $this->listingcategory->equipped_kitchen,
+                                                'bathrooms' => $this->listingcategory->bathrooms,
+                                                'security_system' => $this->listingcategory->security_system,
+                                                'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
+                                                'view' => $this->listingcategory->view,
+                                                'amenities' => $this->listingcategory->amenities,
                                                 'services' => $this->listingcategory->services,
                                                 'facilities' => $this->listingcategory->facilities,
-                                                'amenities' => $this->listingcategory->amenities,
-                                                'moreDetails' => $this->listingcategory->more_details,
+
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -496,23 +511,24 @@ class EditListingController extends Controller
 
 
                                             'riads' => [
-                                                'securitySystem' => $this->listingcategory->security_system,
-
-
-
-                                                'kitchen' => $this->listingcategory->equipped_kitchen,
-                                                'services' => $this->listingcategory->services,
-                                                'facilities' => $this->listingcategory->facilities,
-                                                'amenities' => $this->listingcategory->amenities,
-                                                'view' => $this->listingcategory->view,
-
-
                                                 'rooms' => $this->listingcategory->rooms,
-                                                'livingRooms' => $this->listingcategory->living_rooms,
+
+
+
+                                                'living_rooms' => $this->listingcategory->living_rooms,
                                                 'surface' => $this->listingcategory->surface,
+                                                'floors' => $this->listingcategory->floors,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
-                                                'moreDetails' => $this->listingcategory->more_details,
+
+
+                                                'security_system' => $this->listingcategory->security_system,
+                                                'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
+                                                'view' => $this->listingcategory->view,
+                                                'services' => $this->listingcategory->services,
+                                                'amenities' => $this->listingcategory->amenities,
+                                                'facilities' => $this->listingcategory->facilities,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -585,17 +601,20 @@ class EditListingController extends Controller
 
                                             'villas' => [
                                                 'rooms' => $this->listingcategory->rooms,
-                                                'surface' => $this->listingcategory->surface,
+                                                'living_rooms' => $this->listingcategory->living_rooms,
 
-                                                'livingRooms' => $this->listingcategory->living_rooms,
+                                                'surface' => $this->listingcategory->surface,
+                                                'floors' => $this->listingcategory->floors,
                                                 'bedrooms' => $this->listingcategory->bedrooms,
                                                 'bathrooms' => $this->listingcategory->bathrooms,
+                                                'security_system' => $this->listingcategory->security_system,
+                                                'equipped_kitchen' => $this->listingcategory->equipped_kitchen,
                                                 'view' => $this->listingcategory->view,
-                                                'securitySystem' => $this->listingcategory->security_system,
-                                                'facilities' => $this->listingcategory->facilities,
                                                 'amenities' => $this->listingcategory->amenities,
+                                                'facilities' => $this->listingcategory->facilities,
                                                 'services' => $this->listingcategory->services,
-                                                'moreDetails' => $this->listingcategory->more_details,
+
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -676,14 +695,22 @@ class EditListingController extends Controller
 
 
                                             'activities' => [
+
+
                                                 'type' => $this->listingcategory->type,
-                                                'equipment' => $this->listingcategory->equipment,
-                                                'ageRequirement' => $this->listingcategory->age_requirement,
                                                 'duration' => $this->listingcategory->duration,
+                                                'includes' => $this->listingcategory->includes,
+                                                'not_included' => $this->listingcategory->not_included,
+                                                'accessibility' => $this->listingcategory->accessibility,
+                                                'age_requirement' => $this->listingcategory->age_requirement,
                                                 'language' => $this->listingcategory->language,
                                                 'cancellation' => $this->listingcategory->cancellation,
-                                                'safetyEquipment' => $this->listingcategory->safety_equipment,
+
+                                                'equipment' => $this->listingcategory->equipment,
                                                 'monitor' => $this->listingcategory->monitor,
+                                                'insurance' => $this->listingcategory->insurance,
+
+
 
                                                  // Highlight fields
                                                 'detaila'       => $this->listingcategory->detaila,
@@ -697,7 +724,7 @@ class EditListingController extends Controller
 
 
 
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -784,14 +811,22 @@ class EditListingController extends Controller
 
 
                                             'excursions' => [
-                                                'excursionType' => $this->listingcategory->type,
+                                                'type' => $this->listingcategory->type,
                                                 'duration' => $this->listingcategory->duration,
-                                                'meetingPoint' => $this->listingcategory->pickup,
-                                                'includes' => $this->listingcategory->includes,
-                                                'notIncluded' => $this->listingcategory->not_included,
-                                                'groupSize' => $this->listingcategory->max_persons,
-                                                'languages' => $this->listingcategory->language,
+                                                'pickup' => $this->listingcategory->pickup,
+                                                'equipment' => $this->listingcategory->equipment,
+                                                'insurance' => $this->listingcategory->insurance,
+                                                'age_requirement' => $this->listingcategory->age_requirement,
                                                 'accessibility' => $this->listingcategory->accessibility,
+                                                'language' => $this->listingcategory->language,
+
+
+                                                'cancellation' => $this->listingcategory->cancellation,
+                                                'max_persons' => $this->listingcategory->max_persons,
+                                                'includes' => $this->listingcategory->includes,
+                                                'not_included' => $this->listingcategory->not_included,
+                                                'more_details' => $this->listingcategory->more_details,
+
 
                                                 'detaila'       => $this->listingcategory->detaila,
                                                 'answerdetaila' => $this->listingcategory->answerdetaila,
@@ -804,7 +839,6 @@ class EditListingController extends Controller
 
 
 
-                                                'moreDetails' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -884,13 +918,19 @@ class EditListingController extends Controller
 
 
                                             'services' => [
-                                                'languages' => $this->listingcategory->languages,
-                                                'experience' => $this->listingcategory->experience,
                                                 'type' => $this->listingcategory->type,
-
+                                                'experience' => $this->listingcategory->experience,
                                                 'education' => $this->listingcategory->education,
-                                                'deliveryTime' => $this->listingcategory->delivery_time,
-                                                'moreDetails' => $this->listingcategory->more_details,
+
+                                                'package' => $this->listingcategory->package,
+                                                'delivery_time' => $this->listingcategory->delivery_time,
+                                                'certification' => $this->listingcategory->certification,
+
+                                                'languages' => $this->listingcategory->languages,
+                                                'availability' => $this->listingcategory->availability,
+                                                'more_details' => $this->listingcategory->more_details,
+
+
                                             ],
 
 
@@ -968,16 +1008,16 @@ class EditListingController extends Controller
 
 
                                             'boats' => [
-                                                'boatType' => $this->listingcategory->boat_type,
-                                                'cruiseCapacity' => $this->listingcategory->capacity,
-                                                'numberOfCabins' => $this->listingcategory->cabins,
-                                                'berthsInCabin' => $this->listingcategory->berths_in_cabin,
-                                                'dailyCruisingTime' => $this->listingcategory->cruising_time,
+                                                'brand' => $this->listingcategory->brand,
+                                                'type' => $this->listingcategory->type,
+                                                'capacity' => $this->listingcategory->capacity,
+                                                'cabins' => $this->listingcategory->cabins,
+                                                'bathrooms' => $this->listingcategory->bathrooms,
                                                 'length' => $this->listingcategory->length,
+                                                'cruising_time' => $this->listingcategory->cruising_time,
                                                 'security' => $this->listingcategory->security,
-                                                'navigation' => $this->listingcategory->navigation,
-                                                'kitchenEquipment' => $this->listingcategory->kitchen_equipment,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'kitchen_equipment' => $this->listingcategory->kitchen_equipment,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1069,7 +1109,7 @@ class EditListingController extends Controller
                                                 'toilet' => $this->listingcategory->toilet,
                                                 'furniture' => $this->listingcategory->furniture,
                                                 'accessories' => $this->listingcategory->accessories,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1146,16 +1186,26 @@ class EditListingController extends Controller
 
 
                                             'cars' => [
-                                                'transmission' => $this->listingcategory->transmission,
+
+                                                'brand' => $this->listingcategory->brand,
+
+
 
                                                 'model' => $this->listingcategory->model,
-                                                'insurance' => $this->listingcategory->year,
 
-                                                'fuelType' => $this->listingcategory->fuel_type,
-                                                'numberOfDoors' => $this->listingcategory->number_of_doors,
-                                                'condition' => $this->listingcategory->condition,
+                                                'year' => $this->listingcategory->year,
+
+                                                'amenities' => $this->listingcategory->amenities,
+
+                                                'insurance' => $this->listingcategory->insurance,
+
+                                                'transmission' => $this->listingcategory->transmission,
+
+                                                'fuel' => $this->listingcategory->fuel,
+
                                                 'seats' => $this->listingcategory->seats,
-                                                'moreDetails' => $this->listingcategory->more_details,
+
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1236,12 +1286,12 @@ class EditListingController extends Controller
                                                     'model'                       => $this->listingcategory->model,
                                                     'year'                        => $this->listingcategory->year,
                                                     'type'                        => $this->listingcategory->type,
-                                                    'gearbox'                     => $this->listingcategory->gearbox,
+                                                    'transmission'                => $this->listingcategory->transmission,
                                                     'autonomy'                    => $this->listingcategory->autonomy,
-                                                    'power'                       => $this->listingcategory->power,
+                                                    'fuel'                        => $this->listingcategory->fuel,
                                                     'speed'                       => $this->listingcategory->speed,
                                                     'clothing'                    => $this->listingcategory->clothing,
-                                                    'engine_cc'                   => $this->listingcategory->engine_cc,
+                                                    'engine'                      => $this->listingcategory->engine,
                                                     'insurance'                   => $this->listingcategory->insurance,
                                                     'includes_top_box'            => $this->listingcategory->includes_top_box,
                                                     'has_surf_rack'               => $this->listingcategory->has_surf_rack,
@@ -1323,14 +1373,24 @@ class EditListingController extends Controller
                                             'created_at' => $this->listing->created_at,
 
                                             'scooters' => [
-                                                'condition' => $this->listingcategory->condition,
+
+
+                                                'brand' => $this->listingcategory->brand,
 
                                                 'model' => $this->listingcategory->model,
-                                                'power' => $this->listingcategory->weight_capacity,
-                                                'speed' => $this->listingcategory->maximum_speed,
+
+                                                'year' => $this->listingcategory->year,
+
+                                                'transmission' => $this->listingcategory->transmission,
+                                                'autonomy' => $this->listingcategory->autonomy,
+                                                'charging_time' => $this->listingcategory->charging_time,
 
 
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'fuel' => $this->listingcategory->fuel,
+                                                'speed' => $this->listingcategory->speed,
+
+
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1409,17 +1469,19 @@ class EditListingController extends Controller
 
                                             'taxiaeroports' => [
 
+                                                'brand' => $this->listingcategory->brand,
                                                 'model' => $this->listingcategory->model,
-                                                'driverName' => $this->listingcategory->driver_name,
-                                                'vehicleNumber' => $this->listingcategory->vehicle_number,
-                                                'driverContact' => $this->listingcategory->driver_contact,
-                                                'taxiType' => $this->listingcategory->type,
+
+                                                'driver_name' => $this->listingcategory->driver_name,
+                                                'driver_contact' => $this->listingcategory->driver_contact,
+                                                'type' => $this->listingcategory->type,
 
 
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
                                                 'storage' => $this->listingcategory->storage,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'language' => $this->listingcategory->language,
+                                                'more_details' => $this->listingcategory->more_details,
                                             ],
 
 
@@ -1498,18 +1560,21 @@ class EditListingController extends Controller
 
                                             'transportations' => [
 
+                                                'brand' => $this->listingcategory->brand,
                                                 'model' => $this->listingcategory->model,
-                                                'driverName' => $this->listingcategory->food_allowed,
-                                                'vehicleNumber' => $this->listingcategory->year,
+                                                'year' => $this->listingcategory->year,
                                                 'type' => $this->listingcategory->type,
 
 
                                                 'passengers' => $this->listingcategory->passengers,
                                                 'luggage' => $this->listingcategory->luggage,
-                                                'condition' => $this->listingcategory->condition,
                                                 'duration' => $this->listingcategory->duration,
-                                                'gearbox' => $this->listingcategory->gearbox,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'driver_name' => $this->listingcategory->driver_name,
+                                                'driver_contact' => $this->listingcategory->driver_contact,
+                                                'language' => $this->listingcategory->language,
+                                                'amenities' => $this->listingcategory->amenities,
+                                                'more_details' => $this->listingcategory->more_details,
+
                                             ],
 
 
@@ -1587,16 +1652,20 @@ class EditListingController extends Controller
 
 
                                             'velos' => [
-                                                'bikeType' => $this->listingcategory->bike_type,
+                                                'brand' => $this->listingcategory->brand,
+                                                'type' => $this->listingcategory->type,
+                                                'propulsion' => $this->listingcategory->propulsion,
+                                                'autonomy' => $this->listingcategory->autonomy,
+
+
+
+                                                'battery_capacity' => $this->listingcategory->battery_capacity,
                                                 'seatpost' => $this->listingcategory->seatpost,
-                                                'condition' => $this->listingcategory->condition,
                                                 'storage' => $this->listingcategory->storage,
-
-
-
                                                 'fork' => $this->listingcategory->fork,
                                                 'gear' => $this->listingcategory->gear,
-                                                'moreDetails' => $this->listingcategory->more_details,
+                                                'more_details' => $this->listingcategory->more_details,
+
                                             ],
 
 

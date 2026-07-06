@@ -55,38 +55,6 @@ const MoreDetails = [
 ];
 
 
-const ServicesType = [
-  { value: 'Electrician', label: 'Electrician' },
-  { value: 'Plumber', label: 'Plumber' },
-  { value: 'Carpenter', label: 'Carpenter' },
-  { value: 'House Painter', label: 'House Painter' },
-  { value: 'Mechanic', label: 'Mechanic' },
-  { value: 'Construction Worker', label: 'Construction Worker' },
-  { value: 'Landscaper', label: 'Landscaper' },
-  { value: 'Gardener', label: 'Gardener' },
-  { value: 'Handyman', label: 'Handyman' },
-  { value: 'Roofing Services', label: 'Roofing Services' },
-  { value: 'Mason', label: 'Mason' },
-  { value: 'Cleaning Services', label: 'Cleaning Services' },
-  { value: 'Pest Control', label: 'Pest Control' },
-  { value: 'HVAC Technician', label: 'HVAC Technician' },
-  { value: 'Mover', label: 'Mover' },
-  { value: 'Interior Designer', label: 'Interior Designer' },
-  { value: 'Window Installation', label: 'Window Installation' },
-  { value: 'Flooring Installer', label: 'Flooring Installer' },
-  { value: 'Locksmith', label: 'Locksmith' },
-  { value: 'Security', label: 'Security' },
-  { value: 'Personal Trainer', label: 'Personal Trainer' },
-  { value: 'Auto Mechanic', label: 'Auto Mechanic' },
-  { value: 'Tailor', label: 'Tailor' },
-  { value: 'Chef', label: 'Chef' },
-  { value: 'Catering Services', label: 'Catering Services' },
-  { value: 'Event Planner', label: 'Event Planner' },
-  { value: 'Personal Driver', label: 'Personal Driver' },
-  
-  { value: 'Security Guard', label: 'Security Guard' },
-  { value: 'Nanny', label: 'Nanny' },
-];
 
 
 const ServicesLanguages = [
@@ -102,24 +70,6 @@ const ServicesLanguages = [
 
 ];
 
-const ServicesExperience = [
-  { value: '0 - 1 year', label: '0 - 1 year' },
-  { value: '1 - 2 years', label: '1 - 2 years' },
-  { value: '2 - 3 year', label: '2 - 3 year' },
-  { value: '3 - 4 years', label: '3 - 4 years' },
-  { value: '4 - 5 years', label: '4 - 5 years' },
-
-  { value: '5+ years', label: '5+ years' }
-];
-
-
-
-const ServicesDeliveryTime = [
-  { value: 'Express 24H', label: 'Express 24H' },
-  { value: 'Up to 3 days', label: 'Up to 3 days' },
-  { value: 'Up to 7 days', label: 'Up to 7 days' },
-  { value: 'Anytime', label: 'Anytime' }
-];
 
 
 
@@ -127,17 +77,9 @@ const ServicesDeliveryTime = [
 
 
 
-const ServicesEducation = [
-  { value: 'Bachelor degree', label: 'Bachelor degree' },
-  { value: 'Master degree', label: 'Master degree' },
-  { value: 'Associate degree', label: 'Associate degree' },
-  { value: 'Diploma', label: 'Diploma' },
-  { value: 'Certification', label: 'Certification' },
-  { value: 'PhD', label: 'PhD' },
-  { value: 'Professional License', label: 'Professional License' },
-  { value: 'High School Diploma', label: 'High School Diploma' },
-  { value: 'GED (General Educational Development)', label: 'GED (General Educational Development)' }
-];
+
+
+
 
 
 function Services({ onDataChange, initialState, isOpen }) {
@@ -174,10 +116,10 @@ function Services({ onDataChange, initialState, isOpen }) {
 
 
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Service Type"
-        open={collapse3}
-        onClick={() => setCollapse3(!collapse3)}
+        image={<img src={icon1} style={{ width: '40px' }} />}
+        title="Type"
+        open={collapse1}
+        onClick={() => setCollapse1(!collapse1)}
       >
 
 
@@ -202,19 +144,6 @@ function Services({ onDataChange, initialState, isOpen }) {
       </CollapseList>
 
 
-      <CollapseList
-        image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Languages"
-        open={collapse1}
-        onClick={() => setCollapse1(!collapse1)}
-      >
-        <MultSelect
-          name="languages"
-          options={ServicesLanguages}
-          value={initiallistingsData.languages}
-          onChange={(options) => handleSelectChange("languages", options)}
-        />
-      </CollapseList>
 
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
@@ -240,34 +169,68 @@ function Services({ onDataChange, initialState, isOpen }) {
       </CollapseList>
 
 
-      
 
-     
+
       <CollapseList
-        image={<img src={icon10} style={{ width: '40px' }} />}
+        image={<img src={icon3} style={{ width: '40px' }} />}
         title="Education"
-        open={collapse10}
-        onClick={() => setCollapse10(!collapse10)}
+        open={collapse3}
+        onClick={() => setCollapse3(!collapse3)}
       >
-        <OneSelect
-          name="education"
-          options={ServicesEducation}
-          value={initiallistingsData.education}
-          onChange={(option) => handleSelectChange("education", option.value)}
-        />
+        
 
 
+
+          <FormField
+            
+            type="text"
+            name="education"
+            placeholder="Eg: 10 years"
+            value={initiallistingsData.education}
+            onChange={(e) => handleSelectChange("education", e.target.value)}
+          />
 
 
 
       </CollapseList>
 
-     
+
+
+
+
+
       <CollapseList
-        image={<img src={icon12} style={{ width: '40px' }} />}
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="Package"
+        open={collapse4}
+        onClick={() => setCollapse4(!collapse4)}
+      >
+        
+
+
+
+          <FormField
+            
+            type="text"
+            name="package"
+            placeholder="Eg: 10 years"
+            value={initiallistingsData.package}
+            onChange={(e) => handleSelectChange("package", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: '40px' }} />}
         title="Delivery Time"
-        open={collapse12}
-        onClick={() => setCollapse12(!collapse12)}
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
       >
         
 
@@ -275,27 +238,98 @@ function Services({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="deliveryTime"
+            name="delivery_time"
             placeholder="Eg: 3 days"
-            value={initiallistingsData.deliveryTime}
-            onChange={(e) => handleSelectChange("deliveryTime", e.target.value)}
+            value={initiallistingsData.delivery_time}
+            onChange={(e) => handleSelectChange("delivery_time", e.target.value)}
           />
 
 
 
       </CollapseList>
 
+
+
+
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
-        title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        image={<img src={icon6} style={{ width: '40px' }} />}
+        title="Certification"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="certification"
+            placeholder="Eg: 3 days"
+            value={initiallistingsData.certification}
+            onChange={(e) => handleSelectChange("certification", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon7} style={{ width: '40px' }} />}
+        title="Languages"
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         <MultSelect
-          name="moreDetails"
+          name="languages"
+          options={ServicesLanguages}
+          value={initiallistingsData.languages}
+          onChange={(options) => handleSelectChange("languages", options)}
+        />
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon8} style={{ width: '40px' }} />}
+        title="Availability"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        
+
+
+          <FormField
+            
+            type="text"
+            name="availability"
+            placeholder="Eg: 3 days"
+            value={initiallistingsData.availability}
+            onChange={(e) => handleSelectChange("availability", e.target.value)}
+          />
+
+
+
+      </CollapseList>
+
+
+
+
+
+      
+
+      <CollapseList
+        image={<img src={icon9} style={{ width: "40px" }} />}
+        title="More Details"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        <MultSelect
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

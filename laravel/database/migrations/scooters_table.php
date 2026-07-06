@@ -14,18 +14,28 @@ return new class extends Migration
         Schema::create('scooters', function (Blueprint $table) {
             $table->id();
 
+            $table->string('brand')->nullable();
 
             $table->string('model')->nullable();
-            $table->string('brand_name')->nullable();
-            $table->string('battery_capacity')->nullable();
-            $table->string('maximum_speed')->nullable();
-            $table->string('weight_capacity')->nullable();
-            $table->string('foldable')->nullable();
-            $table->string('charging_time')->nullable();
-            $table->string('condition')->nullable();
-            $table->string('weight')->nullable();
-            $table->string('dimensions')->nullable();
-            $table->string('max_reach')->nullable();
+            $table->unsignedSmallInteger('year')->nullable();
+            $table->string('fuel')->nullable();
+
+            $table->unsignedSmallInteger('autonomy')->nullable();
+
+            $table->unsignedSmallInteger('speed')->nullable();
+
+            $table->boolean('foldable')->default(true);
+
+            $table->unsignedSmallInteger('charging_time')->nullable();
+
+            $table->string('transmission')->nullable();
+
+
+
+            $table->index(['brand', 'model']);
+
+            $table->index('transmission');
+
 
             $table->string('more_details')->nullable();
 

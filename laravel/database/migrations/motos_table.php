@@ -23,17 +23,17 @@ return new class extends Migration
 
             $table->string('type')->nullable();
 
-            $table->string('gearbox')->nullable();
+            $table->string('transmission')->nullable();
             $table->string('autonomy')->nullable();
 
-            $table->string('power')->nullable();
+            $table->string('fuel')->nullable();
             $table->unsignedSmallInteger('speed')->nullable();
 
 
 
             $table->string('clothing')->nullable();
 
-            $table->unsignedSmallInteger('engine_cc')->nullable()->index();
+            $table->unsignedSmallInteger('engine')->nullable()->index();
 
             $table->string('insurance')->nullable();
 
@@ -49,7 +49,7 @@ return new class extends Migration
 
             $table->index(['brand', 'model']);
             $table->index('type');
-            $table->index('gearbox');
+            $table->index('transmission');
 
 
             $table->boolean('includes_top_box')->default(true)->index();

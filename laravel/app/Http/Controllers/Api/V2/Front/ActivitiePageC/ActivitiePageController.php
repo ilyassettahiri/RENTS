@@ -133,15 +133,27 @@ class ActivitiePageController extends JsonApiController
                 'created_at' => $listing->created_at,
 
                 'specifications' => [
+
+
                     'type' => $listing->listable?->type,
-                    'equipment' => $listing->listable?->equipment,
-                    'age_requirement' => $listing->listable?->age_requirement,
                     'duration' => $listing->listable?->duration,
+                    'includes' => $listing->listable?->includes,
+                    'not_included' => $listing->listable?->not_included,
+                    'accessibility' => $listing->listable?->accessibility,
+                    'age_requirement' => $listing->listable?->age_requirement,
                     'language' => $listing->listable?->language,
                     'cancellation' => $listing->listable?->cancellation,
-                    'safety_equipment' => $listing->listable?->safety_equipment,
+
+
+                    'equipment' => $listing->listable?->equipment,
                     'monitor' => $listing->listable?->monitor,
+                    'insurance' => $listing->listable?->insurance,
+
+
+
                     'more_details' => $listing->listable?->more_details,
+
+
                 ],
 
                 'reservations' => $reservations->map(function ($reservation) {

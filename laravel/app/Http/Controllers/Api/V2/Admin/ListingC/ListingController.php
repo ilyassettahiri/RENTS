@@ -478,15 +478,20 @@ class ListingController extends JsonApiController
 
                                 $surf = new Surf();
 
-                                // Storing additional data from surfsData
-                                $surf->surf_category = $surfsData['surfCategory'] ?? null;
-                                $surf->board_types = $surfsData['surfTypes'] ?? null;
-                                $surf->board_size = $surfsData['surfingSize'] ?? null;
-                                $surf->wetsuits = is_array($surfsData['surfWetsuits']) ? implode(', ', $surfsData['surfWetsuits']) : $surfsData['surfWetsuits'];
-                                $surf->surf_other = is_array($surfsData['surfOther']) ? implode(', ', $surfsData['surfOther']) : $surfsData['surfOther'];
+
+                                $surf->brand = $surfsData['brand'] ?? null;
+                                $surf->type = $surfsData['type'] ?? null;
+                                $surf->board_type = $surfsData['board_type'] ?? null;
 
 
-                                $surf->more_details = is_array($surfsData['moreDetails']) ? implode(', ', $surfsData['moreDetails']) : $surfsData['moreDetails'];
+                                $surf->board_size = $surfsData['board_size'] ?? null;
+                                $surf->volume = $surfsData['volume'] ?? null;
+                                $surf->fin_system = $surfsData['fin_system'] ?? null;
+                                $surf->wetsuit = $surfsData['wetsuit'] ?? null;
+                                $surf->accessories = $surfsData['accessories'] ?? null;
+                                $surf->condition = $surfsData['condition'] ?? null;
+                                $surf->includes = $surfsData['includes'] ?? null;
+                                $surf->more_details = $surfsData['more_details'] ?? null;
 
 
 
@@ -610,19 +615,20 @@ class ListingController extends JsonApiController
                                 $tour->answerdetailg  = $day7desc;
 
 
-                                // Storing additional data from toursData
-                                $tour->duration = $toursData['duration'] ?? null;
-                                $tour->pickup = $toursData['departure'] ?? null;
+
                                 $tour->type = $toursData['type'] ?? null;
-                                $tour->not_included = $toursData['includes'] ?? null;
+                                $tour->duration = $toursData['duration'] ?? null;
+                                $tour->pickup = $toursData['pickup'] ?? null;
+                                $tour->max_persons = $toursData['max_persons'] ?? null;
+                                $tour->includes = $toursData['includes'] ?? null;
+                                $tour->not_included = $toursData['not_included'] ?? null;
+                                $tour->bring = $toursData['bring'] ?? null;
+                                $tour->accessibility = $toursData['accessibility'] ?? null;
+                                $tour->language = $toursData['language'] ?? null;
                                 $tour->cancellation = $toursData['cancellation'] ?? null;
+                                $tour->insurance = $toursData['insurance'] ?? null;
+                                $tour->more_details = $toursData['more_details'] ?? null;
 
-                                $tour->language = is_array($toursData['language']) ? implode(', ', $toursData['language']) : $toursData['language'];
-                                $tour->bring = is_array($toursData['bring']) ? implode(', ', $toursData['bring']) : $toursData['bring'];
-
-
-
-                                $tour->more_details = is_array($toursData['moreDetails']) ? implode(', ', $toursData['moreDetails']) : $toursData['moreDetails'];
 
 
                                 $tour->save();
@@ -715,19 +721,25 @@ class ListingController extends JsonApiController
 
 
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
+                                $apartment->living_rooms = $apartmentsData['living_rooms'] ?? null;
+
                                 $apartment->surface = $apartmentsData['surface'] ?? null;
-
-                                $apartment->living_rooms = $apartmentsData['livingRooms'] ?? null;
-                                $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
+                                $apartment->floors = $apartmentsData['floors'] ?? null;
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
-                                $apartment->security_system = is_array($apartmentsData['securitySystem']) ? implode(', ', $apartmentsData['securitySystem']) : $apartmentsData['securitySystem'];
-                                $apartment->equipped_kitchen = is_array($apartmentsData['kitchen']) ? implode(', ', $apartmentsData['kitchen']) : $apartmentsData['kitchen'];
-                                $apartment->services = is_array($apartmentsData['services']) ? implode(', ', $apartmentsData['services']) : $apartmentsData['services'];
-                                $apartment->facilities = is_array($apartmentsData['facilities']) ? implode(', ', $apartmentsData['facilities']) : $apartmentsData['facilities'];
 
-                                $apartment->amenities = is_array($apartmentsData['amenities']) ? implode(', ', $apartmentsData['amenities']) : $apartmentsData['amenities'];
+                                $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
+                                $apartment->security_system = $apartmentsData['security_system'] ?? null;
 
-                                $apartment->more_details = is_array($apartmentsData['moreDetails']) ? implode(', ', $apartmentsData['moreDetails']) : $apartmentsData['moreDetails'];
+                                $apartment->equipped_kitchen = $apartmentsData['equipped_kitchen'] ?? null;
+                                $apartment->view = $apartmentsData['view'] ?? null;
+                                $apartment->amenities = $apartmentsData['amenities'] ?? null;
+
+
+                                $apartment->services = $apartmentsData['services'] ?? null;
+                                $apartment->facilities = $apartmentsData['facilities'] ?? null;
+
+                                $apartment->more_details = $apartmentsData['more_details'] ?? null;
+
 
 
 
@@ -821,22 +833,12 @@ class ListingController extends JsonApiController
 
 
 
-                                $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
-
-
-
-                                $riad->amenities = is_array($riadsData['amenities']) ? implode(', ', $riadsData['amenities']) : $riadsData['amenities'];
-                                $riad->services = is_array($riadsData['services']) ? implode(', ', $riadsData['services']) : $riadsData['services'];
-                                $riad->facilities = is_array($riadsData['facilities']) ? implode(', ', $riadsData['facilities']) : $riadsData['facilities'];
-
-
-                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
-
-                                $riad->view = $riadsData['view'] ?? null;
-
 
                                 $riad->rooms = $riadsData['rooms'] ?? null;
-                                $riad->living_rooms = $riadsData['livingRooms'] ?? null;
+
+
+                                $riad->living_rooms = $riadsData['living_rooms'] ?? null;
+                                $riad->floors = $riadsData['floors'] ?? null;
                                 $riad->surface = $riadsData['surface'] ?? null;
 
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
@@ -845,19 +847,22 @@ class ListingController extends JsonApiController
 
 
 
+                                $riad->security_system = $riadsData['security_system'] ?? null;
+                                $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
+                                $riad->view = $riadsData['view'] ?? null;
+
+                                $riad->services = $riadsData['services'] ?? null;
+                                $riad->amenities = $riadsData['amenities'] ?? null;
 
 
 
 
 
+                                $riad->facilities = $riadsData['facilities'] ?? null;
+                                $riad->more_details = $riadsData['more_details'] ?? null;
 
 
 
-
-
-
-
-                                $riad->more_details = is_array($riadsData['moreDetails']) ? implode(', ', $riadsData['moreDetails']) : $riadsData['moreDetails'];
 
 
 
@@ -952,19 +957,24 @@ class ListingController extends JsonApiController
 
                                 $villa->rooms = $villasData['rooms'] ?? null;
 
+                                $villa->living_rooms = $villasData['living_rooms'] ?? null;
+
+
                                 $villa->surface = $villasData['surface'] ?? null;
-
-
-                                $villa->living_rooms = $villasData['livingRooms'] ?? null;
+                                $villa->floors = $villasData['floors'] ?? null;
                                 $villa->bedrooms = $villasData['bedrooms'] ?? null;
                                 $villa->bathrooms = $villasData['bathrooms'] ?? null;
-                                $villa->view = $villasData['view'] ?? null;
-                                $villa->security_system = is_array($villasData['securitySystem']) ? implode(', ', $villasData['securitySystem']) : $villasData['securitySystem'];
-                                $villa->facilities = is_array($villasData['facilities']) ? implode(', ', $villasData['facilities']) : $villasData['facilities'];
-                                $villa->amenities = is_array($villasData['amenities']) ? implode(', ', $villasData['amenities']) : $villasData['amenities'];
-                                $villa->services = is_array($villasData['services']) ? implode(', ', $villasData['services']) : $villasData['services'];
 
-                                $villa->more_details = is_array($villasData['moreDetails']) ? implode(', ', $villasData['moreDetails']) : $villasData['moreDetails'];
+                                $villa->security_system = $villasData['security_system'] ?? null;
+
+                                $villa->equipped_kitchen = $villasData['equipped_kitchen'] ?? null;
+
+
+                                $villa->view = $villasData['view'] ?? null;
+                                $villa->amenities = $villasData['amenities'] ?? null;
+                                $villa->facilities = $villasData['facilities'] ?? null;
+                                $villa->services = $villasData['services'] ?? null;
+                                $villa->more_details = $villasData['more_details'] ?? null;
 
 
 
@@ -1070,19 +1080,20 @@ class ListingController extends JsonApiController
 
 
                                 $activity->type = $activitiesData['type'] ?? null;
-                                $activity->equipment = is_array($activitiesData['equipment']) ? implode(', ', $activitiesData['equipment']) : $activitiesData['equipment'];
-                                $activity->age_requirement = $activitiesData['ageRequirement'] ?? null;
                                 $activity->duration = $activitiesData['duration'] ?? null;
-
-
-
-                                $activity->language = is_array($activitiesData['language']) ? implode(', ', $activitiesData['language']) : $activitiesData['language'];
-
+                                $activity->includes = $activitiesData['includes'] ?? null;
+                                $activity->not_included = $activitiesData['not_included'] ?? null;
+                                $activity->accessibility = $activitiesData['accessibility'] ?? null;
+                                $activity->age_requirement = $activitiesData['age_requirement'] ?? null;
+                                $activity->language = $activitiesData['language'] ?? null;
                                 $activity->cancellation = $activitiesData['cancellation'] ?? null;
-                                $activity->safety_equipment = is_array($activitiesData['safetyEquipment']) ? implode(', ', $activitiesData['safetyEquipment']) : $activitiesData['safetyEquipment'];
+                                $activity->equipment = $activitiesData['equipment'] ?? null;
                                 $activity->monitor = $activitiesData['monitor'] ?? null;
+                                $activity->insurance = $activitiesData['insurance'] ?? null;
+                                $activity->more_details = $activitiesData['more_details'] ?? null;
 
-                                $activity->more_details = is_array($activitiesData['moreDetails']) ? implode(', ', $activitiesData['moreDetails']) : $activitiesData['moreDetails'];
+
+
 
 
 
@@ -1188,27 +1199,33 @@ class ListingController extends JsonApiController
                                 $excursion->answerdetailc  = $answerdetailc;
 
 
-                                // Storing additional data from excursionsData
-                                $excursion->type = $excursionsData['excursionType'] ?? null;
+                                $excursion->type = $excursionsData['type'] ?? null;
                                 $excursion->duration = $excursionsData['duration'] ?? null;
-                                $excursion->pickup = $excursionsData['meetingPoint'] ?? null;
+                                $excursion->pickup = $excursionsData['pickup'] ?? null;
 
-                                $excursion->includes = is_array($excursionsData['includes']) ? implode(', ', $excursionsData['includes']) : $excursionsData['includes'];
+                                $excursion->equipment = $excursionsData['equipment'] ?? null;
 
-                                $excursion->not_included = is_array($excursionsData['notIncluded']) ? implode(', ', $excursionsData['notIncluded']) : $excursionsData['notIncluded'];
-
-
-                                $excursion->max_persons = $excursionsData['groupSize'] ?? null;
-
-                                $excursion->language = is_array($excursionsData['languages']) ? implode(', ', $excursionsData['languages']) : $excursionsData['languages'];
+                                $excursion->insurance = $excursionsData['insurance'] ?? null;
 
 
 
+
+                                $excursion->age_requirement = $excursionsData['age_requirement'] ?? null;
                                 $excursion->accessibility = $excursionsData['accessibility'] ?? null;
+                                $excursion->language = $excursionsData['language'] ?? null;
+
+                                $excursion->cancellation = $excursionsData['cancellation'] ?? null;
+
+                                $excursion->max_persons = $excursionsData['max_persons'] ?? null;
 
 
 
-                                $excursion->more_details = is_array($excursionsData['moreDetails']) ? implode(', ', $excursionsData['moreDetails']) : $excursionsData['moreDetails'];
+                                $excursion->includes = $excursionsData['includes'] ?? null;
+                                $excursion->not_included = $excursionsData['not_included'] ?? null;
+
+                                $excursion->more_details = $excursionsData['more_details'] ?? null;
+
+
 
 
 
@@ -1302,15 +1319,19 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from servicesData
-                                $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
-                                $service->experience = $servicesData['experience'] ?? null;
                                 $service->type = $servicesData['type'] ?? null;
+                                $service->experience = $servicesData['experience'] ?? null;
                                 $service->education = $servicesData['education'] ?? null;
-                                $service->delivery_time = $servicesData['deliveryTime'] ?? null;
+                                $service->package = $servicesData['package'] ?? null;
+
+                                $service->delivery_time = $servicesData['delivery_time'] ?? null;
+                                $service->certification = $servicesData['certification'] ?? null;
+                                $service->languages = $servicesData['languages'] ?? null;
+
+                                $service->availability = $servicesData['availability'] ?? null;
+                                $service->more_details = $servicesData['more_details'] ?? null;
 
 
-                                $service->more_details = is_array($servicesData['moreDetails']) ? implode(', ', $servicesData['moreDetails']) : $servicesData['moreDetails'];
 
 
 
@@ -1401,19 +1422,21 @@ class ListingController extends JsonApiController
                                 $boat = new Boat();
 
 
+
+
                                 // Storing additional data from boatsData
-                                $boat->boat_type = $boatsData['boatsType'] ?? null;
-                                $boat->capacity = $boatsData['cruiseCapacity'] ?? null;
-                                $boat->cabins = $boatsData['numberOfCabins'] ?? null;
-                                $boat->berths_in_cabin = $boatsData['berthsInCabin'] ?? null;
-                                $boat->cruising_time = $boatsData['dailyCruisingTime'] ?? null;
+                                $boat->brand = $boatsData['brand'] ?? null;
+                                $boat->type = $boatsData['type'] ?? null;
+                                $boat->capacity = $boatsData['capacity'] ?? null;
+                                $boat->cabins = $boatsData['cabins'] ?? null;
+                                $boat->bathrooms = $boatsData['bathrooms'] ?? null;
                                 $boat->length = $boatsData['length'] ?? null;
-                                $boat->security = is_array($boatsData['security']) ? implode(', ', $boatsData['security']) : $boatsData['security'];
-                                $boat->navigation = is_array($boatsData['navigation']) ? implode(', ', $boatsData['navigation']) : $boatsData['navigation'];
-                                $boat->kitchen_equipment = is_array($boatsData['kitchenEquipment']) ? implode(', ', $boatsData['kitchenEquipment']) : $boatsData['kitchenEquipment'];
+                                $boat->cruising_time = $boatsData['cruising_time'] ?? null;
+                                $boat->security = $boatsData['security'] ?? null;
+                                $boat->kitchen_equipment = $boatsData['kitchen_equipment'] ?? null;
 
 
-                                $boat->more_details = is_array($boatsData['moreDetails']) ? implode(', ', $boatsData['moreDetails']) : $boatsData['moreDetails'];
+                                $boat->more_details = $boatsData['more_details'] ?? null;
 
 
 
@@ -1522,7 +1545,7 @@ class ListingController extends JsonApiController
                                 $caravan->accessories = is_array($caravansData['accessories']) ? implode(', ', $caravansData['accessories']) : $caravansData['accessories'];
 
 
-                                $caravan->more_details = is_array($caravansData['moreDetails']) ? implode(', ', $caravansData['moreDetails']) : $caravansData['moreDetails'];
+                                $caravan->more_details = is_array($caravansData['more_details']) ? implode(', ', $caravansData['more_details']) : $caravansData['more_details'];
 
 
 
@@ -1616,20 +1639,21 @@ class ListingController extends JsonApiController
                                 $car = new Car();
 
 
+                                $car->brand = $carsData['brand'] ?? null;
+                                $car->model = $carsData['model'] ?? null;
+                                $car->year = $carsData['year'] ?? null;
 
-                                // Storing additional data from carsData
                                 $car->transmission = $carsData['transmission'] ?? null;
 
-                                $car->model = $carsData['model'] ?? null;
-                                $car->year = $carsData['insurance'] ?? null;
-
-                                $car->fuel_type = $carsData['fuelType'] ?? null;
-                                $car->number_of_doors = $carsData['numberOfDoors'] ?? null;
-                                $car->condition = $carsData['condition'] ?? null;
-                                $car->more_details = is_array($carsData['moreDetails']) ? implode(', ', $carsData['moreDetails']) : $carsData['moreDetails'];
                                 $car->seats = $carsData['seats'] ?? null;
 
+                                $car->fuel = $carsData['fuel'] ?? null;
 
+                                $car->insurance = $carsData['insurance'] ?? null;
+
+                                $car->amenities = $carsData['amenities'] ?? null;
+
+                                $car->more_details = $carsData['more_details'] ?? null;
 
 
                                 $car->save();
@@ -1726,9 +1750,9 @@ class ListingController extends JsonApiController
                                 $moto->brand = $motosData['brand'] ?? null;
                                 $moto->model = $motosData['model'] ?? null;
                                 $moto->type = $motosData['type'] ?? null;
-                                $moto->gearbox = $motosData['gearbox'] ?? null;
+                                $moto->transmission = $motosData['transmission'] ?? null;
                                 $moto->autonomy = $motosData['autonomy'] ?? null;
-                                $moto->power = $motosData['power'] ?? null;
+                                $moto->fuel = $motosData['fuel'] ?? null;
                                 $moto->clothing = $motosData['clothing'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->more_details = $motosData['more_details'] ?? null; // Now handles direct string input flawlessly
@@ -1737,7 +1761,7 @@ class ListingController extends JsonApiController
                                 // Cleanly casts strings into integers for your unsignedSmallInteger columns
                                 $moto->year = isset($motosData['year']) && $motosData['year'] !== '' ? (int)$motosData['year'] : null;
                                 $moto->speed = isset($motosData['speed']) && $motosData['speed'] !== '' ? (int)$motosData['speed'] : null;
-                                $moto->engine_cc = isset($motosData['engine_cc']) && $motosData['engine_cc'] !== '' ? (int)$motosData['engine_cc'] : null;
+                                $moto->engine = isset($motosData['engine']) && $motosData['engine'] !== '' ? (int)$motosData['engine'] : null;
 
                                 // 3. BOOLEAN DATA FLAGGING
                                 // Validates and stores the checkbox states securely as 0 or 1
@@ -1836,15 +1860,23 @@ class ListingController extends JsonApiController
                                 $scooter = new Scooter();
 
 
-                                // Storing additional data from scootersData
-                                $scooter->condition = $scootersData['condition'] ?? null;
+                                $scooter->brand = $scootersData['brand'] ?? null;
+
 
                                 $scooter->model = $scootersData['model'] ?? null;
-                                $scooter->weight_capacity = $scootersData['power'] ?? null;
-                                $scooter->maximum_speed = $scootersData['speed'] ?? null;
 
-                                $scooter->more_details = is_array($scootersData['moreDetails']) ? implode(', ', $scootersData['moreDetails']) : $scootersData['moreDetails'];
+                                $scooter->year = $scootersData['year'] ?? null;
 
+
+                                $scooter->transmission = $scootersData['transmission'] ?? null;
+                                $scooter->autonomy = $scootersData['autonomy'] ?? null;
+                                $scooter->fuel = $scootersData['fuel'] ?? null;
+                                $scooter->charging_time = $scootersData['charging_time'] ?? null;
+
+                                $scooter->speed = $scootersData['speed'] ?? null;
+
+
+                                $scooter->more_details = $scootersData['more_details'] ?? null;
 
 
                                 $scooter->save();
@@ -1938,22 +1970,22 @@ class ListingController extends JsonApiController
                                 $taxiaeroport = new Taxiaeroport();
 
 
-                                // Storing additional data from taxiaeroportsData
+
+                                $taxiaeroport->brand = $taxiaeroportsData['brand'] ?? null;
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
-                                $taxiaeroport->type = $taxiaeroportsData['taxiType'] ?? null;
+                                $taxiaeroport->type = $taxiaeroportsData['type'] ?? null;
 
-                                $taxiaeroport->driver_name = $taxiaeroportsData['driverName'] ?? null;
-                                $taxiaeroport->vehicle_number = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->driver_name = $taxiaeroportsData['driver_name'] ?? null;
 
-                                $taxiaeroport->driver_contact = $taxiaeroportsData['driverContact'] ?? null;
+                                $taxiaeroport->driver_contact = $taxiaeroportsData['driver_contact'] ?? null;
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
                                 $taxiaeroport->storage = $taxiaeroportsData['storage'] ?? null;
 
-
-                                $taxiaeroport->more_details = is_array($taxiaeroportsData['moreDetails']) ? implode(', ', $taxiaeroportsData['moreDetails']) : $taxiaeroportsData['moreDetails'];
+                                $taxiaeroport->language = $taxiaeroportsData['language'] ?? null;
+                                $taxiaeroport->more_details = $taxiaeroportsData['more_details'] ?? null;
 
 
 
@@ -2047,20 +2079,22 @@ class ListingController extends JsonApiController
                                 $transportation = new Transportation();
 
 
+                                $transportation->brand = $transportationsData['brand'] ?? null;
                                 $transportation->model = $transportationsData['model'] ?? null;
-                                $transportation->food_allowed = $transportationsData['driverName'] ?? null;
-                                $transportation->year = $transportationsData['vehicleNumber'] ?? null;
+                                $transportation->year = $transportationsData['year'] ?? null;
                                 $transportation->type = $transportationsData['type'] ?? null;
 
 
                                 $transportation->passengers = $transportationsData['passengers'] ?? null;
                                 $transportation->luggage = $transportationsData['luggage'] ?? null;
-                                $transportation->condition = $transportationsData['condition'] ?? null;
-                                $transportation->duration = is_array($transportationsData['duration']) ? implode(', ', $transportationsData['duration']) : $transportationsData['duration'];
-                                $transportation->gearbox = $transportationsData['gearbox'] ?? null;
+                                $transportation->duration = $transportationsData['duration'] ?? null;
+                                $transportation->driver_name = $transportationsData['driver_name'] ?? null;
 
+                                $transportation->driver_contact = $transportationsData['driver_contact'] ?? null;
+                                $transportation->language = $transportationsData['language'] ?? null;
+                                $transportation->amenities = $transportationsData['amenities'] ?? null;
+                                $transportation->more_details = $transportationsData['more_details'] ?? null;
 
-                                $transportation->more_details = is_array($transportationsData['moreDetails']) ? implode(', ', $transportationsData['moreDetails']) : $transportationsData['moreDetails'];
 
 
 
@@ -2154,13 +2188,17 @@ class ListingController extends JsonApiController
 
                                 $velo = new Velo();
 
-                                $velo->bike_type = $velosData['bikeType'] ?? null;
+                                $velo->brand = $velosData['brand'] ?? null;
+                                $velo->type = $velosData['type'] ?? null;
+                                $velo->propulsion = $velosData['propulsion'] ?? null;
+                                $velo->autonomy = $velosData['autonomy'] ?? null;
+                                $velo->battery_capacity = $velosData['battery_capacity'] ?? null;
+
                                 $velo->seatpost = $velosData['seatpost'] ?? null;
-                                $velo->condition = $velosData['condition'] ?? null;
-                                $velo->storage = is_array($velosData['storage']) ? implode(', ', $velosData['storage']) : $velosData['storage'];
+                                $velo->storage = $velosData['storage'] ?? null;
                                 $velo->fork = $velosData['fork'] ?? null;
                                 $velo->gear = $velosData['gear'] ?? null;
-                                $velo->more_details = is_array($velosData['moreDetails']) ? implode(', ', $velosData['moreDetails']) : $velosData['moreDetails'];
+                                $velo->more_details = $velosData['more_details'] ?? null;
 
 
 
@@ -2547,15 +2585,20 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from surfsData
-                                $surf->surf_category = $surfsData['surfCategory'] ?? null;
-                                $surf->board_types = $surfsData['surfTypes'] ?? null;
-                                $surf->board_size = $surfsData['surfingSize'] ?? null;
-                                $surf->wetsuits = is_array($surfsData['surfWetsuits']) ? implode(', ', $surfsData['surfWetsuits']) : $surfsData['surfWetsuits'];
-                                $surf->surf_other = is_array($surfsData['surfOther']) ? implode(', ', $surfsData['surfOther']) : $surfsData['surfOther'];
+
+                                $surf->brand = $surfsData['brand'] ?? null;
+                                $surf->type = $surfsData['type'] ?? null;
+                                $surf->board_type = $surfsData['board_type'] ?? null;
 
 
-                                $surf->more_details = is_array($surfsData['moreDetails']) ? implode(', ', $surfsData['moreDetails']) : $surfsData['moreDetails'];
+                                $surf->board_size = $surfsData['board_size'] ?? null;
+                                $surf->volume = $surfsData['volume'] ?? null;
+                                $surf->fin_system = $surfsData['fin_system'] ?? null;
+                                $surf->wetsuit = $surfsData['wetsuit'] ?? null;
+                                $surf->accessories = $surfsData['accessories'] ?? null;
+                                $surf->condition = $surfsData['condition'] ?? null;
+                                $surf->includes = $surfsData['includes'] ?? null;
+                                $surf->more_details = $surfsData['more_details'] ?? null;
 
 
 
@@ -2609,24 +2652,21 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from toursData
 
 
-
-
-                                $tour->duration = $toursData['duration'] ?? null;
-                                $tour->pickup = $toursData['departure'] ?? null;
                                 $tour->type = $toursData['type'] ?? null;
-                                $tour->not_included = $toursData['includes'] ?? null;
+                                $tour->duration = $toursData['duration'] ?? null;
+                                $tour->pickup = $toursData['pickup'] ?? null;
+                                $tour->max_persons = $toursData['max_persons'] ?? null;
+                                $tour->includes = $toursData['includes'] ?? null;
+                                $tour->not_included = $toursData['not_included'] ?? null;
+                                $tour->bring = $toursData['bring'] ?? null;
+                                $tour->accessibility = $toursData['accessibility'] ?? null;
+                                $tour->language = $toursData['language'] ?? null;
                                 $tour->cancellation = $toursData['cancellation'] ?? null;
+                                $tour->insurance = $toursData['insurance'] ?? null;
+                                $tour->more_details = $toursData['more_details'] ?? null;
 
-                                $tour->language = is_array($toursData['language']) ? implode(', ', $toursData['language']) : $toursData['language'];
-                                $tour->bring = is_array($toursData['bring']) ? implode(', ', $toursData['bring']) : $toursData['bring'];
-
-
-
-
-                                $tour->more_details = is_array($toursData['moreDetails']) ? implode(', ', $toursData['moreDetails']) : $toursData['moreDetails'];
 
 
                                 $tour->save();
@@ -2656,19 +2696,24 @@ class ListingController extends JsonApiController
 
 
                                 $apartment->rooms = $apartmentsData['rooms'] ?? null;
+                                $apartment->living_rooms = $apartmentsData['living_rooms'] ?? null;
+
                                 $apartment->surface = $apartmentsData['surface'] ?? null;
-
-                                $apartment->living_rooms = $apartmentsData['livingRooms'] ?? null;
-                                $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
+                                $apartment->floors = $apartmentsData['floors'] ?? null;
                                 $apartment->bedrooms = $apartmentsData['bedrooms'] ?? null;
-                                $apartment->security_system = is_array($apartmentsData['securitySystem']) ? implode(', ', $apartmentsData['securitySystem']) : $apartmentsData['securitySystem'];
-                                $apartment->equipped_kitchen = is_array($apartmentsData['kitchen']) ? implode(', ', $apartmentsData['kitchen']) : $apartmentsData['kitchen'];
-                                $apartment->services = is_array($apartmentsData['services']) ? implode(', ', $apartmentsData['services']) : $apartmentsData['services'];
-                                $apartment->facilities = is_array($apartmentsData['facilities']) ? implode(', ', $apartmentsData['facilities']) : $apartmentsData['facilities'];
 
-                                $apartment->amenities = is_array($apartmentsData['amenities']) ? implode(', ', $apartmentsData['amenities']) : $apartmentsData['amenities'];
+                                $apartment->bathrooms = $apartmentsData['bathrooms'] ?? null;
+                                $apartment->security_system = $apartmentsData['security_system'] ?? null;
 
-                                $apartment->more_details = is_array($apartmentsData['moreDetails']) ? implode(', ', $apartmentsData['moreDetails']) : $apartmentsData['moreDetails'];
+                                $apartment->equipped_kitchen = $apartmentsData['equipped_kitchen'] ?? null;
+                                $apartment->view = $apartmentsData['view'] ?? null;
+                                $apartment->amenities = $apartmentsData['amenities'] ?? null;
+
+
+                                $apartment->services = $apartmentsData['services'] ?? null;
+                                $apartment->facilities = $apartmentsData['facilities'] ?? null;
+
+                                $apartment->more_details = $apartmentsData['more_details'] ?? null;
 
 
 
@@ -2700,22 +2745,12 @@ class ListingController extends JsonApiController
                                 $riad = $listable;
 
 
-                                $riad->security_system = is_array($riadsData['securitySystem']) ? implode(', ', $riadsData['securitySystem']) : $riadsData['securitySystem'];
-
-
-                                $riad->equipped_kitchen = is_array($riadsData['kitchen']) ? implode(', ', $riadsData['kitchen']) : $riadsData['kitchen'];
-                                $riad->services = is_array($riadsData['services']) ? implode(', ', $riadsData['services']) : $riadsData['services'];
-                                $riad->facilities = is_array($riadsData['facilities']) ? implode(', ', $riadsData['facilities']) : $riadsData['facilities'];
-
-
-
-                                $riad->amenities = is_array($riadsData['amenities']) ? implode(', ', $riadsData['amenities']) : $riadsData['amenities'];
-
-                                $riad->view = $riadsData['view'] ?? null;
-
 
                                 $riad->rooms = $riadsData['rooms'] ?? null;
-                                $riad->living_rooms = $riadsData['livingRooms'] ?? null;
+
+
+                                $riad->living_rooms = $riadsData['living_rooms'] ?? null;
+                                $riad->floors = $riadsData['floors'] ?? null;
                                 $riad->surface = $riadsData['surface'] ?? null;
 
                                 $riad->bedrooms = $riadsData['bedrooms'] ?? null;
@@ -2724,19 +2759,20 @@ class ListingController extends JsonApiController
 
 
 
+                                $riad->security_system = $riadsData['security_system'] ?? null;
+                                $riad->equipped_kitchen = $riadsData['equipped_kitchen'] ?? null;
+                                $riad->view = $riadsData['view'] ?? null;
+
+                                $riad->services = $riadsData['services'] ?? null;
+                                $riad->amenities = $riadsData['amenities'] ?? null;
 
 
 
 
 
+                                $riad->facilities = $riadsData['facilities'] ?? null;
+                                $riad->more_details = $riadsData['more_details'] ?? null;
 
-
-
-
-
-
-
-                                $riad->more_details = is_array($riadsData['moreDetails']) ? implode(', ', $riadsData['moreDetails']) : $riadsData['moreDetails'];
 
 
 
@@ -2764,19 +2800,28 @@ class ListingController extends JsonApiController
 
 
 
-                                $villa->rooms = $villasData['rooms'] ?? null;
-                                $villa->surface = $villasData['surface'] ?? null;
 
-                                $villa->living_rooms = $villasData['livingRooms'] ?? null;
+                                $villa->rooms = $villasData['rooms'] ?? null;
+
+                                $villa->living_rooms = $villasData['living_rooms'] ?? null;
+
+
+                                $villa->surface = $villasData['surface'] ?? null;
+                                $villa->floors = $villasData['floors'] ?? null;
                                 $villa->bedrooms = $villasData['bedrooms'] ?? null;
                                 $villa->bathrooms = $villasData['bathrooms'] ?? null;
-                                $villa->view = $villasData['view'] ?? null;
-                                $villa->security_system = is_array($villasData['securitySystem']) ? implode(', ', $villasData['securitySystem']) : $villasData['securitySystem'];
-                                $villa->facilities = is_array($villasData['facilities']) ? implode(', ', $villasData['facilities']) : $villasData['facilities'];
-                                $villa->amenities = is_array($villasData['amenities']) ? implode(', ', $villasData['amenities']) : $villasData['amenities'];
-                                $villa->services = is_array($villasData['services']) ? implode(', ', $villasData['services']) : $villasData['services'];
 
-                                $villa->more_details = is_array($villasData['moreDetails']) ? implode(', ', $villasData['moreDetails']) : $villasData['moreDetails'];
+                                $villa->security_system = $villasData['security_system'] ?? null;
+
+                                $villa->equipped_kitchen = $villasData['equipped_kitchen'] ?? null;
+
+
+                                $villa->view = $villasData['view'] ?? null;
+                                $villa->amenities = $villasData['amenities'] ?? null;
+                                $villa->facilities = $villasData['facilities'] ?? null;
+                                $villa->services = $villasData['services'] ?? null;
+                                $villa->more_details = $villasData['more_details'] ?? null;
+
 
 
 
@@ -2816,17 +2861,19 @@ class ListingController extends JsonApiController
 
 
 
+
                                 $activity->type = $activitiesData['type'] ?? null;
-                                $activity->equipment = is_array($activitiesData['equipment']) ? implode(', ', $activitiesData['equipment']) : $activitiesData['equipment'];
-                                $activity->age_requirement = $activitiesData['ageRequirement'] ?? null;
                                 $activity->duration = $activitiesData['duration'] ?? null;
-                                $activity->language = is_array($activitiesData['language']) ? implode(', ', $activitiesData['language']) : $activitiesData['language'];
-
+                                $activity->includes = $activitiesData['includes'] ?? null;
+                                $activity->not_included = $activitiesData['not_included'] ?? null;
+                                $activity->accessibility = $activitiesData['accessibility'] ?? null;
+                                $activity->age_requirement = $activitiesData['age_requirement'] ?? null;
+                                $activity->language = $activitiesData['language'] ?? null;
                                 $activity->cancellation = $activitiesData['cancellation'] ?? null;
-                                $activity->safety_equipment = is_array($activitiesData['safetyEquipment']) ? implode(', ', $activitiesData['safetyEquipment']) : $activitiesData['safetyEquipment'];
+                                $activity->equipment = $activitiesData['equipment'] ?? null;
                                 $activity->monitor = $activitiesData['monitor'] ?? null;
-
-                                $activity->more_details = is_array($activitiesData['moreDetails']) ? implode(', ', $activitiesData['moreDetails']) : $activitiesData['moreDetails'];
+                                $activity->insurance = $activitiesData['insurance'] ?? null;
+                                $activity->more_details = $activitiesData['more_details'] ?? null;
 
 
 
@@ -2870,27 +2917,35 @@ class ListingController extends JsonApiController
 
                                 // Storing additional data from excursionsData
 
-                                  // Storing additional data from excursionsData
-                                $excursion->type = $excursionsData['excursionType'] ?? null;
+
+
+
+                                $excursion->type = $excursionsData['type'] ?? null;
                                 $excursion->duration = $excursionsData['duration'] ?? null;
-                                $excursion->pickup = $excursionsData['meetingPoint'] ?? null;
+                                $excursion->pickup = $excursionsData['pickup'] ?? null;
 
-                                $excursion->includes = is_array($excursionsData['includes']) ? implode(', ', $excursionsData['includes']) : $excursionsData['includes'];
+                                $excursion->equipment = $excursionsData['equipment'] ?? null;
 
-                                $excursion->not_included = is_array($excursionsData['notIncluded']) ? implode(', ', $excursionsData['notIncluded']) : $excursionsData['notIncluded'];
-
-
-                                $excursion->max_persons = $excursionsData['groupSize'] ?? null;
-
-                                $excursion->language = is_array($excursionsData['languages']) ? implode(', ', $excursionsData['languages']) : $excursionsData['languages'];
+                                $excursion->insurance = $excursionsData['insurance'] ?? null;
 
 
 
+
+                                $excursion->age_requirement = $excursionsData['age_requirement'] ?? null;
                                 $excursion->accessibility = $excursionsData['accessibility'] ?? null;
+                                $excursion->language = $excursionsData['language'] ?? null;
+
+                                $excursion->cancellation = $excursionsData['cancellation'] ?? null;
+
+                                $excursion->max_persons = $excursionsData['max_persons'] ?? null;
 
 
 
-                                $excursion->more_details = is_array($excursionsData['moreDetails']) ? implode(', ', $excursionsData['moreDetails']) : $excursionsData['moreDetails'];
+                                $excursion->includes = $excursionsData['includes'] ?? null;
+                                $excursion->not_included = $excursionsData['not_included'] ?? null;
+
+                                $excursion->more_details = $excursionsData['more_details'] ?? null;
+
 
 
 
@@ -2919,15 +2974,18 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from servicesData
-                                $service->languages = is_array($servicesData['languages']) ? implode(', ', $servicesData['languages']) : $servicesData['languages'];
-                                $service->experience = $servicesData['experience'] ?? null;
+
                                 $service->type = $servicesData['type'] ?? null;
+                                $service->experience = $servicesData['experience'] ?? null;
                                 $service->education = $servicesData['education'] ?? null;
-                                $service->delivery_time = $servicesData['deliveryTime'] ?? null;
+                                $service->package = $servicesData['package'] ?? null;
 
+                                $service->delivery_time = $servicesData['delivery_time'] ?? null;
+                                $service->certification = $servicesData['certification'] ?? null;
+                                $service->languages = $servicesData['languages'] ?? null;
 
-                                $service->more_details = is_array($servicesData['moreDetails']) ? implode(', ', $servicesData['moreDetails']) : $servicesData['moreDetails'];
+                                $service->availability = $servicesData['availability'] ?? null;
+                                $service->more_details = $servicesData['more_details'] ?? null;
 
 
 
@@ -2954,19 +3012,18 @@ class ListingController extends JsonApiController
 
 
                                 // Storing additional data from boatsData
-                                $boat->boat_type = $boatsData['boatsType'] ?? null;
-                                $boat->capacity = $boatsData['cruiseCapacity'] ?? null;
-                                $boat->cabins = $boatsData['numberOfCabins'] ?? null;
-                                $boat->berths_in_cabin = $boatsData['berthsInCabin'] ?? null;
-                                $boat->cruising_time = $boatsData['dailyCruisingTime'] ?? null;
+                                $boat->brand = $boatsData['brand'] ?? null;
+                                $boat->type = $boatsData['type'] ?? null;
+                                $boat->capacity = $boatsData['capacity'] ?? null;
+                                $boat->cabins = $boatsData['cabins'] ?? null;
+                                $boat->bathrooms = $boatsData['bathrooms'] ?? null;
                                 $boat->length = $boatsData['length'] ?? null;
-                                $boat->security = is_array($boatsData['security']) ? implode(', ', $boatsData['security']) : $boatsData['security'];
-                                $boat->navigation = is_array($boatsData['navigation']) ? implode(', ', $boatsData['navigation']) : $boatsData['navigation'];
-                                $boat->kitchen_equipment = is_array($boatsData['kitchenEquipment']) ? implode(', ', $boatsData['kitchenEquipment']) : $boatsData['kitchenEquipment'];
+                                $boat->cruising_time = $boatsData['cruising_time'] ?? null;
+                                $boat->security = $boatsData['security'] ?? null;
+                                $boat->kitchen_equipment = $boatsData['kitchen_equipment'] ?? null;
 
 
-                                $boat->more_details = is_array($boatsData['moreDetails']) ? implode(', ', $boatsData['moreDetails']) : $boatsData['moreDetails'];
-
+                                $boat->more_details = $boatsData['more_details'] ?? null;
 
 
                                 $boat->save();
@@ -3010,7 +3067,7 @@ class ListingController extends JsonApiController
                                 $caravan->accessories = is_array($caravansData['accessories']) ? implode(', ', $caravansData['accessories']) : $caravansData['accessories'];
 
 
-                                $caravan->more_details = is_array($caravansData['moreDetails']) ? implode(', ', $caravansData['moreDetails']) : $caravansData['moreDetails'];
+                                $caravan->more_details = is_array($caravansData['more_details']) ? implode(', ', $caravansData['more_details']) : $caravansData['more_details'];
 
 
 
@@ -3038,19 +3095,21 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from carsData
+                                $car->brand = $carsData['brand'] ?? null;
+                                $car->model = $carsData['model'] ?? null;
+                                $car->year = $carsData['year'] ?? null;
+
                                 $car->transmission = $carsData['transmission'] ?? null;
 
-                                $car->model = $carsData['model'] ?? null;
-                                $car->year = $carsData['insurance'] ?? null;
-
-                                $car->fuel_type = $carsData['fuelType'] ?? null;
-                                $car->number_of_doors = $carsData['numberOfDoors'] ?? null;
-                                $car->condition = $carsData['condition'] ?? null;
-                                $car->more_details = is_array($carsData['moreDetails']) ? implode(', ', $carsData['moreDetails']) : $carsData['moreDetails'];
                                 $car->seats = $carsData['seats'] ?? null;
 
+                                $car->fuel = $carsData['fuel'] ?? null;
 
+                                $car->insurance = $carsData['insurance'] ?? null;
+
+                                $car->amenities = $carsData['amenities'] ?? null;
+
+                                $car->more_details = $carsData['more_details'] ?? null;
 
 
                                 $car->save();
@@ -3087,9 +3146,9 @@ class ListingController extends JsonApiController
                                 $moto->brand = $motosData['brand'] ?? null;
                                 $moto->model = $motosData['model'] ?? null;
                                 $moto->type = $motosData['type'] ?? null;
-                                $moto->gearbox = $motosData['gearbox'] ?? null;
+                                $moto->transmission = $motosData['transmission'] ?? null;
                                 $moto->autonomy = $motosData['autonomy'] ?? null;
-                                $moto->power = $motosData['power'] ?? null;
+                                $moto->fuel = $motosData['fuel'] ?? null;
                                 $moto->clothing = $motosData['clothing'] ?? null;
                                 $moto->insurance = $motosData['insurance'] ?? null;
                                 $moto->more_details = $motosData['more_details'] ?? null; // Now handles direct string input flawlessly
@@ -3098,7 +3157,7 @@ class ListingController extends JsonApiController
                                 // Cleanly casts strings into integers for your unsignedSmallInteger columns
                                 $moto->year = isset($motosData['year']) && $motosData['year'] !== '' ? (int)$motosData['year'] : null;
                                 $moto->speed = isset($motosData['speed']) && $motosData['speed'] !== '' ? (int)$motosData['speed'] : null;
-                                $moto->engine_cc = isset($motosData['engine_cc']) && $motosData['engine_cc'] !== '' ? (int)$motosData['engine_cc'] : null;
+                                $moto->engine = isset($motosData['engine']) && $motosData['engine'] !== '' ? (int)$motosData['engine'] : null;
 
                                 // 3. BOOLEAN DATA FLAGGING
                                 // Validates and stores the checkbox states securely as 0 or 1
@@ -3135,15 +3194,24 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from scootersData
-                                $scooter->condition = $scootersData['condition'] ?? null;
+
+                                $scooter->brand = $scootersData['brand'] ?? null;
+
 
                                 $scooter->model = $scootersData['model'] ?? null;
-                                $scooter->weight_capacity = $scootersData['power'] ?? null;
-                                $scooter->maximum_speed = $scootersData['speed'] ?? null;
+
+                                $scooter->year = $scootersData['year'] ?? null;
 
 
-                                $scooter->more_details = is_array($scootersData['moreDetails']) ? implode(', ', $scootersData['moreDetails']) : $scootersData['moreDetails'];
+                                $scooter->transmission = $scootersData['transmission'] ?? null;
+                                $scooter->autonomy = $scootersData['autonomy'] ?? null;
+                                $scooter->fuel = $scootersData['fuel'] ?? null;
+                                $scooter->charging_time = $scootersData['charging_time'] ?? null;
+
+                                $scooter->speed = $scootersData['speed'] ?? null;
+
+
+                                $scooter->more_details = $scootersData['more_details'] ?? null;
 
 
 
@@ -3173,22 +3241,23 @@ class ListingController extends JsonApiController
 
 
 
-                                 // Storing additional data from taxiaeroportsData
+                                $taxiaeroport->brand = $taxiaeroportsData['brand'] ?? null;
 
                                 $taxiaeroport->model = $taxiaeroportsData['model'] ?? null;
-                                $taxiaeroport->type = $taxiaeroportsData['taxiType'] ?? null;
+                                $taxiaeroport->type = $taxiaeroportsData['type'] ?? null;
 
-                                $taxiaeroport->driver_name = $taxiaeroportsData['driverName'] ?? null;
-                                $taxiaeroport->vehicle_number = $taxiaeroportsData['vehicleNumber'] ?? null;
+                                $taxiaeroport->driver_name = $taxiaeroportsData['driver_name'] ?? null;
 
-                                $taxiaeroport->driver_contact = $taxiaeroportsData['driverContact'] ?? null;
+                                $taxiaeroport->driver_contact = $taxiaeroportsData['driver_contact'] ?? null;
 
                                 $taxiaeroport->passengers = $taxiaeroportsData['passengers'] ?? null;
                                 $taxiaeroport->luggage = $taxiaeroportsData['luggage'] ?? null;
                                 $taxiaeroport->storage = $taxiaeroportsData['storage'] ?? null;
 
+                                $taxiaeroport->language = $taxiaeroportsData['language'] ?? null;
+                                $taxiaeroport->more_details = $taxiaeroportsData['more_details'] ?? null;
 
-                                $taxiaeroport->more_details = is_array($taxiaeroportsData['moreDetails']) ? implode(', ', $taxiaeroportsData['moreDetails']) : $taxiaeroportsData['moreDetails'];
+
 
 
 
@@ -3220,20 +3289,21 @@ class ListingController extends JsonApiController
 
 
 
+                                $transportation->brand = $transportationsData['brand'] ?? null;
                                 $transportation->model = $transportationsData['model'] ?? null;
-                                $transportation->food_allowed = $transportationsData['driverName'] ?? null;
-                                $transportation->year = $transportationsData['vehicleNumber'] ?? null;
+                                $transportation->year = $transportationsData['year'] ?? null;
                                 $transportation->type = $transportationsData['type'] ?? null;
 
 
                                 $transportation->passengers = $transportationsData['passengers'] ?? null;
                                 $transportation->luggage = $transportationsData['luggage'] ?? null;
-                                $transportation->condition = $transportationsData['condition'] ?? null;
-                                $transportation->duration = is_array($transportationsData['duration']) ? implode(', ', $transportationsData['duration']) : $transportationsData['duration'];
-                                $transportation->gearbox = $transportationsData['gearbox'] ?? null;
+                                $transportation->duration = $transportationsData['duration'] ?? null;
+                                $transportation->driver_name = $transportationsData['driver_name'] ?? null;
 
-
-                                $transportation->more_details = is_array($transportationsData['moreDetails']) ? implode(', ', $transportationsData['moreDetails']) : $transportationsData['moreDetails'];
+                                $transportation->driver_contact = $transportationsData['driver_contact'] ?? null;
+                                $transportation->language = $transportationsData['language'] ?? null;
+                                $transportation->amenities = $transportationsData['amenities'] ?? null;
+                                $transportation->more_details = $transportationsData['more_details'] ?? null;
 
 
 
@@ -3263,16 +3333,17 @@ class ListingController extends JsonApiController
 
 
 
-                                $velo->bike_type = $velosData['bikeType'] ?? null;
-                                $velo->seatpost = $velosData['seatpost'] ?? null;
-                                $velo->storage = is_array($velosData['storage']) ? implode(', ', $velosData['storage']) : $velosData['storage'];
+                                $velo->brand = $velosData['brand'] ?? null;
+                                $velo->type = $velosData['type'] ?? null;
+                                $velo->propulsion = $velosData['propulsion'] ?? null;
+                                $velo->autonomy = $velosData['autonomy'] ?? null;
+                                $velo->battery_capacity = $velosData['battery_capacity'] ?? null;
 
-                                $velo->condition = $velosData['condition'] ?? null;
+                                $velo->seatpost = $velosData['seatpost'] ?? null;
+                                $velo->storage = $velosData['storage'] ?? null;
                                 $velo->fork = $velosData['fork'] ?? null;
                                 $velo->gear = $velosData['gear'] ?? null;
-
-                                $velo->more_details = is_array($velosData['moreDetails']) ? implode(', ', $velosData['moreDetails']) : $velosData['moreDetails'];
-
+                                $velo->more_details = $velosData['more_details'] ?? null;
 
 
                                 $velo->save();

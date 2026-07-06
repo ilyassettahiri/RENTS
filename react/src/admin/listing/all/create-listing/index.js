@@ -154,17 +154,17 @@ function CreateListing() {
 
           type: '',
 
-          gearbox: '',
+          transmission: '',
           autonomy: '',
           
-          power: '',
+          fuel: '',
           speed: '',
 
 
           clothing: '',
 
 
-          engine_cc: '', 
+          engine: '', 
 
           insurance: '',
           
@@ -186,334 +186,379 @@ function CreateListing() {
 
 
 
-   
 
-    const [activitiesData, setActivitiesData] = useState({
-      type: '',
-      equipment: [],
-      ageRequirement: '',
-      duration: '',
-      language: [],
-      cancellation: '',
-      safetyEquipment: [],
-      monitor: '',
-      moreDetails: [],
 
-    });
+        const [carsData, setCarsData] = useState({
+
+          brand: '',
+
+          model: '',
+
+          year: '',
+
+          transmission: '',
+
+          fuel: '',
+         
+          seats: '',
+          
+          insurance: '',
+
+          amenities: '',
+
+          more_details: '',
+
+
+        });
+
+
+
+        const [scootersData, setScootersData] = useState({
+
+
+          
+          brand: '',
+          model: '',
+          
+          year: '',
+
+          
+
+          transmission: '',
+          autonomy: '',
+          
+          fuel: '',
+          speed: '',
+          charging_time: '',
+                  
+              
+          foldable: false,
+
+          more_details: '',
+
+        });
+
+
+
+
+        const [taxiaeroportsData, setTaxiaeroportsData] = useState({
+
+          brand: '',
+         
+          model: '',
+
+          type: '',
+
+          driver_name: '',
+          driver_contact: '', 
+          passengers: '',
+          luggage: '',  
+
+          storage: '',
+          language: '',
+          
+          more_details: '',
+
+        });
+
+
+
+
+
+        const [transportationsData, setTransportationsData] = useState({
+
+          
+          brand: '',
+         
+          model: '',
+
+          type: '',
+
+          year: '',
+
+          passengers: '',
+          luggage: '',
+          
+          
+          duration: '',
+          driver_name: '',
+          driver_contact: '',
+          language: '',
+          
+          amenities: '',
+          
+          more_details: '',
+
+        });
+
+
+
+
+        const [velosData, setVelosData] = useState({
+          brand: '',
+          type: '',
+          propulsion: '',
+          autonomy: '',
+          battery_capacity: '',
+          seatpost: '',
+          storage: '',
+          fork: '',
+          gear: '',
+          more_details: '',
+
+
+        });
+        
     
-    const [apartmentsData, setApartmentsData] = useState({
+        
+        
+            
+        const [apartmentsData, setApartmentsData] = useState({
 
-      surface: '', 
+          rooms: '', 
 
-      
-      
-      kitchen: [],
-      securitySystem: [],
-      livingRooms: '',
-      bathrooms: '',
-      rooms: '',
-      bedrooms: '',
-     
+          
+          
+          living_rooms: '',
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+        
 
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
+          view: '',
+          amenities: '',
+          services: '',
+          facilities: '',
+          more_details: '',
+          
 
-    });
-    
-    
-    
+        });
 
-    const [boatsData, setBoatsData] = useState({
-      boatsType: '',
-      cruiseCapacity: '',
-      numberOfCabins: '',
-      berthsInCabin: '',
-      dailyCruisingTime: '',
-      length: '',
-      security: [],
-      navigation: [],
-      kitchenEquipment: [],
-      moreDetails: [],
 
-    });
-    
-  
 
-    
 
 
-    
-  
-  
-    
 
-  
-   
 
-    
-    
-    
-    
+        const [riadsData, setRiadsData] = useState({
 
+          rooms: '',
+          living_rooms: '',
 
-   
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+          view: '',
+          services: '',
+          amenities: '',
+          facilities: '',
+          more_details: '',
 
-    
-
-    
-
-  
-    
-
-
-
- 
-    
-
-    
-    
-
-
-
-    const [transportationsData, setTransportationsData] = useState({
-
-      model: '',
-      driverName: '',
-      vehicleNumber: '',
-      type: '',
-      
-      condition: '',
-      gearbox: '',
-      passengers: '',
-      luggage: '',
-      
-      duration: [],
-      
-      more_details: [],
-
-    });
-    
-
-
-    const [taxiaeroportsData, setTaxiaeroportsData] = useState({
-
-      model: '',
-      driverName: '',
-      vehicleNumber: '', 
-      driverContact: '',
-      taxiType: '',  
-
-      passengers: '',
-      luggage: '',
-      storage: '',
-      moreDetails: [],
-
-    });
-
-
-
-    const [scootersData, setScootersData] = useState({
-
-
-      model: '',
-      power: '',
-      speed: '',
-
-
-      condition: '',
-      moreDetails: [],
-
-    });
-
-
-
-
-    
-    const [caravansData, setCaravansData] = useState({
-      gearbox: '',
-
-      model: '',
-      sleepingSpaces: '',
-      pets: '',
-      insurance: '',
-
-      fuelType: '',
-      kitchenEquipment: [],
-      toilet: '',
-      furniture: [],
-      accessories: [],
-      moreDetails: [],
-
-    });
-    
-
-   
-
-
-    const [carsData, setCarsData] = useState({
-
-      model: '',
-      transmission: '',
-      fuelType: '',
-      numberOfDoors: '',
-      condition: '',
-      seats: '',
-      insurance: '',
-      moreDetails: [],
-
-
-    });
-
-
-    const [velosData, setVelosData] = useState({
-      bikeType: '',
-      seatpost: '',
-      condition: '',
-      storage: [],
-      fork: '',
-      gear: '',
-      moreDetails: [],
-
-    });
-    
-    
-  
-    
-
-
-    
-    const [toursData, setToursData] = useState({
-      
-      
-
-      type: '',
-      duration: '',
-      
-      includes: '',
-      language: [],
-      bring: [],
-      departure: '',
-      
-      cancellation: '',
-      
-      
-      moreDetails: [],
-
-    });
-
-    const [excursionsData, setExcursionsData] = useState({
-      excursionType: '',
-      duration: '',
-      meetingPoint: '',
-      includes: [],
-      notIncluded: [],
-      groupSize: '',
-      languages: [],
-      accessibility: '',
-      
-      moreDetails: [],
-
-    });
-  
-    
-    
-
-
-    
-    
-    
-
-
-    const [riadsData, setRiadsData] = useState({
-
-      surface: '',
-      kitchen: [],
-
-      securitySystem: [],
-      rooms: '',
-      livingRooms: '',
-      bedrooms: '',
-      bathrooms: '',
-      view: '',
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
-
-    });
+        });
 
    
     
+    
+
+            
+        const [villasData, setVillasData] = useState({
+
+          rooms: '',
+          living_rooms: '',
+          surface: '',
+          floors: '',
+          bedrooms: '',
+          bathrooms: '',
+          security_system: '',
+          equipped_kitchen: '',
+          view: '',
+          amenities: '',
+          facilities: '',
+          services: '',
+          more_details: '',
+
+        });
+        
+    
+   
+
+
+    
+        const [servicesData, setServicesData] = useState({
+
+
+          type: '',
+          experience: '',
+          education: '',
+          
+          package: '',
+          
+          delivery_time: '',
+          certification: '',
+          languages: '',
+          availability: '',
+          more_details: '',
+
+        });
+
+
+
+
+
+        const [surfsData, setSurfsData] = useState({
+          brand: '',
+          type: '',
+          board_type: '',
+          board_size: '',
+          volume: '',
+          fin_system: '',
+
+          
+          wetsuit: '',
+          
+          accessories: '',
+          
+          condition: '',
+          includes: '',
+          more_details: '',
+          
+
+        });
+
+        
+
+
+
+
+        const [excursionsData, setExcursionsData] = useState({
+          type: '',
+          duration: '',
+          pickup: '',
+          equipment: '',
+          insurance: '',
+          age_requirement: '',
+          accessibility: '',
+          language: '',
+          cancellation: '',
+          max_persons: '',
+          includes: '',
+          not_included: '',
+          
+          more_details: '',
+
+        });
+  
+    
+    
+
+
+
+        const [activitiesData, setActivitiesData] = useState({
+          type: '',
+          duration: '',
+          includes: '',
+          not_included: '',
+
+          
+
+          accessibility: '',
+          age_requirement: '',
+          language: '',
+          cancellation: '',
+
+          equipment: '',
+          monitor: '',
+          insurance: '',
+         
+
+          more_details: '',
+
+        });
 
    
 
+
+
+        
+        const [toursData, setToursData] = useState({
+          
+          
+          type: '',
+          
+          duration: '',
+          pickup: '',
+          max_persons: '',
+          includes: '',
+          
+          not_included: '',
+          bring: '',
+          accessibility: '',
+          
+          language: '',
+          cancellation: '',
+          insurance: '',
+                    
+          
+          more_details: '',
+
+        });
+
+
     
-    const [servicesData, setServicesData] = useState({
-      languages: [],
-      experience: '',
-      type: '',
+    
+
+        const [boatsData, setBoatsData] = useState({
+          brand: '',
+          type: '',
+          capacity: '',
+          cabins: '',
+          bathrooms: '',
+          length: '',
+          cruising_time: '',
+          security: '',
+          kitchen_equipment: '',
+          more_details: '',
+
+        });
+        
       
-      education: '',
-      
-      deliveryTime: '',
-      moreDetails: [],
-
-    });
-
-
-
-    const [surfsData, setSurfsData] = useState({
-      surfCategory: '',
-      surfTypes: '',
-      surfingSize: '',
-      surfWetsuits: [],
-      surfOther: [],
-      moreDetails: [],
-
-    });
 
     
+        const [caravansData, setCaravansData] = useState({
+          brand: '',
 
+          model: '',
+          transmission: '',
+          fuel: '',
+          kitchen_equipment: '',
 
+          seats: '',
+          beds: '',
+          minimum_age: '',
+          accessories: '',
+          furniture: '',
+          more_details: '',
 
-    
-    
+        });
+        
 
-
-
-
-
-    
-    const [villasData, setVillasData] = useState({
-
-      surface: '',
-      rooms: '',
-      livingRooms: '',
-      bedrooms: '',
-      bathrooms: '',
-      view: '',
-      securitySystem: [],
-      facilities: [],
-      amenities: [],
-      services: [],
-      moreDetails: [],
-
-    });
-    
-    
    
+
+
+
+
+  
     
 
 
-
     
-
-
-
-
-
+    
 
 
   const [title, setTitle] = useState({

@@ -29,7 +29,12 @@ const icon6 = `${imagePath}/categoryicons/excursions/group_size.svg`;
 const icon7 = `${imagePath}/categoryicons/excursions/language.svg`;
 const icon8 = `${imagePath}/categoryicons/excursions/accessibility.svg`;
 
-const icon30 = `${imagePath}/categoryicons/excursions/more_details.svg`;
+const icon9 = `${imagePath}/categoryicons/excursions/more_details.svg`;
+const icon10 = `${imagePath}/categoryicons/excursions/group_size.svg`;
+const icon11 = `${imagePath}/categoryicons/excursions/language.svg`;
+const icon12 = `${imagePath}/categoryicons/excursions/accessibility.svg`;
+
+const icon13 = `${imagePath}/categoryicons/excursions/more_details.svg`;
 
 export {
   icon1,
@@ -41,140 +46,17 @@ export {
   icon7,
   icon8,
  
-  icon30
+  icon9,
+  icon10,
+  icon11,
+  icon12,
+  icon13,
+  
 };
 
 
 
 
-
-
-const LaddersandScaffoldingToolType = [
-  { value: 'Step Ladders', label: 'Step Ladders' },
-  { value: 'Extension Ladders', label: 'Extension Ladders' },
-  { value: 'Platform Ladders', label: 'Platform Ladders' },
-  { value: 'Telescopic Ladders', label: 'Telescopic Ladders' },
-  { value: 'Folding Ladders', label: 'Folding Ladders' },
-  { value: 'Multi-Position Ladders', label: 'Multi-Position Ladders' },
-  { value: 'Attic Ladders', label: 'Attic Ladders' },
-  { value: 'A-Frame Ladders', label: 'A-Frame Ladders' },
-  { value: 'Single Section Ladders', label: 'Single Section Ladders' },
-  { value: 'Combination Ladders', label: 'Combination Ladders' },
-  { value: 'Mobile Scaffolding', label: 'Mobile Scaffolding' },
-  { value: 'Modular Scaffolding', label: 'Modular Scaffolding' },
-  { value: 'Tube and Coupler Scaffolding', label: 'Tube and Coupler Scaffolding' },
-  { value: 'Systems Scaffolding', label: 'Systems Scaffolding' },
-  { value: 'Suspended Scaffolding', label: 'Suspended Scaffolding' },
-  { value: 'Cantilever Scaffolding', label: 'Cantilever Scaffolding' },
-  { value: 'Trestle Scaffolding', label: 'Trestle Scaffolding' },
-  { value: 'Frame Scaffolding', label: 'Frame Scaffolding' },
-  { value: 'Access Towers', label: 'Access Towers' },
-  { value: 'Staircase Towers', label: 'Staircase Towers' }
-];
-
-const LaddersandScaffoldingCondition = [
-  { value: 'New', label: 'New' },
-  { value: 'Like New', label: 'Like New' },
-  { value: 'Used', label: 'Used' },
-  { value: 'Good', label: 'Good' },
-  { value: 'Excellent', label: 'Excellent' }
-];
-
-const LaddersandScaffoldingPowersource = [
-  { value: 'Electric', label: 'Electric' },
-  { value: 'Diesel', label: 'Diesel' },
-  { value: 'Petrol', label: 'Petrol' },
-  { value: 'Battery-powered', label: 'Battery-powered' },
-  { value: 'Hydraulic', label: 'Hydraulic' },
-  { value: 'Pneumatic', label: 'Pneumatic' }
-];
-
-const LaddersandScaffoldingMaterial = [
-  { value: 'Aluminum', label: 'Aluminum' },
-  { value: 'Fiberglass', label: 'Fiberglass' },
-  { value: 'Steel', label: 'Steel' },
-  { value: 'Wood', label: 'Wood' },
-  { value: 'Stainless Steel', label: 'Stainless Steel' },
-  { value: 'Carbon Fiber', label: 'Carbon Fiber' },
-  { value: 'Composite Materials', label: 'Composite Materials' }
-];
-
-const LaddersandScaffoldingHeight = [
-  { value: '1.2 meters', label: '1.2 meters' },
-  { value: '1.8 meters', label: '1.8 meters' },
-  { value: '2.4 meters', label: '2.4 meters' },
-  { value: '3 meters', label: '3 meters' },
-  { value: '3.7 meters', label: '3.7 meters' },
-  { value: '4.9 meters', label: '4.9 meters' },
-  { value: '6.1 meters', label: '6.1 meters' },
-  { value: '9.1 meters', label: '9.1 meters' },
-  { value: '12.2 meters', label: '12.2 meters' },
-  { value: '15.2 meters', label: '15.2 meters' }
-];
-
-const LaddersandScaffoldingWeight = [
-  { value: 'Up to 5 kg', label: 'Up to 5 kg' },
-  { value: '5 kg to 20 kg', label: '5 kg to 20 kg' },
-  { value: 'Over 20 kg', label: 'Over 20 kg' }
-];
-
-const LaddersandScaffoldingNumberofsteps = [
-  { value: '2 steps', label: '2 steps' },
-  { value: '3 steps', label: '3 steps' },
-  { value: '4 steps', label: '4 steps' },
-  { value: '5 steps', label: '5 steps' },
-  { value: '6 steps', label: '6 steps' },
-  { value: '7 steps', label: '7 steps' },
-  { value: '8 steps', label: '8 steps' },
-  { value: '10 steps', label: '10 steps' },
-  { value: '12 steps', label: '12 steps' },
-  { value: '14 steps', label: '14 steps' }
-];
-
-const LaddersandScaffoldingLoadCapacity = [
-  { value: '80 kg', label: '80 kg' },
-  { value: '150 kg', label: '150 kg' },
-  { value: '300 kg', label: '300 kg' }
-];
-
-const LaddersandScaffoldingBatteryLife = [
-  { value: '1 hour or less', label: '1 hour or less' },
-  { value: '1-3 hours', label: '1-3 hours' },
-  { value: '3-6 hours', label: '3-6 hours' },
-  { value: '6-10 hours', label: '6-10 hours' },
-  { value: '10 hours or more', label: '10 hours or more' }
-];
-
-const LaddersandScaffoldingStyle = [
-  { value: 'A-frame', label: 'A-frame' },
-  { value: 'Extension', label: 'Extension' },
-  { value: 'Step', label: 'Step' },
-  { value: 'Telescopic', label: 'Telescopic' },
-  { value: 'Platform', label: 'Platform' },
-  { value: 'Multi-position', label: 'Multi-position' },
-  { value: 'Attic', label: 'Attic' },
-  { value: 'Single section', label: 'Single section' },
-  { value: 'Folding', label: 'Folding' },
-  { value: 'Combination', label: 'Combination' },
-  { value: 'Modular', label: 'Modular' },
-  { value: 'Tube and coupler', label: 'Tube and coupler' },
-  { value: 'Systems (such as Ringlock or Cuplock)', label: 'Systems (such as Ringlock or Cuplock)' },
-  { value: 'Frame', label: 'Frame' },
-  { value: 'Mobile', label: 'Mobile' },
-  { value: 'Suspended', label: 'Suspended' },
-  { value: 'Cantilever', label: 'Cantilever' },
-  { value: 'Trestle', label: 'Trestle' },
-  { value: 'Access towers', label: 'Access towers' },
-  { value: 'Staircase towers', label: 'Staircase towers' }
-];
-
-const LaddersandScaffoldingWheelSize = [
-  { value: '3 inches', label: '3 inches' },
-  { value: '6 inches', label: '6 inches' },
-  { value: '8 inches', label: '8 inches' },
-  { value: '10 inches', label: '10 inches' },
-  { value: '12 inches', label: '12 inches' }
-];
 
 export const ExcursionsAccessibility = [
   { value: 'Wheelchair Accessible', label: 'Wheelchair Accessible' },
@@ -221,6 +103,39 @@ export const ExcursionsIncludes = [
   { value: 'Bottled Water', label: 'Bottled Water' },
 ];
 
+const Insurance = [
+  { value: 'Liability Coverage', label: 'Liability Coverage' },
+  { value: 'Collision Coverage', label: 'Collision Coverage' },
+  { value: 'Comprehensive Coverage', label: 'Comprehensive Coverage' },
+  { value: 'Uninsured/Underinsured Motorist Coverage', label: 'Uninsured/Underinsured Motorist Coverage' },
+  { value: 'Medical Payments/PIP', label: 'Medical Payments/PIP' },
+  { value: 'Accessory Coverage', label: 'Accessory Coverage' },
+  { value: 'Roadside Assistance/Towing', label: 'Roadside Assistance/Towing' },
+  { value: 'Rental Reimbursement', label: 'Rental Reimbursement' }
+];
+
+export const Equipment = [
+  { value: 'Helmet', label: 'Helmet' },
+  { value: 'Life Jacket', label: 'Life Jacket' },
+  { value: 'Wetsuit', label: 'Wetsuit' },
+  { value: 'Surfboard', label: 'Surfboard' },
+  { value: 'Snorkeling Gear', label: 'Snorkeling Gear' },
+  { value: 'Safety Harness', label: 'Safety Harness' },
+  { value: 'Trekking Poles', label: 'Trekking Poles' },
+  { value: 'Flashlight/Headlamp', label: 'Flashlight/Headlamp' },
+  { value: 'First Aid Kit', label: 'First Aid Kit' },
+  { value: 'Waterproof Bag', label: 'Waterproof Bag' },
+
+];
+
+export const Cancellation = [
+  { value: 'Free cancellation up to 24 hours before', label: 'Free cancellation up to 24 hours before' },
+  { value: 'Free cancellation up to 48 hours before', label: 'Free cancellation up to 48 hours before' },
+  { value: 'Free cancellation up to 7 days before', label: 'Free cancellation up to 7 days before' },
+  { value: 'Non-refundable / No cancellation', label: 'Non-refundable / No cancellation' },
+  { value: 'Partial refund (50%) up to 24 hours before', label: 'Partial refund (50%) up to 24 hours before' },
+  { value: 'Flexible (Free cancellation due to bad weather)', label: 'Flexible (Free cancellation due to bad weather)' },
+];
 
 function Excursions({ onDataChange, initialState, isOpen }) {
 
@@ -235,7 +150,13 @@ function Excursions({ onDataChange, initialState, isOpen }) {
   const [collapse7, setCollapse7] = useState(isOpen);
   const [collapse8, setCollapse8] = useState(isOpen);
  
-  const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+
+  const [collapse11, setCollapse11] = useState(isOpen);
+  const [collapse12, setCollapse12] = useState(isOpen);
+  const [collapse13, setCollapse13] = useState(isOpen);
+  
 
 
   useEffect(() => {
@@ -250,9 +171,11 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
       <CollapseList
         image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Excursion Type"
+        title="Type"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -262,10 +185,10 @@ function Excursions({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="excursionType"
+            name="type"
             placeholder="Eg: Desert Safari, City Tour"
-            value={initiallistingsData.excursionType}
-            onChange={(e) => handleSelectChange("excursionType", e.target.value)}
+            value={initiallistingsData.type}
+            onChange={(e) => handleSelectChange("type", e.target.value)}
           />
 
 
@@ -273,6 +196,9 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
         title="Duration"
@@ -296,9 +222,12 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
       <CollapseList
         image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Meeting Point"
+        title="Pick up"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
@@ -308,18 +237,21 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
             <FormField
               type="text"
-              name="meetingPoint"
+              name="pickup"
               placeholder="Eg: Marrakech City Center"
-              value={initiallistingsData.meetingPoint}
-              onChange={(e) => handleSelectChange("meetingPoint", e.target.value)}
+              value={initiallistingsData.pickup}
+              onChange={(e) => handleSelectChange("pickup", e.target.value)}
             />
 
 
 
       </CollapseList>
+
+
+
       <CollapseList
         image={<img src={icon4} style={{ width: '40px' }} />}
-        title="Includes"
+        title="Equipment"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
@@ -328,39 +260,39 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
           <MultSelect
-            name="includes"
-            options={ExcursionsIncludes} // e.g. Transport, Meals, Guide, Tickets
-            value={initiallistingsData.includes}
-            onChange={(options) => handleSelectChange("includes", options)}
+            name="equipment"
+            options={Equipment} // e.g. Transport, Meals, Guide, Tickets
+            value={initiallistingsData.equipment}
+            onChange={(options) => handleSelectChange("equipment", options)}
           />
 
 
 
 
       </CollapseList>
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Not Included"
+        image={<img src={icon5} style={{ width: "40px" }} />}
+        title="Insurance"
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
-        
-
-
-
-          <MultSelect
-            name="notIncluded"
-            options={ExcursionsNotIncluded} // e.g. Drinks, Tips, Personal Expenses
-            value={initiallistingsData.notIncluded}
-            onChange={(options) => handleSelectChange("notIncluded", options)}
-          />
-
-
-
+        <OneSelect
+          name="insurance"
+          options={Insurance}
+          value={initiallistingsData.insurance}
+          onChange={(option) => handleSelectChange("insurance", option.value)}
+        />
       </CollapseList>
+
+
+
+
+
       <CollapseList
         image={<img src={icon6} style={{ width: '40px' }} />}
-        title="Group Size"
+        title="Age Requirement"
         open={collapse6}
         onClick={() => setCollapse6(!collapse6)}
       >
@@ -368,43 +300,26 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
 
-          <FormField
-            type="text"
-            name="groupSize"
-            placeholder="Eg: Max 15 people"
-            value={initiallistingsData.groupSize}
-            onChange={(e) => handleSelectChange("groupSize", e.target.value)}
-          />
+            <FormField
+              type="text"
+              name="age_requirement"
+              placeholder="Eg: Marrakech City Center"
+              value={initiallistingsData.age_requirement}
+              onChange={(e) => handleSelectChange("age_requirement", e.target.value)}
+            />
+
 
 
       </CollapseList>
+
+
+
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Languages"
-        open={collapse7}
-        onClick={() => setCollapse7(!collapse7)}
-      >
-        
-
-
-          <MultSelect
-            name="languages"
-            options={ExcursionsLanguages} // e.g. English, French, Arabic, Spanish
-            value={initiallistingsData.languages}
-            onChange={(options) => handleSelectChange("languages", options)}
-          />
-
-
-
-
-
-      </CollapseList>
-      <CollapseList
-        image={<img src={icon8} style={{ width: '40px' }} />}
         title="Accessibility"
 
-        open={collapse8}
-        onClick={() => setCollapse8(!collapse8)}
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         
 
@@ -424,17 +339,136 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       </CollapseList>
       
+
+
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
+        image={<img src={icon8} style={{ width: '40px' }} />}
+        title="Languages"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
+      >
+        
+
+
+          <MultSelect
+            name="languages"
+            options={ExcursionsLanguages} // e.g. English, French, Arabic, Spanish
+            value={initiallistingsData.languages}
+            onChange={(options) => handleSelectChange("languages", options)}
+          />
+
+
+
+
+
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon9} style={{ width: '40px' }} />}
+        title="Cancellation"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        
+
+
+
+          <MultSelect
+            name="cancellation"
+            options={Cancellation} // e.g. Transport, Meals, Guide, Tickets
+            value={initiallistingsData.cancellation}
+            onChange={(options) => handleSelectChange("cancellation", options)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon10} style={{ width: '40px' }} />}
+        title="Max Persons"
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
+      >
+        
+
+
+
+          <FormField
+            type="text"
+            name="max_persons"
+            placeholder="Eg: Max 15 people"
+            value={initiallistingsData.max_persons}
+            onChange={(e) => handleSelectChange("max_persons", e.target.value)}
+          />
+
+
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon11} style={{ width: '40px' }} />}
+        title="Includes"
+        open={collapse11}
+        onClick={() => setCollapse11(!collapse11)}
+      >
+        
+
+
+
+          <MultSelect
+            name="includes"
+            options={ExcursionsIncludes} // e.g. Transport, Meals, Guide, Tickets
+            value={initiallistingsData.includes}
+            onChange={(options) => handleSelectChange("includes", options)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+      <CollapseList
+        image={<img src={icon12} style={{ width: '40px' }} />}
+        title="Not Included"
+        open={collapse12}
+        onClick={() => setCollapse12(!collapse12)}
+      >
+        
+
+
+
+          <MultSelect
+            name="notIncluded"
+            options={ExcursionsNotIncluded} // e.g. Drinks, Tips, Personal Expenses
+            value={initiallistingsData.notIncluded}
+            onChange={(options) => handleSelectChange("notIncluded", options)}
+          />
+
+
+
+      </CollapseList>
+
+      <CollapseList
+        image={<img src={icon13} style={{ width: "40px" }} />}
         title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        open={collapse13}
+        onClick={() => setCollapse13(!collapse13)}
       >
         <MultSelect
-          name="moreDetails"
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>

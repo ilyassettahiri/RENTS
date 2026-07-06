@@ -19,7 +19,12 @@ const icon2 = `${imagePath}/categoryicons/surfs/surf_board_types.svg`;
 const icon3 = `${imagePath}/categoryicons/surfs/surf_category.svg`;
 const icon4 = `${imagePath}/categoryicons/surfs/surf_equipment.svg`;
 const icon5 = `${imagePath}/categoryicons/surfs/wetsuits.svg`;
-const icon30 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon6 = `${imagePath}/categoryicons/cars/more_details.svg`;
+const icon7 = `${imagePath}/categoryicons/surfs/surf_board_types.svg`;
+const icon8 = `${imagePath}/categoryicons/surfs/surf_category.svg`;
+const icon9 = `${imagePath}/categoryicons/surfs/surf_equipment.svg`;
+const icon10 = `${imagePath}/categoryicons/surfs/wetsuits.svg`;
+const icon11 = `${imagePath}/categoryicons/cars/more_details.svg`;
 
 export {
   icon1,
@@ -27,7 +32,12 @@ export {
   icon3,
   icon4,
   icon5,
-  icon30
+  icon6,
+  icon7,
+  icon8,
+  icon9,
+  icon10,
+  icon11,
 };
 
 
@@ -44,13 +54,7 @@ const MoreDetails = [
   { value: 'surf hat', label: 'Surf Hat' },
   { value: 'surf watch', label: 'Surf Watch' },
   { value: 'water camera', label: 'Water Camera' },
-  { value: 'dry bag', label: 'Dry Bag' },
-  { value: 'cooler', label: 'Cooler' },
-  { value: 'snorkel gear', label: 'Snorkel Gear' },
-  { value: 'beach towel', label: 'Beach Towel' },
-  { value: 'first aid kit', label: 'First Aid Kit' },
-  { value: 'water shoes', label: 'Water Shoes' },
-  { value: 'surf training equipment', label: 'Surf Training Equipment' }
+
 ];
 
 
@@ -91,6 +95,37 @@ const surfOther = [
   { value: 'Surf Board Kite', label: 'Surf Board Kite' }
 ];
 
+export const Includes = [
+  { value: 'Fins Included', label: 'Fins Included' },
+  { value: 'Leash Included', label: 'Leash Included' },
+  { value: 'Board Bag/Sleeve', label: 'Board Bag/Sleeve' },
+  { value: 'Paddle Included', label: 'Paddle Included' },
+  { value: 'Kite Bar Included', label: 'Kite Bar Included' },
+  { value: 'Pump Included', label: 'Pump Included' },
+  { value: 'Safety Harness Included', label: 'Safety Harness Included' },
+  { value: 'Surf Wax', label: 'Surf Wax' },
+];
+
+export const Condition = [
+  { value: 'Brand New', label: 'Brand New' },
+  { value: 'Excellent Condition', label: 'Excellent Condition (No Repairs)' },
+  { value: 'Good Condition', label: 'Good Condition (Minor Cosmetic Wear)' },
+  { value: 'Repaired', label: 'Repaired (Fully Watertight)' },
+  { value: 'Well Used', label: 'Well Used (Budget/School Gear)' },
+];
+
+export const Accessories = [
+  { value: 'Soft Roof Racks (for rental cars)', label: 'Soft Roof Racks (for rental cars)' },
+  { value: 'Neoprene Booties', label: 'Neoprene Booties' },
+  { value: 'Surf Hood / Cap', label: 'Surf Hood / Cap' },
+  { value: 'Changing Mat / Towel Poncho', label: 'Changing Mat / Towel Poncho' },
+  { value: 'Waterproof Key Pouch', label: 'Waterproof Key Pouch' },
+  { value: 'GoPro Mouth/Board Mount', label: 'GoPro Mouth/Board Mount' },
+  { value: 'Impact Vest', label: 'Impact Vest' },
+  { value: 'Fins Key & Spare Screws', label: 'Fins Key & Spare Screws' },
+];
+
+
 function Surfs({ onDataChange, initialState, isOpen }) {
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
@@ -100,7 +135,12 @@ function Surfs({ onDataChange, initialState, isOpen }) {
   const [collapse3, setCollapse3] = useState(isOpen);
   const [collapse4, setCollapse4] = useState(isOpen);
   const [collapse5, setCollapse5] = useState(isOpen);
-  const [collapse30, setCollapse30] = useState(isOpen);
+  const [collapse6, setCollapse6] = useState(isOpen);
+  const [collapse7, setCollapse7] = useState(isOpen);
+  const [collapse8, setCollapse8] = useState(isOpen);
+  const [collapse9, setCollapse9] = useState(isOpen);
+  const [collapse10, setCollapse10] = useState(isOpen);
+  const [collapse11, setCollapse11] = useState(isOpen);
 
 
   useEffect(() => {
@@ -115,9 +155,11 @@ function Surfs({ onDataChange, initialState, isOpen }) {
 
   return (
     <SoftBox mt={3}>
+
+
       <CollapseList
-        image={<img src={icon3} style={{ width: '40px' }} />}
-        title="Surf Category"
+        image={<img src={icon1} style={{ width: '40px' }} />}
+        title="Brand"
         open={collapse1}
         onClick={() => setCollapse1(!collapse1)}
       >
@@ -125,10 +167,10 @@ function Surfs({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="surfCategory"
+            name="brand"
             placeholder="Eg: Longboard"
-            value={initiallistingsData.surfCategory}
-            onChange={(e) => handleSelectChange("surfCategory", e.target.value)}
+            value={initiallistingsData.brand}
+            onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
 
 
@@ -136,9 +178,13 @@ function Surfs({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
+
       <CollapseList
         image={<img src={icon2} style={{ width: '40px' }} />}
-        title="Board Types"
+        title="Type"
         open={collapse2}
         onClick={() => setCollapse2(!collapse2)}
       >
@@ -148,10 +194,10 @@ function Surfs({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="surfTypes"
+            name="type"
             placeholder="Eg: Shortboard"
-            value={initiallistingsData.surfTypes}
-            onChange={(e) => handleSelectChange("surfTypes", e.target.value)}
+            value={initiallistingsData.type}
+            onChange={(e) => handleSelectChange("type", e.target.value)}
           />
 
 
@@ -159,9 +205,12 @@ function Surfs({ onDataChange, initialState, isOpen }) {
 
 
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon1} style={{ width: '40px' }} />}
-        title="Board Size"
+        image={<img src={icon3} style={{ width: '40px' }} />}
+        title="Board Type"
         open={collapse3}
         onClick={() => setCollapse3(!collapse3)}
       >
@@ -172,21 +221,107 @@ function Surfs({ onDataChange, initialState, isOpen }) {
           <FormField
             
             type="text"
-            name="surfingSize"
+            name="board_type"
             placeholder="Eg: 6.5 ft"
-            value={initiallistingsData.surfingSize}
-            onChange={(e) => handleSelectChange("surfingSize", e.target.value)}
+            value={initiallistingsData.board_type}
+            onChange={(e) => handleSelectChange("board_type", e.target.value)}
           />
 
 
 
 
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon5} style={{ width: '40px' }} />}
-        title="Wetsuits"
+        image={<img src={icon4} style={{ width: '40px' }} />}
+        title="Board Size"
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
+      >
+        
+
+
+
+          <FormField
+            
+            type="text"
+            name="board_size"
+            placeholder="Eg: 6.5 ft"
+            value={initiallistingsData.board_size}
+            onChange={(e) => handleSelectChange("board_size", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon5} style={{ width: '40px' }} />}
+        title="Volume"
+        open={collapse5}
+        onClick={() => setCollapse5(!collapse5)}
+      >
+        
+
+
+
+          <FormField
+            
+            type="text"
+            name="volume"
+            placeholder="Eg: 6.5 ft"
+            value={initiallistingsData.volume}
+            onChange={(e) => handleSelectChange("volume", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon6} style={{ width: '40px' }} />}
+        title="Fin System"
+        open={collapse6}
+        onClick={() => setCollapse6(!collapse6)}
+      >
+        
+
+
+
+          <FormField
+            
+            type="text"
+            name="fin_system"
+            placeholder="Eg: 6.5 ft"
+            value={initiallistingsData.fin_system}
+            onChange={(e) => handleSelectChange("fin_system", e.target.value)}
+          />
+
+
+
+
+      </CollapseList>
+
+
+
+
+
+      <CollapseList
+        image={<img src={icon7} style={{ width: '40px' }} />}
+        title="Wetsuits"
+        open={collapse7}
+        onClick={() => setCollapse7(!collapse7)}
       >
         <MultSelect
           name="surfWetsuits"
@@ -195,31 +330,69 @@ function Surfs({ onDataChange, initialState, isOpen }) {
           onChange={(options) => handleSelectChange("surfWetsuits", options)}
         />
       </CollapseList>
+
+
+
       <CollapseList
-        image={<img src={icon4} style={{ width: '40px' }} />}
-        title="Surf Other"
-        open={collapse5}
-        onClick={() => setCollapse5(!collapse5)}
+        image={<img src={icon8} style={{ width: '40px' }} />}
+        title="Accessories"
+        open={collapse8}
+        onClick={() => setCollapse8(!collapse8)}
       >
         <MultSelect
-          name="surfOther"
-          options={surfOther}
-          value={initiallistingsData.surfOther}
-          onChange={(options) => handleSelectChange("surfOther", options)}
+          name="accessories"
+          options={Accessories}
+          value={initiallistingsData.accessories}
+          onChange={(options) => handleSelectChange("accessories", options)}
         />
       </CollapseList>
 
+
+
       <CollapseList
-        image={<img src={icon30} style={{ width: "40px" }} />}
-        title="More Details"
-        open={collapse30}
-        onClick={() => setCollapse30(!collapse30)}
+        image={<img src={icon9} style={{ width: '40px' }} />}
+        title="Condition"
+        open={collapse9}
+        onClick={() => setCollapse9(!collapse9)}
+      >
+        <OneSelect
+          name="condition"
+          options={Condition}
+          value={initiallistingsData.condition}
+          onChange={(option) => handleSelectChange("condition", option.value)}
+        />
+      </CollapseList>
+
+
+
+      <CollapseList
+        image={<img src={icon10} style={{ width: '40px' }} />}
+        title="includes"
+        open={collapse10}
+        onClick={() => setCollapse10(!collapse10)}
       >
         <MultSelect
-          name="moreDetails"
+          name="includes"
+          options={Includes}
+          value={initiallistingsData.includes}
+          onChange={(options) => handleSelectChange("includes", options)}
+        />
+      </CollapseList>
+
+
+
+
+      <CollapseList
+        image={<img src={icon11} style={{ width: "40px" }} />}
+        title="More Details"
+        open={collapse11}
+        onClick={() => setCollapse11(!collapse11)}
+      >
+        <MultSelect
+          name="more_details"
           options={MoreDetails}
-          value={initiallistingsData.moreDetails}
-          onChange={(options) => handleSelectChange("moreDetails", options)}
+          value={initiallistingsData.more_details}
+          onChange={(options) => handleSelectChange("more_details", options)}
         />
       </CollapseList>
     </SoftBox>
