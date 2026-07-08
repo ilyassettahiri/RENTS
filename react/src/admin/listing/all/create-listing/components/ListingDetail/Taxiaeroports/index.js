@@ -296,12 +296,23 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
-        <OneSelect
-          name="Passengers"
-          options={AirportTaxiPassengers}
-          value={initiallistingsData.passengers}
-          onChange={(option) => handleSelectChange("passengers", option.value)}
-        />
+
+
+        
+
+
+          <FormField
+            
+            type="text"
+            name="passengers"
+            placeholder="Eg: 2"
+            value={initiallistingsData.passengers}
+            onChange={(e) => handleSelectChange("passengers", e.target.value)}
+          />
+
+
+
+
       </CollapseList>
 
 

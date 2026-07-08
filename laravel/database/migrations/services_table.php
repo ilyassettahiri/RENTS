@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('certification')->nullable();
 
 
-            $table->string('languages')->nullable();
+            $table->string('language')->nullable();
 
             $table->string('availability')->nullable();
 

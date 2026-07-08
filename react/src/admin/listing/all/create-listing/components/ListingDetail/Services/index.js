@@ -277,15 +277,15 @@ function Services({ onDataChange, initialState, isOpen }) {
 
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Languages"
+        title="Language"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
         <MultSelect
-          name="languages"
+          name="language"
           options={ServicesLanguages}
-          value={initiallistingsData.languages}
-          onChange={(options) => handleSelectChange("languages", options)}
+          value={initiallistingsData.language}
+          onChange={(options) => handleSelectChange("language", options)}
         />
       </CollapseList>
 
