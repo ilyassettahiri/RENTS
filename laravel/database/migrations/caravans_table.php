@@ -20,18 +20,18 @@ return new class extends Migration
             $table->string('model')->nullable();
             $table->string('transmission')->nullable();
             $table->string('fuel')->nullable();
-            $table->string('kitchen_equipment')->nullable();
+            $table->text('kitchen_equipment')->nullable();
 
             $table->unsignedSmallInteger('seats')->nullable();
             $table->unsignedSmallInteger('beds')->nullable();
             $table->unsignedTinyInteger('minimum_age')->nullable();
 
-            $table->string('accessories')->nullable();
-            $table->string('furniture')->nullable();
+            $table->text('accessories')->nullable();
+            $table->text('furniture')->nullable();
 
 
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
             $table->index(['brand', 'model']);
 

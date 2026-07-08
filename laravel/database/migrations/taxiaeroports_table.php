@@ -27,7 +27,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('luggage')->nullable();
             $table->string('storage')->nullable();
             $table->string('language')->nullable();
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->index(['brand', 'model']);

@@ -55,13 +55,13 @@ function Address({ address, onAddressChange }) {
               value={{ value: address.city.value, label: t(address.city.value) }}
               options={[
                 
-
-                { value: 'casablanca', label: t('Casablanca') },
+                { value: 'agadir', label: t('Agadir') },
+                
                 { value: 'marrakech', label: t('Marrakech') },
                 { value: 'fes', label: t('Fes') },
                 { value: 'tangier', label: t('Tangier') },
                 { value: 'rabat', label: t('Rabat') },
-                { value: 'agadir', label: t('Agadir') },
+                { value: 'casablanca', label: t('Casablanca') },
                 { value: 'tetouan', label: t('Tetouan') },
                 { value: 'chefchaouen', label: t('Chefchaouen') },
 

@@ -40,20 +40,20 @@ return new class extends Migration
 
 
 
-            $table->string('includes')->nullable();
+            $table->text('includes')->nullable();
 
-            $table->string('not_included')->nullable();
-            $table->string('accessibility')->nullable();
+            $table->text('not_included')->nullable();
+            $table->text('accessibility')->nullable();
 
             $table->string('age_requirement')->nullable();
 
             $table->string('language')->nullable();
             $table->string('cancellation')->nullable();
-            $table->string('equipment')->nullable();
+            $table->text('equipment')->nullable();
             $table->string('monitor')->nullable();
             $table->string('insurance')->nullable();
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->index('type');

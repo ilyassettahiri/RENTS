@@ -22,22 +22,22 @@ return new class extends Migration
             $table->unsignedSmallInteger('bedrooms')->nullable()->index();
             $table->unsignedSmallInteger('bathrooms')->nullable();
 
-            $table->string('security_system')->nullable();
-            $table->string('equipped_kitchen')->nullable();
+            $table->text('security_system')->nullable();
+            $table->text('equipped_kitchen')->nullable();
             $table->unsignedTinyInteger('floors')->nullable();
 
 
             $table->string('view')->nullable();
 
-            $table->string('services')->nullable();
+            $table->text('services')->nullable();
 
-            $table->string('amenities')->nullable();
+            $table->text('amenities')->nullable();
 
-            $table->string('facilities')->nullable();
+            $table->text('facilities')->nullable();
 
             $table->index(['surface', 'bedrooms']);
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
             $table->timestamps();
         });

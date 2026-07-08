@@ -86,13 +86,13 @@ function CreateStore() {
 
   const navigate = useNavigate();
 
-  const [address, setAddress] = useState({
-    address: { value: "", error: false, textError: "" },
-    city: { value: "Casablanca", error: false, textError: "" },
-    country: { value: "Morocco", error: false, textError: "" },
-    zip: { value: "", error: false, textError: "" },
-  });
 
+  const [address, setAddress] = useState({
+    address: { value: "Agadir, Tamraght 80023", error: false, textError: "" },
+    city: { value: "Tamraght", error: false, textError: "" },
+    country: { value: "Morocco", error: false, textError: "" },
+    zip: { value: "80023", error: false, textError: "" },
+  });
 
 
   const [name, setName] = useState({

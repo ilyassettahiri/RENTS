@@ -26,13 +26,13 @@ return new class extends Migration
 
             $table->string('wetsuit')->nullable();
 
-            $table->string('accessories')->nullable();
+            $table->text('accessories')->nullable();
 
 
             $table->string('condition')->nullable();
 
-            $table->string('includes')->nullable();
-            $table->string('more_details')->nullable();
+            $table->text('includes')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->index(['type', 'brand']);

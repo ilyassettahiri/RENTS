@@ -37,7 +37,7 @@ return new class extends Migration
 
             $table->string('gear')->nullable();
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
             $table->index('brand');
             $table->index(['propulsion', 'type']);

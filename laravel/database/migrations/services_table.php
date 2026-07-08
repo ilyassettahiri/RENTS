@@ -34,7 +34,7 @@ return new class extends Migration
             $table->string('availability')->nullable();
 
             $table->index(['type']);
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->timestamps();

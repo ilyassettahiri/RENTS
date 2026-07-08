@@ -28,21 +28,21 @@ return new class extends Migration
 
             // Single String Characteristics
             $table->string('security_system')->nullable();
-            $table->string('equipped_kitchen')->nullable();
+            $table->text('equipped_kitchen')->nullable();
             $table->string('view')->nullable();
 
 
-            $table->string('amenities')->nullable();
+            $table->text('amenities')->nullable();
 
-            $table->string('facilities')->nullable();
-            $table->string('services')->nullable();
+            $table->text('facilities')->nullable();
+            $table->text('services')->nullable();
 
 
             $table->index(['surface', 'rooms']);
 
 
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->timestamps();

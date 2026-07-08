@@ -578,15 +578,15 @@ function CreateListing() {
 
 
   const [address, setAddress] = useState({
-    address: { value: "", error: false, textError: "" },
-    city: { value: "Casablanca", error: false, textError: "" },
+    address: { value: "Agadir, Tamraght 80023", error: false, textError: "" },
+    city: { value: "Tamraght", error: false, textError: "" },
     country: { value: "Morocco", error: false, textError: "" },
-    zip: { value: "", error: false, textError: "" },
+    zip: { value: "80023", error: false, textError: "" },
   });
 
 
   const [pricing, setPricing] = useState({
-    price: { value: "", error: false, textError: "" },
+    price: { value: "100", error: false, textError: "" },
     currency: { value: "MAD", error: false, textError: "" },
     per: { value: "Day", error: false, textError: "" },
 

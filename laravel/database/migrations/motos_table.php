@@ -31,7 +31,7 @@ return new class extends Migration
 
 
 
-            $table->string('clothing')->nullable();
+            $table->text('clothing')->nullable();
 
             $table->unsignedSmallInteger('engine')->nullable()->index();
 
@@ -57,7 +57,7 @@ return new class extends Migration
             $table->boolean('requires_motorcycle_license')->default(false)->index();
 
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
             $table->timestamps();
         });

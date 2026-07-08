@@ -27,10 +27,10 @@ return new class extends Migration
             $table->decimal('length')->nullable();
 
             $table->string('cruising_time')->nullable();
-            $table->string('security')->nullable();
+            $table->text('security')->nullable();
             $table->text('kitchen_equipment')->nullable();
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->index(['type', 'brand']);

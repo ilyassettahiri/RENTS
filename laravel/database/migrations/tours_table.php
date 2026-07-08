@@ -42,14 +42,14 @@ return new class extends Migration
             $table->string('pickup')->nullable();
 
             $table->unsignedSmallInteger('max_persons')->nullable();
-            $table->string('includes')->nullable();
+            $table->text('includes')->nullable();
 
-            $table->string('not_included')->nullable();
+            $table->strtexting('not_included')->nullable();
 
 
 
-            $table->string('bring')->nullable();
-            $table->string('accessibility')->nullable();
+            $table->text('bring')->nullable();
+            $table->text('accessibility')->nullable();
 
             $table->string('language')->nullable();
 
@@ -60,7 +60,7 @@ return new class extends Migration
             $table->string('insurance')->nullable();
 
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
            $table->index(['type', 'max_persons']);

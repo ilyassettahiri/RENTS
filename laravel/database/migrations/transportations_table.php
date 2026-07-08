@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('driver_name')->nullable();
             $table->string('driver_contact')->nullable();
             $table->string('language')->nullable();
-            $table->string('amenities')->nullable();
+            $table->text('amenities')->nullable();
 
 
             $table->boolean('alcohol_friendly')->default(true);
@@ -38,7 +38,7 @@ return new class extends Migration
             $table->index(['brand', 'model']);
             $table->index('type');
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
             $table->timestamps();

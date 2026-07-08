@@ -26,7 +26,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Question A")}
+              label={t("Question 1")}
               placeholder="Eg: What is included in this tour?"
               name="questiona"
               value={qa.questiona.value}
@@ -43,7 +43,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Answer A")}
+              label={t("Answer 1")}
               placeholder="Eg: Transportation, guide, lunch"
               name="answera"
               value={qa.answera.value}
@@ -62,7 +62,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Question B")}
+              label={t("Question 2")}
               placeholder="Eg: How long does the excursion take?"
               name="questionb"
               value={qa.questionb.value}
@@ -79,7 +79,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Answer B")}
+              label={t("Answer 2")}
               placeholder="Eg: Around 4 hours"
               name="answerb"
               value={qa.answerb.value}
@@ -98,7 +98,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Question C")}
+              label={t("Question 3")}
               placeholder="Eg: Do I need to bring anything?"
               name="questionc"
               value={qa.questionc.value}
@@ -115,7 +115,7 @@ function QA({ qa, onQaChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Answer C")}
+              label={t("Answer 3")}
               placeholder="Eg: Comfortable shoes, water, sunscreen"
               name="answerc"
               value={qa.answerc.value}

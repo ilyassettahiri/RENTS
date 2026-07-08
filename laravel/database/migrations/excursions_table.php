@@ -35,22 +35,22 @@ return new class extends Migration
             $table->string('duration')->nullable();
             $table->string('pickup')->nullable();
 
-            $table->string('equipment')->nullable();
+            $table->text('equipment')->nullable();
             $table->string('insurance')->nullable();
             $table->unsignedTinyInteger('age_requirement')->nullable();
 
-            $table->string('accessibility')->nullable();
+            $table->text('accessibility')->nullable();
             $table->string('language')->nullable();
             $table->string('cancellation')->nullable();
             $table->unsignedSmallInteger('max_persons')->nullable();
 
-            $table->string('includes')->nullable();
+            $table->text('includes')->nullable();
 
-            $table->string('not_included')->nullable();
+            $table->text('not_included')->nullable();
 
             $table->index(['type', 'max_persons']);
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
 

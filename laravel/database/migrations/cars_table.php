@@ -34,9 +34,9 @@ return new class extends Migration
 
             $table->index('transmission');
 
-            $table->string('amenities')->nullable();
+            $table->text('amenities')->nullable();
 
-            $table->string('more_details')->nullable();
+            $table->text('more_details')->nullable();
 
 
 
