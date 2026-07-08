@@ -454,18 +454,18 @@ class ListingFrontController extends JsonApiController
 
 
 
+                                        'brand' => $listingcategory->listable?->brand,
                                         'model' => $listingcategory->listable?->model,
-                                        'sleeping_spaces' => $listingcategory->listable?->bedlinen,
-                                        'pets' => $listingcategory->listable?->minimum_age,
-                                        'insurance' => $listingcategory->listable?->year,
+                                        'transmission' => $listingcategory->listable?->transmission,
+                                        'fuel' => $listingcategory->listable?->fuel,
 
 
-                                        'gearbox' => $listingcategory->listable?->gearbox,
-                                        'fuel_type' => $listingcategory->listable?->fuel_type,
                                         'kitchen_equipment' => $listingcategory->listable?->kitchen_equipment,
-                                        'toilet' => $listingcategory->listable?->toilet,
-                                        'furniture' => $listingcategory->listable?->furniture,
+                                        'seats' => $listingcategory->listable?->seats,
+                                        'beds' => $listingcategory->listable?->beds,
+                                        'minimum_age' => $listingcategory->listable?->minimum_age,
                                         'accessories' => $listingcategory->listable?->accessories,
+                                        'furniture' => $listingcategory->listable?->furniture,
                                         'more_details' => $listingcategory->listable?->more_details,
 
 

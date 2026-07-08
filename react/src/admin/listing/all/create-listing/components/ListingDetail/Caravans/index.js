@@ -261,10 +261,10 @@ function Caravans({ onDataChange, initialState, isOpen }) {
             onClick={() => setCollapse5(!collapse5)}
           >
             <MultSelect
-              name="kitchenEquipment"
+              name="kitchen_equipment"
               options={CaravanKitchenEquipment}
-              value={initiallistingsData.kitchenEquipment}
-              onChange={(options) => handleSelectChange("kitchenEquipment", options)}
+              value={initiallistingsData.kitchen_equipment}
+              onChange={(options) => handleSelectChange("kitchen_equipment", options)}
             />
           </CollapseList>
 
@@ -303,12 +303,16 @@ function Caravans({ onDataChange, initialState, isOpen }) {
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
-        <OneSelect
-          name="beds"
-          options={Beds}
-          value={initiallistingsData.beds}
-          onChange={(option) => handleSelectChange("beds", option.value)}
-        />
+        
+              <FormField
+                
+                type="text"
+                name="beds"
+                placeholder="Eg: 5 Beds"
+                value={initiallistingsData.beds}
+                onChange={(e) => handleSelectChange("beds", e.target.value)}
+              />
+
       </CollapseList>
 
 

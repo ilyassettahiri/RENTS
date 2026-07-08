@@ -241,12 +241,20 @@ function Boats({ onDataChange, initialState, isOpen }) {
         open={collapse4}
         onClick={() => setCollapse4(!collapse4)}
       >
-        <OneSelect
-          name="cabins"
-          options={BoatsNumberOfCabins}
-          value={initiallistingsData.cabins}
-          onChange={(option) => handleSelectChange("cabins", option.value)}
-        />
+        
+
+
+          <FormField
+            
+            type="text"
+            name="cabins"
+            placeholder="Eg: 5 cabins"
+            value={initiallistingsData.cabins}
+            onChange={(e) => handleSelectChange("cabins", e.target.value)}
+          />
+
+
+
       </CollapseList>
 
 
@@ -257,12 +265,20 @@ function Boats({ onDataChange, initialState, isOpen }) {
         open={collapse5}
         onClick={() => setCollapse5(!collapse5)}
       >
-        <OneSelect
-          name="bathrooms"
-          options={Bathrooms}
-          value={initiallistingsData.bathrooms}
-          onChange={(option) => handleSelectChange("bathrooms", option.value)}
-        />
+        
+
+
+
+          <FormField
+            
+            type="text"
+            name="bathrooms"
+            placeholder="Eg: 5 bathrooms"
+            value={initiallistingsData.bathrooms}
+            onChange={(e) => handleSelectChange("bathrooms", e.target.value)}
+          />
+
+
       </CollapseList>
 
 
@@ -338,10 +354,10 @@ function Boats({ onDataChange, initialState, isOpen }) {
         onClick={() => setCollapse9(!collapse9)}
       >
         <MultSelect
-          name="kitchenEquipment"
+          name="kitchen_equipment"
           options={BoatsKitchenEquipment}
-          value={initiallistingsData.kitchenEquipment}
-          onChange={(options) => handleSelectChange("kitchenEquipment", options)}
+          value={initiallistingsData.kitchen_equipment}
+          onChange={(options) => handleSelectChange("kitchen_equipment", options)}
         />
       </CollapseList>
 

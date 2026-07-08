@@ -1326,7 +1326,7 @@ class ListingController extends JsonApiController
 
                                 $service->delivery_time = $servicesData['delivery_time'] ?? null;
                                 $service->certification = $servicesData['certification'] ?? null;
-                                $service->languages = $servicesData['languages'] ?? null;
+                                $service->language = $servicesData['language'] ?? null;
 
                                 $service->availability = $servicesData['availability'] ?? null;
                                 $service->more_details = $servicesData['more_details'] ?? null;
@@ -1529,23 +1529,23 @@ class ListingController extends JsonApiController
                                 $caravan = new Caravan();
 
                                 // Storing additional data from caravansData
-                                $caravan->gearbox = $caravansData['gearbox'] ?? null;
+                                $caravan->brand = $caravansData['brand'] ?? null;
 
                                 $caravan->model = $caravansData['model'] ?? null;
-                                $caravan->bedlinen = $caravansData['sleepingSpaces'] ?? null;
-                                $caravan->minimum_age = $caravansData['pets'] ?? null;
-                                $caravan->year = $caravansData['insurance'] ?? null;
+                                $caravan->transmission = $caravansData['transmission'] ?? null;
+                                $caravan->fuel = $caravansData['fuel'] ?? null;
+                                $caravan->kitchen_equipment = $caravansData['kitchen_equipment'] ?? null;
+
+                                $caravan->seats = $caravansData['seats'] ?? null;
+                                $caravan->beds = $caravansData['beds'] ?? null;
+                                $caravan->minimum_age = $caravansData['minimum_age'] ?? null;
+                                $caravan->accessories = $caravansData['accessories'] ?? null;
+
+                                $caravan->furniture = $caravansData['furniture'] ?? null;
 
 
 
-                                $caravan->fuel_type = $caravansData['fuelType'] ?? null;
-                                $caravan->kitchen_equipment = is_array($caravansData['kitchenEquipment']) ? implode(', ', $caravansData['kitchenEquipment']) : $caravansData['kitchenEquipment'];
-                                $caravan->toilet = $caravansData['toilet'] ?? null;
-                                $caravan->furniture = is_array($caravansData['furniture']) ? implode(', ', $caravansData['furniture']) : $caravansData['furniture'];
-                                $caravan->accessories = is_array($caravansData['accessories']) ? implode(', ', $caravansData['accessories']) : $caravansData['accessories'];
-
-
-                                $caravan->more_details = is_array($caravansData['more_details']) ? implode(', ', $caravansData['more_details']) : $caravansData['more_details'];
+                                $caravan->more_details = $caravansData['more_details'] ?? null;
 
 
 
@@ -2982,7 +2982,7 @@ class ListingController extends JsonApiController
 
                                 $service->delivery_time = $servicesData['delivery_time'] ?? null;
                                 $service->certification = $servicesData['certification'] ?? null;
-                                $service->languages = $servicesData['languages'] ?? null;
+                                $service->language = $servicesData['language'] ?? null;
 
                                 $service->availability = $servicesData['availability'] ?? null;
                                 $service->more_details = $servicesData['more_details'] ?? null;
@@ -3050,24 +3050,24 @@ class ListingController extends JsonApiController
 
 
 
-                                // Storing additional data from caravansData
-                                $caravan->gearbox = $caravansData['gearbox'] ?? null;
-
+                                $caravan->brand = $caravansData['brand'] ?? null;
 
                                 $caravan->model = $caravansData['model'] ?? null;
-                                $caravan->bedlinen = $caravansData['sleepingSpaces'] ?? null;
-                                $caravan->minimum_age = $caravansData['pets'] ?? null;
-                                $caravan->year = $caravansData['insurance'] ?? null;
+                                $caravan->transmission = $caravansData['transmission'] ?? null;
+                                $caravan->fuel = $caravansData['fuel'] ?? null;
+                                $caravan->kitchen_equipment = $caravansData['kitchen_equipment'] ?? null;
+
+                                $caravan->seats = $caravansData['seats'] ?? null;
+                                $caravan->beds = $caravansData['beds'] ?? null;
+                                $caravan->minimum_age = $caravansData['minimum_age'] ?? null;
+                                $caravan->accessories = $caravansData['accessories'] ?? null;
+
+                                $caravan->furniture = $caravansData['furniture'] ?? null;
 
 
-                                $caravan->fuel_type = $caravansData['fuelType'] ?? null;
-                                $caravan->kitchen_equipment = is_array($caravansData['kitchenEquipment']) ? implode(', ', $caravansData['kitchenEquipment']) : $caravansData['kitchenEquipment'];
-                                $caravan->toilet = $caravansData['toilet'] ?? null;
-                                $caravan->furniture = is_array($caravansData['furniture']) ? implode(', ', $caravansData['furniture']) : $caravansData['furniture'];
-                                $caravan->accessories = is_array($caravansData['accessories']) ? implode(', ', $caravansData['accessories']) : $caravansData['accessories'];
 
+                                $caravan->more_details = $caravansData['more_details'] ?? null;
 
-                                $caravan->more_details = is_array($caravansData['more_details']) ? implode(', ', $caravansData['more_details']) : $caravansData['more_details'];
 
 
 

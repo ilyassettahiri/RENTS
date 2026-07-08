@@ -319,15 +319,15 @@ function Surfs({ onDataChange, initialState, isOpen }) {
 
       <CollapseList
         image={<img src={icon7} style={{ width: '40px' }} />}
-        title="Wetsuits"
+        title="Wetsuit"
         open={collapse7}
         onClick={() => setCollapse7(!collapse7)}
       >
         <MultSelect
-          name="surfWetsuits"
+          name="wetsuit"
           options={surfWetsuits}
-          value={initiallistingsData.surfWetsuits}
-          onChange={(options) => handleSelectChange("surfWetsuits", options)}
+          value={initiallistingsData.wetsuit}
+          onChange={(options) => handleSelectChange("wetsuit", options)}
         />
       </CollapseList>
 

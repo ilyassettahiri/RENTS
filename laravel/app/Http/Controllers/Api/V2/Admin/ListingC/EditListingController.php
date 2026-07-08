@@ -926,7 +926,7 @@ class EditListingController extends Controller
                                                 'delivery_time' => $this->listingcategory->delivery_time,
                                                 'certification' => $this->listingcategory->certification,
 
-                                                'languages' => $this->listingcategory->languages,
+                                                'language' => $this->listingcategory->language,
                                                 'availability' => $this->listingcategory->availability,
                                                 'more_details' => $this->listingcategory->more_details,
 
@@ -1095,20 +1095,20 @@ class EditListingController extends Controller
 
 
                                             'caravans' => [
-                                                'gearbox' => $this->listingcategory->gearbox,
+                                                'brand' => $this->listingcategory->brand,
 
 
                                                 'model' => $this->listingcategory->model,
-                                                'sleepingSpaces' => $this->listingcategory->bedlinen,
-                                                'pets' => $this->listingcategory->minimum_age,
-                                                'insurance' => $this->listingcategory->year,
+                                                'transmission' => $this->listingcategory->transmission,
+                                                'fuel' => $this->listingcategory->fuel,
+                                                'kitchen_equipment' => $this->listingcategory->kitchen_equipment,
 
 
-                                                'fuelType' => $this->listingcategory->fuel_type,
-                                                'kitchenEquipment' => $this->listingcategory->kitchen_equipment,
-                                                'toilet' => $this->listingcategory->toilet,
-                                                'furniture' => $this->listingcategory->furniture,
+                                                'seats' => $this->listingcategory->seats,
+                                                'beds' => $this->listingcategory->beds,
+                                                'minimum_age' => $this->listingcategory->minimum_age,
                                                 'accessories' => $this->listingcategory->accessories,
+                                                'furniture' => $this->listingcategory->furniture,
                                                 'more_details' => $this->listingcategory->more_details,
                                             ],
 

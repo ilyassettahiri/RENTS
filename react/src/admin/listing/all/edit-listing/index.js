@@ -470,7 +470,7 @@ function EditListing() {
           
           delivery_time: '',
           certification: '',
-          languages: '',
+          language: '',
           availability: '',
           more_details: '',
 
@@ -1492,7 +1492,7 @@ function EditListing() {
               package: fetchedData.services.package || '',
               delivery_time: fetchedData.services.delivery_time || '',
               certification: fetchedData.services.certification || '',
-              languages: fetchedData.services.languages || '',
+              language: fetchedData.services.language || '',
               availability: fetchedData.services.availability || '',
               
               more_details: fetchedData.services.more_details || '',
@@ -1583,12 +1583,12 @@ function EditListing() {
               model: fetchedData.motos.model || '',
               year: fetchedData.motos.year || '',
               type: fetchedData.motos.type || '',
-              gearbox: fetchedData.motos.transmission || '',
+              transmission: fetchedData.motos.transmission || '',
               autonomy: fetchedData.motos.autonomy || '',
-              power: fetchedData.motos.fuel || '',
+              fuel: fetchedData.motos.fuel || '',
               speed: fetchedData.motos.speed || '',
               clothing: fetchedData.motos.clothing || '',
-              engine_cc: fetchedData.motos.engine || '',
+              engine: fetchedData.motos.engine || '',
               insurance: fetchedData.motos.insurance || '',
               
               // Fallback directly to false for boolean checkboxes

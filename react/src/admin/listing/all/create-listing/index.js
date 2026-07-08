@@ -401,7 +401,7 @@ function CreateListing() {
           
           delivery_time: '',
           certification: '',
-          languages: '',
+          language: '',
           availability: '',
           more_details: '',
 

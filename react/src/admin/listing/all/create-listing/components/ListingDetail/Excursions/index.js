@@ -343,7 +343,7 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
       <CollapseList
         image={<img src={icon8} style={{ width: '40px' }} />}
-        title="Languages"
+        title="Language"
         open={collapse8}
         onClick={() => setCollapse8(!collapse8)}
       >
@@ -351,10 +351,10 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
           <MultSelect
-            name="languages"
+            name="language"
             options={ExcursionsLanguages} // e.g. English, French, Arabic, Spanish
-            value={initiallistingsData.languages}
-            onChange={(options) => handleSelectChange("languages", options)}
+            value={initiallistingsData.language}
+            onChange={(options) => handleSelectChange("language", options)}
           />
 
 
@@ -448,10 +448,10 @@ function Excursions({ onDataChange, initialState, isOpen }) {
 
 
           <MultSelect
-            name="notIncluded"
+            name="not_included"
             options={ExcursionsNotIncluded} // e.g. Drinks, Tips, Personal Expenses
-            value={initiallistingsData.notIncluded}
-            onChange={(options) => handleSelectChange("notIncluded", options)}
+            value={initiallistingsData.not_included}
+            onChange={(options) => handleSelectChange("not_included", options)}
           />
 
 

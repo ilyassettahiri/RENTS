@@ -209,10 +209,10 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
 
 
         <OneSelect
-          name="taxiType"
+          name="type"
           options={AirportTaxiType}
-          value={initiallistingsData.taxiType}
-          onChange={(option) => handleSelectChange("taxiType", option.value)}
+          value={initiallistingsData.type}
+          onChange={(option) => handleSelectChange("type", option.value)}
         />
 
 
@@ -297,12 +297,14 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
         onClick={() => setCollapse7(!collapse7)}
       >
         <OneSelect
-          name="passengers"
+          name="Passengers"
           options={AirportTaxiPassengers}
           value={initiallistingsData.passengers}
           onChange={(option) => handleSelectChange("passengers", option.value)}
         />
       </CollapseList>
+
+
       <CollapseList
         image={<img src={icon8} style={{ width: '40px' }} />}
         title="Luggage"
