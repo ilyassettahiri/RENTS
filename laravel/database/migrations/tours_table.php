@@ -44,7 +44,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('max_persons')->nullable();
             $table->text('includes')->nullable();
 
-            $table->strtexting('not_included')->nullable();
+            $table->text('not_included')->nullable();
 
 
 
