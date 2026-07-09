@@ -57,7 +57,7 @@ const StyledButton = styled((props) => (
 }));
 
 
-export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
+export default function JobItem({ job }) {
 
 
 
@@ -66,7 +66,10 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
   const paths = getPaths(currentLang.value);
 
-  const { attributes } = job;
+
+
+    const { attributes, id: listingId } = job;
+
 
   const { title, city,phone, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
 
@@ -85,6 +88,10 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
   const [opencall, setOpencall] = useState(null);
+
+    const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+
+
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
@@ -109,24 +116,34 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
   };
-  const isFavorite = favorites.some((favorite) => favorite.category === category && favorite.id === id);
-  const [favorite, setFavorite] = useState(isFavorite);
 
 
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        const response = await CrudService.createFavorite(category, url, id);
 
-        console.log('Response Favorite:', response.favorite);
 
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
-      } catch (error) {
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, url, id, onFavoriteToggle]);
+    const handleChangeFavorite = useCallback(() => {
+      requireAuth(async () => {
+        try {
+          // Toggle optimization: flip UI instantly for snappy experience on rents.ma
+          setFavorite((prev) => !prev);
+
+          const response = await CrudService.createFavorite(category, listingId);
+
+          // Ensure state aligns with direct backend conversion response boolean
+          setFavorite(!!response.favorite);
+        } catch (error) {
+          // Rollback state if network request fails
+          setFavorite((prev) => !prev);
+          console.error('Failed to update favorite:', error);
+        }
+      });
+    }, [requireAuth, category, listingId]);
+
+
+  // Keep state matching backend if properties re-render from high level filters
+    useEffect(() => {
+      setFavorite(!!attributes.is_favorited);
+    }, [attributes.is_favorited]);
+
 
 
   const handleChatClick = useCallback(() => {
@@ -138,9 +155,6 @@ export default function JobItem({ job, favorites = [], onFavoriteToggle }) {
 
 
 
-  useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
 
   return (
 
@@ -408,10 +422,6 @@ JobItem.propTypes = {
     }).isRequired,
   }).isRequired,
 
-  favorites: PropTypes.array,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
 };
 
-JobItem.defaultProps = {
-  favorites: [],
-};

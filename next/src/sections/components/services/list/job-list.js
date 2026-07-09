@@ -12,7 +12,7 @@ import ServiceItemSkeleton from './services-item-skeleton';
 
 const ITEMS_PER_PAGE = 16;
 
-export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
+export default function JobList({ jobs, loading,
 
   pagination,
   onPageChange,
@@ -44,7 +44,7 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
         {(loading ? [...Array(ITEMS_PER_PAGE)] : jobs).map((job, index) =>
           job ? (
 
-          <JobItem key={job.id} job={job} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
+          <JobItem key={job.id} job={job} />
           )
           : (
 
@@ -82,8 +82,7 @@ export default function JobList({ jobs, loading, favorites, onFavoriteToggle,
 JobList.propTypes = {
   jobs: PropTypes.array,
   loading: PropTypes.bool,
-  favorites: PropTypes.array.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
   columns: PropTypes.number, // New prop for columns
 
 

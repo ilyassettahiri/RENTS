@@ -130,7 +130,10 @@ export default function ListingsItem({ tour }) {
   }, [requireAuth, category, listingId]);
 
 
-
+// Keep state matching backend if properties re-render from high level filters
+  useEffect(() => {
+    setFavorite(!!attributes.is_favorited);
+  }, [attributes.is_favorited]);
 
 
   const handleChatClick = useCallback(() => {
@@ -140,10 +143,7 @@ export default function ListingsItem({ tour }) {
   }, [requireAuth, seller.id, router, paths.eCommerce.chat]);
 
 
-// Keep state matching backend if properties re-render from high level filters
-  useEffect(() => {
-    setFavorite(!!attributes.is_favorited);
-  }, [attributes.is_favorited]);
+
 
   return (
       <>

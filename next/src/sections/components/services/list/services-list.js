@@ -13,7 +13,7 @@ const ITEMS_PER_PAGE = 16;
 
 // ----------------------------------------------------------------------
 
-export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle,
+export default function ServiceList({ jobs, loading,
 
   pagination,
   onPageChange,
@@ -45,7 +45,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
         {(loading ? [...Array(ITEMS_PER_PAGE)] : jobs).map((job, index) =>
           job ? (
 
-          <ServiceItem key={job.id} job={job} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
+          <ServiceItem key={job.id} job={job} />
           )
           : (
 
@@ -84,8 +84,7 @@ export default function ServiceList({ jobs, loading, favorites, onFavoriteToggle
 ServiceList.propTypes = {
   jobs: PropTypes.array,
   loading: PropTypes.bool,
-  favorites: PropTypes.array.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
   columns: PropTypes.number, // New prop for columns
 
     pagination: PropTypes.shape({

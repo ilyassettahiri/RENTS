@@ -101,7 +101,6 @@ export default function ActivitiesListView({ listingData }) {
   const paths = getPaths(currentLang.value);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const [favorites, setFavorites] = useState([]);
 
 
 
@@ -121,12 +120,6 @@ export default function ActivitiesListView({ listingData }) {
 
 
 
-  useEffect(() => {
-    if (initialData?.favorites) {
-      setFavorites(initialData.favorites);
-    }
-  }, [initialData]);
-
 
 
 
@@ -139,21 +132,15 @@ export default function ActivitiesListView({ listingData }) {
 
   const memoizedValue = useMemo(() => ({
     services,
-    favorites,
+
     servicesLoading:  isInitialLoading,
     servicesError:  initialError,
     servicesFetching: isLoading,
     servicesEmpty: !isInitialLoading && !(services.length),
-  }), [ isLoading, isInitialLoading, initialError, services, favorites,]);
+  }), [ isLoading, isInitialLoading, initialError, services,]);
 
 
 
-
-  const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
 
 
@@ -321,7 +308,7 @@ export default function ActivitiesListView({ listingData }) {
 
 
 
-                <ServiceList jobs={services} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+                <ServiceList jobs={services} loading={isLoading}
 
                 pagination={initialData?.pagination}
                     onPageChange={setCurrentPage}

@@ -162,7 +162,6 @@ export default function ServicesListViewCity({listingData, params }) {
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  const [favorites, setFavorites] = useState([]);
 
 
 
@@ -194,13 +193,6 @@ export default function ServicesListViewCity({listingData, params }) {
 
 
 
-  useEffect(() => {
-    if (initialData?.favorites) {
-      setFavorites(initialData.favorites);
-    }
-  }, [initialData]);
-
-
 
 
 
@@ -213,22 +205,13 @@ export default function ServicesListViewCity({listingData, params }) {
 
   const memoizedValue = useMemo(() => ({
     services,
-    favorites,
+
     servicesLoading:  isInitialLoading,
     servicesError:  initialError,
     servicesFetching: isLoading,
     servicesEmpty: !isInitialLoading && !(services.length),
-  }), [ isLoading, isInitialLoading, initialError, services, favorites,]);
+  }), [ isLoading, isInitialLoading, initialError, services, ]);
 
-
-
-
-
-  const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
 
 
@@ -416,7 +399,7 @@ export default function ServicesListViewCity({listingData, params }) {
 
 
 
-                  <ServiceList jobs={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+                  <ServiceList jobs={dataFiltered} loading={isLoading}
 
                   pagination={initialData?.pagination}
                       onPageChange={setCurrentPage}
