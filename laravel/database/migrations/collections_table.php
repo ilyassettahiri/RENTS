@@ -25,7 +25,7 @@ return new class extends Migration
             $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('onlinestore_id')->nullable();
-            $table->foreignId('landingpage_id')->nullable();
+
             $table->foreignId('discount_id')->nullable();
             $table->foreignId('collection_id')->nullable();
             $table->foreignId('detaillisting_id')->nullable();

@@ -52,7 +52,7 @@ return new class extends Migration
             $table->text('description')->nullable();
 
             $table->foreignId('onlinestore_id')->nullable();
-            $table->foreignId('landingpage_id')->nullable();
+
             $table->foreignId('discount_id')->nullable();
             $table->foreignId('collection_id')->nullable();
             $table->foreignId('detaillisting_id')->nullable();

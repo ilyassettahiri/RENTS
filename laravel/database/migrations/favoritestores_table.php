@@ -22,11 +22,11 @@ return new class extends Migration
             $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
             $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
 
-            $table->foreignId('onlinestore_id')->nullable();
-            $table->foreignId('landingpage_id')->nullable();
 
 
 
+           $table->foreignId('onlinestore_id')->constrained('onlinestores')->cascadeOnDelete();
+           $table->unique(['user_id', 'onlinestore_id']);
 
             $table->timestamps();
         });

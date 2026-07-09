@@ -49,7 +49,7 @@ dayjs.extend(relativeTime);
 
 
 
-export default function StoreViewListItem({ product, favorites = [], onFavoriteToggle, ...other }) {
+export default function StoreViewListItem({ product, isFavorited, onFavoriteToggle, ...other }) {
 
 
 
@@ -94,8 +94,6 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
   };
 
 
-  const isFavorite = favorites.some((favorite) => favorite.category === category && favorite.id === id);
-  const [favorite, setFavorite] = useState(isFavorite);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
@@ -114,9 +112,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
 
 
-  useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
+
 
   return (
 
@@ -137,7 +133,7 @@ export default function StoreViewListItem({ product, favorites = [], onFavoriteT
 
                 <Checkbox
                     color="error"
-                    checked={favorite}
+                    checked={isFavorited}
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="white"/>}
                     inputProps={{ 'aria-label': 'Mark as favorite' }}
@@ -244,7 +240,8 @@ StoreViewListItem.propTypes = {
     }),
   }),
 
-  favorites: PropTypes.array,
+
+  isFavorited: PropTypes.bool.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
 };
 

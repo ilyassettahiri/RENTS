@@ -25,74 +25,9 @@ return new class extends Migration
 
 
 
+           $table->foreignId('listing_id')->constrained('listings')->cascadeOnDelete();
+           $table->unique(['user_id', 'listing_id']);
 
-
-
-
-
-            $table->foreignId('surf_id')->nullable();
-
-
-
-
-
-
-
-
-            $table->foreignId('tour_id')->nullable();
-
-
-            $table->foreignId('excursion_id')->nullable();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            $table->foreignId('listing_id')->nullable();
-
-
-
-
-            $table->foreignId('apartment_id')->nullable();
-
-
-
-            $table->foreignId('riad_id')->nullable();
-
-            $table->foreignId('villa_id')->nullable();
-
-            $table->foreignId('activity_id')->nullable();
-
-
-
-
-
-
-
-
-            $table->foreignId('service_id')->nullable();
-
-            $table->foreignId('boat_id')->nullable();
-
-            $table->foreignId('caravan_id')->nullable();
-            $table->foreignId('car_id')->nullable();
-
-            $table->foreignId('moto_id')->nullable();
-            $table->foreignId('scooter_id')->nullable();
-            $table->foreignId('taxiaeroport_id')->nullable();
-            $table->foreignId('transportation_id')->nullable();
-            $table->foreignId('velo_id')->nullable();
 
             $table->timestamps();
         });

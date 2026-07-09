@@ -117,8 +117,9 @@ const MotorcycleInsurance = [
 ];
 
 const MotorcycleTransmission = [
-  { value: 'Manual', label: 'Manual' },
   { value: 'Automatic', label: 'Automatic' },
+  { value: 'Manual', label: 'Manual' },
+  
   
 ];
 

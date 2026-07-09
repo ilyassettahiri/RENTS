@@ -76,9 +76,6 @@ export default function StoreView({ params }) {
   const { url } = params;
   const [viewMode, setViewMode] = useState('grid');
 
-  const [favorites, setFavorites] = useState([]);
-
-  const [favoritestore, setFavoritestore] = useState([]);
 
 
 
@@ -100,26 +97,9 @@ export default function StoreView({ params }) {
     },
   });
 
-  // Update favorites from storeData
-  useEffect(() => {
-
-    console.log('storeData:', storeData);
-    if (storeData?.favorites) {
-
-
-      setFavorites(storeData.favorites);
-    }
-  }, [storeData]);
 
 
 
-  useEffect(() => {
-    if (storeData?.favoritestore) {
-
-
-      setFavoritestore(storeData.favoritestore);
-    }
-  }, [storeData]);
 
 
   // Extract listings from storeData using useMemo
@@ -129,16 +109,12 @@ export default function StoreView({ params }) {
   // Memoize listings and other store data values
   const memoizedStoreData = useMemo(() => {
     const listings = storeData?.data?.attributes?.listings || [];
-    const favoritesData = storeData?.favorites || [];
-
-    const favoritestoreData = storeData?.favoritestore || [];
 
     const storeEmpty = !isStoreLoading && !listings.length;
 
     return {
       listings,
-      favorites: favoritesData,
-      favoritestore: favoritestoreData,
+
 
       storeLoading: isStoreLoading,
       storeError,
@@ -230,7 +206,13 @@ export default function StoreView({ params }) {
         {memoizedStoreData.storeLoading ? (
           <StoreHeroSkeleton />
         ) : (
-          <StoreHero StoreData={storeData?.data}  favorites={favoritestore} onFavoriteToggle={handleFavoriteTogglestore}/>
+          <StoreHero
+
+              StoreData={storeData?.data}
+              isStoreFavorited={storeData?.data?.attributes?.is_favorited ?? false}
+              onFavoriteToggle={handleFavoriteTogglestore}
+
+          />
         )}
 
       <Container
@@ -327,7 +309,8 @@ export default function StoreView({ params }) {
               loading={memoizedStoreData.storeLoading}
               viewMode={viewMode}
               products={dataFiltered}
-              favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+
+              onFavoriteToggle={handleFavoriteToggle}
             />
           </Box>
         </Stack>

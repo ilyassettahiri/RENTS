@@ -45,7 +45,7 @@ import ProductRating from '../../common/product-rating';
 dayjs.extend(relativeTime);
 
 
-export default function StoreViewGridItem({ product, sx, favorites = [], onFavoriteToggle, ...other }) {
+export default function StoreViewGridItem({ product, sx, isFavorited, onFavoriteToggle, ...other }) {
 
 
     const { currentLang } = useTranslate();
@@ -91,8 +91,6 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
 
 
 
-  const isFavorite = favorites.some((favorite) => favorite.category === category && favorite.id === id);
-  const [favorite, setFavorite] = useState(isFavorite);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
@@ -112,9 +110,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
 
 
 
-  useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
+
 
   return (
 
@@ -143,7 +139,7 @@ export default function StoreViewGridItem({ product, sx, favorites = [], onFavor
 
                   <Checkbox
                     color="error"
-                    checked={favorite}
+                    checked={isFavorited}
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="white"/>}
                     inputProps={{ 'aria-label': 'Mark as favorite' }}
@@ -227,7 +223,8 @@ StoreViewGridItem.propTypes = {
   }).isRequired,
   sx: PropTypes.object,
 
-  favorites: PropTypes.array,
+
+  isFavorited: PropTypes.bool.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
 };
 

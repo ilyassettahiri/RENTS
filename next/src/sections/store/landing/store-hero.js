@@ -66,7 +66,7 @@ const StyledButton = styled((props) => (
 
 
 
-export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle }) {
+export default function StoreHero({ StoreData,  isStoreFavorited, onFavoriteToggle }) {
 
 
     const {t, currentLang } = useTranslate();
@@ -80,8 +80,6 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
   const router = useRouter();
 
-  const isFavorite = favorites.includes(id);
-  const [favorite, setFavorite] = useState(isFavorite);
   const [opencall, setOpencall] = useState(null);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
@@ -148,10 +146,6 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
 
 
-
-  useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
 
 
   return (
@@ -348,7 +342,7 @@ export default function StoreHero({ StoreData,  favorites = [], onFavoriteToggle
 
                       <Checkbox
                         color="error"
-                        checked={favorite}
+                        checked={isStoreFavorited}
                         onChange={handleChangeFavorite}
                         icon={<FavoriteIcon color="black"/>}
                         checkedIcon={<FavoriteFilledIcon color="red"/>}
@@ -494,7 +488,8 @@ StoreHero.propTypes = {
     }).isRequired,
   }).isRequired,
 
-  favorites: PropTypes.array,
+
+  isStoreFavorited: PropTypes.bool.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
 };
 StoreHero.defaultProps = {

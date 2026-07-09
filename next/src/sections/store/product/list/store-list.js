@@ -12,7 +12,7 @@ import StoreViewGridItem from '../item/store-view-grid-item';
 import StoreViewListItemSkeleton from '../item/store-view-list-item-skeleton';
 import StoreViewGridItemSkeleton from '../item/store-view-grid-item-skeleton';
 
-export default function StoreList({ loading, viewMode, products , favorites, onFavoriteToggle,}) {
+export default function StoreList({ loading, viewMode, products , onFavoriteToggle,}) {
   const [page, setPage] = useState(1);
   const itemsPerPage = 30;
 
@@ -38,7 +38,13 @@ export default function StoreList({ loading, viewMode, products , favorites, onF
         >
           {(loading ? [...Array(itemsPerPage)] : paginatedProducts).map((product, index) =>
             product ? (
-              <StoreViewGridItem key={product.id} product={product} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
+              <StoreViewGridItem
+                key={product.id}
+                product={product}
+                favorites={product?.attributes?.is_favorited ?? []}
+                onFavoriteToggle={onFavoriteToggle}
+
+              />
             ) : (
               <StoreViewGridItemSkeleton key={index} />
             )
@@ -48,7 +54,13 @@ export default function StoreList({ loading, viewMode, products , favorites, onF
         <Stack spacing={4}>
           {(loading ? [...Array(itemsPerPage)] : paginatedProducts).map((product, index) =>
             product ? (
-              <StoreViewListItem key={product.id} product={product} favorites={favorites} onFavoriteToggle={onFavoriteToggle}/>
+              <StoreViewListItem
+                key={product.id}
+                product={product}
+                isFavorited={product?.attributes?.is_favorited ?? false}
+                onFavoriteToggle={onFavoriteToggle}
+
+              />
             ) : (
               <StoreViewListItemSkeleton key={index} />
             )
@@ -77,6 +89,5 @@ StoreList.propTypes = {
   loading: PropTypes.bool,
   products: PropTypes.array,
   viewMode: PropTypes.string,
-  favorites: PropTypes.array.isRequired,
   onFavoriteToggle: PropTypes.func.isRequired,
 };

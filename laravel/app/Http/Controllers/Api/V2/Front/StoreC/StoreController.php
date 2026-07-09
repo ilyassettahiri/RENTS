@@ -42,172 +42,6 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 
 
-use App\Models\Reservation;
-
-
-
-
-
-
-
-
-
-use App\Models\Surf  ;
-
-
-
-
-
-
-
-
-
-use App\Models\Tour  ;
-
-use App\Models\Excursion  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartment  ;
-
-
-
-use App\Models\Riad  ;
-
-use App\Models\Villa  ;
-
-
-use App\Models\Activity  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Service  ;
-
-
-
-use App\Models\Boat  ;
-
-use App\Models\Caravan  ;
-use App\Models\Car  ;
-
-use App\Models\Moto  ;
-use App\Models\Scooter  ;
-use App\Models\Taxiaeroport  ;
-use App\Models\Transportation  ;
-use App\Models\Velo  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class StoreController extends JsonApiController
 {
 
@@ -223,49 +57,6 @@ class StoreController extends JsonApiController
 
 
 
-            if ($authuser) {
-
-
-                $favoritestore = Favoritestore::where('user_id', $authuser->id)->get();
-                $favoriteIdstore = $favoritestore->pluck('onlinestore_id')->toArray();
-
-
-                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-
-
-                $categories = [
-                    'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
-                    'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                    'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                    'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
-                    'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'excursions' => array_filter($favorites->pluck('excursion_id')->toArray()),
-                    'services' => array_filter($favorites->pluck('service_id')->toArray()),
-                    'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                    'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
-                    'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                    'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
-                    'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
-                    'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
-                    'transportation' => array_filter($favorites->pluck('transportation_id')->toArray()),
-                    'bicycles' => array_filter($favorites->pluck('velo_id')->toArray()),
-                ];
-
-                // Flatten the array to return an array of category names and their corresponding listing IDs
-                $favoriteCategories = [];
-                foreach ($categories as $category => $ids) {
-                    foreach ($ids as $id) {
-                        $favoriteCategories[] = [
-                            'category' => $category,
-                            'id' => $id,
-                        ];
-                    }
-                }
-
-
-            }
 
 
 
@@ -286,6 +77,23 @@ class StoreController extends JsonApiController
 
 
 
+            $isStoreFavorited = false;
+            $favoriteListingIds = [];
+
+            if ($authuser) {
+
+                $isStoreFavorited = Favoritestore::where('user_id', $authuser->id)
+                    ->where('onlinestore_id', $store->id)
+                    ->exists();
+
+
+                $favoriteListingIds = Favorite::where('user_id', $authuser->id)
+                    ->pluck('listing_id')
+                    ->toArray();
+            }
+
+
+
             $listingsData = [
 
 
@@ -302,6 +110,7 @@ class StoreController extends JsonApiController
                         'phone' => $store->phone,
 
 
+                        'is_favorited' => $isStoreFavorited,
 
                         'picture' => $store->picture,
 
@@ -353,7 +162,7 @@ class StoreController extends JsonApiController
 
 
 
-                        'listings' => $listings->map(function ($listing) {
+                        'listings' => $listings->map(function ($listing) use ($favoriteListingIds) {
 
 
                             $images = $listing->listingsimg->map(function ($image) {
@@ -366,188 +175,6 @@ class StoreController extends JsonApiController
                                 $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
                                 $totalReviews = $reviews->count();
                                 $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-                                $getIdOnly = function ($listing) {
-                                    $result = ['id' => null]; // Initialize the result with default value
-
-                                    switch ($listing->category) {
-
-
-
-
-
-
-
-                                        case 'surf':
-                                            $surf = Surf::where('url', $listing->url)->first();
-                                            if ($surf) {
-                                                $listing->surf_id = $surf->id;
-                                                $result['id'] = $surf->id;
-                                            }
-                                            break;
-
-
-
-
-
-
-
-
-
-
-                                        case 'tours':
-                                            $tour = Tour::where('url', $listing->url)->first();
-                                            if ($tour) {
-                                                $listing->tour_id = $tour->id;
-                                                $result['id'] = $tour->id;
-                                            }
-                                            break;
-
-
-
-
-
-                                        case 'apartments':
-                                            $apartment = Apartment::where('url', $listing->url)->first();
-                                            if ($apartment) {
-                                                $listing->apartment_id = $apartment->id;
-                                                $result['id'] = $apartment->id;
-                                            }
-                                            break;
-
-
-
-
-
-                                        case 'riads':
-                                            $riad = Riad::where('url', $listing->url)->first();
-                                            if ($riad) {
-                                                $listing->riad_id = $riad->id;
-                                                $result['id'] = $riad->id;
-                                            }
-                                            break;
-
-
-
-                                        case 'villas':
-                                            $villa = Villa::where('url', $listing->url)->first();
-                                            if ($villa) {
-                                                $listing->villa_id = $villa->id;
-                                                $result['id'] = $villa->id;
-                                            }
-                                            break;
-
-                                        case 'activities':
-                                            $activity = Activity::where('url', $listing->url)->first();
-                                            if ($activity) {
-                                                $listing->activity_id = $activity->id;
-                                                $result['id'] = $activity->id;
-                                            }
-                                            break;
-
-
-
-
-
-                                        case 'excursions':
-                                            $excursion = Excursion::where('url', $listing->url)->first();
-                                            if ($excursion) {
-                                                $listing->excursion_id = $excursion->id;
-                                                $result['id'] = $excursion->id;
-                                            }
-                                            break;
-
-
-
-
-
-                                        case 'services':
-                                            $service = Service::where('url', $listing->url)->first();
-                                            if ($service) {
-                                                $listing->service_id = $service->id;
-                                                $result['id'] = $service->id;
-                                            }
-                                            break;
-
-
-
-                                        case 'boats':
-                                            $boat = Boat::where('url', $listing->url)->first();
-                                            if ($boat) {
-                                                $listing->boat_id = $boat->id;
-                                                $result['id'] = $boat->id;
-                                            }
-                                            break;
-
-
-
-                                        case 'caravans':
-                                            $caravan = Caravan::where('url', $listing->url)->first();
-                                            if ($caravan) {
-                                                $listing->caravan_id = $caravan->id;
-                                                $result['id'] = $caravan->id;
-                                            }
-                                            break;
-
-                                        case 'cars':
-                                            $car = Car::where('url', $listing->url)->first();
-                                            if ($car) {
-                                                $listing->car_id = $car->id;
-                                                $result['id'] = $car->id;
-                                            }
-                                            break;
-
-
-                                        case 'motorcycles':
-                                            $moto = Moto::where('url', $listing->url)->first();
-                                            if ($moto) {
-                                                $listing->moto_id = $moto->id;
-                                                $result['id'] = $moto->id;
-                                            }
-                                            break;
-
-                                        case 'scooters':
-                                            $scooter = Scooter::where('url', $listing->url)->first();
-                                            if ($scooter) {
-                                                $listing->scooter_id = $scooter->id;
-                                                $result['id'] = $scooter->id;
-                                            }
-                                            break;
-
-                                        case 'airport-taxis':
-                                            $taxiaeroport = Taxiaeroport::where('url', $listing->url)->first();
-                                            if ($taxiaeroport) {
-                                                $listing->taxiaeroport_id = $taxiaeroport->id;
-                                                $result['id'] = $taxiaeroport->id;
-                                            }
-                                            break;
-
-                                        case 'transportation':
-                                            $transportation = Transportation::where('url', $listing->url)->first();
-                                            if ($transportation) {
-                                                $listing->transportation_id = $transportation->id;
-                                                $result['id'] = $transportation->id;
-                                            }
-                                            break;
-
-                                        case 'bicycles':
-                                            $velo = Velo::where('url', $listing->url)->first();
-                                            if ($velo) {
-                                                $listing->velo_id = $velo->id;
-                                                $result['id'] = $velo->id;
-                                            }
-                                            break;
-
-                                        default:
-                                            $result['id'] = null; // Return null if no match
-                                    }
-
-                                    return $result; // Return the result containing id only
-                                };
-
-                                $idResult = $getIdOnly($listing);
-
-
 
 
 
@@ -573,9 +200,8 @@ class StoreController extends JsonApiController
 
 
                                     'created_at' => $listing->created_at,
-                                    //'listing_city' => $listing->city,
 
-                                    'id' => $idResult['id'],
+
 
                                     'images' => $images,
 
@@ -585,6 +211,7 @@ class StoreController extends JsonApiController
 
                                     'averageRating' => $averageRating,
                                     'totalReviews' => $totalReviews,
+                                    'is_favorited' => in_array($listing->id, $favoriteListingIds),
                                 ],
 
 
@@ -611,18 +238,14 @@ class StoreController extends JsonApiController
                 'data' => $listingsData,
             ];
 
-            // Conditionally add 'favorites' if the user is authenticated
-            if (isset($favoriteCategories)) {
-                $responseData['favorites'] = $favoriteCategories;
-            }
 
-            if (isset($favoriteIdstore)) {
-                $responseData['favoritestore'] = $favoriteIdstore;
-            }
 
             // Return the JSON response
             return response()->json($responseData);
 
 
     }
+
+
+
 }
