@@ -130,950 +130,238 @@ class SearchController extends JsonApiController
 {
 
 
-        // Mapping function for category to image model
-        private function getImageModel($category)
-        {
-            $mapping = [
-
-                'surf' => Surfsimg::class,
-
-
-                'tours' => toursimg::class,
-                'apartments' => Apartmentsimg::class,
-                'riads' => Riadsimg::class,
-                'villas' => Villasimg::class,
-                'activities' => Activitiesimg::class,
-
-
-                'boats' => Boatsimg::class,
-                'caravans' => Caravansimg::class,
-                'cars' => Carsimg::class,
-                'motorcycles' => Motosimg::class,
-                'scooters' => Scootersimg::class,
-                'airport-taxis' => Taxiaeroportsimg::class,
-                'transportation' => Transportationsimg::class,
-                'bicycles' => Velosimg::class,
-            ];
-
-            return $mapping[$category] ?? null;
-        }
 
 
 
         public function getSearchListings(Request $request)
         {
-
-
-
             $authuser = Auth::user();
-
             $perPage = 16;
+            $favoriteCategories = [];
 
+            // Pre-extract favorite references for authenticated requests
             if ($authuser) {
-                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                // Create an associative array of category names and their respective IDs
-                $categories = [
-                    'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-
-                    'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                    'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                    'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
-                    'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                    'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
-                    'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                    'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
-                    'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
-                    'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
-                    'transportation' => array_filter($favorites->pluck('transportation_id')->toArray()),
-                    'bicycles' => array_filter($favorites->pluck('velo_id')->toArray()),
-                ];
-
-                // Flatten the array to return an array of category names and their corresponding listing IDs
-                $favoriteCategories = [];
-                foreach ($categories as $categoryy => $ids) {
-                    foreach ($ids as $id) {
-                        $favoriteCategories[] = [
-                            'category' => $categoryy,
-                            'id' => $id,
-                        ];
-                    }
-                }
-
+                $favoriteCategories = $this->getUserFavoriteMap($authuser->id);
             }
 
-
-
-
-
-
+            $query = Listing::with(['user.onlinestore', 'review', 'listingsimg']);
 
             if ($request->has('searchCategories')) {
-
                 $category = strtolower($request->input('searchCategories'));
-
                 $category = str_replace('-for-rent', '', $category);
 
+                $query->where('category', $category);
 
-                $query = match($category) {
-                    'surf' => Surf::query(),
-
-                    'tours' => Tour::query(),
-                    'apartments' => Apartment::query(),
-                    'riads' => Riad::query(),
-                    'villas' => Villa::query(),
-                    'activities' => Activity::query(),
-
-
-                    'boats' => Boat::query(),
-                    'caravans' => Caravan::query(),
-                    'cars' => Car::query(),
-                    'motorcycles' => Moto::query(),
-                    'scooters' => Scooter::query(),
-                    'airport-taxis' => Taxiaeroport::query(),
-                    'transportation' => Transportation::query(),
-                    'bicycles' => Velo::query(),
-
-                };
-
-
-
-
-                // Apply location search if present
                 if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
-
                     $query->where('city', 'like', '%' . $request->input('searchLocation') . '%');
                 }
-
-                $query->orderBy('created_at', 'desc');
-
-
-                $listings = $query->paginate($perPage);
-
-
-
-                $listingsData = $listings->map(function ($listing) use ($category) {
-
-                    $user = User::where('id', $listing->user_id)->first();
-                    $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                    $imageModel = $this->getImageModel($category);
-
-
-                        // Define a mapping between category names and their foreign key column names
-                    $categoryColumnMap = [
-
-                        'surf' => 'surf_id',
-
-
-
-                        'tours' => 'tour_id',
-                        'apartments' => 'apartment_id',
-                        'riads' => 'riad_id',
-                        'villas' => 'villa_id',
-                        'activities' => 'activity_id',
-
-                        'boats' => 'boat_id',
-                        'caravans' => 'caravan_id',
-                        'cars' => 'car_id',
-                        'motorcycles' => 'moto_id',
-                        'scooters' => 'scooter_id',
-                        'airport-taxis' => 'taxiaeroport_id',
-                        'transportation' => 'transportation_id',
-                        'bicycles' => 'velo_id',
-                    ];
-
-                    // Use the mapped column name
-                    $categoryIdColumn = $categoryColumnMap[$category] ?? null;
-
-                    $images = $imageModel && $categoryIdColumn ? $imageModel::where($categoryIdColumn, $listing->id)->get()->map(function ($image) {
-                        return [
-
-                            'picturesmall' => $image->picturesmall,
-                            'alttext' => $image->alttext,
-                        ];
-                    }) : [];
-
-
-                    $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                    $totalReviews = $reviews->count();
-                    $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                    return [
-                        'type' => 'listings',
-                        'id' => $listing->id,
-                        'attributes' => [
-                            'title' => $listing->title,
-                            'price' => $listing->price,
-                            'currency' => $listing->currency,
-                            'per' => $listing->per,
-                            'city' => $listing->city,
-                            'id' => $listing->id,
-
-                            'phone' => $listing->phone,
-
-                            'averageRating' => $averageRating, // Include average rating
-
-                            'category' => $category,
-                            'url' => $listing->url,
-                            'created_at' => $listing->created_at,
-                            'picture' => $listing->picture,
-                            'images' => $images,
-
-                            'seller' => [
-                                'name' => $userStore ? $userStore->name : $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-                        ],
-                    ];
-                });
-
-                    // Ensure JSON:API compliance
-                    $responseData = [
-                        'data' => $listingsData,
-                    ];
-
-                    // Conditionally add 'favorites' key if user is authenticated
-                    if (isset($favoriteCategories)) {
-                        $responseData['favorites'] = $favoriteCategories;
-                    }
-
-                    return response()->json($responseData);
-
-
-
-
-
             } else {
-
-
-
-                $query = Listing::query();
+                $searchKeyword = $request->input('searchKeyword');
 
                 if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
-                    $query->where(function($q) use ($request) {
-                        $q->where('title', 'like', '%' . $request->input('searchKeyword') . '%')
+                    $query->where(function($q) use ($searchKeyword, $request) {
+                        $q->where('title', 'like', '%' . $searchKeyword . '%')
                         ->where('city', 'like', '%' . $request->input('searchLocation') . '%');
                     });
                 } else {
-                    $query->where('title', 'like', '%' . $request->input('searchKeyword') . '%');
+                    $query->where('title', 'like', '%' . $searchKeyword . '%');
                 }
-
-
-
-                $query->orderBy('created_at', 'desc');
-
-
-                $listings = $query->paginate($perPage);
-
-                $listingsData = $listings->map(function ($listing) {
-
-                    $user = User::where('id', $listing->user_id)->first();
-                    $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                    $images = $listing->listingsimg->map(function ($image) {
-                        return [
-                            'picturesmall' => $image->picturesmall,
-                            'alttext' => $image->alttext,
-                        ];
-                    });
-
-                        $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                        $totalReviews = $reviews->count();
-                        $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-
-                    return [
-                        'type' => 'listings',
-                        'id' => $listing->id,
-                        'attributes' => [
-                            'title' => $listing->title,
-                            'price' => $listing->price,
-                            'currency' => $listing->currency,
-                            'per' => $listing->per,
-                            'city' => $listing->city,
-                            'id' => $listing->id,
-
-                            'phone' => $listing->phone,
-
-
-                            'averageRating' => $averageRating, // Include average rating
-
-
-                            'category' => $listing->category,
-                            'url' => $listing->url,
-                            'created_at' => $listing->created_at,
-                            'picture' => $listing->picture,
-                            'images' => $images,
-
-                            'seller' => [
-                                'name' => $userStore ? $userStore->name : $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-                        ],
-                    ];
-                });
-
-
-                    // Ensure JSON:API compliance
-                    $responseData = [
-                        'data' => $listingsData,
-                    ];
-
-                    // Conditionally add 'favorites' key if user is authenticated
-                    if (isset($favoriteCategories)) {
-                        $responseData['favorites'] = $favoriteCategories;
-                    }
-
-                    return response()->json($responseData);
-
-
-            }
-
-
-
-
-
-
-        }
-
-
-        public function getSearchCity(Request $request, $city)
-        {
-
-
-
-
-                    $searchKeyword = $request->query('searchKeyword');
-                    $page = $request->query('page', 1);
-
-
-                    $perPage = 16;
-
-
-                    $authuser = Auth::user();
-
-                    if ($authuser) {
-                        $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                        // Create an associative array of category names and their respective IDs
-                        $categories = [
-                            'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                            'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
-                            'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                            'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                            'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
-                            'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                            'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                            'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
-                            'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                            'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
-                            'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
-                            'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
-                            'transportation' => array_filter($favorites->pluck('transportation_id')->toArray()),
-                            'bicycles' => array_filter($favorites->pluck('velo_id')->toArray()),
-                        ];
-
-                        // Flatten the array to return an array of category names and their corresponding listing IDs
-                        $favoriteCategories = [];
-                        foreach ($categories as $categoryy => $ids) {
-                            foreach ($ids as $id) {
-                                $favoriteCategories[] = [
-                                    'category' => $categoryy,
-                                    'id' => $id,
-                                ];
-                            }
-                        }
-
-                    }
-
-
-
-
-                    $query = Listing::query();
-
-                    if ($city === 'morocco') {
-
-
-
-                        $query->where(function ($q) use ($searchKeyword) {
-                            $q->where('title', 'like', '%' . $searchKeyword . '%')
-                              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                        });
-
-
-
-                    } else {
-
-
-
-                        if ($searchKeyword) {
-                            $query->where('city', $city)
-                                ->where(function ($q) use ($searchKeyword) {
-                                    $q->where('title', 'like', '%' . $searchKeyword . '%')
-                                      ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                                });
-                        } else {
-                            // Case when only city is specified, fetch all listings for that city
-                            $query->where('city', $city);
-                        }
-
-                    }
-
-                    $query->whereNotIn('category', ['services', 'jobs', 'restaurants']);
-
-
-                    $query->orderBy('created_at', 'desc');
-
-
-                    // Pass the current page explicitly to the paginate() method.
-                    $listings = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-                    $listingsData = $listings->map(function ($listing) {
-
-                        $user = User::where('id', $listing->user_id)->first();
-                        $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                        $images = $listing->listingsimg->map(function ($image) {
-                            return [
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        });
-
-                            $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                            $totalReviews = $reviews->count();
-                            $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-
-                        return [
-                            'type' => 'listings',
-                            'id' => $listing->id,
-                            'attributes' => [
-                                'title' => $listing->title,
-                                'price' => $listing->price,
-                                'currency' => $listing->currency,
-                                'per' => $listing->per,
-                                'city' => $listing->city,
-                                'id' => $listing->id,
-
-                                'phone' => $listing->phone,
-
-
-                                'averageRating' => $averageRating, // Include average rating
-
-
-                                'category' => $listing->category,
-                                'url' => $listing->url,
-                                'created_at' => $listing->created_at,
-                                'picture' => $listing->picture,
-                                'images' => $images,
-
-                                'seller' => [
-                                    'name' => $userStore ? $userStore->name : $user->name,
-                                    'id' => $user->id,
-
-                                    'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                    'created_at' => $user->created_at->toIso8601String(),
-
-                                ],
-
-                            ],
-                        ];
-                    });
-
-
-                        // Ensure JSON:API compliance
-                        $responseData = [
-                            'data' => $listingsData,
-                            'pagination' => [
-                                'total' => $listings->total(),
-                                'perPage' => $listings->perPage(),
-                                'currentPage' => $listings->currentPage(),
-                                'lastPage' => $listings->lastPage(),
-                            ],
-                        ];
-
-                        // Conditionally add 'favorites' key if user is authenticated
-                        if (isset($favoriteCategories)) {
-                            $responseData['favorites'] = $favoriteCategories;
-                        }
-
-                        return response()->json($responseData);
-
-
-
-
-
-
-
-
-
-
-        }
-
-
-
-
-
-        public function getSearchCategory(Request $request, $city, $category)
-        {
-
-
-
-
-                        $category = str_replace('-for-rent', '', $category);
-                        $page = $request->query('page', 1);
-
-                        $perPage = 16;
-
-
-
-
-                        $cacheKey = "search_category_{$city}_{$category}_page_{$page}";
-
-
-                $responseData = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page) {
-
-
-
-
-
-
-
-                        $query = match($category) {
-
-                            'surf' => Surf::query(),
-
-
-
-                            'tours' => Tour::query(),
-                            'apartments' => Apartment::query(),
-                            'riads' => Riad::query(),
-                            'villas' => Villa::query(),
-                            'activities' => Activity::query(),
-
-                            'boats' => Boat::query(),
-                            'caravans' => Caravan::query(),
-                            'cars' => Car::query(),
-                            'motorcycles' => Moto::query(),
-                            'scooters' => Scooter::query(),
-                            'airport-taxis' => Taxiaeroport::query(),
-                            'transportation' => Transportation::query(),
-                            'bicycles' => Velo::query(),
-
-                        };
-
-
-
-
-                        // Apply location search if present
-                        if ($city !== 'morocco') {
-
-                            $query->where('city', 'like', '%' . $city . '%');
-                        }
-
-                        $query->orderBy('created_at', 'desc');
-
-
-                        $listings = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-
-                        $listingsData = $listings->map(function ($listing) use ($category) {
-
-                            $user = User::where('id', $listing->user_id)->first();
-                            $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                            $imageModel = $this->getImageModel($category);
-
-
-                                // Define a mapping between category names and their foreign key column names
-                            $categoryColumnMap = [
-
-                                'surf' => 'surf_id',
-
-
-
-                                'tours' => 'tour_id',
-                                'apartments' => 'apartment_id',
-                                'riads' => 'riad_id',
-                                'villas' => 'villa_id',
-                                'activities' => 'activity_id',
-
-                                'boats' => 'boat_id',
-                                'caravans' => 'caravan_id',
-                                'cars' => 'car_id',
-                                'motorcycles' => 'moto_id',
-                                'scooters' => 'scooter_id',
-                                'airport-taxis' => 'taxiaeroport_id',
-                                'transportation' => 'transportation_id',
-                                'bicycles' => 'velo_id',
-                            ];
-
-                            // Use the mapped column name
-                            $categoryIdColumn = $categoryColumnMap[$category] ?? null;
-
-                            $images = $imageModel && $categoryIdColumn ? $imageModel::where($categoryIdColumn, $listing->id)->get()->map(function ($image) {
-                                return [
-
-                                    'picturesmall' => $image->picturesmall,
-                                    'alttext' => $image->alttext,
-                                ];
-                            }) : [];
-
-
-                            $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                            $totalReviews = $reviews->count();
-                            $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                            return [
-                                'type' => 'listings',
-                                'id' => $listing->id,
-                                'attributes' => [
-                                    'title' => $listing->title,
-                                    'price' => $listing->price,
-                                    'currency' => $listing->currency,
-                                    'description' => $listing->description,
-
-                                    'per' => $listing->per,
-                                    'city' => $listing->city,
-                                    'id' => $listing->id,
-
-                                    'phone' => $listing->phone,
-
-                                    'averageRating' => $averageRating, // Include average rating
-
-                                    'category' => $category,
-                                    'url' => $listing->url,
-                                    'created_at' => $listing->created_at,
-                                    'picture' => $listing->picture,
-                                    'images' => $images,
-
-                                    'seller' => [
-                                        'name' => $userStore ? $userStore->name : $user->name,
-                                        'id' => $user->id,
-
-                                        'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                                        'created_at' => $user->created_at->toIso8601String(),
-
-                                    ],
-
-                                ],
-                            ];
-                        });
-
-                            // Ensure JSON:API compliance
-                            return [
-                                'data' => $listingsData,
-
-
-                                'pagination' => [
-                                    'total' => $listings->total(),
-                                    'perPage' => $listings->perPage(),
-                                    'currentPage' => $listings->currentPage(),
-                                    'lastPage' => $listings->lastPage(),
-                                ],
-
-
-                            ];
-
-
-                });
-
-
-                $authuser = Auth::user();
-
-                if ($authuser) {
-                    $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                    // Create an associative array of category names and their respective IDs
-                    $categories = [
-                        'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                        'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
-                        'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                        'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                        'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
-                        'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                        'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                        'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
-                        'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                        'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
-                        'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
-                        'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
-                        'transportation' => array_filter($favorites->pluck('transportation_id')->toArray()),
-                        'bicycles' => array_filter($favorites->pluck('velo_id')->toArray()),
-                    ];
-
-                    // Flatten the array to return an array of category names and their corresponding listing IDs
-                    $favoriteCategories = [];
-                    foreach ($categories as $categoryy => $ids) {
-                        foreach ($ids as $id) {
-                            $favoriteCategories[] = [
-                                'category' => $categoryy,
-                                'id' => $id,
-                            ];
-                        }
-                    }
-
-                    $responseData['favorites'] = $favoriteCategories;
-
-                }
-
-
-
-
-
-
-                    return response()->json($responseData);
-
-
-
-
-
-
-
-
-
-
-
-        }
-
-
-
-
-        public function getSearchType(Request $request, $city, $category, $type)
-        {
-
-
-
-
-
-
-            $category = str_replace('-for-rent', '', $category);
-
-            $page = $request->query('page', 1);
-
-            $perPage = 16;
-
-            $authuser = Auth::user();
-
-            if ($authuser) {
-                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                // Create an associative array of category names and their respective IDs
-                $categories = [
-                    'surf' => array_filter($favorites->pluck('surf_id')->toArray()),
-                    'tours' => array_filter($favorites->pluck('tour_id')->toArray()),
-                    'apartments' => array_filter($favorites->pluck('apartment_id')->toArray()),
-                    'riads' => array_filter($favorites->pluck('riad_id')->toArray()),
-                    'villas' => array_filter($favorites->pluck('villa_id')->toArray()),
-                    'activities' => array_filter($favorites->pluck('activity_id')->toArray()),
-                    'boats' => array_filter($favorites->pluck('boat_id')->toArray()),
-                    'caravans' => array_filter($favorites->pluck('caravan_id')->toArray()),
-                    'cars' => array_filter($favorites->pluck('car_id')->toArray()),
-                    'motorcycles' => array_filter($favorites->pluck('moto_id')->toArray()),
-                    'scooters' => array_filter($favorites->pluck('scooter_id')->toArray()),
-                    'airport-taxis' => array_filter($favorites->pluck('taxiaeroport_id')->toArray()),
-                    'transportation' => array_filter($favorites->pluck('transportation_id')->toArray()),
-                    'bicycles' => array_filter($favorites->pluck('velo_id')->toArray()),
-                ];
-
-                // Flatten the array to return an array of category names and their corresponding listing IDs
-                $favoriteCategories = [];
-                foreach ($categories as $categoryy => $ids) {
-                    foreach ($ids as $id) {
-                        $favoriteCategories[] = [
-                            'category' => $categoryy,
-                            'id' => $id,
-                        ];
-                    }
-                }
-
-            }
-
-
-
-
-
-
-
-
-
-
-
-
-            $query = match($category) {
-                'surf' => Surf::query(),
-
-                'tours' => Tour::query(),
-                'apartments' => Apartment::query(),
-                'riads' => Riad::query(),
-                'villas' => Villa::query(),
-                'activities' => Activity::query(),
-
-                'boats' => Boat::query(),
-                'caravans' => Caravan::query(),
-                'cars' => Car::query(),
-                'motorcycles' => Moto::query(),
-                'scooters' => Scooter::query(),
-                'airport-taxis' => Taxiaeroport::query(),
-                'transportation' => Transportation::query(),
-                'bicycles' => Velo::query(),
-
-            };
-
-
-
-
-            // Apply location search if present
-            if ($city !== 'morocco') {
-
-                $query->where('city', 'like', '%' . $city . '%');
             }
 
             $query->orderBy('created_at', 'desc');
+            $listings = $query->paginate($perPage);
 
+            $listingsData = $listings->map(function ($listing) {
+                return $this->transformListingToResource($listing);
+            });
+
+            $responseData = [
+                'data' => $listingsData,
+                'pagination' => [
+                    'total'       => $listings->total(),
+                    'perPage'     => $listings->perPage(),
+                    'currentPage' => $listings->currentPage(),
+                    'lastPage'    => $listings->lastPage(),
+                ],
+            ];
+
+            if ($authuser) {
+                $responseData['favorites'] = $favoriteCategories;
+            }
+
+            return response()->json($responseData);
+        }
+
+        public function getSearchCity(Request $request, $city)
+        {
+            $searchKeyword = $request->query('searchKeyword');
+            $page = $request->query('page', 1);
+            $perPage = 16;
+
+            $authuser = Auth::user();
+            $favoriteCategories = [];
+
+            if ($authuser) {
+                $favoriteCategories = $this->getUserFavoriteMap($authuser->id);
+            }
+
+            $query = Listing::with(['user.onlinestore', 'review', 'listingsimg']);
+
+            if (strtolower($city) === 'morocco') {
+                if ($searchKeyword) {
+                    $query->where(function ($q) use ($searchKeyword) {
+                        $q->where('title', 'like', '%' . $searchKeyword . '%')
+                        ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                    });
+                }
+            } else {
+                $query->where('city', $city);
+                if ($searchKeyword) {
+                    $query->where(function ($q) use ($searchKeyword) {
+                        $q->where('title', 'like', '%' . $searchKeyword . '%')
+                        ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                    });
+                }
+            }
+
+            // Filter out internal non-rental structural areas
+            $query->whereNotIn('category', ['services', 'jobs', 'restaurants']);
+            $query->orderBy('created_at', 'desc');
 
             $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
+            $listingsData = $listings->map(function ($listing) {
+                return $this->transformListingToResource($listing);
+            });
 
+            $responseData = [
+                'data' => $listingsData,
+                'pagination' => [
+                    'total'       => $listings->total(),
+                    'perPage'     => $listings->perPage(),
+                    'currentPage' => $listings->currentPage(),
+                    'lastPage'    => $listings->lastPage(),
+                ],
+            ];
 
-            $listingsData = $listings->map(function ($listing) use ($category) {
+            if ($authuser) {
+                $responseData['favorites'] = $favoriteCategories;
+            }
 
-                $user = User::where('id', $listing->user_id)->first();
-                $userStore = Onlinestore::where('user_id', $user->id)->first();
+            return response()->json($responseData);
+        }
 
+        public function getSearchCategory(Request $request, $city, $category)
+        {
+            $category = str_replace('-for-rent', '', $category);
+            $page = $request->query('page', 1);
+            $perPage = 16;
 
-                $imageModel = $this->getImageModel($category);
+            $cacheKey = "search_category_{$city}_{$category}_page_{$page}";
 
+            // Execute standard payload structural compilation inside caching rules
+            $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page) {
+                $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+                    ->where('category', $category);
 
-                    // Define a mapping between category names and their foreign key column names
-                $categoryColumnMap = [
+                if (strtolower($city) !== 'morocco') {
+                    $query->where('city', 'like', '%' . $city . '%');
+                }
 
-                    'surf' => 'surf_id',
+                $query->orderBy('created_at', 'desc');
+                $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
-
-                    'tours' => 'tour_id',
-                    'apartments' => 'apartment_id',
-                    'riads' => 'riad_id',
-                    'villas' => 'villa_id',
-                    'activities' => 'activity_id',
-
-                    'boats' => 'boat_id',
-                    'caravans' => 'caravan_id',
-                    'cars' => 'car_id',
-                    'motorcycles' => 'moto_id',
-                    'scooters' => 'scooter_id',
-                    'airport-taxis' => 'taxiaeroport_id',
-                    'transportation' => 'transportation_id',
-                    'bicycles' => 'velo_id',
-                ];
-
-                // Use the mapped column name
-                $categoryIdColumn = $categoryColumnMap[$category] ?? null;
-
-                $images = $imageModel && $categoryIdColumn ? $imageModel::where($categoryIdColumn, $listing->id)->get()->map(function ($image) {
-                    return [
-
-                        'picturesmall' => $image->picturesmall,
-                        'alttext' => $image->alttext,
-                    ];
-                }) : [];
-
-
-                $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                $totalReviews = $reviews->count();
-                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
+                $listingsData = $listings->map(function ($listing) {
+                    return $this->transformListingToResource($listing);
+                });
 
                 return [
-                    'type' => 'listings',
-                    'id' => $listing->id,
-                    'attributes' => [
-                        'title' => $listing->title,
-                        'price' => $listing->price,
-                        'currency' => $listing->currency,
-                        'description' => $listing->description,
-                        'per' => $listing->per,
-                        'city' => $listing->city,
-                        'id' => $listing->id,
-
-                        'phone' => $listing->phone,
-
-                        'averageRating' => $averageRating, // Include average rating
-
-                        'category' => $category,
-                        'url' => $listing->url,
-                        'created_at' => $listing->created_at,
-                        'picture' => $listing->picture,
-                        'images' => $images,
-
-                        'seller' => [
-                            'name' => $userStore ? $userStore->name : $user->name,
-                            'id' => $user->id,
-
-                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                            'created_at' => $user->created_at->toIso8601String(),
-
-                        ],
-
+                    'data' => $listingsData,
+                    'pagination' => [
+                        'total'       => $listings->total(),
+                        'perPage'     => $listings->perPage(),
+                        'currentPage' => $listings->currentPage(),
+                        'lastPage'    => $listings->lastPage(),
                     ],
                 ];
             });
 
-                // Ensure JSON:API compliance
-                $responseData = [
-                    'data' => $listingsData,
+            $authuser = Auth::user();
+            if ($authuser) {
+                $cachedPayload['favorites'] = $this->getUserFavoriteMap($authuser->id);
+            }
 
-                    'pagination' => [
-                        'total' => $listings->total(),
-                        'perPage' => $listings->perPage(),
-                        'currentPage' => $listings->currentPage(),
-                        'lastPage' => $listings->lastPage(),
+            return response()->json($cachedPayload);
+        }
+
+        /**
+         * Transforms a unified listing item into JSON:API matching format payload
+         */
+        protected function transformListingToResource($listing)
+        {
+            $user = $listing->user;
+            $userStore = $user ? $user->onlinestore : null;
+
+            $totalReviews = $listing->review->count();
+            $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5;
+
+            return [
+                'type' => 'listings',
+                'id'   => $listing->id,
+                'attributes' => [
+                    'title'         => $listing->title,
+                    'price'         => $listing->price,
+                    'currency'      => $listing->currency ?? 'MAD',
+                    'description'   => $listing->description,
+                    'per'           => $listing->per ?? 'day',
+                    'city'          => $listing->city,
+                    'id'            => $listing->id,
+                    'phone'         => $listing->phone,
+                    'averageRating' => round($averageRating, 1),
+                    'category'      => $listing->category,
+                    'url'           => $listing->url,
+                    'created_at'    => $listing->created_at,
+                    'picture'       => $listing->picture,
+
+                    'images' => $listing->listingsimg->map(function ($image) {
+                        return [
+                            'picturesmall' => $image->picturesmall,
+                            'alttext'      => $image->alttext,
+                        ];
+                    }),
+
+                    'seller' => [
+                        'id'            => $user->id ?? null,
+                        'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                        'created_at'    => $user ? $user->created_at->toIso8601String() : null,
                     ],
+                ],
+            ];
+        }
 
+        /**
+         * Returns backward compatible listing array references mapping down into standard structure
+         */
+        protected function getUserFavoriteMap($userId)
+        {
+            $favorites = Favorite::where('user_id', $userId)->get();
+            $favoriteCategories = [];
 
-                ];
+            // Reads modern polymorphic references directly down to map legacy layouts safely
+            foreach ($favorites as $fav) {
+                $listingId = $fav->listing_id;
+                $category = $fav->listing_category ?? ($fav->listing ? $fav->listing->category : 'cars');
 
-                // Conditionally add 'favorites' key if user is authenticated
-                if (isset($favoriteCategories)) {
-                    $responseData['favorites'] = $favoriteCategories;
+                if ($listingId) {
+                    $favoriteCategories[] = [
+                        'category' => $category,
+                        'id'       => $listingId,
+                    ];
                 }
+            }
 
-                return response()->json($responseData);
-
-
-
-
-
-
-
+            return $favoriteCategories;
         }
 
 

@@ -122,464 +122,129 @@ class SearchServiceController extends JsonApiController
 
 
 
-    public function getSearchServiceListings(Request $request)
-    {
+public function getSearchServiceListings(Request $request)
+{
+    $searchKeyword = $request->query('searchKeyword');
+    $page = $request->query('page', 1);
+    $perPage = 16;
 
+    $authuser = Auth::user();
 
+    // 1. If the user is logged in, bypass the cache to evaluate real-time favorites
+    if ($authuser) {
+        $favoriteIds = Favorite::where('user_id', $authuser->id)
+            ->pluck('listing_id')
+            ->toArray();
 
+        $listingsData = $this->executeSearchQuery($searchKeyword, $page, $perPage, $favoriteIds, $totalCount);
+    } else {
+        // 2. If it's a guest, generate a unique cache key based on their search terms and page number
+        // Clean up the string to ensure it's safe for cache keys
+        $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
+        $cacheKey = "search_services_guest_kw_{$safeKeyword}_page_{$page}";
 
-
-
-        $searchKeyword = $request->query('searchKeyword');
-
-        $page = $request->query('page', 1);
-
-
-        $perPage = 16;
-
-        $authuser = Auth::user();
-
-        $favoriteIds = [];
-
-
-
-
-        if ($authuser) {
-            $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-            // 🌟 Updated to use your unified dynamic database schema reference (listing_id)
-            $favoriteIds = $favorites->map(function ($favorite) {
-                return [
-                    'category' => $favorite->category ?? 'listing',
-                    'id'       => $favorite->listing_id,
-                ];
-            })->toArray();
-        }
-
-
-
-
-
-
-
-
-
-        // 🌍 Querying your centralized table filtered strictly down to services
-        $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
-            ->where('category', 'services');
-
-        if (!empty($searchKeyword)) {
-            $query->where('title', 'like', '%' . $searchKeyword . '%');
-        }
-
-        $query->orderBy('created_at', 'desc');
-
-        $listings = $query->paginate($perPage, ['*'], 'page', $page);
-
-        $listingsData = $listings->map(function ($listing) {
-            $user = $listing->user;
-            $userStore = $user ? $user->onlinestore : null;
-
-            // 📊 Aggregate review calculations
-            $totalReviews = $listing->review->count();
-            $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5; // Default fallback matching your logic
+        // Cache the entire formatted payload data structure for 5-10 minutes (300-600 seconds)
+        $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
+            $totalCount = 0;
+            $data = $this->executeSearchQuery($searchKeyword, $page, $perPage, [], $totalCount);
 
             return [
-                'type' => 'listings', // Matches structural consistency key
-                'id' => $listing->id,
-                'attributes' => [
-                    'title' => $listing->title,
-                    'price' => $listing->price,
-                    'currency' => $listing->currency ?? 'MAD',
-                    'description' => $listing->description,
-                    'per' => $listing->per ?? 'day',
-                    'city' => $listing->city,
-                    'id' => $listing->id,
-                    'phone' => $listing->phone,
-                    'averageRating' => round($averageRating, 1),
-                    'type' => $listing->type, // Dynamic subtype string fallback
-                    'category' => 'services',
-                    'url' => $listing->url,
-                    'created_at' => $listing->created_at,
-                    'picture' => $listing->picture,
-
-                    // Maps polymorphic images out of the unified gallery relationship
-                    'images' => $listing->listingsimg->map(function ($image) {
-                        return [
-                            'picturesmall' => $image->picturesmall,
-                            'alttext' => $image->alttext,
-                        ];
-                    }),
-
-                    // Merchant Profile Data Block
-                    'seller' => [
-                        'id' => $user->id ?? null,
-                        'name' => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
-                        'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
-                        'created_at' => $user ? $user->created_at->toIso8601String() : null,
-                    ],
-                ],
+                'data' => $data,
+                'total' => $totalCount,
             ];
         });
 
-        $responseData = [
-            'data' => $listingsData,
-            'pagination' => [
-                'total' => $listings->total(),
-                'perPage' => $listings->perPage(),
-                'currentPage' => $listings->currentPage(),
-                'lastPage' => $listings->lastPage(),
+        $listingsData = $cachedResult['data'];
+        $totalCount = $cachedResult['total'];
+    }
+
+    return response()->json([
+        'data'       => $listingsData,
+        'pagination' => [
+            'total'       => $totalCount,
+            'perPage'     => $perPage,
+            'currentPage' => (int)$page,
+            'lastPage'    => (int)ceil($totalCount / $perPage),
+        ],
+    ]);
+}
+
+/**
+ * Isolated query builder helper to prevent repeating formatting logic between auth & guest blocks
+ */
+protected function executeSearchQuery($searchKeyword, $page, $perPage, array $favoriteIds, &$totalCount)
+{
+    $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+        ->where('category', 'services');
+
+    if (!empty($searchKeyword)) {
+        $query->where(function ($q) use ($searchKeyword) {
+            $q->where('title', 'like', '%' . $searchKeyword . '%')
+              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+        });
+    }
+
+    $query->orderBy('created_at', 'desc');
+
+    // Get total count before slicing for manual pagination support in arrays
+    $totalCount = $query->count();
+
+    // Fetch the specific page chunk
+    $listings = $query->skip(($page - 1) * $perPage)
+                      ->take($perPage)
+                      ->get();
+
+    return $listings->map(function ($listing) use ($favoriteIds) {
+        $user = $listing->user;
+        $userStore = $user ? $user->onlinestore : null;
+
+        $totalReviews = $listing->review->count();
+        $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5;
+
+        return [
+            'type' => 'listings',
+            'id' => $listing->id,
+            'attributes' => [
+                'title'         => $listing->title,
+                'price'         => $listing->price,
+                'currency'      => $listing->currency ?? 'MAD',
+                'description'   => $listing->description,
+                'per'           => $listing->per ?? 'day',
+                'city'          => $listing->city,
+                'id'            => $listing->id,
+                'phone'         => $listing->phone,
+                'averageRating' => round($averageRating, 1),
+                'type'          => $listing->type,
+                'category'      => 'services',
+                'url'           => $listing->url,
+                'created_at'    => $listing->created_at,
+                'picture'       => $listing->picture,
+
+                'is_favorited'  => in_array($listing->id, $favoriteIds),
+
+                'images' => $listing->listingsimg->map(function ($image) {
+                    return [
+                        'picturesmall' => $image->picturesmall,
+                        'alttext'      => $image->alttext,
+                    ];
+                }),
+
+                'seller' => [
+                    'id'            => $user->id ?? null,
+                    'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                    'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                    'created_at'    => $user ? $user->created_at->toIso8601String() : null,
+                ],
             ],
         ];
+    })->toArray();
+}
 
-        if (!empty($favoriteIds)) {
-            $responseData['favorites'] = $favoriteIds;
-        }
 
-        return response()->json($responseData);
 
 
 
 
-
-
-
-
-
-    }
-
-
-
-
-
-    public function getSearchServiceCity(Request $request, $city)
-    {
-
-
-            // Retrieve the searchKeyword from the request query parameters
-            $searchKeyword = $request->query('searchKeyword');
-
-            $page = $request->query('page', 1);
-
-
-            $perPage = 16;
-
-            $authuser = Auth::user();
-
-            $favoriteIds = [];
-
-
-
-
-            if ($authuser) {
-                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                // Create an array of objects containing the category 'services' and the corresponding service IDs
-                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
-                    return [
-                        'category' => 'services', // Hardcode 'services' as the category
-                        'id' => $serviceId,       // The ID of the service
-                    ];
-                })->values()->toArray(); // Use values() to reindex the array correctly
-            }
-
-
-
-
-            $query = Service::query();
-
-            if ($city === 'morocco') {
-
-
-
-                $query->where(function ($q) use ($searchKeyword) {
-                    $q->where('title', 'like', '%' . $searchKeyword . '%')
-                      ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                });
-
-
-
-            } else {
-
-
-
-                if ($searchKeyword) {
-                    $query->where('city', $city)
-                        ->where(function ($q) use ($searchKeyword) {
-                            $q->where('title', 'like', '%' . $searchKeyword . '%')
-                              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                        });
-                } else {
-                    // Case when only city is specified, fetch all listings for that city
-                    $query->where('city', $city);
-                }
-
-            }
-
-            $query->orderBy('created_at', 'desc');
-
-
-
-            $services = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-
-
-
-
-            $servicesData = $services->map(function ($service) {
-                $user = User::where('id', $service->user_id)->first();
-                $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                $totalReviews = $reviews->count();
-                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                return [
-                    'type' => 'services',
-                    'id' => $service->id,
-                    'attributes' => [
-                        'title' => $service->title,
-                        'price' => $service->price,
-                        'currency' => $service->currency,
-                        'description' => $service->description,
-
-                        'per' => $service->per,
-                        'city' => $service->city,
-                        'id' => $service->id,
-
-                        'phone' => $service->phone,
-                        'averageRating' => $averageRating, // Include average rating
-                        'type' => $service->type,
-
-
-                        'category' => 'services',
-                        'url' => $service->url,
-                        'created_at' => $service->created_at,
-                        'picture' => $service->picture,
-
-                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
-                            return [
-
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        }),
-
-                        'seller' => [
-                            'name' => $userStore ? $userStore->name : $user->name,
-                            'id' => $user->id,
-
-                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                            'created_at' => $user->created_at->toIso8601String(),
-
-                        ],
-
-
-
-                    ],
-                ];
-            });
-
-
-
-
-            // Ensure JSON:API compliance
-            $responseData = [
-                'data' => $servicesData,
-                'pagination' => [
-                    'total' => $services->total(),
-                    'perPage' => $services->perPage(),
-                    'currentPage' => $services->currentPage(),
-                    'lastPage' => $services->lastPage(),
-                ],
-            ];
-
-            // Conditionally add 'favorites' key if user is authenticated
-            if (isset($favoriteIds)) {
-                $responseData['favorites'] = $favoriteIds;
-            }
-
-            return response()->json($responseData);
-
-
-
-
-
-
-
-
-    }
-
-
-
-
-
-
-
-
-
-    public function getSearchServiceType(Request $request, $city, $type)
-    {
-
-
-            // Retrieve the searchKeyword from the request query parameters
-            $searchKeyword = $request->query('searchKeyword');
-
-            $page = $request->query('page', 1);
-
-
-            $perPage = 16;
-
-            $authuser = Auth::user();
-
-            $favoriteIds = [];
-
-
-
-
-            if ($authuser) {
-                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                // Create an array of objects containing the category 'services' and the corresponding service IDs
-                $favoriteIds = $favorites->pluck('service_id')->filter()->map(function ($serviceId) {
-                    return [
-                        'category' => 'services', // Hardcode 'services' as the category
-                        'id' => $serviceId,       // The ID of the service
-                    ];
-                })->values()->toArray(); // Use values() to reindex the array correctly
-            }
-
-
-
-
-            $query = Service::query();
-
-            if ($city === 'morocco') {
-
-
-
-                $query->where(function ($q) use ($searchKeyword) {
-                    $q->where('title', 'like', '%' . $searchKeyword . '%')
-                      ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                });
-
-
-
-            } else {
-
-
-
-                if ($searchKeyword) {
-                    $query->where('city', $city)
-                        ->where(function ($q) use ($searchKeyword) {
-                            $q->where('title', 'like', '%' . $searchKeyword . '%')
-                              ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                        });
-                } else {
-                    // Case when only city is specified, fetch all listings for that city
-                    $query->where('city', $city);
-                }
-
-            }
-
-            $query->orderBy('created_at', 'desc');
-
-
-
-            $services = $query->paginate($perPage, ['*'], 'page', $page);
-
-
-
-
-
-
-            $servicesData = $services->map(function ($service) {
-                $user = User::where('id', $service->user_id)->first();
-                $userStore = Onlinestore::where('user_id', $user->id)->first();
-
-
-                $reviews = $service->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                $totalReviews = $reviews->count();
-                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
-
-
-                return [
-                    'type' => 'services',
-                    'id' => $service->id,
-                    'attributes' => [
-                        'title' => $service->title,
-                        'price' => $service->price,
-                        'currency' => $service->currency,
-                        'description' => $service->description,
-
-                        'per' => $service->per,
-                        'city' => $service->city,
-                        'id' => $service->id,
-
-                        'phone' => $service->phone,
-                        'averageRating' => $averageRating, // Include average rating
-                        'type' => $service->type,
-
-
-                        'category' => 'services',
-                        'url' => $service->url,
-                        'created_at' => $service->created_at,
-                        'picture' => $service->picture,
-
-                        'images' => Servicesimg::where('service_id', $service->id)->get()->map(function ($image) {
-                            return [
-
-                                'picturesmall' => $image->picturesmall,
-                                'alttext' => $image->alttext,
-                            ];
-                        }),
-
-                        'seller' => [
-                            'name' => $userStore ? $userStore->name : $user->name,
-                            'id' => $user->id,
-
-                            'profile_image' => $userStore ? $userStore->profile_picture : $user->profile_image,
-
-                            'created_at' => $user->created_at->toIso8601String(),
-
-                        ],
-
-
-
-                    ],
-                ];
-            });
-
-
-
-
-            // Ensure JSON:API compliance
-            $responseData = [
-                'data' => $servicesData,
-                'pagination' => [
-                    'total' => $services->total(),
-                    'perPage' => $services->perPage(),
-                    'currentPage' => $services->currentPage(),
-                    'lastPage' => $services->lastPage(),
-                ],
-            ];
-
-            // Conditionally add 'favorites' key if user is authenticated
-            if (isset($favoriteIds)) {
-                $responseData['favorites'] = $favoriteIds;
-            }
-
-            return response()->json($responseData);
-
-
-
-
-
-    }
 
 
 }

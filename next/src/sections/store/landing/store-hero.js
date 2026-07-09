@@ -81,6 +81,7 @@ export default function StoreHero({ StoreData }) {
   const router = useRouter();
 
   const [opencall, setOpencall] = useState(null);
+  const [isFavorited, setIsFavorited] = useState(!!attributes.is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
@@ -130,21 +131,32 @@ export default function StoreHero({ StoreData }) {
   }, []);
 
 
-  const handleChangeFavorite = useCallback(() => {
+const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        const response = await CrudService.createFavoriteStore( url, id);
+        // Optimistic toggle state switch
+        setIsFavorited((prev) => !prev);
 
+        // 🎯 FIXED: Now hitting the optimized endpoint with just the single ID payload parameter
+        const response = await CrudService.createFavoriteStore(id);
 
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
+        setIsFavorited(!!response.favorite);
+
+        if (onFavoriteToggle) {
+          onFavoriteToggle(id, !!response.favorite);
+        }
       } catch (error) {
-        console.error('Failed to update favorite:', error);
+        // Rollback on failure state
+        setIsFavorited((prev) => !prev);
+        console.error('Failed to update store favorite:', error);
       }
     });
-  }, [requireAuth, url, id, onFavoriteToggle]);
+  }, [requireAuth, id, onFavoriteToggle]);
 
-
+  // Keep state matching backend response properties if parent context items update
+  useEffect(() => {
+    setIsFavorited(!!attributes.is_favorited);
+  }, [attributes.is_favorited]);
 
 
 
@@ -342,7 +354,7 @@ export default function StoreHero({ StoreData }) {
 
                       <Checkbox
                         color="error"
-                        checked={isStoreFavorited}
+                        checked={isFavorited}
                         onChange={handleChangeFavorite}
                         icon={<FavoriteIcon color="black"/>}
                         checkedIcon={<FavoriteFilledIcon color="red"/>}

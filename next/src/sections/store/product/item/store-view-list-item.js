@@ -69,6 +69,9 @@ export default function StoreViewListItem({ product, ...other }) {
 
   const { id, category, url, city, title } = product.attributes;
 
+    const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+
+
 
   const getHref = () => {
     if (category === 'services') {
@@ -101,14 +104,26 @@ export default function StoreViewListItem({ product, ...other }) {
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        const response = await CrudService.createFavorite(category, url, id);
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
+        // Toggle optimization: flip UI instantly for snappy experience on rents.ma
+        setFavorite((prev) => !prev);
+
+        const response = await CrudService.createFavorite(category, id);
+
+        // Ensure state aligns with direct backend conversion response boolean
+        setFavorite(!!response.favorite);
       } catch (error) {
+        // Rollback state if network request fails
+        setFavorite((prev) => !prev);
         console.error('Failed to update favorite:', error);
       }
     });
-  }, [requireAuth, category, url, id, onFavoriteToggle]);
+  }, [requireAuth, category, id]);
+
+
+// Keep state matching backend if properties re-render from high level filters
+  useEffect(() => {
+    setFavorite(!!attributes.is_favorited);
+  }, [attributes.is_favorited]);
 
 
 
@@ -133,7 +148,7 @@ export default function StoreViewListItem({ product, ...other }) {
 
                 <Checkbox
                     color="error"
-                    checked={isFavorited}
+                    checked={favorite}
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="white"/>}
                     inputProps={{ 'aria-label': 'Mark as favorite' }}
