@@ -66,7 +66,7 @@ const StyledButton = styled((props) => (
 
 
 
-export default function StoreHero({ StoreData,  isStoreFavorited, onFavoriteToggle }) {
+export default function StoreHero({ StoreData }) {
 
 
     const {t, currentLang } = useTranslate();
@@ -489,9 +489,5 @@ StoreHero.propTypes = {
   }).isRequired,
 
 
-  isStoreFavorited: PropTypes.bool.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
 };
-StoreHero.defaultProps = {
-  favorites: [],
-};
+

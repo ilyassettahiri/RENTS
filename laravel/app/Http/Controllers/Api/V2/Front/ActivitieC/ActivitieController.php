@@ -49,100 +49,84 @@ class ActivitieController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
+        $authuser = Auth::user();
 
-      \Illuminate\Support\Facades\Log::info('hitting activities index controller');
+        // 1. Process authenticated users dynamically to ensure personalized is_favorited booleans
+        if ($authuser) {
+            $favoriteIds = Favorite::where('user_id', $authuser->id)
+                ->pluck('listing_id')
+                ->toArray();
 
-            $responseData = Cache::remember('activities_index_data', 60, function () {
+            $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+                ->where('category', 'activities')
+                ->orderBy('created_at', 'desc')
+                ->take(16)
+                ->get();
 
+            $listingsData = $this->mapListingsData($listings, $favoriteIds);
+        } else {
+            // 2. Shared cache for non-logged-in guest sessions (is_favorited always false)
+            $listingsData = Cache::remember('activities_index_data_guest', 60, function () {
+                $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+                    ->where('category', 'activities')
+                    ->orderBy('created_at', 'desc')
+                    ->take(16)
+                    ->get();
 
-                                    $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
-                                        ->where('category', 'activities') // 🏍️ Filter the centralized table here
-                                        ->orderBy('created_at', 'desc')
-                                        ->take(16)
-                                        ->get();
-
-                                $listingsData = $listings->map(function ($listing) {
-                                    $user = $listing->user;
-                                    $userStore = $user ? $user->onlinestore : null;
-
-                                    // 📊 Aggregate review calculations
-                                    $totalReviews = $listing->review->count();
-                                    $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 0;
-
-                                    return [
-                                        'type' => 'listings', // Consistent structural fallback type
-                                        'id'   => $listing->id,
-                                        'attributes' => [
-                                            'title'         => $listing->title,
-                                            'price'         => $listing->price,
-                                            'currency'      => $listing->currency ?? 'MAD',
-                                            'per'           => $listing->per ?? 'day',
-                                            'city'          => $listing->city,
-                                            'id'            => $listing->id,
-                                            'phone'         => $listing->phone,
-                                            'category'      => 'activities',
-                                            'url'           => $listing->url,
-                                            'picture'       => $listing->picture,
-                                            'created_at'    => $listing->created_at,
-                                            'averageRating' => round($averageRating, 1),
-
-                                            // Map polymorphic or generic gallery relationships
-                                            'images' => $listing->listingsimg->map(function ($image) {
-                                                return [
-                                                    'picturesmall' => $image->picturesmall,
-                                                    'alttext'      => $image->alttext,
-                                                ];
-                                            }),
-
-                                            // Merchant Profile Data Block
-                                            'seller' => [
-                                                'id'            => $user->id ?? null,
-                                                'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
-                                                'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
-                                                'created_at'    => $user ? $user->created_at->toIso8601String() : null,
-                                            ],
-                                        ],
-                                    ];
-                                });
-
-                                return [
-                                    'data' => $listingsData,
-                                ];
+                return $this->mapListingsData($listings, []);
             });
+        }
 
+        return response()->json([
+            'data' => $listingsData,
+        ]);
+    }
 
+    protected function mapListingsData($listings, array $favoriteIds)
+    {
+        return $listings->map(function ($listing) use ($favoriteIds) {
+            $user = $listing->user;
+            $userStore = $user ? $user->onlinestore : null;
 
+            $totalReviews = $listing->review->count();
+            $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 0;
 
+            return [
+                'type' => 'listings',
+                'id'   => $listing->id,
+                'attributes' => [
+                    'title'         => $listing->title,
+                    'price'         => $listing->price,
+                    'currency'      => $listing->currency ?? 'MAD',
+                    'per'           => $listing->per ?? 'day',
+                    'city'          => $listing->city,
+                    'id'            => $listing->id,
+                    'phone'         => $listing->phone,
+                    'category'      => 'activities',
+                    'url'           => $listing->url,
+                    'picture'       => $listing->picture,
+                    'created_at'    => $listing->created_at,
+                    'averageRating' => round($averageRating, 1),
 
+                    // Map plain boolean checking standard directly into response nodes
+                    'is_favorited'  => in_array($listing->id, $favoriteIds),
 
-                    $authuser = Auth::user();
+                    'images' => $listing->listingsimg->map(function ($image) {
+                        return [
+                            'picturesmall' => $image->picturesmall,
+                            'alttext'      => $image->alttext,
+                        ];
+                    }),
 
-
-
-                    if ($authuser) {
-                                $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-                                // 🌟 Simplified structure mapping directly to the polymorphic global table model
-                                $favoriteCategories = $favorites->map(function ($favorite) {
-                                    return [
-                                        'category' => $favorite->category ?? 'activities',
-                                        'id'       => $favorite->listing_id, // Refactored table reference matching your unified schema
-                                    ];
-                                })->toArray();
-
-                                $responseData['favorites'] = $favoriteCategories;
-                    }
-
-
-
-
-                    return response()->json($responseData);
-
-
-
-
-
-
+                    'seller' => [
+                        'id'            => $user->id ?? null,
+                        'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                        'created_at'    => $user ? $user->created_at->toIso8601String() : null,
+                    ],
+                ],
+            ];
+        })->toArray();
     }
 
 }

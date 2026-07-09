@@ -26,11 +26,12 @@ class Favoritestore extends Model
 
 
 
-    public function onlinestore(): BelongsTo {
 
 
-        return $this->belongsTo(Onlinestore::class);
-       }
+
+       public function onlinestore(): BelongsTo {
+            return $this->belongsTo(Onlinestore::class, 'onlinestore_id');
+        }
 
 
 }

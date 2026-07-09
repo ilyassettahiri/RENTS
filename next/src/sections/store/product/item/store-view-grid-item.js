@@ -45,7 +45,7 @@ import ProductRating from '../../common/product-rating';
 dayjs.extend(relativeTime);
 
 
-export default function StoreViewGridItem({ product, sx, isFavorited, onFavoriteToggle, ...other }) {
+export default function StoreViewGridItem({ product, sx, ...other }) {
 
 
     const { currentLang } = useTranslate();
@@ -224,15 +224,11 @@ StoreViewGridItem.propTypes = {
   sx: PropTypes.object,
 
 
-  isFavorited: PropTypes.bool.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
 };
 
 
 
-StoreViewGridItem.defaultProps = {
-  favorites: [],
-};
+
 
 function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({

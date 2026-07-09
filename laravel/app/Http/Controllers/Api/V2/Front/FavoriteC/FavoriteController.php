@@ -48,1250 +48,194 @@ use App\Models\User;
 
 
 
-use App\Models\Surf  ;
-
-
-
-
-
-
-
-
-
-use App\Models\Tour  ;
-
-use App\Models\Excursion  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartment  ;
-
-
-
-use App\Models\Riad  ;
-
-use App\Models\Villa  ;
-
-
-use App\Models\Activity  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Service  ;
-
-
-
-use App\Models\Boat  ;
-
-use App\Models\Caravan  ;
-use App\Models\Car  ;
-
-use App\Models\Moto  ;
-use App\Models\Scooter  ;
-use App\Models\Taxiaeroport  ;
-use App\Models\Transportation  ;
-use App\Models\Velo  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class FavoriteController extends JsonApiController
 {
 
 
-    public function getFavorites(JsonApiRoute $route, Store $store )
+
+     public function getFavorites(JsonApiRoute $route, Store $store)
     {
         $authuser = Auth::user();
 
-
-        if ($authuser) {
-            $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-            // Create an array of objects containing category and id
-            $favoriteCategoriesAndIds = $favorites->map(function ($favorite) {
-                return [
-                    'category' => $favorite->category, // Assuming you have a 'category' field in your Favorite model
-                    'id' => $favorite->id,             // The ID of the listing or favorite item
-                ];
-            })->toArray();
-
-
+        if (!$authuser) {
+            return response()->json(['data' => [], 'favorites' => []]);
         }
 
+        // 1. Eager load using your exact model relationship names: 'listing.listingsimg' and 'listing.user'
+        $favorites = Favorite::with(['listing.listingsimg', 'listing.user'])
+            ->where('user_id', $authuser->id)
+            ->get();
+
+        // 2. Map flat IDs for swift frontend matching
+        $favoriteIds = $favorites->pluck('listing_id')->toArray();
+
+        // 3. Transform the unified collections payload structure
         $favoritelistingsData = $favorites->map(function ($favorite) {
-
-            $user = User::where('id', $favorite->user_id)->first();
-
-
-                    // Define a helper function to get the images based on the category
-                    $getImages = function ($favorite) {
-
-
-                        switch ($favorite->category) {
-
-
-
-
-                            case 'surf':
-                                return Surfsimg::where('surf_id', $favorite->surf_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-
-
-
-
-
-
-
-                            case 'tours':
-                                return Toursimg::where('tour_id', $favorite->tour_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-
-                            case 'apartments':
-                                return Apartmentsimg::where('apartment_id', $favorite->apartment_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-
-                            case 'riads':
-                                return Riadsimg::where('riad_id', $favorite->riad_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-                            case 'villas':
-                                return Villasimg::where('villa_id', $favorite->villa_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'activities':
-                                return Activitiesimg::where('activity_id', $favorite->activity_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-
-
-
-
-
-                            case 'services':
-                                return Servicesimg::where('service_id', $favorite->service_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-                            case 'excursions':
-                                return Excursionsimg::where('excursion_id', $favorite->excursion_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-
-
-
-
-                            case 'boats':
-                                return Boatsimg::where('boat_id', $favorite->boat_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-                            case 'caravans':
-                                return Caravansimg::where('caravan_id', $favorite->caravan_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'cars':
-                                return Carsimg::where('car_id', $favorite->car_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-
-                            case 'motorcycles':
-                                return Motosimg::where('moto_id', $favorite->moto_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'scooters':
-                                return Scootersimg::where('scooter_id', $favorite->scooter_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'airport-taxis':
-                                return Taxiaeroportsimg::where('taxiaeroport_id', $favorite->taxiaeroport_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'transportation':
-                                return Transportationsimg::where('transportation_id', $favorite->transportation_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            case 'bicycles':
-                                return Velosimg::where('velo_id', $favorite->velo_id)->get()->map(function ($image) {
-                                    return [
-                                        'picturesmall' => $image->picturesmall,
-                                        'alttext' => $image->alttext,
-                                    ];
-                                });
-                            default:
-                                return collect(); // Return an empty collection if no match
-                        }
-                    };
-
-
-
-            return [
-                'type' => 'favorites',
-                'id' => $favorite->id,
-                'attributes' => [
-                    'title' => $favorite->title,
-                    'price' => $favorite->price,
-                    'city' => $favorite->city,
-                    'id' => $favorite->id,
-
-                    'images' => $getImages($favorite),
-
-                    'category' => $favorite->category,
-                    'url' => $favorite->url,
-                    'created_at' => $favorite->listing_old,
-                    'picture' => $favorite->picture,
-
-                    'seller' => [
-                        'name' => $user->name,
-                        'profile_image' => $user->profile_image,
-                        'created_at' => $user->created_at->toIso8601String(),
-
-                    ],
-
-                ],
-            ];
-        });
-
-
-               // Ensure JSON:API compliance
-            return response()->json([
-                'data' => $favoritelistingsData,
-                'favorites' => $favoriteCategoriesAndIds,
-
-            ]);
-
-
-    }
-
-
-
-
-    public function createFavorite($category, $url, $id )
-    {
-
-
-            $authuser = Auth::user();
-
-
-
-
-            $existingFavorite = Favorite::where('user_id', $authuser->id)
-                ->where('url', $url)
-                ->first();
-
-
-
-            if ($existingFavorite) {
-
-
-
-                $existingFavorite->delete();
-
-                return response()->json(['favorite' => false]);
-
-
-
-
-
-
-            } else {
-
-
-
-
-
-
-
-            switch ($category) {
-
-
-
-
-
-
-
-
-
-
-                    case 'surf':
-
-
-
-
-
-
-                        $listingcategory = Surf::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'surf_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-
-
-
-
-
-                    case 'tours':
-
-
-
-
-
-                        $listingcategory = Tour::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'tour_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-                    case 'apartments':
-
-
-
-
-
-                        $listingcategory = Apartment::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'apartment_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'riads':
-
-
-
-
-
-
-                        $listingcategory = Riad::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'riad_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-                    case 'villas':
-
-
-
-
-
-                        $listingcategory = Villa::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'villa_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'activities':
-
-
-
-
-
-
-                        $listingcategory = Activity::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'activity_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'services':
-
-
-
-
-
-
-                        $listingcategory = Service::find($id);
-
-
-
-                        $favorite = Favorite::create([
-                            'user_id' => $authuser->id,
-                            'seller_id' => $listingcategory->user_id,
-                            'price' => $listingcategory->price,
-                            'title' => $listingcategory->title,
-
-                            'city' => $listingcategory->city,
-                            'listing_old' => $listingcategory->created_at,
-
-
-                            'url' => $url,
-                            'service_id' => $id,
-                            'picture' => $listingcategory->picture,
-                            'category' => $category,
-                            'status' => 'active',
-
-                        ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-
-                    case 'excursions':
-
-
-
-
-
-
-                        $listingcategory = Excursion::find($id);
-
-
-
-                        $favorite = Favorite::create([
-                            'user_id' => $authuser->id,
-                            'seller_id' => $listingcategory->user_id,
-                            'price' => $listingcategory->price,
-                            'title' => $listingcategory->title,
-
-                            'city' => $listingcategory->city,
-                            'listing_old' => $listingcategory->created_at,
-
-
-                            'url' => $url,
-                            'excursion_id' => $id,
-                            'picture' => $listingcategory->picture,
-                            'category' => $category,
-                            'status' => 'active',
-
-                        ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'boats':
-
-
-
-
-                        $listingcategory = Boat::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'boat_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-
-                    case 'caravans':
-
-
-
-
-
-                        $listingcategory = Caravan::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'caravan_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-                    case 'cars':
-
-
-
-
-
-                        $listingcategory = Car::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'car_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-
-                    case 'motorcycles':
-
-
-
-
-
-                        $listingcategory = Moto::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'moto_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-                    case 'scooters':
-
-
-
-
-
-                        $listingcategory = Scooter::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'scooter_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    case 'airport-taxis':
-
-
-
-
-
-
-                        $listingcategory = Taxiaeroport::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'taxiaeroport_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-                    case 'transportation':
-
-
-
-
-
-                        $listingcategory = Transportation::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'transportation_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-
-                    case 'bicycles':
-
-
-
-
-
-                        $listingcategory = Velo::find($id);
-
-
-
-                    $favorite = Favorite::create([
-                        'user_id' => $authuser->id,
-                        'seller_id' => $listingcategory->user_id,
-                        'price' => $listingcategory->price,
-                        'title' => $listingcategory->title,
-
-                        'city' => $listingcategory->city,
-                        'listing_old' => $listingcategory->created_at,
-
-
-                        'url' => $url,
-                        'velo_id' => $id,
-                        'picture' => $listingcategory->picture,
-                        'category' => $category,
-                        'status' => 'active',
-
-                    ]);
-
-
-
-
-
-
-
-
-                        break;
-
-
-
-
-
-
-                    default:
-                        // Default code
-                        break;
-                    }
-
-
-
-
-
-                return response()->json(['favorite' => true]);
-
-
+            $listing = $favorite->listing;
+
+            // Skip seamlessly if a listing has been purged or deleted from rents.ma
+            if (!$listing) {
+                return null;
             }
 
-    }
-
-
-
-    public function getFavoritestore(JsonApiRoute $route, Store $store )
-    {
-        $authuser = Auth::user();
-
-        $favorites = Favoritestore::where('user_id', $authuser->id)->get();
-
-        $favoriteIds = array_filter($favorites->pluck('id')->toArray());
-
-
-
-        $favoritelistingsData = $favorites->map(function ($favorite) {
-
-            $user = User::where('id', $favorite->user_id)->first();
-
-
-
+            $seller = $listing->user; // Uses your public function user() relation context
 
             return [
                 'type' => 'favorites',
-                'id' => $favorite->id,
+                'id' => $listing->id,
                 'attributes' => [
+                    'title'         => $listing->title,
+                    'price'         => $listing->price,
+                    'city'          => $listing->city,
+                    'id'            => $listing->id,
+                    'category'      => $listing->category,
+                    'url'           => $listing->url,
+                    'created_at'    => $listing->created_at->toIso8601String(),
+                    'per'           => $listing->per ?? 'day',
+                    'phone'         => $listing->phone ?? '',
+                    'averageRating' => $listing->averageRating ?? 5.0,
+                    'is_favorited'  => true,
 
-                    'name' => $favorite->name,
+                    // Maps cleanly using your public function listingsimg() HasMany relationship
+                    'images' => $listing->listingsimg->map(function ($image) {
+                        return [
+                            'picturesmall' => $image->picturesmall,
+                            'alttext'      => $image->alttext,
+                        ];
+                    }),
 
-
-
-                    'city' => $favorite->city,
-                    'id' => $favorite->id,
-
-                    'profile' => $favorite->profile_picture,
-
-
-                    'url' => $favorite->url,
-                    'created_at' => $favorite->listing_old,
-                    'picture' => $favorite->picture,
-
-
-
+                    'seller' => [
+                        'id'            => $seller?->id,
+                        'name'          => $seller?->name ?? 'User',
+                        'profile_image' => $seller?->profile_image,
+                        'created_at'    => $seller?->created_at?->toIso8601String(),
+                    ],
                 ],
             ];
-        });
+        })->filter()->values();
 
-
-               // Ensure JSON:API compliance
-            return response()->json([
-                'data' => $favoritelistingsData,
-                'favorites' => $favoriteIds,
-
-            ]);
-
-
+        return response()->json([
+            'data'      => $favoritelistingsData,
+            'favorites' => $favoriteIds,
+        ]);
     }
 
 
-    public function createFavoriteStore( $url, $id )
+
+    public function createFavorite($category, $id)
     {
-
-
         $authuser = Auth::user();
 
-
-
-
-        $existingFavorite = Favoritestore::where('user_id', $authuser->id)
-            ->where('url', $url)
+        // 1. Look for an existing favorite matching your new unified unique constraint
+        $existingFavorite = Favorite::where('user_id', $authuser->id)
+            ->where('listing_id', $id)
             ->first();
 
-
-
         if ($existingFavorite) {
-
-
-
             $existingFavorite->delete();
-
             return response()->json(['favorite' => false]);
-
-
-
-
-
-
-        } else {
-
-
-
-            $listingcategory = Onlinestore::find($id);
-
-
-
-            $favorite = Favoritestore::create([
-                'user_id' => $authuser->id,
-                'seller_id' => $listingcategory->user_id,
-
-
-
-                'name' => $listingcategory->name,
-                'profile_picture' => $listingcategory->profile_picture,
-
-
-                'city' => $listingcategory->city,
-                'listing_old' => $listingcategory->created_at,
-
-
-                'url' => $url,
-                'onlinestore_id' => $id,
-                'picture' => $listingcategory->picture,
-
-                'status' => 'active',
-
-            ]);
-
-            return response()->json(['favorite' => true]);
-
-
         }
 
+        // 2. Fetch the single source of truth directly from the centralized listings table
+        $listing = Listing::find($id);
 
+        if (!$listing) {
+            return response()->json(['message' => 'Listing not found'], 404);
+        }
+
+        // 3. Create the simplified relation record matching your updated database schema structure
+        Favorite::create([
+            'user_id'    => $authuser->id,
+            'seller_id'  => $listing->user_id, // Safely captures the merchant owner
+            'listing_id' => $listing->id,       // Unified foreign key constraint
+            'status'     => 'active',
+        ]);
+
+        return response()->json(['favorite' => true]);
     }
 
+
+
+    public function getFavoritestore(JsonApiRoute $route, Store $store)
+    {
+        $authuser = Auth::user();
+
+        if (!$authuser) {
+            return response()->json(['data' => [], 'favorites' => []]);
+        }
+
+        // 1. Eager load the underlying online store data matching rents.ma architectural standards
+        $favorites = Favoritestore::with(['onlinestore'])
+            ->where('user_id', $authuser->id)
+            ->get();
+
+        // 2. Map clean target store identity IDs array for frontend matching hooks
+        $favoriteIds = $favorites->pluck('onlinestore_id')->filter()->values()->toArray();
+
+        // 3. Construct payload using relational fields instead of duplicating table rows
+        $favoritelistingsData = $favorites->map(function ($favorite) {
+            $onlineStore = $favorite->onlinestore;
+
+            // Safe fallback loop step if store doesn't exist anymore
+            if (!$onlineStore) {
+                return null;
+            }
+
+            return [
+                'type' => 'favorites',
+                'id' => $onlineStore->id,
+                'attributes' => [
+                    'id'              => $onlineStore->id,
+                    'name'            => $onlineStore->name,
+                    'city'            => $onlineStore->city,
+                    'profile'         => $onlineStore->profile_picture,
+                    'picture'         => $onlineStore->picture,
+                    'url'             => $onlineStore->url,
+                    'created_at'      => $onlineStore->created_at->toIso8601String(),
+                    'is_favorited'    => true,
+                ],
+            ];
+        })->filter()->values();
+
+        return response()->json([
+            'data'      => $favoritelistingsData,
+            'favorites' => $favoriteIds,
+        ]);
+    }
+
+    public function createFavoriteStore($id)
+    {
+        $authuser = Auth::user();
+
+        if (!$authuser) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        // Check relationship table using core relational ID mapping constraints
+        $existingFavorite = Favoritestore::where('user_id', $authuser->id)
+            ->where('onlinestore_id', $id)
+            ->first();
+
+        if ($existingFavorite) {
+            $existingFavorite->delete();
+            return response()->json(['favorite' => false]);
+        }
+
+        $onlineStore = Onlinestore::find($id);
+
+        if (!$onlineStore) {
+            return response()->json(['message' => 'Store not found'], 404);
+        }
+
+        // Save simple relation nodes cleanly
+        Favoritestore::create([
+            'user_id'         => $authuser->id,
+            'seller_id'       => $onlineStore->user_id,
+            'onlinestore_id'  => $onlineStore->id,
+            'status'          => 'active',
+        ]);
+
+        return response()->json(['favorite' => true]);
+    }
 
 }

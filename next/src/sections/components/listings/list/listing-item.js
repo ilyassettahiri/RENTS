@@ -70,8 +70,11 @@ const StyledButton = styled((props) => (
 
 
 
-export default function ListingsItem({ tour, favorites = [], onFavoriteToggle }) {
-  const { attributes } = tour;
+export default function ListingsItem({ tour }) {
+
+
+  const { attributes, id: listingId } = tour;
+
   const { title, city,phone,per, price,seller,averageRating, created_at, category, url, id, images } = attributes;
 
 
@@ -93,9 +96,7 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
 
   const [opencall, setOpencall] = useState(null);
 
-
-  const isFavorite = favorites.some((favorite) => favorite.category === category && favorite.id === id);
-  const [favorite, setFavorite] = useState(isFavorite);
+  const [favorite, setFavorite] = useState(!!attributes.is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const router = useRouter();
@@ -113,16 +114,20 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        const response = await CrudService.createFavorite(category, url, id);
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
+        // Toggle optimization: flip UI instantly for snappy experience on rents.ma
+        setFavorite((prev) => !prev);
+
+        const response = await CrudService.createFavorite(category, listingId);
+
+        // Ensure state aligns with direct backend conversion response boolean
+        setFavorite(!!response.favorite);
       } catch (error) {
+        // Rollback state if network request fails
+        setFavorite((prev) => !prev);
         console.error('Failed to update favorite:', error);
       }
     });
-  }, [requireAuth, category, url, id, onFavoriteToggle]);
-
-
+  }, [requireAuth, category, listingId]);
 
 
 
@@ -135,10 +140,10 @@ export default function ListingsItem({ tour, favorites = [], onFavoriteToggle })
   }, [requireAuth, seller.id, router, paths.eCommerce.chat]);
 
 
-
+// Keep state matching backend if properties re-render from high level filters
   useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
+    setFavorite(!!attributes.is_favorited);
+  }, [attributes.is_favorited]);
 
   return (
       <>
@@ -421,8 +426,7 @@ ListingsItem.propTypes = {
 
     }).isRequired,
   }).isRequired,
-  favorites: PropTypes.array,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
 };
 
 ListingsItem.defaultProps = {

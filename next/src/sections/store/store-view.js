@@ -134,21 +134,7 @@ export default function StoreView({ params }) {
 
 
 
-  const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
-
-
-
-
-  const handleFavoriteTogglestore = useCallback((id, isFavorite) => {
-    setFavoritestore(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
 
 
@@ -209,8 +195,7 @@ export default function StoreView({ params }) {
           <StoreHero
 
               StoreData={storeData?.data}
-              isStoreFavorited={storeData?.data?.attributes?.is_favorited ?? false}
-              onFavoriteToggle={handleFavoriteTogglestore}
+
 
           />
         )}
@@ -310,7 +295,6 @@ export default function StoreView({ params }) {
               viewMode={viewMode}
               products={dataFiltered}
 
-              onFavoriteToggle={handleFavoriteToggle}
             />
           </Box>
         </Stack>

@@ -70,6 +70,10 @@ class Listing extends Model
     }
 
 
+    public function seller()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
 
 

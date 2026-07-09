@@ -536,35 +536,35 @@ class CrudService {
 
     // Listing Review
     createReview = async (payload,category, url) => {
-      const endpoint = `listings/${category}/${url}`;
+      const endpoint = `reviews/${category}/${url}`;
       return HttpService.post(endpoint, payload);
     };
 
 
     // Listing Review Helpful
     createReviewHelpful = async (payload, category, url, reviewId) => {
-      const endpoint = `listings/${category}/${url}/reviews/${reviewId}/like`;
+      const endpoint = `helpful/${category}/${url}/reviews/${reviewId}/like`;
       return HttpService.post(endpoint, payload);
     };
 
         // Listing Review Reply
     createReviewReply = async (payload, category, url, reviewId) => {
-      const endpoint = `listings/${category}/${url}/reviews/${reviewId}/reply`;
+      const endpoint = `reviews/${category}/${url}/reviews/${reviewId}/reply`;
       return HttpService.post(endpoint, payload);
     };
 
 
     // Listing Favorite
-    createFavorite = async (category, url, id) => {
-      const endpoint = `listings/${category}/${url}/${id}`;
+    createFavorite = async (category, id) => {
+      const endpoint = `favorite/${category}/${id}`;
       return HttpService.post(endpoint);
     };
 
 
 
     // Listing Favorite
-    createFavoriteStore = async ( url, id) => {
-      const endpoint = `stores/${url}/${id}`;
+    createFavoriteStore = async (id) => {
+      const endpoint = `favoritestore/${id}`;
       return HttpService.post(endpoint);
     };
 

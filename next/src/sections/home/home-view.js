@@ -176,7 +176,6 @@ export default function HomeView({ homeData }) {
 
 
 
-  const [favorites, setFavorites] = useState(homeData?.favorites || []);
 
 
 
@@ -235,14 +234,6 @@ export default function HomeView({ homeData }) {
 
 
 
-
-
-
-  const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
 
 
@@ -385,7 +376,7 @@ export default function HomeView({ homeData }) {
 
 
 
-              <ListingList tours={velos} favorites={favorites} loading={false} onFavoriteToggle={handleFavoriteToggle} />
+              <ListingList tours={velos}  loading={false} />
 
 
 
@@ -413,6 +404,6 @@ HomeView.propTypes = {
   homeData: PropTypes.shape({
     data: PropTypes.array,
 
-    favorites: PropTypes.array,
+
   }),
 };

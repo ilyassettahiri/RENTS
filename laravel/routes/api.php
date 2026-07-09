@@ -469,15 +469,15 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
     Route::get('listingpic/{category}/{url}', [DetailListingFrontController::class, 'getListingpic']);
 
-    Route::post('listings/{category}/{url}', [DetailListingFrontController::class, 'createReview']);
-    Route::post('listings/{category}/{url}/reviews/{reviewId}/like', [DetailListingFrontController::class, 'addToHelpful']);
+    Route::post('reviews/{category}/{url}', [DetailListingFrontController::class, 'createReview']);
+    Route::post('helpful/{category}/{url}/reviews/{reviewId}/like', [DetailListingFrontController::class, 'addToHelpful']);
 
-    Route::post('listings/{category}/{url}/reviews/{reviewId}/reply', [DetailListingFrontController::class, 'createReviewReply']);
+    Route::post('reviews/{category}/{url}/reviews/{reviewId}/reply', [DetailListingFrontController::class, 'createReviewReply']);
 
     // Favorite
-    Route::post('listings/{category}/{url}/{id}', [FavoriteController::class, 'createFavorite']);
+    Route::post('favorite/{category}/{id}', [FavoriteController::class, 'createFavorite']);
 
-    Route::post('stores/{url}/{id}', [FavoriteController::class, 'createFavoriteStore']);
+    Route::post('favoritestore/{id}', [FavoriteController::class, 'createFavoriteStore']);
 
 
     Route::get('/favorites', [FavoriteController::class, 'getFavorites']);

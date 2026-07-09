@@ -26,11 +26,9 @@ class Favorite extends Model
 
 
 
-
-   // ✅ Centralized Listing Link
-    public function listing(): BelongsTo
+    public function listing()
     {
-        return $this->belongsTo(Listing::class);
+        return $this->belongsTo(Listing::class, 'listing_id');
     }
 
 

@@ -10,11 +10,14 @@ import ListingsItemSkeleton from 'src/sections/components/listings/list/listings
 
 const ITEMS_PER_PAGE = 16;
 
-export default function ListingsList({ tours, loading, favorites, onFavoriteToggle,
+export default function ListingsList({ tours, loading,
+
 
   pagination,
   onPageChange,
   columns = 4 }) {
+
+
 
 
    const handlePageChange = (event, value) => {
@@ -43,8 +46,7 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
             <ListingItem
               key={tour.id}
               tour={tour}
-              favorites={favorites}
-              onFavoriteToggle={onFavoriteToggle}
+
             />
           ) : (
             <ListingsItemSkeleton key={index} />
@@ -78,8 +80,6 @@ export default function ListingsList({ tours, loading, favorites, onFavoriteTogg
 ListingsList.propTypes = {
   tours: PropTypes.array.isRequired,
   loading: PropTypes.bool,
-  favorites: PropTypes.array.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
 
   pagination: PropTypes.shape({
     currentPage: PropTypes.number,

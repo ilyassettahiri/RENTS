@@ -12,7 +12,7 @@ import StoreViewGridItem from '../item/store-view-grid-item';
 import StoreViewListItemSkeleton from '../item/store-view-list-item-skeleton';
 import StoreViewGridItemSkeleton from '../item/store-view-grid-item-skeleton';
 
-export default function StoreList({ loading, viewMode, products , onFavoriteToggle,}) {
+export default function StoreList({ loading, viewMode, products }) {
   const [page, setPage] = useState(1);
   const itemsPerPage = 30;
 
@@ -41,8 +41,7 @@ export default function StoreList({ loading, viewMode, products , onFavoriteTogg
               <StoreViewGridItem
                 key={product.id}
                 product={product}
-                favorites={product?.attributes?.is_favorited ?? []}
-                onFavoriteToggle={onFavoriteToggle}
+
 
               />
             ) : (
@@ -57,8 +56,7 @@ export default function StoreList({ loading, viewMode, products , onFavoriteTogg
               <StoreViewListItem
                 key={product.id}
                 product={product}
-                isFavorited={product?.attributes?.is_favorited ?? false}
-                onFavoriteToggle={onFavoriteToggle}
+
 
               />
             ) : (
@@ -89,5 +87,5 @@ StoreList.propTypes = {
   loading: PropTypes.bool,
   products: PropTypes.array,
   viewMode: PropTypes.string,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
 };

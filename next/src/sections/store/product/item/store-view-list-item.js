@@ -49,7 +49,7 @@ dayjs.extend(relativeTime);
 
 
 
-export default function StoreViewListItem({ product, isFavorited, onFavoriteToggle, ...other }) {
+export default function StoreViewListItem({ product, ...other }) {
 
 
 
@@ -240,15 +240,9 @@ StoreViewListItem.propTypes = {
     }),
   }),
 
-
-  isFavorited: PropTypes.bool.isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
 };
 
 
-StoreViewListItem.defaultProps = {
-  favorites: [],
-};
 
 
 function CarouselBasic1({ data, category, title, url, city, paths }) {
