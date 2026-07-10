@@ -58,13 +58,14 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
 
+   const { attributes } = product;
 
 
 
-  const { id, category, url, city, title  } = product.attributes;
+  const { id, category, url, city,is_favorited, title  } = product.attributes;
 
 
-  const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+  const [favorite, setFavorite] = useState(!!is_favorited);
 
 
   const getHref = () => {
@@ -115,11 +116,10 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
   }, [requireAuth, category, id]);
 
 
-// Keep state matching backend if properties re-render from high level filters
-  useEffect(() => {
-    setFavorite(!!attributes.is_favorited);
-  }, [attributes.is_favorited]);
 
+  useEffect(() => {
+    setFavorite(!!is_favorited); //  Fixed
+  }, [is_favorited]);
 
 
 
@@ -223,7 +223,7 @@ StoreViewGridItem.propTypes = {
       id: PropTypes.number,
       city: PropTypes.string,
       per: PropTypes.string,
-
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
 
 
 

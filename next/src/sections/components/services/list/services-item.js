@@ -81,22 +81,17 @@ const StyledButton = styled((props) => (
 
 export default function ServiceItem({ job }) {
 
-console.log('--- Incoming ServiceItem Data ---', {
-    rawJob: job,
-    id: job?.id,
-    attributes: job?.attributes,
-    isFavorited: job?.attributes?.is_favorited,
-  });
+
 
     const { currentLang } = useTranslate();
 
 
   const paths = getPaths(currentLang.value);
 
-  const { attributes, id: listingId } = job;
+  const { attributes } = job;
 
 
-  const { title, city,phone, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
+  const { title, city,phone, averageRating,per,is_favorited, price,seller, created_at, category, url, id, images } = attributes;
 
   const router = useRouter();
 
@@ -113,7 +108,7 @@ console.log('--- Incoming ServiceItem Data ---', {
 
   const [opencall, setOpencall] = useState(null);
 
-    const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+    const [favorite, setFavorite] = useState(is_favorited);
 
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
@@ -159,7 +154,7 @@ console.log('--- Incoming ServiceItem Data ---', {
           // Toggle optimization: flip UI instantly for snappy experience on rents.ma
           setFavorite((prev) => !prev);
 
-          const response = await CrudService.createFavorite(category, listingId);
+          const response = await CrudService.createFavorite(category, id);
 
           // Ensure state aligns with direct backend conversion response boolean
           setFavorite(!!response.favorite);
@@ -169,13 +164,13 @@ console.log('--- Incoming ServiceItem Data ---', {
           console.error('Failed to update favorite:', error);
         }
       });
-    }, [requireAuth, category, listingId]);
+    }, [requireAuth, category, id]);
 
 
   // Keep state matching backend if properties re-render from high level filters
     useEffect(() => {
-      setFavorite(!!attributes.is_favorited);
-    }, [attributes.is_favorited]);
+      setFavorite(is_favorited);
+    }, [is_favorited]);
 
 
 
@@ -506,6 +501,7 @@ ServiceItem.propTypes = {
       city: PropTypes.string.isRequired,
       phone: PropTypes.string.isRequired,
 
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       per: PropTypes.string.isRequired,
 
       category: PropTypes.string.isRequired,

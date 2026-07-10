@@ -69,19 +69,19 @@ const StyledButton = styled((props) => (
 export default function StoreHero({ StoreData }) {
 
 
-    const {t, currentLang } = useTranslate();
+  const {t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
   const { attributes } = StoreData;
-  const { name,seller,id, city,phone,zip, average_rating ,address,picture, created_at, category, url, total_reviews, profile } = attributes;
+  const { name,seller,id, is_favorited, city,phone,zip, average_rating ,address,picture, created_at, category, url, total_reviews, profile } = attributes;
 
   const year = dayjs(created_at).format('YYYY');
 
   const router = useRouter();
 
   const [opencall, setOpencall] = useState(null);
-  const [isFavorited, setIsFavorited] = useState(!!attributes.is_favorited);
+  const [isFavorited, setIsFavorited] = useState(is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
@@ -131,32 +131,23 @@ export default function StoreHero({ StoreData }) {
   }, []);
 
 
-const handleChangeFavorite = useCallback(() => {
+  const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        // Optimistic toggle state switch
         setIsFavorited((prev) => !prev);
 
-        // 🎯 FIXED: Now hitting the optimized endpoint with just the single ID payload parameter
         const response = await CrudService.createFavoriteStore(id);
-
         setIsFavorited(!!response.favorite);
-
-        if (onFavoriteToggle) {
-          onFavoriteToggle(id, !!response.favorite);
-        }
       } catch (error) {
-        // Rollback on failure state
         setIsFavorited((prev) => !prev);
         console.error('Failed to update store favorite:', error);
       }
     });
-  }, [requireAuth, id, onFavoriteToggle]);
+  }, [requireAuth, id]);
 
-  // Keep state matching backend response properties if parent context items update
   useEffect(() => {
-    setIsFavorited(!!attributes.is_favorited);
-  }, [attributes.is_favorited]);
+    setIsFavorited(is_favorited);
+  }, [is_favorited]);
 
 
 
@@ -479,6 +470,8 @@ const handleChangeFavorite = useCallback(() => {
 
 
 StoreHero.propTypes = {
+
+
   StoreData: PropTypes.shape({
     attributes: PropTypes.shape({
       name: PropTypes.string.isRequired,
@@ -491,9 +484,9 @@ StoreHero.propTypes = {
       address: PropTypes.string.isRequired,
       zip: PropTypes.string.isRequired,
       id: PropTypes.number.isRequired,
-
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       seller: PropTypes.array.isRequired,
-
+      seller: PropTypes.object.isRequired,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
       total_reviews: PropTypes.number.isRequired,

@@ -54,7 +54,7 @@ export default function StoreViewListItem({ product, ...other }) {
 
 
 
-    const { currentLang } = useTranslate();
+  const { currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -64,13 +64,13 @@ export default function StoreViewListItem({ product, ...other }) {
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
 
+   const { attributes } = product;
 
 
 
-  const { id, category, url, city, title } = product.attributes;
+  const { id, category, url, is_favorited, city, title } = product.attributes;
 
-    const [favorite, setFavorite] = useState(!!attributes.is_favorited);
-
+  const [favorite, setFavorite] = useState(!!is_favorited);
 
 
   const getHref = () => {
@@ -120,12 +120,9 @@ export default function StoreViewListItem({ product, ...other }) {
   }, [requireAuth, category, id]);
 
 
-// Keep state matching backend if properties re-render from high level filters
   useEffect(() => {
-    setFavorite(!!attributes.is_favorited);
-  }, [attributes.is_favorited]);
-
-
+    setFavorite(!!is_favorited); //  Fixed
+  }, [is_favorited]);
 
 
 
@@ -244,6 +241,7 @@ StoreViewListItem.propTypes = {
       price: PropTypes.number,
       per: PropTypes.string,
 
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       images: PropTypes.array.isRequired,
       id: PropTypes.number,
       city: PropTypes.string,

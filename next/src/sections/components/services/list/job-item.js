@@ -68,10 +68,10 @@ export default function JobItem({ job }) {
 
 
 
-    const { attributes, id: listingId } = job;
+   const { attributes } = job;
 
 
-  const { title, city,phone, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
+  const { title, is_favorited, city,phone, picture, averageRating,per, price,seller, created_at, category, url, id, images } = attributes;
 
 
   const router = useRouter();
@@ -89,7 +89,7 @@ export default function JobItem({ job }) {
 
   const [opencall, setOpencall] = useState(null);
 
-    const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+    const [favorite, setFavorite] = useState(is_favorited);
 
 
 
@@ -126,7 +126,7 @@ export default function JobItem({ job }) {
           // Toggle optimization: flip UI instantly for snappy experience on rents.ma
           setFavorite((prev) => !prev);
 
-          const response = await CrudService.createFavorite(category, listingId);
+          const response = await CrudService.createFavorite(category, id);
 
           // Ensure state aligns with direct backend conversion response boolean
           setFavorite(!!response.favorite);
@@ -136,13 +136,13 @@ export default function JobItem({ job }) {
           console.error('Failed to update favorite:', error);
         }
       });
-    }, [requireAuth, category, listingId]);
+    }, [requireAuth, category, id]);
 
 
   // Keep state matching backend if properties re-render from high level filters
     useEffect(() => {
-      setFavorite(!!attributes.is_favorited);
-    }, [attributes.is_favorited]);
+      setFavorite(is_favorited);
+    }, [is_favorited]);
 
 
 
@@ -402,6 +402,7 @@ JobItem.propTypes = {
       price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       city: PropTypes.string.isRequired,
       picture: PropTypes.string.isRequired,
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
 
       phone: PropTypes.string.isRequired,
 

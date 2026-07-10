@@ -72,10 +72,10 @@ const StyledButton = styled((props) => (
 
 export default function ListingsItem({ tour }) {
 
+   const { attributes } = tour;
 
-  const { attributes, id: listingId } = tour;
 
-  const { title, city,phone,per, price,seller,averageRating, created_at, category, url, id, images } = attributes;
+  const { title, city,phone,per, is_favorited, price,seller,averageRating, created_at, category, url, id, images } = attributes;
 
 
   const { currentLang } = useTranslate();
@@ -96,7 +96,7 @@ export default function ListingsItem({ tour }) {
 
   const [opencall, setOpencall] = useState(null);
 
-  const [favorite, setFavorite] = useState(!!attributes.is_favorited);
+  const [favorite, setFavorite] = useState(is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const router = useRouter();
@@ -117,7 +117,7 @@ export default function ListingsItem({ tour }) {
         // Toggle optimization: flip UI instantly for snappy experience on rents.ma
         setFavorite((prev) => !prev);
 
-        const response = await CrudService.createFavorite(category, listingId);
+        const response = await CrudService.createFavorite(category, id);
 
         // Ensure state aligns with direct backend conversion response boolean
         setFavorite(!!response.favorite);
@@ -127,13 +127,13 @@ export default function ListingsItem({ tour }) {
         console.error('Failed to update favorite:', error);
       }
     });
-  }, [requireAuth, category, listingId]);
+  }, [requireAuth, category, id]);
 
 
 // Keep state matching backend if properties re-render from high level filters
   useEffect(() => {
-    setFavorite(!!attributes.is_favorited);
-  }, [attributes.is_favorited]);
+    setFavorite(is_favorited);
+  }, [is_favorited]);
 
 
   const handleChatClick = useCallback(() => {
@@ -417,6 +417,7 @@ ListingsItem.propTypes = {
       averageRating: PropTypes.number.isRequired,
       per: PropTypes.string.isRequired,
 
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       created_at: PropTypes.string.isRequired,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
