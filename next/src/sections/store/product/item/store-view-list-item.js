@@ -64,7 +64,6 @@ export default function StoreViewListItem({ product, ...other }) {
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
 
-   const { attributes } = product;
 
 
 

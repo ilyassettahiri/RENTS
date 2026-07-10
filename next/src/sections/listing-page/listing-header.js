@@ -72,14 +72,15 @@ const StyledButton = styled((props) => (
 
 
 
-export default function ListingHeader({ tour, seller, favorites = [], onFavoriteToggle }) {
+export default function ListingHeader({ tour, seller }) {
   const { attributes } = tour;
-  const { title, city,phone, created_at, average_rating, total_reviews,category,url, id } = attributes;
+  const { title, city,phone, created_at, average_rating, total_reviews,category,url,is_favorited, id } = attributes;
   const { name, profile_image, id: sellerId, url: sellerUrl, created_at : sellerCreated_at  } = seller;
 
+  const [favorite, setFavorite] = useState(is_favorited);
 
 
-    const {t, currentLang } = useTranslate();
+  const {t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -99,8 +100,7 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  const isFavorite = favorites.includes(id);
-  const [favorite, setFavorite] = useState(isFavorite);
+
   const router = useRouter();
 
 
@@ -122,17 +122,6 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        const response = await CrudService.createFavorite(category, url, id);
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
-      } catch (error) {
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, url, id, onFavoriteToggle]);
 
 
   const handleChatClick = useCallback(() => {
@@ -170,9 +159,31 @@ export default function ListingHeader({ tour, seller, favorites = [], onFavorite
 
 
 
-  useEffect(() => {
-    setFavorite(isFavorite); // Ensure state is updated when favorites prop changes
-  }, [isFavorite]);
+  const handleChangeFavorite = useCallback(() => {
+      requireAuth(async () => {
+        try {
+          // Toggle optimization: flip UI instantly for snappy experience on rents.ma
+          setFavorite((prev) => !prev);
+
+          const response = await CrudService.createFavorite(category, id);
+
+          // Ensure state aligns with direct backend conversion response boolean
+          setFavorite(!!response.favorite);
+        } catch (error) {
+          // Rollback state if network request fails
+          setFavorite((prev) => !prev);
+          console.error('Failed to update favorite:', error);
+        }
+      });
+    }, [requireAuth, category, id]);
+
+
+  // Keep state matching backend if properties re-render from high level filters
+    useEffect(() => {
+      setFavorite(is_favorited);
+    }, [is_favorited]);
+
+
 
 
   return (
@@ -499,6 +510,7 @@ ListingHeader.propTypes = {
       id: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
 
+      is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
 
       created_at: PropTypes.string.isRequired,
       average_rating: PropTypes.number.isRequired,
@@ -506,8 +518,7 @@ ListingHeader.propTypes = {
     }).isRequired,
   }).isRequired,
 
-  favorites: PropTypes.array,
-  onFavoriteToggle: PropTypes.func.isRequired,
+
 
   seller: PropTypes.shape({
     profile_image: PropTypes.string,
@@ -523,6 +534,3 @@ ListingHeader.propTypes = {
   }).isRequired,
 };
 
-ListingHeader.defaultProps = {
-  favorites: [],
-};

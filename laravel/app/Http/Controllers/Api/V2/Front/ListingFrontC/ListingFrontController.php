@@ -139,36 +139,39 @@ class ListingFrontController extends JsonApiController
 
 
 
-    private function getCityRecommendations($category, $cityName)
-    {
-        return Listing::with('review')
-            ->where('category', $category)
-            ->where('city', $cityName)
-            ->orderBy('created_at', 'desc')
-            ->take(12)
-            ->get()
-            ->map(function ($recentlisting) use ($category) {
-                $totalReviews = $recentlisting->review->count();
-                $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 5;
+        private function getCityRecommendations($category, $cityName, array $favoriteIds = [])
+        {
+            return Listing::with('review')
+                ->where('category', $category)
+                ->where('city', $cityName)
+                ->orderBy('created_at', 'desc')
+                ->take(12)
+                ->get()
+                ->map(function ($recentlisting) use ($category, $favoriteIds) {
+                    $totalReviews = $recentlisting->review->count();
+                    $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 5;
 
-                return [
-                    'attributes' => [
-                        'title'         => $recentlisting->title,
-                        'price'         => $recentlisting->price,
-                        'per'           => $recentlisting->per ?? 'day',
-                        'currency'      => $recentlisting->currency ?? 'MAD',
-                        'city'          => $recentlisting->city,
-                        'id'            => $recentlisting->id,
-                        'category'      => $category,
-                        'url'           => $recentlisting->url,
-                        'created_at'    => $recentlisting->created_at->toIso8601String(),
-                        'picture'       => $recentlisting->picture,
-                        'averageRating' => round($averageRating, 1),
-                        'totalReviews'  => $totalReviews,
-                    ],
-                ];
-            });
-    }
+                    return [
+                        'attributes' => [
+                            'title'         => $recentlisting->title,
+                            'price'         => $recentlisting->price,
+                            'per'           => $recentlisting->per ?? 'day',
+                            'currency'      => $recentlisting->currency ?? 'MAD',
+                            'city'          => $recentlisting->city,
+                            'id'            => $recentlisting->id,
+                            'category'      => $category,
+                            'url'           => $recentlisting->url,
+                            'created_at'    => $recentlisting->created_at->toIso8601String(),
+                            'picture'       => $recentlisting->picture,
+                            'averageRating' => round($averageRating, 1),
+                            'totalReviews'  => $totalReviews,
+
+                            // Pure boolean flag matched natively inside React frontend architecture now
+                            'is_favorited'  => in_array($recentlisting->id, $favoriteIds),
+                        ],
+                    ];
+                });
+        }
 
 
 
@@ -185,16 +188,12 @@ class ListingFrontController extends JsonApiController
         $favoriteIds = [];
 
         if ($authuser) {
-            $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-            // 🌟 Simplified structure mapping directly to the polymorphic global table model
-            $favoriteIds = $favorites->map(function ($favorite) {
-                return [
-                    'category' => $favorite->category ?? 'listing',
-                    'id'       => $favorite->listing_id,
-                ];
-            })->toArray();
+            $favoriteIds = Favorite::where('user_id', $authuser->id)
+                ->pluck('listing_id')
+                ->map(fn($id) => (int)$id)
+                ->toArray();
         }
+
 
         // 🌍 Querying your centralized table filtered dynamically by category and url parameters
         $listingcategory = Listing::with([
@@ -752,6 +751,8 @@ class ListingFrontController extends JsonApiController
                 'category'    => $category,
                 'url'         => $url,
 
+                'is_favorited'  => in_array($listingcategory->id, $favoriteIds),
+
                 // QA fields
                 'questiona'   => $listingcategory->questiona,
                 'answera'     => $listingcategory->answera,
@@ -828,7 +829,7 @@ class ListingFrontController extends JsonApiController
                     ->orderBy('created_at', 'desc')
                     ->take(10)
                     ->get()
-                    ->map(function ($recentlisting) use ($category) {
+                    ->map(function ($recentlisting) use ($category, $favoriteIds) {
                         $recentUser = $recentlisting->user;
                         $recentStore = $recentUser ? $recentUser->onlinestore : null;
 
@@ -855,7 +856,7 @@ class ListingFrontController extends JsonApiController
                                 'url'        => $recentlisting->url,
                                 'created_at' => $recentlisting->created_at->toIso8601String(),
                                 'picture'    => $recentlisting->picture,
-
+                                'is_favorited'  => in_array($recentlisting->id, $favoriteIds),
                                 'images' => $recentlisting->listingsimg->map(function ($image) {
                                     return [
                                         'picturesmall' => $image->picturesmall,
@@ -884,9 +885,7 @@ class ListingFrontController extends JsonApiController
             'data' => $listingsData,
         ];
 
-        if (!empty($favoriteIds)) {
-            $responseData['favorites'] = $favoriteIds;
-        }
+
 
         return response()->json($responseData);
 

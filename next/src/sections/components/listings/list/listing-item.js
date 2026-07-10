@@ -74,7 +74,6 @@ export default function ListingsItem({ tour }) {
 
    const { attributes } = tour;
 
-
   const { title, city,phone,per, is_favorited, price,seller,averageRating, created_at, category, url, id, images } = attributes;
 
 
@@ -430,9 +429,7 @@ ListingsItem.propTypes = {
 
 };
 
-ListingsItem.defaultProps = {
-  favorites: [],
-};
+
 
 // CarouselBasic1 Component
 

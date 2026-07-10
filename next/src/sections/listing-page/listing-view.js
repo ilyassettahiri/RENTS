@@ -75,7 +75,6 @@ export default function ListingView({ params, listingData}) {
   const { t } = useTranslation();
 
 
-  const [favorites, setFavorites] = useState(listingData.favorites || []);
 
 
 
@@ -99,14 +98,6 @@ export default function ListingView({ params, listingData}) {
     };
   }, [listingData]);
 
-
-
-
-  const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
-    );
-  }, []);
 
 
 
@@ -168,8 +159,7 @@ export default function ListingView({ params, listingData}) {
                 <ListingHeader
                   tour={listingData.data}
                   seller={memoizedListingData.seller}
-                  favorites={favorites}
-                  onFavoriteToggle={handleFavoriteToggle}
+
                 />
 
 

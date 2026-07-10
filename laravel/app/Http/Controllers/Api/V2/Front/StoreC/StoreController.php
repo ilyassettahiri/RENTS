@@ -197,7 +197,7 @@ class StoreController extends JsonApiController
 
                                     'city' => $listing->city,
 
-
+                                    'id' => $listing->id,
 
                                     'created_at' => $listing->created_at,
 

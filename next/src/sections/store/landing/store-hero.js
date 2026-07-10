@@ -485,7 +485,7 @@ StoreHero.propTypes = {
       zip: PropTypes.string.isRequired,
       id: PropTypes.number.isRequired,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
-      seller: PropTypes.array.isRequired,
+
       seller: PropTypes.object.isRequired,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,

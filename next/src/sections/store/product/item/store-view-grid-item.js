@@ -58,7 +58,6 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
 
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
 
-   const { attributes } = product;
 
 
 

@@ -138,9 +138,14 @@ class SearchController extends JsonApiController
             $authuser = Auth::user();
             $perPage = 16;
             $favoriteCategories = [];
+            $favoriteIds = [];
 
             // Pre-extract favorite references for authenticated requests
             if ($authuser) {
+                $favoriteIds = Favorite::where('user_id', $authuser->id)
+                    ->pluck('listing_id')
+                    ->toArray();
+
                 $favoriteCategories = $this->getUserFavoriteMap($authuser->id);
             }
 
@@ -171,9 +176,12 @@ class SearchController extends JsonApiController
             $query->orderBy('created_at', 'desc');
             $listings = $query->paginate($perPage);
 
-            $listingsData = $listings->map(function ($listing) {
-                return $this->transformListingToResource($listing);
-            });
+            // Convert listing collection into the dynamic structured response mapping
+            $listingsData = $listings->map(function ($listing) use ($favoriteIds) {
+                $resource = $this->transformListingToResource($listing);
+                $resource['attributes']['is_favorited'] = in_array($listing->id, $favoriteIds);
+                return $resource;
+            })->toArray();
 
             $responseData = [
                 'data' => $listingsData,
@@ -192,6 +200,7 @@ class SearchController extends JsonApiController
             return response()->json($responseData);
         }
 
+
         public function getSearchCity(Request $request, $city)
         {
             $searchKeyword = $request->query('searchKeyword');
@@ -200,8 +209,13 @@ class SearchController extends JsonApiController
 
             $authuser = Auth::user();
             $favoriteCategories = [];
+            $favoriteIds = [];
 
             if ($authuser) {
+                $favoriteIds = Favorite::where('user_id', $authuser->id)
+                    ->pluck('listing_id')
+                    ->toArray();
+
                 $favoriteCategories = $this->getUserFavoriteMap($authuser->id);
             }
 
@@ -230,9 +244,12 @@ class SearchController extends JsonApiController
 
             $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
-            $listingsData = $listings->map(function ($listing) {
-                return $this->transformListingToResource($listing);
-            });
+            // Map through resources dynamically applying the user favorited tracking flags
+            $listingsData = $listings->map(function ($listing) use ($favoriteIds) {
+                $resource = $this->transformListingToResource($listing);
+                $resource['attributes']['is_favorited'] = in_array($listing->id, $favoriteIds);
+                return $resource;
+            })->toArray();
 
             $responseData = [
                 'data' => $listingsData,
@@ -251,15 +268,15 @@ class SearchController extends JsonApiController
             return response()->json($responseData);
         }
 
+
         public function getSearchCategory(Request $request, $city, $category)
         {
-            $category = str_replace('-for-rent', '', $category);
             $page = $request->query('page', 1);
             $perPage = 16;
 
             $cacheKey = "search_category_{$city}_{$category}_page_{$page}";
 
-            // Execute standard payload structural compilation inside caching rules
+            // 1. Fetch base results out of cache
             $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page) {
                 $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
                     ->where('category', $category);
@@ -273,7 +290,7 @@ class SearchController extends JsonApiController
 
                 $listingsData = $listings->map(function ($listing) {
                     return $this->transformListingToResource($listing);
-                });
+                })->toArray(); // Converted to array safely for nested mutation below
 
                 return [
                     'data' => $listingsData,
@@ -286,9 +303,22 @@ class SearchController extends JsonApiController
                 ];
             });
 
+            // 2. Dynamically map 'is_favorited' boolean onto listings based on user auth state
             $authuser = Auth::user();
+            $favoriteIds = [];
+
             if ($authuser) {
+                $favoriteIds = Favorite::where('user_id', $authuser->id)
+                    ->pluck('listing_id')
+                    ->toArray();
+
+                // Keep your backwards-compatible fallback mapping array for safety if the frontend expects it
                 $cachedPayload['favorites'] = $this->getUserFavoriteMap($authuser->id);
+            }
+
+            // 3. Inject the explicit boolean flag onto each listing's attribute block
+            foreach ($cachedPayload['data'] as &$item) {
+                $item['attributes']['is_favorited'] = in_array($item['id'], $favoriteIds);
             }
 
             return response()->json($cachedPayload);
@@ -323,11 +353,14 @@ class SearchController extends JsonApiController
                     'created_at'    => $listing->created_at,
                     'picture'       => $listing->picture,
 
+                    // Default to false within cache storage state
+                    'is_favorited'  => false,
+
                     'images' => $listing->listingsimg->map(function ($image) {
                         return [
                             'picturesmall' => $image->picturesmall,
                             'alttext'      => $image->alttext,
-                        ];
+                                ];
                     }),
 
                     'seller' => [
@@ -340,28 +373,13 @@ class SearchController extends JsonApiController
             ];
         }
 
-        /**
-         * Returns backward compatible listing array references mapping down into standard structure
-         */
-        protected function getUserFavoriteMap($userId)
+       protected function getUserFavoriteMap($userId)
         {
-            $favorites = Favorite::where('user_id', $userId)->get();
-            $favoriteCategories = [];
-
-            // Reads modern polymorphic references directly down to map legacy layouts safely
-            foreach ($favorites as $fav) {
-                $listingId = $fav->listing_id;
-                $category = $fav->listing_category ?? ($fav->listing ? $fav->listing->category : 'cars');
-
-                if ($listingId) {
-                    $favoriteCategories[] = [
-                        'category' => $category,
-                        'id'       => $listingId,
-                    ];
-                }
-            }
-
-            return $favoriteCategories;
+            // Directly pluck the listing IDs as an array of integers
+            return Favorite::where('user_id', $userId)
+                ->pluck('listing_id')
+                ->map(fn($id) => (int)$id) // Ensures type safety on the frontend
+                ->toArray();
         }
 
 

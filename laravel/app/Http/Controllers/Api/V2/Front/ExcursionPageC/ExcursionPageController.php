@@ -44,16 +44,12 @@ class ExcursionPageController extends JsonApiController
         $authuser = Auth::user();
         $favoriteIds = [];
 
+        // Clean O(1) database search extraction
         if ($authuser) {
-            $favorites = Favorite::where('user_id', $authuser->id)->get();
-
-            // 🌟 Use your centralized table schema reference (listing_id)
-            $favoriteIds = $favorites->map(function ($favorite) {
-                return [
-                    'category' => $favorite->category ?? 'listing',
-                    'id'       => $favorite->listing_id,
-                ];
-            })->toArray();
+            $favoriteIds = Favorite::where('user_id', $authuser->id)
+                ->pluck('listing_id')
+                ->map(fn($id) => (int)$id)
+                ->toArray();
         }
 
         // 🌍 Fetch the main activity listing using eager loading optimization
@@ -101,6 +97,7 @@ class ExcursionPageController extends JsonApiController
                                 'enddate' => $listing->enddate,
                                 'picture' => $listing->picture,
                                 'id' => $listing->id,
+                                'is_favorited' => in_array($listing->id, $favoriteIds),
 
                                 // QA fields
                                 'questiona'   => $listing->questiona,
@@ -217,7 +214,7 @@ class ExcursionPageController extends JsonApiController
                     ->orderBy('created_at', 'desc')
                     ->take(20)
                     ->get()
-                    ->map(function ($recentlisting) {
+                    ->map(function ($recentlisting) use ($favoriteIds) {
                         $recentUser = $recentlisting->user;
                         $recentStore = $recentUser ? $recentUser->onlinestore : null;
 
@@ -235,6 +232,7 @@ class ExcursionPageController extends JsonApiController
                                 'picture' => $recentlisting->picture,
                                 'phone' => $recentlisting->phone,
                                 'type' => $recentlisting->type,
+                                'is_favorited' => in_array($recentlisting->id, $favoriteIds),
 
                                 'images' => $recentlisting->listingsimg->map(function ($image) {
                                     return [
@@ -259,9 +257,6 @@ class ExcursionPageController extends JsonApiController
             'data' => $listingsData,
         ];
 
-        if (!empty($favoriteIds)) {
-            $responseData['favorites'] = $favoriteIds;
-        }
 
                         // Return the JSON response
                         return response()->json($responseData);
