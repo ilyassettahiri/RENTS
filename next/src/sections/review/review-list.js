@@ -14,6 +14,8 @@ export default function ReviewList({ reviews, onLike, category, url }) {
   const [reviewList, setReviewList] = useState(reviews);
   const reviewsPerPage = 5;
 
+
+
   // Calculate total pages
   const totalPages = Math.ceil(reviewList.length / reviewsPerPage);
 
