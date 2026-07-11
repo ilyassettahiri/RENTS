@@ -27,7 +27,6 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->boolean('verified')->default(false)->nullable();
 
-            $table->string('type')->default('customer');
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();

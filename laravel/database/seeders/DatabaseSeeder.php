@@ -19,6 +19,6 @@ class DatabaseSeeder extends Seeder
         $this->call(TagsSeeder::class);
         $this->call(BlogsSeeder::class);
 
-        $this->command->call('passport:install', ['--force' => true]);
+        //$this->command->call('passport:install', ['--force' => true]);
     }
 }
