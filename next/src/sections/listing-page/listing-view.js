@@ -80,10 +80,6 @@ export default function ListingView({ params, listingData}) {
 
 
 
-
-
-
-
   const memoizedListingData = useMemo(() => {
     const attributes = listingData.data?.attributes || {};
     return {
@@ -242,18 +238,18 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                  <StorePopularProducts
-                    recentListingsCasablanca={listingData.data.attributes.recentlistingscasablanca}
-                    recentListingsMarrakech={listingData.data.attributes.recentlistingsmarrakech}
-                    recentListingsTanger={listingData.data.attributes.recentlistingstanger}
-                    recentListingsRabat={listingData.data.attributes.recentlistingsrabat}
-                    recentListingsFes={listingData.data.attributes.recentlistingsfes}
-                    recentListingsAgadir={listingData.data.attributes.recentlistingsagadir}
-                    recentListingsMeknes={listingData.data.attributes.recentlistingsmeknes}
-                    recentListingsOujda={listingData.data.attributes.recentlistingsojuda}
-                    recentListingsKenitra={listingData.data.attributes.recentlistingskenitra}
-                    recentListingsTetouan={listingData.data.attributes.recentlistingstetouan}
-                  />
+                <StorePopularProducts
+                  recentListingsMarrakech={listingData?.data?.attributes?.recentlistingsmarrakech}
+                  recentListingsAgadir={listingData?.data?.attributes?.recentlistingsagadir}
+                  recentListingsCasablanca={listingData?.data?.attributes?.recentlistingscasablanca}
+                  recentListingsTanger={listingData?.data?.attributes?.recentlistingstanger}
+                  recentListingsRabat={listingData?.data?.attributes?.recentlistingsrabat}
+                  recentListingsTaghazout={listingData?.data?.attributes?.recentlistingstaghazout}
+                  recentListingsTamraght={listingData?.data?.attributes?.recentlistingstamraght}
+                  recentListingsEssaouira={listingData?.data?.attributes?.recentlistingsessaouira}
+                  recentListingsOuarzazate={listingData?.data?.attributes?.recentlistingsouarzazate}
+                  recentListingsImsouane={listingData?.data?.attributes?.recentlistingsimsouane}
+                />
 
         </Container>
 

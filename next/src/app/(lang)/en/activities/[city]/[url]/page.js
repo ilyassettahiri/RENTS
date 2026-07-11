@@ -173,7 +173,7 @@ export default async function ActivitiePage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
       { "@type": "ListItem", "position": 2, "name": "Activities", "item": "https://rents.ma/en/activities" },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/activities/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/activities/${city}/${type}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/activities/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/activities/${city}/${url}` },
     ],
   };

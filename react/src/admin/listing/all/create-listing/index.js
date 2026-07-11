@@ -175,8 +175,8 @@ function CreateListing() {
             
 
       
-          includes_top_box: false,
-          has_surf_rack: false, 
+          includes_top_box: true,
+          has_surf_rack: true, 
           requires_motorcycle_license: false,
 
 

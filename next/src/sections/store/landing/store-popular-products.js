@@ -6,36 +6,36 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-
 import StoreItemBestSellers from '../product/item/store-item-best-sellers';
 
 export default function StorePopularProducts({
-  recentListingsCasablanca,
   recentListingsMarrakech,
+  recentListingsAgadir,
+  recentListingsCasablanca,
   recentListingsTanger,
   recentListingsRabat,
-  recentListingsFes,
-  recentListingsAgadir,
-  recentListingsMeknes,
-  recentListingsOujda,
-  recentListingsKenitra,
-  recentListingsTetouan,
+  recentListingsTaghazout,
+  recentListingsTamraght,
+  recentListingsEssaouira,
+  recentListingsOuarzazate,
+  recentListingsImsouane,
 }) {
+
+
   const { t } = useTranslation();
 
   // Create a mapping of city names to listings
   const listingsMap = {
     Marrakech: recentListingsMarrakech,
+    Agadir: recentListingsAgadir,
     Casablanca: recentListingsCasablanca,
     Tangier: recentListingsTanger,
     Rabat: recentListingsRabat,
-    Fes: recentListingsFes,
-    Agadir: recentListingsAgadir,
-    Meknes: recentListingsMeknes,
-    Oujda: recentListingsOujda,
-    Kenitra: recentListingsKenitra,
-    Tetouan: recentListingsTetouan,
-
+    Taghazout: recentListingsTaghazout,
+    Tamraght: recentListingsTamraght,
+    Essaouira: recentListingsEssaouira,
+    Ouarzazate: recentListingsOuarzazate,
+    Imsouane: recentListingsImsouane,
   };
 
   // Create an array of cities sorted by number of listings (highest first)
@@ -89,7 +89,6 @@ export default function StorePopularProducts({
               textAlign: 'center',
             }}
           >
-
             <Typography >
               {city}
             </Typography>
@@ -116,14 +115,14 @@ export default function StorePopularProducts({
 }
 
 StorePopularProducts.propTypes = {
-  recentListingsCasablanca: PropTypes.array,
   recentListingsMarrakech: PropTypes.array,
+  recentListingsAgadir: PropTypes.array,
+  recentListingsCasablanca: PropTypes.array,
   recentListingsTanger: PropTypes.array,
   recentListingsRabat: PropTypes.array,
-  recentListingsFes: PropTypes.array,
-  recentListingsAgadir: PropTypes.array,
-  recentListingsMeknes: PropTypes.array,
-  recentListingsOujda: PropTypes.array,
-  recentListingsKenitra: PropTypes.array,
-  recentListingsTetouan: PropTypes.array,
+  recentListingsTaghazout: PropTypes.array,
+  recentListingsTamraght: PropTypes.array,
+  recentListingsEssaouira: PropTypes.array,
+  recentListingsOuarzazate: PropTypes.array,
+  recentListingsImsouane: PropTypes.array,
 };

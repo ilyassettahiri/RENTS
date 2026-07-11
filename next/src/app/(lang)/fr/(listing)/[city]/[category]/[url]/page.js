@@ -218,7 +218,7 @@ export default async function ListingPage({ params }) {
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://rents.ma/fr' },
       { '@type': 'ListItem', position: 2, name: displayCity, item: `https://rents.ma/fr/${city}` },
       { '@type': 'ListItem', position: 3, name: translatedCategory, item: `https://rents.ma/fr/${city}/${category}` },
-      { '@type': 'ListItem', position: 4, name: type, item: `https://rents.ma/fr/${city}/${category}/${type}` },
+      { '@type': 'ListItem', position: 4, name: type, item: `https://rents.ma/fr/${city}/${category}` },
       { '@type': 'ListItem', position: 5, name: listingTitle, item: `https://rents.ma/fr/${city}/${category}/${url}` },
     ],
   };

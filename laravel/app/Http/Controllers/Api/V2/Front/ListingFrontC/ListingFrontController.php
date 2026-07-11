@@ -139,15 +139,16 @@ class ListingFrontController extends JsonApiController
 
 
 
-        private function getCityRecommendations($category, $cityName, array $favoriteIds = [])
+        private function getCityRecommendations($category, $cityName)
         {
-            return Listing::with('review')
+            $listings = Listing::with('review')
                 ->where('category', $category)
                 ->where('city', $cityName)
                 ->orderBy('created_at', 'desc')
                 ->take(12)
-                ->get()
-                ->map(function ($recentlisting) use ($category, $favoriteIds) {
+                ->get();
+
+            return $listings->map(function ($recentlisting) use ($category) {
                     $totalReviews = $recentlisting->review->count();
                     $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 5;
 
@@ -165,9 +166,6 @@ class ListingFrontController extends JsonApiController
                             'picture'       => $recentlisting->picture,
                             'averageRating' => round($averageRating, 1),
                             'totalReviews'  => $totalReviews,
-
-                            // Pure boolean flag matched natively inside React frontend architecture now
-                            'is_favorited'  => in_array($recentlisting->id, $favoriteIds),
                         ],
                     ];
                 });
@@ -868,16 +866,19 @@ class ListingFrontController extends JsonApiController
                     }),
 
                 // Geo-Targeted Recommendations Arrays powered by clean helper mapping
-                'recentlistingscasablanca' => $this->getCityRecommendations($category, 'Casablanca'),
-                'recentlistingsmarrakech'  => $this->getCityRecommendations($category, 'Marrakech'),
-                'recentlistingstanger'     => $this->getCityRecommendations($category, 'Tangier'),
-                'recentlistingsrabat'      => $this->getCityRecommendations($category, 'Rabat'),
-                'recentlistingsfes'        => $this->getCityRecommendations($category, 'Fes'),
-                'recentlistingsagadir'     => $this->getCityRecommendations($category, 'Agadir'),
-                'recentlistingsmeknes'     => $this->getCityRecommendations($category, 'Meknes'),
-                'recentlistingsojuda'      => $this->getCityRecommendations($category, 'Oujda'),
-                'recentlistingskenitra'    => $this->getCityRecommendations($category, 'Kenitra'),
-                'recentlistingstetouan'    => $this->getCityRecommendations($category, 'Tetouan'),
+
+
+                'recentlistingsmarrakech'  => $this->getCityRecommendations($category, 'marrakech'),
+                'recentlistingsagadir'     => $this->getCityRecommendations($category, 'agadir'),
+                'recentlistingscasablanca' => $this->getCityRecommendations($category, 'casablanca'),
+                'recentlistingstanger'     => $this->getCityRecommendations($category, 'tangier'),
+                'recentlistingsrabat'      => $this->getCityRecommendations($category, 'rabat'),
+                'recentlistingstaghazout'  => $this->getCityRecommendations($category, 'taghazout'),
+                'recentlistingstamraght'   => $this->getCityRecommendations($category, 'tamraght'),
+                'recentlistingsessaouira'  => $this->getCityRecommendations($category, 'essaouira'),
+                'recentlistingsouarzazate' => $this->getCityRecommendations($category, 'ouarzazate'),
+                'recentlistingsimsouane'   => $this->getCityRecommendations($category, 'imsouane'),
+
             ],
         ];
 

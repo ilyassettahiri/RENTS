@@ -158,7 +158,7 @@ export default async function TourPage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
       { "@type": "ListItem", "position": 2, "name": "Circuits", "item": `https://rents.ma/fr/tours` },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/tours/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/tours/${city}/${type}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/tours/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/tours/${city}/${url}` },
     ],
   };

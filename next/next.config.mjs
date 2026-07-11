@@ -46,7 +46,7 @@ const nextConfig = {
 
 
   async redirects() {
-    const locales = ['en','fr','ar'];
+    const locales = ['en','fr'];
     const redirects = [];
 
     // build one redirect per locale & per category

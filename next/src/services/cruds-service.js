@@ -181,7 +181,7 @@ class CrudService {
   };
 
   getSearchType = async (city, category, type, searchKeyword = '', currentPage) => {
-    const searchcityEndpoint = `search/${city}/${category}/${type}`;
+    const searchcityEndpoint = `search/${city}/${category}`;
 
     let queryParams = `?page=${currentPage}`;
 
@@ -213,7 +213,7 @@ class CrudService {
   };
 
   getSearchJobType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchjob/${city}/${type}`;
+    const searchjobcityEndpoint = `searchjob/${city}`;
 
 
 
@@ -284,7 +284,7 @@ class CrudService {
 
 
   getSearchActivitieType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchactivitie/${city}/${type}`;
+    const searchjobcityEndpoint = `searchactivitie/${city}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -301,7 +301,7 @@ class CrudService {
 
 
   getSearchTourType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchtour/${city}/${type}`;
+    const searchjobcityEndpoint = `searchtour/${city}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -320,7 +320,7 @@ class CrudService {
 
 
   getSearchExcursionType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchexcursion/${city}/${type}`;
+    const searchjobcityEndpoint = `searchexcursion/${city}`;
 
 
     let queryParams = `?page=${currentPage}`;
@@ -351,7 +351,7 @@ class CrudService {
   };
 
   getSearchServiceType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchcityserviceEndpoint = `searchservice/${city}/${type}`;
+    const searchcityserviceEndpoint = `searchservice/${city}`;
 
 
     let queryParams = `?page=${currentPage}`;

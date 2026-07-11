@@ -104,7 +104,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        const response = await CrudService.createFavoriteStore( url, id);
+        const response = await CrudService.createFavoriteStore(id);
 
 
         setFavorite(response.favorite);
@@ -113,7 +113,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
         console.error('Failed to update favorite:', error);
       }
     });
-  }, [requireAuth, url, id, onFavoriteToggle]);
+  }, [requireAuth,id, onFavoriteToggle]);
 
 
 

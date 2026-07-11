@@ -159,7 +159,7 @@ export default async function ServicePage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
       { "@type": "ListItem", "position": 2, "name": "Services", "item": `https://rents.ma/en/services` },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/services/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/services/${city}/${type}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/services/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/services/${city}/${url}` },
     ],
   };
