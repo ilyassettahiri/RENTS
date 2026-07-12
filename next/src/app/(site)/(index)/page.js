@@ -147,45 +147,6 @@ export default async function HomePage() {
         }}
       />
 
-          {/* 5) Hidden H1 for SEO & A11y */}
-          <h1 >
-              Rent Anything in Morocco: Cars, Bikes & More
-          </h1>
-
-
-        <h2 >
-          Morocco’s Largest Rental Marketplace Across All Categories and Cities
-        </h2>
-        <h3 >
-          Car rentals · Scooter rentals · Bike rentals · Property rentals · Equipment rentals · And more
-        </h3>
-        <h4 >
-          Serving Casablanca, Marrakech, Rabat, Agadir, Tangier, Fes, Dakhla, Essaouira and over 150 Moroccan cities
-        </h4>
-        <p >{`
-        Rents.ma is Morocco’s largest and most comprehensive rental marketplace, connecting renters and owners across every major city and countless towns—from Casablanca’s bustling avenues to the desert dunes of Merzouga. Whether you need car rentals for a Casablanca business trip, scooter rentals to weave through Marrakech’s medina, or bike rentals for a coastal ride in Agadir, Rents.ma delivers instant access to thousands of listings.
-
-        In our automotive category, you’ll find everything from compact hatchbacks and sedans to SUVs and luxury vehicles. Car rentals are available by the hour, day, week, or month—perfect for tourists, families, or local commuters. Scooter rentals offer nimble, eco-friendly transport for city explorers, while motorcycle rentals range from classic cruisers to powerful touring bikes.
-
-        Property rentals span apartments, villas, riads, and houses in every neighborhood. Book a beachfront villa in Essaouira, a riad in Fez’s old quarter, or a modern apartment in Rabat. Each listing includes high-resolution photos, amenity details, and host profiles.
-
-        Need equipment? Our tool and equipment rentals cover power tools, mechanical tools, electrical tools, pressure washers, generators, and more. Contractors and DIY enthusiasts can find the exact gear they need for every project.
-
-        For water sports, browse surfboard rentals and jet ski rentals along the Atlantic coast, or secure a boat charter for fishing or leisure in Dakhla’s lagoons. Kayaks, paddleboards, and windsurfing equipment are also widely available.
-
-        Electronics and  rentals include DSLR , mirrorless setups, laptops, tablets, sound systems, and projectors—ideal for events, content creators, or business presentations.
-
-        Planning a party or corporate event? Our event rentals feature tents, chairs, tables, lighting, sound systems, and décor to suit weddings, conferences, and festivals.
-
-        Stay active with sports and leisure rentals: golf club rentals near championship courses, tennis racket hires at local clubs, and fitness equipment for home workouts.
-
-        We operate in over 150 cities and towns: Casablanca, Marrakech, Rabat, Tangier, Agadir, Fes, Dakhla, Laayoune, Ouarzazate, Chefchaouen, Taroudant, Tetouan, Meknes, El Jadida, Safi, Beni Mellal, Khouribga, Nador, Oujda, Settat, El Kelaa des Sraghna, Berkane, Taza, Inezgane, Sidi Slimane, Berrechid, Oualidia, Asilah, Taroudant and beyond—bringing local rentals to your fingertips.
-
-        Rents.ma ensures trust with verified providers, secure payments, real-time availability calendars, optional insurance packages, and multilingual support in English, French, and Arabic. Read real reviews, compare prices, and book in minutes.
-
-        Join the rental revolution in Morocco—find your perfect car rental, scooter rental, bike rental, property rental, equipment rental, and more on Rents.ma today.
-            `}
-        </p>
 
 
 

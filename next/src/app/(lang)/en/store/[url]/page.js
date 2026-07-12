@@ -1,31 +1,43 @@
-import MainLayout from 'src/layouts/main'; // Assuming MainLayout is needed, add if necessary
+import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
+import { cookies } from 'next/headers'; // Imported for server-side auth checking
 import StoreView from 'src/sections/store/store-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 // --- Helper Functions and Constants ---
-
-
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getStoreData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
 
+  // Read token directly on the server to adapt cache behavior
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
+    },
+  };
+
+  // Your logic: condition caching state based on identity profile context
+  if (authToken) {
+    fetchOptions.cache = 'no-store'; // Authenticated users bypass local framework cache
+  } else {
+    fetchOptions.next = { revalidate: 3600 }; // Unauthenticated traffic safely retained for 1 hour
+  }
+
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 3600 }, // Caches data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -73,14 +85,13 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/store/${url}`,
       languages: {
         en: `https://rents.ma/en/store/${url}`,
-
         fr: `https://rents.ma/fr/store/${url}`,
       },
     },
   };
 }
 
-// --- Page Component (Refactored to a Server Component) ---
+// --- Page Component ---
 export default async function StorePage({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
@@ -113,7 +124,7 @@ export default async function StorePage({ params }) {
       "postalCode": attributes.zip || "",
       "addressCountry": "MA",
     },
-    "priceRange": "$$", // Example, adjust if you have this data
+    "priceRange": "$$",
   };
 
   const breadcrumbSchema = {
@@ -121,11 +132,10 @@ export default async function StorePage({ params }) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
-        { "@type": "ListItem", "position": 2, "name": "Stores", "item": `https://rents.ma/en/stores` }, // Assuming a stores list page exists
+        { "@type": "ListItem", "position": 2, "name": "Stores", "item": `https://rents.ma/en/stores` },
         { "@type": "ListItem", "position": 3, "name": listingTitle, "item": `https://rents.ma/store/${url}` },
       ],
   };
-  // --- End of SEO & Schema Variable Generation ---
 
   return (
     <MainLayout>
@@ -133,14 +143,13 @@ export default async function StorePage({ params }) {
       <Script id="store-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
-      <article >
+      {/* Semantic HTML for SEO */}
+      <article style={{ display: 'none' }}>
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>
       </article>
 
-      {/* Pass fetched data as a prop to the client component */}
       <StoreView params={params} storeData={storeData} />
     </MainLayout>
   );

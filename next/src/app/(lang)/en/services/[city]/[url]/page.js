@@ -2,19 +2,16 @@ import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import ServicePageView from 'src/sections/service-page/service-page-view';
 import PropTypes from 'prop-types';
 
 // --- Helper Functions and Constants ---
-
-
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getServiceData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/services/${url}`;
@@ -22,21 +19,26 @@ async function getServiceData(url) {
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
-  const headers = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
   };
 
+  // Condition caching execution state based on identity profile context
   if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
+    // Authenticated users bypass local framework cache definitions entirely
+    fetchOptions.cache = 'no-store';
+  } else {
+    // Unauthenticated traffic is safely retained on 1-hour intervals
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers,
-      next: { revalidate: 3600 }, // Caches data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -51,13 +53,16 @@ async function getServiceData(url) {
 
 // --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
   const serviceData = await getServiceData(url);
-  const displayCity = city === 'morocco' ? 'Morocco' : city;
+  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
+
+  // Safely grab service category type from data since it is not in the directory path
+  const serviceType = serviceData?.data?.attributes?.type || 'Professional';
 
   let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Hire ${type} Service in ${displayCity} | Rents.ma`;
-  let listingDescription = `Looking for a reliable ${type} service in ${displayCity}? Find and connect with trusted professionals on Rents.ma.`;
+  let listingTitle = `Hire ${serviceType} Service in ${displayCity} | Rents.ma`;
+  let listingDescription = `Looking for a reliable ${serviceType} service in ${displayCity}? Find and connect with trusted professionals on Rents.ma.`;
 
   if (serviceData?.data?.attributes) {
     const attributes = serviceData.data.attributes;
@@ -72,7 +77,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: listingDescription,
-    keywords: `${type} in ${displayCity}, Hire ${type} in ${displayCity}, Reliable ${type} services ${displayCity}`,
+    keywords: `${serviceType} in ${displayCity}, Hire ${serviceType} in ${displayCity}, Reliable ${serviceType} services ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
@@ -86,7 +91,6 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/services/${city}/${url}`,
       languages: {
         en: `https://rents.ma/en/services/${city}/${url}`,
-
         fr: `https://rents.ma/fr/services/${city}/${url}`,
       },
     },
@@ -95,13 +99,7 @@ export async function generateMetadata({ params }) {
 
 // --- Page Component ---
 export default async function ServicePage({ params }) {
-  const { city, type, url } = params;
-
-  const enhancedParams = {
-    ...params,
-    category: params.category || 'services',
-  };
-
+  const { city, url } = params;
   const serviceData = await getServiceData(url);
 
   if (!serviceData || !serviceData.data) {
@@ -109,26 +107,33 @@ export default async function ServicePage({ params }) {
   }
 
   const attributes = serviceData.data.attributes;
-  const displayCity = city === 'morocco' ? 'Morocco' : city;
+  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
+  const serviceType = attributes.type || 'Professional';
+
+  const enhancedParams = {
+    ...params,
+    type: serviceType,
+    category: params.category || 'services',
+  };
 
   // --- Start of SEO & Schema Variable Generation ---
-  const listingTitle = attributes.title || `Professional ${type} Service`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Find reliable ${type} services in ${displayCity}.`;
+  const listingTitle = attributes.title || `Professional ${serviceType} Service`;
+  const listingDescription = stripHtmlTags(attributes.description) || `Find reliable ${serviceType} services in ${displayCity}.`;
   const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-  const seoH2 = `Top-Rated ${type} Professionals in ${displayCity}`;
+  const seoH2 = `Top-Rated ${serviceType} Professionals in ${displayCity}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": listingTitle,
-    "serviceType": type,
+    "serviceType": serviceType,
     "description": listingDescription.substring(0, 250),
     "image": listingPicture,
     "provider": {
       "@type": "LocalBusiness",
       "name": attributes.seller?.name || "Professional Provider",
-      "address": attributes.address,
+      "address": attributes.address || "Morocco",
       "telephone": attributes.phone ? `+212${attributes.phone}` : undefined,
     },
     "areaServed": {
@@ -137,7 +142,7 @@ export default async function ServicePage({ params }) {
     },
     "offers": {
       "@type": "Offer",
-      "price": attributes.price || "Contact for price",
+      "price": attributes.price || "0",
       "priceCurrency": "MAD",
     },
   };
@@ -149,7 +154,7 @@ export default async function ServicePage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
       { "@type": "ListItem", "position": 2, "name": "Services", "item": `https://rents.ma/en/services` },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/services/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/services/${city}` },
+      { "@type": "ListItem", "position": 4, "name": serviceType, "item": `https://rents.ma/en/services/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/services/${city}/${url}` },
     ],
   };
@@ -162,7 +167,7 @@ export default async function ServicePage({ params }) {
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Visually Hidden Semantic HTML for SEO */}
-      <article >
+      <article style={{ display: 'none' }}>
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>
@@ -176,7 +181,6 @@ export default async function ServicePage({ params }) {
 ServicePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
     category: PropTypes.string,
   }).isRequired,

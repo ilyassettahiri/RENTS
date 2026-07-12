@@ -1,17 +1,9 @@
 import MainLayout from 'src/layouts/main';
-
-
-import axios from 'axios';
-
 import { cookies } from 'next/headers';
-
-
-
 import ToursView from 'src/sections/tours-list/tours-list-view';
 import Script from 'next/script';
 
-// ----------------------------------------------------------------------
-
+// --- Helper Functions and Constants ---
 const topCitiesInMorocco = [
   { name: 'Casablanca', url: 'casablanca' },
   { name: 'Rabat', url: 'rabat' },
@@ -25,15 +17,54 @@ const topCitiesInMorocco = [
   { name: 'Kenitra', url: 'kenitra' },
 ];
 
-const generateCityJobsListItems = (cities) =>
+const generateCityToursListItems = (cities) =>
   cities.map((city, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: `Tours in ${city.name}`,
     url: `https://rents.ma/en/tours/${city.url}`,
-}));
+  }));
 
+// --- Dynamic Data Fetching Function with Conditional Caching ---
+async function getAllToursData() {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/tour/search?page=1`;
 
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
+  };
+
+  // Condition caching execution state based on identity profile context
+  if (authToken) {
+    // Authenticated users bypass local framework cache definitions entirely
+    fetchOptions.cache = 'no-store';
+  } else {
+    // Unauthenticated traffic is safely retained on 10-minute intervals
+    fetchOptions.next = { revalidate: 600 };
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, fetchOptions);
+
+    if (!res.ok) {
+      return null;
+    }
+    return res.json();
+  } catch (error) {
+    console.error('Error fetching root tours list data:', error);
+    return null;
+  }
+}
+
+// --- Server-Side Metadata Definition ---
 export const metadata = {
   title: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
   description:
@@ -67,20 +98,13 @@ export const metadata = {
     canonical: 'https://rents.ma/en/tours',
     languages: {
       en: 'https://rents.ma/en/tours',
-
       fr: 'https://rents.ma/fr/tours',
     },
   },
 };
 
-
+// --- Page Component ---
 export default async function ToursPage() {
-
-
-
-
-
-
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -94,90 +118,49 @@ export default async function ToursPage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "restatoursurants",
-        "item": `https://rents.ma/en/tours`
+        "name": "Tours",
+        "item": "https://rents.ma/en/tours"
       },
-
     ]
   };
 
+  const listingData = await getAllToursData();
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/tour/search?page=1`;
+  if (!listingData) {
+    return <ToursView listingData={null} />;
+  }
 
-  const authToken = cookies().get('authToken')?.value;
+  return (
+    <MainLayout headerOnDark headerColor="white">
+      {/* Page-Specific Structured Data */}
+      <Script
+        type="application/ld+json"
+        id="tours-page-structured-data"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
+            url: 'https://rents.ma/en/tours',
+            description: 'Explore the best tours in Morocco. Discover top-rated travel experiences and book your next journey with trusted listings.',
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: generateCityToursListItems(topCitiesInMorocco),
+            },
+          }),
+        }}
+      />
 
+      <Script
+        type="application/ld+json"
+        id="breadcrumb-structured-data"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
-
-    const listingData = response.data;
-
-
-
-
-      return (
-        <MainLayout headerOnDark headerColor="white">
-          {/* Page-Specific Structured Data */}
-          <Script
-            type="application/ld+json"
-            id="tours-page-structured-data"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                name: 'Best Tours in Morocco - Trusted Travel on Rents.ma',
-                url: 'https://rents.ma/en/tours',
-                description:
-
-                  'Explore the best tours in Morocco. Discover top-rated dining experiences and book your next meal with trusted listings.',
-
-                mainEntity: {
-                  "@type": "ItemList",
-                  itemListElement: generateCityJobsListItems(topCitiesInMorocco),
-                },
-              }),
-            }}
-          />
-
-
-
-
-
-
-            <Script
-              type="application/ld+json"
-              id="breadcrumb-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(breadcrumbSchema),
-              }}
-            />
-
-
-
-
-
-          {/* Render Services Content */}
-          <ToursView listingData={listingData}/>
-        </MainLayout>
-      );
-
-
-
-
-        } catch (error) {
-          console.error('Error fetching Listing data:', error);
-
-
-          return <ToursView  listingData={null} />;
-    }
-
-
+      {/* Render Tours Layout View Component */}
+      <ToursView listingData={listingData} />
+    </MainLayout>
+  );
 }

@@ -1,31 +1,45 @@
-import MainLayout from 'src/layouts/main'; // Assuming MainLayout is needed, add if necessary
+import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
+import { cookies } from 'next/headers';
 import StoreView from 'src/sections/store/store-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 // --- Helper Functions and Constants ---
-
-
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getStoreData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
 
+  // Read cookies on the server to adapt authorization layer states
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
+
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
+  };
+
+  // Condition caching execution state based on identity profile context
+  if (authToken) {
+    // Authenticated users bypass local framework cache definitions entirely
+    fetchOptions.cache = 'no-store';
+  } else {
+    // Unauthenticated traffic is safely retained on 1-hour intervals
+    fetchOptions.next = { revalidate: 3600 };
+  }
+
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 3600 }, // Caches data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -44,7 +58,7 @@ export async function generateMetadata({ params }) {
 
   let listingPicture = '/android-chrome-512x512.png';
   let listingTitle = `Magasin ${url} - Rents.ma | Découvrez des Entreprises de Confiance`;
-  let listingDescription = `Explorez le magasin ${url} sur Rents.ma. Découvrez des locations fiables de voitures, propriétés, équipements, et plus encore.`;
+  let listingDescription = `Explorez le magasin ${url} sur Rents.ma. Découvrez des locations fiables de voitures, propriétés, équipements, et plus encore sur le plus grand marché de location au Maroc.`;
 
   if (storeData?.data?.attributes) {
     const attributes = storeData.data.attributes;
@@ -73,14 +87,13 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/fr/store/${url}`,
       languages: {
         en: `https://rents.ma/en/store/${url}`,
-
         fr: `https://rents.ma/fr/store/${url}`,
       },
     },
   };
 }
 
-// --- Page Component (Refactored to a Server Component) ---
+// --- Page Component ---
 export default async function StorePage({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
@@ -113,7 +126,7 @@ export default async function StorePage({ params }) {
       "postalCode": attributes.zip || "",
       "addressCountry": "MA",
     },
-    "priceRange": "€€", // Exemple, à ajuster si vous avez ces données
+    "priceRange": "€€",
   };
 
   const breadcrumbSchema = {
@@ -133,14 +146,13 @@ export default async function StorePage({ params }) {
       <Script id="store-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
-      <article >
+      {/* Semantic Visible HTML Content for Crawlers */}
+      <article style={{ display: 'none' }}>
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>
       </article>
 
-      {/* Pass fetched data as a prop to the client component */}
       <StoreView params={params} storeData={storeData} />
     </MainLayout>
   );

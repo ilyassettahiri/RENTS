@@ -1,10 +1,5 @@
-
-import axios from 'axios';
 import Script from 'next/script';
-
-
 import ArticleView from 'src/sections/blog/article-view';
-
 import PropTypes from 'prop-types';
 
 function stripHtmlTags(html) {
@@ -12,95 +7,95 @@ function stripHtmlTags(html) {
   return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
 }
 
+// --- Dynamic Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { url } = params;
-
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/article/${params.url}`;
-  let listingPicture = '/android-chrome-512x512.png'; // Default image
-  let listingTitle = `${url} - Blog Post | Rents.ma`; // Default title
+  const listingEndpoint = `${API_URL}/article/${url}`;
+
+  let listingPicture = '/android-chrome-512x512.png';
+  let listingTitle = `${url} - Blog Post | Rents.ma`;
   let listingDescription = `Read the blog post "${url}" on Rents.ma. Explore insights, tips, and information related to rentals in Morocco.`;
 
-
   try {
-    // Fetch the listing data
-    const response = await axios.get(listingEndpoint, {
+    // Next.js de-duplicates native fetch calls automatically
+    const response = await fetch(listingEndpoint, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      next: { revalidate: 2592000 }, // Cache metadata for 1 month
     });
 
-    const listingData = response.data;
-    listingTitle = listingData?.data?.article?.attributes?.title || listingTitle;
-    const rawDescription = listingData?.data?.article?.attributes?.content || '';
-    const plainDescription = stripHtmlTags(rawDescription); // Remove HTML tags
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription; // First 300 characters
-
-    listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/android-chrome-512x512.png'}`;
+    if (response.ok) {
+      const listingData = await response.json();
+      listingTitle = listingData?.data?.article?.attributes?.title || listingTitle;
+      const rawDescription = listingData?.data?.article?.attributes?.content || '';
+      const plainDescription = stripHtmlTags(rawDescription);
+      listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/android-chrome-512x512.png'}`;
+    }
   } catch (error) {
     console.error('Error fetching listing data for metadata:', error);
   }
 
-
   return {
-
     title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
-
     openGraph: {
       type: 'article',
       locale: 'en_US',
       url: `https://rents.ma/post/${url}`,
-
       title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
-
       images: [
         {
-          url: listingPicture, // Replace with a blog-specific or generic image
+          url: listingPicture,
           width: 1200,
           height: 630,
-          alt: `${listingTitle}  - Blog Post | Rents.ma`,
+          alt: `${listingTitle} - Blog Post | Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-
       title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
-
-      image: listingPicture, // Replace with a blog-specific or generic image
+      image: listingPicture,
     },
-
+    alternates: {
+      canonical: `https://rents.ma/post/${url}`,
+      languages: {
+        en: `https://rents.ma/en/post/${url}`,
+        fr: `https://rents.ma/fr/post/${url}`,
+      },
+    },
   };
 }
 
-
-
-
-
+// --- Main Article Page Component ---
 export default async function ArticlePage({ params }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const articleEndpoint = `${API_URL}/article/${params.url}`;
   const { url } = params;
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const articleEndpoint = `${API_URL}/article/${url}`;
 
   try {
-    // Fetch article data server-side
-    const response = await axios.get(articleEndpoint, {
+    // Use native fetch to leverage Next.js core ISR caching
+    const response = await fetch(articleEndpoint, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      next: { revalidate: 2592000 }, // ✅ Cache article views for 1 month
     });
 
+    if (!response.ok) {
+      throw new Error(`Failed to fetch article data: ${response.statusText}`);
+    }
 
+    const articleData = await response.json();
 
-    const articleData = response.data;
-
-    // Generate JSON-LD schema for the article
+    // Generate JSON-LD schema safely
     const article = articleData?.data?.article;
     const attributes = article?.attributes || {};
     const headline = attributes.title || '';
@@ -122,19 +117,14 @@ export default async function ArticlePage({ params }) {
       "author": [
         {
           "@type": "Person",
-          "name": author.name || '',
-          // You can include an author URL if available:
+          "name": author.name || 'Rents.ma Editor',
           "url": author.profileUrl || ''
         }
       ]
     };
 
-
-
-  return (
+    return (
       <>
-
-
         <Script
           id="article-json-ld"
           type="application/ld+json"
@@ -142,17 +132,12 @@ export default async function ArticlePage({ params }) {
             __html: JSON.stringify(articleSchema),
           }}
         />
-
-
         <ArticleView params={params} articleData={articleData} />
       </>
     );
 
-
   } catch (error) {
     console.error('Error fetching article data:', error);
-
-    // Pass null to ArticleView in case of an error
     return <ArticleView params={params} articleData={null} />;
   }
 }

@@ -2,19 +2,16 @@ import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import TourPageView from 'src/sections/tour-page/tour-page-view';
 import PropTypes from 'prop-types';
 
 // --- Helper Functions and Constants ---
-
-
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<[^>]*>?/gm, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getTourData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/tours/${url}`;
@@ -22,21 +19,26 @@ async function getTourData(url) {
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
-  const headers = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
   };
 
+  // Condition caching execution state based on identity profile context
   if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
+    // Authenticated users bypass local framework cache definitions entirely
+    fetchOptions.cache = 'no-store';
+  } else {
+    // Unauthenticated traffic is safely retained on 1-hour intervals
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers,
-      next: { revalidate: 3600 }, // Caches data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -51,13 +53,16 @@ async function getTourData(url) {
 
 // --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
   const tourData = await getTourData(url);
-  const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le Maroc' : city.charAt(0).toUpperCase() + city.slice(1);
+
+  // Safely grab category type from database properties since it is not part of the route path
+  const tourType = tourData?.data?.attributes?.type || 'Guidé';
 
   let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Meilleur Circuit ${type} à ${displayCity} - Expériences sur Rents.ma`;
-  let listingDescription = `Découvrez les meilleurs circuits ${type} à ${displayCity}. Réservez votre prochaine aventure avec des annonces de confiance sur Rents.ma.`;
+  let listingTitle = `Meilleur Circuit ${tourType} à ${displayCity} - Expériences sur Rents.ma`;
+  let listingDescription = `Découvrez les meilleurs circuits ${tourType} à ${displayCity}. Réservez votre prochaine aventure avec des annonces de confiance sur Rents.ma.`;
 
   if (tourData?.data?.attributes) {
     const attributes = tourData.data.attributes;
@@ -70,23 +75,22 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle}`,
+    title: listingTitle,
     description: listingDescription,
-    keywords: `Circuit ${type} à ${displayCity}, Tours ${type} à ${displayCity}, Meilleurs circuits à ${displayCity}`,
+    keywords: `Circuit ${tourType} à ${displayCity}, Tours ${tourType} à ${displayCity}, Meilleurs circuits à ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/tours/${city}/${url}`,
-      title: `${listingTitle}`,
+      title: listingTitle,
       description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: listingTitle }],
     },
-    twitter: { card: 'summary_large_image', title: `${listingTitle}`, description: listingDescription, image: listingPicture },
+    twitter: { card: 'summary_large_image', title: listingTitle, description: listingDescription, image: listingPicture },
     alternates: {
       canonical: `https://rents.ma/fr/tours/${city}/${url}`,
       languages: {
         en: `https://rents.ma/en/tours/${city}/${url}`,
-
         fr: `https://rents.ma/fr/tours/${city}/${url}`,
       },
     },
@@ -95,7 +99,7 @@ export async function generateMetadata({ params }) {
 
 // --- Page Component ---
 export default async function TourPage({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
   const serviceData = await getTourData(url);
 
   if (!serviceData || !serviceData.data) {
@@ -103,14 +107,21 @@ export default async function TourPage({ params }) {
   }
 
   const attributes = serviceData.data.attributes;
-  const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
+  const displayCity = city === 'morocco' ? 'tout le Maroc' : city.charAt(0).toUpperCase() + city.slice(1);
+  const tourType = attributes.type || 'Guidé';
+
+  const enhancedParams = {
+    ...params,
+    type: tourType,
+    category: params.category || 'tours',
+  };
 
   // --- Start of SEO & Schema Variable Generation ---
-  const listingTitle = attributes.title || `Circuit ${type} inoubliable`;
+  const listingTitle = attributes.title || `Circuit ${tourType} inoubliable`;
   const listingDescription = stripHtmlTags(attributes.description) || `Découvrez cette incroyable expérience de circuit.`;
   const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-  const seoH2 = `Vivez un circuit ${type} exceptionnel au départ de ${displayCity}`;
+  const seoH2 = `Vivez un circuit ${tourType} exceptionnel au départ de ${displayCity}`;
 
   const tourSchema = {
     "@context": "https://schema.org",
@@ -118,7 +129,7 @@ export default async function TourPage({ params }) {
     "name": listingTitle,
     "description": listingDescription.substring(0, 250),
     "image": listingPicture,
-    "touristType": type,
+    "touristType": tourType,
     "provider": {
       "@type": "Organization",
       "name": attributes.seller?.name || "Rents.ma Tours",
@@ -146,9 +157,9 @@ export default async function TourPage({ params }) {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
-      { "@type": "ListItem", "position": 2, "name": "Circuits", "item": `https://rents.ma/fr/tours` },
+      { "@type": "ListItem", "position": 2, "name": "Circuits", "item": "https://rents.ma/fr/tours" },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/tours/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/tours/${city}` },
+      { "@type": "ListItem", "position": 4, "name": tourType, "item": `https://rents.ma/fr/tours/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/tours/${city}/${url}` },
     ],
   };
@@ -160,14 +171,14 @@ export default async function TourPage({ params }) {
       <Script id="tour-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tourSchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
-      <article >
+      {/* Visually Hidden Semantic HTML for SEO Optimizations */}
+      <article style={{ display: 'none' }}>
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>
       </article>
 
-      <TourPageView params={params} serviceData={serviceData} />
+      <TourPageView params={enhancedParams} serviceData={serviceData} />
     </MainLayout>
   );
 }
@@ -175,7 +186,7 @@ export default async function TourPage({ params }) {
 TourPage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
+    category: PropTypes.string,
   }).isRequired,
 };
