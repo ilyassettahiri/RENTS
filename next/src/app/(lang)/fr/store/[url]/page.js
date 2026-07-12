@@ -5,17 +5,7 @@ import PropTypes from 'prop-types';
 import Script from 'next/script';
 
 // --- Helper Functions and Constants ---
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
+
 
 function stripHtmlTags(html) {
   if (!html) return '';
@@ -144,7 +134,7 @@ export default async function StorePage({ params }) {
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Visually Hidden Semantic HTML for SEO */}
-      <article style={visuallyHidden}>
+      <article >
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>

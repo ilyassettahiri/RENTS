@@ -1,245 +1,204 @@
 import MainLayout from 'src/layouts/main';
-
-
-import axios from 'axios';
-
-import { cookies } from 'next/headers';
-
-
-import ActivitiesListViewCity from 'src/sections/activities-list/activities-list-view-city';
-import PropTypes from 'prop-types';
+import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { cookies } from 'next/headers';
+import ActivitiePageView from 'src/sections/activitie-page/activitie-page-view';
+import PropTypes from 'prop-types';
 
-// ----------------------------------------------------------------------
-
-
-
-function generateItemListStructuredData(listingData, city) {
-  // Assuming you have a base URL for images (update if needed)
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-
-  const itemList = listingData.data.map((listing, index) => {
-    const {
-      title,
-      category,
-      url,
-      picture,
-      price,
-      currency,
-    } = listing.attributes;
-
-    return {
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "Product",
-        "name": title,
-        "image": picture ? imageBaseUrl + picture : null,
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "MAD",
-          "price": price,
-          "availability": "https://schema.org/InStock",
-          "url": `https://rents.ma/en/activities/${city}/${url}`
-        },
-        "url": `https://rents.ma/en/activities/${city}/${url}`
-      }
-    };
-  });
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "itemListElement": itemList
-  };
+// --- Helper Functions ---
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return html.replace(/<[^>]*>?/gm, '');
 }
 
+// --- Dynamic Authenticated Data Fetching ---
+async function getActivityData(url) {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const listingEndpoint = `${API_URL}/activities/${url}`;
 
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('authToken')?.value;
 
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    ...(authToken && { Authorization: `Bearer ${authToken}` }),
+  };
+
+  const fetchOptions = {
+    method: 'GET',
+    headers,
+  };
+
+  if (authToken) {
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
+  }
+
+  try {
+    const res = await fetch(listingEndpoint, fetchOptions);
+
+    if (!res.ok) {
+      return null;
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error('Failed to fetch activity data:', error);
+    return null;
+  }
+}
+
+// --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
-  const { city } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
+  const { city, type, url } = params;
+  const activityData = await getActivityData(url);
+
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
+
+  let listingPicture = '/android-chrome-512x512.png';
+  let listingTitle = `Best ${type || ''} Activity in ${displayCity} - Top Experiences on Rents.ma`;
+  let listingDescription = `Explore the finest ${type || ''} activity in ${displayCity}. Discover top-rated experiences and book your next adventure on Rents.ma.`;
+
+  if (activityData?.data?.attributes) {
+    const attributes = activityData.data.attributes;
+    listingTitle = attributes.title || listingTitle;
+    const plainDescription = stripHtmlTags(attributes.description || '');
+    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    if (attributes.picture) {
+      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
+    }
+  }
 
   return {
-    title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
-    description:
-      `Discover the best activities in ${displayCity} on Rents.ma. From cultural tours to adventure excursions, explore top experiences and book your next adventure with trusted listings.`,
-    keywords: `Best activities in ${displayCity}, Cultural tours in ${displayCity}, Adventure activities in ${displayCity}, Trusted experiences in ${displayCity}`,
+    title: `${listingTitle}`,
+    description: listingDescription,
+    keywords: `Best ${type || ''} activity in ${displayCity}, Top experiences in ${displayCity}, ${type || ''} tours in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/en/activities/${city}`,
-      title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
-      description:
-        `Explore the finest experiences in ${displayCity}. Discover top-rated activities and book your next adventure with trusted listings on Rents.ma.`,
-      images: [
-        {
-          url: '/android-chrome-512x512.png',
-          width: 1200,
-          height: 630,
-          alt: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
-        },
-      ],
+      url: `https://rents.ma/en/activities/${city}/${url}`,
+      title: `${listingTitle}`,
+      description: listingDescription,
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
-      description:
-        `Discover top-rated activities in ${displayCity}. Find cultural tours, adventure excursions, and more with trusted listings on Rents.ma.`,
-      image: '/android-chrome-512x512.png',
+      title: `${listingTitle}`,
+      description: listingDescription,
+      image: listingPicture,
     },
     alternates: {
-      canonical: `https://rents.ma/en/activities/${city}`,
+      canonical: `https://rents.ma/en/activities/${city}/${url}`,
       languages: {
-        en: `https://rents.ma/en/activities/${city}`,
-
-        fr: `https://rents.ma/fr/activities/${city}`,
+        en: `https://rents.ma/en/activities/${city}/${url}`,
+        fr: `https://rents.ma/fr/activities/${city}/${url}`,
       },
     },
   };
 }
 
-export default async function ActivitiesPageCity ({ params }) {
-  const { city } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
+// --- Page Component ---
+export default async function ActivitiePage({ params }) {
+  const { city, type, url } = params;
 
-  const seoTitle = `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`;
-  const seoDescription = `Looking for the best activities in ${displayCity}? Explore a variety of top-rated experiences on Rents.ma—from cultural tours to adventure excursions—and book your next adventure with trusted listings.`;
+  const enhancedParams = {
+    ...params,
+    category: params.category || 'activities',
+  };
 
+  const serviceData = await getActivityData(url);
 
+  if (!serviceData || !serviceData.data) {
+    notFound();
+  }
 
+  const attributes = serviceData.data.attributes;
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
 
+  const listingTitle = attributes.title || `Activity in ${displayCity}`;
+  const listingDescription = stripHtmlTags(attributes.description) || `Discover this activity in ${displayCity}.`;
+  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
+
+  const activitySchema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": listingTitle,
+    "description": listingDescription.substring(0, 250),
+    "image": listingPicture,
+    "startDate": new Date().toISOString(),
+    "endDate": "2026-12-31T23:59:59Z",
+    "location": {
+      "@type": "Place",
+      "name": displayCity,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": attributes.city || city,
+        "addressCountry": "MA",
+      },
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": `https://rents.ma/en/activities/${city}/${url}`,
+      "price": attributes.price || "0",
+      "priceCurrency": "MAD",
+      "availability": "https://schema.org/InStock",
+      "validFrom": new Date().toISOString(),
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": attributes.seller?.name || "RENTS.ma",
+      "url": "https://rents.ma",
+    },
+  };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "home",
-        "item": "https://rents.ma/en"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "activities",
-        "item": `https://rents.ma/en/activities`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": displayCity,
-        "item": `https://rents.ma/en/activities/${city}`
-      },
-
-    ]
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
+      { "@type": "ListItem", "position": 2, "name": "Activities", "item": "https://rents.ma/en/activities" },
+      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/activities/${city}` },
+      ...(type ? [{ "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/activities/${city}` }] : []),
+      { "@type": "ListItem", "position": type ? 5 : 4, "name": listingTitle, "item": `https://rents.ma/en/activities/${city}/${url}` },
+    ],
   };
 
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": attributes.seller?.name || "RENTS.ma",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": attributes.address || "No Address Provided",
+      "addressLocality": attributes.city || city,
+      "postalCode": attributes.zip || "No Postal Code",
+      "addressCountry": "MA",
+    },
+    "url": `https://rents.ma/en/activities/${city}/${url}`,
+    "telephone": attributes.phone ? `+212${attributes.phone}` : "",
+  };
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/searchactivitie/${city}?page=1`;
+  return (
+    <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
+      <Script id="activity-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(activitySchema) }} />
+      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
-  const authToken = cookies().get('authToken')?.value;
+      {/* Clean layout-friendly accessibility outline heading */}
+      <h1 style={{ display: 'none' }}>{listingTitle}</h1>
 
+      <ActivitiePageView params={enhancedParams} serviceData={serviceData} />
+    </MainLayout>
+  );
+}
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
-
-    const listingData = response.data;
-
-    const itemListStructuredData = generateItemListStructuredData(listingData, city);
-
-
-
-      return (
-        <MainLayout headerOnDark headerColor="white">
-          <Script
-            type="application/ld+json"
-            id="activities-city-page-structured-data"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                name: `Best Activities in ${displayCity} | Rents.ma`,
-                url: `https://rents.ma/en/activities/${city}`,
-                description: `Discover the best activities in ${displayCity}. Explore top-rated experiences and book your next adventure with trusted listings on Rents.ma.`,
-                mainEntity: {
-                  "@type": "ItemList",
-                  itemListElement: [
-                    {
-                      "@type": "ListItem",
-                      position: 1,
-                      name: 'Cultural Tours',
-                      url: `https://rents.ma/en/activities/${city}/cultural-tours`,
-                    },
-                    {
-                      "@type": "ListItem",
-                      position: 2,
-                      name: 'Adventure Activities',
-                      url: `https://rents.ma/en/activities/${city}/adventure-activities`,
-                    },
-                    {
-                      "@type": "ListItem",
-                      position: 3,
-                      name: 'Local Experiences',
-                      url: `https://rents.ma/en/activities/${city}/local-experiences`,
-                    },
-                  ],
-                },
-              }),
-            }}
-          />
-
-
-
-
-
-            <Script
-              type="application/ld+json"
-              id="breadcrumb-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(breadcrumbSchema),
-              }}
-            />
-
-            <Script
-              type="application/ld+json"
-              id="itemlist-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(itemListStructuredData),
-              }}
-            />
-
-
-          <ActivitiesListViewCity listingData={listingData} params={params}  />
-        </MainLayout>
-      );
-
-
-
-
-        } catch (error) {
-          console.error('Error fetching Listing data:', error);
-
-
-          return <ActivitiesListViewCity params={params} listingData={null} />;
-  }
-
-
-
-};
-
-ActivitiesPageCity.propTypes = {
+ActivitiePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
+    type: PropTypes.string,
+    url: PropTypes.string.isRequired,
+    category: PropTypes.string,
   }).isRequired,
 };
-

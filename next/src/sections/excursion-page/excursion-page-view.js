@@ -72,17 +72,7 @@ const Review = dynamic(() => import('src/sections/review/review'), {
   loading: () => <div style={{ height: 200 }}/>
 });
 
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
+
 // ----------------------------------------------------------------------
 
 export default function ExcursionPageView({ params, serviceData}) {

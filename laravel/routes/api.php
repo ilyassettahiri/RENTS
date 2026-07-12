@@ -187,7 +187,7 @@ Route::prefix('v2')->middleware('json.api')->group(function () {
     Route::post('/register', RegisterController::class);
     Route::post('/registerseller', RegisterSellerController::class);
 
-    Route::post('/logout', LogoutController::class)->middleware('auth:api');
+    Route::post('/logout', LogoutController::class)->middleware('auth:sanctum');
     Route::post('/password-forgot', ForgotPasswordController::class);
     Route::post('/password-reset', ResetPasswordController::class)->name('password.reset');
 
@@ -571,11 +571,11 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
 
 Broadcast::routes([
-    'middleware' => ['auth:api'], // Use the appropriate authentication middleware
+    'middleware' => ['auth:sanctum'], // Use the appropriate authentication middleware
     'prefix' => 'api/v2',         // Ensure the prefix matches your API structure
 ]);
 
-Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate'])->middleware('auth:api');
+Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate'])->middleware('auth:sanctum');
 
 
 
@@ -595,7 +595,7 @@ Route::prefix('v2')->group(function () {
         $request->user()->sendEmailVerificationNotification();
 
         return response()->json(['message' => 'Verification link sent!']);
-    })->middleware(['auth:api','throttle:6,1'])->name('verification.send');
+    })->middleware(['auth:sanctum','throttle:6,1'])->name('verification.send');
 
 
 

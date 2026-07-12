@@ -1,48 +1,35 @@
 import MainLayout from 'src/layouts/main';
-
-
-import axios from 'axios';
-
 import { cookies } from 'next/headers';
-
-
 import ExcursionsListViewCity from 'src/sections/excursions-list/excursions-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-// ----------------------------------------------------------------------
-
-
-
-
+// --- Structured Data Generators ---
 function generateItemListStructuredData(listingData, city) {
-  // Assuming you have a base URL for images (update if needed)
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
+  if (!listingData?.data || !Array.isArray(listingData.data)) {
+    return null;
+  }
+
   const itemList = listingData.data.map((listing, index) => {
-    const {
-      title,
-      category,
-      url,
-      picture,
-      price,
-    } = listing.attributes;
+    const { title, url, picture, price } = listing.attributes || {};
 
     return {
       "@type": "ListItem",
       "position": index + 1,
       "item": {
         "@type": "Product",
-        "name": title,
+        "name": title || "Excursion",
         "image": picture ? imageBaseUrl + picture : null,
         "offers": {
           "@type": "Offer",
           "priceCurrency": "MAD",
-          "price": price,
+          "price": price || "0",
           "availability": "https://schema.org/InStock",
-          "url": `https://rents.ma/en/excursions/${city}/${url}`
+          "url": `https://rents.ma/en/excursions/${city}/${url || ''}`
         },
-        "url": `https://rents.ma/en/excursions/${city}/${url}`
+        "url": `https://rents.ma/en/excursions/${city}/${url || ''}`
       }
     };
   });
@@ -54,197 +41,146 @@ function generateItemListStructuredData(listingData, city) {
   };
 }
 
-
-
+// --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
-
-
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
 
   return {
-    title: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
-    description: `Find skilled professionals for hire in ${displayCity} on Rents.ma. Connect with trustworthy providers offering a wide range of services to meet your needs. Explore the best options in ${displayCity} today!`,
-    keywords: `Professional services in ${displayCity}, Hire skilled professionals in ${displayCity}, ${displayCity} service providers, Reliable services in ${displayCity}, Services in ${displayCity} on Rents.ma`,
+    title: `Book Excursions & Guided Tours in ${displayCity} | Rents.ma`,
+    description: `Discover and book the best excursions, day trips, and outdoor tours in ${displayCity}. Connect with top local tour guides and rental providers on Rents.ma.`,
+    keywords: `Excursions in ${displayCity}, Book tours in ${displayCity}, Day trips ${displayCity}, Local guides ${displayCity}, Adventure travel ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/excursions/${city}`,
-      title: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
-      description: `Find reliable and skilled professionals offering services in ${displayCity}. Discover the best service providers on Rents.ma.`,
+      title: `Book Excursions & Guided Tours in ${displayCity} | Rents.ma`,
+      description: `Discover and book the best excursions, day trips, and outdoor tours in ${displayCity}. Find top local guides on Morocco's leading rental marketplace.`,
       images: [
         {
-          url: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
+          url: '/android-chrome-512x512.png',
           width: 1200,
           height: 630,
-          alt: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
+          alt: `Excursions and Guided Tours in ${displayCity} | Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`,
-      description: `Find reliable and skilled professionals offering services in ${displayCity}. Discover the best service providers on Rents.ma.`,
-      image: '/android-chrome-512x512.png', // Replace with a city-specific or generic image
+      title: `Book Excursions & Guided Tours in ${displayCity} | Rents.ma`,
+      description: `Discover and book the best excursions, day trips, and outdoor tours in ${displayCity}.`,
+      image: '/android-chrome-512x512.png',
     },
     alternates: {
       canonical: `https://rents.ma/en/excursions/${city}`,
       languages: {
         en: `https://rents.ma/en/excursions/${city}`,
-
         fr: `https://rents.ma/fr/excursions/${city}`,
       },
     },
   };
 }
 
-
-
-export default async function ExcursionsPageCity ({ params }) {
+// --- Page Component ---
+export default async function ExcursionsPageCity({ params }) {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'morocco' : city;
-
-  const seoTitle = `Hire Professional Services in ${displayCity} - Trusted Providers on Rents.ma`;
-
-  const seoDescription = `Looking for reliable professional services in ${displayCity}?
-  Explore a wide range of skilled service providers on Rents.ma, Morocco's leading platform for trusted service rentals.
-  Whether you need home maintenance, car repairs, catering, or specialized professional services, Rents.ma connects you
-  with the best providers in ${displayCity}. Discover verified experts, compare options, and contact service providers directly
-  via phone or secure chat for a hassle-free booking experience.`;
-
-
+  const displayCity = city === 'morocco' ? 'Morocco' : city;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "home",
-        "item": "https://rents.ma/en"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "excursions",
-        "item": `https://rents.ma/en/excursions`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": displayCity,
-        "item": `https://rents.ma/en/excursions/${city}`
-      },
-
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
+      { "@type": "ListItem", "position": 2, "name": "Excursions", "item": "https://rents.ma/en/excursions" },
+      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/excursions/${city}` },
     ]
   };
 
-
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/searchexcursion/${city}?page=1`;
-
   const authToken = cookies().get('authToken')?.value;
 
+  const headers = {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+  };
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
+  const fetchOptions = {
+    method: 'GET',
+    headers,
+  };
 
-    const listingData = response.data;
-
-    const itemListStructuredData = generateItemListStructuredData(listingData, city);
-
-
-      return (
-        <MainLayout headerOnDark headerColor="white">
-          {/* Page-Specific Structured Data */}
-          <Script
-            type="application/ld+json"
-            id="services-city-page-structured-data"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                name: `Professional Services in ${displayCity} | Rents.ma`,
-                url: `https://rents.ma/en/excursions/${city}`,
-                description: `Explore trusted professional services in ${displayCity}. Connect with skilled providers for your needs.`,
-                mainEntity: {
-                  "@type": "ItemList",
-                  itemListElement: [
-                    {
-                      "@type": "ListItem",
-                      position: 1,
-                      name: 'Home Maintenance Services',
-                      url: `https://rents.ma/en/excursions/${city}/nettoyage`,
-                    },
-                    {
-                      "@type": "ListItem",
-                      position: 2,
-                      name: 'Car Repair Services',
-                      url: `https://rents.ma/en/excursions/${city}/car-repair`,
-                    },
-                    {
-                      "@type": "ListItem",
-                      position: 3,
-                      name: 'Traiteur Services',
-                      url: `https://rents.ma/en/excursions/${city}/traiteur`,
-                    },
-                  ],
-                },
-              }),
-            }}
-          />
-
-
-
-            <Script
-              type="application/ld+json"
-              id="breadcrumb-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(breadcrumbSchema),
-              }}
-            />
-
-            <Script
-              type="application/ld+json"
-              id="itemlist-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(itemListStructuredData),
-              }}
-            />
-
-
-          {/* Render Services-Specific Content */}
-          <ExcursionsListViewCity listingData={listingData} params={params}   />
-        </MainLayout>
-      );
-
-
-
-        } catch (error) {
-          console.error('Error fetching Listing data:', error);
-
-
-          return <ExcursionsListViewCity params={params} listingData={null} />;
+  // Switch strategy based on authentication mapping rules
+  if (authToken) {
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
   }
 
+  try {
+    const res = await fetch(listingEndpoint, fetchOptions);
 
-};
+    if (!res.ok) {
+      throw new Error(`Failed to fetch: ${res.status}`);
+    }
 
+    const listingData = await res.json();
+    const itemListStructuredData = generateItemListStructuredData(listingData, city);
+
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        {/* Page Context Structured Data */}
+        <Script
+          type="application/ld+json"
+          id="excursions-city-page-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "name": `Excursions and Guided Tours in ${displayCity} | Rents.ma`,
+              "url": `https://rents.ma/en/excursions/${city}`,
+              "description": `Explore local trips and tourist excursions across ${displayCity}. Book directly with authentic providers.`,
+              "mainEntity": itemListStructuredData || {},
+            }),
+          }}
+        />
+
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
+        {itemListStructuredData && (
+          <Script
+            type="application/ld+json"
+            id="itemlist-structured-data"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(itemListStructuredData),
+            }}
+          />
+        )}
+
+        <ExcursionsListViewCity listingData={listingData} params={params} />
+      </MainLayout>
+    );
+  } catch (error) {
+    console.error('Error fetching Listing data:', error);
+
+    // Gracefully fallback to base view rendering on service disruptions
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        <ExcursionsListViewCity params={params} listingData={null} />
+      </MainLayout>
+    );
+  }
+}
 
 ExcursionsPageCity.propTypes = {
   params: PropTypes.shape({
-
     city: PropTypes.string.isRequired,
-
   }).isRequired,
 };
-

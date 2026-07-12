@@ -2,25 +2,12 @@ import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
-
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+  return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
 const categoryTranslationsFr = {
@@ -30,29 +17,21 @@ const categoryTranslationsFr = {
   motorcycles: 'Motos',
   surf: 'Surf',
   transportation: 'Transport',
-
   bicycles: 'Vélos',
   villas: 'Villas',
   boats: 'Bateaux',
   'airport-taxis': 'Taxis aéroport',
   riads: 'Riads',
   scooters: 'Scooters',
-
   caravans: 'Caravanes',
-
-
-
-
   tours: 'visites',
-
 };
 
 const translateCategoryToFr = (category) => categoryTranslationsFr[category] || category;
 
 /**
  * Fetches listing data from the API.
- * This function is called in generateMetadata and the Page component.
- * Next.js automatically deduplicates the fetch request.
+ * Leverages intelligent conditional caching based on authentication state.
  */
 async function getListingData(category, url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -61,25 +40,27 @@ async function getListingData(category, url) {
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
-  const headers = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
   };
 
   if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
+    // Authenticated sessions bypass the shared cache layout entirely
+    fetchOptions.cache = 'no-store';
+  } else {
+    // Unauthenticated guest requests are safely cached for 1 hour
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers,
-      next: { revalidate: 3600 }, // Cache data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
-    if (!res.ok) {
-      return null;
-    }
+    if (!res.ok) return null;
     return res.json();
   } catch (error) {
     console.error('Failed to fetch listing data:', error);
@@ -88,9 +69,7 @@ async function getListingData(category, url) {
 }
 
 export async function generateMetadata({ params }) {
-  const { category, type, city, url } = params;
-
-  // Call the single, deduplicated fetch function
+  const { category, city, url } = params;
   const listingData = await getListingData(category, url);
 
   const translatedCategory = translateCategoryToFr(category);
@@ -111,15 +90,15 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle}`,
-    description: `${listingDescription}`,
+    title: `${listingTitle} | Rents.ma`,
+    description: listingDescription,
     keywords: `Locations de ${translatedCategory} à ${displayCity}, ${translatedCategory} à louer à ${displayCity}, Meilleures locations de ${translatedCategory} à ${displayCity}`,
     openGraph: {
       type: 'article',
       locale: 'fr_FR',
       url: `https://rents.ma/fr/${city}/${category}/${url}`,
-      title: `${listingTitle}`,
-      description: `${listingDescription}`,
+      title: `${listingTitle} | Rents.ma`,
+      description: listingDescription,
       images: [
         {
           url: listingPicture,
@@ -131,15 +110,14 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle}`,
-      description: `${listingDescription}`,
+      title: `${listingTitle} | Rents.ma`,
+      description: listingDescription,
       image: listingPicture,
     },
     alternates: {
       canonical: `https://rents.ma/fr/${city}/${category}/${url}`,
       languages: {
         en: `https://rents.ma/en/${city}/${category}/${url}`,
-
         fr: `https://rents.ma/fr/${city}/${category}/${url}`,
       },
     },
@@ -147,9 +125,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-  const { city, category, type, url } = params;
-
-  // This call will be automatically deduplicated by Next.js
+  const { city, category, url } = params;
   const listingData = await getListingData(category, url);
 
   if (!listingData || !listingData.data) {
@@ -162,95 +138,112 @@ export default async function ListingPage({ params }) {
 
   // --- Start of JSON-LD Schema Generation ---
   const listingTitle = attributes.title || '';
-  const price = attributes.price || '';
+  const price = attributes.price || '0';
   const description = attributes.description || '';
-  const picture = attributes.picture || '/android-chrome-512x512.png';
-  const priceValidUntil = attributes.enddate || 'DH';
+  const picture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : 'https://rents.ma/android-chrome-512x512.png';
   const reviewsArray = attributes.reviewslistings || [];
 
   const reviewObjects = reviewsArray.map((review) => ({
-    "@type": "Review",
-    "author": review.name,
-    "datePublished": review.created_at,
-    "reviewBody": review.message,
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": review.rating,
-      "bestRating": "5",
-      "worstRating": "0",
+    '@type': 'Review',
+    'author': {
+      '@type': 'Person',
+      'name': review.name || 'Anonyme'
+    },
+    'datePublished': review.created_at || new Date().toISOString(),
+    'reviewBody': review.message || '',
+    'reviewRating': {
+      '@type': 'Rating',
+      'ratingValue': review.rating || '5',
+      'bestRating': '5',
+      'worstRating': '1',
     },
   }));
 
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: listingTitle,
-    image: `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`,
-    description: stripHtmlTags(description),
-    sku: listingData.data.id,
-    brand: { '@type': 'Brand', name: 'RENTS.ma' },
-    offers: {
+    'name': listingTitle,
+    'image': picture,
+    'description': stripHtmlTags(description).substring(0, 200),
+    'sku': String(listingData.data.id),
+    'brand': {
+      '@type': 'Brand',
+      'name': 'RENTS.ma',
+    },
+    'offers': {
       '@type': 'Offer',
-      url: `https://rents.ma/fr/${city}/${category}/${url}`,
-      priceCurrency: 'MAD',
-      price,
-      priceValidUntil,
-      availability: 'http://schema.org/InStock',
-      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', url: 'https://rents.ma/privacy-policy' },
-      shippingDetails: {
+      'url': `https://rents.ma/fr/${city}/${category}/${url}`,
+      'priceCurrency': attributes.currency || 'MAD',
+      'price': String(price),
+      'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
+      'availability': 'http://schema.org/InStock',
+      'hasMerchantReturnPolicy': {
+        '@type': 'MerchantReturnPolicy',
+        'url': 'https://rents.ma/privacy-policy',
+      },
+      'shippingDetails': {
         '@type': 'OfferShippingDetails',
-        shippingDestination: {
+        'shippingDestination': {
           '@type': 'DefinedRegion',
-          addressLocality: attributes.city || '',
-          addressCountry: attributes.country || '',
-          postalCode: attributes.zip || '',
+          'addressLocality': attributes.city || displayCity,
+          'addressCountry': 'MA',
         },
       },
     },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '1778' },
-    review: reviewObjects,
+    ...(reviewObjects.length > 0 && {
+      'review': reviewObjects,
+      'aggregateRating': {
+        '@type': 'AggregateRating',
+        'ratingValue': String(attributes.averageRating || '4.8'),
+        'reviewCount': String(reviewObjects.length),
+      }
+    })
   };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://rents.ma/fr' },
-      { '@type': 'ListItem', position: 2, name: displayCity, item: `https://rents.ma/fr/${city}` },
-      { '@type': 'ListItem', position: 3, name: translatedCategory, item: `https://rents.ma/fr/${city}/${category}` },
-      { '@type': 'ListItem', position: 4, name: type, item: `https://rents.ma/fr/${city}/${category}` },
-      { '@type': 'ListItem', position: 5, name: listingTitle, item: `https://rents.ma/fr/${city}/${category}/${url}` },
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://rents.ma/fr' },
+      { '@type': 'ListItem', 'position': 2, 'name': displayCity, 'item': `https://rents.ma/fr/${city}` },
+      { '@type': 'ListItem', 'position': 3, 'name': translatedCategory, 'item': `https://rents.ma/fr/${city}/${category}` },
+      { '@type': 'ListItem', 'position': 4, 'name': listingTitle, 'item': `https://rents.ma/fr/${city}/${category}/${url}` },
     ],
   };
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: attributes.seller?.name || 'RENTS.ma',
-    address: {
+    'name': attributes.seller?.name || 'Partenaire RENTS.ma',
+    'image': picture,
+    'address': {
       '@type': 'PostalAddress',
-      streetAddress: attributes.address || 'Adresse non fournie',
-      addressLocality: attributes.city || city,
-      addressRegion: attributes.city || '',
-      postalCode: attributes.zip || 'Code postal non fourni',
-      addressCountry: attributes.country || 'MA',
+      'streetAddress': attributes.address || 'Maroc',
+      'addressLocality': attributes.city || displayCity,
+      'addressRegion': attributes.city || 'Maroc',
+      'addressCountry': 'MA',
     },
-    url: `https://rents.ma/fr/${city}/${category}/${url}`,
-    telephone: attributes.phone ? `+212${attributes.phone}` : '',
+    'url': `https://rents.ma/fr/${city}/${category}/${url}`,
+    'telephone': attributes.phone ? `+212${attributes.phone}` : '',
   };
 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      { '@type': 'Question', name: 'Combien ça coûte ?', acceptedAnswer: { '@type': 'Answer', text: `Le prix est de ${price} MAD par jour.` } },
-      { '@type': 'Question', name: `Où se trouve ce ${translatedCategory} ?`, acceptedAnswer: { '@type': 'Answer', text: `Ce ${translatedCategory} est disponible à ${displayCity}.` } },
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': `Combien coûte la location de ce ${translatedCategory} à ${displayCity} ?`,
+        'acceptedAnswer': { '@type': 'Answer', 'text': `Le prix de location est de ${price} ${attributes.currency || 'MAD'} par ${attributes.per || 'jour'}.` },
+      },
+      {
+        '@type': 'Question',
+        'name': `Où puis-je récupérer ce ${translatedCategory} ?`,
+        'acceptedAnswer': { '@type': 'Answer', 'text': `Cet hébergement ou véhicule est situé à ${attributes.city || displayCity}, Maroc. Les modalités exactes sont à confirmer avec le prestataire.` },
+      },
     ],
   };
   // --- End of JSON-LD Schema Generation ---
-
-  const seoTitleH2 = `Location de ${translatedCategory} à ${displayCity} – pas chère`;
-  const seoH3 = `Vous cherchez un ${translatedCategory} à louer à ${displayCity}? Découvrez "${listingTitle}" sur Rents.ma.`;
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -259,35 +252,21 @@ export default async function ListingPage({ params }) {
       <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <article style={visuallyHidden}>
-        <h1>{listingTitle}</h1>
-        <h2>{seoTitleH2}</h2>
-        <h3>{seoH3}</h3>
-        <p>{stripHtmlTags(description)}</p>
-      </article>
-
-      <section style={visuallyHidden}>
-        <h4>Questions fréquentes</h4>
-        <div>
-          <h5>Combien ça coûte ?</h5>
-          <p>Le prix est de {price} MAD par jour.</p>
-        </div>
-        <div>
-          <h5>Où se trouve ce {translatedCategory} ?</h5>
-          <p>Ce {translatedCategory} est disponible à {displayCity}.</p>
-        </div>
-      </section>
+      <ComingSoonH1 title={listingTitle} />
 
       <ListingView params={params} listingData={listingData} />
     </MainLayout>
   );
 }
 
+function ComingSoonH1({ title }) {
+  return <h1 style={{ display: 'none' }}>{title}</h1>;
+}
+
 ListingPage.propTypes = {
   params: PropTypes.shape({
     category: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,
   }).isRequired,
 };

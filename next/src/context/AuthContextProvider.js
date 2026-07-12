@@ -1,22 +1,19 @@
 'use client';
 
-
 import { createContext, useEffect, useState, useMemo, useCallback } from "react";
 import PropTypes from "prop-types";
 import Cookies from 'js-cookie';
 import { useRouter } from 'src/routes/hooks';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";
 
-
-// Plural-to-singular map for SEO slugs
+// Plural-to-singular map for SEO slugs (Kept clean and static out of component loop)
 const seoCategoryMap = {
-
   cars:              'car',
   villas:            'villa',
   apartments:        'apartment',
-
   motorcycles:       'motorcycle',
   surf:              'surf',
   transportation:    'transportation',
@@ -25,56 +22,79 @@ const seoCategoryMap = {
   'airport-taxis':   'airport-taxi',
   riads:             'riad',
   scooters:          'scooter',
-
   caravans:          'caravan',
-
-
-
-
-
 };
 
-
-// The authentication context
 export const AuthContext = createContext({
   isAuthenticated: false,
   userId: null,
+  userRole: null,
   emailVerified: true,
+  isLoading: true,
   login: () => {},
   register: () => {},
   logout: () => {},
-
-  getRole: () => {},
   selectedCategory: null,
   handleCategoryClick: () => {},
 });
 
-const AuthContextProvider = ({ children, initialAuthState = false, city: cityProp = 'morocco',  }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+const AuthContextProvider = ({ children, initialAuthState = false, city: cityProp = 'morocco' }) => {
+  // 1. Hydrate layout directly using the server-evaluated cookie boolean flag
+  const [isAuthenticated, setIsAuthenticated] = useState(initialAuthState);
   const [selectedCategory, setSelectedCategory] = useState(null);
-  const [userId, setUserId] = useState(null); // Store userId here
-  const [emailVerified, setEmailVerified] = useState(true);
+  const [userRole, setUserRole] = useState(null);
 
   const router = useRouter();
+  const queryClient = useQueryClient();
 
+  // 2. Synchronize client-side token presence changes cleanly
   useEffect(() => {
-    const initializeAuth = async () => {
-      const token = Cookies.get('authToken');
-      if (token) {
-        setIsAuthenticated(true);
-        try {
-          const res = await AuthService.getProfile();
-          setUserId(res.data.id); // Set userId during initialization
-          setEmailVerified(!!res.data.attributes.email_verified_at); // Set email verification status
+    const hasToken = !!Cookies.get('authToken');
+    if (hasToken !== isAuthenticated) {
+      setIsAuthenticated(hasToken);
+    }
+  }, [isAuthenticated]);
 
-        } catch (err) {
-          console.error('Error fetching user profile:', err);
-        }
-      }
-    };
-    initializeAuth();
-  }, []);
+  // 3. Harness React Query for user profile execution caching
+  const { data: profile, isLoading } = useQuery({
+    queryKey: ['user-profile', isAuthenticated],
+    queryFn: async () => {
+      const res = await AuthService.getProfile();
+      return res?.data;
+    },
+    enabled: isAuthenticated, // Only execute requests if authenticated state evaluates to true
+    staleTime: 10 * 60 * 1000, // Retain profile validation cache safely for 10 minutes
+    retry: false,
+    onError: (err) => {
+      console.error('Session validation rejected:', err);
+      // Clean fallback parameters if authentication strings reject or expire
+      Cookies.remove("authToken");
+      setIsAuthenticated(false);
+      setUserRole(null);
+    }
+  });
 
+  const userId = profile?.id || null;
+  const emailVerified = profile?.attributes ? !!profile.attributes.email_verified_at : true;
+
+  // 4. Fetch and Cache the User Role based on Profile Availability
+  useQuery({
+    queryKey: ['user-role', userId],
+    queryFn: async () => {
+      const res = await CrudService.getUser(userId);
+      const roleId = res?.data?.relationships?.roles?.data?.[0]?.id;
+
+      let evaluatedRole = res?.included?.[0]?.attributes?.name || 'member';
+      if (roleId === "1") evaluatedRole = "admin";
+      if (roleId === "2") evaluatedRole = "creator";
+      if (roleId === "3") evaluatedRole = "member";
+
+      setUserRole(evaluatedRole);
+      return evaluatedRole;
+    },
+    enabled: !!userId,
+    staleTime: 30 * 60 * 1000, // Roles do not change frequently; cache safely for 30 minutes
+  });
 
   const login = useCallback((accessToken) => {
     Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Strict', secure: true });
@@ -84,71 +104,37 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   const logout = useCallback(() => {
     Cookies.remove("authToken");
     setIsAuthenticated(false);
-    setUserId(null); // Clear userId on logout
-
-  }, []);
-
-
-
-  const getRole = useCallback(async () => {
-    if (!userId) return null;
-    try {
-      const res = await CrudService.getUser(userId);
-      const roleId = res.data.relationships.roles.data[0].id;
-      if (roleId === "1") {
-        return "admin";
-      }
-      if (roleId === "2") {
-        return "creator";
-      }
-      if (roleId === "3") {
-        return "member";
-      }
-      return res.included[0].attributes.name;
-    } catch (err) {
-      console.error(err);
-      return null;
-    }
-  }, [userId]);
-
+    setUserRole(null);
+    queryClient.clear(); // Wipe the global data query client caches upon sign out
+  }, [queryClient]);
 
   const handleCategoryClick = useCallback(
     async (category, overrideCity) => {
       setSelectedCategory(category);
-
       const slug = seoCategoryMap[category] || category;
-
-      // 1) use overrideCity if supplied
-      // 2) otherwise use the provider’s cityProp
-      // 3) finally default to “morocco”
       const city = (overrideCity || cityProp || 'morocco').toLowerCase();
 
       try {
         await router.push(`/en/${city}/${slug}-rentals`);
       } catch (err) {
-        console.error('Router push error:', err);
+        console.error('Router push failure:', err);
       }
     },
-    [router, cityProp]   // overrideCity is a param, not a dependency
+    [router, cityProp]
   );
 
-
-
-
-  // Memoize the context value to prevent it from changing on every render
   const contextValue = useMemo(() => ({
     isAuthenticated,
     setIsAuthenticated,
     userId,
-    emailVerified, // Add this
-
+    userRole,
+    emailVerified,
+    isLoading,
     login,
     logout,
-    getRole,
-
     selectedCategory,
     handleCategoryClick,
-  }), [isAuthenticated, userId, emailVerified, login, logout, getRole, selectedCategory, handleCategoryClick]);
+  }), [isAuthenticated, userId, userRole, emailVerified, isLoading, login, logout, selectedCategory, handleCategoryClick]);
 
   return (
     <AuthContext.Provider value={contextValue}>

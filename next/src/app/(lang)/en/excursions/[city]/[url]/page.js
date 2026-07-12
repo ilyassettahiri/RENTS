@@ -2,51 +2,42 @@ import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import ExcursionPageView from 'src/sections/excursion-page/excursion-page-view';
 import PropTypes from 'prop-types';
 
-// --- Helper Functions and Constants ---
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
-
+// --- Helper Functions ---
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<\/?[^>]+(>|$)/g, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Context-Aware Data Fetching ---
 async function getExcursionData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/excursions/${url}`;
 
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
+  const authToken = cookies().get('authToken')?.value;
 
   const headers = {
     'Content-Type': 'application/json',
-    Accept: 'application/json',
+    'Accept': 'application/json',
+    ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
   };
 
+  const fetchOptions = {
+    method: 'GET',
+    headers,
+  };
+
+  // Skip caching if authenticated to support live dashboard sync
   if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers,
-      next: { revalidate: 3600 }, // Caches the data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -61,7 +52,8 @@ async function getExcursionData(url) {
 
 // --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
+  const type = params.type || 'guided';
   const excursionData = await getExcursionData(url);
   const displayCity = city === 'morocco' ? 'Morocco' : city;
 
@@ -80,20 +72,20 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${listingTitle}`,
+    title: listingTitle,
     description: listingDescription,
     keywords: `${type} excursion in ${displayCity}, Book tours in ${displayCity}, ${displayCity} sightseeing, Tourist trips in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: `https://rents.ma/en/excursions/${city}/${url}`,
-      title: `${listingTitle}`,
+      title: listingTitle,
       description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
+      images: [{ url: listingPicture, width: 1200, height: 630, alt: listingTitle }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle}`,
+      title: listingTitle,
       description: listingDescription,
       image: listingPicture,
     },
@@ -101,7 +93,6 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/excursions/${city}/${url}`,
       languages: {
         en: `https://rents.ma/en/excursions/${city}/${url}`,
-
         fr: `https://rents.ma/fr/excursions/${city}/${url}`,
       },
     },
@@ -110,10 +101,12 @@ export async function generateMetadata({ params }) {
 
 // --- Page Component ---
 export default async function ExcursionPage({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
+  const type = params.type || 'guided';
 
   const enhancedParams = {
     ...params,
+    type,
     category: params.category || 'excursions',
   };
 
@@ -126,16 +119,13 @@ export default async function ExcursionPage({ params }) {
   const attributes = serviceData.data.attributes;
   const displayCity = city === 'morocco' ? 'Morocco' : city;
 
-  // --- Start of SEO & Schema Variable Generation ---
   const listingTitle = attributes.title || `Excursion in ${displayCity}`;
   const listingDescription = stripHtmlTags(attributes.description) || `Discover this excursion in ${displayCity}.`;
   const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-  const seoH2 = `Unforgettable ${type} Trip in ${displayCity}`;
-
   const excursionSchema = {
     "@context": "https://schema.org",
-    "@type": "TouristTrip", // More specific schema for excursions
+    "@type": "TouristTrip",
     "name": listingTitle,
     "description": listingDescription.substring(0, 250),
     "image": listingPicture,
@@ -172,7 +162,7 @@ export default async function ExcursionPage({ params }) {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
-      { "@type": "ListItem", "position": 2, "name": "Excursions", "item": `https://rents.ma/en/excursions` },
+      { "@type": "ListItem", "position": 2, "name": "Excursions", "item": "https://rents.ma/en/excursions" },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/excursions/${city}` },
       { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/excursions/${city}` },
       { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/excursions/${city}/${url}` },
@@ -193,7 +183,6 @@ export default async function ExcursionPage({ params }) {
     "url": `https://rents.ma/en/excursions/${city}/${url}`,
     "telephone": attributes.phone ? `+212${attributes.phone}` : "",
   };
-  // --- End of SEO & Schema Variable Generation ---
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
@@ -202,12 +191,8 @@ export default async function ExcursionPage({ params }) {
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
-      <article style={visuallyHidden}>
-        <h1>{listingTitle}</h1>
-        <h2>{seoH2}</h2>
-        <p>{listingDescription}</p>
-      </article>
+      {/* Semantic DOM Heading Structure for Indexing bots */}
+      <h1 style={{ display: 'none' }}>{listingTitle}</h1>
 
       <ExcursionPageView params={enhancedParams} serviceData={serviceData} />
     </MainLayout>
@@ -217,8 +202,8 @@ export default async function ExcursionPage({ params }) {
 ExcursionPage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
+    type: PropTypes.string,
     category: PropTypes.string,
   }).isRequired,
 };

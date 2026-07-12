@@ -1,31 +1,16 @@
 import MainLayout from 'src/layouts/main';
-
-
-import axios from 'axios';
-
 import { cookies } from 'next/headers';
-
-
-
 import ActivitiesListViewCity from 'src/sections/activities-list/activities-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-// ----------------------------------------------------------------------
-
+// --- Helper Functions ---
 function generateItemListStructuredData(listingData, city) {
-  // Assuming you have a base URL for images (update if needed)
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+  if (!listingData?.data) return null;
 
   const itemList = listingData.data.map((listing, index) => {
-    const {
-      title,
-      category,
-      url,
-      picture,
-      price,
-      currency,
-    } = listing.attributes;
+    const { title, url, picture, price } = listing.attributes;
 
     return {
       "@type": "ListItem",
@@ -53,8 +38,7 @@ function generateItemListStructuredData(listingData, city) {
   };
 }
 
-
-
+// --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { city } = params;
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
@@ -88,155 +72,105 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/fr/activities/${city}`,
       languages: {
         en: `https://rents.ma/en/activities/${city}`,
-
         fr: `https://rents.ma/fr/activities/${city}`,
       },
     },
   };
 }
 
-export default async function ActivitiesPageCity  ({ params })  {
+// --- Page Component ---
+export default async function ActivitiesPageCity({ params }) {
   const { city } = params;
   const displayCity = city === 'morocco' ? 'tout le maroc' : city;
-
-  const seoTitle = `Meilleures Activités à ${displayCity} - Découvrez les Activités sur Rents.ma`;
-  const seoDescription = `Découvrez les meilleures activités à ${displayCity} sur Rents.ma. Explorez des établissements de confiance offrant des expériences exceptionnelles dans tout le Maroc.`;
-
-
-
-
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "accueil",
-        "item": "https://rents.ma/fr"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Activités",
-        "item": `https://rents.ma/fr/activities`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": displayCity,
-        "item": `https://rents.ma/fr/activities/${city}`
-      },
-
+      { "@type": "ListItem", "position": 1, "name": "accueil", "item": "https://rents.ma/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Activités", "item": "https://rents.ma/fr/activities" },
+      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/activities/${city}` },
     ]
   };
 
-
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/searchactivitie/${city}?page=1`;
-
   const authToken = cookies().get('authToken')?.value;
 
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
+  };
 
-  try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
-
-    const listingData = response.data;
-
-    const itemListStructuredData = generateItemListStructuredData(listingData, city);
-
-
-
-        return (
-          <MainLayout headerOnDark headerColor="white">
-            {/* Page-Specific Structured Data */}
-            <Script
-              type="application/ld+json"
-              id="activities-city-page-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "WebPage",
-                  name: `Meilleures Activités à ${displayCity} | Rents.ma`,
-                  url: `https://rents.ma/fr/activities/${city}`,
-                  description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez des établissements de confiance sur Rents.ma.`,
-                      mainEntity: {
-                    "@type": "ItemList",
-                    itemListElement: [
-                      {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: 'activities de Cuisine Marocaine',
-                        url: `https://rents.ma/fr/activities/${city}/marocaine`,
-                      },
-                      {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: 'activities de Cuisine Internationale',
-                        url: `https://rents.ma/fr/activities/${city}/internationale`,
-                      },
-                      {
-                        "@type": "ListItem",
-                        position: 3,
-                        name: 'activities Gastronomiques',
-                        url: `https://rents.ma/fr/activities/${city}/gastronomique`,
-                      },
-                    ],
-                  },
-                }),
-              }}
-            />
-
-
-
-
-              <Script
-                type="application/ld+json"
-                id="breadcrumb-structured-data"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(breadcrumbSchema),
-                }}
-              />
-
-
-                <Script
-                  type="application/ld+json"
-                  id="itemlist-structured-data"
-                  dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(itemListStructuredData),
-                  }}
-                />
-
-
-
-
-            <ActivitiesListViewCity listingData={listingData} params={params}  />
-          </MainLayout>
-        );
-
-
-
-          } catch (error) {
-            console.error('Error fetching Listing data:', error);
-
-
-            return <ActivitiesListViewCity params={params} listingData={null} />;
+  if (authToken) {
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
   }
 
-};
+  try {
+    const response = await fetch(listingEndpoint, fetchOptions);
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch activities data: ${response.status}`);
+    }
+
+    const listingData = await response.json();
+    const itemListStructuredData = generateItemListStructuredData(listingData, city);
+
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        <Script
+          type="application/ld+json"
+          id="activities-city-page-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              name: `Meilleures Activités à ${displayCity} | Rents.ma`,
+              url: `https://rents.ma/fr/activities/${city}`,
+              description: `Découvrez les meilleures activités à ${displayCity}. Réservez et explorez des établissements de confiance sur Rents.ma.`,
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: 'Activités de Cuisine Marocaine', url: `https://rents.ma/fr/activities/${city}/marocaine` },
+                  { "@type": "ListItem", position: 2, name: 'Activités de Cuisine Internationale', url: `https://rents.ma/fr/activities/${city}/internationale` },
+                  { "@type": "ListItem", position: 3, name: 'Activités Gastronomiques', url: `https://rents.ma/fr/activities/${city}/gastronomique` },
+                ],
+              },
+            }),
+          }}
+        />
+
+        <Script id="breadcrumb-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
+        {itemListStructuredData && (
+          <Script id="itemlist-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }} />
+        )}
+
+        {/* Semantic outline support for indexing platforms */}
+        <h1 style={{ display: 'none' }}>{`Meilleures Activités à ${displayCity} | Loisirs de Confiance`}</h1>
+
+        <ActivitiesListViewCity listingData={listingData} params={params} />
+      </MainLayout>
+    );
+
+  } catch (error) {
+    console.error('Error fetching Listing data:', error);
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        <ActivitiesListViewCity params={params} listingData={null} />
+      </MainLayout>
+    );
+  }
+}
 
 ActivitiesPageCity.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
   }).isRequired,
 };
-

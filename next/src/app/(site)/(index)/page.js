@@ -8,17 +8,7 @@ import HomeView from 'src/sections/home/home-view';
 
 // ----------------------------------------------------------------------
 
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0,0,0,0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
+
 
 export const metadata = {
   title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco ',
@@ -116,34 +106,7 @@ export default async function HomePage() {
 
 
 
-           {/* 2) Organization JSON-LD */}
-      <Script
-        type="application/ld+json"
-        id="homepage-organization-ld"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: 'RENTS.ma',
-            url: 'https://rents.ma/',
-            logo: 'https://rents.ma/android-chrome-512x512.png',
-            sameAs: [
-              'https://www.facebook.com/people/Rentsma/61556972157814/',
-              'https://www.instagram.com/rents.ma',
-              'https://x.com/rents0ma',
-            ],
-            contactPoint: [
-              {
-                '@type': 'ContactPoint',
-                telephone: '+212-631‑724613',
-                contactType: 'customer service',
-                areaServed: 'MA',
-                availableLanguage: ['English', 'French', 'Arabic'],
-              },
-            ],
-          }),
-        }}
-      />
+
 
       {/* 3) WebSite + Sitelinks SearchBox JSON-LD */}
       <Script
@@ -185,21 +148,21 @@ export default async function HomePage() {
       />
 
           {/* 5) Hidden H1 for SEO & A11y */}
-          <h1 style={visuallyHidden}>
+          <h1 >
               Rent Anything in Morocco: Cars, Bikes & More
           </h1>
 
 
-        <h2 style={visuallyHidden}>
+        <h2 >
           Morocco’s Largest Rental Marketplace Across All Categories and Cities
         </h2>
-        <h3 style={visuallyHidden}>
+        <h3 >
           Car rentals · Scooter rentals · Bike rentals · Property rentals · Equipment rentals · And more
         </h3>
-        <h4 style={visuallyHidden}>
+        <h4 >
           Serving Casablanca, Marrakech, Rabat, Agadir, Tangier, Fes, Dakhla, Essaouira and over 150 Moroccan cities
         </h4>
-        <p style={visuallyHidden}>{`
+        <p >{`
         Rents.ma is Morocco’s largest and most comprehensive rental marketplace, connecting renters and owners across every major city and countless towns—from Casablanca’s bustling avenues to the desert dunes of Merzouga. Whether you need car rentals for a Casablanca business trip, scooter rentals to weave through Marrakech’s medina, or bike rentals for a coastal ride in Agadir, Rents.ma delivers instant access to thousands of listings.
 
         In our automotive category, you’ll find everything from compact hatchbacks and sedans to SUVs and luxury vehicles. Car rentals are available by the hour, day, week, or month—perfect for tourists, families, or local commuters. Scooter rentals offer nimble, eco-friendly transport for city explorers, while motorcycle rentals range from classic cruisers to powerful touring bikes.

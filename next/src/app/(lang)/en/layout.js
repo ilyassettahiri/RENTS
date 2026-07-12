@@ -1,28 +1,20 @@
-
 import PropTypes from 'prop-types';
-
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import ClientAnalytics from 'src/app/client-analytics';
-
 import ClientLayout from 'src/app/client-layout';
 
-
 export const metadata = {
-
   metadataBase: new URL('https://rents.ma'),
   title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
   description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
   keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
-
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
-
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -31,10 +23,10 @@ export const metadata = {
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
     images: [
       {
-        url: '/favicon.png', // Provide a high-quality image for Open Graph
-        width: 512,
-        height: 512,
-        alt: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
+        url: '/og-image.png', // Replaced with a proper wide aspect thumbnail for premium look
+        width: 1200,
+        height: 630,
+        alt: 'RENTS.ma - Rent Anything in Morocco',
       },
     ],
   },
@@ -42,18 +34,15 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
     description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
-    image: '/favicon.png', // A Twitter-specific image
+    image: '/og-image.png',
   },
-
   alternates: {
     canonical: 'https://rents.ma/en',
     languages: {
       en: 'https://rents.ma/en',
-
       fr: 'https://rents.ma/fr',
     },
   },
-
   robots: {
     index: true,
     follow: true,
@@ -65,34 +54,26 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-
 };
 
 export const viewport = {
-
   width: 'device-width',
-
   themeColor: '#17c1e8',
   initialScale: 1.0,
-
 };
 
 export default function RootLayout({ children }) {
-
-
   const authToken = cookies().get("authToken")?.value;
-  const initialAuthState = !!authToken; // Convert to boolean
+  const initialAuthState = !!authToken;
 
-
-
+  // Schema specs
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'RENTS.ma',
     url: 'https://rents.ma/',
     logo: 'https://rents.ma/favicon.png',
-    description:
-      "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
+    description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
     sameAs: [
       'https://facebook.com/profile.php?id=61556972157814',
       'https://instagram.com/rents.ma',
@@ -137,39 +118,20 @@ export default function RootLayout({ children }) {
     ],
   };
 
-
-
   return (
     <html lang="en" dir="ltr">
-
-
-
       <head>
+        <meta charSet="utf-8" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        <link
-          rel="preload"
-          href="/_next/static/media/29a4aea02fdee119-s.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-
+        {/* Note: Instead of the hardcoded woff2 hash preload link, configure next/font inside your global styles or main entry point */}
       </head>
-
       <body>
-
-
-
-
-
-
+        {/* Google Ads Analytics Layer */}
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=AW-17619525428"
           strategy="afterInteractive"
         />
-
         <Script
           id="google-ad-conversion"
           strategy="afterInteractive"
@@ -183,51 +145,28 @@ export default function RootLayout({ children }) {
           }}
         />
 
-
-
+        {/* Structured Semantic SEO Engines */}
         <Script
           type="application/ld+json"
           id="organization-ld"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-
-
-
-
-
-
-
-
+        <Script
+          type="application/ld+json"
+          id="website-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
 
         <ClientAnalytics />
 
-
-
-
-
-                {/* Website + Sitelinks SearchBox JSON-LD */}
-                <Script
-                  type="application/ld+json"
-                  id="website-ld"
-                  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-                />
-
-                {/* BreadcrumbList JSON-LD */}
-                <Script
-                  type="application/ld+json"
-                  id="breadcrumb-ld"
-                  dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-                />
-
-
-
-                <ClientLayout lang="en" initialAuthState={initialAuthState} >
-                  {children}
-                </ClientLayout>
-
-
-
-
+        <ClientLayout lang="en" initialAuthState={initialAuthState} >
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

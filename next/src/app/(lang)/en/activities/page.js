@@ -1,17 +1,9 @@
 import MainLayout from 'src/layouts/main';
-
-
-import axios from 'axios';
-
 import { cookies } from 'next/headers';
-
-
-
 import ActivitiesView from 'src/sections/activities-list/activities-list-view';
 import Script from 'next/script';
 
-// ----------------------------------------------------------------------
-
+// --- Static Location Configuration ---
 const topCitiesInMorocco = [
   { name: 'Casablanca', url: 'casablanca' },
   { name: 'Rabat', url: 'rabat' },
@@ -25,14 +17,15 @@ const topCitiesInMorocco = [
   { name: 'Kenitra', url: 'kenitra' },
 ];
 
-const generateCityJobsListItems = (cities) =>
+const generateCityActivitiesListItems = (cities) =>
   cities.map((city, index) => ({
     "@type": "ListItem",
-    position: index + 1,
-    name: `Activities in ${city.name}`,
-    url: `https://rents.ma/en/activities/${city.url}`,
-}));
+    "position": index + 1,
+    "name": `Activities in ${city.name}`,
+    "url": `https://rents.ma/en/activities/${city.url}`,
+  }));
 
+// --- Static Metadata Mapping ---
 export const metadata = {
   title: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
   description:
@@ -44,7 +37,7 @@ export const metadata = {
     url: 'https://rents.ma/en/activities',
     title: 'Best Activities in Morocco - Trusted Experiences on Rents.ma',
     description:
-    'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',
+      'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',
     images: [
       {
         url: '/android-chrome-512x512.png',
@@ -65,114 +58,86 @@ export const metadata = {
     canonical: 'https://rents.ma/en/activities',
     languages: {
       en: 'https://rents.ma/en/activities',
-
       fr: 'https://rents.ma/fr/activities',
     },
   },
 };
 
+// --- Page Component ---
 export default async function ActivitiesPage() {
-
-
-
-
-
-
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "home",
-        "item": "https://rents.ma/en"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "activities",
-        "item": `https://rents.ma/en/activities`
-      },
-
+      { "@type": "ListItem", "position": 1, "name": "home", "item": "https://rents.ma/en" },
+      { "@type": "ListItem", "position": 2, "name": "activities", "item": "https://rents.ma/en/activities" },
     ]
   };
 
-
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/activitie/search?page=1`;
-
   const authToken = cookies().get('authToken')?.value;
 
+  const fetchOptions = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    },
+  };
+
+  if (authToken) {
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
+  }
 
   try {
-    // Fetch job data server-side
-    const response = await axios.get(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        ...(authToken && { Authorization: `Bearer ${authToken}` }),
-      },
-    });
+    const response = await fetch(listingEndpoint, fetchOptions);
 
-    const listingData = response.data;
-
-
-
-
-      return (
-        <MainLayout headerOnDark headerColor="white">
-          {/* Page-Specific Structured Data */}
-          <Script
-            type="application/ld+json"
-            id="activities-page-structured-data"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                name: 'Best Activities in Morocco | Rents.ma',
-                url: 'https://rents.ma/en/activities',
-                description:
-                'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',
-                mainEntity: {
-                  "@type": "ItemList",
-                  itemListElement: generateCityJobsListItems(topCitiesInMorocco),
-                },
-              }),
-            }}
-          />
-
-
-
-
-
-
-            <Script
-              type="application/ld+json"
-              id="breadcrumb-structured-data"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(breadcrumbSchema),
-              }}
-            />
-
-
-
-
-
-          {/* Render Services Content */}
-          <ActivitiesView listingData={listingData}/>
-        </MainLayout>
-      );
-
-
-
-
-        } catch (error) {
-          console.error('Error fetching Listing data:', error);
-
-
-          return <ActivitiesView  listingData={null} />;
+    if (!response.ok) {
+      throw new Error(`Failed to load activities stream: ${response.status}`);
     }
 
+    const listingData = await response.json();
 
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        <Script
+          type="application/ld+json"
+          id="activities-page-structured-data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              name: 'Best Activities in Morocco | Rents.ma',
+              url: 'https://rents.ma/en/activities',
+              description:
+                'Explore the finest activities in Morocco. Discover top-rated experiences and book your next adventure with trusted listings.',
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: generateCityActivitiesListItems(topCitiesInMorocco),
+              },
+            }),
+          }}
+        />
+
+        <Script id="breadcrumb-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
+        {/* Clean layout-friendly accessibility outline heading */}
+        <h1 style={{ display: 'none' }}>Best Activities and Experiences in Morocco</h1>
+
+        <ActivitiesView listingData={listingData} />
+      </MainLayout>
+    );
+
+  } catch (error) {
+    console.error('Error fetching Listing data:', error);
+    return (
+      <MainLayout headerOnDark headerColor="white">
+        <ActivitiesView listingData={null} />
+      </MainLayout>
+    );
+  }
 }

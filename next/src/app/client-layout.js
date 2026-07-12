@@ -25,42 +25,54 @@ export default function ClientLayout({ children, lang, initialAuthState  }) {
 
   const queryClientRef = useRef();
   if (!queryClientRef.current) {
-    queryClientRef.current = new QueryClient();
+    queryClientRef.current = new QueryClient({
+      defaultOptions: {
+        queries: {
+          refetchOnWindowFocus: false, // Prevents aggressive, repetitive hits to your Laravel backend
+          staleTime: 5 * 60 * 1000,    // Keeps data fresh for 5 minutes before checking the database again
+        },
+      },
+    });
   }
 
 
   return (
 
 
-    <AuthContextProvider initialAuthState={initialAuthState}>
-        <QueryClientProvider client={queryClientRef.current}>
-          <I18nProvider lang={lang}>
-            <LocalizationProvider>
-
-                <SettingsProvider
-                  defaultSettings={{
-                    themeMode: 'light',
-                    themeDirection: lang === 'ar' ? 'rtl' : 'ltr',
-                    themeColorPresets: 'default',
-                  }}
-                >
+    <QueryClientProvider client={queryClientRef.current} >
+        <AuthContextProvider initialAuthState={initialAuthState}>
 
 
-                    <ThemeProvider>
+                <I18nProvider lang={lang}>
+                  <LocalizationProvider>
+
+                      <SettingsProvider
+                        defaultSettings={{
+                          themeMode: 'light',
+                          themeDirection: lang === 'ar' ? 'rtl' : 'ltr',
+                          themeColorPresets: 'default',
+                        }}
+                      >
+
+
+                          <ThemeProvider>
 
 
 
 
 
-                        {children}
+                              {children}
 
-                    </ThemeProvider>
+                          </ThemeProvider>
 
-                </SettingsProvider>
-            </LocalizationProvider>
-          </I18nProvider>
-        </QueryClientProvider>
-    </AuthContextProvider>
+                      </SettingsProvider>
+                  </LocalizationProvider>
+                </I18nProvider>
+
+
+
+        </AuthContextProvider>
+    </QueryClientProvider>
   );
 }
 

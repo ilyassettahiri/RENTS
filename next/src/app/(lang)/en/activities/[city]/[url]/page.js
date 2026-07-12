@@ -2,29 +2,16 @@ import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
-
 import ActivitiePageView from 'src/sections/activitie-page/activitie-page-view';
 import PropTypes from 'prop-types';
 
-// --- Helper Functions and Constants ---
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
-
+// --- Helper Functions ---
 function stripHtmlTags(html) {
   if (!html) return '';
   return html.replace(/<[^>]*>?/gm, '');
 }
 
-// --- Deduplicated Data Fetching Function ---
+// --- Dynamic Authenticated Data Fetching ---
 async function getActivityData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/activities/${url}`;
@@ -35,18 +22,22 @@ async function getActivityData(url) {
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
+    ...(authToken && { Authorization: `Bearer ${authToken}` }),
+  };
+
+  const fetchOptions = {
+    method: 'GET',
+    headers,
   };
 
   if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
+    fetchOptions.cache = 'no-store';
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
-    const res = await fetch(listingEndpoint, {
-      method: 'GET',
-      headers,
-      next: { revalidate: 3600 }, // Caches the data for 1 hour
-    });
+    const res = await fetch(listingEndpoint, fetchOptions);
 
     if (!res.ok) {
       return null;
@@ -67,8 +58,8 @@ export async function generateMetadata({ params }) {
   const displayCity = city === 'morocco' ? 'Morocco' : city;
 
   let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Best ${type} Activity in ${displayCity} - Top Experiences on Rents.ma`;
-  let listingDescription = `Explore the finest ${type} activity in ${displayCity}. Discover top-rated experiences and book your next adventure on Rents.ma.`;
+  let listingTitle = `Best ${type || ''} Activity in ${displayCity} - Top Experiences on Rents.ma`;
+  let listingDescription = `Explore the finest ${type || ''} activity in ${displayCity}. Discover top-rated experiences and book your next adventure on Rents.ma.`;
 
   if (activityData?.data?.attributes) {
     const attributes = activityData.data.attributes;
@@ -83,7 +74,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${listingTitle}`,
     description: listingDescription,
-    keywords: `Best ${type} activity in ${displayCity}, Top experiences in ${displayCity}, ${type} tours in ${displayCity}`,
+    keywords: `Best ${type || ''} activity in ${displayCity}, Top experiences in ${displayCity}, ${type || ''} tours in ${displayCity}`,
     openGraph: {
       type: 'website',
       locale: 'en_US',
@@ -102,7 +93,6 @@ export async function generateMetadata({ params }) {
       canonical: `https://rents.ma/en/activities/${city}/${url}`,
       languages: {
         en: `https://rents.ma/en/activities/${city}/${url}`,
-
         fr: `https://rents.ma/fr/activities/${city}/${url}`,
       },
     },
@@ -127,16 +117,13 @@ export default async function ActivitiePage({ params }) {
   const attributes = serviceData.data.attributes;
   const displayCity = city === 'morocco' ? 'Morocco' : city;
 
-  // --- Start of SEO & Schema Variable Generation ---
   const listingTitle = attributes.title || `Activity in ${displayCity}`;
   const listingDescription = stripHtmlTags(attributes.description) || `Discover this activity in ${displayCity}.`;
   const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
-  const seoH2 = `Explore ${type} in ${displayCity}: An Unforgettable Experience`;
-
   const activitySchema = {
     "@context": "https://schema.org",
-    "@type": "Event", // Using "Event" for bookable activities
+    "@type": "Event",
     "name": listingTitle,
     "description": listingDescription.substring(0, 250),
     "image": listingPicture,
@@ -173,8 +160,8 @@ export default async function ActivitiePage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
       { "@type": "ListItem", "position": 2, "name": "Activities", "item": "https://rents.ma/en/activities" },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/activities/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/activities/${city}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/activities/${city}/${url}` },
+      ...(type ? [{ "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/en/activities/${city}` }] : []),
+      { "@type": "ListItem", "position": type ? 5 : 4, "name": listingTitle, "item": `https://rents.ma/en/activities/${city}/${url}` },
     ],
   };
 
@@ -192,21 +179,15 @@ export default async function ActivitiePage({ params }) {
     "url": `https://rents.ma/en/activities/${city}/${url}`,
     "telephone": attributes.phone ? `+212${attributes.phone}` : "",
   };
-  // --- End of SEO & Schema Variable Generation ---
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
-      {/* JSON-LD Schemas */}
       <Script id="activity-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(activitySchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
-      <article style={visuallyHidden}>
-        <h1>{listingTitle}</h1>
-        <h2>{seoH2}</h2>
-        <p>{listingDescription}</p>
-      </article>
+      {/* Clean layout-friendly accessibility outline heading */}
+      <h1 style={{ display: 'none' }}>{listingTitle}</h1>
 
       <ActivitiePageView params={enhancedParams} serviceData={serviceData} />
     </MainLayout>
@@ -216,7 +197,7 @@ export default async function ActivitiePage({ params }) {
 ActivitiePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
+    type: PropTypes.string,
     url: PropTypes.string.isRequired,
     category: PropTypes.string,
   }).isRequired,
