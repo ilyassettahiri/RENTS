@@ -1,8 +1,8 @@
 <?php
 
 namespace App\Http\Controllers\Api\V2\Auth;
-use Illuminate\Auth\Events\Registered;
 
+use Illuminate\Auth\Events\Registered;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
@@ -34,9 +34,10 @@ class RegisterController extends Controller
         // Fire the Registered event to send the email verification notification
         event(new Registered($user));
 
-        // Optionally, you can log the user in automatically after registration
-        return (new LoginController)(new LoginRequest($request->only(['email', 'password'])));
+        // Create the LoginRequest context container payload
+        $loginRequest = new LoginRequest($request->only(['email', 'password']));
 
-
+        // Resolve LoginController via the app container so it inherits all middleware/JsonApi context
+        return app(LoginController::class)($loginRequest);
     }
 }

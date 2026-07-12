@@ -17,7 +17,8 @@ class LogoutController extends Controller
      */
     public function __invoke(Request $request): Response
     {
-        auth()->user()->token()->revoke();
+        // Revoke/Delete the specific Sanctum token used for this request
+        $request->user()->currentAccessToken()->delete();
 
         return response()->json([], Response::HTTP_NO_CONTENT);
     }

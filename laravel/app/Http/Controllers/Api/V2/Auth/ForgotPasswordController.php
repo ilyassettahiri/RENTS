@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Api\V2\Auth;
 
 use App\Http\Requests\Api\V2\Auth\ForgotPasswordRequest;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Password;
-use LaravelJsonApi\Laravel\Http\Controllers\Actions;
+use LaravelJsonApi\Core\Document\Error;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
+use Throwable;
 
 class ForgotPasswordController extends JsonApiController
 {
@@ -20,12 +19,15 @@ class ForgotPasswordController extends JsonApiController
     public function __invoke(ForgotPasswordRequest $request)
     {
         try {
+            // Request the default framework password broker to generate and mail the verification hash
             $response = Password::sendResetLink(
                 $request->only('email')
             );
+
             switch ($response) {
                 case Password::RESET_LINK_SENT:
                     return response()->json([], 204);
+
                 case Password::INVALID_USER:
                     return $this->reply()->errors([
                         Error::fromArray([
@@ -53,5 +55,4 @@ class ForgotPasswordController extends JsonApiController
             ]);
         }
     }
-
 }
