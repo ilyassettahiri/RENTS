@@ -1,11 +1,5 @@
-
-
 import { useEffect, useState } from "react";
-
-// react-router-dom components
 import { useLocation, NavLink } from "react-router-dom";
-
-// prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
 
 // @mui material components
@@ -15,8 +9,8 @@ import Link from "@mui/material/Link";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
+import { useTranslation } from 'react-i18next';
 
 // Soft UI Dashboard PRO React example components
 import SidenavCollapse from "examples/Sidenav/SidenavCollapse";
@@ -27,66 +21,57 @@ import SidenavItem from "examples/Sidenav/SidenavItem";
 import SidenavRoot from "examples/Sidenav/SidenavRoot";
 
 // Soft UI Dashboard PRO React context
-import { useSoftUIController,setMiniSidenav } from "context";
-const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
+import { useSoftUIController, setMiniSidenav } from "context";
 
+const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 const brand = `${imagePath}/logo-ct.png`;
 
-export {
-  brand,
-  
-};
+export { brand };
 
-function Sidenav({  routes, hasStore,
-  
-  listingAll, 
-  listingCompleted, 
-  listingDraft, 
-  listingBoosted, 
-  reservationUpcoming, 
-  reservationCheckout, 
-  reservationCurrently, 
-  reservationAll,
-  
-  
-  ...rest }) {
-
+function Sidenav({  
+  routes, 
+  hasStore,
+  listingAll = 0, 
+  listingCompleted = 0, 
+  listingDraft = 0, 
+  listingBoosted = 0, 
+  reservationUpcoming = 0, 
+  reservationCheckout = 0, 
+  reservationCurrently = 0, 
+  reservationAll = 0,
+  ...rest 
+}) {
   const { t } = useTranslation();
-
-  const [openCollapse, setOpenCollapse] = useState(false);
-  const [openNestedCollapse, setOpenNestedCollapse] = useState(false);
-  const [controller, dispatch] = useSoftUIController();
-  const { miniSidenav} = controller;
   const location = useLocation();
   const { pathname } = location;
+
+  const [controller, dispatch] = useSoftUIController();
+  const { miniSidenav } = controller;
+
   const collapseName = pathname.split("/").slice(1)[0];
   const itemName = pathname.split("/").slice(1)[1];
 
-  const closeSidenav = () => setMiniSidenav(dispatch, true);
+  // SUCCESS: Automatically expand corresponding menus based on the current URL pathway path
+  const [openCollapse, setOpenCollapse] = useState(collapseName);
+  const [openNestedCollapse, setOpenNestedCollapse] = useState(itemName);
 
   useEffect(() => {
-    // A function that sets the mini state of the sidenav.
     function handleMiniSidenav() {
-
       setMiniSidenav(dispatch, window.innerWidth < 1200);
     }
 
-    /** 
-     The event listener that's calling the handleMiniSidenav function when resizing the window.
-    */
     window.addEventListener("resize", handleMiniSidenav);
-
-    // Call the handleMiniSidenav function to set the state with the initial value.
     handleMiniSidenav();
 
-    // Remove event listener on cleanup
     return () => window.removeEventListener("resize", handleMiniSidenav);
-  }, [dispatch, location]);
+  }, [dispatch]);
 
+  // Expand parent collapses dynamically when route changes
+  useEffect(() => {
+    if (collapseName) setOpenCollapse(collapseName);
+    if (itemName) setOpenNestedCollapse(itemName);
+  }, [collapseName, itemName]);
 
-
-
-  // Function to get count based on key
   const getCount = (key) => {
     switch (key) {
       case "All":
@@ -110,26 +95,22 @@ function Sidenav({  routes, hasStore,
     }
   };
   
+  const filteredRoutes = routes.map((route) => {
+    if (route.key === "store" && route.collapse) {
+      return {
+        ...route,
+        collapse: route.collapse.filter((r) => {
+          if (r.key === "create-store" && hasStore) return false;
+          if (r.key === "detail-store" && !hasStore) return false;
+          return true;
+        }),
+      };
+    }
+    return route;
+  });
 
-    // Filter the routes based on the hasStore prop
-    const filteredRoutes = routes.map((route) => {
-      if (route.key === "store" && route.collapse) {
-        // Replace the store routes based on hasStore
-        return {
-          ...route,
-          collapse: route.collapse.filter((r) => {
-            if (r.key === "create-store" && hasStore) return false;
-            if (r.key === "detail-store" && !hasStore) return false;
-            return true;
-          }),
-        };
-      }
-      return route;
-    });
-
-  // Render all the nested collapse items from the routes.js
   const renderNestedCollapse = (collapse) => {
-    const template = collapse.map(({ name, route, key, href }) =>
+    return collapse.map(({ name, route, key, href }) =>
       href ? (
         <Link
           key={key}
@@ -138,19 +119,16 @@ function Sidenav({  routes, hasStore,
           rel="noreferrer"
           sx={{ textDecoration: "none" }}
         >
-          <SidenavItem name={t(name)}  nested  />
+          <SidenavItem name={t(name)} nested />
         </Link>
       ) : (
-        <NavLink to={route} key={key} sx={{ textDecoration: "none" }}>
+        <NavLink to={route} key={key} style={{ textDecoration: "none" }}>
           <SidenavItem name={t(name)} active={route === pathname} nested />
         </NavLink>
       )
     );
-
-    return template;
   };
 
-  // Render the all the collpases from the routes.js
   const renderCollapse = (collapses) =>
     collapses.map(({ name, collapse, route, href, key }) => {
       let returnValue;
@@ -160,10 +138,9 @@ function Sidenav({  routes, hasStore,
           <SidenavItem
             key={key}
             name={t(name)}
-            active={key === itemName}
+            active={key === itemName || pathname.includes(key)}
             open={openNestedCollapse === name}
-            count={getCount(name)} // Pass the count here
-
+            count={getCount(name)}
             onClick={() =>
               openNestedCollapse === name
                 ? setOpenNestedCollapse(false)
@@ -185,15 +162,14 @@ function Sidenav({  routes, hasStore,
             <SidenavItem name={t(name)} active={key === itemName} count={getCount(name)} />
           </Link>
         ) : (
-          <NavLink to={route} key={key} sx={{ textDecoration: "none" }}>
-            <SidenavItem name={t(name)} active={key === itemName} count={getCount(name)}/>
+          <NavLink to={route} key={key} style={{ textDecoration: "none" }}>
+            <SidenavItem name={t(name)} active={key === itemName || pathname.includes(route)} count={getCount(name)} />
           </NavLink>
         );
       }
       return <SidenavList key={key}>{returnValue}</SidenavList>;
     });
 
-  // Render all the routes from the routes.js (All the visible items on the Sidenav)
   const renderRoutes = filteredRoutes.map(
     ({ type, name, icon, title, collapse, noCollapse, key, href, route }) => {
       let returnValue;
@@ -209,7 +185,7 @@ function Sidenav({  routes, hasStore,
               sx={{ textDecoration: "none" }}
             >
               <SidenavCollapse
-                name={name}
+                name={t(name)}
                 icon={icon}
                 active={key === collapseName}
                 noCollapse={noCollapse}
@@ -219,7 +195,7 @@ function Sidenav({  routes, hasStore,
           );
         } else if (noCollapse && route) {
           returnValue = (
-            <NavLink to={route} key={key}>
+            <NavLink to={route} key={key} style={{ textDecoration: "none" }}>
               <SidenavCollapse
                 name={t(name)}
                 icon={icon}
@@ -237,7 +213,7 @@ function Sidenav({  routes, hasStore,
               key={key}
               name={t(name)}
               icon={icon}
-              active={key === collapseName}
+              active={key === collapseName || pathname.includes(key)}
               open={openCollapse === key}
               onClick={() => (openCollapse === key ? setOpenCollapse(false) : setOpenCollapse(key))}
               count={getCount(name)}
@@ -260,7 +236,7 @@ function Sidenav({  routes, hasStore,
             mb={1}
             ml={1}
           >
-            {title}
+            {t(title)}
           </SoftTypography>
         );
       } else if (type === "divider") {
@@ -271,49 +247,28 @@ function Sidenav({  routes, hasStore,
     }
   );
 
-
-
-
-
-
-  
   return (
-    <SidenavRoot {...rest} variant="permanent" ownerState={{  miniSidenav }}>
-      
-        
-        <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="https://rents.ma/" display="flex" alignItems="center">
-          <SoftBox component="img" src={brand} alt="Rents.ma" width="5rem" />
-          
-        </SoftBox>
-      
+    <SidenavRoot {...rest} variant="permanent" ownerState={{ miniSidenav }}>
+      <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="/dashboard" display="flex" alignItems="center" justifyContent="center">
+        <SoftBox component="img" src={brand} alt="Rents.ma" width="6rem" sx={{ cursor: "pointer" }} />
+      </SoftBox>
       <Divider />
       <List>{renderRoutes}</List>
-
-      
     </SidenavRoot>
   );
 }
 
-
-
-// Typechecking props for the Sidenav
 Sidenav.propTypes = {
- 
-  
   routes: PropTypes.arrayOf(PropTypes.object).isRequired,
   hasStore: PropTypes.bool.isRequired, 
-
-  listingAll: PropTypes.number.isRequired,
-  listingCompleted: PropTypes.number.isRequired,
-  listingDraft: PropTypes.number.isRequired,
-  listingBoosted: PropTypes.number.isRequired,
-  reservationUpcoming: PropTypes.number.isRequired,
-  reservationCheckout: PropTypes.number.isRequired,
-  reservationCurrently: PropTypes.number.isRequired,
-  reservationAll: PropTypes.number.isRequired,
-
+  listingAll: PropTypes.number,
+  listingCompleted: PropTypes.number,
+  listingDraft: PropTypes.number,
+  listingBoosted: PropTypes.number,
+  reservationUpcoming: PropTypes.number,
+  reservationCheckout: PropTypes.number,
+  reservationCurrently: PropTypes.number,
+  reservationAll: PropTypes.number,
 };
 
 export default Sidenav;
-
-

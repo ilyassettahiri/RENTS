@@ -1,34 +1,32 @@
+import { useContext } from 'react';
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
+
+// @mui material components
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
-import Avatar from '@mui/material/Avatar';
-import IconButton from '@mui/material/IconButton';
 import Divider from '@mui/material/Divider';
-import  Image  from 'components/image';
-import SoftBox from "components/SoftBox";
-
-import { alpha } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemButton from '@mui/material/ListItemButton';
-import { Link, useNavigate, useLocation } from "react-router-dom";  // Import useLocation
-import Typography from '@mui/material/Typography';
-import useMediaQuery from '@mui/material/useMediaQuery';  // Replacement for useResponsive
-import { useTranslation } from 'react-i18next';
-import { Iconify } from 'components/iconify';
-import { useContext, useEffect, useState } from 'react';
-import { AuthContext } from 'context';
-import CrudService from 'services/cruds-service';
-import AuthService from 'services/auth-service';
-import { Box } from '@mui/system';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { alpha } from '@mui/material/styles';
+
+// Soft UI Dashboard PRO React components
+import Image from 'components/image';
 import SoftTypography from "components/SoftTypography";
+import { Iconify } from 'components/iconify';
+
+// Internal global items
+import { AuthContext } from 'context';
+import AuthService from 'services/auth-service';
 
 export const paths = {
   nav: {
     account: '/settings/account',
     listing: '/listing/all',
     security: '/settings/security',
-
   },
 };
 
@@ -42,12 +40,7 @@ export default function Nav({ open, onClose, userDetails }) {
   const authContext = useContext(AuthContext);
   const navigate = useNavigate();
   const { t } = useTranslation();
- 
- 
-  const mdUp = useMediaQuery((theme) => theme.breakpoints.up('md'));  // Replacement for useResponsive
-
-
- 
+  const mdUp = useMediaQuery((theme) => theme.breakpoints.up('md'));
 
   const handleLogOut = async () => {
     try {
@@ -57,7 +50,6 @@ export default function Nav({ open, onClose, userDetails }) {
     } catch (err) {
       console.error(err);
     }
-    return undefined;
   };
 
   const renderContent = (
@@ -74,34 +66,19 @@ export default function Nav({ open, onClose, userDetails }) {
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }} alignItems="center">
         <Stack spacing={2} direction="row" alignItems="center">
-          
-
-         
-
-            <Image
-                src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
-
-              
-                ratio="1/1"
-
-                sx={{ width: 64, height: 64,  borderRadius: '50px' }}
-                
-            />
-        
-
-
-          <Stack direction="row" alignItems="center" sx={{ typography: 'caption', cursor: 'pointer', '&:hover': { opacity: 0.72 } }}>
-            
-          </Stack>
+          <Image
+            src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
+            ratio="1/1"
+            sx={{ width: 64, height: 64, borderRadius: '50px' }}
+          />
         </Stack>
 
         <Stack spacing={0.5} alignItems="center">
           <SoftTypography variant="h5" color="dark" fontWeight="regular">
-            {userDetails ? `${userDetails.name} ` : 'Loading...'}
-            
+            {userDetails ? `${userDetails.name}` : t('Loading...')}
           </SoftTypography>
           <SoftTypography variant="caption" color="secondary" fontWeight="regular">
-            {userDetails ? userDetails.email : 'Loading...'}
+            {userDetails ? userDetails.email : t('Loading...')}
           </SoftTypography>
         </Stack>
       </Stack>
@@ -124,8 +101,7 @@ export default function Nav({ open, onClose, userDetails }) {
           <ListItemIcon>
             <Iconify icon="carbon:logout" />
           </ListItemIcon>
-
-          <SoftTypography variant="body2" color="dark" fontWeight="regular">
+          <SoftTypography variant="body2" color="dark" fontWeight="regular" sx={{ width: '100%' }}>
             <ListItemText
               primary={t('Logout')}
               primaryTypographyProps={{ typography: 'body2' }}
@@ -159,37 +135,27 @@ Nav.propTypes = {
 };
 
 function NavItem({ item, onClose }) {
-  const { pathname } = useLocation();  // Get the current path using useLocation
+  const { pathname } = useLocation();
   const { t } = useTranslation();
-
-  // Determine if the current path matches the item's path
   const active = pathname === item.path;
 
   return (
     <Link
-      component={Link}  // Use Link component for navigation
-      key={item.title}
-      to={item.path}  // Use 'to' instead of 'href' in react-router-dom
-      color={active ? 'primary' : 'inherit'}
-      underline="none"
+      to={item.path}
+      style={{ textDecoration: 'none', color: 'inherit' }}
       onClick={onClose}
     >
       <ListItemButton sx={{ px: 1, height: 44, borderRadius: 1 }}>
         <ListItemIcon>{item.icon}</ListItemIcon>
-
-        <SoftTypography variant="body2" color="dark" fontWeight="regular">
-
-            <ListItemText
-              primary={t(item.title)}
-              
-              primaryTypographyProps={{
-                typography: 'body2',
-                ...(active && { typography: 'subtitle2' }),
-              }}
-            />
+        <SoftTypography variant="body2" color="dark" fontWeight="regular" sx={{ width: '100%' }}>
+          <ListItemText
+            primary={t(item.title)}
+            primaryTypographyProps={{
+              typography: 'body2',
+              ...(active && { typography: 'subtitle2', fontWeight: 'bold' }),
+            }}
+          />
         </SoftTypography>
-
-
       </ListItemButton>
     </Link>
   );
@@ -202,5 +168,4 @@ NavItem.propTypes = {
     title: PropTypes.string,
   }),
   onClose: PropTypes.func,
-
 };

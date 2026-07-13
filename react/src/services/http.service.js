@@ -1,79 +1,68 @@
+/* eslint-disable import/no-named-as-default, class-methods-use-this */
 import Axios from 'axios';
 import Cookies from 'js-cookie';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
-Axios.defaults.baseURL = API_URL;
-
 export class HttpService {
-  _axios = Axios.create();
+  _axios = Axios.create({
+    baseURL: API_URL,
+  });
 
-  addRequestInterceptor = (onFulfilled, onRejected) => {
-    this._axios.interceptors.request.use(onFulfilled, onRejected);
-  };
+  constructor() {
+    // Dynamic Request Header Injection Hook
+    this._axios.interceptors.request.use(
+      (config) => {
+        const token = Cookies.get('authToken');
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      (error) => Promise.reject(error)
+    );
+  }
 
-  addResponseInterceptor = (onFulfilled, onRejected) => {
-    this._axios.interceptors.response.use(onFulfilled, onRejected);
-  };
+  // Exposed interface utility for managing authentication context redirects
+  registerResponseInterceptor(onSuccess, onError) {
+    return this._axios.interceptors.response.use(onSuccess, onError);
+  }
 
-  get = async (url) => await this.request(this.getOptionsConfig('get', url));
+  get = async (url) => this.request({ method: 'get', url });
 
-  post = async (url, data) => await this.request(this.getOptionsConfig('post', url, data));
+  post = async (url, data) => this.request({ method: 'post', url, data });
 
-  put = async (url, data) => await this.request(this.getOptionsConfig('put', url, data));
+  put = async (url, data) => this.request({ method: 'put', url, data });
 
-  patch = async (url, data) => await this.request(this.getOptionsConfig('patch', url, data));
+  patch = async (url, data) => this.request({ method: 'patch', url, data });
 
-  delete = async (url) => await this.request(this.getOptionsConfig('delete', url));
+  delete = async (url) => this.request({ method: 'delete', url });
 
-  getOptionsConfig = (method, url, data) => {
+  getOptionsConfig(method, url, data) {
     return {
       method,
       url,
       data,
       headers: {
         'Content-Type': 'application/vnd.api+json',
-        Accept: 'application/vnd.api+json',
+        'Accept': 'application/vnd.api+json',
       },
     };
-  };
+  }
 
-  request(options) {
-    return new Promise((resolve, reject) => {
-      this._axios
-        .request(options)
-        .then((res) => resolve(res.data))
-        .catch((ex) => reject(ex.response.data));
-    });
+  async request(options) {
+    try {
+      // SUCCESS: Combines our custom method details with the mandatory JSON:API headers
+      const exactOptions = this.getOptionsConfig(options.method, options.url, options.data);
+      
+      const res = await this._axios.request(exactOptions);
+      return res.data;
+    } catch (error) {
+      // Safely bubble up validation payload collections directly out of Laravel response bodies
+      throw error.response?.data || error;
+    }
   }
 }
 
 const httpService = new HttpService();
-
-export const setupAxiosInterceptors = (onUnauthenticated) => {
-  const onRequestSuccess = async (config) => {
-    const token = Cookies.get('authToken'); // Get token from cookies
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  };
-
-  const onRequestFail = (error) => Promise.reject(error);
-
-  httpService.addRequestInterceptor(onRequestSuccess, onRequestFail);
-
-  const onResponseSuccess = (response) => response;
-
-  const onResponseFail = (error) => {
-    const status = error.status || (error.response && error.response.status);
-    if (status === 403 || status === 401) {
-      onUnauthenticated();
-    }
-    return Promise.reject(error);
-  };
-
-  httpService.addResponseInterceptor(onResponseSuccess, onResponseFail);
-};
-
 export default httpService;

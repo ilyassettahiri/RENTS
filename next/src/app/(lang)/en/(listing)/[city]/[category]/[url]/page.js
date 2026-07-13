@@ -247,17 +247,16 @@ export default async function ListingPage({ params }) {
       <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ComingSoonH1 title={listingTitle} />
+
+
+      <h1 style={{ display: 'none' }}>{listingTitle}</h1>
 
       <ListingView params={params} listingData={listingData} />
     </MainLayout>
   );
 }
 
-// Inline presentation helper ensuring an H1 is visibly available to spiders without layout shift
-function ComingSoonH1({ title }) {
-  return <h1 style={{ display: 'none' }}>{title}</h1>;
-}
+
 
 ListingPage.propTypes = {
   params: PropTypes.shape({

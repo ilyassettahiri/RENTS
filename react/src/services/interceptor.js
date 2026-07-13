@@ -1,29 +1,23 @@
-import HttpService from "./http.service";
+/* eslint-disable import/no-named-as-default */
 import Cookies from 'js-cookie';
-
+import httpService from "./http.service";
 
 export const setupAxiosInterceptors = (onUnauthenticated) => {
-  const onRequestSuccess = async (config) => {
-    const token = Cookies.get('authToken'); // Get token from cookies
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  };
-
-  const onRequestFail = (error) => Promise.reject(error);
-
-  HttpService.addRequestInterceptor(onRequestSuccess, onRequestFail);
-
   const onResponseSuccess = (response) => response;
 
   const onResponseFail = (error) => {
-    const status = error.status || (error.response && error.response.status);
+    // Gracefully parse either the response object layout or structural direct error keys
+    const status = error?.response?.status || error?.status;
+
+    // Automatically clear token and redirect if Laravel sessions expire or become invalid
     if (status === 403 || status === 401) {
+      Cookies.remove('authToken');
       onUnauthenticated();
     }
+
     return Promise.reject(error);
   };
 
-  HttpService.addResponseInterceptor(onResponseSuccess, onResponseFail);
+  // Registers cleanly on the single underlying instance exposed by httpService
+  httpService.registerResponseInterceptor(onResponseSuccess, onResponseFail);
 };
