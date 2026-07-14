@@ -1,33 +1,23 @@
-"use client";
+'use client';
 
-
-
+import PropTypes from 'prop-types';
 import { useContext } from 'react';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales/use-locales';
-
-
-import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useBoolean } from 'src/hooks/use-boolean';
 import Nav from 'src/layouts/account/nav';
 
 import { HEADER } from '../config-layout';
 import Header from './header';
-
 import Footer from './footer';
-
 
 export default function MainLayout({ children, headerOnDark = false, disabledSpacing = false, headerColor = 'white', sx, ...other }) {
   const navOpen = useBoolean();
   const { isAuthenticated } = useContext(AuthContext);
-
-
-
-    const { currentLang } = useTranslate();
-
+  const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
   const handleOpenNav = () => {
@@ -39,42 +29,33 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
   };
 
   return (
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+        ...sx,
+      }}
+      {...other}
+    >
+      <Header headerOnDark={headerOnDark} onOpenNav={handleOpenNav} headerColor={headerColor} />
 
+      {/* Synchronized account menu drawer */}
+      {isAuthenticated && <Nav open={navOpen.value} onClose={navOpen.onFalse} />}
 
+      <Box component="main" sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+        {!(disabledSpacing || headerOnDark) && (
+          <Box
+            sx={{
+              height: { xs: HEADER.H_MOBILE, md: HEADER.H_DESKTOP },
+            }}
+          />
+        )}
+        {children}
+      </Box>
 
-
-        <Box
-          sx={{
-            height: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            ...sx,
-          }}
-          {...other}
-        >
-          <Header headerOnDark={headerOnDark} onOpenNav={handleOpenNav} headerColor={headerColor}/>
-
-          {isAuthenticated && <Nav open={navOpen.value} onClose={navOpen.onFalse} />}
-
-          <Box component="main" sx={{ flexGrow: 1 }}>
-            {!(disabledSpacing || headerOnDark) && (
-              <Box
-                sx={{
-                  height: { xs: HEADER.H_MOBILE, md: HEADER.H_DESKTOP },
-                }}
-              />
-            )}
-            {children}
-          </Box>
-
-          <Box sx={{my: 1}}/>
-
-          <Footer />
-        </Box>
-
-
-
-
+      <Footer />
+    </Box>
   );
 }
 

@@ -1,16 +1,18 @@
-import { useContext } from 'react';
+import { useContext, useCallback, memo } from 'react';
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
 // @mui material components
-import Stack from '@mui/material/Stack';
-import Drawer from '@mui/material/Drawer';
-import Divider from '@mui/material/Divider';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemButton from '@mui/material/ListItemButton';
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { 
+  Stack, 
+  Drawer, 
+  Divider, 
+  ListItemText, 
+  ListItemIcon, 
+  ListItemButton, 
+  useMediaQuery 
+} from '@mui/material';
 import { alpha } from '@mui/material/styles';
 
 // Soft UI Dashboard PRO React components
@@ -36,13 +38,14 @@ const navigations = [
   { title: 'Security', path: paths.nav.security, icon: <Iconify icon="carbon:chat" /> },
 ];
 
-export default function Nav({ open, onClose, userDetails }) {
+export default function Nav({ open, onClose, userDetails = {} }) {
   const authContext = useContext(AuthContext);
   const navigate = useNavigate();
   const { t } = useTranslation();
   const mdUp = useMediaQuery((theme) => theme.breakpoints.up('md'));
 
-  const handleLogOut = async () => {
+  // Optimize logout handler to prevent function recreation on drawer state changes
+  const handleLogOut = useCallback(async () => {
     try {
       await AuthService.logout();
       authContext.logout();
@@ -50,7 +53,13 @@ export default function Nav({ open, onClose, userDetails }) {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, [authContext, navigate]);
+
+  // Safe checks for user details variables to prevent layout/crashing issues during API delays
+  const hasUser = userDetails && Object.keys(userDetails).length > 0;
+  const userImageUrl = hasUser && userDetails.image 
+    ? `${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}` 
+    : '';
 
   const renderContent = (
     <Stack
@@ -66,19 +75,21 @@ export default function Nav({ open, onClose, userDetails }) {
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }} alignItems="center">
         <Stack spacing={2} direction="row" alignItems="center">
-          <Image
-            src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
-            ratio="1/1"
-            sx={{ width: 64, height: 64, borderRadius: '50px' }}
-          />
+          {userImageUrl && (
+            <Image
+              src={userImageUrl}
+              ratio="1/1"
+              sx={{ width: 64, height: 64, borderRadius: '50px' }}
+            />
+          )}
         </Stack>
 
         <Stack spacing={0.5} alignItems="center">
           <SoftTypography variant="h5" color="dark" fontWeight="regular">
-            {userDetails ? `${userDetails.name}` : t('Loading...')}
+            {hasUser ? userDetails.name : t('Loading...')}
           </SoftTypography>
           <SoftTypography variant="caption" color="secondary" fontWeight="regular">
-            {userDetails ? userDetails.email : t('Loading...')}
+            {hasUser ? userDetails.email : t('Loading...')}
           </SoftTypography>
         </Stack>
       </Stack>
@@ -131,10 +142,11 @@ Nav.propTypes = {
     name: PropTypes.string,
     email: PropTypes.string,
     image: PropTypes.string,
-  }).isRequired,
+  }),
 };
 
-function NavItem({ item, onClose }) {
+// React.memo stops items from re-rendering when the wrapper component state shifts
+const NavItem = memo(function NavItem({ item, onClose }) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const active = pathname === item.path;
@@ -159,7 +171,7 @@ function NavItem({ item, onClose }) {
       </ListItemButton>
     </Link>
   );
-}
+});
 
 NavItem.propTypes = {
   item: PropTypes.shape({

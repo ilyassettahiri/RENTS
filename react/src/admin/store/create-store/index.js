@@ -1,91 +1,67 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 
 // @mui material components
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
-import SoftSelect from "components/SoftSelect";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 import SoftButton from "components/SoftButton";
 import SoftEditor from "components/MDEditor";
 import SoftTypography from "components/SoftTypography";
+import SoftSelect from "components/SoftSelect";
 
 // Custom components
 import Header from "admin/store/create-store/components/Header";
 import FormField from "admin/components/FormField";
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import Address from "components/Address";
 
 // Services
 import CrudService from "services/cruds-service";
 
-
-
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
+// Category SVG Assets Export
+export const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
+export const ToursIcon = `${imagePath}/categories/Tours.svg`;
+export const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
+export const RiadsIcon = `${imagePath}/categories/Riads.svg`;
+export const VillasIcon = `${imagePath}/categories/Villas.svg`;
+export const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
+export const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
+export const ServicesIcon = `${imagePath}/categories/Services.svg`;
+export const BoatsIcon = `${imagePath}/categories/Boats.svg`;
+export const CaravansIcon = `${imagePath}/categories/Caravans.svg`;
+export const CarsIcon = `${imagePath}/categories/Cars.svg`;
+export const MotosIcon = `${imagePath}/categories/Motos.svg`;
+export const ScootersIcon = `${imagePath}/categories/Scooters.svg`;
+export const TaxiaeroportsIcon = `${imagePath}/categories/Taxiaeroports.svg`;
+export const TransportationsIcon = `${imagePath}/categories/Transportations.svg`;
+export const VelosIcon = `${imagePath}/categories/Velos.svg`;
 
-const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
-const ToursIcon = `${imagePath}/categories/Tours.svg`;
-const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
-const RiadsIcon = `${imagePath}/categories/Riads.svg`;
-const VillasIcon = `${imagePath}/categories/Villas.svg`;
-const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
-
-
-const ServicesIcon = `${imagePath}/categories/Services.svg`;
-
-const BoatsIcon = `${imagePath}/categories/Boats.svg`;
-const CaravansIcon = `${imagePath}/categories/Caravans.svg`;
-const CarsIcon = `${imagePath}/categories/Cars.svg`;
-const MotosIcon = `${imagePath}/categories/Motos.svg`;
-const ScootersIcon = `${imagePath}/categories/Scooters.svg`;
-const TaxiaeroportsIcon = `${imagePath}/categories/Taxiaeroports.svg`;
-const TransportationsIcon = `${imagePath}/categories/Transportations.svg`;
-const VelosIcon = `${imagePath}/categories/Velos.svg`;
-
-export {
-  
-  SurfsIcon,
-  
-  
-  ToursIcon,
-  
-  ApartmentsIcon,
-  
-  RiadsIcon,
-  
-  VillasIcon,
-  ActivitiesIcon,
- 
- 
-  ExcursionsIcon,
- 
-  
-  ServicesIcon,
-
-  BoatsIcon,
-  
-  CaravansIcon,
-  CarsIcon,
-  
-  MotosIcon,
-  ScootersIcon,
-  TaxiaeroportsIcon,
-  TransportationsIcon,
-  VelosIcon
-};
-
-
+const URL_PATTERN = /(https?:\/\/[^\s]+)/i;
+const IMG_PATTERN = /<img\b[^>]*>/i;
 
 function CreateStore() {
   const { t } = useTranslation();
-
   const navigate = useNavigate();
+  const isMounted = useRef(true);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [profileImage, setProfileImage] = useState(null);
+  const [backgroundImage, setBackgroundImage] = useState(null);
+
+  // Single Consolidated State for all form attributes
+  const [formValues, setFormValues] = useState({
+    name: "",
+    seo: "",
+    phone: "0631724613",
+    email: "",
+    category: "",
+    description: "",
+  });
 
   const [address, setAddress] = useState({
     address: { value: "Agadir, Tamraght 80023", error: false, textError: "" },
@@ -94,413 +70,200 @@ function CreateStore() {
     zip: { value: "80023", error: false, textError: "" },
   });
 
-
-  const [name, setName] = useState({
-    text: "",
-    error: false,
-    textError: "",
+  const [errors, setErrors] = useState({
+    name: "",
+    seo: "",
+    phone: "",
+    email: "",
+    category: "",
+    description: "",
   });
 
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
-  
-    const [seo, setSeo] = useState({
-      text: "",
-      error: false,
-      textError: "",
-    });
-  
+  // Standard Field Validation Helper
+  const validateField = (fieldName, value) => {
+    const textValue = String(value || "").trim();
 
+    if (textValue.length === 0) {
+      return t(`The ${fieldName} is required.`);
+    }
 
-  const [phone, setPhone] = useState({
-    text: "0631724613",
-    error: false,
-    textError: "",
-  });
+    if (URL_PATTERN.test(textValue)) {
+      return t(`The ${fieldName} cannot contain a URL.`);
+    }
 
+    if (fieldName === "Store Name" && textValue.length > 255) {
+      return t("The Name cannot exceed 255 characters.");
+    }
 
-  const [email, setEmail] = useState({
-    text: "",
-    error: false,
-    textError: "",
-  });
+    if (fieldName === "Seo" && textValue.length > 255) {
+      return t("The Seo cannot exceed 255 characters.");
+    }
 
-  
+    if (fieldName === "Phone") {
+      if (!/^\d+$/.test(textValue)) {
+        return t("The Phone must contain only numbers.");
+      }
+      if (textValue.length < 10 || textValue.length > 15) {
+        return t("The Phone must be between 10 and 15 digits.");
+      }
+    }
 
-  const [selectedCategory, setSelectedCategory] = useState({
-    value: "",
-    error: false,
-    textError: "",
-  });
+    if (fieldName === "Email" && !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(textValue)) {
+      return t("The Email format is invalid.");
+    }
 
-  const [description, setDescription] = useState({
-    value: "",
-    error: false,
-    textError: "",
-  });
-
-
-  const [profileImage, setProfileImage] = useState(null);
-  const [backgroundImage, setBackgroundImage] = useState(null);
-
-  const urlPattern = /(https?:\/\/[^\s]+)/g;
-    const imgPattern = /<img\b[^>]*>/i;
-  
-
-  const changeNameHandler = (e) => {
-    const newValue = e.target.value;
-    setName({
-      ...name,
-      text: newValue,
-      error: newValue.trim().length < 1 || newValue.length > 255 || /https?:\/\/[^\s]+/.test(newValue),
-      textError:
-        newValue.trim().length < 1
-          ? "The Store Name is Required"
-          : newValue.length > 255
-          ? "The Name cannot exceed 255 characters"
-          : /https?:\/\/[^\s]+/.test(newValue)
-          ? "The Store Name cannot contain a URL"
-          : "",
-    });
+    return "";
   };
 
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormValues((prev) => ({ ...prev, [name]: value }));
 
-
-
-  const changeSeoHandler = (e) => {
-    const newText = e.target.value;
-  
-    setSeo((prevSeo) => ({
-      ...prevSeo,
-      text: newText,
-      error: newText.trim().length === 0 || newText.length > 255 || urlPattern.test(newText),
-      textError: newText.trim().length === 0
-        ? "The Seo is required."
-        : newText.length > 255
-        ? "The Seo cannot exceed 255 characters."
-        : urlPattern.test(newText)
-        ? "The Seo cannot contain a URL."
-        : "",
-    }));
-  };
-  
-  
-  
-  const changePhoneHandler = (e) => {
-    const newValue = e.target.value;
-    setPhone({
-      ...phone,
-      text: newValue,
-      error: newValue.trim().length < 1 || !/^\d+$/.test(newValue) || newValue.length < 10 || newValue.length > 15,
-      textError:
-        newValue.trim().length < 1
-          ? "The Phone is required"
-          : !/^\d+$/.test(newValue)
-          ? "The Phone must contain only numbers"
-          : newValue.length < 10 || newValue.length > 15
-          ? "The Phone must be between 10 and 15 digits"
-          : "",
-    });
-  };
-  
-  const changeEmailHandler = (e) => {
-    const newValue = e.target.value;
-    setEmail({
-      ...email,
-      text: newValue,
-      error: newValue.trim().length < 1 || !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(newValue),
-      textError:
-        newValue.trim().length < 1
-          ? "The Email is required"
-          : !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(newValue)
-          ? "The Email format is invalid"
-          : "",
-    });
-  };
-  
-
-
-
-  const changeDescriptionHandler = (newText) => {
-    
-  
-    // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
-    const imgPattern = /<img\b[^>]*>/i;
-  
-    // Check for errors
-    const isEmpty = newText.trim().length === 0;
-    const isTooLong = newText.length > 2055;
-    const containsUrl = urlPattern.test(newText);
-    const containsImg = imgPattern.test(newText);
-  
-    setDescription((prevDescription) => ({
-      ...prevDescription,
-      value: newText,
-      error: isEmpty || isTooLong || containsUrl || containsImg,
-      textError: isEmpty
-        ? "The Description is required"
-        : isTooLong
-        ? "The Description cannot exceed 2055 characters"
-        : containsUrl
-        ? "The Description cannot contain URLs"
-        : containsImg
-        ? "The Description cannot contain images"
-        : "",
-    }));
-  };
-  
-
-
-
-  
-  const handleAddressChange = (e, nameOverride, valueOverride) => {
-    const name = nameOverride || e.target.name;
-    const value = valueOverride || e.target.value;
-  
-   
-  
-    setAddress((prevAddress) => ({
-      ...prevAddress,
-      [name]: {
-        ...prevAddress[name],
-        value: value,
-        error: value.trim().length === 0 || value.length > 255 || urlPattern.test(value),
-        textError:
-          value.trim().length === 0
-          ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
-          : value.length > 255
-          ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
-          : urlPattern.test(value)
-          ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`
-          : "",
-      },
-    }));
-
-    
-  };
-  
-  
-
-  const handleProfileImageChange = (event) => {
-    const file = event.target.files[0];
-    setProfileImage(file);
+    const readableLabel = name.charAt(0).toUpperCase() + name.slice(1);
+    setErrors((prev) => ({ ...prev, [name]: validateField(readableLabel, value) }));
   };
 
   const handleCategoryChange = (selectedOption) => {
-    setSelectedCategory({
-      value: selectedOption.value,
-      error: selectedOption.value.trim().length === 0, // Set error if value is empty
-      textError: selectedOption.value.trim().length === 0 ? "A category must be selected" : "",
-    });
-  };
-  
-
-  const handleBackgroundImageChange = (event) => {
-    const file = event.target.files[0];
-    setBackgroundImage(file);
+    const val = selectedOption ? selectedOption.value : "";
+    setFormValues((prev) => ({ ...prev, category: val }));
+    setErrors((prev) => ({
+      ...prev,
+      category: val ? "" : t("A category must be selected."),
+    }));
   };
 
+  const handleDescriptionChange = (newText) => {
+    setFormValues((prev) => ({ ...prev, description: newText }));
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+    let errText = "";
+    const cleanText = newText.replace(/(<([^>]+)>)/gi, "").trim();
 
+    if (cleanText.length === 0) {
+      errText = t("The Description must contain text content.");
+    } else if (newText.length > 2055) {
+      errText = t("The Description cannot exceed 2055 characters.");
+    } else if (URL_PATTERN.test(newText)) {
+      errText = t("The Description cannot contain URLs.");
+    } else if (IMG_PATTERN.test(newText)) {
+      errText = t("The Description cannot contain images.");
+    }
+
+    setErrors((prev) => ({ ...prev, description: errText }));
+  };
+
+  const handleAddressChange = (e, nameOverride, valueOverride) => {
+    const fieldName = nameOverride || e.target.name;
+    const fieldValue = valueOverride || e.target.value;
+
+    const isEmpty = fieldValue.trim().length === 0;
+    const isTooLong = fieldValue.length > 255;
+    const containsUrl = URL_PATTERN.test(fieldValue);
+
+    setAddress((prevAddress) => ({
+      ...prevAddress,
+      [fieldName]: {
+        value: fieldValue,
+        error: isEmpty || isTooLong || containsUrl,
+        textError: isEmpty
+          ? t(`${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)} is required.`)
+          : isTooLong
+          ? t(`${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)} cannot exceed 255 characters.`)
+          : containsUrl
+          ? t(`${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)} cannot contain a URL.`)
+          : "",
+      },
+    }));
+  };
+
+  const handleProfileImageChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setProfileImage(e.target.files[0]);
+    }
+  };
+
+  const handleBackgroundImageChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setBackgroundImage(e.target.files[0]);
+    }
+  };
 
   const submitHandler = async (e) => {
     e.preventDefault();
-
     setIsSubmitting(true);
 
+    // Validate main forms variables
+    const formErrors = {
+      name: validateField("Store Name", formValues.name),
+      seo: validateField("Seo", formValues.seo),
+      category: formValues.category ? "" : t("A category must be selected."),
+      phone: validateField("Phone", formValues.phone),
+      email: validateField("Email", formValues.email),
+      description: "",
+    };
 
-    const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
-    const imgPattern = /<img\b[^>]*>/i;
-
-
-
-    if (
-      name.text.trim().length < 1 ||
-      name.text.length > 255 ||
-      urlPattern.test(name.text)
-    ) {
-      setIsSubmitting(false);
-      setName({
-        ...name,
-        error: true,
-        textError:
-          name.text.trim().length < 1
-            ? "The Store Name is Required."
-            : name.text.length > 255
-            ? "The Name cannot exceed 255 characters."
-            : "The Store Name cannot contain a URL.",
-      });
-      return;
+    // Description validation
+    const descNoTags = formValues.description.replace(/(<([^>]+)>)/gi, "").trim();
+    if (descNoTags.length < 1) {
+      formErrors.description = t("The Description must contain text content.");
+    } else if (URL_PATTERN.test(formValues.description)) {
+      formErrors.description = t("The Description cannot contain URLs.");
+    } else if (IMG_PATTERN.test(formValues.description)) {
+      formErrors.description = t("The Description cannot contain images.");
     }
 
+    setErrors(formErrors);
 
-           
-      if (
-        seo.text.trim().length < 1 ||
-        seo.text.length > 255 ||
-        urlPattern.test(seo.text)
-      ) {
-        setIsSubmitting(false);
-        setSeo({
-          ...seo,
+    // Validate addresses state inputs
+    const addressFields = ["address", "zip"];
+    let isAddressInvalid = false;
+    const updatedAddress = { ...address };
+
+    addressFields.forEach((field) => {
+      const fieldVal = address[field].value.trim();
+      const isEmpty = fieldVal.length < 1;
+      const isTooLong = fieldVal.length > 255;
+      const containsUrl = URL_PATTERN.test(fieldVal);
+
+      if (isEmpty || isTooLong || containsUrl) {
+        isAddressInvalid = true;
+        updatedAddress[field] = {
+          ...address[field],
           error: true,
-          textError:
-            seo.text.trim().length < 1
-              ? "The Seo name is required."
-              : seo.text.length > 255
-              ? "The Seo cannot exceed 255 characters."
-              : "The Seo cannot contain a URL.",
-        });
-        return;
+          textError: isEmpty
+            ? t(`${field.charAt(0).toUpperCase() + field.slice(1)} is required.`)
+            : isTooLong
+            ? t(`${field.charAt(0).toUpperCase() + field.slice(1)} cannot exceed 255 characters.`)
+            : t(`${field.charAt(0).toUpperCase() + field.slice(1)} cannot contain URLs.`),
+        };
       }
-      
+    });
 
-
-    if (selectedCategory.value.trim().length < 1) {
-
+    if (isAddressInvalid) {
+      setAddress(updatedAddress);
       setIsSubmitting(false);
-
-      setSelectedCategory((prevCategory) => ({
-        ...prevCategory,
-        error: true,
-        textError: "A category must be selected",
-      }));
-      return;
-    }
-    
-
-
-
-    
-
-    if (
-      phone.text.trim().length < 1 ||
-      !/^\d+$/.test(phone.text) ||
-      phone.text.length < 10 ||
-      phone.text.length > 15
-    ) {
-      setIsSubmitting(false);
-      setPhone({
-        ...phone,
-        error: true,
-        textError:
-          phone.text.trim().length < 1
-            ? "The Phone is required."
-            : !/^\d+$/.test(phone.text)
-            ? "The Phone must contain only numbers."
-            : "The Phone must be between 10 and 15 digits.",
-      });
       return;
     }
 
-    
-
-
-    if (
-      email.text.trim().length < 1 ||
-      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email.text) ||
-      urlPattern.test(email.text)
-    ) {
+    const hasFormErrors = Object.values(formErrors).some((err) => err !== "");
+    if (hasFormErrors) {
       setIsSubmitting(false);
-      setEmail({
-        ...email,
-        error: true,
-        textError:
-          email.text.trim().length < 1
-            ? "The Email is required."
-            : !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email.text)
-            ? "The Email format is invalid."
-            : "The Email cannot contain URLs.",
-      });
       return;
     }
-    
-    
-
-
-    if (
-      descNoTags.length < 1 ||
-      urlPattern.test(description.value) ||
-      imgPattern.test(description.value)
-    ) {
-      setIsSubmitting(false);
-      setDescription((prevDescription) => ({
-        ...prevDescription,
-        error: true,
-        textError:
-          descNoTags.length < 1
-            ? "The Description must contain text content."
-            : urlPattern.test(description.value)
-            ? "The Description cannot contain URLs."
-            : "The Description cannot contain images.",
-      }));
-      return;
-    }
-    
-  
-
-
-
-      // Check for Address
-      if (
-        address.address.value.trim().length < 1 ||
-        address.address.value.length > 255 ||
-        urlPattern.test(address.address.value)
-      ) {
-        setIsSubmitting(false);
-        setAddress((prevAddress) => ({
-          ...prevAddress,
-          address: {
-            ...prevAddress.address,
-            error: true,
-            textError:
-              address.address.value.trim().length < 1
-                ? "Address is required."
-                : address.address.value.length > 255
-                ? "Address cannot exceed 255 characters."
-                : "Address cannot contain URLs.",
-          },
-        }));
-        return;
-      }
-
-      
-      // Check for ZIP code
-      if (
-        address.zip.value.trim().length < 1 ||
-        address.zip.value.length > 255 ||
-        urlPattern.test(address.zip.value)
-      ) {
-        setIsSubmitting(false);
-        setAddress((prevAddress) => ({
-          ...prevAddress,
-          zip: {
-            ...prevAddress.zip,
-            error: true,
-            textError:
-              address.zip.value.trim().length < 1
-                ? "ZIP code is required."
-                : address.zip.value.length > 255
-                ? "ZIP code cannot exceed 255 characters."
-                : "ZIP code cannot contain URLs.",
-          },
-        }));
-        return;
-      }
-
 
     const formData = new FormData();
-    formData.append("data[attributes][name]", name.text);
-    formData.append('data[attributes][category]', selectedCategory.value);
-    formData.append('data[attributes][seo]', seo.text);
-
-    formData.append("data[attributes][phone]", phone.text);
-
-    formData.append("data[attributes][email]", email.text);
-
-    formData.append("data[attributes][description]", description.value);
+    formData.append("data[attributes][name]", formValues.name);
+    formData.append("data[attributes][category]", formValues.category);
+    formData.append("data[attributes][seo]", formValues.seo);
+    formData.append("data[attributes][phone]", formValues.phone);
+    formData.append("data[attributes][email]", formValues.email);
+    formData.append("data[attributes][description]", formValues.description);
     formData.append("data[attributes][address]", address.address.value);
     formData.append("data[attributes][city]", address.city.value);
     formData.append("data[attributes][country]", address.country.value);
@@ -515,274 +278,197 @@ function CreateStore() {
 
     try {
       await CrudService.createOnlinestore(formData);
-      navigate("/listing/all", {
-        state: { value: true, text: "The Store was successfully created" },
-      });
-    } catch (err) {
-      setIsSubmitting(false);
-
-      const errcode = err.errors?.[0]?.status;
-      const ErrorMessage = err.errors?.[0]?.detail ;
-
-     
-
-      if (errcode === "409") {
-        
-          
-
-        setName({
-          ...name,
-          error: true,
-          textError: ErrorMessage,
+      if (isMounted.current) {
+        navigate("/listing/all", {
+          state: { value: true, text: t("The Store was successfully created") },
         });
-      } else {
-        console.error(err);
-        // Handle other errors
       }
+    } catch (err) {
+      if (isMounted.current) {
+        setIsSubmitting(false);
+        const errcode = err.errors?.[0]?.status;
+        const errorMessage = err.errors?.[0]?.detail;
 
-
+        if (errcode === "409") {
+          setErrors((prev) => ({ ...prev, name: errorMessage || t("Store name already exists.") }));
+        } else {
+          console.error("Store creation failed:", err);
+        }
+      }
     }
-
-    setIsSubmitting(false);
-
   };
 
+  const selectOptions = [
+    { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
+    { value: "cars", label: t("Cars"), icon: CarsIcon },
+    { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
+    { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
+    { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
+    { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
+    { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
+    { value: "riads", label: t("Riads"), icon: RiadsIcon },
+    { value: "villas", label: t("Villas"), icon: VillasIcon },
+    { value: "services", label: t("Services"), icon: ServicesIcon },
+    { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
+    { value: "surf", label: t("Surf"), icon: SurfsIcon },
+    { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
+    { value: "tours", label: t("Tours"), icon: ToursIcon },
+    { value: "boats", label: t("Boats"), icon: BoatsIcon },
+    { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
+  ];
+
   return (
-    <>
-      <SoftBox mt={1} mb={8} component="form" method="POST" onSubmit={submitHandler}>
-        <Grid container justifyContent="center">
-          <Grid item xs={12} lg={12}>
-            <Header 
-              profileImage={profileImage} 
-              backgroundImage={backgroundImage}
-              onProfileImageChange={handleProfileImageChange}
-              onBackgroundImageChange={handleBackgroundImageChange}
-            />
-            <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
-              <SoftBox p={3}>
-                <SoftBox >
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} sm={6}>
-                      <SoftBox p={1}>
-                        <FormField
-                          type="text"
-                          label={t("Store Name")}
-                          placeholder="Eg: Brand name"
-                          name="name"
-                          value={name.text}
-                          onChange={changeNameHandler}
-                          error={name.error}
-                        />
-                        {name.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {name.textError}
-                          </SoftTypography>
-                        )}
-                      </SoftBox>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <SoftBox p={1}>
-
-
-                        <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
-                          <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
-                          {t("Category")}  <span style={{ color: "red",}}> * </span>
-                          </SoftTypography>
-                        </SoftBox>
-                        
-                          <SoftSelect
-
-                            placeholder="Select Category"
-                            
-                            
-
-                            options={[
-                                                                  
-                                  { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },
-                                      
-                                  { value: "cars", label: t("Cars"), icon: CarsIcon },
-                                      
-                                  { value: "scooters", label: t("Scooters"), icon: ScootersIcon },
-                                      
-                                  { value: "airport-taxis", label: t("Airport Taxis"), icon: TaxiaeroportsIcon },
-                                      
-                                  { value: "transportation", label: t("Transportation"), icon: TransportationsIcon },
-                                      
-                                  { value: "bicycles", label: t("Bicycles"), icon: VelosIcon },
-                                      
-                                  { value: "apartments", label: t("Apartments"), icon: ApartmentsIcon },
-                                                                  
-                                                                  
-                                  { value: "riads", label: t("Riads"), icon: RiadsIcon },
-                                                                  
-                                  { value: "villas", label: t("Villas"), icon: VillasIcon },
-                                      
-                                  { value: "services", label: t("Services"), icon: ServicesIcon },
-                                                                  
-                                  { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
-                                                                  
-                                  { value: "surf", label: t("Surf"), icon: SurfsIcon },
-                                      
-                                  { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
-                                                                  
-                                  { value: "tours", label: t("Tours"), icon: ToursIcon },
-                                      
-                                  { value: "boats", label: t("Boats"), icon: BoatsIcon },
-                                                                  
-                                  { value: "caravans", label: t("Caravans"), icon: CaravansIcon },
-                                      
-                                      
-                            ]}
-                                      
-
-
-
-                            onChange={handleCategoryChange}
-
-                            error={selectedCategory.error}
-                          />
-
-                          {selectedCategory.error && (
-                            <SoftTypography variant="caption" color="error" fontWeight="light">
-                              {selectedCategory.textError}
-                            </SoftTypography>
-                          )}
-
-                      </SoftBox>
-                    </Grid>
-                  </Grid>
-                </SoftBox>
-
-
-
-
-
-
-                <SoftBox mt={3}>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} sm={6}>
-                      <SoftBox p={1}>
-                        <FormField
-                          type="text"
-                          label={t("Phone")}
-                          placeholder="Eg: 0611111111"
-                          name="phone"
-                          value={phone.text}
-                          onChange={changePhoneHandler}
-                          error={phone.error}
-                        />
-                        {phone.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {phone.textError}
-                          </SoftTypography>
-                        )}
-                      </SoftBox>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <SoftBox p={1}>
-                        <FormField
-                          type="text"
-                          label={t("Email")}
-                          name="email"
-                          placeholder="Eg: example@gmail.com"
-
-                          value={email.text}
-                          onChange={changeEmailHandler}
-                          error={email.error}
-                        />
-                        {email.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {email.textError}
-                          </SoftTypography>
-                        )}
-                      </SoftBox>
-                    </Grid>
-                  </Grid>
-                </SoftBox>
-
-
-
-                <SoftBox mt={2}>
-                  <SoftBox mt={2}>
-                    <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
-                      <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
-                      {t("Description")} <span style={{ color: "red",}}> * </span>
-                      </SoftTypography>
-                    </SoftBox>
-                    <SoftEditor 
-
-                        value={description.value}
-                        onChange={changeDescriptionHandler}
-                        
-
-
+    <SoftBox mt={1} mb={8} component="form" method="POST" onSubmit={submitHandler}>
+      <Grid container justifyContent="center">
+        <Grid item xs={12} lg={12}>
+          <Header 
+            profileImage={profileImage} 
+            backgroundImage={backgroundImage}
+            onProfileImageChange={handleProfileImageChange}
+            onBackgroundImageChange={handleBackgroundImageChange}
+          />
+          <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+            <SoftBox p={3}>
+              <Grid container spacing={3}>
+                <Grid item xs={12} sm={6}>
+                  <SoftBox p={1}>
+                    <FormField
+                      type="text"
+                      label={t("Store Name")}
+                      placeholder="Eg: Brand name"
+                      name="name"
+                      value={formValues.name}
+                      onChange={handleInputChange}
+                      error={!!errors.name}
                     />
-                    {description.error && (
-                      <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {description.textError}
+                    {errors.name && (
+                      <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                        {errors.name}
                       </SoftTypography>
                     )}
                   </SoftBox>
-                </SoftBox>
-                <SoftBox mt={2}>
-                  <Address address={address} onAddressChange={handleAddressChange} />
-                </SoftBox>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <SoftBox p={1}>
+                    <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                      <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
+                        {t("Category")} <span style={{ color: "red" }}> * </span>
+                      </SoftTypography>
+                    </SoftBox>
+                    <SoftSelect
+                      placeholder={t("Select Category")}
+                      options={selectOptions}
+                      onChange={handleCategoryChange}
+                      error={!!errors.category}
+                    />
+                    {errors.category && (
+                      <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                        {errors.category}
+                      </SoftTypography>
+                    )}
+                  </SoftBox>
+                </Grid>
+              </Grid>
+
+              <SoftBox mt={3}>
+                <Grid container spacing={3}>
+                  <Grid item xs={12} sm={6}>
+                    <SoftBox p={1}>
+                      <FormField
+                        type="text"
+                        label={t("Phone")}
+                        placeholder="Eg: 0611111111"
+                        name="phone"
+                        value={formValues.phone}
+                        onChange={handleInputChange}
+                        error={!!errors.phone}
+                      />
+                      {errors.phone && (
+                        <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                          {errors.phone}
+                        </SoftTypography>
+                      )}
+                    </SoftBox>
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <SoftBox p={1}>
+                      <FormField
+                        type="text"
+                        label={t("Email")}
+                        name="email"
+                        placeholder="Eg: example@gmail.com"
+                        value={formValues.email}
+                        onChange={handleInputChange}
+                        error={!!errors.email}
+                      />
+                      {errors.email && (
+                        <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                          {errors.email}
+                        </SoftTypography>
+                      )}
+                    </SoftBox>
+                  </Grid>
+                </Grid>
               </SoftBox>
-            </Card>
-          </Grid>
-          
-        </Grid>
-        
 
-            <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
-              <SoftBox p={3}>
-
-                    
-
-                     <FormField
-                          type="text"
-                          placeholder="Eg: apartment for rent..."
-                          label={t("Meta Description")}
-                          name="seo"
-                          value={seo.text}
-                          onChange={changeSeoHandler}
-                          error={seo.error}
-                        />
-                        {seo.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {seo.textError}
-                          </SoftTypography>
-                        )}
-
-
-              </SoftBox>
-            </Card>
-
-
-
-        <Grid container justifyContent="center">
-
-            <Grid item xs={12} lg={12}>
-                <SoftBox display="flex" justifyContent="center" mb={5}>
-
-                  <SoftButton sx={{ py: 1.5, px: 10 }} variant="gradient" color="info" size="small" type="submit"
-                  
-                  disabled={isSubmitting}
-                  
-                  >
-                    {isSubmitting ? t("Saving...") : t("Save")}
-                  </SoftButton>
+              <SoftBox mt={2}>
+                <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                  <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
+                    {t("Description")} <span style={{ color: "red" }}> * </span>
+                  </SoftTypography>
                 </SoftBox>
+                <SoftEditor value={formValues.description} onChange={handleDescriptionChange} />
+                {errors.description && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {errors.description}
+                  </SoftTypography>
+                )}
+              </SoftBox>
 
-            </Grid>
-
+              <SoftBox mt={2}>
+                <Address address={address} onAddressChange={handleAddressChange} />
+              </SoftBox>
+            </SoftBox>
+          </Card>
         </Grid>
+      </Grid>
 
+      <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
+        <SoftBox p={3}>
+          <FormField
+            type="text"
+            placeholder="Eg: apartment for rent..."
+            label={t("Meta Description")}
+            name="seo"
+            value={formValues.seo}
+            onChange={handleInputChange}
+            error={!!errors.seo}
+          />
+          {errors.seo && (
+            <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+              {errors.seo}
+            </SoftTypography>
+          )}
+        </SoftBox>
+      </Card>
 
-
-
-      </SoftBox>
-    </>
+      <Grid container justifyContent="center">
+        <Grid item xs={12} lg={12}>
+          <SoftBox display="flex" justifyContent="center" mb={5}>
+            <SoftButton 
+              sx={{ py: 1.5, px: 10 }} 
+              variant="gradient" 
+              color="info" 
+              size="small" 
+              type="submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? t("Saving...") : t("Save")}
+            </SoftButton>
+          </SoftBox>
+        </Grid>
+      </Grid>
+    </SoftBox>
   );
 }
 

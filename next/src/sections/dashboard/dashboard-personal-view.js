@@ -17,7 +17,6 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { countries } from 'src/assets/data';
 import Iconify from 'src/components/iconify';
 import AuthService from "src/services/auth-service";
 import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
@@ -244,15 +243,7 @@ export default function DashboardPersonalView() {
           <RHFTextField name="streetAddress" label={t('StreetAddress')}/>
           <RHFTextField name="zipCode" label={t('ZipCode')} />
           <RHFTextField name="city" label={t('City')}/>
-          <RHFAutocomplete
-            name="country"
-            type="country"
-            label={t('Country')}
-            placeholder={t('Choosecountry')}
-            fullWidth
-            options={countries.map((option) => option.label)}
-            getOptionLabel={(option) => option}
-          />
+
         </Box>
 
         <Box sx={{ textAlign: 'right' }}>

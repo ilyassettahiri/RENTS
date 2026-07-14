@@ -1,149 +1,98 @@
-"use client";
+'use client';
 
-
-import {useState, useEffect, useCallback, useContext} from 'react';
-import { useTranslate } from 'src/locales/use-locales';
-
+import { useState, useEffect, useCallback, useContext } from 'react';
 import PropTypes from 'prop-types';
+import dynamic from 'next/dynamic';
+
 import Box from '@mui/material/Box';
-
-import { initializeEcho } from 'src/utils/echo';
-
-import { AuthContext } from 'src/context/AuthContextProvider';
-import Alert from "@mui/material/Alert";
-
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
-import Badge from '@mui/material/Badge';
+import Alert from "@mui/material/Alert";
 import IconButton from '@mui/material/IconButton';
-import { RouterLink } from 'src/routes/components';
-import { paths as getPaths } from 'src/routes/paths';
-import useAuthDialog from 'src/hooks/use-authdialog';
-import dynamic from 'next/dynamic';
+import { useTheme } from '@mui/material/styles';
 
-
-
-
+import { useTranslate } from 'src/locales/use-locales';
+import { initializeEcho } from 'src/utils/echo';
+import { AuthContext } from 'src/context/AuthContextProvider';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
 import LoginDialog from 'src/sections/auth/login-dialog';
-
-import ChatIcon from 'src/assets/icons/ChatIcon';
 import UserIcon from 'src/assets/icons/UserIcon';
+import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
+import useAuthDialog from 'src/hooks/use-authdialog';
 
 import { HEADER } from '../config-layout';
 import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
 
-
 const NavMobile = dynamic(() => import('./nav/mobile'), {
-  ssr: false, // no need for SSR, since it's UI only
-  loading: () => <span style={{ width: 40, height: 40 }} /> // small placeholder
+  ssr: false,
+  loading: () => <Box sx={{ width: 40, height: 40 }} />
 });
 
 const NavDesktop = dynamic(() => import('./nav/desktop'), {
   ssr: false,
-  loading: () => <span style={{ width: 100, height: 40 }} /> // adjust placeholder
+  loading: () => <Box sx={{ width: 100, height: 40 }} />
 });
 
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),
-  { ssr: false, loading: () => <span style={{ width: 33, height: 33, marginLeft: '16px' }} /> }
+  { ssr: false, loading: () => <Box sx={{ width: 33, height: 33, ml: 2 }} /> }
 );
 
-export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white'}) {
+export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white' }) {
   const theme = useTheme();
   const offset = useOffSetTop();
-
-
-
-
-
-
-    const {t, currentLang } = useTranslate();
-
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
-
   const navigationData = navConfig(currentLang.value);
 
-
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
-
-  const {emailVerified, userId, isAuthenticated } = useContext(AuthContext);
-
-
+  const { emailVerified, userId, isAuthenticated } = useContext(AuthContext);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  const handleFavoriteClick = useCallback(() => {
-    requireAuth(() => {
-      window.location.href = paths.eCommerce.wishlist;
-    });
-  }, [requireAuth, paths.eCommerce.wishlist]);
-
-
-
+  // Laravel Echo clean channel cleanup
   useEffect(() => {
     if (!isAuthenticated || !userId) {
-      return undefined; // Explicitly return undefined for consistency
+      return undefined;
     }
 
-    const echo = initializeEcho(); // Initialize Echo if authToken exists
+    const echo = initializeEcho();
     if (!echo) {
-      return undefined; // Explicitly return undefined for consistency
+      return undefined;
     }
 
-    const channel = echo.private(`notifications.${userId}`);
+    const channelName = `notifications.${userId}`;
+    const channel = echo.private(channelName);
 
-    // Listen for .notification.sent
     channel.listen('.notification.sent', (event) => {
-      setUnreadCount((prev) => prev + 1); // Increment unread notifications
+      setUnreadCount((prev) => prev + 1);
     });
 
     channel.error((err) => {
-      console.error('Channel error:', err);
+      console.error('Pusher Channel Error:', err);
     });
 
-    // Cleanup on component unmount
     return () => {
       channel.stopListening('.notification.sent');
+      echo.leaveChannel(channelName);
     };
   }, [userId, isAuthenticated]);
 
-
-  const handleChatClick = useCallback(() => {
-    requireAuth(() => {
-      setUnreadCount(0); // Clear notifications on chat open
-      window.location.href = paths.eCommerce.chat; // Navigate to chat
-    });
-  }, [requireAuth, paths.eCommerce.chat]);
-
-
-
   const renderContent = (
     <>
-      <Box
-          sx={{
-            display: {
-              xs: 'block', // Hide on extra-small screens
-              md: 'none', // Show on medium and larger screens
-            },
-          }}
-      >
-
-        <NavMobile data={navigationData}/>
+      <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+        <NavMobile data={navigationData} />
       </Box>
-
 
       <Box sx={{ lineHeight: 0, position: 'relative' }}>
-
         <Logo />
       </Box>
-
 
       <Stack
         flexGrow={1}
@@ -155,72 +104,25 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
       >
         <NavDesktop data={navigationData} />
       </Stack>
+
       <Box sx={{ flexGrow: { xs: 1, md: 'unset' } }} />
+
       <Stack spacing={2} direction="row" alignItems="center" justifyContent="flex-end">
-        <Stack spacing={1} direction="row" alignItems="center">
-
-
-
-
-
-
-                {/* <Box
-                  sx={{
-                    borderRadius: 1,
-                    position: 'relative',
-                    bgcolor: '#1e90ff',
-                    color: 'background.paper',
-                    display: { xs: 'none', md: 'inline-flex' },
-
-                  }}
-                >
-
-
-                  <Button
-                    variant="text"
-                    rel="noopener"
-
-                    target="_blank"
-                    href="https://accounts.rents.ma/dashboard"
-                    sx={{ px: 3, py:1.2 }}
-                  >
-                    {t('createListing')}
-                  </Button>
-                </Box> */}
-
-
-
-
-          <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
-
+        <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
           <LanguagePopover data-slot="localization" />
 
-
-            {/* <Badge badgeContent={unreadCount} color="error">
-              <IconButton onClick={handleChatClick} size="small" color="inherit" aria-label="Open chat">
-                <ChatIcon width={24} height={24}/>
-              </IconButton>
-            </Badge> */}
-
-
-                <IconButton
-                  onClick={onOpenNav} // This will open the Nav drawer or redirect to login
-                  size="small"
-                  color="inherit"
-
-                  aria-label="user info"
-                >
-                  <UserIcon width={26} height={26}/>
-                </IconButton>
-
-
-          </Stack>
+          <IconButton
+            onClick={onOpenNav}
+            size="small"
+            color="inherit"
+            aria-label="user info"
+          >
+            <UserIcon width={26} height={26} />
+          </IconButton>
         </Stack>
       </Stack>
 
       <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
-
-
     </>
   );
 
@@ -238,12 +140,10 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
             duration: theme.transitions.duration.shorter,
           }),
           ...(headerOnDark && {
-
             color: {
               xs: headerColorMobile === 'white' ? 'common.white' : 'text.primary',
               md: headerColor === 'white' ? 'common.white' : 'text.primary',
             },
-
           }),
           ...(offset && {
             ...bgBlur({ color: theme.palette.background.default }),
@@ -261,20 +161,20 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            paddingLeft: {xs: '2px', lg: '50px' },
-            paddingRight: {xs: '2px', lg: '50px' },
+            pl: { xs: '8px', lg: '50px' },
+            pr: { xs: '8px', lg: '50px' },
           }}
         >
           {!emailVerified && isAuthenticated && (
             <Alert
               severity="warning"
-              sx={{ position: "fixed", top: 0, width: "100%", zIndex: 2000 }}
+              sx={{ position: "fixed", top: 0, left: 0, right: 0, width: "100%", zIndex: 2000 }}
               action={
                 <Button
-                component={RouterLink} href={paths.verification}
-                color="primary" variant="contained"
-
-
+                  component={RouterLink}
+                  href={paths.verification}
+                  color="primary"
+                  variant="contained"
                 >
                   {t("Verify Now")}
                 </Button>
@@ -293,8 +193,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
 
 Header.propTypes = {
   headerOnDark: PropTypes.bool,
-  onOpenNav: PropTypes.func, // Add this prop type
-  headerColor: PropTypes.oneOf(['white', 'black']), // Add new prop
-  headerColorMobile: PropTypes.oneOf(['white', 'black']), // New prop type
-
+  onOpenNav: PropTypes.func,
+  headerColor: PropTypes.oneOf(['white', 'black']),
+  headerColorMobile: PropTypes.oneOf(['white', 'black']),
 };

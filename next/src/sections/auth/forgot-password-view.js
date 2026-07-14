@@ -1,17 +1,19 @@
 'use client';
 
+import { useState } from 'react';
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import AuthService from 'src/services/auth-service';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useTranslate } from 'src/locales/use-locales';
+import { useTheme } from '@mui/material/styles';
 
+import AuthService from 'src/services/auth-service';
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
@@ -22,24 +24,24 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function ForgotPasswordView() {
-  const ForgotPasswordSchema = Yup.object().shape({
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-  });
-
   const theme = useTheme();
-
-
-    const { currentLang } = useTranslate();
-
+  const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-  const defaultValues = {
-    email: '',
-  };
+  const [serverError, setServerError] = useState('');
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const ForgotPasswordSchema = Yup.object().shape({
+    email: Yup.string()
+      .required('Email is required')
+      .email('Please enter a valid email address'),
+  });
 
   const methods = useForm({
     resolver: yupResolver(ForgotPasswordSchema),
-    defaultValues,
+    defaultValues: {
+      email: '',
+    },
   });
 
   const {
@@ -48,85 +50,108 @@ export default function ForgotPasswordView() {
     formState: { isSubmitting },
   } = methods;
 
-  const onSubmit = handleSubmit(async (data) => {
+  const onSubmit = async (data) => {
+    setServerError('');
+    setIsSuccess(false);
+
     try {
+      await AuthService.forgotPassword({ email: data.email.trim() });
+      setIsSuccess(true);
+      reset(); // Only clear inputs upon successful submission
+    } catch (err) {
+      console.error('Forgot password submission error:', err);
 
-      await AuthService.forgotPassword({ email: data.email });
-
-      reset();
-
-    } catch (error) {
-      console.error(error);
+      let errMsg = 'We could not process this request. Please verify your email and try again.';
+      if (err?.message) {
+        errMsg = err.message;
+      } else if (err?.errors?.[0]?.detail) {
+        errMsg = err.errors[0].detail;
+      }
+      setServerError(errMsg);
     }
-  });
+  };
 
   return (
-
     <Stack
-        spacing={4}
-        sx={{
-          p: 3,
-          width: 1,
-          mx: 'auto',
-          flexShrink: 0,
-          maxWidth: 500,
-          borderRadius: 2,
-          bgcolor: 'background.default',
-          boxShadow: theme.customShadows.z24,
-          textAlign: { xs: 'center', md: 'left' },
-        }}
+      spacing={4}
+      sx={{
+        p: 4,
+        width: 1,
+        mx: 'auto',
+        flexShrink: 0,
+        maxWidth: 480,
+        borderRadius: 2,
+        bgcolor: 'background.default',
+        boxShadow: theme.customShadows.z24,
+        textAlign: 'center',
+      }}
     >
+      <Stack sx={{ textAlign: 'center' }}>
+        <Image
+          alt="reset password illustration"
+          src="/assets/icons/ic_lock_password.svg"
+          sx={{ mb: 4, width: 96, height: 96, mx: 'auto' }}
+        />
 
-            <Stack sx={{ textAlign: 'center' }}>
-              <Image
-                alt="reset password"
-                src="/assets/icons/ic_lock_password.svg"
-                sx={{ mb: 5, width: 96, height: 96, mx: 'auto' }}
-              />
+        <Typography variant="h3" paragraph>
+          Forgot Your Password?
+        </Typography>
 
-              <Typography variant="h3" paragraph>
-                Forgot Your Password?
-              </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
+          Please enter the email address associated with your account and we will email you a link to reset your password.
+        </Typography>
 
-              <Typography variant="body2" sx={{ color: 'text.secondary', mb: 5 }}>
-                Please enter the email address associated with your account and We will email you a link to
-                reset your password.
-              </Typography>
+        <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+          <Stack spacing={2.5}>
+            {serverError && (
+              <Alert severity="error" sx={{ width: 1, textAlign: 'left' }}>
+                {serverError}
+              </Alert>
+            )}
 
-              <FormProvider methods={methods} onSubmit={onSubmit}>
-                <RHFTextField name="email" hiddenLabel placeholder="Email address" />
+            {isSuccess && (
+              <Alert severity="success" sx={{ width: 1, textAlign: 'left' }}>
+                A reset link has been sent to your email. Please check your inbox (and spam folder).
+              </Alert>
+            )}
 
-                <LoadingButton
-                  fullWidth
-                  size="large"
-                  color="primary"
-                  type="submit"
-                  variant="contained"
-                  loading={isSubmitting}
-                  sx={{ mt: 4 }}
-                >
-                  Reset Password
-                </LoadingButton>
-              </FormProvider>
+            <RHFTextField name="email" placeholder="Email address" />
 
-              <Link
-                component={RouterLink}
-                href={paths.login}
-                color="inherit"
-                variant="subtitle2"
-                sx={{
-                  mt: 3,
-                  mx: 'auto',
-                  alignItems: 'center',
-                  display: 'inline-flex',
-                }}
-              >
-                <Iconify icon="carbon:chevron-left" width={16} sx={{ mr: 1 }} />
-                Return to sign in
-              </Link>
-            </Stack>
+            <LoadingButton
+              fullWidth
+              size="large"
+              color="primary"
+              type="submit"
+              variant="contained"
+              loading={isSubmitting}
+              sx={{ mt: 1.5 }}
+            >
+              Send Reset Link
+            </LoadingButton>
+          </Stack>
+        </FormProvider>
 
+        <Link
+          component={RouterLink}
+          href={paths.login}
+          color="inherit"
+          variant="subtitle2"
+          sx={{
+            mt: 4,
+            mx: 'auto',
+            alignItems: 'center',
+            display: 'inline-flex',
+            fontWeight: 'bold',
+            textDecoration: 'none',
+            '&:hover': {
+              textDecoration: 'underline',
+            },
+          }}
+        >
+          <Iconify icon="carbon:chevron-left" width={16} sx={{ mr: 1 }} />
+          Return to sign in
+        </Link>
+      </Stack>
     </Stack>
-
   );
 }

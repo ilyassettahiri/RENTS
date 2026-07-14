@@ -1,36 +1,57 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from 'prop-types';
 
 // @mui material components
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
+import EditIcon from "@mui/icons-material/Edit";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
-import EditIcon from "@mui/icons-material/Edit";
 
-// Images
-
-const imagePath = process.env.REACT_APP_IMAGE_BASE_URL;
-
+const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgroundImageChange }) {
   const defaultImage = `${imagePath}/curved9.jpg`;
 
+  const [profilePreview, setProfilePreview] = useState(defaultImage);
+  const [backgroundPreview, setBackgroundPreview] = useState(defaultImage);
 
-    // Memoize the profile and background image sources
-    const profileImgSrc = useMemo(() => {
-      return profileImage ? (typeof profileImage === 'object' ? URL.createObjectURL(profileImage) : `${imagePath}${profileImage}`) : defaultImage;
-    }, [profileImage]);
+  // Safe Profile Image Preview & Cleanup
+  useEffect(() => {
+    if (!profileImage) {
+      setProfilePreview(defaultImage);
+      return;
+    }
 
-    
+    if (typeof profileImage === 'object') {
+      const objectUrl = URL.createObjectURL(profileImage);
+      setProfilePreview(objectUrl);
 
-    const backgroundImgSrc = useMemo(() => {
-      return backgroundImage ? (typeof backgroundImage === 'object' ? URL.createObjectURL(backgroundImage) : `${imagePath}${backgroundImage}`) : defaultImage;
-    }, [backgroundImage]);
-  
+      return () => URL.revokeObjectURL(objectUrl);
+    }
+
+    setProfilePreview(`${imagePath}${profileImage}`);
+  }, [profileImage, defaultImage]);
+
+  // Safe Background Image Preview & Cleanup
+  useEffect(() => {
+    if (!backgroundImage) {
+      setBackgroundPreview(defaultImage);
+      return;
+    }
+
+    if (typeof backgroundImage === 'object') {
+      const objectUrl = URL.createObjectURL(backgroundImage);
+      setBackgroundPreview(objectUrl);
+
+      return () => URL.revokeObjectURL(objectUrl);
+    }
+
+    setBackgroundPreview(`${imagePath}${backgroundImage}`);
+  }, [backgroundImage, defaultImage]);
+
   return (
     <SoftBox position="relative">
       <SoftBox
@@ -40,7 +61,7 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
         minHeight="24rem"
         borderRadius="xl"
         sx={{
-          backgroundImage: `url(${backgroundImgSrc})`,
+          backgroundImage: `url(${backgroundPreview})`,
           backgroundSize: "cover",
           backgroundPosition: "50%",
           overflow: "hidden",
@@ -72,8 +93,6 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
           mt: -5,
           mx: 3,
           pt: 1,
-          
-
           px: 1,
         }}
       >
@@ -82,11 +101,14 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
             <SoftBox
               position="relative"
               display="inline-block"
-              onClick={() => document.getElementById('profile-image-upload').click()}
+              onClick={(e) => {
+                e.stopPropagation();
+                document.getElementById('profile-image-upload').click();
+              }}
               sx={{ cursor: "pointer" }}
             >
               <img
-                src={profileImgSrc}
+                src={profilePreview}
                 alt="profile-image"
                 style={{
                   width: 70,
@@ -117,8 +139,8 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
 }
 
 Header.propTypes = {
-  profileImage: PropTypes.object,
-  backgroundImage: PropTypes.object,
+  profileImage: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
+  backgroundImage: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
   onProfileImageChange: PropTypes.func.isRequired,
   onBackgroundImageChange: PropTypes.func.isRequired,
 };

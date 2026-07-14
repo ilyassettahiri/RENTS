@@ -5,7 +5,6 @@ import TextField from '@mui/material/TextField';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
-import { countries } from 'src/assets/data';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +14,7 @@ export default function FilterLanguage({ filterLanguage, onChangeLanguage }) {
       multiple
       limitTags={2}
       disableCloseOnSelect
-      options={countries}
+
       getOptionLabel={(option) => option.label}
       value={filterLanguage}
       onChange={(event, value) => onChangeLanguage(value)}

@@ -1,37 +1,21 @@
-// react-router-dom components
-import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import CrudService from "services/cruds-service";
-import { AbilityContext } from "Can";
-import { useAbility } from "@casl/react";
-import { format } from 'date-fns';
-
 
 // @mui material components
 import Grid from "@mui/material/Grid";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 
 // settings page components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import Sidenav from "admin/settings/account/components/Sidenav";
 import Header from "admin/settings/account/components/Header";
 import BasicInfo from "admin/settings/account/components/BasicInfo";
-import ChangePassword from "admin/settings/account/components/ChangePassword";
-import Authentication from "admin/settings/account/components/Authentication";
-import Accounts from "admin/settings/account/components/Accounts";
-import Notifications from "admin/settings/account/components/Notifications";
 import Sessions from "admin/settings/account/components/Sessions";
 import DeleteAccount from "admin/settings/account/components/DeleteAccount";
 
 import AuthService from "services/auth-service";
 
 function Account() {
-  const { t } = useTranslation();
-
-  
   const [user, setUser] = useState({
     id: '',
     name: '',
@@ -39,8 +23,7 @@ function Account() {
     lastName: '',
     emailAddress: '',
     phoneNumber: '',
-    
-    birthday: '',
+    birthday: null,
     gender: '',
     streetAddress: '',
     zipCode: '',
@@ -53,67 +36,77 @@ function Account() {
   });
 
   useEffect(() => {
-    (async () => {
-      const response = await AuthService.getProfile();
-      
-      setUser((prevUser) => ({
-        ...prevUser,
-        id: response.data.id,
-        name: response.data.attributes.name,
+    let isMounted = true;
+
+    async function fetchProfileData() {
+      try {
+        const response = await AuthService.getProfile();
         
-        profile_image: response.data.attributes.profile_image,
-        firstName: response.data.attributes.first_name,
-        lastName: response.data.attributes.last_name,
-        emailAddress: response.data.attributes.email,
-        
-        phoneNumber: response.data.attributes.phone_number,
-        birthday: response.data.attributes.birthday ? new Date(response.data.attributes.birthday) : null,
-        gender: response.data.attributes.gender,
-        streetAddress: response.data.attributes.address,
-        zipCode: response.data.attributes.zip,
-        city: response.data.attributes.city,
-        country: response.data.attributes.country,
-        oldPassword: "",
-        newPassword: "",
-        confirmNewPassword: "",
-      }));
-    })();
+        // Safety checks to make sure structural attributes exist inside response
+        if (response && response.data && isMounted) {
+          const attributes = response.data.attributes || {};
+          
+          setUser((prevUser) => ({
+            ...prevUser,
+            id: response.data.id || '',
+            name: attributes.name || '',
+            profile_image: attributes.profile_image || '',
+            firstName: attributes.first_name || '',
+            lastName: attributes.last_name || '',
+            emailAddress: attributes.email || '',
+            phoneNumber: attributes.phone_number || '',
+            birthday: attributes.birthday ? new Date(attributes.birthday) : null,
+            gender: attributes.gender || '',
+            streetAddress: attributes.address || '',
+            zipCode: attributes.zip || '',
+            city: attributes.city || '',
+            country: attributes.country || '',
+            oldPassword: "",
+            newPassword: "",
+            confirmNewPassword: "",
+          }));
+        }
+      } catch (err) {
+        console.error("Failed to fetch user settings profile:", err);
+      }
+    }
+
+    fetchProfileData();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  
   return (
-    <>
-      <SoftBox mt={4}>
-        <Grid container spacing={3}>
-          <Grid item xs={12} lg={3}>
-            <Sidenav />
-          </Grid>
-          <Grid item xs={12} lg={9}>
-            <SoftBox mb={3}>
-              <Grid container spacing={3}>
-                <Grid item xs={12}>
-                  <Header user={user}  />
-                </Grid>
-                
-                <Grid item xs={12}>
-                  <BasicInfo user={user}  />
-                </Grid>
-                
-                
-                
-                
-                <Grid item xs={12}>
-                  <Sessions />
-                </Grid>
-                <Grid item xs={12}>
-                  <DeleteAccount />
-                </Grid>
-              </Grid>
-            </SoftBox>
-          </Grid>
+    <SoftBox mt={4}>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={3}>
+          <Sidenav />
         </Grid>
-      </SoftBox>
-    </>
+        <Grid item xs={12} lg={9}>
+          <SoftBox mb={3}>
+            <Grid container spacing={3}>
+              <Grid item xs={12}>
+                <Header user={user} />
+              </Grid>
+              
+              <Grid item xs={12}>
+                <BasicInfo user={user} />
+              </Grid>
+              
+              <Grid item xs={12}>
+                <Sessions />
+              </Grid>
+              
+              <Grid item xs={12}>
+                <DeleteAccount />
+              </Grid>
+            </Grid>
+          </SoftBox>
+        </Grid>
+      </Grid>
+    </SoftBox>
   );
 }
 

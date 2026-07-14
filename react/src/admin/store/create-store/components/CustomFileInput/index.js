@@ -1,35 +1,58 @@
-import React, { useState, useRef } from 'react';
+import { useState, useEffect, useRef, memo } from 'react';
 import PropTypes from 'prop-types';
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
-import "./CustomFileInput.css"; // Import the custom styles
+import "./CustomFileInput.css"; // Maintain your exact stylesheets layout structures
 
-function CustomFileInput({ onFilesChange }) {
+const CustomFileInput = memo(function CustomFileInput({ onFilesChange }) {
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [previews, setPreviews] = useState([]);
   const fileInputRef = useRef(null);
 
+  // Synchronize dynamic preview URLs to completely prevent browser memory leaks
+  useEffect(() => {
+    if (selectedFiles.length === 0) {
+      setPreviews([]);
+      return;
+    }
+
+    const objectUrls = selectedFiles.map(file => URL.createObjectURL(file));
+    setPreviews(objectUrls);
+
+    // Garbage collection cleanup on component update or unmount hook
+    return () => {
+      objectUrls.forEach(url => URL.revokeObjectURL(url));
+    };
+  }, [selectedFiles]);
+
   const handleFileChange = (e) => {
-    const files = Array.from(e.target.files);
-    setSelectedFiles(prevFiles => [...prevFiles, ...files]);
-    onFilesChange([...selectedFiles, ...files]);
+    const files = Array.from(e.target.files || []);
+    if (files.length > 0) {
+      const updatedList = [...selectedFiles, ...files];
+      setSelectedFiles(updatedList);
+      onFilesChange(updatedList);
+    }
   };
 
-  const handleRemoveFile = (index) => {
-    const updatedFiles = [...selectedFiles];
-    updatedFiles.splice(index, 1);
-    setSelectedFiles(updatedFiles);
-    onFilesChange(updatedFiles);
+  const handleRemoveFile = (indexToRemove) => {
+    const updatedList = selectedFiles.filter((_, idx) => idx !== indexToRemove);
+    setSelectedFiles(updatedList);
+    onFilesChange(updatedList);
   };
 
   const handleDrop = (e) => {
     e.preventDefault();
-    const files = Array.from(e.dataTransfer.files);
-    setSelectedFiles(prevFiles => [...prevFiles, ...files]);
-    onFilesChange([...selectedFiles, ...files]);
+    const files = Array.from(e.dataTransfer.files || []);
+    if (files.length > 0) {
+      const updatedList = [...selectedFiles, ...files];
+      setSelectedFiles(updatedList);
+      onFilesChange(updatedList);
+    }
   };
 
   const handleClick = () => {
-    fileInputRef.current.click();
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
   };
 
   return (
@@ -40,27 +63,30 @@ function CustomFileInput({ onFilesChange }) {
         onChange={handleFileChange}
         ref={fileInputRef}
         className="custom-file-input"
+        accept="image/*"
+        style={{ display: 'none' }} // Safely hide standard input element
       />
       <SoftBox
         className="file-drop-area"
         onClick={handleClick}
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
+        sx={{ cursor: 'pointer' }}
       >
-        {!selectedFiles.length && (
+        {selectedFiles.length === 0 && (
           <SoftBox className="file-drop-text">
             Drag and drop some files here, or click to select files
           </SoftBox>
         )}
-        <SoftBox className="file-preview-container">
-          {selectedFiles.map((file, index) => (
+        <SoftBox className="file-preview-container" display="flex" flexWrap="wrap" gap={2}>
+          {previews.map((url, index) => (
             <div
-              key={index}
+              key={`${url}-${index}`}
               className="file-preview-wrapper"
-              onClick={(e) => e.stopPropagation()} // Prevents file input click
+              onClick={(e) => e.stopPropagation()} // Stop wrapper triggers (e.g. click-to-upload prompt loops)
             >
               <img
-                src={URL.createObjectURL(file)}
+                src={url}
                 alt={`preview ${index}`}
                 className="file-preview-image"
               />
@@ -80,7 +106,7 @@ function CustomFileInput({ onFilesChange }) {
       </SoftBox>
     </SoftBox>
   );
-}
+});
 
 CustomFileInput.propTypes = {
   onFilesChange: PropTypes.func.isRequired,

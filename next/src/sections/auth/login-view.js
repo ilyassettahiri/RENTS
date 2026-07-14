@@ -1,14 +1,16 @@
 'use client';
 
 import { useContext, useState } from "react";
+import PropTypes from 'prop-types';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import AuthService from 'src/services/auth-service';
-import { alpha, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -17,11 +19,11 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { useTranslate } from 'src/locales/use-locales';
+import Alert from '@mui/material/Alert';
 
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import Iconify from 'src/components/iconify';
@@ -32,16 +34,20 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function LoginView() {
   const authContext = useContext(AuthContext);
   const theme = useTheme();
-
-
-    const { currentLang } = useTranslate();
-
+  const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
   const passwordShow = useBoolean();
 
+  // Server error container
+  const [serverError, setServerError] = useState("");
+
   const LoginSchema = Yup.object().shape({
-    email: Yup.string().required('Email is required').email('That is not an email'),
-    password: Yup.string().required('Password is required').min(6, 'Password should be of minimum 6 characters length'),
+    email: Yup.string()
+      .required('Email is required')
+      .email('Please enter a valid email address'),
+    password: Yup.string()
+      .required('Password is required')
+      .min(6, 'Password must be at least 6 characters'),
   });
 
   const defaultValues = {
@@ -55,55 +61,43 @@ export default function LoginView() {
   });
 
   const {
-    reset,
     handleSubmit,
     formState: { isSubmitting },
-    setError,
   } = methods;
 
-  const [errors, setErrors] = useState({
-    emailError: false,
-    passwordError: false,
-    credentialsErros: false,
-    textError: "",
-  });
-
   const submitHandler = async (data) => {
-    const mailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (data.email.trim().length === 0 || !data.email.trim().match(mailFormat)) {
-      setErrors({ ...errors, emailError: true });
-      return;
-    }
-
-    if (data.password.trim().length < 6) {
-      setErrors({ ...errors, passwordError: true });
-      return;
-    }
-
-    const newUser = { email: data.email, password: data.password };
+    setServerError(""); // Clear out old server-side alerts
 
     const myData = {
       data: {
         type: "token",
-        attributes: { ...newUser },
+        attributes: {
+          email: data.email.trim(),
+          password: data.password,
+        },
       },
     };
 
     try {
       const response = await AuthService.login(myData);
-
       authContext.login(response.access_token, response.refresh_token);
-      window.location.href = "/"; // Redirect to home page after successful login
-    } catch (res) {
-      if (Object.prototype.hasOwnProperty.call(res, 'message')) {
-        setErrors({ ...errors, credentialsErros: true, textError: res.message });
-      } else {
-        setErrors({ ...errors, credentialsErros: true, textError: res.errors[0].detail });
-      }
-    }
 
-    reset(); // Reset form fields after submission
+      // Full redirect guarantees state teardown & fresh initial layout mount
+      window.location.href = "/";
+    } catch (err) {
+      console.error("Login attempt failed:", err);
+
+      // Fail-safe nested response parsing
+      let errMsg = "An unexpected error occurred. Please try again.";
+      if (err?.message) {
+        errMsg = err.message;
+      } else if (err?.errors?.[0]?.detail) {
+        errMsg = err.errors[0].detail;
+      } else if (typeof err === "string") {
+        errMsg = err;
+      }
+      setServerError(errMsg);
+    }
   };
 
   const renderHead = (
@@ -127,17 +121,13 @@ export default function LoginView() {
   );
 
   const renderSocials = (
-    <Stack direction="row" spacing={2} justifyContent="center" sx={{mt: -1}}>
-      <Button  size="large" color="primary" variant="outlined">
+    <Stack direction="row" spacing={2} justifyContent="center" sx={{ mt: -1 }}>
+      <Button size="large" color="primary" variant="outlined" fullWidth>
         <Iconify icon="logos:google-icon" width={24} />
       </Button>
 
-      <Button  size="large" color="primary" variant="outlined">
+      <Button size="large" color="primary" variant="outlined" fullWidth>
         <Iconify icon="carbon:logo-facebook" width={24} sx={{ color: '#1877F2' }} />
-      </Button>
-
-      <Button color="primary"  variant="outlined" size="large">
-        <Iconify icon="carbon:logo-github" width={24} sx={{ color: 'text.primary' }} />
       </Button>
     </Stack>
   );
@@ -145,6 +135,12 @@ export default function LoginView() {
   const renderForm = (
     <FormProvider methods={methods} onSubmit={handleSubmit(submitHandler)}>
       <Stack spacing={3} alignItems="flex-end">
+        {serverError && (
+          <Alert severity="error" sx={{ width: 1 }}>
+            {serverError}
+          </Alert>
+        )}
+
         <RHFTextField name="email" label="Email address" />
 
         <RHFTextField
@@ -154,7 +150,7 @@ export default function LoginView() {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Open login icon">
+                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
                   <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                 </IconButton>
               </InputAdornment>
@@ -188,21 +184,19 @@ export default function LoginView() {
 
   return (
     <Stack
-        spacing={4}
-        sx={{
-          p: 3,
-          width: 1,
-          mx: 'auto',
-          flexShrink: 0,
-          maxWidth: 500,
-          borderRadius: 2,
-          bgcolor: 'background.default',
-          boxShadow: theme.customShadows.z24,
-          textAlign: { xs: 'center', md: 'left' },
-        }}
+      spacing={4}
+      sx={{
+        p: 4,
+        width: 1,
+        mx: 'auto',
+        flexShrink: 0,
+        maxWidth: 480,
+        borderRadius: 2,
+        bgcolor: 'background.default',
+        boxShadow: theme.customShadows.z24,
+        textAlign: { xs: 'center', md: 'left' },
+      }}
     >
-
-
       {renderHead}
 
       {renderForm}
@@ -214,9 +208,6 @@ export default function LoginView() {
       </Divider>
 
       {renderSocials}
-
-
-
     </Stack>
   );
 }

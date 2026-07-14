@@ -1,6 +1,5 @@
 import { filledInputClasses } from '@mui/material/FilledInput';
 
-import { countries } from 'src/assets/data';
 
 import CountrySelect from 'src/components/country-select';
 
@@ -13,7 +12,7 @@ export default function FilterLocation() {
       hiddenLabel
       popupIcon={null}
       placeholder="Where we go?"
-      options={countries.map((option) => option.label)}
+
       getOptionLabel={(option) => option}
       sx={{
         [`& .${filledInputClasses.root}`]: {
