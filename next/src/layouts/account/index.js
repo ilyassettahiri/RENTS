@@ -96,12 +96,10 @@ export default function AccountLayout({ children }) {
   };
 
   // Revoke object URLs dynamically to prevent browser memory leaks
-  useEffect(() => {
-    return () => {
-      if (imageUrl && imageUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(imageUrl);
-      }
-    };
+  useEffect(() => () => {
+    if (imageUrl && imageUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(imageUrl);
+    }
   }, [imageUrl]);
 
   const submitHandler = async (e) => {

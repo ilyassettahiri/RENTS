@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 
 
-import CountrySelect from 'src/components/country-select';
+import CitySelect from 'src/components/city-select';
 
 // ----------------------------------------------------------------------
 
@@ -43,7 +43,7 @@ const cities = [
 
 export default function SearchLocation({ searchLocation, onChangeLocation, sx }) {
   return (
-    <CountrySelect
+    <CitySelect
       fullWidth
       hiddenLabel
       placeholder="Locations"

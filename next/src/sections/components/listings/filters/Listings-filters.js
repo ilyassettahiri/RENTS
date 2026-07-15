@@ -12,7 +12,6 @@ import Iconify from 'src/components/iconify';
 
 import FilterTime from 'src/sections/components/listings/filters/filter-time';
 import FilterGuests from './filter-guests';
-import FilterLocation from './filter-location';
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +57,7 @@ export default function ListingsFilters({ sx, ...other }) {
       sx={{ p: 4, borderRadius: 2, bgcolor: 'background.neutral', ...sx }}
       {...other}
     >
-      <FilterLocation />
+
 
       <Divider flexItem orientation="vertical" />
 

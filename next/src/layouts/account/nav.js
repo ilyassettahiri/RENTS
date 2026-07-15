@@ -96,13 +96,14 @@ export default function Nav({ open, onClose }) {
   };
 
   // Revoke Object URLs to protect performance
-  useEffect(() => {
-    return () => {
-      if (imageUrl && imageUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(imageUrl);
-      }
-    };
+
+
+  useEffect(() => () => {
+    if (imageUrl && imageUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(imageUrl);
+    }
   }, [imageUrl]);
+
 
   const submitHandler = async (e) => {
     e.preventDefault();
