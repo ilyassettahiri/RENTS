@@ -49,19 +49,19 @@ export const AuthContextProvider = ({ children }) => {
   }, [navigate, location.pathname]);
 
   const login = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Strict', secure: true });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
     navigate("/dashboard", { replace: true });
   };
 
   const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Strict', secure: true });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
 
   const logout = () => {
-    Cookies.remove("authToken");
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     navigate("/auth/login", { replace: true });
   };

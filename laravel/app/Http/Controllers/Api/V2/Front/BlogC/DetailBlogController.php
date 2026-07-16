@@ -131,7 +131,7 @@ class DetailBlogController extends JsonApiController
 
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
-                'thumb' => 'image|max:6000000', // Validate image if present
+                'thumb' => 'image|max:25600000', // Validate image if present
             ]);
 
 
@@ -247,7 +247,7 @@ class DetailBlogController extends JsonApiController
 
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
-            'thumb' => 'image|max:6000000', // Validate image if present
+            'thumb' => 'image|max:25600000', // Validate image if present
         ]);
 
 

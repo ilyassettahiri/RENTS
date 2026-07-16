@@ -88,7 +88,7 @@ class UploadController extends Controller
     {
         // Validate the request
         $request->validate([
-            'attachment' => 'required|image|max:6000',
+            'attachment' => 'required|image|max:600000',
         ]);
 
         // Get the authenticated user

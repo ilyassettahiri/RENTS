@@ -11,6 +11,7 @@ import TeamProfileCard from "examples/Cards/TeamCards/TeamProfileCard";
 import Divider from "@mui/material/Divider";
 import { ListingDetailsToolbar } from "admin/components/ListingDetailsToolbar/ListingDetailsToolbar";
 
+import imageCompression from 'browser-image-compression';
 
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -1056,14 +1057,13 @@ function EditListing() {
     });
   };
 
-  const handleFilesChange = (files) => {
+  const handleFilesChange = async (files) => {
     const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
+    const maxFileSize = 25 * 1024 * 1024; // Limit raw input to 25MB per file (before compression)
   
     // Extract old (existingFiles as strings) and new files (updatedSelectedFiles as File objects)
     const { existingFiles, updatedSelectedFiles } = files; 
   
-   
-    
     // Set the old files (which are paths/URLs)
     setOldFiles(existingFiles); 
   
@@ -1074,26 +1074,69 @@ function EditListing() {
       return;
     }
   
-    // Check if there are any new files (updatedSelectedFiles)
+    // Check if there are any new files (updatedSelectedFiles) to validate and compress
     if (updatedSelectedFiles && updatedSelectedFiles.length > 0) {
-      // Validate new files (File objects)
+      // 1. First, validate all new files (types and sizes)
       for (let i = 0; i < updatedSelectedFiles.length; i++) {
         const file = updatedSelectedFiles[i];
 
         // Check if file type is acceptable
         if (!acceptedTypes.includes(file.type)) {
           setFileError("Only image files (jpg, png, gif, tiff, webp) are allowed.");
-          setSelectedFiles([]); // Clear new selected files if validation fails
+          setSelectedFiles([]); 
+          return;
+        }
+
+        // Check file size (prevent massive files before processing)
+        if (file.size > maxFileSize) {
+          setFileError(`File size must be less than 25MB. "${file.name}" is too large.`);
+          setSelectedFiles([]);
           return;
         }
       }
+
+      // 2. Clear any existing file errors and start compression on new files
+      setFileError("");
+
+      const processedFiles = [];
+      const compressionOptions = {
+        maxSizeMB: 1.5,          // Targets ~1.5MB max per image
+        maxWidthOrHeight: 2048,  // Caps resolution at 2K (perfect for rents.ma listings)
+        useWebWorker: true,      // Compresses in background thread so the UI doesn't lag
+      };
+
+      try {
+        for (let i = 0; i < updatedSelectedFiles.length; i++) {
+          const file = updatedSelectedFiles[i];
+
+          // Compress if file is an image and larger than 1.5MB
+          if (file.type.startsWith('image/') && file.size > 1.5 * 1024 * 1024) {
+            const compressedBlob = await imageCompression(file, compressionOptions);
+
+            // Re-create the File object to keep its original filename
+            const compressedFile = new File([compressedBlob], file.name, {
+              type: file.type,
+              lastModified: Date.now()
+            });
+            processedFiles.push(compressedFile);
+          } else {
+            processedFiles.push(file); // Leave small files untouched
+          }
+        }
+
+        // Update selected files with the new compressed file instances
+        setSelectedFiles(processedFiles);
+      } catch (error) {
+        console.error("Compression failed in edit view:", error);
+        setFileError("Something went wrong while processing your new images. Please try again.");
+        setSelectedFiles([]);
+      }
+    } else {
+      // If no new files were added (only existing images modified/rearranged), just clear errors
+      setFileError("");
+      setSelectedFiles([]);
     }
-  
-    // Clear any existing file errors and update new selected files
-    setFileError("");
-    setSelectedFiles(updatedSelectedFiles); // Update new selected files (File objects)
   };
-  
   
 
   useEffect(() => {
