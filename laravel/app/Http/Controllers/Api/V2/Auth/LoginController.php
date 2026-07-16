@@ -2,35 +2,31 @@
 
 namespace App\Http\Controllers\Api\V2\Auth;
 
+use App\Http\Controllers\Controller; // Switched to the standard framework controller
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
+use Illuminate\Http\JsonResponse; // Switched to native JSON responses
 use Symfony\Component\HttpFoundation\Response;
 
-class LoginController extends JsonApiController
+class LoginController extends Controller
 {
     /**
-     * Handle the incoming request.
+     * Handle the incoming login request.
      *
      * @param \App\Http\Requests\Api\V2\Auth\LoginRequest $request
-     *
-     * @return \Symfony\Component\HttpFoundation\Response|\LaravelJsonApi\Core\Document\Error
-     * @throws \Exception
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(LoginRequest $request): Response|Error
+    public function __invoke(LoginRequest $request): JsonResponse
     {
         // 1. Fetch user by email
         $user = User::where('email', $request->email)->first();
 
         // 2. Verify user exists and credentials are correct
         if (!$user || !Hash::check($request->password, $user->password)) {
-            return Error::fromArray([
-                'title'  => Response::$statusTexts[Response::HTTP_BAD_REQUEST],
-                'detail' => 'Invalid email or password credentials.',
-                'status' => Response::HTTP_BAD_REQUEST,
-            ]);
+            return response()->json([
+                'message' => 'Invalid email or password credentials.'
+            ], Response::HTTP_BAD_REQUEST);
         }
 
         // 3. Issue Sanctum plain text token
@@ -39,7 +35,7 @@ class LoginController extends JsonApiController
         // 4. Retrieve roles array for your frontend permission check logic
         $roles = $user->roles()->pluck('name')->toArray();
 
-        // 5. Respond with structure matching React expectancies
+        // 5. Respond with structure matching React expectations
         return response()->json([
             'access_token'  => $token,
             'token_type'    => 'Bearer',

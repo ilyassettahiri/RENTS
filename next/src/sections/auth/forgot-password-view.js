@@ -54,8 +54,13 @@ export default function ForgotPasswordView() {
     setServerError('');
     setIsSuccess(false);
 
+    // SUCCESS: Consistently sending a flat payload with no JSON:API nesting wrapper
+    const myData = {
+      email: data.email.trim(),
+    };
+
     try {
-      await AuthService.forgotPassword({ email: data.email.trim() });
+      await AuthService.forgotPassword(myData);
       setIsSuccess(true);
       reset(); // Only clear inputs upon successful submission
     } catch (err) {

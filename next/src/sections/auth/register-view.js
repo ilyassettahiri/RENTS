@@ -81,20 +81,12 @@ export default function RegisterView() {
   const onSubmit = async (data) => {
     setServerError(""); // Clear out previous registration attempt errors
 
-    const newUser = {
+    // SUCCESS: Structured flat object using snake_case mapped properties
+    const myData = {
       name: data.fullName.trim(),
       email: data.email.trim(),
       password: data.password,
-    };
-
-    const myData = {
-      data: {
-        type: "users",
-        attributes: {
-          ...newUser,
-          password_confirmation: newUser.password,
-        },
-      },
+      password_confirmation: data.confirmPassword,
     };
 
     try {

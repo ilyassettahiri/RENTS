@@ -139,21 +139,17 @@ function Loginseller() {
     const fullName = `${inputs.firstName.trim()} ${inputs.lastName.trim()}`;
     const userId = localStorage.getItem("userID");
 
+    // SUCCESS: Clean standard flat object using snake_case mapped properties
     const myData = {
-      data: {
-        type: "users",
-        attributes: { 
-          name: fullName,
-          email: inputs.email,
-          firstName: inputs.firstName,
-          lastName: inputs.lastName,
-          streetAddress: inputs.streetAddress,
-          phoneNumber: inputs.phoneNumber,
-          city: inputs.city,
-          zipCode: inputs.zipCode,
-          country: inputs.country,
-        },
-      },
+      name: fullName,
+      email: inputs.email.trim(),
+      first_name: inputs.firstName.trim(),
+      last_name: inputs.lastName.trim(),
+      street_address: inputs.streetAddress.trim(),
+      phone_number: inputs.phoneNumber.trim(),
+      city: inputs.city.trim(),
+      zip_code: inputs.zipCode.trim(),
+      country: inputs.country,
     };
 
     try {
@@ -208,7 +204,6 @@ function Loginseller() {
                   onChange={changeHandler}
                   error={errors.lastNameError}
                 />
-                {/* SUCCESS: Fixed logical check to correctly depend on lastNameError state parameters */}
                 {errors.lastNameError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
                     {t("Last name is required (max 255 characters).")}

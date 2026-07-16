@@ -136,25 +136,17 @@ function Register() {
       return;
     }
 
-    const newUser = {
-      name: inputs.name,
-      email: inputs.email,
-      password: inputs.password,
-      streetAddress: inputs.streetAddress,
-      phoneNumber: inputs.phoneNumber,
-      city: inputs.city,
-      zipCode: inputs.zipCode,
-      country: inputs.country,
-    };
-
+    // Standardized flat schema mapping (CamelCase input -> Snake Case backend)
     const myData = {
-      data: {
-        type: "users",
-        attributes: { 
-          ...newUser, 
-          password_confirmation: newUser.password 
-        },
-      },
+      name: inputs.name.trim(),
+      email: inputs.email.trim(),
+      password: inputs.password,
+      password_confirmation: inputs.confirmPass,
+      phone_number: inputs.phoneNumber.trim(),
+      street_address: inputs.streetAddress.trim(),
+      city: inputs.city.trim(),
+      zip_code: inputs.zipCode.trim(),
+      country: inputs.country,
     };
 
     try {

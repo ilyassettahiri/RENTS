@@ -2,57 +2,46 @@
 
 namespace App\Http\Controllers\Api\V2\Auth;
 
+use App\Http\Controllers\Controller; // Switched to standard base Controller
 use App\Http\Requests\Api\V2\Auth\ForgotPasswordRequest;
 use Illuminate\Support\Facades\Password;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
+use Illuminate\Http\JsonResponse; // Switched to native JSON response
+use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
-class ForgotPasswordController extends JsonApiController
+class ForgotPasswordController extends Controller
 {
    /**
-     * Handle the incoming request.
-     * We overwrite this method to enable correct json:api response
+     * Handle the incoming password reset link request.
      *
      * @param ForgotPasswordRequest $request
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(ForgotPasswordRequest $request)
+    public function __invoke(ForgotPasswordRequest $request): JsonResponse
     {
         try {
             // Request the default framework password broker to generate and mail the verification hash
-            $response = Password::sendResetLink(
+            $status = Password::sendResetLink(
                 $request->only('email')
             );
 
-            switch ($response) {
-                case Password::RESET_LINK_SENT:
-                    return response()->json([], 204);
+            // If the reset link was successfully generated and mailed
+            if ($status === Password::RESET_LINK_SENT) {
+                return response()->json([
+                    'message' => trans($status)
+                ], Response::HTTP_OK);
+            }
 
-                case Password::INVALID_USER:
-                    return $this->reply()->errors([
-                        Error::fromArray([
-                            'title' => 'Bad Request',
-                            'detail' => trans($response),
-                            'status' => '400',
-                            'source' => [
-                              'pointer' => '/data/attributes/email'
-                            ],
-                            'meta' => [
-                                'failed' => [
-                                    'rule' => 'exists'
-                                ]
-                            ]
-                        ])
-                    ]);
-           }
+            // If the user was not found or is invalid (Return standard 400 Bad Request)
+            return response()->json([
+                'message' => trans($status)
+            ], Response::HTTP_BAD_REQUEST);
+
         } catch (Throwable $ex) {
-            return $this->reply()->errors([
-                Error::fromArray([
-                    'title' => 'Bad Request',
-                    'detail' => $ex->getMessage(),
-                    'status' => '400',
-                ])
-            ]);
+            return response()->json([
+                'message' => 'Failed to send password reset link.',
+                'error' => $ex->getMessage()
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 }

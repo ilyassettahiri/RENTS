@@ -43,16 +43,17 @@ export class HttpService {
       method,
       url,
       data,
+      // Switched to standard application/json headers
       headers: {
-        'Content-Type': 'application/vnd.api+json',
-        'Accept': 'application/vnd.api+json',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
       },
     };
   }
 
   async request(options) {
     try {
-      // SUCCESS: Combines our custom method details with the mandatory JSON:API headers
+      // Combines our custom method details with standard JSON headers
       const exactOptions = this.getOptionsConfig(options.method, options.url, options.data);
       
       const res = await this._axios.request(exactOptions);

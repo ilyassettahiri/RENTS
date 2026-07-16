@@ -70,10 +70,8 @@ function Login() {
     }
 
     const myData = {
-      data: {
-        type: "token",
-        attributes: { email: inputs.email, password: inputs.password },
-      },
+      email: inputs.email.trim(),
+      password: inputs.password,
     };
 
     try {

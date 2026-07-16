@@ -2,30 +2,29 @@
 
 namespace App\Http\Controllers\Api\V2\Auth;
 
+use App\Http\Controllers\Controller; // Switched to standard Controller
 use App\Http\Requests\Api\V2\Auth\ResetPasswordRequest;
 use App\Mail\PasswordResetSuccess;
 use Illuminate\Support\Facades\Mail;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
-use LaravelJsonApi\Core\Document\Error;
+use Illuminate\Http\JsonResponse; // Switched to native JSON response
+use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
-class ResetPasswordController extends JsonApiController
+class ResetPasswordController extends Controller
 {
     /**
      * Handle the incoming request.
-     * We overwrite this method to enable correct json:api response
      *
      * @param ResetPasswordRequest $request
-     * @return \Illuminate\Http\JsonResponse|mixed
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(ResetPasswordRequest $request)
+    public function __invoke(ResetPasswordRequest $request): JsonResponse
     {
         try {
             // Attempt to reset the user's password using standard Laravel token verification.
-            $response = Password::reset(
+            $status = Password::reset(
                 $request->only('email', 'password', 'password_confirmation', 'token'),
                 function ($user, $password) {
                     $this->resetPassword($user, $password);
@@ -35,56 +34,28 @@ class ResetPasswordController extends JsonApiController
                 }
             );
 
-            // Handle standard JSON:API formatting based on the recovery token validation response
-            switch ($response) {
-                case Password::PASSWORD_RESET:
-                    return response()->json([], 204);
-
-                case Password::INVALID_USER:
-                    return Error::fromArray([
-                        'title' => 'Bad Request',
-                        'detail' => trans($response),
-                        'status' => '400',
-                        'source' => [
-                            'pointer' => '/data/attributes/email'
-                        ],
-                        'meta' => [
-                            'failed' => [
-                                'rule' => 'exists'
-                            ]
-                        ]
-                    ]);
-
-                case Password::INVALID_TOKEN:
-                    return Error::fromArray([
-                        'title' => 'Bad Request',
-                        'detail' => trans($response),
-                        'status' => '400',
-                        'source' => [
-                            'pointer' => '/data/attributes/token'
-                        ],
-                        'meta' => [
-                            'failed' => [
-                                'rule' => 'token'
-                            ],
-                        ]
-                    ]);
+            // Respond using standard, clean key-value structures for your React application
+            if ($status === Password::PASSWORD_RESET) {
+                return response()->json([
+                    'message' => trans($status)
+                ], Response::HTTP_OK);
             }
+
+            // If it failed (e.g. invalid user or token), return a 400 Bad Request
+            return response()->json([
+                'message' => trans($status)
+            ], Response::HTTP_BAD_REQUEST);
+
         } catch (Throwable $e) {
-            return $this->reply()->errors([
-                Error::fromArray([
-                    'title' => 'Bad Request',
-                    'detail' => $e->getMessage(),
-                    'status' => '400',
-                ])
-            ]);
+            return response()->json([
+                'message' => 'Something went wrong during the password reset.',
+                'error' => $e->getMessage()
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
     /**
      * Reset the given user's password.
-     * We overwrite this method since we are stateless so the login and remember token
-     * are no longer needed after password reset.
      *
      * @param \Illuminate\Contracts\Auth\CanResetPassword|\App\Models\User $user
      * @param string $password

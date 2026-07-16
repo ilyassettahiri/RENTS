@@ -7,10 +7,10 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export class HttpService {
   _axios = Axios.create({
     baseURL: API_URL,
-    // Native enforcement of your Laravel backend's JSON:API specifications
+    // SUCCESS: Transitioned from JSON:API custom media types to clean standard JSON headers
     headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Accept: 'application/vnd.api+json',
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
     },
   });
 

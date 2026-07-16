@@ -7,8 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
 use App\Models\User;
-use LaravelJsonApi\Core\Document\Error;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\JsonResponse; // Switched to native JSON response
 
 class RegisterSellerController extends Controller
 {
@@ -16,11 +15,9 @@ class RegisterSellerController extends Controller
      * Handle the incoming request.
      *
      * @param \App\Http\Requests\Api\V2\Auth\RegisterRequest $request
-     *
-     * @return \Symfony\Component\HttpFoundation\Response|\LaravelJsonApi\Core\Document\Error
-     * @throws \Exception
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(RegisterRequest $request): Response|Error
+    public function __invoke(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
             'name'          => $request->name,
@@ -30,7 +27,7 @@ class RegisterSellerController extends Controller
             'zip'           => $request->zipCode,
             'country'       => $request->country,
             'email'         => $request->email,
-            'password'      => $request->password,
+            'password'      => $request->password, // Handled by casts/mutators in User Model
             'profile_image' => '/logo/admin.jpg',
         ]);
 
@@ -42,7 +39,7 @@ class RegisterSellerController extends Controller
         // Create the LoginRequest context container payload
         $loginRequest = new LoginRequest($request->only(['email', 'password']));
 
-        // Resolve LoginController via the app container so it passes back the new Sanctum token structure
+        // Resolve LoginController via the app container (returns standard JsonResponse)
         return app(LoginController::class)($loginRequest);
     }
 }

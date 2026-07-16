@@ -2,36 +2,42 @@
 
 namespace App\Http\Controllers\Api\V2\Auth;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
+use Illuminate\Support\Facades\Log; // Added Log Facade
 use Symfony\Component\HttpFoundation\Response;
 
-class LoginSellerController extends JsonApiController
+class LoginSellerController extends Controller
 {
     /**
      * Handle the incoming request.
      *
      * @param \App\Http\Requests\Api\V2\Auth\LoginRequest $request
-     *
-     * @return \Symfony\Component\HttpFoundation\Response|\LaravelJsonApi\Core\Document\Error
-     * @throws \Exception
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(LoginRequest $request): Response|Error
+    public function __invoke(LoginRequest $request): JsonResponse
     {
+        // Log the initial authentication attempt
+        Log::info("Login attempt initiated for email: {$request->email}");
+
         // 1. Fetch user by email
         $user = User::where('email', $request->email)->first();
 
         // 2. Verify user exists and credentials match
         if (!$user || !Hash::check($request->password, $user->password)) {
-            return Error::fromArray([
-                'title'  => Response::$statusTexts[Response::HTTP_BAD_REQUEST],
-                'detail' => 'Invalid email or password credentials.',
-                'status' => Response::HTTP_BAD_REQUEST,
-            ]);
+            // Log failed authentication
+            Log::warning("Failed login attempt for email: {$request->email} (Invalid credentials)");
+
+            return response()->json([
+                'message' => 'Invalid email or password credentials.'
+            ], Response::HTTP_BAD_REQUEST);
         }
+
+        // Log successful authentication before token issuance
+        Log::info("User authenticated successfully: {$request->email} (ID: {$user->id})");
 
         // 3. Issue Sanctum plain text token
         $token = $user->createToken('auth_token')->plainTextToken;

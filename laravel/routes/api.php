@@ -180,19 +180,24 @@ use App\Http\Controllers\Api\V2\Front\PricingC\PricingController;
 
 
 
-Route::prefix('v2')->middleware('json.api')->group(function () {
-    Route::post('/login', LoginController::class)->name('login');
-    Route::post('/loginseller', LoginSellerController::class)->name('loginseller');
+Route::prefix('v2')->group(function () {
 
-    Route::post('/register', RegisterController::class);
-    Route::post('/registerseller', RegisterSellerController::class);
+    // Guest Throttled Group (Protects rents.ma from brute-force bot attacks)
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('/login', LoginController::class)->name('login');
+        Route::post('/loginseller', LoginSellerController::class)->name('loginseller');
+        Route::post('/register', RegisterController::class);
+        Route::post('/registerseller', RegisterSellerController::class);
+        Route::post('/password-forgot', ForgotPasswordController::class);
+        Route::post('/password-reset', ResetPasswordController::class)->name('password.reset');
+    });
 
-    Route::post('/logout', LogoutController::class)->middleware('auth:sanctum');
-    Route::post('/password-forgot', ForgotPasswordController::class);
-    Route::post('/password-reset', ResetPasswordController::class)->name('password.reset');
-
-
+    // Auth Required Group
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', LogoutController::class);
+    });
 });
+
 
 JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar $server) {
     $server->resource('categories', JsonApiController::class);

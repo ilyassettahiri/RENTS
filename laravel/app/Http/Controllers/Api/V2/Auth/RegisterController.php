@@ -7,25 +7,22 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
 use App\Models\User;
-use LaravelJsonApi\Core\Document\Error;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\JsonResponse; // Switched to native JSON response
 
 class RegisterController extends Controller
 {
     /**
-     * Handle the incoming request.
+     * Handle the incoming registration request.
      *
      * @param \App\Http\Requests\Api\V2\Auth\RegisterRequest $request
-     *
-     * @return \Symfony\Component\HttpFoundation\Response|\LaravelJsonApi\Core\Document\Error
-     * @throws \Exception
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(RegisterRequest $request): Response|Error
+    public function __invoke(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
             'name'          => $request->name,
             'email'         => $request->email,
-            'password'      => $request->password,
+            'password'      => $request->password, // Make sure password hashing is handled in User model cast/mutator, otherwise use Hash::make()
             'profile_image' => '/logo/admin.jpg',
         ]);
 
@@ -37,7 +34,7 @@ class RegisterController extends Controller
         // Create the LoginRequest context container payload
         $loginRequest = new LoginRequest($request->only(['email', 'password']));
 
-        // Resolve LoginController via the app container so it inherits all middleware/JsonApi context
+        // Resolve LoginController via the app container (returns standard JsonResponse)
         return app(LoginController::class)($loginRequest);
     }
 }

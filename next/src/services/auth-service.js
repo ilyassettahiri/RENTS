@@ -1,6 +1,4 @@
 /* eslint-disable import/no-named-as-default, class-methods-use-this */
-
-
 import HttpService from "./http.service";
 
 class AuthService {
@@ -21,12 +19,13 @@ class AuthService {
 
   forgotPassword = async (payload) => {
     const forgotPasswordEndpoint = "/password-forgot";
+
+    // SUCCESS: Merges flat email payload directly alongside the reset URL
     return HttpService.post(forgotPasswordEndpoint, {
       ...payload,
       redirect_url: "https://rents.ma/en/auth/password-reset",
     });
   };
-
 
   resetPassword = async (credentials) => {
     const resetPassword = "password-reset";
@@ -47,7 +46,6 @@ class AuthService {
     const resendVerificationEndpoint = "email/verification-notification";
     return HttpService.post(resendVerificationEndpoint);
   };
-
 }
 
 export default new AuthService();

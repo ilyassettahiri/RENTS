@@ -68,14 +68,10 @@ export default function LoginView() {
   const submitHandler = async (data) => {
     setServerError(""); // Clear out old server-side alerts
 
+    // SUCCESS: Standardized flat payload for your new backend routing
     const myData = {
-      data: {
-        type: "token",
-        attributes: {
-          email: data.email.trim(),
-          password: data.password,
-        },
-      },
+      email: data.email.trim(),
+      password: data.password,
     };
 
     try {
@@ -87,7 +83,7 @@ export default function LoginView() {
     } catch (err) {
       console.error("Login attempt failed:", err);
 
-      // Fail-safe nested response parsing
+      // Fail-safe nested response parsing supporting both standard & old format structures
       let errMsg = "An unexpected error occurred. Please try again.";
       if (err?.message) {
         errMsg = err.message;

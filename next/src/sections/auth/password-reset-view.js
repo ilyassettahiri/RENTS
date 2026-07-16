@@ -8,9 +8,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import Stack from '@mui/material/Stack';
-
 import Button from '@mui/material/Button';
-
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
@@ -73,14 +71,18 @@ export default function PasswordResetView({ searchParams }) {
 
   const onSubmit = async (data) => {
     setServerError('');
-    try {
-      await AuthService.resetPassword({
-        token,
-        email,
-        password: data.newPassword,
-        password_confirmation: data.confirmNewPassword,
-      });
+    setIsSuccess(false);
 
+    // SUCCESS: Consistently sending a flat payload matching Laravel expectations
+    const myData = {
+      token,
+      email: email.trim(),
+      password: data.newPassword,
+      password_confirmation: data.confirmNewPassword,
+    };
+
+    try {
+      await AuthService.resetPassword(myData);
       setIsSuccess(true);
 
       // Brief delay so the user sees the success message before redirecting

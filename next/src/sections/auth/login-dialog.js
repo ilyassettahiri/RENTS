@@ -76,14 +76,10 @@ export default function LoginDialog({ open, onClose }) {
   const submitHandler = async (data) => {
     setServerError("");
 
+    // SUCCESS: Standardized flat payload matching the updated backend schema
     const myData = {
-      data: {
-        type: "token",
-        attributes: {
-          email: data.email.trim(),
-          password: data.password,
-        },
-      },
+      email: data.email.trim(),
+      password: data.password,
     };
 
     try {
