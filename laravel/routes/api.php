@@ -1,5 +1,6 @@
 <?php
 
+
 use App\Http\Controllers\Api\V2\Auth\LoginController;
 use App\Http\Controllers\Api\V2\Auth\LoginSellerController;
 
@@ -179,10 +180,12 @@ use App\Http\Controllers\Api\V2\Front\PricingC\PricingController;
 
 
 
-
+/*
+|--------------------------------------------------------------------------
+| 1. AUTHENTICATION (Guest Throttle Group)
+|--------------------------------------------------------------------------
+*/
 Route::prefix('v2')->group(function () {
-
-    // Guest Throttled Group (Protects rents.ma from brute-force bot attacks)
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('/login', LoginController::class)->name('login');
         Route::post('/loginseller', LoginSellerController::class)->name('loginseller');
@@ -192,11 +195,12 @@ Route::prefix('v2')->group(function () {
         Route::post('/password-reset', ResetPasswordController::class)->name('password.reset');
     });
 
-    // Auth Required Group
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', LogoutController::class);
     });
 });
+
+
 
 
 JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar $server) {
@@ -575,39 +579,21 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
 
 
+
+
 Broadcast::routes([
-    'middleware' => ['auth:sanctum'], // Use the appropriate authentication middleware
-    'prefix' => 'api/v2',         // Ensure the prefix matches your API structure
+    'middleware' => ['auth:sanctum'],
+    'prefix' => 'api/v2',
 ]);
 
-Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate'])->middleware('auth:sanctum');
-
-
-
-
 Route::prefix('v2')->group(function () {
-    // Verify email route
-    Route::get('/email/verify/{id}/{hash}', function (CustomEmailVerificationRequest $request) {
-        $request->fulfill();
+    // Stateless Secure Verification Links (No Closures -> Fully Cacheable)
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
 
-        return redirect('https://rents.ma/')->with('status', 'Your email has been verified!');
-
-    })->middleware(['signed'])->name('verification.verify');
-
-
-    // Resend email verification link
-    Route::post('/email/verification-notification', function (Request $request) {
-        $request->user()->sendEmailVerificationNotification();
-
-        return response()->json(['message' => 'Verification link sent!']);
-    })->middleware(['auth:sanctum','throttle:6,1'])->name('verification.send');
-
-
-
-
-
-
+    // Resend Link (No Closures -> Fully Cacheable)
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware(['auth:sanctum', 'throttle:6,1'])
+        ->name('verification.send');
 });
-
-
-
