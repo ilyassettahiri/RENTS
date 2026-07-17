@@ -88,7 +88,7 @@ export default function LoginView() {
       } else {
         // Fallback: Send user directly to their localized dashboard (e.g. /en/dashboard or /fr/dashboard)
         const locale = currentLang.value === 'fr' ? 'fr' : 'en';
-        window.location.href = `/${locale}/dashboard`;
+        window.location.href = `/${locale}`;
       }
     } catch (err) {
       console.error("Login attempt failed:", err);

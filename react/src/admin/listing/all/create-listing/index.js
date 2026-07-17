@@ -961,80 +961,68 @@ function CreateListing() {
     });
   };
   
+ 
 
+  const MAX_FILES = 10;
 
   const handleFilesChange = async (files) => {
     const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
-    const maxFileSize = 25 * 1024 * 1024; // Limit raw input to 25MB per file (before compression)
-  
-    // 1. Check if files are empty
+    const maxFileSize = 25 * 1024 * 1024;
+
     if (files.length === 0) {
       setFileError("Please select at least one file.");
-      setSelectedFiles([]);
       return;
     }
-  
-    // 2. Validate types and initial sizes first
+
+    // 👇 Check before processing
+    if (selectedFiles.length + files.length > MAX_FILES) {
+      setFileError(`You can upload a maximum of ${MAX_FILES} images.`);
+      return;
+    }
+
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-  
-      // Check file type
+
       if (!acceptedTypes.includes(file.type)) {
-        setFileError(`Unsupported file type. Only the following types are allowed: jpg, png, gif, tiff, webp.`);
-        setSelectedFiles([]);
+        setFileError(`Unsupported file type. Only jpg, png, gif, tiff, webp are allowed.`);
         return;
       }
-  
-      // Check file size (prevent ridiculous files before processing)
+
       if (file.size > maxFileSize) {
-        setFileError(`File size must be less than 25MB. "${file.name}" is too large.`);
-        setSelectedFiles([]);
+        setFileError(`"${file.name}" exceeds the 25MB limit.`);
         return;
       }
     }
-  
-    // 3. Clear errors and start compression
+
     setFileError("");
-    
-    const processedFiles = [];
+
     const compressionOptions = {
-      maxSizeMB: 1.5,          // Targets ~1.5MB max per image
-      maxWidthOrHeight: 2048,  // Caps resolution at 2K (perfect for rents.ma listings)
-      useWebWorker: true,      // Compresses in background thread so the UI doesn't lag
+      maxSizeMB: 1.5,
+      maxWidthOrHeight: 2048,
+      useWebWorker: true,
     };
 
     try {
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        
-        // Compress files that are larger than 1.5MB
-        if (file.size > 1.5 * 1024 * 1024) {
-          const compressedBlob = await imageCompression(file, compressionOptions);
-          
-          // Re-create the File object so it retains its original filename
-          const compressedFile = new File([compressedBlob], file.name, {
-            type: file.type,
-            lastModified: Date.now()
-          });
-          processedFiles.push(compressedFile);
-        } else {
-          processedFiles.push(file); // Leave small files untouched
-        }
-      }
+      const processedFiles = await Promise.all(
+        Array.from(files).map(async (file) => {
+          if (file.size > 1.5 * 1024 * 1024) {
+            const compressedBlob = await imageCompression(file, compressionOptions);
+            return new File([compressedBlob], file.name, {
+              type: file.type,
+              lastModified: Date.now(),
+            });
+          }
+          return file;
+        })
+      );
 
-      // Save the compressed, optimized files to your state
-      setSelectedFiles(processedFiles);
+      setSelectedFiles((prev) => [...prev, ...processedFiles]);
+
     } catch (error) {
       console.error("Compression failed:", error);
       setFileError("Something went wrong while processing your images. Please try again.");
-      setSelectedFiles([]);
-    } 
+    }
   };
-
-
-
-
-
 
 
  
@@ -1363,6 +1351,11 @@ function CreateListing() {
     }
 
 
+    if (selectedFiles.length > MAX_FILES) {
+      setIsSubmitting(false);
+      setFileError(`You can upload a maximum of ${MAX_FILES} images.`);
+      return;
+    }
 
     
 

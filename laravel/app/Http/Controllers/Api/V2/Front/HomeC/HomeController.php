@@ -2,68 +2,28 @@
 
 namespace App\Http\Controllers\Api\V2\Front\HomeC;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Controller; // Changed from JsonApiController to standard Controller
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
-use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
-
 use Illuminate\Support\Facades\Cache;
-
-
-use LaravelJsonApi\Contracts\Store\Store;
-use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
-
-
-
 use App\Models\Listing;
-use App\Models\Onlinestore;
-
-use App\Models\Apartment  ;
-
-use App\Models\Surf  ;
-
-
-
-use App\Models\Activity  ;
-
-
 use App\Models\Favorite;
-use App\Models\User;
 
-use App\Models\Velo;
-use App\Models\Moto;
-
-
-use App\Models\Villa;
-
-
-use App\Models\Car;
-use App\Models\Article;
-
-
-
-
-class HomeController extends JsonApiController
+class HomeController extends Controller
 {
-
-
-
-
-
-      public function index(JsonApiRoute $route, Store $store)
+    /**
+     * Handle the public home page feed.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function index(Request $request) // Standard Laravel Request Signature
     {
-        $authuser = Auth::user();
+        // 1. Explicitly invoke the Sanctum guard to read optional logins on public routes
+        $authuser = auth('sanctum')->user();
 
-        // 1. Fetch data from cache for guests, or execute query directly for auth users to handle personalized favorited states.
+        // 2. Fetch data directly for authenticated users to show correct favorited states
         if ($authuser) {
-            // 🔍 Fixed: Removed ->where('category', ...) since the column no longer exists in your favorites schema
             $favoriteIds = Favorite::where('user_id', $authuser->id)
                 ->pluck('listing_id')
                 ->toArray();
@@ -93,7 +53,6 @@ class HomeController extends JsonApiController
         ]);
     }
 
-
     protected function mapListingsData($listings, array $favoriteIds)
     {
         return $listings->map(function ($listing) use ($favoriteIds) {
@@ -114,22 +73,18 @@ class HomeController extends JsonApiController
                     'city'          => $listing->city,
                     'id'            => $listing->id,
                     'phone'         => $listing->phone,
-                    'category'      => $listing->category ?? 'motorcycles', // Fallback cleanly to the target database field
+                    'category'      => $listing->category ?? 'motorcycles',
                     'url'           => $listing->url,
                     'picture'       => $listing->picture,
                     'created_at'    => $listing->created_at,
                     'averageRating' => round($averageRating, 1),
-
-                    // Pure boolean flag matched natively inside React frontend architecture now
                     'is_favorited'  => in_array($listing->id, $favoriteIds),
-
                     'images' => $listing->listingsimg->map(function ($image) {
                         return [
                             'picturesmall' => $image->picturesmall,
                             'alttext'      => $image->alttext,
                         ];
                     }),
-
                     'seller' => [
                         'id'            => $user->id ?? null,
                         'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
@@ -140,7 +95,4 @@ class HomeController extends JsonApiController
             ];
         })->toArray();
     }
-
-
-
 }

@@ -39,13 +39,16 @@ export class HttpService {
   delete = async (url) => this.request({ method: 'delete', url });
 
   getOptionsConfig(method, url, data) {
+
+      const isFormData = data instanceof FormData;
+
     return {
       method,
       url,
       data,
       // Switched to standard application/json headers
       headers: {
-        'Content-Type': 'application/json',
+        ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
         'Accept': 'application/json',
       },
     };

@@ -28,7 +28,7 @@ export function middleware(request) {
 
   // Rule B: Redirect logged-in users away from /en/auth/* or /fr/auth/* back to their dashboard
   if (isAuthRoute && token) {
-    const dashboardUrl = new URL(`${localePrefix}/dashboard`, request.url);
+    const dashboardUrl = new URL(`${localePrefix}`, request.url);
     return NextResponse.redirect(dashboardUrl);
   }
 

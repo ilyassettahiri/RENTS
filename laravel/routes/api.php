@@ -7,7 +7,7 @@ use App\Http\Controllers\Api\V2\Auth\LoginSellerController;
 use App\Http\Controllers\Api\V2\Auth\LogoutController;
 use App\Http\Controllers\Api\V2\Auth\RegisterController;
 use App\Http\Controllers\Api\V2\Auth\RegisterSellerController;
-
+use App\Http\Controllers\Api\V2\Auth\EmailVerificationController;
 use App\Http\Controllers\Api\V2\MeController;
 use App\Http\Controllers\Api\V2\UserController;
 use App\Http\Controllers\Api\V2\BecomeSellerController;
@@ -246,7 +246,6 @@ JsonApiRoute::server('v2')
 
         // Client Panel Private Views
         $server->resource('accountfronts', AccountFrontController::class);
-        $server->resource('cancelleds', CancelledController::class);
         $server->resource('checkouts', CheckoutController::class);
         $server->resource('completedfronts', CompletedFrontController::class);
         $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class);
@@ -347,6 +346,8 @@ JsonApiRoute::server('v2')
         $server->resource('blogs', BlogController::class);
         $server->resource('contacts', ContactController::class);
         $server->resource('faqs', FaqController::class);
+        $server->resource('cancelleds', CancelledController::class);
+
         $server->resource('homes', HomeController::class);
         $server->resource('listingfronts', ListingFrontController::class);
         $server->resource('services', ServiceController::class);
