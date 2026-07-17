@@ -19,8 +19,7 @@ class LoginController extends Controller
      */
     public function __invoke(LoginRequest $request): JsonResponse
     {
-        // 1. Fetch user by email
-        $user = User::where('email', $request->email)->first();
+
 
         // 2. Verify user exists and credentials are correct
         if (!$user || !Hash::check($request->password, $user->password)) {

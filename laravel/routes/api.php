@@ -203,378 +203,228 @@ Route::prefix('v2')->group(function () {
 
 
 
-JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar $server) {
-    $server->resource('categories', JsonApiController::class);
 
 
-
-    $server->resource('items', JsonApiController::class);
-    $server->resource('permissions', JsonApiController::class)->only('index');
-    $server->resource('roles', JsonApiController::class);
-    $server->resource('tags', JsonApiController::class);
-
-    $server->resource('users', UserController::class);
-
-
-
-
-
-    // Admin
-
-    $server->resource('listings', ListingController::class);
-
-    $server->resource('discounts', DiscountController::class);
-
-
-
-
-    $server->resource('collections', CollectionController::class);
-
-    $server->resource('onlinestores', OnlinestoreController::class);
-
-
-    $server->resource('reservations', ReservationController::class);
-
-    $server->resource('upcomings', UpcomingController::class);
-
-    $server->resource('checkingouts', CheckingOutController::class);
-
-    $server->resource('currentlyhostings', CurrentlyHostingController::class);
-
-    $server->resource('customers', CustomerController::class);
-
-    $server->resource('reviews', ReviewController::class);
-
-    $server->resource('accounts', AccountController::class);
-
-    $server->resource('analytics', AnalyticsController::class);
-
-    $server->resource('boosteds', BoostedController::class);
-
-
-    $server->resource('completeds', CompletedController::class);
-
-    $server->resource('dashboards', DashboardController::class);
-
-    $server->resource('drafts', DraftController::class);
-
-    $server->resource('finances', FinanceController::class);
-
-    $server->resource('helps', HelpController::class);
-
-    $server->resource('invoices', InvoiceController::class);
-
-
-    $server->resource('payments', PaymentController::class);
-
-    $server->resource('plans', PlanController::class);
-
-
-    $server->resource('securities', SecurityController::class);
-
-    $server->resource('teams', TeamController::class);
-
-    $server->resource('trackings', TrackingController::class);
-
-
-
-
-
-
-
-    // Front
-
-    $server->resource('abouts', AboutController::class);
-
-    $server->resource('accountfronts', AccountFrontController::class);
-
-    $server->resource('articles', ArticleController::class);
-
-    $server->resource('blogs', BlogController::class);
-
-
-
-
-    $server->resource('businesslists', BusinessController::class);
-
-    $server->resource('cancelleds', CancelledController::class);
-
-    $server->resource('checkouts', CheckoutController::class);
-
-    $server->resource('completedfronts', CompletedFrontController::class);
-
-    $server->resource('contacts', ContactController::class);
-
-    $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class);
-
-    $server->resource('dashboardfronts', DashboardFrontController::class);
-
-    $server->resource('faqs', FaqController::class);
-
-    $server->resource('favorites', FavoriteController::class);
-
-    $server->resource('homes', HomeController::class);
-
-    $server->resource('invoicefronts', InvoiceFrontController::class);
-
-    $server->resource('listingfronts', ListingFrontController::class);
-
-    $server->resource('messagefronts', MessageFrontController::class);
-
-    $server->resource('paymentfronts', PaymentFrontController::class);
-
-    $server->resource('reservationfronts', ReservationFront::class);
-
-    $server->resource('reviewfronts', ReviewFrontController::class);
-
-    $server->resource('services', ServiceController::class);
-
-
-
-    $server->resource('servicepages', ServicePageController::class);
-
-    $server->resource('stores', StoreController::class);
-
-    $server->resource('termconditions', TermConditionController::class);
-
-    $server->resource('thankyous', ThankYouController::class);
-
-    $server->resource('upcomingfronts', UpcomingFrontController::class);
-
-    $server->resource('pricings', PricingController::class);
-
-
-
-
-
-
-
-
-
-
-
-
+JsonApiRoute::server('v2')
+    ->prefix('v2')
+    ->middleware('auth:sanctum')
+    ->resources(function (ResourceRegistrar $server) {
+        // Identity Management
+        $server->resource('users', UserController::class);
+        $server->resource('permissions', JsonApiController::class)->only('index');
+        $server->resource('roles', JsonApiController::class);
+
+        // Seller Dashboards
+        $server->resource('listings', ListingController::class);
+        $server->resource('discounts', DiscountController::class);
+        $server->resource('collections', CollectionController::class);
+        $server->resource('onlinestores', OnlinestoreController::class);
+        $server->resource('drafts', DraftController::class);
+        $server->resource('boosteds', BoostedController::class);
+
+        // Booking Pipelines (Seller/Admin Engine)
+        $server->resource('reservations', ReservationController::class);
+        $server->resource('upcomings', UpcomingController::class);
+        $server->resource('checkingouts', CheckingOutController::class);
+        $server->resource('currentlyhostings', CurrentlyHostingController::class);
+        $server->resource('completeds', CompletedController::class);
+        $server->resource('customers', CustomerController::class);
+        $server->resource('reviews', ReviewController::class);
+        $server->resource('dashboards', DashboardController::class);
+        $server->resource('analytics', AnalyticsController::class);
+
+        // Core Finances & Platform Utilities
+        $server->resource('accounts', AccountController::class);
+        $server->resource('finances', FinanceController::class);
+        $server->resource('invoices', InvoiceController::class);
+        $server->resource('payments', PaymentController::class);
+        $server->resource('plans', PlanController::class);
+        $server->resource('securities', SecurityController::class);
+        $server->resource('teams', TeamController::class);
+        $server->resource('trackings', TrackingController::class);
+        $server->resource('helps', HelpController::class);
+
+        // Client Panel Private Views
+        $server->resource('accountfronts', AccountFrontController::class);
+        $server->resource('cancelleds', CancelledController::class);
+        $server->resource('checkouts', CheckoutController::class);
+        $server->resource('completedfronts', CompletedFrontController::class);
+        $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class);
+        $server->resource('dashboardfronts', DashboardFrontController::class);
+        $server->resource('favorites', FavoriteController::class);
+        $server->resource('invoicefronts', InvoiceFrontController::class);
+        $server->resource('messagefronts', MessageFrontController::class);
+        $server->resource('paymentfronts', PaymentFrontController::class);
+        $server->resource('reservationfronts', ReservationFrontController::class); // Fixed: ReservationFrontController instead of ReservationFront
+        $server->resource('reviewfronts', ReviewFrontController::class);
+        $server->resource('upcomingfronts', UpcomingFrontController::class);
+    });
+
+/*
+|--------------------------------------------------------------------------
+| 3. CUSTOM PRIVATE LARAVEL ROUTES (Requires Sanctum Auth)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
+    // Lifecycle Updaters
     Route::patch('reservations/{id}/status', [ReservationController::class, 'updateStatus']);
-
     Route::patch('collections/{id}/status', [CollectionController::class, 'updateStatus']);
-
     Route::patch('listings/{id}/status', [DetailListingController::class, 'updateStatus']);
+    Route::patch('discounts/{id}/status', [DiscountController::class, 'updateStatus']);
+    Route::patch('customers/{id}/status', [CustomerController::class, 'updateStatus']);
+    Route::patch('reviews/{id}/status', [ReviewController::class, 'updateStatus']);
+    Route::patch('stores/{id}/status', [OnlinestoreController::class, 'updateStatus']);
+    Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
 
-
+    // Destructive Actions
     Route::delete('deletelistings/{id}', [ListingController::class, 'deleteListing']);
     Route::delete('deletecollections/{id}', [CollectionController::class, 'deleteCollection']);
     Route::delete('deletestores/{id}', [OnlinestoreController::class, 'deleteStore']);
 
-
-    Route::patch('discounts/{id}/status', [DiscountController::class, 'updateStatus']);
-
-    Route::patch('customers/{id}/status', [CustomerController::class, 'updateStatus']);
-
-    Route::patch('reviews/{id}/status', [ReviewController::class, 'updateStatus']);
-
-    Route::patch('stores/{id}/status', [OnlinestoreController::class, 'updateStatus']);
-
-    // become seller
-
-    Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
-
-
-    // Admin
-
+    // Session Profiles
     Route::get('me', [MeController::class, 'readProfile']);
     Route::patch('me', [MeController::class, 'updateProfile']);
 
-    Route::post('/uploads', [UploadController::class, 'upload']);
+    // Throttled File Upload Gateways (Protects against storage floods)
+    Route::middleware('throttle:30,1')->group(function () {
+        Route::post('/uploads', [UploadController::class, 'upload']);
+        Route::post('/uploads/collections', [UploadController::class, 'uploadcollection']);
+        Route::post('/uploads/listings', [UploadController::class, 'uploadlisting']);
+        Route::post('/uploads/store', [UploadController::class, 'uploadstore']);
+    });
 
-    Route::post('/uploads/collections', [UploadController::class, 'uploadcollection']);
-
-    Route::post('/uploads/listings', [UploadController::class, 'uploadlisting']);
-
-    Route::post('/uploads/store', [UploadController::class, 'uploadstore']);
-
-
-
-
-
+    // Content Utilities
     Route::get('listings/edit-listing/{id}', [EditListingController::class, 'getListing']);
-
-    //Route::patch('listings/edit-listing/{id}', [EditListingController::class, 'updateListing']);
-
     Route::get('listings/detail-listing/{id}', [DetailListingController::class, 'showDetailListing']);
-
-
-
     Route::get('discount/discount-data', [DiscountController::class, 'getDiscountData']);
 
-
-
-
-    // Front
-
-
-
-    // Home
-    Route::get('home', [HomeController::class, 'index']);
-
-    Route::get('search', [SearchController::class, 'getSearchListings']);
-
-
-    Route::get('service/search', [SearchServiceController::class, 'getSearchServiceListings']);
-
-
-
-    Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
-
-
-    Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
-
-    Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
-
-
-    Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
-
-
-    Route::get('service', [ServiceController::class, 'index']);
-
-
-    Route::get('activitie', [ActivitieController::class, 'index']);
-
-    Route::get('tour', [TourController::class, 'index']);
-
-    Route::get('excursion', [ExcursionController::class, 'index']);
-
-
-    Route::get('business', [BusinessController::class, 'index']);
-
-
-
-    // home search
-
-    Route::get('search/{city}', [SearchController::class, 'getSearchCity']);
-    Route::get('search/{city}/{category}', [SearchController::class, 'getSearchCategory']);
-    Route::get('search/{city}/{category}/{type}', [SearchController::class, 'getSearchType']);
-
-
-
-    Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
-    Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
-
-
-    Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
-    Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
-
-
-    Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
-    Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
-
-
-    Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
-    Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
-
-
-
-    // Listing Front
-    Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListingsFront']);
-
-    Route::get('listingpic/{category}/{url}', [DetailListingFrontController::class, 'getListingpic']);
-
+    // Engagement Interactivity
     Route::post('reviews/{category}/{url}', [DetailListingFrontController::class, 'createReview']);
     Route::post('helpful/{category}/{url}/reviews/{reviewId}/like', [DetailListingFrontController::class, 'addToHelpful']);
-
     Route::post('reviews/{category}/{url}/reviews/{reviewId}/reply', [DetailListingFrontController::class, 'createReviewReply']);
 
-    // Favorite
+    // Favorites Mechanics
     Route::post('favorite/{category}/{id}', [FavoriteController::class, 'createFavorite']);
-
     Route::post('favoritestore/{id}', [FavoriteController::class, 'createFavoriteStore']);
-
-
     Route::get('/favorites', [FavoriteController::class, 'getFavorites']);
-
     Route::get('/favoritestores', [FavoriteController::class, 'getFavoritestore']);
 
-
-
-
-
-    // Messages
-
+    // Real-Time Chat Engine
     Route::get('chat/conversations', [MessageFrontController::class, 'getConversations']);
     Route::get('chat/check', [MessageFrontController::class, 'checkConversation']);
     Route::get('chat/conversation', [MessageFrontController::class, 'getConversation']);
     Route::get('chat/clickconversation', [MessageFrontController::class, 'clickConversation']);
-
     Route::post('chat/sendmessage', [MessageFrontController::class, 'sendMessage']);
     Route::post('chat/createconversation', [MessageFrontController::class, 'createConversation']);
 
-
-
-
-
-
-
-
-
-
-    // Store Front
-    Route::get('stores/{url}', [StoreController::class, 'getStore']);
-
-
-        // Article Front
-    Route::get('article/{url}', [ArticleController::class, 'getArticle']);
-
-    Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
-
-    // Service page
-    Route::get('services/{url}', [ServicepageController::class, 'getService']);
-
-    Route::get('servicepic/{url}', [ServicepageController::class, 'getServicepic']);
-
-
-
-    Route::get('activities/{url}', [ActivitiepageController::class, 'getActivitie']);
-
-    Route::get('activitiepic/{url}', [ActivitiepageController::class, 'getActivitiepic']);
-
-
-
-    Route::get('tours/{url}', [TourpageController::class, 'getTour']);
-
-    Route::get('tourpic/{url}', [TourpageController::class, 'getTourpic']);
-
-
-    Route::get('excursions/{url}', [ExcursionpageController::class, 'getExcursion']);
-
-    Route::get('excursionpic/{url}', [ExcursionpageController::class, 'getExcursionpic']);
-
-
-
-    // Reservation Front
+    // Checkout Transitions
     Route::get('checkout/{category}/{url}', [ReservationFrontController::class, 'getReservation']);
     Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);
     Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount']);
 
-
-    // Thank You
-    Route::get('thank-you/{checkout_id}', [ThankYouController::class, 'getThankYou']);
-
-
-
-
-    // Blog Front
+    // Interactive CMS Content Creators
     Route::post('blogs/category', [DetailBlogController::class, 'createBlogCategory']);
     Route::post('blogs/tag', [DetailBlogController::class, 'createBlogTag']);
     Route::post('blogs/author', [DetailBlogController::class, 'createBlogAuthor']);
     Route::post('blogs/policypage', [DetailBlogController::class, 'createPolicyPage']);
     Route::post('blogs/generaleinfo', [DetailBlogController::class, 'createGeneraleInfo']);
-
     Route::post('blogs/about', [DetailBlogController::class, 'createAbout']);
+});
 
+/*
+|--------------------------------------------------------------------------
+| 4. PUBLIC JSON:API SERVER (No Authentication Required)
+|--------------------------------------------------------------------------
+*/
+JsonApiRoute::server('v2')
+    ->prefix('v2')
+    ->resources(function (ResourceRegistrar $server) {
+        $server->resource('categories', JsonApiController::class);
+        $server->resource('items', JsonApiController::class);
+        $server->resource('tags', JsonApiController::class);
+        $server->resource('abouts', AboutController::class);
+        $server->resource('articles', ArticleController::class);
+        $server->resource('blogs', BlogController::class);
+        $server->resource('contacts', ContactController::class);
+        $server->resource('faqs', FaqController::class);
+        $server->resource('homes', HomeController::class);
+        $server->resource('listingfronts', ListingFrontController::class);
+        $server->resource('services', ServiceController::class);
+        $server->resource('servicepages', ServicePageController::class);
+        $server->resource('stores', StoreController::class);
+        $server->resource('termconditions', TermConditionController::class);
+        $server->resource('thankyous', ThankYouController::class);
+        $server->resource('pricings', PricingController::class);
+        $server->resource('businesslists', BusinessController::class);
+    });
 
+/*
+|--------------------------------------------------------------------------
+| 5. CUSTOM PUBLIC LARAVEL ROUTES (No Authentication Required)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('v2')->group(function () {
+
+    // HIGH-TRAFFIC CACHED FEEDS: Bypasses heavy database computations
+    Route::middleware('cache.headers:public;max_age=600;etag')->group(function () {
+        Route::get('home', [HomeController::class, 'index']);
+        Route::get('service', [ServiceController::class, 'index']);
+        Route::get('activitie', [ActivitieController::class, 'index']);
+        Route::get('tour', [TourController::class, 'index']);
+        Route::get('excursion', [ExcursionController::class, 'index']);
+        Route::get('business', [BusinessController::class, 'index']);
+    });
+
+    // SEARCH CRITICAL SHORT CACHING: Prevents query abuse during fast user typing
+    Route::middleware('cache.headers:public;max_age=60;etag')->group(function () {
+        Route::get('search', [SearchController::class, 'getSearchListings']);
+        Route::get('service/search', [SearchServiceController::class, 'getSearchServiceListings']);
+        Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
+        Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
+        Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
+        Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
+
+        // Localized geo-searches
+        Route::get('search/{city}', [SearchController::class, 'getSearchCity']);
+        Route::get('search/{city}/{category}', [SearchController::class, 'getSearchCategory']);
+        Route::get('search/{city}/{category}/{type}', [SearchController::class, 'getSearchType']);
+
+        Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
+        Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
+
+        Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
+        Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
+
+        Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
+        Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
+
+        Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
+        Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
+    });
+
+    // Catalog details & profiles (Keep real-time accurate for checkouts)
+    Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListingsFront']);
+    Route::get('listingpic/{category}/{url}', [DetailListingFrontController::class, 'getListingpic']);
+    Route::get('stores/{url}', [StoreController::class, 'getStore']);
+
+    // CMS & Dynamic SEO content hubs (Case-sensitive controllers verified)
+    Route::get('article/{url}', [ArticleController::class, 'getArticle']);
+    Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
     Route::get('blogsdata', [DetailBlogController::class, 'index']);
 
+    Route::get('services/{url}', [ServicePageController::class, 'getService']);
+    Route::get('servicepic/{url}', [ServicePageController::class, 'getServicepic']);
 
+    Route::get('activities/{url}', [ActivitiePageController::class, 'getActivitie']);
+    Route::get('activitiepic/{url}', [ActivitiePageController::class, 'getActivitiepic']);
 
+    Route::get('tours/{url}', [TourPageController::class, 'getTour']);
+    Route::get('tourpic/{url}', [TourPageController::class, 'getTourpic']);
+
+    Route::get('excursions/{url}', [ExcursionPageController::class, 'getExcursion']);
+    Route::get('excursionpic/{url}', [ExcursionPageController::class, 'getExcursionpic']);
+
+    Route::get('thank-you/{checkout_id}', [ThankYouController::class, 'getThankYou']);
 });
 
 

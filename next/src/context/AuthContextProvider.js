@@ -97,12 +97,12 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   });
 
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true , domain: '.rents.ma' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true , domain: '' });
     setIsAuthenticated(true);
   }, []);
 
   const logout = useCallback(() => {
-    Cookies.remove("authToken", { domain: '.rents.ma' });
+    Cookies.remove("authToken", { domain: '' });
     setIsAuthenticated(false);
     setUserRole(null);
     queryClient.clear(); // Wipe the global data query client caches upon sign out
