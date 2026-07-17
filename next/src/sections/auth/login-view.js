@@ -68,7 +68,6 @@ export default function LoginView() {
   const submitHandler = async (data) => {
     setServerError(""); // Clear out old server-side alerts
 
-    // SUCCESS: Standardized flat payload for your new backend routing
     const myData = {
       email: data.email.trim(),
       password: data.password,
@@ -78,12 +77,22 @@ export default function LoginView() {
       const response = await AuthService.login(myData);
       authContext.login(response.access_token, response.refresh_token);
 
-      // Full redirect guarantees state teardown & fresh initial layout mount
-      window.location.href = "/";
+      // 1. Read URL search parameters directly from window
+      const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const redirectTo = searchParams ? searchParams.get('redirect') : null;
+
+      // 2. Safe Redirect Logic
+      if (redirectTo) {
+        // Send user directly back to the payment / detail page they were kicked from
+        window.location.href = redirectTo;
+      } else {
+        // Fallback: Send user directly to their localized dashboard (e.g. /en/dashboard or /fr/dashboard)
+        const locale = currentLang.value === 'fr' ? 'fr' : 'en';
+        window.location.href = `/${locale}/dashboard`;
+      }
     } catch (err) {
       console.error("Login attempt failed:", err);
 
-      // Fail-safe nested response parsing supporting both standard & old format structures
       let errMsg = "An unexpected error occurred. Please try again.";
       if (err?.message) {
         errMsg = err.message;

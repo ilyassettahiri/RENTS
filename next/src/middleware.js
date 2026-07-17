@@ -3,28 +3,30 @@ import { NextResponse } from 'next/server';
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // 1. Next.js reads the 'authToken' cookie directly from request headers
-  const token = request.cookies.get('authToken')?.value;
+  // 1. Get the auth token from cookies
+  const cookie = request.cookies.get('authToken');
+  const token = cookie && typeof cookie === 'object' ? cookie.value : cookie;
 
-  // 2. Extract locale prefix dynamically (handles /en, /fr, /ar etc.)
-  const localeMatch = pathname.match(/^\/([a-z]{2})(\/|$)/);
+  // 2. Strictly extract 'en' or 'fr' locale prefixes only
+  const localeMatch = pathname.match(/^\/(en|fr)(\/|$)/);
   const locale = localeMatch ? localeMatch[1] : '';
   const localePrefix = locale ? `/${locale}` : '';
 
-  // 3. Create a clean path without the locale prefix (e.g., /en/dashboard -> /dashboard)
-  const cleanPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+  // 3. Remove '/en' or '/fr' from the path to analyze the target route
+  const cleanPath = pathname.replace(/^\/(en|fr)(\/|$)/, '/');
 
-  // Define which route trees are protected and which are auth-specific
-  const isDashboardRoute = cleanPath.startsWith('/dashboard') || cleanPath.startsWith('/seller');
-  const isAuthRoute = cleanPath.startsWith('/auth');
+  // 4. Strict matching: must have 'en'/'fr' locale AND target '/dashboard'
+  const isDashboardRoute = (locale === 'en' || locale === 'fr') && cleanPath.startsWith('/dashboard');
+  const isAuthRoute = (locale === 'en' || locale === 'fr') && cleanPath.startsWith('/auth');
 
-  // Rule A: Trying to access private dashboard pages without being logged in
+  // Rule A: Redirect unauthorized guests trying to access /en/dashboard/* or /fr/dashboard/*
   if (isDashboardRoute && !token) {
     const loginUrl = new URL(`${localePrefix}/auth/login`, request.url);
+    loginUrl.searchParams.set('redirect', pathname); // Optional: remember where they were going
     return NextResponse.redirect(loginUrl);
   }
 
-  // Rule B: Already logged in, but trying to go back to login/register pages
+  // Rule B: Redirect logged-in users away from /en/auth/* or /fr/auth/* back to their dashboard
   if (isAuthRoute && token) {
     const dashboardUrl = new URL(`${localePrefix}/dashboard`, request.url);
     return NextResponse.redirect(dashboardUrl);
@@ -33,16 +35,15 @@ export function middleware(request) {
   return NextResponse.next();
 }
 
-// MATCHING FILTER: Optimizes performance so middleware only runs on page routes
+// MATCHING FILTER: Ignore asset requests so middleware only runs on actual page routes
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
+     * Match all request paths except for:
      * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico, images, and public assets
+     * - _next (Next.js static files)
+     * - Static asset extensions (.png, .jpg, .css, etc.)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|images|assets|uploads).*)',
+    '/((?!api|_next|[^?]*\\.(?:html|css|js|json|jpe?g|png|gif|svg|ico|woff2?|map)).*)',
   ],
 };

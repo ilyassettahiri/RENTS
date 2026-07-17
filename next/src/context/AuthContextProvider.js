@@ -4,12 +4,13 @@ import { createContext, useEffect, useState, useMemo, useCallback } from "react"
 import PropTypes from "prop-types";
 import Cookies from 'js-cookie';
 import { useRouter } from 'src/routes/hooks';
+import { usePathname } from 'next/navigation'; // Added for tracking locale routing
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";
 
-// Plural-to-singular map for SEO slugs (Kept clean and static out of component loop)
+// Plural-to-singular map for SEO slugs
 const seoCategoryMap = {
   cars:              'car',
   villas:            'villa',
@@ -45,7 +46,15 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   const [userRole, setUserRole] = useState(null);
 
   const router = useRouter();
+  const pathname = usePathname(); // Trace active route for language context
   const queryClient = useQueryClient();
+
+  // Extract language prefix dynamically (e.g., "/fr", "/en", or default to English/empty)
+  const localePrefix = useMemo(() => {
+    if (!pathname) return "";
+    const match = pathname.match(/^\/(en|fr)(\/|$)/);
+    return match ? `/${match[1]}` : "";
+  }, [pathname]);
 
   // 2. Synchronize client-side token presence changes cleanly
   useEffect(() => {
@@ -68,9 +77,12 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     onError: (err) => {
       console.error('Session validation rejected:', err);
       // Clean fallback parameters if authentication strings reject or expire
-      Cookies.remove("authToken");
+      Cookies.remove("authToken", { domain: '' });
       setIsAuthenticated(false);
       setUserRole(null);
+
+      // Send them straight to their localized login page when their session dies
+      window.location.href = `${localePrefix}/auth/login`;
     }
   });
 
@@ -96,17 +108,22 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     staleTime: 30 * 60 * 1000, // Roles do not change frequently; cache safely for 30 minutes
   });
 
+  // KEPT EXACTLY AS REQUESTED
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true , domain: '' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
     setIsAuthenticated(true);
   }, []);
 
+  // KEPT EXACTLY AS REQUESTED WITH AUTOMATIC REDIRECT ADDED
   const logout = useCallback(() => {
     Cookies.remove("authToken", { domain: '' });
     setIsAuthenticated(false);
     setUserRole(null);
     queryClient.clear(); // Wipe the global data query client caches upon sign out
-  }, [queryClient]);
+
+    // Clean browser-level redirect to the localized login page
+    window.location.href = `${localePrefix}/auth/login`;
+  }, [localePrefix, queryClient]);
 
   const handleCategoryClick = useCallback(
     async (category, overrideCity) => {

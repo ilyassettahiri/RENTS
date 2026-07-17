@@ -21,7 +21,6 @@ class LoginSellerController extends Controller
     public function __invoke(LoginRequest $request): JsonResponse
     {
         // Log the initial authentication attempt
-        Log::info("Login attempt initiated for email: {$request->email}");
 
         // 1. Fetch user by email
         $user = User::where('email', $request->email)->first();
@@ -36,10 +35,7 @@ class LoginSellerController extends Controller
             ], Response::HTTP_BAD_REQUEST);
         }
 
-        // Log successful authentication before token issuance
-        Log::info("User authenticated successfully: {$request->email} (ID: {$user->id})");
 
-        // 3. Issue Sanctum plain text token
         $token = $user->createToken('auth_token')->plainTextToken;
 
         // 4. Retrieve roles assigned to the user matching Spatie's method layout
