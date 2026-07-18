@@ -57,8 +57,8 @@ function GradientLineChart({ title, description, height, chart }) {
       {title || description ? (
         <SoftBox px={description ? 1 : 0} pt={description ? 1 : 0}>
           {title && (
-            <SoftBox mb={1}>
-              <SoftTypography variant="h6">{title}</SoftTypography>
+            <SoftBox mb={4}>
+              <SoftTypography variant="button" component="td" opacity={0.7}>{title}</SoftTypography>
             </SoftBox>
           )}
           <SoftBox mb={2}>

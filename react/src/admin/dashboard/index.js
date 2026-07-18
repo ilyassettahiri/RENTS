@@ -144,7 +144,7 @@ function Dashboard() {
         {/* 🏆 Top Product Performances Listing Table */}
         <Grid item xs={12}>
           <Card sx={{ overflow: "hidden" }}>
-            <SalesTable title={t("Top 5 Booked Listings This Month")} rows={topListingsRows} />
+            <SalesTable title={t("Top 5 booked listings")} rows={topListingsRows} />
           </Card>
         </Grid>
 

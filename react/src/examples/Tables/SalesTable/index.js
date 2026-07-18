@@ -54,7 +54,7 @@ function SalesTable({ title, rows }) {
       <Table>
         <TableHead>
           <SoftBox component="tr" width="max-content" display="block" mb={1.5}>
-            <SoftTypography variant="h6" component="td">
+            <SoftTypography variant="button" component="td" opacity={0.7}>
               {title}
             </SoftTypography>
           </SoftBox>
