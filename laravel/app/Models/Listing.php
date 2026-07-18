@@ -55,6 +55,10 @@ class Listing extends Model
         return $this->hasMany(Reservation::class);
     }
 
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class, 'listing_id');
+    }
 
     public function discount(): BelongsTo {
 

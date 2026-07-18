@@ -5,44 +5,23 @@ namespace App\Http\Controllers\Api\V2\Admin\ReservationC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
-use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
 use Carbon\Carbon;
-
-
-
 use App\Models\Reservation;
-
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-
-
-
-
-
 class DetailReservationController extends JsonApiController
 {
-
-
-
-
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
 
-        // ✅ Eager-load the central listing relationship
+        // ✅ Eager-load the listing relationship for high-speed mapping loops
         $reservations = Reservation::with('listing')
                            ->where('user_id', $user->id)
                            ->get();
 
-        // Ensure JSON:API compliance
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
                 $listing = $reservation->listing;
@@ -51,14 +30,25 @@ class DetailReservationController extends JsonApiController
                     'type' => 'reservations',
                     'id' => $reservation->id,
                     'attributes' => [
+                        'id'               => $reservation->id,
                         'name'             => $reservation->name,
+                        'phone'            => $reservation->phone,
+                        'email'            => $reservation->email,
+                        'city'             => $reservation->city ?? 'Casablanca',
+                        'address'          => $reservation->address ?? 'Centre Ville',
+                        'status'           => $reservation->status,
+                        'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
+
+                        // 🗓️ Timelines
                         'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
                         'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
-                        'status'           => $reservation->status,
-                        'id'               => $reservation->id,
-                        'created_at'       => $reservation->created_at,
 
-                        // 🌍 Pull assets dynamically from the central listings table
+                        // 💰 Financials
+                        'payment_method'   => $reservation->payment_method,
+                        'total'            => $reservation->total,
+                        'total_paid'       => $reservation->total_paid,
+
+                        // 🌍 Central Listings Reference
                         'title'            => $listing->title ?? 'N/A',
                         'price'            => $listing->price ?? 0,
                     ],
@@ -80,7 +70,7 @@ class DetailReservationController extends JsonApiController
         $user = Auth::user();
         $id = $route->model()->id;
 
-        // ✅ Lazy eager load the listing table for this individual row
+        // ✅ Pull specific individual reservation context with attached vehicle metadata
         $reservation = Reservation::with('listing')->where('user_id', $user->id)->findOrFail($id);
         $listing = $reservation->listing;
 
@@ -89,13 +79,25 @@ class DetailReservationController extends JsonApiController
                 'type' => 'reservations',
                 'id' => $reservation->id,
                 'attributes' => [
+                    // 👤 Customer & Logistics Target Details
                     'name'             => $reservation->name,
-                    'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'phone'            => $reservation->phone,
+                    'email'            => $reservation->email,
+                    'city'             => $reservation->city ?? 'Casablanca',
+                    'address'          => $reservation->address ?? 'Centre Ville',
                     'status'           => $reservation->status,
                     'created_at'       => $reservation->created_at->toIso8601String(),
 
-                    // 🌍 Central listings table specs
+                    // 🗓️ Timelines
+                    'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
+                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+
+                    // 💰 Secure Financial Records
+                    'payment_method'   => $reservation->payment_method,
+                    'total'            => $reservation->total,
+                    'total_paid'       => $reservation->total_paid,
+
+                    // 🌍 Central Listings Metadata
                     'title'            => $listing->title ?? 'N/A',
                     'price'            => $listing->price ?? 0,
                     'picture'          => $listing->picture ?? null,
@@ -117,7 +119,8 @@ class DetailReservationController extends JsonApiController
         $reservation = Reservation::where('user_id', Auth::id())->findOrFail($id);
         $status = $request->input('status');
 
-        if (in_array($status, ['active', 'pending'])) {
+        // 🔄 Updated validation array to cleanly support full lifecycle states from the frontend toolbar
+        if (in_array($status, ['pending', 'active', 'completed', 'cancelled'])) {
             $reservation->status = $status;
             $reservation->save();
         }
@@ -132,8 +135,4 @@ class DetailReservationController extends JsonApiController
             ],
         ]);
     }
-
-
-
-
 }

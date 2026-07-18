@@ -207,30 +207,35 @@ const routes = [
     key: "reservation",
     icon: <Basket size="12px" />,
     collapse: [
+
+      {
+        name: "All",
+        key: "all-reservations",
+        route: "/reservation/all-reservations",
+        component: <ListReservation />,
+      },
+      {
+        name: "Active",
+        key: "currently-hosting",
+        route: "/reservation/currently-hosting",
+        component: <ListCurrentlyHosting />,
+      },
+
       {
         name: "Upcoming",
         key: "upcoming",
         route: "/reservation/upcoming",
         component: <ListUpcoming />,
       },
+      
+      
       {
         name: "Checking out",
         key: "checking-out",
         route: "/reservation/checking-out",
         component: <ListCheckingOut />,
       },
-      {
-        name: "Currently hosting",
-        key: "currently-hosting",
-        route: "/reservation/currently-hosting",
-        component: <ListCurrentlyHosting />,
-      },
-      {
-        name: "All Reservations",
-        key: "all-reservations",
-        route: "/reservation/all-reservations",
-        component: <ListReservation />,
-      },
+      
       // {
       //   name: "Tracking",
       //   key: "tracking",
