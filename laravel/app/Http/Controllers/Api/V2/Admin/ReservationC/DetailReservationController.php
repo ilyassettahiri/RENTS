@@ -40,17 +40,18 @@ class DetailReservationController extends JsonApiController
                         'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
                         // 🗓️ Timelines
-                        'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                        'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                        'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                        'reservationsend'   => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
 
                         // 💰 Financials
-                        'payment_method'   => $reservation->payment_method,
-                        'total'            => $reservation->total,
-                        'total_paid'       => $reservation->total_paid,
+                        'payment_method'   => $reservation->payment_method ?? 'Cash',
+                        'total'            => (float)($reservation->total ?? 0),
+                        'total_paid'       => (float)($reservation->total_paid ?? 0),
 
                         // 🌍 Central Listings Reference
-                        'title'            => $listing->title ?? 'N/A',
-                        'price'            => $listing->price ?? 0,
+                        'title'            => $listing->title ?? 'Deleted Inventory Item',
+                        'price'            => (float)($listing->price ?? 0),
+                        'currency'         => $listing->currency ?? 'dh',
                     ],
                     'relationships' => [
                         'user' => [
@@ -86,20 +87,21 @@ class DetailReservationController extends JsonApiController
                     'city'             => $reservation->city ?? 'Casablanca',
                     'address'          => $reservation->address ?? 'Centre Ville',
                     'status'           => $reservation->status,
-                    'created_at'       => $reservation->created_at->toIso8601String(),
+                    'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
                     // 🗓️ Timelines
-                    'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                    'reservationsend'   => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
 
                     // 💰 Secure Financial Records
-                    'payment_method'   => $reservation->payment_method,
-                    'total'            => $reservation->total,
-                    'total_paid'       => $reservation->total_paid,
+                    'payment_method'   => $reservation->payment_method ?? 'Cash',
+                    'total'            => (float)($reservation->total ?? 0),
+                    'total_paid'       => (float)($reservation->total_paid ?? 0),
 
                     // 🌍 Central Listings Metadata
-                    'title'            => $listing->title ?? 'N/A',
-                    'price'            => $listing->price ?? 0,
+                    'title'            => $listing->title ?? 'Deleted Inventory Item',
+                    'price'            => (float)($listing->price ?? 0),
+                    'currency'         => $listing->currency ?? 'dh',
                     'picture'          => $listing->picture ?? null,
                 ],
                 'relationships' => [
@@ -117,7 +119,7 @@ class DetailReservationController extends JsonApiController
     public function updateStatus(Request $request, $id)
     {
         $reservation = Reservation::where('user_id', Auth::id())->findOrFail($id);
-        $status = $request->input('status');
+        $status = strtolower($request->input('status'));
 
         // 🔄 Updated validation array to cleanly support full lifecycle states from the frontend toolbar
         if (in_array($status, ['pending', 'active', 'completed', 'cancelled'])) {

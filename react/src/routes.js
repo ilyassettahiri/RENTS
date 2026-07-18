@@ -18,8 +18,8 @@ import ListCheckingOut from "admin/reservation/checking-out";
 import DetailCheckingOut from "admin/reservation/checking-out/detail-checking-out";
 
 
-import ListCurrentlyHosting from "admin/reservation/currently-hosting";
-import DetailCurrentlyHosting from "admin/reservation/currently-hosting/detail-currently-hosting";
+import ListCurrentlyHosting from "admin/reservation/active";
+import DetailCurrentlyHosting from "admin/reservation/active/detail-currently-hosting";
 
 
 import Tracking from "admin/reservation/tracking";
@@ -216,8 +216,8 @@ const routes = [
       },
       {
         name: "Active",
-        key: "currently-hosting",
-        route: "/reservation/currently-hosting",
+        key: "active",
+        route: "/reservation/active",
         component: <ListCurrentlyHosting />,
       },
 
@@ -230,7 +230,7 @@ const routes = [
       
       
       {
-        name: "Checking out",
+        name: "Ending Today",
         key: "checking-out",
         route: "/reservation/checking-out",
         component: <ListCheckingOut />,

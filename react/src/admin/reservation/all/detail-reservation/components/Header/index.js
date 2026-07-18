@@ -1,37 +1,50 @@
-/* eslint-disable react/prop-types */
-
-import React from "react";
-import SoftBox from "components/SoftBox";
+import { useMemo } from "react";
+import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import { format, isValid } from "date-fns";
+
+// Soft UI Dashboard PRO React components
+import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
-import SoftButton from "components/SoftButton";
-import { format } from "date-fns";
-import { useNavigate } from "react-router-dom";
-import CrudService from "services/cruds-service"; // Ensure this path is correct
 
 function Header({ orderNumber, orderDate }) {
-  const navigate = useNavigate();
+  const { t } = useTranslation();
 
-
+  // Safely parse and format incoming timestamps to prevent app crashes
+  const formattedDate = useMemo(() => {
+    if (!orderDate) return "";
+    const dateObj = new Date(orderDate);
+    return isValid(dateObj) ? format(dateObj, "d MMM yyyy, h:mm a") : "";
+  }, [orderDate]);
 
   return (
-    <SoftBox display="flex" justifyContent="space-between" alignItems="center">
+    <SoftBox display="flex" justifyContent="space-between" alignItems="center" py={1}>
       <SoftBox>
-        <SoftBox mb={1}>
-          <SoftTypography variant="h6" fontWeight="medium">
-            Order Details
+        <SoftBox mb={0.5}>
+          <SoftTypography variant="h5" fontWeight="medium">
+            {t('Reservation Details')}
           </SoftTypography>
         </SoftBox>
-        <SoftTypography component="p" variant="button" fontWeight="regular" color="text">
-          Order no. {orderNumber}
-        </SoftTypography>
-        <SoftTypography component="p" variant="button" fontWeight="regular" color="text">
-          Created at: {format(new Date(orderDate), "d MMM, h:mm a")}
-        </SoftTypography>
+        
+        <SoftBox display="flex" flexDirection="column" gap={0.25}>
+          <SoftTypography component="p" variant="button" fontWeight="regular" color="text">
+            {t('Reservation No.')} <strong>#{orderNumber}</strong>
+          </SoftTypography>
+          
+          {formattedDate && (
+            <SoftTypography component="p" variant="button" fontWeight="regular" color="secondary">
+              {t('Created at')}: {formattedDate}
+            </SoftTypography>
+          )}
+        </SoftBox>
       </SoftBox>
-      
     </SoftBox>
   );
 }
+
+Header.propTypes = {
+  orderNumber: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  orderDate: PropTypes.string,
+};
 
 export default Header;

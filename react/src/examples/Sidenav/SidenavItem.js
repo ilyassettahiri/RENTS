@@ -33,15 +33,16 @@ function SidenavItem({ name, active, nested, children, count, open, ...rest }) {
             
             variant="caption"
             fontWeight="bold"
+            
             sx={{
               ml: 1,
-              backgroundColor: '#90d5ff', // Add light blue background color
+              
               padding: '2px 8px', // Add padding for better appearance
               borderRadius: '4px', // Round the corners
               display: 'inline-block' // Ensure it displays correctly
             }}
             >
-              {count} 
+             ({count})
             </SoftTypography>
           )}
 

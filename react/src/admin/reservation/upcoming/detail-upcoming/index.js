@@ -91,7 +91,7 @@ function DetailUpcoming() {
       
         
         
-          navigate("/reservation/currently-hosting");
+          navigate("/reservation/active");
         
       
     } catch (error) {

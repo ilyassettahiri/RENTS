@@ -1,159 +1,138 @@
-import { useState, useEffect, useMemo } from "react";
-import { useParams } from "react-router-dom";
-import Grid from "@mui/material/Grid";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import SoftButton from "components/SoftButton";
-
+import { useMemo } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from '@tanstack/react-query';
-
-
-import EventCalendar from "examples/Calendar";
-import Card from "@mui/material/Card";
-import Icon from "@mui/material/Icon";
-import Divider from "@mui/material/Divider";
-import SoftBox from "components/SoftBox";
 import { useTranslation } from 'react-i18next';
+
+// @mui material components
+import Grid from "@mui/material/Grid";
+import Card from "@mui/material/Card";
+import CircularProgress from "@mui/material/CircularProgress";
+
+// Soft UI Dashboard PRO React components
+import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
+
+// Application Services & Customs
 import CrudService from "services/cruds-service";
+import EventCalendar from "examples/Calendar";
 import NextEvents from "admin/listing/all/detail-listing/components/NextEvents";
-import TeamProfileCard from "examples/Cards/TeamCards/TeamProfileCard";
-
 import { ListingDetailsToolbar } from "admin/components/ListingDetailsToolbar/ListingDetailsToolbar";
-
-
-import ProductCell from "admin/components/ProductCell";
-
 
 function DetailListing() {
   const { t } = useTranslation();
-
   const { id } = useParams();
+  const navigate = useNavigate();
 
-
-
-
-  // Use React Query to fetch listing details
+  // Fetch listing details and child reservations via React Query
   const { data: listingData, isLoading, error } = useQuery({
     queryKey: ['listingDetail', id],
     queryFn: () => CrudService.getDetailListing(id),
     enabled: !!id,
-    onError: (error) => {
-      console.error('Failed to fetch listing details:', error);
-    },
   });
 
-  const data = listingData?.data.attributes;
+  const data = listingData?.data?.attributes;
 
-  // Memoize calendar events
+  // Map backend reservation states to Soft UI theme badge tokens
+  const themeColorMap = useMemo(() => ({
+    pending: "warning",
+    active: "success",
+    completed: "info",
+    cancelled: "error"
+  }), []);
+
+  // Memoize calendar events with stable theme tokens instead of random hex values
   const calendarEvents = useMemo(() => {
-    if (!data) return [];
+    if (!data?.reservations) return [];
 
-    return data.reservations.map((reservation) => ({
-      title: reservation.name,  // Use reservation name
-      start: reservation.start,
-      end: reservation.end,
-      backgroundColor: `#${Math.floor(Math.random() * 16777215).toString(16)}`,  // Random color for event
-    }));
-  }, [data]);
+    return data.reservations.map((reservation) => {
+      const statusKey = reservation.status?.toLowerCase() || 'pending';
+      return {
+        title: `${reservation.name || 'Guest'} (${reservation.phone || 'N/A'})`,
+        start: reservation.reservationstart || reservation.start,
+        end: reservation.reservationsend || reservation.end,
+        className: themeColorMap[statusKey] || "info",
+        allDay: false
+      };
+    });
+  }, [data, themeColorMap]);
 
-  const eventCalendar = useMemo(() => (
-    <EventCalendar
-      initialView="dayGridMonth"
-      initialDate={new Date()}
-      events={calendarEvents}
-      selectable
-      editable
-    />
-  ), [calendarEvents]);
-
-  const clickAddHandler = () => {
-    navigate("/listing/create-listing");
+  // Action Click Handlers
+  const clickAddHandler = () => navigate("/listing/create-listing");
+  const clickEditHandler = (listingId) => navigate(`/listing/edit-listing/${listingId}`);
+  
+  const clickOpenHandler = (cat, urlSlug) => {
+    if (!urlSlug) return;
+    const baseUrl = cat === 'services' 
+      ? `https://rents.ma/service/${urlSlug}`
+      : `https://rents.ma/${cat || 'listings'}/${urlSlug}`;
+    window.open(baseUrl, '_blank');
   };
 
-  const clickEditHandler = (id) => {
-    navigate(`/listing/edit-listing/${id}`);
-  };
-
-  const clickOpenHandler = (category, url) => {
-    const baseUrl = category === 'services' 
-      ? `https://rents.ma/service/${url}`  // URL for services category
-      : `https://rents.ma/${category}/${url}`;  // Default URL for other categories
-    
-    window.open(baseUrl, '_blank');  // Open the URL in a new tab
-  };
-
+  // Loading Shell State
   if (isLoading) {
-    return <></>;
+    return (
+      <SoftBox display="flex" justifyContent="center" alignItems="center" minHeight="50vh">
+        <CircularProgress color="info" />
+      </SoftBox>
+    );
   }
 
-  if (error) {
-    return <></>;
+  // Error Error State
+  if (error || !data) {
+    return (
+      <SoftBox my={4} textAlign="center">
+        <Card sx={{ p: 4 }}>
+          <SoftTypography variant="h6" color="error" fontWeight="medium">
+            {t("Failed to load listing assets or resource was dropped.")}
+          </SoftTypography>
+        </Card>
+      </SoftBox>
+    );
   }
-
-  const category = data?.category;
-  const url = data?.url;
-
-
 
   return (
-    <>
-      <SoftBox my={3}>
+    <SoftBox my={3}>
+      {/* Structural Management Navigation Bridge */}
+      <ListingDetailsToolbar
+        backLink="/reservation/list"
+        listingNumber={id}
+        createdAt={data?.created_at}
+        status={data?.status || 'pending'}
+        title={data?.title || t("Loading Asset...")}
+        clickAddHandler={clickAddHandler}
+        clickEditHandler={() => clickEditHandler(id)}
+        clickOpenHandler={() => clickOpenHandler(data?.category, data?.url)}
+        statusOptions={[
+          { value: 'pending', label: t('Pending') },
+          { value: 'active', label: t('Active') },
+          { value: 'completed', label: t('Completed') },
+          { value: 'cancelled', label: t('Cancelled') }
+        ]}
+      />
 
-          
-
-
-        {data && (<ListingDetailsToolbar
-            backLink="/reservation/list"
-            listingNumber={data?.id}
-            createdAt={data?.created_at}
-            status={data?.status}
-            title="createListing"
-            clickAddHandler={clickAddHandler}
-            clickEditHandler={() => clickEditHandler(data?.id)}
-            clickOpenHandler={() => clickOpenHandler(category, url)}
-
-            statusOptions={[
-              { value: 'pending', label: t('Pending') },
-              { value: 'active', label: t('Active') },
-              { value: 'completed', label: t('Completed') },
-              { value: 'cancelled', label: t('Cancelled') }
-            ]}
-          />
-        )}
-
-
-        
-
-        <Grid container spacing={3}>
-          <Grid item xs={12} lg={8}>
-
-
-            
-              <SoftBox  >
-                {data && (
-                  <>
-                    
-                    
-                    {eventCalendar}
-                  </>
-                )}
-              </SoftBox>
-            
-          </Grid>
-
-          <Grid item xs={12} lg={4}>
-            <Grid item xs={12}>
-              <SoftBox mb={3}>
-                {data && <NextEvents reservations={data.reservations} />}
-              </SoftBox>
-            </Grid>
-
-          </Grid>
+      <Grid container spacing={3} mt={1}>
+        {/* Main Schedule Core */}
+        <Grid item xs={12} lg={8}>
+          <SoftBox height="100%">
+            <EventCalendar
+              header={{ title: t("Reservation Matrix Overview"), date: t("Live Inventory Timeline") }}
+              initialView="dayGridMonth"
+              initialDate={new Date()}
+              events={calendarEvents}
+              selectable
+              editable
+            />
+          </SoftBox>
         </Grid>
-      </SoftBox>
-    </>
+
+        {/* Action Item Stack */}
+        <Grid item xs={12} lg={4}>
+          <SoftBox mb={3}>
+            <NextEvents reservations={data.reservations || []} />
+          </SoftBox>
+        </Grid>
+      </Grid>
+    </SoftBox>
   );
 }
 

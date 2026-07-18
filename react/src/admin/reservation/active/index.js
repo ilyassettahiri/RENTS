@@ -89,7 +89,7 @@ const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
 
 
 
-function ListCurrentlyHosting() {
+function Active() {
   const { t } = useTranslation();
 
   let { state } = useLocation();
@@ -475,7 +475,7 @@ function ListCurrentlyHosting() {
   );
 }
 
-export default ListCurrentlyHosting;
+export default Active;
 
 
 

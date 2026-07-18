@@ -84,9 +84,9 @@ function Sidenav({
         return listingBoosted;
       case "Upcoming":
         return reservationUpcoming;
-      case "Checking out":
+      case "Ending Today":
         return reservationCheckout;
-      case "Currently hosting":
+      case "Active":
         return reservationCurrently;
       case "All Reservations":
         return reservationAll;
