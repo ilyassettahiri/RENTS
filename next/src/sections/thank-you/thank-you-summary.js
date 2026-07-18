@@ -1,113 +1,116 @@
 import PropTypes from 'prop-types';
-
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 
 import { fDate } from 'src/utils/format-time';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
-
 import Iconify from 'src/components/iconify';
 import ThankYouInfo from './thank-you-info';
 
-// ----------------------------------------------------------------------
-
-// Helper function to calculate the difference in days between two dates
-function calculateDays(startDate, endDate) {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  const diffTime = Math.abs(end - start);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); // Convert milliseconds to days
-  return diffDays;
-}
-
-export default function ThankYouSummary({ tour }) {
-
-
-  const totalDays = calculateDays(tour.attributes.startdate, tour.attributes.enddate);
-  const totalPrice = totalDays * tour.attributes.price;
-
+export default function ThankYouSummary({ reservation }) {
+  const { attributes } = reservation;
 
   return (
-    <Stack
-      spacing={3}
-      sx={{
-        p: 5,
-        borderRadius: 2,
-        border: (theme) => `dashed 1px ${theme.palette.divider}`,
-      }}
-    >
+    <Card variant="outlined" sx={{ p: 4, borderRadius: 2 }}>
+      <Stack spacing={3}>
 
-      <ThankYouInfo tour={tour} />
+        {/* Pass the complete nested entity context down */}
+        <ThankYouInfo reservation={reservation} />
 
-      <Divider sx={{ borderStyle: 'dashed' }} />
+        <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <LineItem icon="carbon:calendar" label="Departure day" value={fDate(tour.attributes.startdate)}  />
+        {/* 🗓️ Core Timeline Details */}
+        <Typography variant="subtitle2" color="primary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+          Rental Timeline
+        </Typography>
 
-      <LineItem icon="carbon:events" label="Guests" value="2 guest" />
+        <Box display="grid" gridTemplateColumns={{ xs: '1fr', sm: '1fr 1fr' }} gap={2}>
+          <LineItem icon="carbon:calendar" label="Pick-up Date" value={fDate(attributes.reservationstart)} />
+          <LineItem icon="carbon:calendar" label="Drop-off Date" value={fDate(attributes.reservationsend)} />
+        </Box>
 
-      <Divider sx={{ borderStyle: 'dashed' }} />
+        <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <LineItem icon="carbon:cube" label="Full name" value={tour.attributes.name} />
+        {/* 👤 Tourist & Logistics Metadata */}
+        <Typography variant="subtitle2" color="primary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+          Customer & Delivery Logistics
+        </Typography>
 
-      <LineItem icon="carbon:calendar" label="Booking days" value={`${totalDays} days`} />
+        <Box display="grid" gridTemplateColumns={{ xs: '1fr', sm: '1fr 1fr' }} gap={2}>
+          <LineItem icon="carbon:user" label="Full Name" value={attributes.name} />
+          <LineItem icon="carbon:phone" label="Phone Contact" value={attributes.phone} />
+          <LineItem icon="carbon:location" label="Target City" value={attributes.city} />
+          <LineItem icon="carbon:home" label="Stay/Accommodation" value={attributes.address} />
+        </Box>
 
-      <LineItem icon="carbon:receipt" label="Total" value={totalPrice} isPrice/>
+        <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <LineItem icon="carbon:purchase" label="Payment method" value="Paypal" />
-    </Stack>
+        {/* 💰 Financial Parameters Mapping (Direct Server Sync) */}
+        <Typography variant="subtitle2" color="primary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+          Financial Statement
+        </Typography>
+
+        <Stack spacing={1.5}>
+          <LineItem
+            icon="carbon:purchase"
+            label="Payment Method"
+            value={
+              <Chip
+                label={attributes.payment_method === 'creditcard' ? 'Paid Online' : 'Pay On Delivery'}
+                color={attributes.payment_method === 'creditcard' ? 'success' : 'warning'}
+                variant="soft"
+                size="small"
+              />
+            }
+          />
+          <LineItem icon="carbon:receipt" label="Total Invoice Amount" value={attributes.total} isPrice />
+          <LineItem icon="carbon:wallet" label="Amount Deposited Already" value={attributes.total_paid} isPrice />
+        </Stack>
+
+      </Stack>
+    </Card>
   );
 }
 
 ThankYouSummary.propTypes = {
-  tour: PropTypes.shape({
+  reservation: PropTypes.shape({
     attributes: PropTypes.shape({
-      title: PropTypes.string.isRequired,
-      price: PropTypes.number.isRequired,
-      startdate: PropTypes.string.isRequired,
-      enddate: PropTypes.string.isRequired,
       name: PropTypes.string.isRequired,
+      phone: PropTypes.string.isRequired,
+      city: PropTypes.string.isRequired,
+      address: PropTypes.string.isRequired,
+      payment_method: PropTypes.string.isRequired,
+      reservationstart: PropTypes.string.isRequired,
+      reservationsend: PropTypes.string.isRequired,
+      total: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      total_paid: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     }).isRequired,
   }).isRequired,
 };
+
 // ----------------------------------------------------------------------
 
 function LineItem({ icon, label, value, isPrice }) {
   return (
-    <Stack
-      direction="row"
-      alignItems="center"
-      sx={{ typography: 'body2', color: 'text.secondary' }}
-    >
-      <Iconify icon={icon} width={24} sx={{ mr: 1 }} /> {label}
-      <Typography
-        variant="subtitle2"
-        sx={{ color: 'text.primary', flexGrow: 1, textAlign: 'right' }}
-      >
-
-
-                  {isPrice ? (
-                    <ProductPriceSample price={value} />
-                  ) : (
-                    value
-                  )}
-
-
-      </Typography>
+    <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ typography: 'body2' }}>
+      <Stack direction="row" alignItems="center" sx={{ color: 'text.secondary' }}>
+        <Iconify icon={icon} width={20} sx={{ mr: 1, color: 'text.disabled' }} />
+        {label}
+      </Stack>
+      <Box sx={{ fontWeight: 'medium', color: 'text.primary' }}>
+        {isPrice ? <ProductPriceSample price={Number(value)} /> : value}
+      </Box>
     </Stack>
   );
 }
 
-
-LineItem.defaultProps = {
-  isPrice: false,
-
-};
-
 LineItem.propTypes = {
-  icon: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
-  label: PropTypes.string,
-  value: PropTypes.string,
+  icon: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  value: PropTypes.any.isRequired,
   isPrice: PropTypes.bool,
-
 };

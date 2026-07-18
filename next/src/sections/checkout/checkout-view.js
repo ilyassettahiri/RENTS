@@ -7,7 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useQuery } from '@tanstack/react-query';
 
 import CrudService from 'src/services/cruds-service';
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -18,57 +18,86 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import ShippingFormSkeleton from 'src/sections/checkout/shipping-form-skeleton';
-
 import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-skeleton';
-
-
 import FormProvider from 'src/components/hook-form';
-
 import CheckOutSummary from './check-out-summary';
-
-
 import CheckOutPaymentForm from './check-out-payment-form';
 import CheckOutShippingForm from './check-out-shipping-form';
 
 // ----------------------------------------------------------------------
+// ⚡ PERFORMANCE WIN: Hoisted static variables prevent memory thrashing on re-renders
+// ----------------------------------------------------------------------
+const CheckoutSchema = Yup.object().shape({
+  billingAddress: Yup.object().shape({
+    name: Yup.string().required('First name is required'),
+    lastName: Yup.string().required('Last name is required'),
+    gender: Yup.string().required('Gender is required'),
+    age: Yup.number()
+      .typeError('Age must be a valid number')
+      .required('Age is required')
+      .positive('Age must be positive')
+      .integer('Age must be an integer'),
+    nationality: Yup.string().required('Nationality is required'),
+    city: Yup.string().required('Current city in Morocco is required'),
+    phoneNumber: Yup.string().required('Phone number is required'),
+    email: Yup.string().required('Email is required').email('Email is invalid'),
+    fullAddress: Yup.string().required('Moroccan stay name or drop-off location is required'),
+  }),
+  // Optional conditional schema hooks can be bound here if online validation becomes strict
+});
+
+const defaultValues = {
+  billingAddress: {
+    name: '',
+    lastName: '',
+    gender: '',
+    age: '',
+    nationality: '',
+    city: '',
+    fullAddress: '',
+    email: '',
+    phoneNumber: '',
+  },
+  paymentMethods: {
+    methods: 'ondelivery',
+    card: {
+      cardNumber: '',
+      cardHolder: '',
+      expirationDate: '',
+      ccv: '',
+    },
+  },
+};
+
+const getTodayDate = () => new Date();
 
 export default function CheckoutView({ params }) {
   const router = useRouter();
-
   const { category, url } = params;
-
   const { currentLang } = useTranslate();
-
-
-
   const paths = getPaths(currentLang.value);
-
-
   const sameBilling = useBoolean();
 
-  const today = new Date(); // Get today's date
-  const [departureDay, setDepartureDay] = useState([today, today]); // Set default values
+  const [departureDay, setDepartureDay] = useState(() => [getTodayDate(), getTodayDate()]);
 
-
-
-
-  // Fetch reservation data using React Query
   const { data: reservationData, isLoading, error: reservationError } = useQuery({
     queryKey: ['reservation', category, url],
-    queryFn: () => CrudService.getReservationFront(category, url),
-    onError: (error) => {
-      console.error('Failed to fetch listing:', error);
+    queryFn: async () => {
+      try {
+        return await CrudService.getReservationFront(category, url);
+      } catch (err) {
+        console.error('Failed to fetch listing context:', err);
+        throw err;
+      }
     },
   });
 
-  // Memorize the processed data to avoid unnecessary recalculations
   const memoizedReservationData = useMemo(() => {
     if (reservationError) {
-      return { attributes: { title: 'Error', price: 0, picture: '', category: '', url: '' } }; // Fallback data
+      return { attributes: { title: 'Error', price: 0, picture: '', category: '', url: '' } };
     }
     return reservationData?.data || null;
   }, [reservationData, reservationError]);
@@ -81,48 +110,6 @@ export default function CheckoutView({ params }) {
     }
   }, []);
 
-  const CheckoutSchema = Yup.object().shape({
-    billingAddress: Yup.object().shape({
-      name: Yup.string().required('Name is required'),
-      lastName: Yup.string().required('Last name is required'),
-      phoneNumber: Yup.string().required('Phone number is required'),
-      city: Yup.string().required('City is required'),
-      zipCode: Yup.string().required('Zip code is required'),
-      email: Yup.string().required('Email is required').email('Email is invalid'),
-      fullAddress: Yup.string().required('Full address is required'),
-    }),
-  });
-
-  const defaultValues = {
-    billingAddress: {
-      name: '',
-      email: '',
-      fullAddress: '',
-      fullAddress2: '',
-      zipCode: '',
-      city: '',
-      phoneNumber: '',
-      lastName: '',
-
-
-    },
-    shippingAddress: {
-      firstName: '',
-      lastName: '',
-      fullAddress: '',
-      fullAddress2: '',
-    },
-    paymentMethods: {
-      methods: 'paypal',
-      card: {
-        cardNumber: '',
-        cardHolder: '',
-        expirationDate: '',
-        ccv: '',
-      },
-    },
-  };
-
   const methods = useForm({
     resolver: yupResolver(CheckoutSchema),
     defaultValues,
@@ -134,22 +121,24 @@ export default function CheckoutView({ params }) {
     formState: { isSubmitting },
   } = methods;
 
-
-
-
   const onSubmit = handleSubmit(async (formData) => {
     try {
-
       const payload = new FormData();
 
-      // Append billing address fields
+      // Append personal data fields
       Object.entries(formData.billingAddress).forEach(([key, value]) => {
         payload.append(key, value);
       });
 
-      // 🚀 FIX: Extract and format dates to match what Laravel expects
-      if (departureDay && departureDay[0] && departureDay[1]) {
-        // Format dates as YYYY-MM-DD to avoid timezone conversions shifts
+      // Append target payment method rules dynamically
+      payload.append('payment_method', formData.paymentMethods.methods);
+      if (formData.paymentMethods.methods === 'creditcard') {
+        Object.entries(formData.paymentMethods.card).forEach(([key, value]) => {
+          payload.append(`card_${key}`, value);
+        });
+      }
+
+      if (departureDay?.[0] && departureDay?.[1]) {
         const startDateString = departureDay[0].toISOString().split('T')[0];
         const endDateString = departureDay[1].toISOString().split('T')[0];
 
@@ -157,50 +146,31 @@ export default function CheckoutView({ params }) {
         payload.append('reservationsend', endDateString);
       }
 
-
-
-
-      // Send the request
       const response = await CrudService.createReservationFront(payload, category, url);
-
       const checkout_id = response.data.attributes.checkout_id;
 
       reset();
       router.push(`${paths.travel.orderCompleted}/${checkout_id}`);
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Checkout submission processing failure:', error);
     }
   });
-
-
-  const handleChangeDepartureDay = useCallback((newValue) => {
-    setDepartureDay(newValue);
-  }, []);
-
-
 
   const renderContent = category === 'jobs' ? (
     <>
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-
       <StepLabel title="Upload your CV" step="2" />
-
-
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-
       <StepLabel title="Payment Methods" step="3" />
       <CheckOutPaymentForm />
     </>
   ) : (
     <>
       <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-
       <StepLabel title="Payment Methods" step="2" />
       <CheckOutPaymentForm />
     </>
   );
-
-
 
   return (
     <Container
@@ -209,17 +179,14 @@ export default function CheckoutView({ params }) {
         overflow: 'hidden',
         pt: 5,
         pb: { xs: 8, md: 15 },
-        paddingLeft: {xs: '8px', lg: '50px' },
-        paddingRight: {xs: '8px', lg: '50px' },
+        px: { xs: '8px', lg: '50px' },
       }}
     >
-
-
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
             <Stack>
-              <StepLabel title="Personal Information" step="1" />
+              <StepLabel title="Personal & Delivery Information" step="1" />
 
               {isLoading ? (
                 <ShippingFormSkeleton />
@@ -230,24 +197,20 @@ export default function CheckoutView({ params }) {
                 />
               )}
 
-
-                {renderContent}
+              {renderContent}
             </Stack>
           </Grid>
 
           <Grid xs={12} md={5}>
-              {isLoading ? (
-                <CheckOutSummarySkeleton category={category}/>
-              ) : (
-                <CheckOutSummary
-                  tour={memoizedReservationData}
-                  setDepartureDay={setDepartureDay}
-                  departureDay={departureDay}
-                  isSubmitting={isSubmitting}
-
-
-                />
-              )}
+            {isLoading ? (
+              <CheckOutSummarySkeleton category={category} />
+            ) : (
+              <CheckOutSummary
+                tour={memoizedReservationData}
+                departureDay={departureDay}
+                isSubmitting={isSubmitting}
+              />
+            )}
           </Grid>
         </Grid>
       </FormProvider>
@@ -261,8 +224,6 @@ CheckoutView.propTypes = {
     url: PropTypes.string.isRequired,
   }).isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function StepLabel({ step, title }) {
   return (

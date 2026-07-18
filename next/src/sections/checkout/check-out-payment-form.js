@@ -1,6 +1,5 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -16,12 +15,17 @@ import { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
+// ⚡ ORDER SWAPPED: Pay on Delivery is now first to make it the default selection path
 const PAYMENT_OPTIONS = [
-
   {
-    label: 'Credit / Debit',
+    label: 'Pay on Delivery',
+    value: 'ondelivery',
+    description: 'Pay directly during vehicle hand-over using Cash, or portable TPE/POS terminal.',
+  },
+  {
+    label: 'Pay Online',
     value: 'creditcard',
-    description: 'We support Mastercard, Visa, Discover and Stripe.',
+    description: 'Secure instant payment using Mastercard, Visa, or international debit cards.',
   },
 ];
 
@@ -76,7 +80,10 @@ function OptionItem({ option, isCredit, selected }) {
             <Iconify icon="logos:visa" width={24} />
           </>
         ) : (
-          <Iconify icon="logos:paypal" width={24} />
+          <>
+            <Iconify icon="carbon:money" width={24} sx={{ color: 'text.secondary' }} />
+            <Iconify icon="carbon:payment" width={24} sx={{ color: 'text.secondary' }} />
+          </>
         )}
       </Stack>
     </Stack>

@@ -1,77 +1,47 @@
 import PropTypes from 'prop-types';
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
 
-// ----------------------------------------------------------------------
+export default function ThankYouInfo({ reservation }) {
+  if (!reservation?.attributes) return null;
 
-export default function ThankYouInfo({ tour }) {
-  if (!tour) {
-    return <div>Loading...</div>; // Add a loading state
-  }
-
-  const { attributes } = tour;
-  if (!attributes) {
-    return <div>Loading...</div>; // Add a loading state if attributes is not yet available
-  }
-
-  const { title, price,picture } = attributes;
-
-
+  // Destructure attributes directly from the server schema state
+  const { title, picture, category } = reservation.attributes;
 
   return (
-
-  <Box
-
-    sx={{
-
-      pb: 0,
-      gap: 3,
-      display: 'grid',
-      gridTemplateColumns: {
-        xs: 'repeat(1, 1fr)',
-        sm: 'repeat(2, 1fr)',
-        md: 'repeat(1, 1fr)',
-        lg: 'repeat(2, 1fr)',
-      },
-    }}
-  >
-
-
-
-    <Stack spacing={2} direction="row" alignItems="center">
+    <Stack direction="row" alignItems="center" spacing={2.5}>
       <Avatar
         variant="rounded"
-        alt={title}
+        alt={title || 'Rented Vehicle'}
         src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
-        sx={{ width: 80, height: 80 }}
+        sx={{
+          width: 90,
+          height: 90,
+          bgcolor: 'background.neutral',
+          border: (theme) => `solid 1px ${theme.palette.divider}`
+        }}
       />
 
       <Stack spacing={0.5}>
-        <Typography noWrap variant="h5" sx={{ maxWidth: 240 }}>
-          {title}
-
+        <Box sx={{ typography: 'overline', color: 'primary.main', fontWeight: 'bold' }}>
+          {category || 'Rental'}
+        </Box>
+        <Typography variant="h5" fontWeight="bold" sx={{ maxWidth: 380 }}>
+          {title || 'Vehicle Rental'}
         </Typography>
-
-
       </Stack>
-
     </Stack>
-
-  </Box>
-
-
   );
 }
 
 ThankYouInfo.propTypes = {
-  tour: PropTypes.shape({
+  reservation: PropTypes.shape({
     attributes: PropTypes.shape({
-      title: PropTypes.string.isRequired,
-      picture: PropTypes.string.isRequired,
-
-      price: PropTypes.number.isRequired,
+      title: PropTypes.string,
+      picture: PropTypes.string,
+      category: PropTypes.string,
     }).isRequired,
   }).isRequired,
 };
