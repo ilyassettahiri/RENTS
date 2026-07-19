@@ -12,6 +12,7 @@ class EmailVerificationController extends Controller
     /**
      * Fulfill the email verification request statelessly.
      */
+
     public function verify(Request $request, $id, $hash)
     {
         $user = User::findOrFail($id);
@@ -20,15 +21,24 @@ class EmailVerificationController extends Controller
             abort(403, 'Invalid or expired verification link.');
         }
 
+        // 1. Determine the target app based on the user's role
+        // Adjust the condition below to match how you distinguish sellers (e.g., $user->is_seller, $user->role === 'seller', etc.)
+        $isSeller = $user->role === 'seller';
+
+        $targetUrl = $isSeller
+            ? 'https://accounts.rents.ma/dashboard'
+            : 'https://rents.ma/en';
+
+        // 2. Process verification status and redirect
         if ($user->hasVerifiedEmail()) {
-            return redirect('https://rents.ma/login?verified=already');
+            return redirect($targetUrl . '?verified=already');
         }
 
         if ($user->markEmailAsVerified()) {
             event(new Verified($user));
         }
 
-        return redirect('https://rents.ma/login?verified=true');
+        return redirect($targetUrl . '?verified=true');
     }
 
     /**

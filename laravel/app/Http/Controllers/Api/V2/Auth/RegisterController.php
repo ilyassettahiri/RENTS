@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Http\JsonResponse; // Switched to native JSON response
+use Illuminate\Http\JsonResponse;
 
 class RegisterController extends Controller
 {
@@ -20,21 +20,27 @@ class RegisterController extends Controller
     public function __invoke(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
+            'first_name'    => $request->first_name,
+            'last_name'     => $request->last_name,
             'name'          => $request->name,
             'email'         => $request->email,
-            'password'      => $request->password, // Make sure password hashing is handled in User model cast/mutator, otherwise use Hash::make()
-            'profile_image' => '/logo/admin.jpg',
+            'phone_number'  => $request->phone_number,
+            'nationality'   => $request->nationality,
+            'age'           => $request->age,
+            'password'      => $request->password, // Handled automatically if password hashing is casted in your User model
+            'profile_image' => '/logo/customer-default.jpg', // Updated default fallback asset path
         ]);
 
-        $user->assignRole('admin');
+        // Switched role allocation to 'customer' profile context
+        $user->assignRole('customer');
 
-        // Fire the Registered event to send the email verification notification
+        // Fire the Registered event to handle email verification pipelines
         event(new Registered($user));
 
         // Create the LoginRequest context container payload
         $loginRequest = new LoginRequest($request->only(['email', 'password']));
 
-        // Resolve LoginController via the app container (returns standard JsonResponse)
+        // Auto-resolve LoginController to seamlessly log the new customer in
         return app(LoginController::class)($loginRequest);
     }
 }

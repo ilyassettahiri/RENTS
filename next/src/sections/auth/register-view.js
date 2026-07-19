@@ -42,17 +42,31 @@ export default function RegisterView() {
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-  // Unified container for server-side responses
   const [serverError, setServerError] = useState("");
 
+  // Modern schema mapping individual demographics
   const RegisterSchema = Yup.object().shape({
-    fullName: Yup.string()
-      .required('Full name is required')
-      .min(3, 'Minimum 3 characters')
-      .max(40, 'Maximum 40 characters'),
+    firstName: Yup.string()
+      .required('First name is required')
+      .min(2, 'Minimum 2 characters')
+      .max(30, 'Maximum 30 characters'),
+    lastName: Yup.string()
+      .required('Last name is required')
+      .min(2, 'Minimum 2 characters')
+      .max(30, 'Maximum 30 characters'),
     email: Yup.string()
       .required('Email is required')
       .email('Please enter a valid email address'),
+    phoneNumber: Yup.string()
+      .required('Phone number is required'),
+    nationality: Yup.string()
+      .required('Nationality is required'),
+    age: Yup.number()
+      .typeError('Age must be a number')
+      .required('Age is required')
+      .integer('Age must be an integer')
+      .min(18, 'You must be at least 18 years old')
+      .max(100, 'Please enter a valid age'),
     password: Yup.string()
       .required('Password is required')
       .min(6, 'Password must be at least 6 characters'),
@@ -62,8 +76,12 @@ export default function RegisterView() {
   });
 
   const defaultValues = {
-    fullName: '',
+    firstName: '',
+    lastName: '',
     email: '',
+    phoneNumber: '',
+    nationality: '',
+    age: '',
     password: '',
     confirmPassword: '',
   };
@@ -79,12 +97,20 @@ export default function RegisterView() {
   } = methods;
 
   const onSubmit = async (data) => {
-    setServerError(""); // Clear out previous registration attempt errors
+    setServerError("");
 
-    // SUCCESS: Structured flat object using snake_case mapped properties
+    const fName = data.firstName.trim();
+    const lName = data.lastName.trim();
+
+    // Structured flat database payload mapping
     const myData = {
-      name: data.fullName.trim(),
+      name: `${fName} ${lName}`, // Synthesized string for downstream core API handling
+      first_name: fName,
+      last_name: lName,
       email: data.email.trim(),
+      phone_number: data.phoneNumber.trim(),
+      nationality: data.nationality.trim(),
+      age: Number(data.age),
       password: data.password,
       password_confirmation: data.confirmPassword,
     };
@@ -96,7 +122,6 @@ export default function RegisterView() {
     } catch (err) {
       console.error("Sign up failed:", err);
 
-      // Fallback matching logic for multiple API responses
       let errMsg = "Email is already taken or registration failed.";
       if (err?.message) {
         errMsg = err.message;
@@ -150,14 +175,34 @@ export default function RegisterView() {
           </Grid>
         )}
 
+        {/* Row 1: Name Breakdown */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="fullName" label="Full Name" />
+          <RHFTextField name="firstName" label="First Name" />
         </Grid>
 
+        <Grid item xs={12} sm={6}>
+          <RHFTextField name="lastName" label="Last Name" />
+        </Grid>
+
+        {/* Row 2: Contact Specifications */}
         <Grid item xs={12} sm={6}>
           <RHFTextField name="email" label="Email address" />
         </Grid>
 
+        <Grid item xs={12} sm={6}>
+          <RHFTextField name="phoneNumber" label="Phone Number" />
+        </Grid>
+
+        {/* Row 3: Identity & Age metrics */}
+        <Grid item xs={12} sm={6}>
+          <RHFTextField name="nationality" label="Nationality" />
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <RHFTextField name="age" label="Age" type="number" />
+        </Grid>
+
+        {/* Row 4: Security Parameters */}
         <Grid item xs={12} sm={6}>
           <RHFTextField
             name="password"

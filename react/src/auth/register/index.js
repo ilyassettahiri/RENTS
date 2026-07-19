@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 
 // @mui material components
 import Card from "@mui/material/Card";
-import Checkbox from "@mui/material/Checkbox";
 import Grid from "@mui/material/Grid";
 
 // Soft UI Dashboard PRO React components
@@ -12,13 +11,11 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
-import SoftSelect from "components/SoftSelect";
 import FormField from "admin/components/FormFieldCollap";
 
 import { useTranslation } from 'react-i18next';
-import CoverLayout from "examples/LayoutContainers/PageLayout";
-import Socials from "auth/components/Socials";
 import Separator from "auth/components/Separator";
+import Socials from "auth/components/Socials";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
@@ -33,7 +30,8 @@ function Register() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [inputs, setInputs] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
     confirmPass: "",
@@ -43,10 +41,13 @@ function Register() {
     city: "",
     zipCode: "",
     country: "Morocco",
+    gender: "",
+    age: "",
   });
 
   const [errors, setErrors] = useState({
-    nameError: false,
+    firstNameError: false,
+    lastNameError: false,
     emailError: false,
     passwordError: false,
     confirmPassError: false,
@@ -57,9 +58,11 @@ function Register() {
     cityError: false,
     zipCodeError: false,
     countryError: false,
+    genderError: false,
+    ageError: false,
   });
 
-  // SUCCESS: Updates text or checkboxes while clearing targeted UI errors cleanly on type
+  // Updates parameters while clearing targeted UI errors instantly on typing
   const changeHandler = (e) => {
     const { name, value, type, checked } = e.target;
     const resolvedValue = type === "checkbox" ? checked : value;
@@ -78,25 +81,41 @@ function Register() {
 
     const mailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (inputs.name.trim().length === 0 || inputs.name.length > 255) {
+    if (inputs.firstName.trim().length < 2 || inputs.firstName.length > 30) {
       setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, nameError: true }));
+      setErrors((prev) => ({ ...prev, firstNameError: true }));
+      return;
+    }
+
+    if (inputs.lastName.trim().length < 2 || inputs.lastName.length > 30) {
+      setIsSubmitting(false);
+      setErrors((prev) => ({ ...prev, lastNameError: true }));
       return;
     }
 
     const phone = inputs.phoneNumber.trim();
     if (phone.length < 10 || phone.length > 15 || !/^\d+$/.test(phone)) {
       setIsSubmitting(false);
-      setErrors((prev) => ({ 
-        ...prev, 
-        phoneNumberError: true 
-      }));
+      setErrors((prev) => ({ ...prev, phoneNumberError: true }));
       return;
     }
 
     if (inputs.email.trim().length === 0 || !inputs.email.trim().match(mailFormat)) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, emailError: true }));
+      return;
+    }
+
+    if (!inputs.gender) {
+      setIsSubmitting(false);
+      setErrors((prev) => ({ ...prev, genderError: true }));
+      return;
+    }
+
+    const parseAge = Number(inputs.age);
+    if (!inputs.age || isNaN(parseAge) || parseAge < 18 || parseAge > 100) {
+      setIsSubmitting(false);
+      setErrors((prev) => ({ ...prev, ageError: true }));
       return;
     }
 
@@ -109,12 +128,6 @@ function Register() {
     if (inputs.confirmPass.trim() !== inputs.password.trim()) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, confirmPassError: true }));
-      return;
-    }
-
-    if (!inputs.agree) {
-      setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, agreeError: true }));
       return;
     }
 
@@ -136,17 +149,30 @@ function Register() {
       return;
     }
 
-    // Standardized flat schema mapping (CamelCase input -> Snake Case backend)
+    if (inputs.country.trim().length === 0) {
+      setIsSubmitting(false);
+      setErrors((prev) => ({ ...prev, countryError: true }));
+      return;
+    }
+
+    const fName = inputs.firstName.trim();
+    const lName = inputs.lastName.trim();
+
+    // Standardized database mapping configuration
     const myData = {
-      name: inputs.name.trim(),
+      name: `${fName} ${lName}`, // Synthesized full name key
+      first_name: fName,
+      last_name: lName,
       email: inputs.email.trim(),
       password: inputs.password,
       password_confirmation: inputs.confirmPass,
       phone_number: inputs.phoneNumber.trim(),
-      street_address: inputs.streetAddress.trim(),
+      gender: inputs.gender,
+      age: parseAge,
+      address: inputs.streetAddress.trim(),
       city: inputs.city.trim(),
-      zip_code: inputs.zipCode.trim(),
-      country: inputs.country,
+      zip: inputs.zipCode.trim(),
+      country: inputs.country.trim(),
     };
 
     try {
@@ -164,7 +190,7 @@ function Register() {
       <Card sx={{ boxShadow: 3 }}>
         <SoftBox my={3} textAlign="center">
           <SoftTypography variant="h4" color="dark" fontWeight="bold">
-            Sign up
+            Sign up as Seller
           </SoftTypography>
           <SoftTypography variant="button" color="text" fontWeight="regular">
             Already have an account?&nbsp;
@@ -184,21 +210,39 @@ function Register() {
         <SoftBox pt={2} pb={3} px={3}>
           <SoftBox component="form" role="form" onSubmit={submitHandler}>
             <Grid container spacing={3}>
+              
+              {/* Identity Details */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Full Name"
-                  name="name"
-                  value={inputs.name}
+                  placeholder="First Name"
+                  name="firstName"
+                  value={inputs.firstName}
                   onChange={changeHandler}
-                  error={errors.nameError}
+                  error={errors.firstNameError}
                 />
-                {errors.nameError && (
+                {errors.firstNameError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Full name is required (max 255 characters).")}
+                    {t("First name is required (2-30 chars).")}
                   </SoftTypography>
                 )}
               </Grid>
 
+              <Grid item xs={12} sm={6}>
+                <FormField
+                  placeholder="Last Name"
+                  name="lastName"
+                  value={inputs.lastName}
+                  onChange={changeHandler}
+                  error={errors.lastNameError}
+                />
+                {errors.lastNameError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {t("Last name is required (2-30 chars).")}
+                  </SoftTypography>
+                )}
+              </Grid>
+
+              {/* Contact Information */}
               <Grid item xs={12} sm={6}>
                 <FormField
                   placeholder="Phone Number"
@@ -215,37 +259,71 @@ function Register() {
                 )}
               </Grid>
 
-              <Grid item xs={12}>
-                <SoftBox>
-                  <SoftInput 
-                    placeholder="Email Address"
-                    type="email"
-                    label="Email"
-                    fullWidth
-                    name="email"
-                    value={inputs.email}
-                    onChange={changeHandler}
-                    error={errors.emailError}
-                  />
-                  {errors.emailError && (
-                    <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                      Please provide a valid email address.
-                    </SoftTypography>
-                  )}
-                  {errors.emailTaken && (
-                    <SoftTypography variant="caption" color="error" fontWeight="medium" sx={{ mt: 0.5, display: "block" }}>
-                      This email address has already been taken.
-                    </SoftTypography>
-                  )}
-                </SoftBox>
+              <Grid item xs={12} sm={6}>
+                <FormField
+                  placeholder="Email Address"
+                  inputProps={{ type: "email" }}
+                  name="email"
+                  value={inputs.email}
+                  onChange={changeHandler}
+                  error={errors.emailError}
+                />
+                {errors.emailError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    Please provide a valid email address.
+                  </SoftTypography>
+                )}
+                {errors.emailTaken && (
+                  <SoftTypography variant="caption" color="error" fontWeight="medium" sx={{ mt: 0.5, display: "block" }}>
+                    This email address has already been taken.
+                  </SoftTypography>
+                )}
               </Grid>
 
+              {/* Demographics */}
+              <Grid item xs={12} sm={6}>
+                <SoftInput
+                  select
+                  name="gender"
+                  value={inputs.gender}
+                  onChange={changeHandler}
+                  error={errors.genderError}
+                  native
+                >
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </SoftInput>
+                {errors.genderError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    Please select your gender.
+                  </SoftTypography>
+                )}
+              </Grid>
+
+              <Grid item xs={12} sm={6}>
+                <FormField
+                  placeholder="Age"
+                  inputProps={{ type: "number", min: "18", max: "100" }}
+                  name="age"
+                  value={inputs.age}
+                  onChange={changeHandler}
+                  error={errors.ageError}
+                />
+                {errors.ageError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    Must be a valid number (18 or older).
+                  </SoftTypography>
+                )}
+              </Grid>
+
+              {/* Credentials */}
               <Grid item xs={12} sm={6}>    
                 <SoftBox>
                   <SoftInput 
                     placeholder="Password"
                     type="password"
-                    label="Password"
                     fullWidth
                     name="password"
                     value={inputs.password}
@@ -265,7 +343,6 @@ function Register() {
                   <SoftInput 
                     placeholder="Confirm Password"
                     type="password"
-                    label="Confirm Password"
                     fullWidth
                     name="confirmPass"
                     value={inputs.confirmPass}
@@ -280,9 +357,10 @@ function Register() {
                 </SoftBox>
               </Grid>
 
+              {/* Location Matrix */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Address"
+                  placeholder="Street Address"
                   name="streetAddress"
                   value={inputs.streetAddress}
                   onChange={changeHandler}
@@ -290,7 +368,7 @@ function Register() {
                 />
                 {errors.streetAddressError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Address is required (max 255 characters).")}
+                    {t("Address is required.")}
                   </SoftTypography>
                 )}
               </Grid>
@@ -321,6 +399,21 @@ function Register() {
                 {errors.zipCodeError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
                     {t("Zip Code is required.")}
+                  </SoftTypography>
+                )}
+              </Grid>
+
+              <Grid item xs={12}>
+                <FormField
+                  placeholder="Country"
+                  name="country"
+                  value={inputs.country}
+                  onChange={changeHandler}
+                  error={errors.countryError}
+                />
+                {errors.countryError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {t("Country is required.")}
                   </SoftTypography>
                 )}
               </Grid>

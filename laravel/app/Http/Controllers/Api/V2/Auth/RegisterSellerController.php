@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Http\JsonResponse; // Switched to native JSON response
+use Illuminate\Http\JsonResponse;
 
 class RegisterSellerController extends Controller
 {
@@ -20,26 +20,32 @@ class RegisterSellerController extends Controller
     public function __invoke(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
+            'first_name'    => $request->first_name,
+            'last_name'     => $request->last_name,
             'name'          => $request->name,
-            'address'       => $request->streetAddress,
-            'phone_number'  => $request->phoneNumber,
-            'city'          => $request->city,
-            'zip'           => $request->zipCode,
-            'country'       => $request->country,
             'email'         => $request->email,
-            'password'      => $request->password, // Handled by casts/mutators in User Model
-            'profile_image' => '/logo/admin.jpg',
+            'phone_number'  => $request->phone_number,
+            'gender'        => $request->gender,
+            'age'           => $request->age,
+            'address'       => $request->address,
+            'city'          => $request->city,
+            'zip'           => $request->zip,
+            'country'       => $request->country,
+            'nationality'   => 'Moroccan',
+            'password'      => $request->password, // Managed via casts/mutators in the User Model
+            'profile_image' => '/logo/seller-default.jpg', // Updated fallback asset for standard seller accounts
         ]);
 
+        // Securely authorize as a platform merchant context
         $user->assignRole('seller');
 
-        // Fire the Registered event to send the email verification notification
+        // Fire the Registered event to process confirmation emails or webhooks
         event(new Registered($user));
 
         // Create the LoginRequest context container payload
         $loginRequest = new LoginRequest($request->only(['email', 'password']));
 
-        // Resolve LoginController via the app container (returns standard JsonResponse)
+        // Resolve LoginController to automatically hand over an authorized JWT session token
         return app(LoginController::class)($loginRequest);
     }
 }

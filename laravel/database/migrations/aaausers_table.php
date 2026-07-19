@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('email')->unique();
 
             $table->string('first_name')->nullable();
@@ -25,9 +25,10 @@ return new class extends Migration
             $table->string('phone_number')->nullable();
             $table->date('birthday')->nullable();
             $table->string('gender')->nullable();
-            $table->boolean('verified')->default(false)->nullable();
 
+            $table->string('nationality')->nullable();
 
+            $table->integer('age')->nullable();
             $table->string('address')->nullable();
             $table->string('city')->nullable();
 
