@@ -58,21 +58,23 @@ class Reservation extends Model
 
 
 
+// The rental shop / agency owner that receives the booking funds
+    public function vendor()
+    {
+        return $this->belongsTo(User::class, 'vendor_id');
+    }
 
+    // The localized CRM customer record for that specific shop
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class, 'customer_id');
+    }
 
 
 // Bien et Sport
 
 
 
-
-
-
-    public function surf(): belongsTo {
-
-
-        return $this->belongsTo(Surf::class);
-    }
 
 
 

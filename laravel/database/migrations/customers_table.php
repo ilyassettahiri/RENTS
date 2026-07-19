@@ -19,8 +19,8 @@ return new class extends Migration
 
 
 
-
-
+            $table->string('first_name')->nullable();
+            $table->string('last_name')->nullable();
             // Customer Identity Details
             $table->string('name')->nullable();
             $table->string('email')->nullable();
@@ -39,10 +39,13 @@ return new class extends Migration
             $table->string('address')->nullable(); // Matches drop-off stay locations
             $table->string('city')->nullable();
 
-            // Relational Scaffolding
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('listing_id')->nullable()->index(); // ⚡ Added index for customer-by-listing segmentation queries
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 
+            // FIXED: Changed from listing_id to vendor_id (references the seller's user ID)
+            // This isolates customer lists per rental agency shop
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+
+            $table->unique(['user_id', 'vendor_id']);
 
 
             $table->timestamps();

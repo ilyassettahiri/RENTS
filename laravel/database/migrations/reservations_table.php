@@ -17,6 +17,9 @@ return new class extends Migration
             $table->id();
 
 
+
+            $table->string('first_name')->nullable();
+            $table->string('last_name')->nullable();
             $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->enum('gender', ['male', 'female'])->nullable();
@@ -63,7 +66,11 @@ return new class extends Migration
 
 
 
+            // FIXED: Added vendor_id to allow instant, clean isolation of bookings in shop dashboards
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
 
+            // FIXED: Added customer_id to bind this transaction directly back to the local vendor CRM profile
+            $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
 
 
 

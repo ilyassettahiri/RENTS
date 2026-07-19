@@ -17,41 +17,32 @@ return new class extends Migration
             $table->id();
 
 
+
+            // Reviewer Identity Snapshot (Allows displaying names on the frontend without heavy user table joins)
             $table->string('name')->nullable();
             $table->string('email')->nullable();
+
+            // Review Content
             $table->text('description')->nullable();
+            $table->string('like')->nullable(); // Can be used for short summaries like "Great scooter!" or "Clean villa"
 
-            $table->string('like')->nullable();
+            // FIXED: Switched to unsigned decimal with precise boundaries (e.g., 4.5 stars)
+            $table->unsignedDecimal('rating', 2, 1);
 
-            $table->decimal('rating');
+            // FIXED: Cleaned up the enums to match a genuine review moderation workflow instead of checkout terms
+            $table->enum('status', ['pending', 'approved', 'spam', 'hidden', 'archived'])->default('pending')->index();
+            $table->enum('admin_status', ['pending', 'approved', 'rejected', 'spam'])->default('pending')->index();
 
+            // Relations & Foreign Constraints
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter who wrote the review
 
+            // FIXED: Added vendor_id to allow agencies to pull all their fleet feedback via a single flat query
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
 
-
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
-
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            // Targets of the review (Nullable depending on whether they review a specific vehicle, collection, or store page)
+            $table->foreignId('listing_id')->nullable()->index(); // Indexed for blazing-fast product page average calculations
             $table->foreignId('onlinestore_id')->nullable();
-
-
             $table->foreignId('collection_id')->nullable();
-
-
-
-
-            $table->foreignId('listing_id')->nullable();
-
-
-
-
-
-
-
-
-
-
-
 
 
 

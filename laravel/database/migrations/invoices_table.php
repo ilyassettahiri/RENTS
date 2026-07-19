@@ -14,10 +14,28 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
 
-            $table->string('name')->nullable();
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            // Unique Invoice Identifier (e.g., INV-2026-00001) for financial records
+            $table->string('invoice_number')->unique()->nullable();
+            $table->string('name')->nullable(); // Friendly title like "Invoice for Reservation #..."
 
+            // FIXED: Standard financial lifecycle states instead of basket or checkout terms
+            $table->enum('status', ['unpaid', 'paid', 'partially_paid', 'refunded', 'overdue', 'void', 'draft'])->default('unpaid')->index();
+            $table->enum('admin_status', ['pending', 'approved', 'rejected'])->default('pending')->index();
+
+            // Financial Metrics Snapshot
+            $table->decimal('subtotal', 10, 2)->default(0.00);
+            $table->decimal('tax_amount', 10, 2)->default(0.00);
+            $table->decimal('total', 10, 2)->default(0.00);
+            $table->string('currency')->default('DH');
+
+            // Relations & Multi-Vendor Tenant Security
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter account receiving the bill
+
+            // FIXED: Added vendor_id so agencies can isolate, pull, and export their accounting data cleanly
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+
+            // FIXED: Added reservation_id to trace every legal invoice back to its parent rental transaction event
+            $table->foreignId('reservation_id')->constrained('reservations')->cascadeOnDelete();
 
 
             $table->timestamps();

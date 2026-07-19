@@ -17,6 +17,12 @@ return new class extends Migration
             $table->unsignedBigInteger('sender_id');// or uuid()
             $table->foreign('sender_id')->references('id')->on('users');
 
+            // FIXED: Added vendor_id to instantly isolate communication flows by agency
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+
+            // OPTIMIZATION: Context link to trace the chat back to a specific listing card
+            $table->foreignId('listing_id')->nullable()->constrained('listings')->nullOnDelete();
+
             $table->unsignedBigInteger('receiver_id');// or uuid()
             $table->foreign('receiver_id')->references('id')->on('users');
 

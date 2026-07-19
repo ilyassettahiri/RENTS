@@ -14,36 +14,45 @@ return new class extends Migration
     public function up()
     {
         Schema::create('collections', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->id();
+
+            // Collection Identity Properties
             $table->string('name')->nullable();
             $table->string('picture')->nullable();
-            $table->string('per')->nullable();
+            $table->string('per')->nullable(); // Rent period baseline (e.g., 'day', 'hour')
             $table->string('currency')->default('DH')->nullable();
-
             $table->string('typeb')->nullable();
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('onlinestore_id')->nullable();
+            $table->text('description')->nullable();
 
+            // FIXED: Cleaned up status enums to represent content states instead of transaction states
+            $table->enum('status', ['active', 'inactive', 'draft', 'archived', 'hidden'])->default('draft')->index();
+            $table->enum('admin_status', ['pending', 'accepted', 'rejected'])->default('pending')->index();
+
+            // Regional & Capacity Scoping
+            $table->string('secteur')->nullable(); // e.g., 'Gueliz', 'Hivernage', 'Agadir Marina'
+
+            // OPTIMIZATION: Switched sizing parameters to unsigned integers for calculation speed
+            $table->unsignedTinyInteger('adults_count')->nullable();
+            $table->unsignedTinyInteger('children_count')->nullable();
+            $table->decimal('adults_price', 10, 2)->nullable();
+            $table->decimal('children_price', 10, 2)->nullable();
+
+            // Relations & Multi-Tenant Multi-Vendor Isolation Boundaries
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // Creator account
+
+            // FIXED: Added explicit vendor foreign key mapping for lightning-fast catalog separation
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+
+            $table->foreignId('onlinestore_id')->nullable();
             $table->foreignId('discount_id')->nullable();
-            $table->foreignId('collection_id')->nullable();
+            $table->foreignId('collection_id')->nullable(); // Self-referencing relationship layout
             $table->foreignId('detaillisting_id')->nullable();
             $table->foreignId('featurelisting_id')->nullable();
             $table->foreignId('guarantee_id')->nullable();
-
-
-            $table->string('secteur')->nullable();
-            $table->string('adults_count')->nullable();
-            $table->string('children_count')->nullable();
-
-            $table->string('adults_price')->nullable();
-            $table->string('children_price')->nullable();
             $table->foreignId('shipping_id')->nullable();
             $table->foreignId('vat_id')->nullable();
 
 
-            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

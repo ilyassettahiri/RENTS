@@ -20,11 +20,11 @@ return new class extends Migration
             $table->string('profile_picture')->nullable();
             $table->string('name')->nullable();
 
+            $table->string('category')->nullable();
 
 
             $table->string('address')->nullable();
             $table->string('city')->nullable();
-            $table->boolean('verified')->default(false)->nullable();
 
             $table->string('type')->nullable();
             $table->string('phone', 15)->nullable();

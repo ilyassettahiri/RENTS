@@ -17,18 +17,33 @@ return new class extends Migration
 
         Schema::create('discounts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('code');
-            $table->string('discountvalue');
-            $table->string('per')->nullable();
-            $table->string('currency')->default('DH')->nullable();
 
+
+            // Relations & Multi-Vendor Tenant Security
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // Creator account
+
+            // FIXED: Added vendor_id to isolate promotion codes to their specific marketplace shop
+            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+
+            // Promo Configuration
+            $table->string('code')->index(); // Added index for rapid lookup when applying a coupon at checkout
+            $table->enum('type', ['percentage', 'fixed'])->default('percentage'); // Explicitly states discount application method
+
+            // FIXED: Switched from generic strings to optimized financial decimals for clean calculation execution
+            $table->decimal('discountvalue', 10, 2);
+            $table->decimal('purchaseamount', 10, 2)->nullable(); // Minimum required purchase amount to trigger coupon
+
+            $table->string('per')->nullable(); // Scope identifier
+            $table->string('currency')->default('DH')->nullable();
             $table->string('typeb')->nullable();
-            $table->string('applies_to')->nullable();
+            $table->string('applies_to')->nullable(); // Target identifier (e.g., 'all', 'specific_listings', 'collections')
             $table->string('requirements')->nullable();
-            $table->string('purchaseamount')->nullable();
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
+
+            // FIXED: Cleaned up the enums to mirror authentic coupon states instead of checkout terms
+            $table->enum('status', ['active', 'inactive', 'draft', 'expired', 'archived'])->default('draft')->index();
+            $table->enum('admin_status', ['pending', 'accepted', 'rejected'])->default('pending')->index();
+
+
             $table->timestamps();
         });
 

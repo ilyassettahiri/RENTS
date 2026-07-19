@@ -49,7 +49,16 @@ class Customer extends Model
 
 
 
+    public function renter()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
+    // The Rental Agency/Shop Owner
+    public function vendor()
+    {
+        return $this->belongsTo(User::class, 'vendor_id');
+    }
 
 
 
