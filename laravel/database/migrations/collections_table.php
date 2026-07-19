@@ -41,7 +41,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // Creator account
 
             // FIXED: Added explicit vendor foreign key mapping for lightning-fast catalog separation
-            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 
             $table->foreignId('onlinestore_id')->nullable();
             $table->foreignId('discount_id')->nullable();

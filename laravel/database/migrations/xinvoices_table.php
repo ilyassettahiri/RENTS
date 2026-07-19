@@ -31,8 +31,8 @@ return new class extends Migration
             // Relations & Multi-Vendor Tenant Security
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter account receiving the bill
 
-            // FIXED: Added vendor_id so agencies can isolate, pull, and export their accounting data cleanly
-            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+            // FIXED: Added seller_id so agencies can isolate, pull, and export their accounting data cleanly
+            $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 
             // FIXED: Added reservation_id to trace every legal invoice back to its parent rental transaction event
             $table->foreignId('reservation_id')->constrained('reservations')->cascadeOnDelete();

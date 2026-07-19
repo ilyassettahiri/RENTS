@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('like')->nullable(); // Can be used for short summaries like "Great scooter!" or "Clean villa"
 
             // FIXED: Switched to unsigned decimal with precise boundaries (e.g., 4.5 stars)
-            $table->unsignedDecimal('rating', 2, 1);
+            $table->decimal('rating', 2, 1);
 
             // FIXED: Cleaned up the enums to match a genuine review moderation workflow instead of checkout terms
             $table->enum('status', ['pending', 'approved', 'spam', 'hidden', 'archived'])->default('pending')->index();
@@ -36,8 +36,8 @@ return new class extends Migration
             // Relations & Foreign Constraints
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter who wrote the review
 
-            // FIXED: Added vendor_id to allow agencies to pull all their fleet feedback via a single flat query
-            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+            // FIXED: Added seller_id to allow agencies to pull all their fleet feedback via a single flat query
+            $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 
             // Targets of the review (Nullable depending on whether they review a specific vehicle, collection, or store page)
             $table->foreignId('listing_id')->nullable()->index(); // Indexed for blazing-fast product page average calculations

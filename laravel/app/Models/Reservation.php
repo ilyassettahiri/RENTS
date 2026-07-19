@@ -61,7 +61,7 @@ class Reservation extends Model
 // The rental shop / agency owner that receives the booking funds
     public function vendor()
     {
-        return $this->belongsTo(User::class, 'vendor_id');
+        return $this->belongsTo(User::class, 'seller_id');
     }
 
     // The localized CRM customer record for that specific shop

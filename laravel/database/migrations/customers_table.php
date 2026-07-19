@@ -41,11 +41,11 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 
-            // FIXED: Changed from listing_id to vendor_id (references the seller's user ID)
+            // FIXED: Changed from listing_id to seller_id (references the seller's user ID)
             // This isolates customer lists per rental agency shop
-            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 
-            $table->unique(['user_id', 'vendor_id']);
+            $table->unique(['user_id', 'seller_id']);
 
 
             $table->timestamps();

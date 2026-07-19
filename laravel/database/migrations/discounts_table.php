@@ -22,8 +22,8 @@ return new class extends Migration
             // Relations & Multi-Vendor Tenant Security
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // Creator account
 
-            // FIXED: Added vendor_id to isolate promotion codes to their specific marketplace shop
-            $table->foreignId('vendor_id')->constrained('users')->cascadeOnDelete();
+            // FIXED: Added seller_id to isolate promotion codes to their specific marketplace shop
+            $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 
             // Promo Configuration
             $table->string('code')->index(); // Added index for rapid lookup when applying a coupon at checkout
