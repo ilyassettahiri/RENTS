@@ -11,7 +11,7 @@ const SoftUI = createContext(null);
 // The authentication context
 export const AuthContext = createContext({
   isAuthenticated: false,
-  initialized: false, // SUCCESS: Added initialization state tracking token bootstrapping
+  initialized: false, // Tracks token bootstrapping
   hasStore: false,
   login: () => {},
   loginseller: () => {},
@@ -23,7 +23,7 @@ export const AuthContext = createContext({
 
 export const AuthContextProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [initialized, setInitialized] = useState(false); // SUCCESS: Tracks if initial cookie verification has completed
+  const [initialized, setInitialized] = useState(false); // Tracks if initial cookie verification has completed
   const [hasStore, setHasStore] = useState(false);
 
   const navigate = useNavigate();
@@ -79,22 +79,30 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
+  // FIXED: Standardized role extraction to mirror database strings and match the main application
   const getRole = async () => {
     const id = await getCurrentUser();
     if (!id) return null;
 
     try {
       const res = await CrudService.getUser(id);
-      const roleId = res?.data?.relationships?.roles?.data?.[0]?.id;
       
-      if (roleId === "1") return "admin";
-      if (roleId === "2") return "creator";
-      if (roleId === "3") return "member";
+      // Safely locate the role object inside your included relationships array
+      const roleRelation = res?.included?.find(
+        (item) => item.type === 'roles' || item.type === 'role'
+      );
+
+      // Extract the name parameter string safely from Spatie backend attributes
+      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+
+      // Maps names smoothly to match your global frontend configuration
+      if (dbRoleName === 'super-admin') return 'super admin';
+      if (dbRoleName === 'seller')      return 'seller';
       
-      return res?.included?.[0]?.attributes?.name || null;
+      return 'customer';
     } catch (err) {
       console.error("Error evaluating role constraints:", err);
-      return null;
+      return 'customer';
     }
   };
 

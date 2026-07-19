@@ -4,7 +4,7 @@ import { createContext, useEffect, useState, useMemo, useCallback } from "react"
 import PropTypes from "prop-types";
 import Cookies from 'js-cookie';
 import { useRouter } from 'src/routes/hooks';
-import { usePathname } from 'next/navigation'; // Added for tracking locale routing
+import { usePathname } from 'next/navigation'; // Track active route for language context routing
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import AuthService from "src/services/auth-service";
@@ -65,7 +65,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   }, [isAuthenticated]);
 
   // 3. Harness React Query for user profile execution caching
-  const { data: profile, isLoading } = useQuery({
+  const { data: profile, isLoading: isProfileLoading } = useQuery({
     queryKey: ['user-profile', isAuthenticated],
     queryFn: async () => {
       const res = await AuthService.getProfile();
@@ -90,16 +90,24 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   const emailVerified = profile?.attributes ? !!profile.attributes.email_verified_at : true;
 
   // 4. Fetch and Cache the User Role based on Profile Availability
-  useQuery({
+  const { isLoading: isRoleLoading } = useQuery({
     queryKey: ['user-role', userId],
     queryFn: async () => {
       const res = await CrudService.getUser(userId);
-      const roleId = res?.data?.relationships?.roles?.data?.[0]?.id;
 
-      let evaluatedRole = res?.included?.[0]?.attributes?.name || 'member';
-      if (roleId === "1") evaluatedRole = "admin";
-      if (roleId === "2") evaluatedRole = "creator";
-      if (roleId === "3") evaluatedRole = "member";
+      // Safely locate the role object inside your included models array
+      const roleRelation = res?.included?.find(
+        (item) => item.type === 'roles' || item.type === 'role'
+      );
+
+      // Extract the exact name parameter string from Spatie backend attributes
+      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+
+      // Maps names smoothly to your frontend context states
+      let evaluatedRole = 'customer';
+      if (dbRoleName === 'super-admin') evaluatedRole = 'super admin';
+      if (dbRoleName === 'seller')      evaluatedRole = 'seller';
+      if (dbRoleName === 'customer')    evaluatedRole = 'customer';
 
       setUserRole(evaluatedRole);
       return evaluatedRole;
@@ -108,13 +116,13 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     staleTime: 30 * 60 * 1000, // Roles do not change frequently; cache safely for 30 minutes
   });
 
-  // KEPT EXACTLY AS REQUESTED
+  // Global authentication login handler
   const login = useCallback((accessToken) => {
     Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
     setIsAuthenticated(true);
   }, []);
 
-  // KEPT EXACTLY AS REQUESTED WITH AUTOMATIC REDIRECT ADDED
+  // Global authentication logout handler with query cache purges
   const logout = useCallback(() => {
     Cookies.remove("authToken", { domain: '' });
     setIsAuthenticated(false);
@@ -140,18 +148,25 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     [router, cityProp]
   );
 
+  // Computes application loading state defensively to encompass both queries completely
+  const combinedLoading = useMemo(() => {
+    if (isProfileLoading) return true;
+    if (isAuthenticated && !!userId && isRoleLoading && !userRole) return true;
+    return false;
+  }, [isProfileLoading, isAuthenticated, userId, isRoleLoading, userRole]);
+
   const contextValue = useMemo(() => ({
     isAuthenticated,
     setIsAuthenticated,
     userId,
     userRole,
     emailVerified,
-    isLoading,
+    isLoading: combinedLoading,
     login,
     logout,
     selectedCategory,
     handleCategoryClick,
-  }), [isAuthenticated, userId, userRole, emailVerified, isLoading, login, logout, selectedCategory, handleCategoryClick]);
+  }), [isAuthenticated, userId, userRole, emailVerified, combinedLoading, login, logout, selectedCategory, handleCategoryClick]);
 
   return (
     <AuthContext.Provider value={contextValue}>
