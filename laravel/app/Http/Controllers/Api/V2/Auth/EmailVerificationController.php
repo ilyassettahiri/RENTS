@@ -21,9 +21,8 @@ class EmailVerificationController extends Controller
             abort(403, 'Invalid or expired verification link.');
         }
 
-        // 1. Determine the target app based on the user's role
-        // Adjust the condition below to match how you distinguish sellers (e.g., $user->is_seller, $user->role === 'seller', etc.)
-        $isSeller = $user->role === 'seller';
+
+        $isSeller = $user->hasRole('seller');
 
         $targetUrl = $isSeller
             ? 'https://accounts.rents.ma/dashboard'

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import Card from "@mui/material/Card";
 import Checkbox from "@mui/material/Checkbox";
 import Grid from "@mui/material/Grid";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -17,36 +18,39 @@ import FormField from "admin/components/FormFieldCollap";
 
 import { useTranslation } from 'react-i18next';
 import CrudService from "services/cruds-service";
+import AuthService from "services/auth-service";
 import { AuthContext } from "context";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 const curved6 = `${imagePath}/curved-images/curved9.jpg`;
 export { curved6 };
 
-function Loginseller() {
+function BecomeSeller() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const authContext = useContext(AuthContext);
 
+  const [userId, setUserId] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [inputs, setInputs] = useState({
-    name: "",
-    email: "",
-    agree: false,
     firstName: "",
     lastName: "",
-    streetAddress: "",
+    email: "",
     phoneNumber: "",
+    nationality: "",
+    age: "",
+    streetAddress: "",
     city: "",
     zipCode: "",
     country: "Morocco",
+    agree: false,
   });
 
   const [errors, setErrors] = useState({
-    nameError: false,
     emailError: false,
     agreeError: false,
-    emailTaken: false,
     firstNameError: false,
     lastNameError: false,
     streetAddressError: false,
@@ -54,133 +58,164 @@ function Loginseller() {
     cityError: false,
     zipCodeError: false,
     countryError: false,
+    submissionError: false,
   });
 
-  // SUCCESS: Now supports both standard values and target checking variations dynamically
+  // 1. Fetch current profile and pre-fill existing customer information along with user ID
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await AuthService.getProfile();
+        
+        // Extract user ID and attributes safely
+        const currentUserId = response?.data?.id || response?.id || null;
+        const attrs = response?.data?.attributes || response?.data || {};
+
+        if (currentUserId) {
+          setUserId(currentUserId);
+        }
+
+        setInputs((prev) => ({
+          ...prev,
+          firstName: attrs.first_name || attrs.name?.split(" ")[0] || "",
+          lastName: attrs.last_name || attrs.name?.split(" ").slice(1).join(" ") || "",
+          email: attrs.email || "",
+          phoneNumber: attrs.phone_number || attrs.phone || "",
+          nationality: attrs.nationality || "",
+          age: attrs.age || "",
+          streetAddress: attrs.address || attrs.street_address || "",
+          city: attrs.city || "",
+          zipCode: attrs.zip || attrs.zip_code || "",
+          country: attrs.country || "Morocco",
+        }));
+      } catch (err) {
+        console.error("Failed to load user profile for vendor conversion:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
   const changeHandler = (e) => {
     const { name, value, type, checked } = e.target;
     const resolvedValue = type === "checkbox" ? checked : value;
 
     setInputs((prev) => ({ ...prev, [name]: resolvedValue }));
-    setErrors((prev) => ({ 
-      ...prev, 
+    setErrors((prev) => ({
+      ...prev,
       [`${name}Error`]: false,
-      emailTaken: false 
+      submissionError: false,
     }));
   };
-
-  useEffect(() => {
-    const storedEmail = localStorage.getItem("sellerEmail");
-    if (storedEmail) {
-      setInputs((prev) => ({ ...prev, email: storedEmail }));
-    }
-  }, []);
 
   const submitHandler = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const mailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (inputs.email.trim().length === 0 || !inputs.email.trim().match(mailFormat)) {
-      setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, emailError: true }));
-      return;
-    }
-
+    // Validation Rules for Missing/Required Parameters
     if (!inputs.agree) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, agreeError: true }));
       return;
     }
 
-    if (inputs.firstName.trim().length === 0 || inputs.firstName.length > 255) {
+    if (inputs.firstName.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, firstNameError: true }));
       return;
     }
-    
-    if (inputs.lastName.trim().length === 0 || inputs.lastName.length > 255) {
+
+    if (inputs.lastName.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, lastNameError: true }));
       return;
     }
-    
-    if (inputs.streetAddress.trim().length === 0 || inputs.streetAddress.length > 255) {
+
+    if (inputs.streetAddress.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, streetAddressError: true }));
       return;
     }
-    
-    if (inputs.phoneNumber.trim().length === 0 || inputs.phoneNumber.length > 15) {
+
+    if (inputs.phoneNumber.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, phoneNumberError: true }));
       return;
     }
-    
-    if (inputs.city.trim().length === 0 || inputs.city.length > 100) {
+
+    if (inputs.city.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, cityError: true }));
       return;
     }
-    
-    if (inputs.zipCode.trim().length === 0 || !/^\d+$/.test(inputs.zipCode)) {
+
+    if (inputs.zipCode.trim().length === 0) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, zipCodeError: true }));
       return;
     }
-    
-    if (inputs.country.trim().length === 0) {
-      setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, countryError: true }));
-      return;
-    }
 
     const fullName = `${inputs.firstName.trim()} ${inputs.lastName.trim()}`;
-    const userId = localStorage.getItem("userID");
 
-    // SUCCESS: Clean standard flat object using snake_case mapped properties
+    // Flattened data object for multi-tenant vendor conversion
     const myData = {
       name: fullName,
-      email: inputs.email.trim(),
       first_name: inputs.firstName.trim(),
       last_name: inputs.lastName.trim(),
-      street_address: inputs.streetAddress.trim(),
+      email: inputs.email.trim(),
       phone_number: inputs.phoneNumber.trim(),
+      nationality: inputs.nationality.trim(),
+      age: inputs.age ? Number(inputs.age) : null,
+      street_address: inputs.streetAddress.trim(),
       city: inputs.city.trim(),
       zip_code: inputs.zipCode.trim(),
       country: inputs.country,
     };
 
     try {
+      // Execute patch endpoint using payload and user ID
       await CrudService.becomeSeller(myData, userId);
-      // Synchronize the main context profile parsing state
+
       if (authContext.setIsAuthenticated) {
         authContext.setIsAuthenticated(true);
       }
+      
+      // Redirect directly to vendor operational dashboard
       navigate("/dashboard");
     } catch (err) {
       setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, emailTaken: true }));
-      console.error(err);
+      setErrors((prev) => ({ ...prev, submissionError: true }));
+      console.error("Vendor upgrade execution error:", err);
     }
   };
+
+  if (loading) {
+    return (
+      <SoftBox display="flex" justifyContent="center" alignItems="center" minHeight="50vh">
+        <CircularProgress color="info" />
+      </SoftBox>
+    );
+  }
 
   return (
     <Grid item xs={11} sm={10} md={8} lg={8} xl={6} sx={{ m: 3, mx: "auto" }}>
       <Card sx={{ boxShadow: 3 }}>
         <SoftBox p={3} textAlign="center">
           <SoftTypography variant="h5" color="dark" fontWeight="bold" sx={{ mb: 1 }}>
-            Complete Your Fleet Profile
+            Upgrade to Merchant Fleet Operator
           </SoftTypography>
           <SoftTypography variant="body2" color="text" fontWeight="regular">
-            Enter your information below to become a seller and start managing your vehicles.
+            We pre-filled your customer profile details below. Complete your business location details to launch your shop on rents.ma.
           </SoftTypography>
         </SoftBox>
 
         <SoftBox px={3} pb={5}>
           <SoftBox component="form" role="form" onSubmit={submitHandler}>
             <Grid container spacing={3}>
+              
+              {/* Existing User Demographics (Read-only / Pre-filled) */}
               <Grid item xs={12} sm={6}>
                 <FormField
                   placeholder={t("First Name")}
@@ -189,11 +224,6 @@ function Loginseller() {
                   onChange={changeHandler}
                   error={errors.firstNameError}
                 />
-                {errors.firstNameError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("First name is required (max 255 characters).")}
-                  </SoftTypography>
-                )}
               </Grid>
 
               <Grid item xs={12} sm={6}>
@@ -204,49 +234,21 @@ function Loginseller() {
                   onChange={changeHandler}
                   error={errors.lastNameError}
                 />
-                {errors.lastNameError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Last name is required (max 255 characters).")}
-                  </SoftTypography>
-                )}
               </Grid>
 
-              <Grid item xs={12}>
-                <SoftBox>
-                  <SoftInput 
-                    type="email"
-                    label="Email"
-                    fullWidth
-                    name="email"
-                    value={inputs.email}
-                    onChange={changeHandler}
-                    error={errors.emailError}
-                    placeholder="Email Address"
-                  />
-                  {errors.emailError && (
-                    <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                      Please provide a valid email address.
-                    </SoftTypography>
-                  )}
-                </SoftBox>
-              </Grid>
-
-              <Grid item xs={12} sm={8}>
-                <FormField
-                  placeholder={t("Address")}
-                  name="streetAddress"
-                  value={inputs.streetAddress}
+              <Grid item xs={12} sm={6}>
+                <SoftInput 
+                  type="email"
+                  fullWidth
+                  name="email"
+                  value={inputs.email}
                   onChange={changeHandler}
-                  error={errors.streetAddressError}
+                  disabled
+                  placeholder="Email Address"
                 />
-                {errors.streetAddressError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Address is required (max 255 characters).")}
-                  </SoftTypography>
-                )}
               </Grid>
 
-              <Grid item xs={12} sm={4}>
+              <Grid item xs={12} sm={6}>
                 <FormField
                   placeholder="Phone Number"
                   inputProps={{ type: "tel" }}
@@ -257,12 +259,28 @@ function Loginseller() {
                 />
                 {errors.phoneNumberError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Valid phone number required.")}
+                    {t("Valid phone number is required.")}
                   </SoftTypography>
                 )}
               </Grid>
 
-              <Grid item xs={12} sm={5}>
+              {/* Missing Fleet Location Specifications */}
+              <Grid item xs={12} sm={8}>
+                <FormField
+                  placeholder={t("Street / Shop Address")}
+                  name="streetAddress"
+                  value={inputs.streetAddress}
+                  onChange={changeHandler}
+                  error={errors.streetAddressError}
+                />
+                {errors.streetAddressError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {t("Shop address is required to register your business.")}
+                  </SoftTypography>
+                )}
+              </Grid>
+
+              <Grid item xs={12} sm={4}>
                 <FormField
                   placeholder="City"
                   name="city"
@@ -272,12 +290,12 @@ function Loginseller() {
                 />
                 {errors.cityError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("City name is required.")}
+                    {t("City is required.")}
                   </SoftTypography>
                 )}
               </Grid>
 
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={6}>
                 <FormField
                   placeholder="Zip Code"
                   name="zipCode"
@@ -287,34 +305,28 @@ function Loginseller() {
                 />
                 {errors.zipCodeError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Numeric Zip Code required.")}
+                    {t("Zip Code is required.")}
                   </SoftTypography>
                 )}
               </Grid>
 
-              <Grid item xs={12} sm={4}>
+              <Grid item xs={12} sm={6}>
                 <SoftSelect
                   label={t("Country")}
                   placeholder={t("Country")}
                   options={[
-                    { value: "United States", label: "United States" },
-                    { value: "Canada", label: "Canada" },
                     { value: "Morocco", label: "Morocco" },
+                    { value: "France", label: "France" },
+                    { value: "Spain", label: "Spain" },
                   ]}
                   value={inputs.country ? { value: inputs.country, label: inputs.country } : null}
                   onChange={(selectedOption) => {
                     setInputs((prev) => ({ ...prev, country: selectedOption ? selectedOption.value : "" }));
-                    setErrors((prev) => ({ ...prev, countryError: false }));
                   }}
-                  error={errors.countryError}
                 />
-                {errors.countryError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Please select your country.")}
-                  </SoftTypography>
-                )}
               </Grid>
 
+              {/* Terms Checkbox & Form Controls */}
               <Grid item xs={12}>
                 <SoftBox display="flex" flexDirection="column">
                   <SoftBox display="flex" alignItems="center">
@@ -332,7 +344,7 @@ function Loginseller() {
                       component="label"
                       htmlFor="agree"
                     >
-                      &nbsp;&nbsp;I agree to the&nbsp;
+                      &nbsp;&nbsp;I agree to the Merchant Service&nbsp;
                     </SoftTypography>
                     <SoftTypography
                       component="a"
@@ -348,12 +360,12 @@ function Loginseller() {
                   
                   {errors.agreeError && (
                     <SoftTypography variant="caption" color="error" fontWeight="medium" sx={{ mt: 1 }}>
-                      You must agree to the Terms and Conditions to proceed.
+                      You must agree to the Terms and Conditions to launch your shop.
                     </SoftTypography>
                   )}
-                  {errors.emailTaken && (
+                  {errors.submissionError && (
                     <SoftTypography variant="caption" color="error" fontWeight="medium" sx={{ mt: 1 }}>
-                      This email address has already been claimed.
+                      Unable to upgrade profile. Please verify your details or contact support.
                     </SoftTypography>
                   )}
                 </SoftBox>
@@ -369,7 +381,7 @@ function Loginseller() {
                     type="submit"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? "Registering Business..." : "Start Selling"}
+                    {isSubmitting ? "Activating Merchant Account..." : "Launch Merchant Shop"}
                   </SoftButton>
                 </SoftBox>
               </Grid>
@@ -381,4 +393,4 @@ function Loginseller() {
   );
 }
 
-export default Loginseller;
+export default BecomeSeller;

@@ -4,7 +4,7 @@
 
  import Dashboard from "admin/dashboard";
 
- import Loginseller from "auth/loginseller";
+ import BecomeSeller from "auth/become-seller";
 
 
  // reservation
@@ -350,7 +350,7 @@ const routes = [
         name: "Become Seller",
         key: "become-seller",
         route: "/auth/become-seller",
-        component: <Loginseller />,
+        component: <BecomeSeller />,
       },
 
 

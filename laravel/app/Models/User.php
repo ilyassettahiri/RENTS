@@ -45,6 +45,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
    protected $guarded = ['id', 'created_at', 'updated_at'];
 
+   protected $guard_name = 'api';
 
     protected $hidden = [
         'password',

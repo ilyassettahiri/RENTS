@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
 
-            $table->string('profile_image')->nullable();
+            $table->string('profile_image')->default('/logo/admin.jpg')->nullable();
             $table->string('phone_number')->nullable();
             $table->date('birthday')->nullable();
             $table->string('gender')->nullable();

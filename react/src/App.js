@@ -23,6 +23,7 @@ import Login from "auth/login";
 import Register from "auth/register";
 import ForgotPassword from "auth/forgot-password";
 import ResetPassword from "auth/reset-password";
+import BecomeSeller from "auth/become-seller";
 
 // Declared outside the component lifecycle to guarantee absolute 
 // cache state stability and prevent memory flushing across SPA renders.
@@ -83,6 +84,17 @@ export default function App() {
         <Route path="register" element={<Register />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
+        
+        {/* Protected Vendor Onboarding Route */}
+        <Route 
+          path="become-seller" 
+          element={
+            <ProtectedRoute>
+              <BecomeSeller />
+            </ProtectedRoute>
+          } 
+        />
+
         <Route path="*" element={<Navigate to="login" replace />} />
       </Route>
 

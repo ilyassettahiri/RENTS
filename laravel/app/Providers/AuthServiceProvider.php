@@ -68,15 +68,10 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // FIXED: Intercept all policy checks globally for Super Admins
-        // Using 'api' explicitly ensures it matches your frontend guard definitions
+       // Intercept all policy checks globally for Super Admins
         Gate::before(function ($user, $ability) {
-            return $user->hasRole('super-admin', 'api') ? true : null;
+            return $user->hasRole('super-admin') ? true : null;
         });
-
-        // if (!$this->app->routesAreCached()) {
-        //     Passport::routes();
-        // }
 
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
             return (new \Illuminate\Notifications\Messages\MailMessage)

@@ -118,7 +118,7 @@ export default function RegisterView() {
     try {
       const response = await AuthService.register(myData);
       authContext.login(response.access_token);
-      router.push(paths.verification);
+      router.push(`/${currentLang.value}`);
     } catch (err) {
       console.error("Sign up failed:", err);
 

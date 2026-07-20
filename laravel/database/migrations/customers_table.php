@@ -28,6 +28,9 @@ return new class extends Migration
             $table->unsignedTinyInteger('age')->nullable(); // ⚡ optimization: 1-byte allocation for light memory footprints
             $table->string('nationality', 100)->nullable();
 
+            $table->string('profile_image')->default('/logo/admin.jpg')->nullable();
+
+
             // Customer Account Lifecycle States
             $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending')->index(); // ⚡ Added index
             $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending')->index(); // ⚡ Added index

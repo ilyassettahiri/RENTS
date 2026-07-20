@@ -29,41 +29,32 @@ export const AuthContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Unified Single Bootstrapping Effect Hook
-  useEffect(() => {
-    const token = Cookies.get("authToken");
-    if (token) {
-      setIsAuthenticated(true);
-      // Avoid kicking users out of inner directory routes on background re-renders
-      if (location.pathname.startsWith('/auth')) {
-        navigate("/dashboard", { replace: true });
-      }
-    } else if (!location.pathname.startsWith('/auth')) {
-      // Catch edge cases where token drops mid-session
-      setIsAuthenticated(false);
-      navigate("/auth/login", { replace: true });
+  // Helper method to resolve current user's primary role string
+  const getRole = async () => {
+    try {
+      const res = await AuthService.getProfile();
+      const id = res?.data?.id;
+      if (!id) return 'customer';
+
+      // Update store presence state on the fly
+      setHasStore(res?.data?.attributes?.has_store || false);
+
+      const userRes = await CrudService.getUser(id);
+      
+      const roleRelation = userRes?.included?.find(
+        (item) => item.type === 'roles' || item.type === 'role'
+      );
+
+      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+
+      if (dbRoleName === 'super-admin') return 'super admin';
+      if (dbRoleName === 'seller')      return 'seller';
+      
+      return 'customer';
+    } catch (err) {
+      console.error("Error evaluating role constraints:", err);
+      return 'customer';
     }
-    
-    // Core Fix: Flip initialization flag to true after token validation is processed
-    setInitialized(true);
-  }, [navigate, location.pathname]);
-
-  const login = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
-    setIsAuthenticated(true);
-    navigate("/dashboard", { replace: true });
-  };
-
-  const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
-    setIsAuthenticated(true);
-    navigate("/auth/become-seller", { replace: true });
-  };
-
-  const logout = () => {
-    Cookies.remove("authToken", { domain: '' });
-    setIsAuthenticated(false);
-    navigate("/auth/login", { replace: true });
   };
 
   const getCurrentUser = async () => {
@@ -79,34 +70,62 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  // FIXED: Standardized role extraction to mirror database strings and match the main application
-  const getRole = async () => {
-    const id = await getCurrentUser();
-    if (!id) return null;
+  // Unified Single Bootstrapping Effect Hook with Customer Guard
+  useEffect(() => {
+    const checkUserRoleAndRedirect = async () => {
+      const token = Cookies.get("authToken");
+      if (token) {
+        setIsAuthenticated(true);
 
-    try {
-      const res = await CrudService.getUser(id);
-      
-      // Safely locate the role object inside your included relationships array
-      const roleRelation = res?.included?.find(
-        (item) => item.type === 'roles' || item.type === 'role'
-      );
+        // Verify role before routing
+        const role = await getRole();
 
-      // Extract the name parameter string safely from Spatie backend attributes
-      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+        if (role === 'customer') {
+          // Keep customer on become-seller route
+          if (!location.pathname.startsWith('/auth/become-seller')) {
+            navigate("/auth/become-seller", { replace: true });
+          }
+        } else if (location.pathname.startsWith('/auth')) {
+          // Merchants/Admins go straight to the dashboard
+          navigate("/dashboard", { replace: true });
+        }
+      } else if (!location.pathname.startsWith('/auth')) {
+        // Token dropped mid-session
+        setIsAuthenticated(false);
+        navigate("/auth/login", { replace: true });
+      }
 
-      // Maps names smoothly to match your global frontend configuration
-      if (dbRoleName === 'super-admin') return 'super admin';
-      if (dbRoleName === 'seller')      return 'seller';
-      
-      return 'customer';
-    } catch (err) {
-      console.error("Error evaluating role constraints:", err);
-      return 'customer';
+      setInitialized(true);
+    };
+
+    checkUserRoleAndRedirect();
+  }, [navigate, location.pathname]);
+
+  // Handle Login and auto-route according to role
+  const login = async (newToken) => {
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    setIsAuthenticated(true);
+
+    const role = await getRole();
+    if (role === 'customer') {
+      navigate("/auth/become-seller", { replace: true });
+    } else {
+      navigate("/dashboard", { replace: true });
     }
   };
 
-  // Re-evaluated dependencies array to properly include the initialized flag
+  const loginseller = (newToken) => {
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    setIsAuthenticated(true);
+    navigate("/auth/become-seller", { replace: true });
+  };
+
+  const logout = () => {
+    Cookies.remove("authToken", { domain: '' });
+    setIsAuthenticated(false);
+    navigate("/auth/login", { replace: true });
+  };
+
   const authContextValue = useMemo(() => ({
     isAuthenticated,
     initialized,

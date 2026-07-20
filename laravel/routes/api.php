@@ -10,7 +10,7 @@ use App\Http\Controllers\Api\V2\Auth\RegisterSellerController;
 use App\Http\Controllers\Api\V2\Auth\EmailVerificationController;
 use App\Http\Controllers\Api\V2\MeController;
 use App\Http\Controllers\Api\V2\UserController;
-use App\Http\Controllers\Api\V2\BecomeSellerController;
+use App\Http\Controllers\Api\V2\Auth\BecomeSellerController;
 
 
 use Illuminate\Support\Facades\Route;

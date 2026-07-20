@@ -31,7 +31,7 @@ class UsersSeeder extends Seeder
             'name' => 'ilyassett',
             'email' => 'ilyass.ettahiri.20@gmail.com',
             'password' => 'secret',
-            'profile_image' => '/logo/creator.jpg'
+            'profile_image' => '/logo/admin.jpg'
         ])->assignRole('super-admin');
 
 
