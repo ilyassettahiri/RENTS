@@ -5,69 +5,74 @@ namespace App\Http\Controllers\Api\V2\Admin\CheckingOutC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
-use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
-
-
-
+use Carbon\Carbon;
 use App\Models\Reservation;
-
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-
-
-
-
-
 class CheckingOutController extends JsonApiController
 {
-
-
+    /**
+     * Display a listing of reservations currently in the 'checking out' pipeline state.
+     */
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
 
-        // ✅ Eager-load the unified listing relationship to get title, price, and picture
-        $reservations = Reservation::with('listing')
-                           ->where('user_id', $user->id)
-                           ->where('status', 'checking out')
-                           ->orderBy('created_at', 'desc')
-                           ->get();
+        // High-speed multi-tenant isolation using seller_id
+        $reservations = Reservation::with(['listing', 'customer'])
+            ->where('seller_id', $user->id)
+            ->where('status', 'checking out')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-        // Ensure JSON:API compliance
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
-                // Safe-fallback using optional() if a central listing record was deleted
                 $listing = $reservation->listing;
 
                 return [
                     'type' => 'reservations',
-                    'id' => $reservation->id,
+                    'id' => (string) $reservation->id,
                     'attributes' => [
-                        'name'       => $reservation->name,
-                        'email'      => $reservation->email,
-                        'phone'      => $reservation->phone,
-                        'status'     => $reservation->status,
-                        'id'         => $reservation->id,
-                        'created_at' => $reservation->created_at,
+                        'id' => $reservation->id,
+                        'name' => $reservation->name ?? trim("{$reservation->first_name} {$reservation->last_name}"),
+                        'first_name' => $reservation->first_name,
+                        'last_name' => $reservation->last_name,
+                        'email' => $reservation->email,
+                        'phone' => $reservation->phone,
+                        'status' => $reservation->status,
+                        'admin_status' => $reservation->admin_status,
+                        'created_at' => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
-                        // 🌍 Pulling data dynamically from the unified listings table now
-                        'title'      => $listing->title ?? 'N/A',
-                        'price'      => $listing->price ?? 0,
-                        'picture'    => $listing->picture ?? null,
+                        // Rental Schedule
+                        'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                        'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
+
+                        // Financial Specs
+                        'checkout_id' => $reservation->checkout_id,
+                        'payment_method' => $reservation->payment_method,
+                        'total' => (float) ($reservation->total ?? 0),
+                        'total_paid' => (float) ($reservation->total_paid ?? 0),
+
+                        // Inventory Reference
+                        'listing_id' => $reservation->listing_id ? (string) $reservation->listing_id : null,
+                        'title' => $listing->title ?? 'N/A',
+                        'price' => (float) ($listing->price ?? 0),
+                        'picture' => $listing->picture ?? null,
+                        'currency' => $listing->currency ?? 'DH',
                     ],
                     'relationships' => [
-                        'user' => [
+                        'seller' => [
                             'data' => [
                                 'type' => 'users',
-                                'id' => $user->id,
+                                'id' => (string) $user->id,
+                            ],
+                        ],
+                        'customer' => [
+                            'data' => [
+                                'type' => 'customers',
+                                'id' => (string) $reservation->customer_id,
                             ],
                         ],
                     ],
@@ -75,17 +80,4 @@ class CheckingOutController extends JsonApiController
             }),
         ]);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -5,55 +5,20 @@ namespace App\Http\Controllers\Api\V2\Front\FavoriteC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
-use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
-
-
-
-
+use App\Models\Favorite;
+use App\Models\Favoritestore;
+use App\Models\Listing;
+use App\Models\Onlinestore;
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-use App\Models\Reservation;
-
-
-use App\Models\Onlinestore;
-use App\Models\Favoritestore;
-
-
-
-use App\Models\Review;
-
-use App\Models\Reviewreply;
-
-use App\Models\Favorite;
-
-use App\Models\Listing;
-
-use App\Models\Listingsimg;
-
-use App\Models\User;
-
-
-
-
-
-
-
-
-
 class FavoriteController extends JsonApiController
 {
-
-
-
-     public function getFavorites(JsonApiRoute $route, Store $store)
+    /**
+     * Retrieve authenticated user's favorite listings payload.
+     */
+    public function getFavorites(JsonApiRoute $route, Store $store)
     {
         $authuser = Auth::user();
 
@@ -61,54 +26,51 @@ class FavoriteController extends JsonApiController
             return response()->json(['data' => [], 'favorites' => []]);
         }
 
-        // 1. Eager load using your exact model relationship names: 'listing.listingsimg' and 'listing.user'
+        // Eager load listings, images, and merchant relations
         $favorites = Favorite::with(['listing.listingsimg', 'listing.user'])
             ->where('user_id', $authuser->id)
             ->get();
 
-        // 2. Map flat IDs for swift frontend matching
         $favoriteIds = $favorites->pluck('listing_id')->toArray();
 
-        // 3. Transform the unified collections payload structure
         $favoritelistingsData = $favorites->map(function ($favorite) {
             $listing = $favorite->listing;
 
-            // Skip seamlessly if a listing has been purged or deleted from rents.ma
             if (!$listing) {
                 return null;
             }
 
-            $seller = $listing->user; // Uses your public function user() relation context
+            $seller = $listing->user;
 
             return [
                 'type' => 'favorites',
-                'id' => $listing->id,
+                'id' => (string) $listing->id,
                 'attributes' => [
-                    'title'         => $listing->title,
-                    'price'         => $listing->price,
-                    'city'          => $listing->city,
                     'id'            => $listing->id,
+                    'title'         => $listing->title,
+                    'price'         => (float) $listing->price,
+                    'currency'      => $listing->currency ?? 'DH',
+                    'city'          => $listing->city,
                     'category'      => $listing->category,
                     'url'           => $listing->url,
-                    'created_at'    => $listing->created_at->toIso8601String(),
                     'per'           => $listing->per ?? 'day',
                     'phone'         => $listing->phone ?? '',
-                    'averageRating' => $listing->averageRating ?? 5.0,
+                    'averageRating' => (float) ($listing->averageRating ?? 5.0),
                     'is_favorited'  => true,
+                    'created_at'    => $listing->created_at ? $listing->created_at->toIso8601String() : null,
 
-                    // Maps cleanly using your public function listingsimg() HasMany relationship
                     'images' => $listing->listingsimg->map(function ($image) {
                         return [
-                            'picturesmall' => $image->picturesmall,
-                            'alttext'      => $image->alttext,
+                            'picturesmall' => $image->picturesmall ?? $image->picture,
+                            'alttext'      => $image->alttext ?? null,
                         ];
                     }),
 
                     'seller' => [
-                        'id'            => $seller?->id,
-                        'name'          => $seller?->name ?? 'User',
-                        'profile_image' => $seller?->profile_image,
-                        'created_at'    => $seller?->created_at?->toIso8601String(),
+                        'id'            => $seller ? (string) $seller->id : null,
+                        'name'          => $seller?->name ?? 'Merchant',
+                        'profile_image' => $seller?->profile_image ?? $seller?->picture,
+                        'created_at'    => $seller?->created_at ? $seller->created_at->toIso8601String() : null,
                     ],
                 ],
             ];
@@ -120,13 +82,18 @@ class FavoriteController extends JsonApiController
         ]);
     }
 
-
-
+    /**
+     * Toggle a listing favorite state for the authenticated customer.
+     */
     public function createFavorite($category, $id)
     {
         $authuser = Auth::user();
 
-        // 1. Look for an existing favorite matching your new unified unique constraint
+        if (!$authuser) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        // Look for existing favorite record using user_id + listing_id unique constraint
         $existingFavorite = Favorite::where('user_id', $authuser->id)
             ->where('listing_id', $id)
             ->first();
@@ -136,26 +103,28 @@ class FavoriteController extends JsonApiController
             return response()->json(['favorite' => false]);
         }
 
-        // 2. Fetch the single source of truth directly from the centralized listings table
+        // Resolve parent listing record
         $listing = Listing::find($id);
 
         if (!$listing) {
             return response()->json(['message' => 'Listing not found'], 404);
         }
 
-        // 3. Create the simplified relation record matching your updated database schema structure
+        // Persist favorite record with multi-tenant seller_id boundary
         Favorite::create([
-            'user_id'    => $authuser->id,
-            'seller_id'  => $listing->user_id, // Safely captures the merchant owner
-            'listing_id' => $listing->id,       // Unified foreign key constraint
-            'status'     => 'active',
+            'user_id'      => $authuser->id,
+            'seller_id'    => $listing->user_id, // Owning vendor ID
+            'listing_id'   => $listing->id,
+            'status'       => 'active',
+            'admin_status' => 'pending',
         ]);
 
         return response()->json(['favorite' => true]);
     }
 
-
-
+    /**
+     * Retrieve authenticated user's favorite online store storefronts.
+     */
     public function getFavoritestore(JsonApiRoute $route, Store $store)
     {
         $authuser = Auth::user();
@@ -164,35 +133,31 @@ class FavoriteController extends JsonApiController
             return response()->json(['data' => [], 'favorites' => []]);
         }
 
-        // 1. Eager load the underlying online store data matching rents.ma architectural standards
         $favorites = Favoritestore::with(['onlinestore'])
             ->where('user_id', $authuser->id)
             ->get();
 
-        // 2. Map clean target store identity IDs array for frontend matching hooks
         $favoriteIds = $favorites->pluck('onlinestore_id')->filter()->values()->toArray();
 
-        // 3. Construct payload using relational fields instead of duplicating table rows
         $favoritelistingsData = $favorites->map(function ($favorite) {
             $onlineStore = $favorite->onlinestore;
 
-            // Safe fallback loop step if store doesn't exist anymore
             if (!$onlineStore) {
                 return null;
             }
 
             return [
                 'type' => 'favorites',
-                'id' => $onlineStore->id,
+                'id' => (string) $onlineStore->id,
                 'attributes' => [
-                    'id'              => $onlineStore->id,
-                    'name'            => $onlineStore->name,
-                    'city'            => $onlineStore->city,
-                    'profile'         => $onlineStore->profile_picture,
-                    'picture'         => $onlineStore->picture,
-                    'url'             => $onlineStore->url,
-                    'created_at'      => $onlineStore->created_at->toIso8601String(),
-                    'is_favorited'    => true,
+                    'id'           => $onlineStore->id,
+                    'name'         => $onlineStore->name,
+                    'city'         => $onlineStore->city,
+                    'profile'      => $onlineStore->profile_picture,
+                    'picture'      => $onlineStore->picture,
+                    'url'          => $onlineStore->url,
+                    'is_favorited' => true,
+                    'created_at'   => $onlineStore->created_at ? $onlineStore->created_at->toIso8601String() : null,
                 ],
             ];
         })->filter()->values();
@@ -203,6 +168,9 @@ class FavoriteController extends JsonApiController
         ]);
     }
 
+    /**
+     * Toggle a store favorite state for the authenticated user.
+     */
     public function createFavoriteStore($id)
     {
         $authuser = Auth::user();
@@ -211,7 +179,6 @@ class FavoriteController extends JsonApiController
             return response()->json(['message' => 'Unauthorized'], 401);
         }
 
-        // Check relationship table using core relational ID mapping constraints
         $existingFavorite = Favoritestore::where('user_id', $authuser->id)
             ->where('onlinestore_id', $id)
             ->first();
@@ -227,15 +194,13 @@ class FavoriteController extends JsonApiController
             return response()->json(['message' => 'Store not found'], 404);
         }
 
-        // Save simple relation nodes cleanly
         Favoritestore::create([
-            'user_id'         => $authuser->id,
-            'seller_id'       => $onlineStore->user_id,
-            'onlinestore_id'  => $onlineStore->id,
-            'status'          => 'active',
+            'user_id'        => $authuser->id,
+            'seller_id'      => $onlineStore->user_id,
+            'onlinestore_id' => $onlineStore->id,
+            'status'         => 'active',
         ]);
 
         return response()->json(['favorite' => true]);
     }
-
 }

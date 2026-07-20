@@ -6,61 +6,47 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
-use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
-
-
-use Illuminate\Support\Str;
-
+use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
-
-use Intervention\Image\Encoders\AutoEncoder;
 use Intervention\Image\Encoders\WebpEncoder;
-use Intervention\Image\Encoders\GifEncoder;
-
-
 
 use App\Models\Listing;
 use App\Models\Collection;
 
-
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-
-
-
-
-
 class CollectionController extends JsonApiController
 {
-
-
+    /**
+     * Display a listing of collections for the authenticated seller.
+     */
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $collections = Collection::where('user_id', $user->id)
-        ->withCount('listing')
-        ->orderBy('created_at', 'desc')
-        ->get();
 
+        // High-speed multi-tenant isolation using seller_id
+        $collections = Collection::where('seller_id', $user->id)
+            ->withCount('listing')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json([
             'data' => $collections->map(function ($collection) use ($user) {
                 return [
                     'type' => 'collections',
-                    'id' => $collection->id,
+                    'id' => (string) $collection->id,
                     'attributes' => [
+                        'id' => $collection->id,
                         'name' => $collection->name,
                         'picture' => $collection->picture,
                         'description' => $collection->description,
+                        'currency' => $collection->currency,
+                        'status' => $collection->status,
+                        'admin_status' => $collection->admin_status,
+                        'secteur' => $collection->secteur,
                         'items' => $collection->listing_count,
                         'created_at' => $collection->created_at,
                     ],
@@ -68,7 +54,7 @@ class CollectionController extends JsonApiController
                         'user' => [
                             'data' => [
                                 'type' => 'users',
-                                'id' => $user->id,
+                                'id' => (string) $user->id,
                             ],
                         ],
                     ],
@@ -77,235 +63,146 @@ class CollectionController extends JsonApiController
         ]);
     }
 
-
-    function generateUniqueFileName($extension = 'webp')
+    /**
+     * Helper to generate unique filenames for compressed image uploads.
+     */
+    protected function generateUniqueFileName($extension = 'webp')
     {
-
-        $randomString = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
-        $shuffledString = str_shuffle($randomString); // Shuffle the string for added randomness
-        return $shuffledString . '.' . $extension;
-
+        $randomString = bin2hex(random_bytes(16));
+        return str_shuffle($randomString) . '.' . $extension;
     }
 
-
+    /**
+     * Store a newly created collection in storage.
+     */
     public function store(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
+        $request = app('request');
 
-
-
-
-        // Validate the request
         $request->validate([
-            'data.attributes.name' => 'required|string',
-            'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:25600000',
+            'data.attributes.name' => 'required|string|max:255',
+            'data.attributes.description' => 'nullable|string',
+            'data.attributes.picture' => 'sometimes|image|max:25600',
+            'data.attributes.secteur' => 'nullable|string',
+            'data.attributes.currency' => 'nullable|string|max:10',
         ]);
 
-        // Initialize an array to hold the image paths
         $picturerelativePath = null;
 
+        // Image Processing with Intervention Image v3
+        if ($request->hasFile('data.attributes.picture')) {
+            $manager = new ImageManager(new Driver());
+            $file = $request->file('data.attributes.picture');
 
+            $imagelarge = $manager->read($file->getRealPath());
+            $imagelarge->scaleDown(width: 400);
 
-        $manager = new ImageManager(new Driver());
+            $fileNamelarge = $this->generateUniqueFileName('webp');
+            $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 90));
+            $encodedImagelarge->save($fileNamelarge);
 
-        $file = $request->file('data.attributes.picture');
-        $imagelarge = $manager->read($file->getRealPath());
+            // Upload to DigitalOcean Spaces
+            Storage::disk('spaces')->put(
+                'storage/collectionimages/' . $fileNamelarge,
+                file_get_contents($fileNamelarge),
+                'public'
+            );
 
+            // Cleanup local temp file
+            if (file_exists($fileNamelarge)) {
+                unlink($fileNamelarge);
+            }
 
+            $picturerelativePath = $fileNamelarge;
+        }
 
-
-        $imagelarge->scaleDown(width: 400);
-
-
-
-
-        $fileNamelarge = $this->generateUniqueFileName('webp');
-
-
-
-        $encodedImagelarge = $imagelarge->encode(new WebpEncoder(quality: 90));
-
-
-
-
-        $encodedImagelarge->save($fileNamelarge);
-
-
-
-
-
-
-        $filePathlarge = Storage::disk('spaces')->put('storage/collectionimages/' . $fileNamelarge, file_get_contents($fileNamelarge), 'public');
-
-
-
-
-        $picturerelativePath = $fileNamelarge;
-
-
-
-                /*if ($request->hasFile('data.attributes.picture')) {
-                    $picturefile = $request->file('data.attributes.picture');
-                    $filePath = Storage::disk('public')->put('storage/images', $picturefile, 'public');
-
-                    $relativePath = str_replace('storage/', '', $filePath);
-                    $picturerelativePath = '/' . $relativePath;
-
-
-                }*/
-
-
-        $name = $request->input('data.attributes.name');
-        $description = $request->input('data.attributes.description');
-
-
+        $attributes = $request->input('data.attributes');
 
         $collection = new Collection();
-        $collection->description = $description;
-        $collection->name = $name;
-        $collection->onlinestore_id = 0;
-
-
-        $collection->picture = $picturerelativePath;
-
         $collection->user_id = $user->id;
+        $collection->seller_id = $user->id; // Multi-tenant isolation key
+        $collection->name = $attributes['name'];
+        $collection->description = $attributes['description'] ?? null;
+        $collection->secteur = $attributes['secteur'] ?? null;
+        $collection->currency = $attributes['currency'] ?? 'DH';
+        $collection->onlinestore_id = 0;
+        $collection->picture = $picturerelativePath;
+        $collection->status = 'draft';
         $collection->save();
 
-
-
-
-
-        // Return a JSON:API compliant response
         return response()->json([
             'data' => [
                 'type' => 'collections',
-                'id' => $collection->id,
+                'id' => (string) $collection->id,
                 'attributes' => [
                     'name' => $collection->name,
                     'picture' => $collection->picture,
-
+                    'description' => $collection->description,
+                    'status' => $collection->status,
+                    'currency' => $collection->currency,
                     'created_at' => $collection->created_at,
-
                 ],
                 'relationships' => [
                     'user' => [
                         'data' => [
                             'type' => 'users',
-                            'id' => $user->id,
+                            'id' => (string) $user->id,
                         ],
                     ],
                 ],
             ]
-        ], 201); // 201 Created status code
+        ], 201);
     }
 
-
-
-    public function update(JsonApiRoute $route, Store $store)
-    {
-        $request = app('request'); // Retrieve the current request
-
-        // Get the ID from the route parameters
-        $id = $route->resourceId();
-
-
-        // Validate the request
-        $request->validate([
-            'name' => 'required|string',
-            'description' => 'required|string',
-            'picture' => 'sometimes|string', // Picture is now just a string
-        ]);
-
-        $collection = Collection::findOrFail($id);
-
-        $oldPicturePath = $collection->picture;
-
-        $newPicture = $request->input('picture');
-
-
-        if ($oldPicturePath && $newPicture && $oldPicturePath !== $newPicture) {
-            // Delete the old picture from DigitalOcean Spaces if it exists
-            if (Storage::disk('spaces')->exists('storage/collectionimages/' . $oldPicturePath)) {
-                Storage::disk('spaces')->delete('storage/collectionimages/' . $oldPicturePath);
-            }
-        }
-
-        // Store picture variable without handling image uploads
-        $collection->name = $request->input('name');
-        $collection->description = $request->input('description');
-        $collection->picture = $request->input('picture'); // Store picture URL directly
-
-        $collection->save();
-
-
-
-        // Return a JSON:API compliant response
-        return response()->json([
-            'data' => [
-                'type' => 'collections',
-                'id' => $collection->id,
-                'attributes' => [
-                    'name' => $collection->name,
-                    'picture' => $collection->picture,
-                    'created_at' => $collection->created_at,
-                ],
-            ]
-        ], 200); // 200 OK status code
-    }
-
-
-
-
-
-
+    /**
+     * Display the specified collection and its attached listings.
+     */
     public function show(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $collection = Collection::where('user_id', $user->id)->findOrFail($route->resourceId());
 
-        $listings = $collection->listing()->get();
+        // Enforce seller boundary
+        $collection = Collection::where('seller_id', $user->id)->findOrFail($route->resourceId());
 
+        $listings = Listing::where('collection_id', $collection->id)
+            ->where('user_id', $user->id)
+            ->get();
 
         return response()->json([
             'data' => [
                 'type' => 'collections',
-                'id' => $collection->id,
+                'id' => (string) $collection->id,
                 'attributes' => [
+                    'id' => $collection->id,
                     'name' => $collection->name,
                     'picture' => $collection->picture,
                     'status' => $collection->status,
-
+                    'admin_status' => $collection->admin_status,
+                    'currency' => $collection->currency,
+                    'secteur' => $collection->secteur,
                     'description' => $collection->description,
                     'created_at' => $collection->created_at,
-
-
                     'listings' => $listings->map(function ($listing) {
-
                         return [
-
-                            'category' => $listing->category,
-                            'url' => $listing->url,
                             'id' => $listing->id,
                             'title' => $listing->title,
+                            'category' => $listing->category,
+                            'url' => $listing->url,
                             'price' => $listing->price,
                             'status' => $listing->status,
                             'picture' => $listing->picture,
                             'user_id' => $listing->user_id,
                             'created_at' => $listing->created_at,
                             'updated_at' => $listing->updated_at,
-
                         ];
-
                     }),
-
                 ],
                 'relationships' => [
                     'user' => [
                         'data' => [
                             'type' => 'users',
-                            'id' => $user->id,
+                            'id' => (string) $user->id,
                         ],
                     ],
                 ],
@@ -313,61 +210,109 @@ class CollectionController extends JsonApiController
         ]);
     }
 
-
-
-
-    public function deleteCollection(Request $request, $id )
+    /**
+     * Update the specified collection.
+     */
+    public function update(JsonApiRoute $route, Store $store)
     {
+        $user = Auth::user();
+        $request = app('request');
+        $id = $route->resourceId();
 
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'picture' => 'nullable|string',
+            'secteur' => 'nullable|string',
+        ]);
 
+        $collection = Collection::where('seller_id', $user->id)->findOrFail($id);
 
+        $oldPicturePath = $collection->picture;
+        $newPicture = $request->input('picture');
 
-
-
-            $listing = Collection::find($id);
-
-            // Check if listing exists
-            if ($listing) {
-
-
-                if ($listing->picture) {
-
-                    Storage::disk('spaces')->delete('storage/collectionimages/' . $listing->picture);
-                }
-
-
-
-                $listing->delete(); // Delete the listing
-                return response()->json(['message' => 'Listing deleted successfully'], 200);
+        // Delete old image from Spaces if image filename changed
+        if ($oldPicturePath && $newPicture && $oldPicturePath !== $newPicture) {
+            if (Storage::disk('spaces')->exists('storage/collectionimages/' . $oldPicturePath)) {
+                Storage::disk('spaces')->delete('storage/collectionimages/' . $oldPicturePath);
             }
+        }
 
-            // Return error if listing not found
-            return response()->json(['message' => 'Listing not found'], 404);
+        $collection->name = $request->input('name');
+        $collection->description = $request->input('description');
+        $collection->picture = $newPicture;
 
+        if ($request->has('secteur')) {
+            $collection->secteur = $request->input('secteur');
+        }
+
+        $collection->save();
+
+        return response()->json([
+            'data' => [
+                'type' => 'collections',
+                'id' => (string) $collection->id,
+                'attributes' => [
+                    'name' => $collection->name,
+                    'picture' => $collection->picture,
+                    'description' => $collection->description,
+                    'secteur' => $collection->secteur,
+                    'created_at' => $collection->created_at,
+                    'updated_at' => $collection->updated_at,
+                ],
+            ]
+        ], 200);
     }
 
+    /**
+     * Delete a collection and remove its associated assets.
+     */
+    public function deleteCollection(Request $request, $id)
+    {
+        $user = Auth::user();
 
+        $collection = Collection::where('seller_id', $user->id)->find($id);
 
+        if (!$collection) {
+            return response()->json(['message' => 'Collection not found or access denied'], 404);
+        }
+
+        // Clean up picture asset on Spaces
+        if ($collection->picture && Storage::disk('spaces')->exists('storage/collectionimages/' . $collection->picture)) {
+            Storage::disk('spaces')->delete('storage/collectionimages/' . $collection->picture);
+        }
+
+        // Detach collection references on listings
+        Listing::where('collection_id', $collection->id)->update(['collection_id' => null]);
+
+        $collection->delete();
+
+        return response()->json(['message' => 'Collection deleted successfully'], 200);
+    }
+
+    /**
+     * Update collection active lifecycle status.
+     */
     public function updateStatus(Request $request, $id)
     {
-        $reservation = Collection::where('user_id', Auth::id())->findOrFail($id);
+        $user = Auth::user();
+
+        $collection = Collection::where('seller_id', $user->id)->findOrFail($id);
         $status = $request->input('status');
-        if (in_array($status, ['active', 'pending'])) {
-            $reservation->status = $status;
-            $reservation->save();
+
+        if (in_array($status, ['active', 'inactive', 'draft', 'archived', 'hidden'])) {
+            $collection->status = $status;
+            $collection->save();
         }
 
         return response()->json([
             'data' => [
-                'type' => 'reservations',
-
+                'type' => 'collections',
+                'id' => (string) $collection->id,
                 'attributes' => [
-                    'status' => $reservation->status,
+                    'status' => $collection->status,
                 ],
             ],
         ]);
     }
-
-
-
 }

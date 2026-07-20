@@ -13,15 +13,18 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 class ReservationController extends JsonApiController
 {
+    /**
+     * Display a listing of bookings for the authenticated seller's fleet.
+     */
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
 
-        // ✅ Eager-load the unified listing relationship to handle tracking vectors cleanly
-        $reservations = Reservation::with('listing')
-                           ->where('user_id', $user->id)
-                           ->orderBy('created_at', 'desc')
-                           ->get();
+        // High-speed multi-tenant isolation using seller_id
+        $reservations = Reservation::with(['listing', 'customer'])
+            ->where('seller_id', $user->id)
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json([
             'data' => $reservations->map(function ($reservation) use ($user) {
@@ -29,35 +32,53 @@ class ReservationController extends JsonApiController
 
                 return [
                     'type' => 'reservations',
-                    'id' => $reservation->id,
+                    'id' => (string) $reservation->id,
                     'attributes' => [
-                        'id'               => $reservation->id,
-                        'name'             => $reservation->name,
-                        'email'            => $reservation->email,
-                        'phone'            => $reservation->phone,
-                        'status'           => $reservation->status,
-                        'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
+                        'id' => $reservation->id,
+                        'name' => $reservation->name ?? trim("{$reservation->first_name} {$reservation->last_name}"),
+                        'first_name' => $reservation->first_name,
+                        'last_name' => $reservation->last_name,
+                        'email' => $reservation->email,
+                        'phone' => $reservation->phone,
+                        'status' => $reservation->status,
+                        'admin_status' => $reservation->admin_status,
+                        'created_at' => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
-                        // 🗓️ Timelines
-                        'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                        'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                        // Rental Schedule
+                        'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                        'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
 
-                        // 💰 Financial State Synchronization
-                        'payment_method'   => $reservation->payment_method,
-                        'total'            => $reservation->total,
-                        'total_paid'       => $reservation->total_paid,
+                        // Financial Specs
+                        'checkout_id' => $reservation->checkout_id,
+                        'payment_method' => $reservation->payment_method,
+                        'total' => (float) $reservation->total,
+                        'total_paid' => (float) $reservation->total_paid,
+                        'total_vat' => (float) $reservation->total_vat,
 
-                        // 🌍 Central Listings Metadata & Currency Injection
-                        'title'            => $listing->title ?? 'N/A',
-                        'price'            => $listing->price ?? 0,
-                        'picture'          => $listing->picture ?? null,
-                        'currency'         => $listing->currency ?? 'MAD',
+                        // Location Specs
+                        'city' => $reservation->city,
+                        'address' => $reservation->address,
+                        'zip' => $reservation->zip,
+                        'country' => $reservation->country,
+
+                        // Vehicle Snapshot Info
+                        'listing_id' => $reservation->listing_id ? (string) $reservation->listing_id : null,
+                        'title' => $listing->title ?? 'N/A',
+                        'price' => $listing->price ?? 0,
+                        'picture' => $listing->picture ?? null,
+                        'currency' => $listing->currency ?? 'MAD',
                     ],
                     'relationships' => [
-                        'user' => [
+                        'seller' => [
                             'data' => [
                                 'type' => 'users',
-                                'id' => $user->id,
+                                'id' => (string) $user->id,
+                            ],
+                        ],
+                        'customer' => [
+                            'data' => [
+                                'type' => 'customers',
+                                'id' => (string) $reservation->customer_id,
                             ],
                         ],
                     ],
@@ -66,51 +87,76 @@ class ReservationController extends JsonApiController
         ]);
     }
 
+    /**
+     * Display detailed specs of a single reservation record.
+     */
     public function show(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $id = $route->model()->id;
+        $id = $route->resourceId();
 
-        // ✅ Lazy eager load the listing table for structural reference parity
-        $reservation = Reservation::with('listing')->where('user_id', $user->id)->findOrFail($id);
+        // Enforce seller isolation boundary
+        $reservation = Reservation::with(['listing', 'customer'])
+            ->where('seller_id', $user->id)
+            ->findOrFail($id);
+
         $listing = $reservation->listing;
 
         return response()->json([
             'data' => [
                 'type' => 'reservations',
-                'id' => $reservation->id,
+                'id' => (string) $reservation->id,
                 'attributes' => [
-                    // 👤 Customer Profile Specs
-                    'name'             => $reservation->name,
-                    'email'            => $reservation->email,
-                    'phone'            => $reservation->phone,
-                    'city'             => $reservation->city ?? 'Casablanca',
-                    'address'          => $reservation->address ?? 'Centre Ville',
-                    'zip'              => $reservation->zip ?? '9000',
-                    'country'          => $reservation->country ?? 'Morocco',
-                    'status'           => $reservation->status,
-                    'created_at'       => $reservation->created_at->toIso8601String(),
+                    'id' => $reservation->id,
+                    'name' => $reservation->name ?? trim("{$reservation->first_name} {$reservation->last_name}"),
+                    'first_name' => $reservation->first_name,
+                    'last_name' => $reservation->last_name,
+                    'email' => $reservation->email,
+                    'phone' => $reservation->phone,
+                    'gender' => $reservation->gender,
+                    'age' => $reservation->age,
+                    'nationality' => $reservation->nationality,
+                    'city' => $reservation->city,
+                    'address' => $reservation->address,
+                    'zip' => $reservation->zip,
+                    'country' => $reservation->country,
+                    'status' => $reservation->status,
+                    'admin_status' => $reservation->admin_status,
+                    'created_at' => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
-                    // 🗓️ Timelines
-                    'reservationstart' => Carbon::parse($reservation->reservationstart)->toIso8601String(),
-                    'reservationsend'   => Carbon::parse($reservation->reservationsend)->toIso8601String(),
+                    // Rental Timelines
+                    'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                    'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
 
-                    // 💰 Financial Parameters
-                    'payment_method'   => $reservation->payment_method,
-                    'total'            => $reservation->total,
-                    'total_paid'       => $reservation->total_paid,
+                    // Financial Parameters
+                    'checkout_id' => $reservation->checkout_id,
+                    'payment_method' => $reservation->payment_method,
+                    'total' => (float) $reservation->total,
+                    'total_paid' => (float) $reservation->total_paid,
+                    'total_vat' => (float) $reservation->total_vat,
 
-                    // 🌍 Central Listings Specifications
-                    'title'            => $listing->title ?? 'N/A',
-                    'price'            => $listing->price ?? 0,
-                    'picture'          => $listing->picture ?? null,
-                    'currency'         => $listing->currency ?? 'MAD',
+                    // Passenger Details
+                    'adults' => $reservation->adults,
+                    'children' => $reservation->children,
+
+                    // Vehicle Specifications Snapshot
+                    'listing_id' => $reservation->listing_id ? (string) $reservation->listing_id : null,
+                    'title' => $listing->title ?? 'N/A',
+                    'price' => $listing->price ?? 0,
+                    'picture' => $listing->picture ?? null,
+                    'currency' => $listing->currency ?? 'MAD',
                 ],
                 'relationships' => [
-                    'user' => [
+                    'seller' => [
                         'data' => [
                             'type' => 'users',
-                            'id' => $user->id,
+                            'id' => (string) $user->id,
+                        ],
+                    ],
+                    'customer' => [
+                        'data' => [
+                            'type' => 'customers',
+                            'id' => (string) $reservation->customer_id,
                         ],
                     ],
                 ],
@@ -118,13 +164,23 @@ class ReservationController extends JsonApiController
         ]);
     }
 
+    /**
+     * Update booking lifecycle status.
+     */
     public function updateStatus(Request $request, $id)
     {
-        $reservation = Reservation::where('user_id', Auth::id())->findOrFail($id);
+        $user = Auth::user();
+
+        $reservation = Reservation::where('seller_id', $user->id)->findOrFail($id);
         $status = $request->input('status');
 
-        // 🔄 Allowed statuses updated to reflect full customer and dashboard pipeline modifications
-        if (in_array($status, ['pending', 'active', 'completed', 'cancelled'])) {
+        $allowedStatuses = [
+            'checking out', 'boosted', 'refunded', 'active',
+            'inactive', 'pending', 'draft', 'archived',
+            'deleted', 'canceled', 'paid', 'completed'
+        ];
+
+        if (in_array($status, $allowedStatuses)) {
             $reservation->status = $status;
             $reservation->save();
         }
@@ -132,7 +188,7 @@ class ReservationController extends JsonApiController
         return response()->json([
             'data' => [
                 'type' => 'reservations',
-                'id' => $reservation->id,
+                'id' => (string) $reservation->id,
                 'attributes' => [
                     'status' => $reservation->status,
                 ],
@@ -140,16 +196,21 @@ class ReservationController extends JsonApiController
         ]);
     }
 
+    /**
+     * Delete a reservation from the vendor's workspace.
+     */
     public function delete(JsonApiRoute $route, Store $store)
     {
+        $user = Auth::user();
         $id = $route->resourceId();
-        $reservation = Reservation::where('user_id', Auth::id())->find($id);
+
+        $reservation = Reservation::where('seller_id', $user->id)->find($id);
 
         if ($reservation) {
             $reservation->delete();
             return response()->json(['message' => 'Reservation deleted successfully'], 200);
         }
 
-        return response()->json(['message' => 'Reservation not found'], 404);
+        return response()->json(['message' => 'Reservation not found or access denied'], 404);
     }
 }
