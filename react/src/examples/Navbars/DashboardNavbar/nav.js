@@ -49,7 +49,7 @@ export default function Nav({ open, onClose, userDetails = {} }) {
     try {
       await AuthService.logout();
       authContext.logout();
-      navigate(`/`);
+      navigate(`/auth/login`);
     } catch (err) {
       console.error(err);
     }
