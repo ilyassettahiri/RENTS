@@ -35,7 +35,7 @@ function GradientLineChart({ title, description, height, chart }) {
       ? chart.datasets.map((dataset) => ({
           ...dataset,
           tension: 0.4,
-          pointRadius: 0,
+          pointRadius: 3,
           borderWidth: 3,
           borderColor: colors[dataset.color]
             ? colors[dataset.color || "dark"].main

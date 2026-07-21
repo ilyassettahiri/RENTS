@@ -257,7 +257,7 @@ export default function CheckoutView({ params }) {
                   }
                   sx={{ mb: 3 }}
                 >
-                  {t('Have an account? Log in for faster checkout and instant order tracking.')}
+                  {t('Have an account? Log in for faster checkout.')}
                 </Alert>
               )}
 

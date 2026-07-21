@@ -36,6 +36,8 @@ return new class extends Migration
             // Relations & Foreign Constraints
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter who wrote the review
 
+            $table->foreignId('reservation_id')->unique()->constrained('reservations')->cascadeOnDelete();
+
             // FIXED: Added seller_id to allow agencies to pull all their fleet feedback via a single flat query
             $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
 

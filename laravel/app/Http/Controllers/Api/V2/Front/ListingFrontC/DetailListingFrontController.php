@@ -9,47 +9,72 @@ use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use App\Models\Review;
 use App\Models\Reviewreply;
 use App\Models\Listing;
+use App\Models\Reservation;
+
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
 class DetailListingFrontController extends JsonApiController
 {
-    /**
-     * Submit a customer review bound to the listing and vendor workspace.
-     */
+
+
     public function createReview(Request $request, $category, $url)
     {
-        // Validate public review payload
+        $user = Auth::user();
+
+        // 1. Require Authentication
+        if (!$user) {
+            return response()->json([
+                'message' => 'You must be logged in to leave a review.'
+            ], 401);
+        }
+
+        // 2. Validate input fields
         $validatedData = $request->validate([
-            'name'        => 'required|string|max:255',
-            'email'       => 'required|email|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required|string|max:500',
             'rating'      => 'required|numeric|min:1|max:5',
         ]);
 
-        // Resolve target listing from central catalog
+        // 3. Resolve target listing
         $listing = Listing::where('category', $category)
             ->where('url', $url)
             ->firstOrFail();
 
-        $sellerId = $listing->user_id; // Owning vendor ID
+        // 4. Verify Completed Booking Eligibility
+        // Checks if user has a reservation for this listing that is finished and not yet reviewed
+        $eligibleReservation = Reservation::where('listing_id', $listing->id)
+            ->where('user_id', $user->id)
+            ->whereIn('status', ['completed', 'paid', 'active'])
+            ->whereDoesntHave('review') // Guarantees 1 review per reservation
+            ->latest()
+            ->first();
 
-        // Persist review with seller isolation boundary
+        if (!$eligibleReservation) {
+            return response()->json([
+                'message' => 'Only verified customers who have completed a booking for this item can leave a review.'
+            ], 403);
+        }
+
+        $sellerId = $listing->user_id;
+
+        // 5. Create Verified Review
         $review = Review::create([
-            'seller_id'      => $sellerId,        // ⚡ Scopes review to vendor workspace
-            'user_id'        => Auth::id(),        // Optional auth customer or null
+            'seller_id'      => $sellerId,
+            'user_id'        => $user->id,
             'listing_id'     => $listing->id,
+            'reservation_id' => $eligibleReservation->id, // ⚡ Tied directly to verified booking
             'onlinestore_id' => $listing->onlinestore_id ?? $sellerId,
 
-            'name'           => $validatedData['name'],
-            'email'          => $validatedData['email'],
+            'name'           => $user->name,
+            'email'          => $user->email,
             'rating'         => $validatedData['rating'],
             'description'    => $validatedData['description'],
-            'status'         => 'active',
-            'admin_status'   => 'pending',
+            'status'         => 'approved',
+            'admin_status'   => 'approved',
         ]);
 
         return response()->json([
+            'success' => true,
             'data' => [
                 'type'       => $category,
                 'id'         => (string) $review->id,
@@ -62,8 +87,9 @@ class DetailListingFrontController extends JsonApiController
                     'created_at'  => $review->created_at ? $review->created_at->toIso8601String() : null,
                 ],
             ],
-        ]);
+        ], 201);
     }
+
 
     /**
      * Retrieve listing image gallery media records.

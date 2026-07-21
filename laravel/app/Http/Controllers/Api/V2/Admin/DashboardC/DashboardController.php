@@ -21,6 +21,11 @@ class DashboardController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
+
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated.'], 401);
+        }
+
         $now = Carbon::now();
 
         // 📊 Today's reservation velocity for this seller
@@ -33,23 +38,23 @@ class DashboardController extends JsonApiController
             ->whereMonth('created_at', $now->month)
             ->count();
 
-        // 💰 Revenue calculations from confirmed/completed transactions
+        // 💰 Allowed statuses that count towards active business revenue
+        $revenueStatuses = ['paid', 'completed', 'active', 'pending', 'boosted', 'checking out'];
+
+        // 💰 Revenue calculations: Sum total_paid if non-zero, otherwise fall back to 'total' column
         $totalRevenueToday = Reservation::where('seller_id', $user->id)
-            ->whereIn('status', ['paid', 'completed', 'active'])
+            ->whereIn('status', $revenueStatuses)
             ->whereDate('created_at', Carbon::today())
-            ->sum('total_paid');
+            ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
         $totalRevenueThisMonth = Reservation::where('seller_id', $user->id)
-            ->whereIn('status', ['paid', 'completed', 'active'])
+            ->whereIn('status', $revenueStatuses)
             ->whereYear('created_at', $now->year)
             ->whereMonth('created_at', $now->month)
-            ->sum('total_paid');
+            ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
         // 📈 Daily Breakdown: Current Month
-        $currentMonthReservations = Reservation::select(
-                DB::raw('DATE(created_at) as date'),
-                DB::raw('COUNT(*) as count')
-            )
+        $currentMonthReservations = Reservation::selectRaw('DATE(created_at) as date, COUNT(*) as count')
             ->where('seller_id', $user->id)
             ->whereYear('created_at', $now->year)
             ->whereMonth('created_at', $now->month)
@@ -58,10 +63,7 @@ class DashboardController extends JsonApiController
 
         // 📈 Daily Breakdown: Last Month
         $lastMonthDate = $now->copy()->subMonth();
-        $lastMonthReservations = Reservation::select(
-                DB::raw('DATE(created_at) as date'),
-                DB::raw('COUNT(*) as count')
-            )
+        $lastMonthReservations = Reservation::selectRaw('DATE(created_at) as date, COUNT(*) as count')
             ->where('seller_id', $user->id)
             ->whereYear('created_at', $lastMonthDate->year)
             ->whereMonth('created_at', $lastMonthDate->month)
@@ -69,17 +71,13 @@ class DashboardController extends JsonApiController
             ->get();
 
         // 🗓️ Monthly Breakdown: Current Year
-        $reservationsPerMonthThisYear = Reservation::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('COUNT(*) as count')
-            )
+        $reservationsPerMonthThisYear = Reservation::selectRaw('MONTH(created_at) as month, COUNT(*) as count')
             ->where('seller_id', $user->id)
             ->whereYear('created_at', $now->year)
             ->groupBy(DB::raw('MONTH(created_at)'))
             ->get();
 
         // 🏆 Top 5 listings owned by this user (listings.user_id = $user->id)
-        // filtered by bookings bound to this seller (reservations.seller_id = $user->id)
         $listings = Listing::where('user_id', $user->id)
             ->whereHas('reservations', function ($query) use ($user, $now) {
                 $query->where('seller_id', $user->id)
@@ -128,7 +126,8 @@ class DashboardController extends JsonApiController
                     'topListingsThisMonths' => $listings->map(fn($l) => [
                         'id'         => (string) $l->id,
                         'title'      => $l->title,
-                        'price'      => (float) $l->price,
+                        'booking_count' => (int) ($l->booking_count ?? 0),
+                        'price'      => (float) ($l->price ?? 0),
                         'currency'   => $l->currency ?? 'DH',
                         'status'     => $l->status ?? 'pending',
                         'picture'    => $l->picture,

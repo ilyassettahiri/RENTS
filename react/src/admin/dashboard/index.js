@@ -43,6 +43,7 @@ function Dashboard() {
 
     return attributes.topListingsThisMonths.map((listing) => ({
       title: [listing.picture, listing.title],
+      reservations: `${listing.booking_count || 0} ${t("bookings")}`, 
       price: `${parseFloat(listing.price).toFixed(2)} ${listing.currency || 'dh'}`,
       status: listing.status || "Active",
     }));
@@ -56,7 +57,8 @@ function Dashboard() {
     return attributes?.lastMonthReservationHistory || [];
   }, [attributes]);
 
-  // Construct chart coordinate lines safely
+  
+
   const chartData = useMemo(() => {
     const labels = currentMonthReservations.map((item) => {
       try {
@@ -66,18 +68,23 @@ function Dashboard() {
       }
     });
 
+    const currentData = currentMonthReservations.map((item) => item.count);
+    
+    // ⚡ FIX: Map lastMonthReservations to match the labels length so Chart.js doesn't crash/offset
+    const lastData = labels.map((_, index) => lastMonthReservations[index]?.count || 0);
+
     return {
       labels: labels.length ? labels : [format(new Date(), "dd MMM")],
       datasets: [
         {
           label: t("Current Month"),
           color: "info",
-          data: currentMonthReservations.map((item) => item.count),
+          data: currentData.length ? currentData : [0],
         },
         {
           label: t("Last Month"),
           color: "dark",
-          data: lastMonthReservations.map((item) => item.count),
+          data: lastData,
         },
       ],
     };
