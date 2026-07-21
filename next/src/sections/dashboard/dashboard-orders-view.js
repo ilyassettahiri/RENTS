@@ -59,7 +59,7 @@ export default function DashboardOrdersPage() {
     // Fetch data using useQuery
     const { data: rawOrdersData, isLoading: isOrdersLoading, error: ordersError } = useQuery({
       queryKey: ['orders'],
-      queryFn: () => CrudService.getReservations(),
+      queryFn: () => CrudService.getCustomerReservations(),
       onError: (error) => {
         console.error('Failed to fetch listing:', error);
       },

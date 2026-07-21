@@ -156,6 +156,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   }, [isProfileLoading, isAuthenticated, userId, isRoleLoading, userRole]);
 
   const contextValue = useMemo(() => ({
+    user: profile,
     isAuthenticated,
     setIsAuthenticated,
     userId,
@@ -166,7 +167,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     logout,
     selectedCategory,
     handleCategoryClick,
-  }), [isAuthenticated, userId, userRole, emailVerified, combinedLoading, login, logout, selectedCategory, handleCategoryClick]);
+  }), [isAuthenticated, userId, userRole, emailVerified, profile, combinedLoading, login, logout, selectedCategory, handleCategoryClick]);
 
   return (
     <AuthContext.Provider value={contextValue}>

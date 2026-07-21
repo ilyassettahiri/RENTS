@@ -706,12 +706,17 @@ class CrudService {
     };
 
     // Reservation requests
-    getReservationFront = async (category, url) => {
-      const reservationfrontEndpoint = `checkout/${category}/${url}`;
+    getCheckoutDetails = async (category, url) => {
+      const reservationfrontEndpoint = `checkoutdetails/${category}/${url}`;
       return HttpService.get(reservationfrontEndpoint);
     };
 
 
+
+    getCustomerReservations = async () => {
+      const reservationfrontEndpoint = `customer/reservations`;
+      return HttpService.get(reservationfrontEndpoint);
+    };
 
 
     createReservationFront = async (payload,category, url) => {

@@ -317,9 +317,9 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('chat/createconversation', [MessageFrontController::class, 'createConversation']);
 
     // Checkout Transitions
-    Route::get('checkout/{category}/{url}', [ReservationFrontController::class, 'getReservation']);
     Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);
     Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount']);
+    Route::get('customer/reservations', [ReservationFrontController::class, 'getCustomerReservations']);
 
     // Interactive CMS Content Creators
     Route::post('blogs/category', [DetailBlogController::class, 'createBlogCategory']);
@@ -412,6 +412,9 @@ Route::prefix('v2')->group(function () {
     Route::get('article/{url}', [ArticleController::class, 'getArticle']);
     Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
     Route::get('blogsdata', [DetailBlogController::class, 'index']);
+
+    Route::get('checkoutdetails/{category}/{url}', [ReservationFrontController::class, 'getCheckoutDetails']);
+
 
     Route::get('services/{url}', [ServicePageController::class, 'getService']);
     Route::get('servicepic/{url}', [ServicePageController::class, 'getServicepic']);

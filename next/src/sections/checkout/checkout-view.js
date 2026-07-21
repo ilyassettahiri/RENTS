@@ -5,20 +5,24 @@ import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useQuery } from '@tanstack/react-query';
-
-import CrudService from 'src/services/cruds-service';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useContext } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+
+import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ShippingFormSkeleton from 'src/sections/checkout/shipping-form-skeleton';
 import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-skeleton';
@@ -46,7 +50,6 @@ const CheckoutSchema = Yup.object().shape({
     email: Yup.string().required('Email is required').email('Email is invalid'),
     fullAddress: Yup.string().required('Moroccan stay name or drop-off location is required'),
   }),
-  // Optional conditional schema hooks can be bound here if online validation becomes strict
 });
 
 const defaultValues = {
@@ -74,12 +77,25 @@ const defaultValues = {
 
 const getTodayDate = () => new Date();
 
+// Helper function to calculate age from birthday string (e.g., '1995-06-12')
+const calculateAge = (birthday) => {
+  if (!birthday) return '';
+  const birthDate = new Date(birthday);
+  if (Number.isNaN(birthDate.getTime())) return '';
+  const ageDifMs = Date.now() - birthDate.getTime();
+  const ageDate = new Date(ageDifMs);
+  return Math.abs(ageDate.getUTCFullYear() - 1970);
+};
+
 export default function CheckoutView({ params }) {
   const router = useRouter();
   const { category, url } = params;
-  const { currentLang } = useTranslate();
+  const { currentLang, t } = useTranslate();
   const paths = getPaths(currentLang.value);
   const sameBilling = useBoolean();
+
+  // 1. Consume AuthContext state
+  const { user, isAuthenticated } = useContext(AuthContext);
 
   const [departureDay, setDepartureDay] = useState(() => [getTodayDate(), getTodayDate()]);
 
@@ -87,7 +103,7 @@ export default function CheckoutView({ params }) {
     queryKey: ['reservation', category, url],
     queryFn: async () => {
       try {
-        return await CrudService.getReservationFront(category, url);
+        return await CrudService.getCheckoutDetails(category, url);
       } catch (err) {
         console.error('Failed to fetch listing context:', err);
         throw err;
@@ -97,7 +113,7 @@ export default function CheckoutView({ params }) {
 
   const memoizedReservationData = useMemo(() => {
     if (reservationError) {
-      return { attributes: { title: 'Error', price: 0, picture: '', category: '', url: '' } };
+      return { attributes: { title: '', price: 0, picture: '', category: '', url: '' } };
     }
     return reservationData?.data || null;
   }, [reservationData, reservationError]);
@@ -120,6 +136,38 @@ export default function CheckoutView({ params }) {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
+
+  // 2. Pre-fill form fields when user is authenticated
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      // Extract attributes from JSON:API structure or direct object
+      const attrs = user?.attributes || user || {};
+
+      const fullName = attrs.name || '';
+
+
+      const nameParts = fullName.trim().split(' ');
+      const firstName = attrs.first_name || nameParts[0] || '';
+      const lastName = attrs.last_name || nameParts.slice(1).join(' ') || '';
+      const userAge = attrs.age || calculateAge(attrs.birthday);
+
+      // Pass direct object to react-hook-form reset()
+      reset({
+        ...defaultValues,
+        billingAddress: {
+          name: firstName,
+          lastName,
+          email: attrs.email || '',
+          phoneNumber: attrs.phone_number || attrs.phone || '',
+          gender: attrs.gender || '',
+          age: userAge !== '' ? userAge : '',
+          nationality: attrs.nationality || attrs.country || '',
+          city: attrs.city || '',
+          fullAddress: attrs.address || '',
+        },
+      });
+    }
+  }, [user, isAuthenticated, reset]);
 
   const onSubmit = handleSubmit(async (formData) => {
     try {
@@ -156,21 +204,7 @@ export default function CheckoutView({ params }) {
     }
   });
 
-  const renderContent = category === 'jobs' ? (
-    <>
-      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-      <StepLabel title="Upload your CV" step="2" />
-      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-      <StepLabel title="Payment Methods" step="3" />
-      <CheckOutPaymentForm />
-    </>
-  ) : (
-    <>
-      <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
-      <StepLabel title="Payment Methods" step="2" />
-      <CheckOutPaymentForm />
-    </>
-  );
+
 
   return (
     <Container
@@ -186,6 +220,47 @@ export default function CheckoutView({ params }) {
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
             <Stack>
+              {/* 3. Guest Login / Register Prompt Banner */}
+              {!isAuthenticated && (
+                <Alert
+                  severity="info"
+                  action={
+                    <Stack direction="row" spacing={1}>
+                      <Button
+                        color="inherit"
+                        size="small"
+                        onClick={() =>
+                          router.push(
+                            `/en/auth/login?returnTo=${encodeURIComponent(
+                              typeof window !== 'undefined' ? window.location.pathname : ''
+                            )}`
+                          )
+                        }
+                      >
+                        {t('Login')}
+                      </Button>
+                      <Button
+                        color="primary"
+                        variant="contained"
+                        size="small"
+                        onClick={() =>
+                          router.push(
+                            `/en/auth/register?returnTo=${encodeURIComponent(
+                              typeof window !== 'undefined' ? window.location.pathname : ''
+                            )}`
+                          )
+                        }
+                      >
+                        {t('Register')}
+                      </Button>
+                    </Stack>
+                  }
+                  sx={{ mb: 3 }}
+                >
+                  {t('Have an account? Log in for faster checkout and instant order tracking.')}
+                </Alert>
+              )}
+
               <StepLabel title="Personal & Delivery Information" step="1" />
 
               {isLoading ? (
@@ -197,7 +272,7 @@ export default function CheckoutView({ params }) {
                 />
               )}
 
-              {renderContent}
+
             </Stack>
           </Grid>
 

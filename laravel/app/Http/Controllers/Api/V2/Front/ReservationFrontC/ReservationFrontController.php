@@ -12,15 +12,91 @@ use App\Models\Listing;
 use App\Models\Reservation;
 use App\Models\Customer;
 use App\Models\Discount;
+use App\Models\User;
 use App\Jobs\BroadcastReservationJob;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 
-class ReservationFrontController extends JsonApiController
+class ReservationFrontController extends Controller
 {
+    /**
+     * Retrieve ONLY reservations made BY the authenticated user as a customer/renter.
+     */
+    public function getCustomerReservations(Request $request)
+    {
+        $authUser = Auth::user();
+
+        if (!$authUser) {
+            return response()->json([
+                'data' => [],
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        // 🎯 Query bookings belonging to the user (by user_id OR registered email)
+        // 🚫 Explicitly exclude bookings where seller_id matches auth ID to prevent sellers seeing store orders here
+        $reservations = Reservation::with(['listing.listingsimg', 'listing.user'])
+            ->where('seller_id', '!=', $authUser->id)
+            ->where(function ($query) use ($authUser) {
+                $query->where('user_id', $authUser->id)
+                      ->orWhere('email', $authUser->email);
+            })
+            ->latest()
+            ->get();
+
+        $formattedData = $reservations->map(function ($reservation) {
+            $listing = $reservation->listing;
+
+            return [
+                'type' => 'reservations',
+                'id'   => (string) $reservation->id,
+                'attributes' => [
+                    'id'               => $reservation->id,
+                    'checkout_id'      => $reservation->checkout_id,
+                    'status'           => $reservation->status ?? 'pending',
+                    'admin_status'     => $reservation->admin_status ?? 'pending',
+                    'payment_method'   => $reservation->payment_method,
+                    'total'            => (float) $reservation->total,
+                    'total_paid'       => (float) $reservation->total_paid,
+                    'reservationstart' => $reservation->reservationstart,
+                    'reservationsend'   => $reservation->reservationsend,
+                    'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
+
+                    'customer_info' => [
+                        'first_name'   => $reservation->first_name,
+                        'last_name'    => $reservation->last_name,
+                        'email'        => $reservation->email,
+                        'phone'        => $reservation->phone,
+                        'city'         => $reservation->city,
+                    ],
+
+                    'listing' => $listing ? [
+                        'id'        => (string) $listing->id,
+                        'title'     => $listing->title ?? 'N/A',
+                        'price'     => (float) ($listing->price ?? 0),
+                        'currency'  => $listing->currency ?? 'MAD',
+                        'city'      => $listing->city,
+                        'category'  => $listing->category,
+                        'url'       => $listing->url,
+                        'per'       => $listing->per ?? 'day',
+                        'picture'   => $listing->picture ?? optional($listing->listingsimg->first())->picturesmall,
+                        'seller'    => $listing->user ? [
+                            'id'    => (string) $listing->user->id,
+                            'name'  => $listing->user->name,
+                            'phone' => $listing->user->phone_number,
+                        ] : null,
+                    ] : null,
+                ],
+            ];
+        });
+
+        return response()->json([
+            'data' => $formattedData,
+        ]);
+    }
+
     /**
      * Fetch listing specifications for the frontend checkout drawer.
      */
-    public function getReservation(Request $request, $category, $url)
+    public function getCheckoutDetails(Request $request, $category, $url)
     {
         $listing = Listing::where('category', $category)
             ->where('url', $url)
@@ -55,11 +131,10 @@ class ReservationFrontController extends JsonApiController
     }
 
     /**
-     * Create a public storefront reservation and bind it to the vendor's CRM.
+     * Create a public storefront reservation with auto-linking support for guest checkout.
      */
     public function createReservation(Request $request, $category, $url)
     {
-        // 🎯 Validate tourist demographics and checkout specifications
         $validatedData = $request->validate([
             'name'             => 'required|string|max:255',
             'lastName'         => 'required|string|max:255',
@@ -75,7 +150,6 @@ class ReservationFrontController extends JsonApiController
             'reservationsend'   => 'required|date',
         ]);
 
-        // Resolve listing record from global index
         $listing = Listing::where('category', $category)
             ->where('url', $url)
             ->first();
@@ -84,9 +158,14 @@ class ReservationFrontController extends JsonApiController
             return response()->json(['message' => 'Listing not found'], 404);
         }
 
-        $sellerId = $listing->user_id; // Vendor/Owner ID
+        $sellerId = $listing->user_id; // Vendor/Merchant ID
 
-        // Standardize timestamps
+        // 🔍 Auto-Link Strategy:
+        // 1. Check if user is currently authenticated
+        // 2. Fall back to finding an existing User record with this email
+        $existingUser = User::where('email', $validatedData['email'])->first();
+        $resolvedUserId = Auth::id() ?? ($existingUser ? $existingUser->id : null);
+
         $start = Carbon::parse($validatedData['reservationstart']);
         $end = Carbon::parse($validatedData['reservationsend']);
 
@@ -111,7 +190,7 @@ class ReservationFrontController extends JsonApiController
                 'email'     => $validatedData['email'],
             ],
             [
-                'user_id'     => $sellerId,
+                'user_id'     => $resolvedUserId, // 🎯 Bound to user ID (or null for new guest)
                 'listing_id'  => $listing->id,
                 'first_name'  => $validatedData['name'],
                 'last_name'   => $validatedData['lastName'],
@@ -126,11 +205,11 @@ class ReservationFrontController extends JsonApiController
             ]
         );
 
-        // 📝 2. Establish reservation bound to listing, customer, and seller_id
+        // 📝 2. Establish reservation record
         $reservation = Reservation::create([
-            'seller_id'        => $sellerId,        // ⚡ Hardened multi-tenant isolation key
-            'customer_id'      => $customer->id,    // ⚡ Relational linkage to local vendor CRM
-            'user_id'          => $sellerId,
+            'seller_id'        => $sellerId,           // Multi-tenant vendor ownership key
+            'customer_id'      => $customer->id,       // Relation to vendor CRM profile
+            'user_id'          => $resolvedUserId,     // 🎯 Renter's account ID (or null for true guests)
             'listing_id'       => $listing->id,
             'onlinestore_id'   => $listing->onlinestore_id ?? $sellerId,
 
@@ -171,14 +250,13 @@ class ReservationFrontController extends JsonApiController
                     'total_paid'     => (float) $reservation->total_paid,
                     'days'           => $rentalDays,
                     'status'         => $reservation->status,
+                    'is_guest'       => is_null($resolvedUserId), // 💡 Hint for frontend to suggest account creation
                 ],
             ],
         ]);
     }
 
-    /**
-     * Verify promotional discount code eligibility for a specific listing.
-     */
+
     public function checkDiscount(Request $request)
     {
         $validatedData = $request->validate([
@@ -192,7 +270,6 @@ class ReservationFrontController extends JsonApiController
             return response()->json(['error' => 'Listing not found.'], 404);
         }
 
-        // Validate discount scoped to the same seller workspace
         $discount = Discount::where('code', $validatedData['discount_code'])
             ->where('seller_id', $listing->user_id)
             ->first();

@@ -57,6 +57,7 @@ class UserController extends JsonApiController
                     'id' => $user->id,
                     'email_verified_at' => $user->email_verified_at,
 
+                    'age' => $user->age,
                     'city' => $user->city,
                     'birthday' => $user->birthday,
                     'gender' => $user->gender,
@@ -153,6 +154,9 @@ class UserController extends JsonApiController
                     'id' => $user->id,
                     'birthday' => $user->birthday,
                     'gender' => $user->gender,
+                    'age' => $user->age,
+
+
 
                     'phone_number' => $user->phone_number,
                     'zip' => $user->zip,
