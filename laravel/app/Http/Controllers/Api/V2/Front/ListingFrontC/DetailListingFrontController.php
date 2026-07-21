@@ -91,6 +91,57 @@ class DetailListingFrontController extends JsonApiController
     }
 
 
+
+    /**
+     * Create a persistent reply on a review thread (requires authenticated user).
+     */
+    public function createReviewReply(Request $request, $category, $url, $reviewId)
+    {
+        $user = Auth::user();
+
+        // 1. Require Authentication
+        if (!$user) {
+            return response()->json([
+                'message' => 'You must be logged in to reply to a review.'
+            ], 401);
+        }
+
+        $review = Review::findOrFail($reviewId);
+
+        $validatedData = $request->validate([
+            'message' => 'required|string|max:255',
+        ]);
+
+        $reviewReply = Reviewreply::create([
+            'review_id'    => $review->id,
+            'user_id'      => $user->id,
+            'message'      => $validatedData['message'],
+            'name'         => $user->name,
+            'email'        => $user->email,
+            'picture'      => $user->profile_image ?? $user->picture ?? null,
+            'status'       => 'active',
+            'admin_status' => 'accepted',
+        ]);
+
+        return response()->json([
+            'data' => [
+                'type'       => $category,
+                'id'         => (string) $reviewReply->id,
+                'attributes' => [
+                    'id'         => $reviewReply->id,
+                    'review_id'  => (string) $review->id,
+                    'name'       => $user->name,
+                    'message'    => $reviewReply->message,
+                    'picture'    => $reviewReply->picture,
+                    'created_at' => $reviewReply->created_at ? $reviewReply->created_at->toIso8601String() : null,
+                ],
+            ],
+        ], 201);
+    }
+
+
+
+
     /**
      * Retrieve listing image gallery media records.
      */
@@ -111,56 +162,48 @@ class DetailListingFrontController extends JsonApiController
         ]);
     }
 
-    /**
-     * Atomically increment the helpful/like counter on a review.
-     */
-    public function addToHelpful(Request $request, $category, $url, $reviewId)
+
+
+    public function createReviewHelpful(Request $request, $category, $url, $reviewId)
     {
+        $user = Auth::user();
+
+        // 1. Require Authentication
+        if (!$user) {
+            return response()->json([
+                'message' => 'You must be logged in to mark a review as helpful.'
+            ], 401);
+        }
+
+        // 2. Find review
         $review = Review::findOrFail($reviewId);
 
-        // Atomic DB execution to handle concurrent upvotes safely
-        $review->increment('like');
+        // 3. Check if user already liked this review
+        $alreadyLiked = $review->likedUsers()->where('user_id', $user->id)->exists();
+
+        if ($alreadyLiked) {
+            // ⚡ Unlike: Remove user record and decrement 'like'
+            $review->likedUsers()->detach($user->id);
+
+            if ((int) $review->like > 0) {
+                $review->decrement('like');
+            }
+
+            $liked = false;
+        } else {
+            // ⚡ Like: Add user record and increment 'like'
+            $review->likedUsers()->attach($user->id);
+            $review->increment('like');
+
+            $liked = true;
+        }
 
         return response()->json([
             'success' => true,
-            'likes'   => (int) $review->like,
+            'liked'   => $liked,
+            'likes'   => (int) $review->fresh()->like,
         ]);
     }
 
-    /**
-     * Create a persistent reply on a review thread.
-     */
-    public function createReviewReply(Request $request, $category, $url, $reviewId)
-    {
-        $review = Review::findOrFail($reviewId);
-        $user = Auth::user();
 
-        $validatedData = $request->validate([
-            'message' => 'required|string|max:255',
-        ]);
-
-        $reviewReply = Reviewreply::create([
-            'review_id' => $review->id,
-            'user_id'   => $user->id,
-            'message'   => $validatedData['message'],
-            'name'      => $user->name,
-            'email'     => $user->email,
-            'picture'   => $user->profile_image ?? $user->picture ?? null,
-        ]);
-
-        return response()->json([
-            'data' => [
-                'type'       => $category,
-                'id'         => (string) $reviewReply->id,
-                'attributes' => [
-                    'id'         => $reviewReply->id,
-                    'review_id'  => (string) $review->id,
-                    'name'       => $user->name,
-                    'message'    => $reviewReply->message,
-                    'picture'    => $reviewReply->picture,
-                    'created_at' => $reviewReply->created_at ? $reviewReply->created_at->toIso8601String() : null,
-                ],
-            ],
-        ]);
-    }
 }

@@ -64,4 +64,9 @@ class Review extends Model
     }
 
 
+    public function likedUsers()
+    {
+        return $this->belongsToMany(User::class, 'review_likes')->withTimestamps();
+    }
+
 }

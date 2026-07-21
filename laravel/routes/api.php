@@ -299,7 +299,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
 
     // Engagement Interactivity
     Route::post('reviews/{category}/{url}', [DetailListingFrontController::class, 'createReview']);
-    Route::post('helpful/{category}/{url}/reviews/{reviewId}/like', [DetailListingFrontController::class, 'addToHelpful']);
+    Route::post('helpful/{category}/{url}/reviews/{reviewId}/like', [DetailListingFrontController::class, 'createReviewHelpful']);
     Route::post('reviews/{category}/{url}/reviews/{reviewId}/reply', [DetailListingFrontController::class, 'createReviewReply']);
 
     // Favorites Mechanics

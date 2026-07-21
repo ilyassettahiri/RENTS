@@ -78,7 +78,7 @@ export default function ThankYouView({ params }) {
                 size="small"
                 onClick={() =>
                   router.push(
-                    `/en/auth/login?returnTo=${encodeURIComponent('/dashboard/user/reservations')}`
+                    `/en/auth/login?returnTo=${encodeURIComponent('/dashboard/reservations')}`
                   )
                 }
               >
@@ -90,7 +90,7 @@ export default function ThankYouView({ params }) {
                 size="small"
                 onClick={() =>
                   router.push(
-                    `/en/auth/register?returnTo=${encodeURIComponent('/dashboard/user/reservations')}`
+                    `/en/auth/register?returnTo=${encodeURIComponent('/dashboard/reservations')}`
                   )
                 }
               >
@@ -155,7 +155,7 @@ export default function ThankYouView({ params }) {
         {isAuthenticated ? (
           <Button
             component={RouterLink}
-            href="/dashboard/user/reservations"
+            href="/en/dashboard/reservations"
             variant="contained"
             size="large"
             color="primary"

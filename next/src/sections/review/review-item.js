@@ -1,19 +1,20 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
-// Removed MUI's Rating import since we'll use our custom stars
-
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+
 import { useBoolean } from 'src/hooks/use-boolean';
+import useAuthDialog from 'src/hooks/use-authdialog';
+import LoginDialog from 'src/sections/auth/login-dialog';
 import { fDate } from 'src/utils/format-time';
 import CrudService from 'src/services/cruds-service';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
@@ -32,16 +33,69 @@ export default function ReviewItem({
   profile_image = '',
   helpful = 0,
   replies = [],
-  onLike,
   category,
   url,
+  onLike,
   onNewReply,
 }) {
   const replyOpen = useBoolean();
   const [replyMessage, setReplyMessage] = useState('');
+  const [helpfulCount, setHelpfulCount] = useState(helpful);
   const { t } = useTranslation();
 
+  // ⚡ Keep local counter synced if parent props change
+  useEffect(() => {
+    setHelpfulCount(helpful);
+  }, [helpful]);
 
+  const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
+
+  // ⚡ Resilient Optimistic Update with safe API parsing
+  const handleLike = useCallback(() => {
+    requireAuth(async () => {
+      // 1. Optimistic increment
+      setHelpfulCount((prev) => {
+        const next = prev + 1;
+        if (onLike) onLike(id, next);
+        return next;
+      });
+
+      try {
+        const response = await CrudService.createReviewHelpful({}, category, url, id);
+
+        // Safely extract payload whether response is raw Axios or res.data
+        const resData = response?.data ?? response;
+        const serverLikes = resData?.likes ?? resData?.helpful;
+
+        if (resData?.success || typeof serverLikes === 'number') {
+          const finalCount = Number(serverLikes);
+          setHelpfulCount(finalCount);
+          if (onLike) onLike(id, finalCount);
+        } else {
+          // Revert if server explicitly returned failure
+          setHelpfulCount((prev) => {
+            const reverted = Math.max(0, prev - 1);
+            if (onLike) onLike(id, reverted);
+            return reverted;
+          });
+        }
+      } catch (error) {
+        console.error('Failed to like review:', error);
+        // Revert on network error
+        setHelpfulCount((prev) => {
+          const reverted = Math.max(0, prev - 1);
+          if (onLike) onLike(id, reverted);
+          return reverted;
+        });
+      }
+    });
+  }, [requireAuth, category, url, id, onLike]);
+
+  const handleToggleReply = useCallback(() => {
+    requireAuth(() => {
+      replyOpen.onToggle();
+    });
+  }, [requireAuth, replyOpen]);
 
   const handleReplySubmit = async () => {
     try {
@@ -84,12 +138,9 @@ export default function ReviewItem({
           >
             <Typography variant="subtitle2">{name}</Typography>
 
-            {/* Replace MUI's Rating with custom star display */}
             {!hasReply && (
               <Stack direction="row" spacing={0.5}>
                 {Array.from({ length: 5 }).map((_, index) => {
-                  // For a review rating of 3.5, stars at index 0, 1, and 2 will be filled.
-                  // (For simplicity, we are not handling half stars here.)
                   const starColor = rating > index ? '#FFAB00' : '#ccc';
                   return <StarFilledIcon key={index} width={20} color={starColor} />;
                 })}
@@ -117,8 +168,8 @@ export default function ReviewItem({
 
           {!hasReply && (
             <Stack direction="row" alignItems="center" spacing={2} sx={{ mt: 2 }}>
-              <Button size="small" color="inherit" onClick={() => onLike(id)}>
-                {t('Helpful')} ({helpful})
+              <Button size="small" color="inherit" onClick={handleLike}>
+                {t('Helpful')} ({helpfulCount})
               </Button>
 
               <Box
@@ -133,7 +184,7 @@ export default function ReviewItem({
               <Button
                 size="small"
                 color={replyOpen.value ? 'primary' : 'inherit'}
-                onClick={replyOpen.onToggle}
+                onClick={handleToggleReply}
               >
                 {t('Reply')}
               </Button>
@@ -161,7 +212,7 @@ export default function ReviewItem({
                 <Stack key={reply.id} direction="row" sx={{ mt: 2 }}>
                   <Avatar
                     alt={reply.name}
-                    src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${reply.profile_image}`}
+                    src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${reply.profile_image || reply.picture}`}
                     sx={{ width: AVATAR_SIZE, height: AVATAR_SIZE, mr: 2.5 }}
                   />
                   <Box>
@@ -179,12 +230,14 @@ export default function ReviewItem({
       </Stack>
 
       <Divider sx={{ ml: 'auto', width: WIDTH }} />
+
+      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
     </>
   );
 }
 
 ReviewItem.propTypes = {
-  id: PropTypes.string.isRequired,
+  id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   name: PropTypes.string.isRequired,
   hasReply: PropTypes.bool,
   rating: PropTypes.number.isRequired,
@@ -193,18 +246,18 @@ ReviewItem.propTypes = {
   tagUser: PropTypes.string,
   profile_image: PropTypes.string,
   createdAt: PropTypes.instanceOf(Date).isRequired,
-  onLike: PropTypes.func.isRequired,
   category: PropTypes.string.isRequired,
   url: PropTypes.string.isRequired,
+  onLike: PropTypes.func,
   onNewReply: PropTypes.func.isRequired,
   replies: PropTypes.arrayOf(
     PropTypes.shape({
-      id: PropTypes.string.isRequired,
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       name: PropTypes.string.isRequired,
       picture: PropTypes.string,
       profile_image: PropTypes.string,
       message: PropTypes.string.isRequired,
       created_at: PropTypes.string.isRequired,
     })
-  ).isRequired,
+  ),
 };

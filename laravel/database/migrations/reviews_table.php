@@ -24,8 +24,7 @@ return new class extends Migration
 
             // Review Content
             $table->text('description')->nullable();
-            $table->string('like')->nullable(); // Can be used for short summaries like "Great scooter!" or "Clean villa"
-
+            $table->unsignedInteger('like')->default(0);
             // FIXED: Switched to unsigned decimal with precise boundaries (e.g., 4.5 stars)
             $table->decimal('rating', 2, 1);
 
