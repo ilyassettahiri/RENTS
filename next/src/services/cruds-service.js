@@ -691,8 +691,8 @@ class CrudService {
     };
 
 
-    getReservation = async (id) => {
-      const reservationsEndpoint = `reservations/${id}`;
+    getCustomerReservation = async (id) => {
+      const reservationsEndpoint = `customerreservation/${id}`;
       return  HttpService.get(reservationsEndpoint);
     };
 

@@ -67,7 +67,7 @@ export const paths = (lang = 'en') => ({
     wishlist: `/${lang}/dashboard/wishlist`,
 
     chat: `/${lang}/dashboard/chat`,
-    orders: `/${lang}/dashboard/orders`,
+    reservations: `/${lang}/dashboard/reservations`,
     payment: `/${lang}/dashboard/payment`,
     reservation: `/${lang}/dashboard/reservation-detail`,
   },

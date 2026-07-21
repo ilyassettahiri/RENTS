@@ -4,7 +4,7 @@ import { createContext, useEffect, useState, useMemo, useCallback } from "react"
 import PropTypes from "prop-types";
 import Cookies from 'js-cookie';
 import { useRouter } from 'src/routes/hooks';
-import { usePathname } from 'next/navigation'; // Track active route for language context routing
+import { usePathname } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import AuthService from "src/services/auth-service";
@@ -30,7 +30,7 @@ export const AuthContext = createContext({
   isAuthenticated: false,
   userId: null,
   userRole: null,
-  emailVerified: true,
+  emailVerified: false, // ⚡ Default to false (not true!)
   isLoading: true,
   login: () => {},
   register: () => {},
@@ -40,23 +40,20 @@ export const AuthContext = createContext({
 });
 
 const AuthContextProvider = ({ children, initialAuthState = false, city: cityProp = 'morocco' }) => {
-  // 1. Hydrate layout directly using the server-evaluated cookie boolean flag
   const [isAuthenticated, setIsAuthenticated] = useState(initialAuthState);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [userRole, setUserRole] = useState(null);
 
   const router = useRouter();
-  const pathname = usePathname(); // Trace active route for language context
+  const pathname = usePathname();
   const queryClient = useQueryClient();
 
-  // Extract language prefix dynamically (e.g., "/fr", "/en", or default to English/empty)
   const localePrefix = useMemo(() => {
     if (!pathname) return "";
     const match = pathname.match(/^\/(en|fr)(\/|$)/);
     return match ? `/${match[1]}` : "";
   }, [pathname]);
 
-  // 2. Synchronize client-side token presence changes cleanly
   useEffect(() => {
     const hasToken = !!Cookies.get('authToken');
     if (hasToken !== isAuthenticated) {
@@ -64,46 +61,48 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     }
   }, [isAuthenticated]);
 
-  // 3. Harness React Query for user profile execution caching
   const { data: profile, isLoading: isProfileLoading } = useQuery({
     queryKey: ['user-profile', isAuthenticated],
     queryFn: async () => {
       const res = await AuthService.getProfile();
       return res?.data;
     },
-    enabled: isAuthenticated, // Only execute requests if authenticated state evaluates to true
-    staleTime: 10 * 60 * 1000, // Retain profile validation cache safely for 10 minutes
+    enabled: isAuthenticated,
+    staleTime: 10 * 60 * 1000,
     retry: false,
     onError: (err) => {
       console.error('Session validation rejected:', err);
-      // Clean fallback parameters if authentication strings reject or expire
-      Cookies.remove("authToken", { domain: '' });
+      Cookies.remove("authToken", { domain: '.rents.ma' });
       setIsAuthenticated(false);
       setUserRole(null);
-
-      // Send them straight to their localized login page when their session dies
       window.location.href = `${localePrefix}/auth/login`;
     }
   });
 
   const userId = profile?.id || null;
-  const emailVerified = profile?.attributes ? !!profile.attributes.email_verified_at : true;
 
-  // 4. Fetch and Cache the User Role based on Profile Availability
+  // ⚡ Robust email verification extraction
+  // Inspects both JSON:API structure (profile.attributes) AND standard flat JSON objects
+  const emailVerified = useMemo(() => {
+    if (!isAuthenticated || !profile) return false;
+
+    const emailVerifiedAt = profile?.attributes?.email_verified_at ?? profile?.email_verified_at;
+
+    // Returns true only if email_verified_at is a non-null timestamp/string
+    return Boolean(emailVerifiedAt);
+  }, [isAuthenticated, profile]);
+
   const { isLoading: isRoleLoading } = useQuery({
     queryKey: ['user-role', userId],
     queryFn: async () => {
       const res = await CrudService.getUser(userId);
 
-      // Safely locate the role object inside your included models array
       const roleRelation = res?.included?.find(
         (item) => item.type === 'roles' || item.type === 'role'
       );
 
-      // Extract the exact name parameter string from Spatie backend attributes
       const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
 
-      // Maps names smoothly to your frontend context states
       let evaluatedRole = 'customer';
       if (dbRoleName === 'super-admin') evaluatedRole = 'super admin';
       if (dbRoleName === 'seller')      evaluatedRole = 'seller';
@@ -113,23 +112,19 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
       return evaluatedRole;
     },
     enabled: !!userId,
-    staleTime: 30 * 60 * 1000, // Roles do not change frequently; cache safely for 30 minutes
+    staleTime: 30 * 60 * 1000,
   });
 
-  // Global authentication login handler
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
   }, []);
 
-  // Global authentication logout handler with query cache purges
   const logout = useCallback(() => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     setUserRole(null);
-    queryClient.clear(); // Wipe the global data query client caches upon sign out
-
-    // Clean browser-level redirect to the localized login page
+    queryClient.clear();
     window.location.href = `${localePrefix}/auth/login`;
   }, [localePrefix, queryClient]);
 
@@ -148,7 +143,6 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     [router, cityProp]
   );
 
-  // Computes application loading state defensively to encompass both queries completely
   const combinedLoading = useMemo(() => {
     if (isProfileLoading) return true;
     if (isAuthenticated && !!userId && isRoleLoading && !userRole) return true;
@@ -161,7 +155,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     setIsAuthenticated,
     userId,
     userRole,
-    emailVerified,
+    emailVerified, // ⚡ Now cleanly reflects true/false
     isLoading: combinedLoading,
     login,
     logout,

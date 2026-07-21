@@ -51,7 +51,7 @@ export default function AccountLayout({ children }) {
     { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
     { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon width="24"/> },
-    { title: 'Reservations', path: paths.eCommerce.orders, icon: <Iconify icon="carbon:document" width={25}/> },
+    { title: 'Reservations', path: paths.eCommerce.reservations, icon: <Iconify icon="carbon:document" width={25}/> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={25}/> },
   ];
 
@@ -262,6 +262,7 @@ export default function AccountLayout({ children }) {
         maxWidth={false}
         sx={{
           marginTop: '30px',
+          marginBottom: '50px',
           paddingLeft: { xs: '8px', lg: '50px' },
           paddingRight: { xs: '8px', lg: '50px' },
         }}
@@ -283,6 +284,8 @@ export default function AccountLayout({ children }) {
             sx={{
               flexGrow: 1,
               pl: { md: 8 },
+
+
               width: { md: `calc(100% - 280px)` },
             }}
           >

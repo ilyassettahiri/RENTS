@@ -320,6 +320,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount']);
     Route::get('customer/reservations', [ReservationFrontController::class, 'getCustomerReservations']);
 
+    Route::get('customerreservation/{id}', [ReservationFrontController::class, 'getCustomerReservation']);
+
     // Interactive CMS Content Creators
     Route::post('blogs/category', [DetailBlogController::class, 'createBlogCategory']);
     Route::post('blogs/tag', [DetailBlogController::class, 'createBlogTag']);

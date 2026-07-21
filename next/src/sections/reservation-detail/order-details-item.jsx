@@ -1,73 +1,60 @@
 'use client';
 
-
+import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import PropTypes from 'prop-types';
-
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
 import { fCurrency } from 'src/utils/format-number';
-
-import  Scrollbar  from 'src/components/scrollbar';
-
-// ----------------------------------------------------------------------
+import { fDate } from 'src/utils/format-time';
+import Scrollbar from 'src/components/scrollbar';
 
 export function OrderDetailsItems({
-  taxes,
-  shipping,
-  discount,
-  subtotal,
-  items = [],
-  totalAmount,
+  listing,
+  total,
+  totalPaid,
+  reservationStart,
+  reservationEnd,
 }) {
+  const imageSrc = listing?.picture
+    ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL || ''}${listing.picture}`
+    : null;
+
   const renderTotal = (
     <Stack spacing={2} alignItems="flex-end" sx={{ p: 3, textAlign: 'right', typography: 'body2' }}>
       <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Subtotal</Box>
-        <Box sx={{ width: 160, typography: 'subtitle2' }}>{fCurrency(subtotal) || '-'}</Box>
-      </Stack>
-
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Shipping</Box>
-        <Box sx={{ width: 160, ...(shipping && { color: 'error.main' }) }}>
-          {shipping ? `- ${fCurrency(shipping)}` : '-'}
+        <Box sx={{ color: 'text.secondary' }}>Rate per {listing?.per || 'day'}</Box>
+        <Box sx={{ width: 160, typography: 'subtitle2' }}>
+          {fCurrency(listing?.price)} {listing?.currency || 'MAD'}
         </Box>
       </Stack>
 
       <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Discount</Box>
-        <Box sx={{ width: 160, ...(discount && { color: 'error.main' }) }}>
-          {discount ? `- ${fCurrency(discount)}` : '-'}
+        <Box sx={{ color: 'text.secondary' }}>Total Estimated</Box>
+        <Box sx={{ width: 160, typography: 'subtitle2' }}>
+          {fCurrency(total)} {listing?.currency || 'MAD'}
         </Box>
-      </Stack>
-
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Taxes</Box>
-        <Box sx={{ width: 160 }}>{taxes ? fCurrency(taxes) : '-'}</Box>
       </Stack>
 
       <Stack direction="row" sx={{ typography: 'subtitle1' }}>
-        <div>Total</div>
-        <Box sx={{ width: 160 }}>{fCurrency(totalAmount) || '-'}</Box>
+        <Box sx={{ color: 'text.primary', fontWeight: 'bold' }}>Total Paid</Box>
+        <Box sx={{ width: 160, color: 'success.main', fontWeight: 'bold' }}>
+          {fCurrency(totalPaid ?? total)} {listing?.currency || 'MAD'}
+        </Box>
       </Stack>
     </Stack>
   );
 
   return (
     <Card>
-      <CardHeader
-        title="Details"
-
-      />
+      <CardHeader title="Reservation Details" />
 
       <Scrollbar>
-        {items.map((item) => (
+        {listing && (
           <Stack
-            key={item.id}
             direction="row"
             alignItems="center"
             sx={{
@@ -78,16 +65,16 @@ export function OrderDetailsItems({
           >
             <Avatar
               variant="rounded"
-              sx={{ width: 48, height: 48, mr: 2 }}
-              src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${item.coverUrl}`}
-
-
-            />
+              sx={{ width: 64, height: 64, mr: 2, bgcolor: 'background.neutral' }}
+              src={imageSrc}
+            >
+              {listing.title?.charAt(0)}
+            </Avatar>
 
             <ListItemText
-              primary={item.name}
-              secondary={item.sku}
-              primaryTypographyProps={{ typography: 'body2' }}
+              primary={listing.title}
+              secondary={`${listing.category ? `${listing.category} • ` : ''}${listing.city || ''}`}
+              primaryTypographyProps={{ typography: 'subtitle2' }}
               secondaryTypographyProps={{
                 component: 'span',
                 color: 'text.disabled',
@@ -95,13 +82,21 @@ export function OrderDetailsItems({
               }}
             />
 
-            <Box sx={{ typography: 'body2' }}>x{item.quantity}</Box>
+            <Box sx={{ typography: 'body2', color: 'text.secondary', px: 2 }}>
+              {reservationStart && reservationEnd ? (
+                <>
+                  {fDate(reservationStart)} ➔ {fDate(reservationEnd)}
+                </>
+              ) : (
+                '-'
+              )}
+            </Box>
 
-            <Box sx={{ width: 110, textAlign: 'right', typography: 'subtitle2' }}>
-              {fCurrency(item.price)}
+            <Box sx={{ width: 130, textAlign: 'right', typography: 'subtitle2' }}>
+              {fCurrency(listing.price)} {listing.currency || 'MAD'} / {listing.per || 'day'}
             </Box>
           </Stack>
-        ))}
+        )}
       </Scrollbar>
 
       {renderTotal}
@@ -109,21 +104,19 @@ export function OrderDetailsItems({
   );
 }
 
-
 OrderDetailsItems.propTypes = {
-  items: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-      name: PropTypes.string.isRequired,
-      sku: PropTypes.string,
-      coverUrl: PropTypes.string,
-      quantity: PropTypes.number.isRequired,
-      price: PropTypes.number.isRequired,
-    })
-  ).isRequired,
-  taxes: PropTypes.number,
-  shipping: PropTypes.number,
-  discount: PropTypes.number,
-  subtotal: PropTypes.number,
-  totalAmount: PropTypes.number,
+  listing: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    title: PropTypes.string,
+    category: PropTypes.string,
+    city: PropTypes.string,
+    picture: PropTypes.string,
+    price: PropTypes.number,
+    currency: PropTypes.string,
+    per: PropTypes.string,
+  }),
+  total: PropTypes.number,
+  totalPaid: PropTypes.number,
+  reservationStart: PropTypes.string,
+  reservationEnd: PropTypes.string,
 };

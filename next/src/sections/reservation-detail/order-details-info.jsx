@@ -1,74 +1,87 @@
 'use client';
 
-
-import Box from '@mui/material/Box';
 import PropTypes from 'prop-types';
-
-import Link from '@mui/material/Link';
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-
+import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import CardHeader from '@mui/material/CardHeader';
+import Typography from '@mui/material/Typography';
 
-import { Iconify } from 'src/components/iconifyy';
+import Iconify from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
+const STATUS_COLOR_MAP = {
+  active: 'info',
+  completed: 'success',
+  paid: 'success',
+  archived: 'default',
+  cancelled: 'error',
+  pending: 'warning',
+};
 
-export function OrderDetailsInfo({ customer, delivery, payment, shippingAddress }) {
+export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
+  const statusKey = (status || 'pending').toLowerCase();
+  const chipColor = STATUS_COLOR_MAP[statusKey] || 'default';
 
-
-  const renderDelivery = (
+  const renderCustomer = (
     <>
-      <CardHeader
-        title="Delivery"
-
-      />
+      <CardHeader title="Customer Details" />
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Ship by
+            Full Name
           </Box>
-          {delivery?.shipBy}
+          <Typography variant="subtitle2">
+            {customer?.first_name} {customer?.last_name}
+          </Typography>
         </Stack>
+
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Speedy
+            Email
           </Box>
-          {delivery?.speedy}
+          {customer?.email || '-'}
         </Stack>
+
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Tracking No.
+            Phone
           </Box>
-          <Link underline="always" color="inherit">
-            {delivery?.trackingNumber}
-          </Link>
+          {customer?.phone || '-'}
         </Stack>
+
+        {customer?.city && (
+          <Stack direction="row" alignItems="center">
+            <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+              City
+            </Box>
+            {customer.city}
+          </Stack>
+        )}
       </Stack>
     </>
   );
 
-  const renderShipping = (
+  const renderSeller = (
     <>
-      <CardHeader
-        title="Shipping"
-
-      />
+      <CardHeader title="Rental Provider" />
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
-        <Stack direction="row">
+        <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Address
+            Host / Agency
           </Box>
-          {shippingAddress?.fullAddress}
+          <Typography variant="subtitle2">{seller?.name || 'Partner Host'}</Typography>
         </Stack>
 
-        <Stack direction="row">
-          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Phone number
-          </Box>
-          {shippingAddress?.phoneNumber}
-        </Stack>
+        {seller?.phone && (
+          <Stack direction="row" alignItems="center">
+            <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+              Contact
+            </Box>
+            {seller.phone}
+          </Stack>
+        )}
       </Stack>
     </>
   );
@@ -76,57 +89,58 @@ export function OrderDetailsInfo({ customer, delivery, payment, shippingAddress 
   const renderPayment = (
     <>
       <CardHeader
-        title="Payment"
-
+        title="Payment & Status"
+        action={
+          <Chip
+            label={status || 'pending'}
+            color={chipColor}
+            size="small"
+            variant="soft"
+            sx={{ textTransform: 'capitalize', fontWeight: 'bold' }}
+          />
+        }
       />
-      <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="flex-end"
-        sx={{ p: 3, gap: 0.5, typography: 'body2' }}
-      >
-        {payment?.cardNumber}
-        <Iconify icon="logos:mastercard" width={24} />
-      </Box>
+      <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
+        <Stack direction="row" alignItems="center">
+          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+            Method
+          </Box>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Iconify icon="carbon:credit-card" width={20} />
+            <Box sx={{ textTransform: 'capitalize' }}>{paymentMethod || 'Direct Payment'}</Box>
+          </Stack>
+        </Stack>
+      </Stack>
     </>
   );
 
   return (
     <Card>
-
-
-
-      {renderDelivery}
-
-      <Divider sx={{ borderStyle: 'dashed' }} />
-
-      {renderShipping}
-
-      <Divider sx={{ borderStyle: 'dashed' }} />
-
       {renderPayment}
+
+      <Divider sx={{ borderStyle: 'dashed' }} />
+
+      {renderCustomer}
+
+      <Divider sx={{ borderStyle: 'dashed' }} />
+
+      {renderSeller}
     </Card>
   );
 }
 
-
 OrderDetailsInfo.propTypes = {
   customer: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    avatarUrl: PropTypes.string,
-    email: PropTypes.string.isRequired,
-    ipAddress: PropTypes.string,
+    first_name: PropTypes.string,
+    last_name: PropTypes.string,
+    email: PropTypes.string,
+    phone: PropTypes.string,
+    city: PropTypes.string,
   }),
-  delivery: PropTypes.shape({
-    shipBy: PropTypes.string,
-    speedy: PropTypes.string,
-    trackingNumber: PropTypes.string,
+  seller: PropTypes.shape({
+    name: PropTypes.string,
+    phone: PropTypes.string,
   }),
-  payment: PropTypes.shape({
-    cardNumber: PropTypes.string,
-  }),
-  shippingAddress: PropTypes.shape({
-    fullAddress: PropTypes.string,
-    phoneNumber: PropTypes.string,
-  }),
+  paymentMethod: PropTypes.string,
+  status: PropTypes.string,
 };

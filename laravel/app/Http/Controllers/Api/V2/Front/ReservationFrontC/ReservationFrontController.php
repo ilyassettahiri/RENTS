@@ -93,6 +93,84 @@ class ReservationFrontController extends Controller
         ]);
     }
 
+
+    public function getCustomerReservation(Request $request, $id)
+    {
+
+        $authUser = Auth::user();
+
+        if (!$authUser) {
+            return response()->json([
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        // 🎯 Query single booking ensuring it belongs to the authenticated user and isn't their own seller listing
+        $reservation = Reservation::with(['listing.listingsimg', 'listing.user'])
+            ->where('id', $id)
+            ->where('seller_id', '!=', $authUser->id)
+            ->where(function ($query) use ($authUser) {
+                $query->where('user_id', $authUser->id)
+                      ->orWhere('email', $authUser->email);
+            })
+            ->first();
+
+        if (!$reservation) {
+            return response()->json([
+                'message' => 'Reservation not found or unauthorized access.'
+            ], 404);
+        }
+
+        $listing = $reservation->listing;
+
+        $data = [
+            'type' => 'reservations',
+            'id'   => (string) $reservation->id,
+            'attributes' => [
+                'id'               => $reservation->id,
+                'checkout_id'      => $reservation->checkout_id,
+                'status'           => $reservation->status ?? 'pending',
+                'admin_status'     => $reservation->admin_status ?? 'pending',
+                'payment_method'   => $reservation->payment_method,
+                'total'            => (float) $reservation->total,
+                'total_paid'       => (float) $reservation->total_paid,
+                'reservationstart' => $reservation->reservationstart,
+                'reservationsend'   => $reservation->reservationsend,
+                'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
+
+                'customer_info' => [
+                    'first_name'   => $reservation->first_name,
+                    'last_name'    => $reservation->last_name,
+                    'email'        => $reservation->email,
+                    'phone'        => $reservation->phone,
+                    'city'         => $reservation->city,
+                ],
+
+                'listing' => $listing ? [
+                    'id'        => (string) $listing->id,
+                    'title'     => $listing->title ?? 'N/A',
+                    'price'     => (float) ($listing->price ?? 0),
+                    'currency'  => $listing->currency ?? 'MAD',
+                    'city'      => $listing->city,
+                    'category'  => $listing->category,
+                    'url'       => $listing->url,
+                    'per'       => $listing->per ?? 'day',
+                    'picture'   => $listing->picture ?? optional($listing->listingsimg->first())->picturesmall,
+                    'seller'    => $listing->user ? [
+                        'id'    => (string) $listing->user->id,
+                        'name'  => $listing->user->name,
+                        'phone' => $listing->user->phone_number,
+                    ] : null,
+                ] : null,
+            ],
+        ];
+
+        return response()->json([
+            'data' => $data,
+        ]);
+    }
+
+
     /**
      * Fetch listing specifications for the frontend checkout drawer.
      */
