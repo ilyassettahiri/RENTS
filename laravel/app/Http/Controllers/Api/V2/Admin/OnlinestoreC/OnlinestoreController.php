@@ -235,8 +235,8 @@ class OnlinestoreController extends JsonApiController
 
 
 
-        // Handle image uploads
-       if ($request->hasFile('data.attributes.picture')) {
+
+        if ($request->hasFile('data.attributes.picture')) {
             $picturefile = $request->file('data.attributes.picture');
             $picturePath = Storage::disk('public')->put('images', $picturefile, 'public');
             $picturerelativePath = '/' . str_replace('storage/', '', $picturePath); // Ensure the path is relative

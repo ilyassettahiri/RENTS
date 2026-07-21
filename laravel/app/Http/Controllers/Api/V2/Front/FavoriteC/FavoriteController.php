@@ -5,20 +5,17 @@ namespace App\Http\Controllers\Api\V2\Front\FavoriteC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use App\Models\Favorite;
 use App\Models\Favoritestore;
 use App\Models\Listing;
 use App\Models\Onlinestore;
-use LaravelJsonApi\Contracts\Store\Store;
-use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
-class FavoriteController extends JsonApiController
+class FavoriteController extends Controller
 {
     /**
      * Retrieve authenticated user's favorite listings payload.
      */
-    public function getFavorites(JsonApiRoute $route, Store $store)
+    public function getFavorites(Request $request)
     {
         $authuser = Auth::user();
 
@@ -125,7 +122,7 @@ class FavoriteController extends JsonApiController
     /**
      * Retrieve authenticated user's favorite online store storefronts.
      */
-    public function getFavoritestore(JsonApiRoute $route, Store $store)
+    public function getFavoritestore(Request $request)
     {
         $authuser = Auth::user();
 
