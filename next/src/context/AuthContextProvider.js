@@ -72,7 +72,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     retry: false,
     onError: (err) => {
       console.error('Session validation rejected:', err);
-      Cookies.remove("authToken", { domain: '' });
+      Cookies.remove("authToken", { domain: '.rents.ma' });
       setIsAuthenticated(false);
       setUserRole(null);
       window.location.href = `${localePrefix}/auth/login`;
@@ -116,12 +116,12 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   });
 
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
   }, []);
 
   const logout = useCallback(() => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     setUserRole(null);
     queryClient.clear();

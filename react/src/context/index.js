@@ -103,7 +103,7 @@ export const AuthContextProvider = ({ children }) => {
 
   // Handle Login and auto-route according to role
   const login = async (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
 
     const role = await getRole();
@@ -115,13 +115,13 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
 
   const logout = () => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     navigate("/auth/login", { replace: true });
   };
