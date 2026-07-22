@@ -57,7 +57,7 @@ function CreateStore() {
   const [formValues, setFormValues] = useState({
     name: "",
     seo: "",
-    phone: "0631724613",
+    phone: "0673044836",
     email: "",
     category: "",
     description: "",

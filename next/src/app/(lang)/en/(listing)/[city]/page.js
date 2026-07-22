@@ -169,7 +169,7 @@ export default async function HomeCityPage({ params }) {
               logo: "https://rents.ma/android-chrome-512x512.png",
               contactPoint: [{
                 "@type": "ContactPoint",
-                telephone: '+212-631-724613',
+                telephone: '+212-673-044836',
                 contactType: "customer support",
                 areaServed: "MA",
                 availableLanguage: ["English", "French", "Arabic"]

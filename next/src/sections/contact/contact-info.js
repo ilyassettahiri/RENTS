@@ -64,7 +64,7 @@ export default function ContactInfo() {
                 <Iconify icon="carbon:mobile" width={24}  /> Phone
               </Stack>
 
-              <Typography variant="body2">+212 631-724613</Typography>
+              <Typography variant="body2">+212 673-044836</Typography>
             </Stack>
 
             <Stack spacing={1} >

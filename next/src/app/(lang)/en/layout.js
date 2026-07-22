@@ -85,7 +85,7 @@ export default function RootLayout({ children }) {
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+212-631-724613',
+        telephone: '+212-673-044836',
         contactType: 'customer service',
         areaServed: 'MA',
         availableLanguage: ['English', 'French', 'Arabic'],

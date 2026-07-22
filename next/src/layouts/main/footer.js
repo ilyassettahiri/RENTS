@@ -98,7 +98,7 @@ export default function Footer() {
                   Address: Mamounia Galleries, Hassan Bounaamani Avenue, Agadir 80000, Morocco
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  Phone: +212 631-724613
+                  Phone: +212 673-044836
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                   Email: contact@rents.ma
@@ -159,7 +159,7 @@ export default function Footer() {
                   Address: Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue, Agadir 80000, Morocco
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  Phone: +212 631-724613
+                  Phone: +212 673-044836
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                   Email: contact@rents.ma
