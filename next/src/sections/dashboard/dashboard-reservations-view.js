@@ -62,6 +62,7 @@ export default function DashboardReservationsPage() {
   const [endDate, setEndDate] = useState(null);
 
   // Fetch customer reservations via React Query
+  // Fixed: arrow-body-style
   const { data: rawOrdersData, isLoading } = useQuery({
     queryKey: ['customer-reservations'],
     queryFn: () => CrudService.getCustomerReservations(),
@@ -95,8 +96,7 @@ export default function DashboardReservationsPage() {
   }, [rawOrdersData]);
 
   // Filter reservations by Tab (Active/Completed/Paid/Archived/Cancelled), Search, and Date Range
-  const filteredReservations = useMemo(() => {
-    return rawReservations.filter((item) => {
+  const filteredReservations = useMemo(() => rawReservations.filter((item) => {
       // 1. Status Tab filter
       if (tab !== 'All') {
         const itemStatus = (item.status || '').toLowerCase();
@@ -126,8 +126,7 @@ export default function DashboardReservationsPage() {
       }
 
       return true;
-    });
-  }, [rawReservations, tab, searchQuery, startDate, endDate]);
+    }), [rawReservations, tab, searchQuery, startDate, endDate]);
 
   const handleChangeTab = useCallback((event, newValue) => {
     setTab(newValue);
@@ -194,6 +193,42 @@ export default function DashboardReservationsPage() {
   }, []);
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - filteredReservations.length) : 0;
+
+  // Render helper to avoid nested ternaries in JSX
+  const renderTableBodyContent = () => {
+    if (isLoading) {
+      return (
+        <TableRow>
+          <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
+            <CircularProgress />
+          </TableCell>
+        </TableRow>
+      );
+    }
+
+    if (filteredReservations.length === 0) {
+      return (
+        <TableRow>
+          <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
+            <Typography variant="subtitle1" color="text.secondary">
+              {t('No reservations found')}
+            </Typography>
+          </TableCell>
+        </TableRow>
+      );
+    }
+
+    return stableSort(filteredReservations, getComparator(order, orderBy))
+      .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+      .map((row) => (
+        <EcommerceAccountOrdersTableRow
+          key={row.id}
+          row={row}
+          selected={selected.includes(row.id)}
+          onSelectRow={() => handleSelectRow(row.id)}
+        />
+      ));
+  };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -276,32 +311,7 @@ export default function DashboardReservationsPage() {
             />
 
             <TableBody>
-              {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
-                    <CircularProgress />
-                  </TableCell>
-                </TableRow>
-              ) : filteredReservations.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
-                    <Typography variant="subtitle1" color="text.secondary">
-                      {t('No reservations found')}
-                    </Typography>
-                  </TableCell>
-                </TableRow>
-              ) : (
-                stableSort(filteredReservations, getComparator(order, orderBy))
-                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row) => (
-                    <EcommerceAccountOrdersTableRow
-                      key={row.id}
-                      row={row}
-                      selected={selected.includes(row.id)}
-                      onSelectRow={() => handleSelectRow(row.id)}
-                    />
-                  ))
-              )}
+              {renderTableBodyContent()}
 
               {!isLoading && emptyRows > 0 && (
                 <TableRow sx={{ height: (dense ? 36 : 57) * emptyRows }}>

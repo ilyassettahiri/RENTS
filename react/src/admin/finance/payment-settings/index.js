@@ -21,7 +21,7 @@ import DefaultInfoCard from "examples/Cards/InfoCards/DefaultInfoCard";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import PaymentMethod from "admin/finance/payment-settings/components/PaymentMethod";
 import Invoices from "admin/finance/payment-settings/components/Invoices";
-import BillingInformation from "admin/finance/payment-settings/components/BillingInformation";
+import BillingInformation from "admin/reservation/all/detail-reservation/components/ListingCard";
 import Transactions from "admin/finance/payment-settings/components/Transaction";
 
 function Paymentsettings() {

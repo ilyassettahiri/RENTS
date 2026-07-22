@@ -36,9 +36,9 @@ import Card from "@mui/material/Card";
 // OrderDetails page components
 import Header from "admin/reservation/all/detail-reservation/components/Header";
 import OrderInfo from "admin/reservation/all/detail-reservation/components/OrderInfo";
-import PaymentDetails from "admin/reservation/all/detail-reservation/components/PaymentDetails";
-import BillingInformation from "admin/reservation/all/detail-reservation/components/BillingInformation";
-import OrderSummary from "admin/reservation/all/detail-reservation/components/OrderSummary";
+import PaymentDetails from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
+import BillingInformation from "admin/reservation/all/detail-reservation/components/ListingCard";
+import OrderSummary from "admin/reservation/all/detail-reservation/components/BookingSummary";
 
 import CrudService from "services/cruds-service";
 import { AbilityContext } from "Can";

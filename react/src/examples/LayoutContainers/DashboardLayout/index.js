@@ -29,10 +29,7 @@ function DashboardLayout() {
 
   // Consolidated Fleet Statistics State
   const [metrics, setMetrics] = useState({
-    listingAll: 0,
-    listingCompleted: 0,
-    listingDraft: 0,
-    listingBoosted: 0,
+   
     reservationUpcoming: 0,
     reservationCurrently: 0,
     reservationCheckout: 0,
@@ -67,19 +64,16 @@ function DashboardLayout() {
         }
 
         // Concurrent metric aggregation requests
-        const [listingsResponse, reservationsResponse] = await Promise.all([
-          CrudService.getListings(),
+        const [reservationsResponse] = await Promise.all([
+          
           CrudService.getReservations()
         ]);
 
-        const listings = listingsResponse?.data || [];
+        
         const reservations = reservationsResponse?.data || [];
 
         setMetrics({
-          listingAll: listings.length,
-          listingCompleted: listings.filter(item => item?.attributes?.status === 'completed').length,
-          listingDraft: listings.filter(item => item?.attributes?.status === 'inactive').length,
-          listingBoosted: listings.filter(item => item?.attributes?.status === 'boosted').length,
+          
           reservationAll: reservations.length,
           reservationUpcoming: reservations.filter(res => res?.attributes?.status === 'pending').length,
           reservationCurrently: reservations.filter(res => res?.attributes?.status === 'active').length,
@@ -115,10 +109,7 @@ function DashboardLayout() {
       <Sidenav
         routes={routes}
         hasStore={authContext.hasStore} // Read directly from centralized Context state
-        listingAll={metrics.listingAll}
-        listingCompleted={metrics.listingCompleted}
-        listingDraft={metrics.listingDraft}
-        listingBoosted={metrics.listingBoosted}
+       
         reservationUpcoming={metrics.reservationUpcoming}
         reservationCheckout={metrics.reservationCheckout}
         reservationCurrently={metrics.reservationCurrently}

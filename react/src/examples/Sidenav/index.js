@@ -31,10 +31,7 @@ export { brand };
 function Sidenav({  
   routes, 
   hasStore,
-  listingAll = 0, 
-  listingCompleted = 0, 
-  listingDraft = 0, 
-  listingBoosted = 0, 
+ 
   reservationUpcoming = 0, 
   reservationCheckout = 0, 
   reservationCurrently = 0, 
@@ -74,21 +71,14 @@ function Sidenav({
 
   const getCount = (key) => {
     switch (key) {
-      case "All":
-        return listingAll;
-      case "Completed":
-        return listingCompleted;
-      case "Draft":
-        return listingDraft;
-      case "Boosted":
-        return listingBoosted;
+      
       case "Upcoming":
         return reservationUpcoming;
       case "Ending Today":
         return reservationCheckout;
       case "Active":
         return reservationCurrently;
-      case "All Reservations":
+      case "All":
         return reservationAll;
       default:
         return undefined;
@@ -261,10 +251,7 @@ function Sidenav({
 Sidenav.propTypes = {
   routes: PropTypes.arrayOf(PropTypes.object).isRequired,
   hasStore: PropTypes.bool.isRequired, 
-  listingAll: PropTypes.number,
-  listingCompleted: PropTypes.number,
-  listingDraft: PropTypes.number,
-  listingBoosted: PropTypes.number,
+  
   reservationUpcoming: PropTypes.number,
   reservationCheckout: PropTypes.number,
   reservationCurrently: PropTypes.number,
