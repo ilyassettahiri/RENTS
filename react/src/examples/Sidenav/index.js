@@ -35,7 +35,7 @@ function Sidenav({
   reservationUpcoming = 0, 
   reservationCheckout = 0, 
   reservationCurrently = 0, 
-  reservationAll = 0,
+  
   ...rest 
 }) {
   const { t } = useTranslation();
@@ -78,8 +78,7 @@ function Sidenav({
         return reservationCheckout;
       case "Active":
         return reservationCurrently;
-      case "All":
-        return reservationAll;
+      
       default:
         return undefined;
     }
@@ -255,7 +254,7 @@ Sidenav.propTypes = {
   reservationUpcoming: PropTypes.number,
   reservationCheckout: PropTypes.number,
   reservationCurrently: PropTypes.number,
-  reservationAll: PropTypes.number,
+  
 };
 
 export default Sidenav;

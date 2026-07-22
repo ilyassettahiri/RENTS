@@ -24,9 +24,21 @@ return new class extends Migration
             $table->string('typeb')->nullable();
             $table->text('description')->nullable();
 
-            // FIXED: Cleaned up status enums to represent content states instead of transaction states
-            $table->enum('status', ['active', 'inactive', 'draft', 'archived', 'hidden'])->default('draft')->index();
-            $table->enum('admin_status', ['pending', 'accepted', 'rejected'])->default('pending')->index();
+
+            $table->enum('status', [
+                'draft',
+                'active',
+                'inactive',
+                'hidden',
+                'archived'
+            ])->default('draft')->index();
+
+            $table->enum('admin_status', [
+                'pending_review',
+                'approved',
+                'rejected',
+                'suspended'
+            ])->default('pending_review')->index();
 
             // Regional & Capacity Scoping
             $table->string('secteur')->nullable(); // e.g., 'Gueliz', 'Hivernage', 'Agadir Marina'

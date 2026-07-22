@@ -40,9 +40,8 @@ return new class extends Migration
 
             $table->string('phone', 15)->nullable();
 
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
             $table->boolean('featured')->default(false);
+            $table->boolean('boosted')->default(false);
 
             $table->string('url')->unique()->nullable();
 
@@ -81,6 +80,24 @@ return new class extends Migration
             $table->text('answera')->nullable();
             $table->text('answerb')->nullable();
             $table->text('answerc')->nullable();
+
+            $table->enum('status', [
+                'draft',
+                'pending',
+                'active',
+                'rented',
+                'maintenance',
+                'inactive',
+                'archived'
+            ])->default('active');
+
+            $table->enum('admin_status', [
+                'pending_review',
+                'approved',
+                'rejected',
+                'flagged',
+                'suspended'
+            ])->default('pending_review');
 
 
 

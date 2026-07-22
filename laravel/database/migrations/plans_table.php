@@ -18,9 +18,18 @@ return new class extends Migration
 
 
             $table->string('name')->nullable();
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->enum('status', [
+                'draft',
+                'active',
+                'inactive',
+                'archived'
+            ])->default('draft')->index();
 
+            $table->enum('admin_status', [
+                'public',
+                'private',
+                'hidden'
+            ])->default('public')->index();
             $table->string('picture')->nullable();
 
 

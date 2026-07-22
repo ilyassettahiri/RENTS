@@ -28,10 +28,19 @@ return new class extends Migration
             // FIXED: Switched to unsigned decimal with precise boundaries (e.g., 4.5 stars)
             $table->decimal('rating', 2, 1);
 
-            // FIXED: Cleaned up the enums to match a genuine review moderation workflow instead of checkout terms
-            $table->enum('status', ['pending', 'approved', 'spam', 'hidden', 'archived'])->default('pending')->index();
-            $table->enum('admin_status', ['pending', 'approved', 'rejected', 'spam'])->default('pending')->index();
+            $table->enum('status', [
+                'published',
+                'hidden',
+                'archived'
+            ])->default('published')->index();
 
+            // Platform Governance & Admin Safety Queue
+            $table->enum('admin_status', [
+                'pending',
+                'approved',
+                'rejected',
+                'spam'
+            ])->default('approved')->index();
             // Relations & Foreign Constraints
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete(); // The renter who wrote the review
 

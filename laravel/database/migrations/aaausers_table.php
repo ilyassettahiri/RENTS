@@ -38,7 +38,18 @@ return new class extends Migration
 
             $table->string('zip', 10)->nullable();
             $table->string('country')->default('Morocco')->nullable();
-            $table->enum('status', ['pending', 'active','verified', 'suspended'])->default('pending')->nullable();
+
+            $table->enum('status', [
+                'pending',
+                'unverified',
+                'in_review',
+                'active',
+                'verified',
+                'suspended',
+                'banned',
+                'deactivated',
+                'archived'
+            ])->default('pending');
 
             $table->timestamp('last_login_at')->nullable();
             $table->ipAddress('last_login_ip')->nullable();

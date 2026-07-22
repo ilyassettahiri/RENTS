@@ -39,10 +39,21 @@ return new class extends Migration
             $table->string('applies_to')->nullable(); // Target identifier (e.g., 'all', 'specific_listings', 'collections')
             $table->string('requirements')->nullable();
 
-            // FIXED: Cleaned up the enums to mirror authentic coupon states instead of checkout terms
-            $table->enum('status', ['active', 'inactive', 'draft', 'expired', 'archived'])->default('draft')->index();
-            $table->enum('admin_status', ['pending', 'accepted', 'rejected'])->default('pending')->index();
+            $table->enum('status', [
+                'draft',
+                'active',
+                'inactive',
+                'expired',
+                'exhausted', // Reached usage limit
+                'archived'
+            ])->default('draft')->index();
 
+            $table->enum('admin_status', [
+                'pending_review',
+                'approved',
+                'rejected',
+                'suspended'
+            ])->default('approved')->index(); // Default approved unless admin overrides
 
             $table->timestamps();
         });

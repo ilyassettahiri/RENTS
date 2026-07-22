@@ -49,9 +49,30 @@ return new class extends Migration
             $table->string('picture')->nullable();
 
 
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');            $table->boolean('featured')->default(false);
 
+            $table->enum('status', [
+                'draft',
+                'pending',
+                'active',
+                'inactive',
+                'archived'
+            ])->default('draft');
+
+            $table->enum('admin_status', [
+                'pending_review',
+                'approved',
+                'rejected',
+                'suspended',
+                'banned'
+            ])->default('pending_review');
+
+            $table->enum('subscription_status', [
+                'free',
+                'trial',
+                'active',
+                'past_due',
+                'cancelled'
+            ])->default('free');
 
             $table->timestamps();
         });

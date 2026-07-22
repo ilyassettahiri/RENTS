@@ -26,9 +26,6 @@ return new class extends Migration
             $table->unsignedTinyInteger('age')->nullable(); // ⚡ optimization: unsignedTinyInteger uses only 1 byte (0-255)
             $table->string('nationality', 100)->nullable();
 
-            // Core Rental Workflow States
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending')->index(); // ⚡ Added index
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending')->index(); // ⚡ Added index
 
             // ⚡ CRITICAL RENTAL FIX: Changed from date() to dateTime() to support hourly drop-off/pick-up timings!
             $table->dateTime('reservationstart')->nullable();
@@ -36,7 +33,40 @@ return new class extends Migration
 
             // Transaction Tracking
             $table->string('checkout_id')->nullable()->unique(); // ⚡ Unique index for fast redirect router lookups
-            $table->enum('payment_method', ['creditcard', 'ondelivery'])->default('ondelivery');
+
+            // Payment Configuration
+            $table->enum('payment_method', ['creditcard', 'cmi', 'ondelivery', 'bank_transfer'])->default('ondelivery');
+
+            // ⚡ OPERATIONAL RENTAL STATUSES
+            $table->enum('status', [
+                'pending',         // New booking request / pending confirmation
+                'upcoming',        // Confirmed booking for future date
+                'starting_today',  // Vehicle scheduled for pickup today
+                'active',          // Vehicle currently out with customer
+                'ending_today',    // Vehicle due back today
+                'overdue',         // Return time passed, not checked in
+                'completed',       // Rental closed out cleanly
+                'canceled',        // Canceled prior to pickup
+                'rejected'         // Agency declined booking
+            ])->default('pending')->index();
+
+            // Decoupled Financial Lifecycle
+            $table->enum('payment_status', [
+                'unpaid',
+                'deposit_paid',
+                'paid',
+                'partially_refunded',
+                'refunded'
+            ])->default('unpaid')->index();
+
+            // Super Admin Compliance & Escalation Status
+            $table->enum('admin_status', [
+                'approved',
+                'flagged',
+                'under_review',
+                'resolved'
+            ])->default('approved')->index();
+
 
             // Logistics & Communications
             $table->string('phone', 30)->nullable(); // ⚡ Increased from 15 to 30 to support long international country codes safely

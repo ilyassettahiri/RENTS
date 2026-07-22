@@ -31,9 +31,20 @@ return new class extends Migration
             $table->string('profile_image')->default('/logo/admin.jpg')->nullable();
 
 
-            // Customer Account Lifecycle States
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending')->index(); // ⚡ Added index
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending')->index(); // ⚡ Added index
+            $table->enum('status', [
+                'lead',
+                'active',
+                'inactive',
+                'vip',
+                'archived'
+            ])->default('lead')->index();
+
+            $table->enum('admin_status', [
+                'pending_verification',
+                'verified',
+                'flagged',
+                'blacklisted'
+            ])->default('pending_verification')->index();
 
             // Logistics & Contact Points
             $table->string('phone', 30)->nullable(); // ⚡ Expanded to 30 to protect against long international phone string truncations

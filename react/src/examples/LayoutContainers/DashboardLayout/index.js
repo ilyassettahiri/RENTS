@@ -33,7 +33,6 @@ function DashboardLayout() {
     reservationUpcoming: 0,
     reservationCurrently: 0,
     reservationCheckout: 0,
-    reservationAll: 0,
   });
 
   const [isLoading, setIsLoading] = useState(true);
@@ -74,7 +73,6 @@ function DashboardLayout() {
 
         setMetrics({
           
-          reservationAll: reservations.length,
           reservationUpcoming: reservations.filter(res => res?.attributes?.status === 'pending').length,
           reservationCurrently: reservations.filter(res => res?.attributes?.status === 'active').length,
           reservationCheckout: reservations.filter(res => res?.attributes?.status === 'completed').length,
@@ -113,7 +111,6 @@ function DashboardLayout() {
         reservationUpcoming={metrics.reservationUpcoming}
         reservationCheckout={metrics.reservationCheckout}
         reservationCurrently={metrics.reservationCurrently}
-        reservationAll={metrics.reservationAll}
       />
       
       {/* Dynamic sub-route rendering window */}

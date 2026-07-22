@@ -15,11 +15,23 @@ return new class extends Migration
             $table->id();
 
 
-            $table->foreignId('review_id');
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('review_id')->constrained('reviews')->cascadeOnDelete(); // Parent Review
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();     // Author (Agency Owner or User)
 
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
+            $table->enum('status', [
+                'draft',
+                'published',
+                'hidden',
+                'archived'
+            ])->default('published')->index();
+
+            // Super Admin Governance & Moderation
+            $table->enum('admin_status', [
+                'approved',
+                'pending',
+                'flagged',
+                'rejected'
+            ])->default('approved')->index();
 
             $table->text('message')->nullable();
             $table->string('name')->nullable();

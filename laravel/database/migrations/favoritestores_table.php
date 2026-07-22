@@ -19,10 +19,13 @@ return new class extends Migration
 
 
 
-            $table->enum('status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed'])->default('pending');
-            $table->enum('admin_status', ['checking out','boosted','refunded','active', 'inactive', 'pending', 'draft', 'archived', 'deleted', 'canceled','paid', 'completed', 'accepted', 'rejected'])->default('pending');
-
-
+            // Clean Bookmark Lifecycle Status
+            $table->enum('status', [
+                'active',   // Actively following store
+                'muted',    // Saved store, but notifications turned off
+                'archived', // Hidden in user archive
+                'removed'   // Soft-removed by user or store closed
+            ])->default('active')->index();
 
 
            $table->foreignId('onlinestore_id')->constrained('onlinestores')->cascadeOnDelete();

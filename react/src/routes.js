@@ -208,12 +208,7 @@ const routes = [
     icon: <Basket size="12px" />,
     collapse: [
 
-      {
-        name: "All",
-        key: "all-reservations",
-        route: "/reservation/all-reservations",
-        component: <ListReservation />,
-      },
+      
       {
         name: "Active",
         key: "active",
@@ -266,24 +261,8 @@ const routes = [
 
      
 
-      {
-        name: "Completed",
-        key: "completed",
-        route: "/listing/completed",
-        component: <ListCompleted />,
-      },
-      {
-        name: "Draft",
-        key: "draft",
-        route: "/listing/draft",
-        component: <ListDraft />,
-      },
-      {
-        name: "Boosted",
-        key: "boosted",
-        route: "/listing/boosted",
-        component: <ListBoosted />,
-      },
+     
+      
       {
         name: "Collections",
         key: "collection",
