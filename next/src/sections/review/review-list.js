@@ -3,7 +3,11 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
+import { alpha } from '@mui/material/styles';
+
 import ReviewItem from './review-item';
 
 // ----------------------------------------------------------------------
@@ -13,10 +17,7 @@ export default function ReviewList({ reviews, category, url }) {
   const [reviewList, setReviewList] = useState(reviews);
   const reviewsPerPage = 5;
 
-  // Calculate total pages
   const totalPages = Math.ceil(reviewList.length / reviewsPerPage);
-
-  // Get current reviews
   const indexOfLastReview = currentPage * reviewsPerPage;
   const indexOfFirstReview = indexOfLastReview - reviewsPerPage;
   const currentReviews = reviewList.slice(indexOfFirstReview, indexOfLastReview);
@@ -25,7 +26,6 @@ export default function ReviewList({ reviews, category, url }) {
     setCurrentPage(value);
   };
 
-  // ⚡ Uses String comparison to prevent number/string ID mismatch bugs
   const handleLikeUpdate = (reviewId, newHelpfulCount) => {
     setReviewList((prevReviews) =>
       prevReviews.map((review) =>
@@ -46,41 +46,68 @@ export default function ReviewList({ reviews, category, url }) {
     );
   };
 
+  if (reviewList.length === 0) {
+    return (
+      <Box
+        sx={{
+          py: 8,
+          px: 3,
+          textAlign: 'center',
+          borderRadius: 3,
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+          border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
+        }}
+      >
+        <Typography variant="h6" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+          No reviews yet
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.disabled', mt: 0.5 }}>
+          Be the first verified customer to leave feedback for this listing!
+        </Typography>
+      </Box>
+    );
+  }
+
   return (
-    <>
+    <Stack spacing={2.5} sx={{ mt: 2 }}>
       {currentReviews.map((review) => (
-        <Box key={review.id}>
-          <ReviewItem
-            id={review.id}
-            name={review.name}
-            createdAt={new Date(review.created_at)}
-            message={review.message}
-            profile_image={review.profile_image}
-            rating={review.rating}
-            helpful={review.helpful || 0}
-            replies={review.replies || []}
-            category={category}
-            url={url}
-            onLike={handleLikeUpdate}
-            onNewReply={handleNewReply}
-          />
-        </Box>
+        <ReviewItem
+          key={review.id}
+          id={review.id}
+          name={review.name}
+          createdAt={new Date(review.created_at)}
+          message={review.message}
+          profile_image={review.profile_image}
+          rating={review.rating}
+          helpful={review.helpful || 0}
+          replies={review.replies || []}
+          category={category}
+          url={url}
+          onLike={handleLikeUpdate}
+          onNewReply={handleNewReply}
+        />
       ))}
 
-      <Pagination
-        count={totalPages}
-        page={currentPage}
-        onChange={handlePageChange}
-        color="primary"
-        sx={{
-          mt: 5,
-          mb: 10,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      />
-    </>
+      {totalPages > 1 && (
+        <Pagination
+          count={totalPages}
+          page={currentPage}
+          onChange={handlePageChange}
+          color="primary"
+          sx={{
+            pt: 3,
+            pb: 6,
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+            '& .MuiPaginationItem-root': {
+              borderRadius: 2,
+              fontWeight: 600,
+            },
+          }}
+        />
+      )}
+    </Stack>
   );
 }
 

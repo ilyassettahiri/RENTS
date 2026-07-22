@@ -134,7 +134,6 @@ export default function Nav({ open, onClose }) {
       await AuthService.logout();
       authContext.logout();
       router.push(paths.auth.login);
-      if (onClose) onClose();
     } catch (err) {
       console.error(err);
     }

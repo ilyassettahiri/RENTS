@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
@@ -19,7 +20,6 @@ export default function Review({ category, url, reviews, seller }) {
   const [reviewList] = useState(reviews);
   const formOpen = useBoolean();
 
-  // 🔑 Auth hook for "Write a Review" button
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
   const handleChangeSort = useCallback((event) => {
@@ -33,13 +33,13 @@ export default function Review({ category, url, reviews, seller }) {
   }, [requireAuth, formOpen]);
 
   return (
-    <>
-      <Container maxWidth={false} sx={{ overflow: 'hidden' }}>
-        <Grid container spacing={8}>
+    <Box component="section" sx={{ py: 3 }}>
+      <Container maxWidth={false} disableGutters sx={{ overflow: 'hidden' }}>
+        <Grid container spacing={{ xs: 3, md: 6 }}>
           <Grid
             xs={12}
             md={5}
-            lg={3}
+            lg={3.5}
             sx={{
               display: { xs: 'none', md: 'block' },
             }}
@@ -47,7 +47,7 @@ export default function Review({ category, url, reviews, seller }) {
             <ReviewSummary reviews={reviewList} reviewNumber={reviewList.length} />
           </Grid>
 
-          <Grid xs={12} md={7} lg={9}>
+          <Grid xs={12} md={7} lg={8.5}>
             <ReviewToolbar
               sort={sort}
               totalReviews={reviewList.length}
@@ -70,7 +70,7 @@ export default function Review({ category, url, reviews, seller }) {
       />
 
       <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
-    </>
+    </Box>
   );
 }
 

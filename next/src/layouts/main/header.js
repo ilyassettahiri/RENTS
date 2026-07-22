@@ -53,7 +53,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
   const navigationData = navConfig(currentLang.value);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
-  const { emailVerified, userId, isAuthenticated } = useContext(AuthContext);
+  const { emailVerified, userId, isAuthenticated, isLoading } = useContext(AuthContext);
   const [unreadCount, setUnreadCount] = useState(0);
 
   // Laravel Echo clean channel cleanup
@@ -165,7 +165,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
             pr: { xs: '8px', lg: '50px' },
           }}
         >
-          {!emailVerified && isAuthenticated && (
+          {!isLoading && !emailVerified && isAuthenticated && (
             <Alert
               severity="warning"
               sx={{ position: "fixed", top: 0, left: 0, right: 0, width: "100%", zIndex: 2000 }}

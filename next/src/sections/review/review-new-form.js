@@ -8,6 +8,7 @@ import { useRouter } from 'src/routes/hooks';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -18,39 +19,76 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
 import Alert from '@mui/material/Alert';
+import { alpha } from '@mui/material/styles';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import CrudService from 'src/services/cruds-service';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
-// Custom interactive rating input component
+const RATING_LABELS = {
+  1: 'Poor',
+  2: 'Fair',
+  3: 'Good',
+  4: 'Very Good',
+  5: 'Excellent',
+};
+
 function CustomRatingInput({ value, onChange }) {
   const [hover, setHover] = useState(0);
+  const activeRating = hover || value;
 
   return (
-    <Stack direction="row" spacing={0.5}>
-      {Array.from({ length: 5 }).map((_, index) => {
-        const ratingValue = index + 1;
-        const fillColor = ratingValue <= (hover || value) ? '#FFAB00' : '#ccc';
-        return (
-          <button
-            key={index}
-            type="button"
-            onMouseEnter={() => setHover(ratingValue)}
-            onMouseLeave={() => setHover(0)}
-            onClick={() => onChange(ratingValue)}
-            style={{
-              cursor: 'pointer',
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              margin: 0,
-            }}
-          >
-            <StarFilledIcon width={20} color={fillColor} />
-          </button>
-        );
-      })}
+    <Stack direction="row" alignItems="center" spacing={1.5}>
+      <Stack direction="row" spacing={0.75}>
+        {Array.from({ length: 5 }).map((_, index) => {
+          const ratingValue = index + 1;
+          const isFilled = ratingValue <= activeRating;
+
+          return (
+            <Box
+              key={index}
+              component="button"
+              type="button"
+              onMouseEnter={() => setHover(ratingValue)}
+              onMouseLeave={() => setHover(0)}
+              onClick={() => onChange(ratingValue)}
+              sx={{
+                cursor: 'pointer',
+                background: 'none',
+                border: 'none',
+                p: 0.5,
+                borderRadius: 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'transform 0.15s ease-in-out',
+                '&:hover': {
+                  transform: 'scale(1.2)',
+                },
+              }}
+            >
+              <StarFilledIcon width={28} height={28} color={isFilled ? '#FFAB00' : '#E0E0E0'} />
+            </Box>
+          );
+        })}
+      </Stack>
+
+      {activeRating > 0 && (
+        <Typography
+          variant="subtitle2"
+          sx={{
+            px: 1.5,
+            py: 0.25,
+            borderRadius: '12px',
+            bgcolor: (theme) => alpha(theme.palette.amber?.[500] || '#FFAB00', 0.12),
+            color: '#B76E00',
+            fontWeight: 700,
+            fontSize: '0.8rem',
+          }}
+        >
+          {RATING_LABELS[activeRating]}
+        </Typography>
+      )}
     </Stack>
   );
 }
@@ -108,8 +146,8 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
       onClose();
       router.reload();
     } catch (error) {
-      // Catch non-verified booking error responses from Laravel
-      const backendError = error?.response?.data?.message || t('Only verified renters can post reviews.');
+      const backendError =
+        error?.response?.data?.message || t('Only verified renters can post reviews.');
       setErrorMessage(backendError);
     }
   });
@@ -121,22 +159,43 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
   };
 
   return (
-    <Dialog open={open} fullWidth maxWidth="sm" onClose={handleClose} {...other}>
+    <Dialog
+      open={open}
+      fullWidth
+      maxWidth="sm"
+      onClose={handleClose}
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: 3,
+            p: 1,
+          },
+        },
+      }}
+      {...other}
+    >
       <FormProvider methods={methods} onSubmit={onSubmit}>
-        <DialogTitle sx={{ typography: 'h3', pb: 2 }}>
+        <DialogTitle sx={{ typography: 'h4', fontWeight: 700, pb: 1 }}>
           {t('Write a Verified Review')}
         </DialogTitle>
 
-        <DialogContent sx={{ py: 1 }}>
-          <Stack spacing={2.5}>
+        <DialogContent sx={{ py: 2 }}>
+          <Stack spacing={3}>
             {errorMessage && (
-              <Alert severity="error" onClose={() => setErrorMessage('')}>
+              <Alert severity="error" onClose={() => setErrorMessage('')} sx={{ borderRadius: 2 }}>
                 {errorMessage}
               </Alert>
             )}
 
-            <div>
-              <Typography variant="subtitle2" gutterBottom>
+            <Box
+              sx={{
+                p: 2,
+                borderRadius: 2,
+                bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+                border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+              }}
+            >
+              <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Your rating')} :
               </Typography>
               <Controller
@@ -147,9 +206,11 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
                 )}
               />
               {!!errors.rating && (
-                <FormHelperText error>{errors.rating?.message}</FormHelperText>
+                <FormHelperText error sx={{ mt: 1 }}>
+                  {errors.rating?.message}
+                </FormHelperText>
               )}
-            </div>
+            </Box>
 
             <RHFTextField
               multiline
@@ -157,15 +218,26 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
               name="review"
               label={t('Review')}
               placeholder={t('Share details about your rental experience...')}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                },
+              }}
             />
           </Stack>
         </DialogContent>
 
-        <DialogActions sx={{ pt: 2 }}>
-          <Button variant="outlined" onClick={handleClose} color="inherit">
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button variant="outlined" onClick={handleClose} color="inherit" sx={{ borderRadius: 1.5 }}>
             {t('Cancel')}
           </Button>
-          <LoadingButton color="inherit" type="submit" variant="contained" loading={isSubmitting}>
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            color="primary"
+            loading={isSubmitting}
+            sx={{ borderRadius: 1.5, px: 3, fontWeight: 700 }}
+          >
             {t('Post Review')}
           </LoadingButton>
         </DialogActions>

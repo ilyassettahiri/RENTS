@@ -1,13 +1,13 @@
 'use client';
 
-
-
-
 import PropTypes from 'prop-types';
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { useTranslate } from 'src/locales/use-locales';
+import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 
+import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
@@ -20,17 +20,14 @@ import ProductRating from '../../common/product-rating';
 
 // ----------------------------------------------------------------------
 
-const BASE_URL = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL;
+const BASE_URL = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
 export default function StoreItemBestSellers({ product, ...other }) {
-
-  const type = `${product.category}-for-rent`;
-
-
-
-    const { currentLang } = useTranslate();
-
+  const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
+
+  const productTitle = product?.title ? capitalizeFirstLetter(product.title) : 'Listing';
+  const categoryName = product?.category ? capitalizeFirstLetter(product.category) : '';
 
   return (
     <Link
@@ -38,44 +35,99 @@ export default function StoreItemBestSellers({ product, ...other }) {
       href={`${paths.travel.tour}/${product.city}/${product.category}/${product.url}`}
       color="inherit"
       underline="none"
+      sx={{ display: 'block' }}
     >
       <Stack
-        spacing={2}
         direction="row"
+        spacing={2}
+        alignItems="center"
         sx={{
-          transition: (theme) =>
-            theme.transitions.create('opacity', {
-              easing: theme.transitions.easing.easeIn,
-              duration: theme.transitions.duration.shortest,
-            }),
-          '&:hover': { opacity: 0.72 },
+          p: 1.5,
+          borderRadius: 2.5,
+          bgcolor: 'background.paper',
+          border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+          transition: 'all 0.2s ease-in-out',
+          '&:hover': {
+            borderColor: (theme) => alpha(theme.palette.primary.main, 0.3),
+            boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.common.black, 0.08)}`,
+            transform: 'translateY(-3px)',
+            '& .product-img': {
+              transform: 'scale(1.05)',
+            },
+          },
         }}
         {...other}
       >
-        <Image
-          src={`${BASE_URL}${product.picture}`}
-          alt={`${product.title} - ${product.category} for rent in ${product.city} - RENTS.ma`}
-
-
+        {/* Thumbnail Image Box */}
+        <Box
           sx={{
-            width: 80,
-            height: 80,
+            width: 84,
+            height: 84,
             flexShrink: 0,
-            borderRadius: 1.5,
+            borderRadius: 2,
+            overflow: 'hidden',
             bgcolor: 'background.neutral',
+            position: 'relative',
           }}
-        />
+        >
+          <Image
+            className="product-img"
+            src={`${BASE_URL}${product.picture}`}
+            alt={`${productTitle} - ${categoryName} for rent in ${product.city} - RENTS.ma`}
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          />
+        </Box>
 
-        <Stack spacing={0.5}>
-          <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
+        {/* Content Section */}
+        <Stack spacing={0.5} sx={{ minWidth: 0, flexGrow: 1 }}>
+          {categoryName && (
+            <Typography
+              variant="caption"
+              sx={{
+                color: 'primary.main',
+                fontWeight: 700,
+                fontSize: '0.675rem',
+                textTransform: 'uppercase',
+                letterSpacing: 0.5,
+              }}
+            >
+              {categoryName}
+            </Typography>
+          )}
 
-            {capitalizeFirstLetter(product.title)}
+          <TextMaxLine
+            variant="subtitle2"
+            line={1}
+            sx={{
+              fontWeight: 700,
+              color: 'text.primary',
+              fontSize: '0.9rem',
+              lineHeight: 1.3,
+            }}
+          >
+            {productTitle}
           </TextMaxLine>
 
-          <ProductRating ratingNumber={product.averageRating} label={`${product.totalReviews} reviews`} />
+          {/* Rating */}
+          <ProductRating
+            ratingNumber={product.averageRating || product.ratingNumber || 0}
+            label={`(${product.totalReviews || 0})`}
+          />
 
-
-          <ProductPrice price={product.price} per={product.per} priceSale={product.priceSale} />
+          {/* Price */}
+          <Box sx={{ pt: 0.25 }}>
+            <ProductPrice
+              price={product.price}
+              per={product.per}
+              priceSale={product.priceSale}
+              sx={{ typography: 'subtitle2', fontWeight: 800 }}
+            />
+          </Box>
         </Stack>
       </Stack>
     </Link>
@@ -95,7 +147,6 @@ StoreItemBestSellers.propTypes = {
     category: PropTypes.string,
     city: PropTypes.string,
     per: PropTypes.string,
-
     url: PropTypes.string,
   }).isRequired,
 };

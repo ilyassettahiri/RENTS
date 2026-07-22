@@ -23,14 +23,14 @@ export default function Qa({ qas }) {
     []
   );
 
-  const { attributes } = qas;
+  const attributes = qas?.attributes || {};
 
   // Build Q&A pairs
   const qaPairs = [
     { id: 'a', question: attributes.questiona, answer: attributes.answera },
     { id: 'b', question: attributes.questionb, answer: attributes.answerb },
     { id: 'c', question: attributes.questionc, answer: attributes.answerc },
-  ].filter((qa) => qa.question || qa.answer); // skip empty ones
+  ].filter((qa) => qa.question && qa.answer); // keep pairs that have both question and answer
 
   // Build policies list
   const policies = [
@@ -41,97 +41,194 @@ export default function Qa({ qas }) {
   ].filter(Boolean);
 
   return (
-    <Stack >
+    <Stack spacing={5} sx={{ py: 3 }}>
+      {/* Q&A Section */}
+      {qaPairs.length > 0 && (
+        <Stack spacing={2.5}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
+            Frequently Asked Questions
+          </Typography>
 
+          <Stack spacing={1.5}>
+            {qaPairs.map((faq) => {
+              const isExpanded = expanded === faq.id;
 
-
-
-      {policies.length > 0 && (
-
-
-          <Stack spacing={2} sx={{ py: 5 }}>
-            <Typography variant="h4">Q&A</Typography>
-            {qaPairs.map((faq) => (
-              <Accordion
-                key={faq.id}
-                expanded={expanded === faq.id}
-                onChange={handleChangeExpanded(faq.id)}
-
-                 sx={{
-                  borderRadius: 2,
-                  overflow: 'hidden', // ensures content respects the radius
-                }}
-              >
-                <AccordionSummary
+              return (
+                <Accordion
+                  key={faq.id}
+                  disableGutters
+                  expanded={isExpanded}
+                  onChange={handleChangeExpanded(faq.id)}
                   sx={{
-
-                    minHeight: 65,
-                    [`& .${accordionSummaryClasses.content}`]: {
-                      p: 0,
-                      m: 0,
-                    },
-                    [`&.${accordionSummaryClasses.expanded}`]: {
-                      bgcolor: 'action.selected',
+                    borderRadius: '16px !important',
+                    border: (theme) =>
+                      `1px solid ${
+                        isExpanded
+                          ? theme.palette.primary.main
+                          : alpha(theme.palette.grey[500], 0.2)
+                      }`,
+                    boxShadow: 'none',
+                    bgcolor: (theme) =>
+                      isExpanded
+                        ? alpha(theme.palette.primary.main, 0.02)
+                        : 'background.paper',
+                    transition: (theme) =>
+                      theme.transitions.create(
+                        ['border-color', 'background-color', 'box-shadow'],
+                        { duration: 200 }
+                      ),
+                    '&:before': { display: 'none' }, // Removes standard MUI divider line
+                    '&:hover': {
+                      borderColor: 'primary.main',
                     },
                   }}
                 >
-                  <Typography variant="subtitle1" sx={{ flexGrow: 1 }}>
-                    {faq.question}
-                  </Typography>
+                  <AccordionSummary
+                    sx={{
+                      px: 2.5,
+                      py: 1,
+                      [`& .${accordionSummaryClasses.content}`]: {
+                        my: 1,
+                        alignItems: 'center',
+                      },
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      sx={{
+                        flexGrow: 1,
+                        fontWeight: 600,
+                        color: isExpanded ? 'primary.main' : 'text.primary',
+                        transition: 'color 0.2s',
+                      }}
+                    >
+                      {faq.question}
+                    </Typography>
 
-                  <Iconify
-                    icon={expanded === faq.id ? 'carbon:subtract' : 'carbon:add'}
-                  />
-                </AccordionSummary>
+                    <Box
+                      sx={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        bgcolor: (theme) =>
+                          isExpanded
+                            ? 'primary.main'
+                            : alpha(theme.palette.text.primary, 0.05),
+                        color: isExpanded ? 'common.white' : 'text.secondary',
+                        transition: 'all 0.2s ease-in-out',
+                      }}
+                    >
+                      <Iconify
+                        icon={isExpanded ? 'carbon:subtract' : 'carbon:add'}
+                        width={18}
+                      />
+                    </Box>
+                  </AccordionSummary>
 
-                <AccordionDetails sx={{ color: 'text.secondary' }}>
-                  {faq.answer}
-                </AccordionDetails>
-              </Accordion>
-            ))}
-          </Stack>
-      )}
-
-      {/* Policies Section */}
-      {policies.length > 0 && (
-        <Stack spacing={3} sx={{ py: 5 }}>
-          <Typography variant="h4">Policies</Typography>
-
-          <Stack spacing={1}>
-            {policies.map((policy, index) => (
-              <Stack key={index} direction="row" alignItems="center">
-                <Box
-                  sx={{
-                    mr: 1.5,
-                    width: 20,
-                    height: 20,
-                    display: 'flex',
-                    borderRadius: '50%',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    bgcolor: (theme) => alpha(theme?.palette?.primary?.main, 0.08),
-                  }}
-                >
-                  <Iconify
-                    icon="carbon:checkmark"
-                    sx={{ width: 16, height: 16, color: 'primary.main' }}
-                  />
-                </Box>
-                <Typography variant="body2">{policy}</Typography>
-              </Stack>
-            ))}
+                  <AccordionDetails
+                    sx={{
+                      px: 2.5,
+                      pb: 2.5,
+                      pt: 0,
+                      color: 'text.secondary',
+                      lineHeight: 1.7,
+                      fontSize: '0.95rem',
+                    }}
+                  >
+                    {faq.answer}
+                  </AccordionDetails>
+                </Accordion>
+              );
+            })}
           </Stack>
         </Stack>
       )}
 
+      {/* Policies Section */}
+      {policies.length > 0 && (
+        <Stack spacing={2.5}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
+            Rental Policies
+          </Typography>
 
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 2,
+              gridTemplateColumns: {
+                xs: '1fr',
+                sm: 'repeat(2, 1fr)',
+              },
+            }}
+          >
+            {policies.map((policy, index) => (
+              <Stack
+                key={index}
+                direction="row"
+                alignItems="center"
+                spacing={1.5}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  border: (theme) =>
+                    `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
+                  transition: 'all 0.2s ease-in-out',
+                  '&:hover': {
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06),
+                    transform: 'translateY(-2px)',
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    flexShrink: 0,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    bgcolor: 'primary.main',
+                    color: 'common.white',
+                    boxShadow: (theme) =>
+                      `0 2px 6px ${alpha(theme.palette.primary.main, 0.35)}`,
+                  }}
+                >
+                  <Iconify icon="carbon:checkmark" width={16} />
+                </Box>
 
+                <Typography
+                  variant="subtitle2"
+                  sx={{ fontWeight: 600, color: 'text.primary' }}
+                >
+                  {policy}
+                </Typography>
+              </Stack>
+            ))}
+          </Box>
+        </Stack>
+      )}
     </Stack>
   );
 }
 
 Qa.propTypes = {
   qas: PropTypes.shape({
-    attributes: PropTypes.object.isRequired,
+    attributes: PropTypes.shape({
+      questiona: PropTypes.string,
+      answera: PropTypes.string,
+      questionb: PropTypes.string,
+      answerb: PropTypes.string,
+      questionc: PropTypes.string,
+      answerc: PropTypes.string,
+      policiea: PropTypes.string,
+      policieb: PropTypes.string,
+      policiec: PropTypes.string,
+      policied: PropTypes.string,
+    }),
   }),
 };

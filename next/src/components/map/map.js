@@ -1,136 +1,231 @@
-
-"use client";
-
-
+'use client';
 
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
 import { GoogleMap, useLoadScript, Marker, InfoWindow } from '@react-google-maps/api';
+import axios from 'axios';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
-import axios from 'axios';
+import Button from '@mui/material/Button';
+import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 
 import Image from 'src/components/image';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
-import { mapStyle } from './styles';
 
-// Define the libraries once
-const libraries = ['places'];
+// Static Google Maps libraries array
+const LIBRARIES = ['places'];
+
+// ----------------------------------------------------------------------
 
 export default function Map({ offices, sx, ...other }) {
-  const [showMap, setShowMap] = useState(false);
-
-  if (!showMap) {
-    // Render a placeholder with a CTA button that when clicked shows the map
-    return (
-      <Box
-        sx={{
-          height: 500,
-          position: 'relative',
-          backgroundColor: '#f1f1f2', // or use a static image if available
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          ...sx,
-        }}
-        {...other}
-      >
-        <Button variant="contained" color="primary" onClick={() => setShowMap(true)}>
-         <LocationIcon width={20} height={20} color="white"   />
-
-         <Typography variant="body1" sx={{ ml: 0.8 }}>View map</Typography>
-        </Button>
-      </Box>
-    );
-  }
-
-  // Once the user clicks the CTA, render the actual map.
-  return <ActualMap offices={offices} sx={sx} {...other} />;
-}
-
-Map.propTypes = {
-  offices: PropTypes.object.isRequired,
-  sx: PropTypes.object,
-};
-
-//
-// The ActualMap component contains your original map logic.
-// This component is rendered only when showMap is true.
-//
-function ActualMap({ offices, sx, ...other }) {
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: GOOGLE_MAP_API,
-    libraries,
+    libraries: LIBRARIES,
   });
 
   const [tooltip, setTooltip] = useState(null);
-  const [centerMap, setCenterMap] = useState({ lat: 0, lng: 0 });
+  const [centerMap, setCenterMap] = useState({ lat: 31.6295, lng: -7.9811 }); // Default fallback center (Morocco)
+  const [geocoded, setGeocoded] = useState(false);
 
+  const attributes = offices?.attributes || {};
+  const fullAddress = [attributes.address, attributes.city, attributes.zip, attributes.country]
+    .filter(Boolean)
+    .join(', ');
+
+  const googleMapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    fullAddress
+  )}`;
+
+  // Geocode address to lat/lng
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isLoaded || !fullAddress) return;
 
-    // Use the Google Geocoding API to get the coordinates from the address
-    const getLatLng = async (address) => {
+    let isMounted = true;
+
+    const getLatLng = async () => {
       try {
         const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
           params: {
-            address,
+            address: fullAddress,
             key: GOOGLE_MAP_API,
           },
         });
 
-        if (response.data.status === 'OK') {
+        if (response.data?.status === 'OK' && isMounted) {
           const { lat, lng } = response.data.results[0].geometry.location;
           setCenterMap({ lat, lng });
-        } else {
-          console.error('Geocoding failed:', response.data.status);
+          setGeocoded(true);
         }
       } catch (error) {
-        console.error('Error fetching geocoding data:', error);
+        console.error('Geocoding error:', error);
       }
     };
 
-    const fullAddress = `${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.zip}, ${offices.attributes.country}`;
-    getLatLng(fullAddress);
-  }, [offices, isLoaded]);
+    getLatLng();
 
-  const handleOpen = useCallback((lat, lng, office) => {
-    setCenterMap({ lat, lng });
-    setTooltip(office);
-  }, []);
+    return () => {
+      isMounted = false;
+    };
+  }, [fullAddress, isLoaded]);
 
-  if (loadError) return <div>Error loading maps</div>;
-  if (!isLoaded) return <div>Loading Maps...</div>;
+  const handleMarkerClick = useCallback(() => {
+    setTooltip(offices);
+  }, [offices]);
+
+  // Loading skeleton state
+  if (!isLoaded) {
+    return (
+      <Skeleton
+        variant="rounded"
+        sx={{
+          height: { xs: 320, md: 420 },
+          width: '100%',
+          borderRadius: 3,
+          ...sx,
+        }}
+      />
+    );
+  }
+
+  if (loadError) {
+    return (
+      <Box
+        sx={{
+          height: { xs: 320, md: 420 },
+          borderRadius: 3,
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: 3,
+          textAlign: 'center',
+          ...sx,
+        }}
+      >
+        <Typography variant="subtitle2" color="text.secondary">
+          Unable to load map at this moment.
+        </Typography>
+      </Box>
+    );
+  }
 
   return (
-    <Box sx={{ height: 500, overflow: 'hidden', ...sx }} {...other}>
+    <Box
+      sx={{
+        position: 'relative',
+        height: { xs: 340, md: 420 },
+        width: '100%',
+        borderRadius: 3,
+        overflow: 'hidden',
+        border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+        boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.common.black, 0.06)}`,
+        ...sx,
+      }}
+      {...other}
+    >
+      {/* Floating Modern Header Info Overlay */}
+      {attributes.city && (
+        <Paper
+          elevation={0}
+          sx={{
+            position: 'absolute',
+            top: 16,
+            left: 16,
+            right: { xs: 16, sm: 'auto' },
+            zIndex: 10,
+            p: 1.5,
+            px: 2,
+            borderRadius: 2.5,
+            bgcolor: (theme) => alpha('#FFFFFF', 0.92),
+            backdropFilter: 'blur(12px)',
+            border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 2,
+          }}
+        >
+          <Stack direction="row" alignItems="center" spacing={1.25} sx={{ minWidth: 0 }}>
+            <Box
+              sx={{
+                width: 32,
+                height: 32,
+                borderRadius: '50%',
+                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
+                color: 'primary.main',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <LocationIcon width={18} height={18} />
+            </Box>
+
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                variant="subtitle2"
+                noWrap
+                sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.875rem' }}
+              >
+                {attributes.address || attributes.city}
+              </Typography>
+              <Typography variant="caption" noWrap sx={{ color: 'text.secondary', display: 'block' }}>
+                {attributes.city}, Morocco
+              </Typography>
+            </Box>
+          </Stack>
+
+          <Button
+            component="a"
+            href={googleMapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="small"
+            variant="contained"
+            color="primary"
+            sx={{
+              borderRadius: 1.5,
+              fontWeight: 700,
+              fontSize: '0.75rem',
+              whiteSpace: 'nowrap',
+              px: 1.75,
+              py: 0.75,
+              boxShadow: (theme) => `0 4px 12px ${alpha(theme.palette.primary.main, 0.25)}`,
+            }}
+          >
+            Directions
+          </Button>
+        </Paper>
+      )}
+
+      {/* Google Map Instance */}
       <GoogleMap
         mapContainerStyle={{ height: '100%', width: '100%' }}
         center={centerMap}
-        zoom={12}
+        zoom={geocoded ? 14 : 11}
         options={{
-          styles: mapStyle,
+          styles: modernMapStyle,
           zoomControl: true,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
           disableDefaultUI: false,
         }}
       >
-        <Marker
-          position={centerMap}
-          onClick={() => handleOpen(centerMap.lat, centerMap.lng, offices)}
-        />
+        <Marker position={centerMap} onClick={handleMarkerClick} />
 
         {tooltip && (
-          <InfoWindow
-            position={centerMap}
-            onCloseClick={() => setTooltip(null)}
-          >
-            <MapPopup offices={tooltip} onClose={() => setTooltip(null)} />
+          <InfoWindow position={centerMap} onCloseClick={() => setTooltip(null)}>
+            <MapPopup offices={tooltip} directionsUrl={googleMapsDirectionsUrl} />
           </InfoWindow>
         )}
       </GoogleMap>
@@ -138,76 +233,145 @@ function ActualMap({ offices, sx, ...other }) {
   );
 }
 
-ActualMap.propTypes = {
+Map.propTypes = {
   offices: PropTypes.object.isRequired,
   sx: PropTypes.object,
 };
 
-//
-// MapPopup displays additional information when a marker is clicked.
-//
-function MapPopup({ offices, onClose }) {
-  const handleClose = useCallback(
-    (event) => {
-      event.stopPropagation();
-      onClose();
-    },
-    [onClose]
-  );
+// ----------------------------------------------------------------------
+
+function MapPopup({ offices, directionsUrl }) {
+  const attributes = offices?.attributes || {};
+  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
   return (
-    <Paper
-      sx={{
-        width: 220,
-        overflow: 'hidden',
-        borderRadius: 1.5,
-        position: 'relative',
-      }}
-    >
-      {offices && (
-        <Image
-          alt="Office Photo"
-          src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${offices.attributes.picture}`}
-          ratio={{ xs: '4/3', md: '4/3' }}
-        />
+    <Box sx={{ width: 220, p: 0.5 }}>
+      {attributes.picture && (
+        <Box sx={{ borderRadius: 1.5, overflow: 'hidden', mb: 1.25 }}>
+          <Image
+            alt={attributes.address || 'Location'}
+            src={`${imageBaseUrl}${attributes.picture}`}
+            ratio="16/9"
+          />
+        </Box>
       )}
 
-      <Stack
-        spacing={1}
-        sx={{
-          pt: 1,
-          wordBreak: 'break-all',
-        }}
-      >
-        {offices.attributes.address && (
-          <Stack
-            direction="row"
-            gap={0.9}
-            alignItems="flex-start"
-            sx={{ typography: 'caption' }}
-          >
-            <LocationIcon width={24} height={24} color="black" />
-            {`${offices.attributes.address}, ${offices.attributes.city}, ${offices.attributes.country} ${offices.attributes.zip}`}
+      <Stack spacing={1}>
+        {attributes.address && (
+          <Stack direction="row" spacing={1} alignItems="flex-start">
+            <LocationIcon width={16} height={16} sx={{ mt: 0.2, color: 'primary.main', flexShrink: 0 }} />
+            <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', lineHeight: 1.3 }}>
+              {`${attributes.address}, ${attributes.city}`}
+            </Typography>
           </Stack>
         )}
 
-        {offices.attributes.phone && (
-          <Stack
-            direction="row"
-            gap={0.9}
-            alignItems="flex-start"
-            sx={{ typography: 'caption' }}
-          >
-            <PhoneIcon width={18} />
-            {offices.attributes.phone}
+        {attributes.phone && (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <PhoneIcon width={14} height={14} sx={{ color: 'text.secondary', flexShrink: 0 }} />
+            <Typography
+              component="a"
+              href={`tel:${attributes.phone}`}
+              variant="caption"
+              sx={{ color: 'primary.main', fontWeight: 600, textDecoration: 'none' }}
+            >
+              {attributes.phone}
+            </Typography>
           </Stack>
         )}
+
+        <Button
+          component="a"
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          size="small"
+          variant="outlined"
+          color="primary"
+          fullWidth
+          sx={{ mt: 0.5, borderRadius: 1, fontSize: '0.7rem', py: 0.5 }}
+        >
+          Open in Google Maps
+        </Button>
       </Stack>
-    </Paper>
+    </Box>
   );
 }
 
 MapPopup.propTypes = {
   offices: PropTypes.object.isRequired,
-  onClose: PropTypes.func.isRequired,
+  directionsUrl: PropTypes.string,
 };
+
+// ----------------------------------------------------------------------
+// Modern Ultra-Clean Light Map Palette
+// ----------------------------------------------------------------------
+
+export const modernMapStyle = [
+  {
+    elementType: 'geometry',
+    stylers: [{ color: '#f5f5f7' }],
+  },
+  {
+    elementType: 'labels.icon',
+    stylers: [{ visibility: 'off' }],
+  },
+  {
+    elementType: 'labels.text.fill',
+    stylers: [{ color: '#616161' }],
+  },
+  {
+    elementType: 'labels.text.stroke',
+    stylers: [{ color: '#f5f5f7' }],
+  },
+  {
+    featureType: 'administrative.land_parcel',
+    elementType: 'labels.text.fill',
+    stylers: [{ color: '#bdbdbd' }],
+  },
+  {
+    featureType: 'poi',
+    elementType: 'all',
+    stylers: [{ visibility: 'off' }],
+  },
+  {
+    featureType: 'poi.park',
+    elementType: 'geometry',
+    stylers: [{ color: '#e2f0d9' }, { visibility: 'simplified' }],
+  },
+  {
+    featureType: 'road',
+    elementType: 'geometry',
+    stylers: [{ color: '#ffffff' }],
+  },
+  {
+    featureType: 'road.arterial',
+    elementType: 'labels.text.fill',
+    stylers: [{ color: '#757575' }],
+  },
+  {
+    featureType: 'road.highway',
+    elementType: 'geometry',
+    stylers: [{ color: '#ffe0b2' }],
+  },
+  {
+    featureType: 'road.highway',
+    elementType: 'labels.text.fill',
+    stylers: [{ color: '#616161' }],
+  },
+  {
+    featureType: 'transit',
+    elementType: 'all',
+    stylers: [{ visibility: 'off' }],
+  },
+  {
+    featureType: 'water',
+    elementType: 'geometry',
+    stylers: [{ color: '#cbe6f3' }],
+  },
+  {
+    featureType: 'water',
+    elementType: 'labels.text.fill',
+    stylers: [{ color: '#9e9e9e' }],
+  },
+];

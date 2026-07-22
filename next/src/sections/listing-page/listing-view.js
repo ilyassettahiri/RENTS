@@ -135,7 +135,7 @@ export default function ListingView({ params, listingData}) {
                       md={5}
                       lg={4}
                       sx={{
-                        display: { xs: 'none', md: 'block' },
+                        display: { xs: 'block', md: 'block' },
 
                       }}
                     >
@@ -192,15 +192,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                <Box sx={{ my: 10, display: { xs: 'block', md: 'none' }, }}>
 
-
-
-
-
-                      <ListingForm tour={listingData.data} />
-
-                </Box>
 
 
 

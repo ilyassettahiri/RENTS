@@ -8,9 +8,9 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
-import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useAuthDialog from 'src/hooks/use-authdialog';
@@ -19,8 +19,7 @@ import { fDate } from 'src/utils/format-time';
 import CrudService from 'src/services/cruds-service';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
-const AVATAR_SIZE = 48;
-const WIDTH = `calc(100% - ${AVATAR_SIZE + 20}px)`;
+const AVATAR_SIZE = 44;
 
 export default function ReviewItem({
   id,
@@ -43,17 +42,14 @@ export default function ReviewItem({
   const [helpfulCount, setHelpfulCount] = useState(helpful);
   const { t } = useTranslation();
 
-  // ⚡ Keep local counter synced if parent props change
   useEffect(() => {
     setHelpfulCount(helpful);
   }, [helpful]);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  // ⚡ Resilient Optimistic Update with safe API parsing
   const handleLike = useCallback(() => {
     requireAuth(async () => {
-      // 1. Optimistic increment
       setHelpfulCount((prev) => {
         const next = prev + 1;
         if (onLike) onLike(id, next);
@@ -62,8 +58,6 @@ export default function ReviewItem({
 
       try {
         const response = await CrudService.createReviewHelpful({}, category, url, id);
-
-        // Safely extract payload whether response is raw Axios or res.data
         const resData = response?.data ?? response;
         const serverLikes = resData?.likes ?? resData?.helpful;
 
@@ -72,7 +66,6 @@ export default function ReviewItem({
           setHelpfulCount(finalCount);
           if (onLike) onLike(id, finalCount);
         } else {
-          // Revert if server explicitly returned failure
           setHelpfulCount((prev) => {
             const reverted = Math.max(0, prev - 1);
             if (onLike) onLike(id, reverted);
@@ -81,7 +74,6 @@ export default function ReviewItem({
         }
       } catch (error) {
         console.error('Failed to like review:', error);
-        // Revert on network error
         setHelpfulCount((prev) => {
           const reverted = Math.max(0, prev - 1);
           if (onLike) onLike(id, reverted);
@@ -98,6 +90,7 @@ export default function ReviewItem({
   }, [requireAuth, replyOpen]);
 
   const handleReplySubmit = async () => {
+    if (!replyMessage.trim()) return;
     try {
       const response = await CrudService.createReviewReply({ message: replyMessage }, category, url, id);
       if (response.data) {
@@ -111,128 +104,221 @@ export default function ReviewItem({
   };
 
   return (
-    <>
-      <Stack
-        direction="row"
-        sx={{
-          py: 3,
-          alignItems: 'flex-start',
-          ...(hasReply && {
-            ml: 'auto',
-            width: WIDTH,
-          }),
-        }}
-      >
-        <Avatar
-          alt={name}
-          src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
-          sx={{ width: AVATAR_SIZE, height: AVATAR_SIZE, mr: 2.5 }}
-        />
+    <Box
+      sx={{
+        p: { xs: 2.5, sm: 3 },
+        borderRadius: 2.5,
+        bgcolor: 'background.paper',
+        border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+        transition: 'all 0.2s ease-in-out',
+        '&:hover': {
+          borderColor: (theme) => alpha(theme.palette.primary.main, 0.24),
+          boxShadow: (theme) => `0 4px 16px ${alpha(theme.palette.common.black, 0.04)}`,
+        },
+        ...(hasReply && {
+          ml: { xs: 2, sm: 4 },
+          mt: 2,
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.02),
+          borderColor: (theme) => alpha(theme.palette.primary.main, 0.1),
+        }),
+      }}
+    >
+      <Stack spacing={2}>
+        {/* Header: User Info & Rating */}
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <Avatar
+            alt={name}
+            src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
+            sx={{
+              width: AVATAR_SIZE,
+              height: AVATAR_SIZE,
+              border: (theme) => `2px solid ${alpha(theme.palette.primary.main, 0.1)}`,
+            }}
+          />
 
-        <Stack sx={{ width: 1 }}>
-          <Stack
-            spacing={1}
-            alignItems={{ sm: 'center' }}
-            direction={{ xs: 'column', sm: 'row' }}
-            justifyContent={{ sm: 'space-between' }}
-          >
-            <Typography variant="subtitle2">{name}</Typography>
+          <Stack spacing={0.25} sx={{ flexGrow: 1 }}>
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                {name}
+              </Typography>
 
-            {!hasReply && (
-              <Stack direction="row" spacing={0.5}>
-                {Array.from({ length: 5 }).map((_, index) => {
-                  const starColor = rating > index ? '#FFAB00' : '#ccc';
-                  return <StarFilledIcon key={index} width={20} color={starColor} />;
-                })}
-              </Stack>
+              {!hasReply && (
+                <Stack direction="row" spacing={0.25} alignItems="center">
+                  {Array.from({ length: 5 }).map((_, index) => {
+                    const starColor = rating > index ? '#FFAB00' : '#E0E0E0';
+                    return <StarFilledIcon key={index} width={16} color={starColor} />;
+                  })}
+                </Stack>
+              )}
+            </Stack>
+
+            {createdAt && (
+              <Typography variant="caption" sx={{ color: 'text.disabled', fontWeight: 500 }}>
+                {fDate(createdAt)}
+              </Typography>
             )}
           </Stack>
+        </Stack>
 
-          {createdAt && (
+        {/* Message Body */}
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.primary',
+            lineHeight: 1.6,
+            fontSize: '0.925rem',
+          }}
+        >
+          {tagUser && (
             <Typography
-              variant="body2"
-              sx={{
-                mb: 1,
-                mt: { xs: 1, sm: 0.5 },
-                color: 'text.disabled',
-              }}
+              component="span"
+              variant="subtitle2"
+              sx={{ color: 'primary.main', mr: 0.5 }}
             >
-              {fDate(createdAt)}
+              @{tagUser}
             </Typography>
           )}
+          {message}
+        </Typography>
 
-          <Typography variant="body2">
-            {tagUser && <strong>{`@${tagUser} `}</strong>}
-            {message}
-          </Typography>
+        {/* Action Buttons */}
+        {!hasReply && (
+          <Stack direction="row" alignItems="center" spacing={1.5} sx={{ pt: 0.5 }}>
+            <Button
+              size="small"
+              onClick={handleLike}
+              sx={{
+                px: 1.5,
+                py: 0.5,
+                borderRadius: '20px',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                color: helpfulCount > 0 ? 'primary.main' : 'text.secondary',
+                bgcolor: (theme) =>
+                  helpfulCount > 0
+                    ? alpha(theme.palette.primary.main, 0.08)
+                    : alpha(theme.palette.grey[500], 0.06),
+                '&:hover': {
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
+                },
+              }}
+            >
+              👍 {t('Helpful')} ({helpfulCount})
+            </Button>
 
-          {!hasReply && (
-            <Stack direction="row" alignItems="center" spacing={2} sx={{ mt: 2 }}>
-              <Button size="small" color="inherit" onClick={handleLike}>
-                {t('Helpful')} ({helpfulCount})
+            <Button
+              size="small"
+              onClick={handleToggleReply}
+              sx={{
+                px: 1.5,
+                py: 0.5,
+                borderRadius: '20px',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                color: replyOpen.value ? 'primary.main' : 'text.secondary',
+                bgcolor: replyOpen.value
+                  ? alpha(theme.palette.primary.main, 0.08)
+                  : 'transparent',
+                '&:hover': {
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                },
+              }}
+            >
+              💬 {t('Reply')}
+            </Button>
+          </Stack>
+        )}
+
+        {/* Inline Reply Form */}
+        {!hasReply && replyOpen.value && (
+          <Stack spacing={1.5} sx={{ pt: 1 }}>
+            <TextField
+              fullWidth
+              multiline
+              rows={2}
+              placeholder={t('Write a reply...')}
+              value={replyMessage}
+              onChange={(e) => setReplyMessage(e.target.value)}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                  bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+                },
+              }}
+            />
+            <Stack direction="row" justifyContent="flex-end" spacing={1}>
+              <Button size="small" color="inherit" onClick={replyOpen.onFalse}>
+                {t('Cancel')}
               </Button>
-
-              <Box
-                sx={{
-                  width: 4,
-                  height: 4,
-                  bgcolor: 'text.disabled',
-                  borderRadius: '50%',
-                }}
-              />
-
               <Button
                 size="small"
-                color={replyOpen.value ? 'primary' : 'inherit'}
-                onClick={handleToggleReply}
+                variant="contained"
+                color="primary"
+                onClick={handleReplySubmit}
+                disabled={!replyMessage.trim()}
+                sx={{ borderRadius: 1.5, px: 2.5 }}
               >
-                {t('Reply')}
+                {t('Submit')}
               </Button>
             </Stack>
-          )}
+          </Stack>
+        )}
 
-          {!hasReply && replyOpen.value && (
-            <>
-              <TextField
-                fullWidth
-                hiddenLabel
-                placeholder="Write comment..."
-                InputProps={{ sx: { height: 48 } }}
-                sx={{ mt: 3 }}
-                value={replyMessage}
-                onChange={(e) => setReplyMessage(e.target.value)}
-              />
-              <Button onClick={handleReplySubmit}> {t('Submit')} </Button>
-            </>
-          )}
-
-          {replies.length > 0 && (
-            <Box sx={{ mt: 2 }}>
-              {replies.map((reply) => (
-                <Stack key={reply.id} direction="row" sx={{ mt: 2 }}>
-                  <Avatar
-                    alt={reply.name}
-                    src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${reply.profile_image || reply.picture}`}
-                    sx={{ width: AVATAR_SIZE, height: AVATAR_SIZE, mr: 2.5 }}
-                  />
-                  <Box>
-                    <Typography variant="subtitle2">{reply.name}</Typography>
-                    <Typography variant="body2" sx={{ color: 'text.disabled', mb: 1 }}>
+        {/* Nested Replies Thread */}
+        {replies.length > 0 && (
+          <Stack
+            spacing={2}
+            sx={{
+              pl: 2,
+              pt: 1,
+              borderLeft: (theme) => `2px solid ${alpha(theme.palette.primary.main, 0.2)}`,
+            }}
+          >
+            {replies.map((reply) => (
+              <Stack key={reply.id} direction="row" spacing={1.5} alignItems="flex-start">
+                <Avatar
+                  alt={reply.name}
+                  src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${
+                    reply.profile_image || reply.picture
+                  }`}
+                  sx={{ width: 32, height: 32 }}
+                />
+                <Box
+                  sx={{
+                    p: 1.5,
+                    borderRadius: 2,
+                    bgcolor: (theme) => alpha(theme.palette.grey[500], 0.05),
+                    flexGrow: 1,
+                  }}
+                >
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mb: 0.5 }}
+                  >
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                      {reply.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: 'text.disabled', fontSize: '0.7rem' }}
+                    >
                       {fDate(new Date(reply.created_at))}
                     </Typography>
-                    <Typography variant="body2">{reply.message}</Typography>
-                  </Box>
-                </Stack>
-              ))}
-            </Box>
-          )}
-        </Stack>
+                  </Stack>
+                  <Typography variant="body2" sx={{ fontSize: '0.875rem' }}>
+                    {reply.message}
+                  </Typography>
+                </Box>
+              </Stack>
+            ))}
+          </Stack>
+        )}
       </Stack>
 
-      <Divider sx={{ ml: 'auto', width: WIDTH }} />
-
       <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
-    </>
+    </Box>
   );
 }
 
@@ -250,14 +336,5 @@ ReviewItem.propTypes = {
   url: PropTypes.string.isRequired,
   onLike: PropTypes.func,
   onNewReply: PropTypes.func.isRequired,
-  replies: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-      name: PropTypes.string.isRequired,
-      picture: PropTypes.string,
-      profile_image: PropTypes.string,
-      message: PropTypes.string.isRequired,
-      created_at: PropTypes.string.isRequired,
-    })
-  ),
+  replies: PropTypes.array,
 };

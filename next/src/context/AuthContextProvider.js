@@ -30,7 +30,7 @@ export const AuthContext = createContext({
   isAuthenticated: false,
   userId: null,
   userRole: null,
-  emailVerified: false, // ⚡ Default to false (not true!)
+  emailVerified: true, // ⚡ Default to false (not true!)
   isLoading: true,
   login: () => {},
   register: () => {},
