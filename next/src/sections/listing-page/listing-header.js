@@ -135,13 +135,14 @@ export default function ListingHeader({ tour, seller }) {
     <Stack spacing={3} sx={{ pb: 1 }}>
       {/* Listing Title */}
       <Typography
-        variant="h3"
+        variant="h1"
         component="h1"
         sx={{
           fontWeight: 800,
           lineHeight: 1.2,
+          py:2,
           textAlign: { xs: 'left', md: 'left' },
-          fontSize: { xs: '1.625rem', sm: '2rem', md: '2.25rem' },
+
         }}
       >
         {capitalizeFirstLetter(title)}
@@ -237,7 +238,7 @@ export default function ListingHeader({ tour, seller }) {
         </Box>
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
+      <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
       {/* Seller Block & Action Buttons */}
       <Stack

@@ -45,30 +45,30 @@ export default function Map({ offices, sx, ...other }) {
 
   // Geocode address to lat/lng
   useEffect(() => {
-    if (!isLoaded || !fullAddress) return;
-
     let isMounted = true;
 
-    const getLatLng = async () => {
-      try {
-        const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
-          params: {
-            address: fullAddress,
-            key: GOOGLE_MAP_API,
-          },
-        });
+    if (isLoaded && fullAddress) {
+      const getLatLng = async () => {
+        try {
+          const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
+            params: {
+              address: fullAddress,
+              key: GOOGLE_MAP_API,
+            },
+          });
 
-        if (response.data?.status === 'OK' && isMounted) {
-          const { lat, lng } = response.data.results[0].geometry.location;
-          setCenterMap({ lat, lng });
-          setGeocoded(true);
+          if (response.data?.status === 'OK' && isMounted) {
+            const { lat, lng } = response.data.results[0].geometry.location;
+            setCenterMap({ lat, lng });
+            setGeocoded(true);
+          }
+        } catch (error) {
+          console.error('Geocoding error:', error);
         }
-      } catch (error) {
-        console.error('Geocoding error:', error);
-      }
-    };
+      };
 
-    getLatLng();
+      getLatLng();
+    }
 
     return () => {
       isMounted = false;

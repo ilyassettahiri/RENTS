@@ -41,7 +41,7 @@ export default function Qa({ qas }) {
   ].filter(Boolean);
 
   return (
-    <Stack spacing={5} sx={{ py: 3 }}>
+    <Stack spacing={10} sx={{ py: 10 }}>
       {/* Q&A Section */}
       {qaPairs.length > 0 && (
         <Stack spacing={2.5}>

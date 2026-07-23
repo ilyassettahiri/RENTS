@@ -18,6 +18,7 @@ import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import LocationIcon from 'src/assets/icons/LocationIcon';
+import EmailIcon from 'src/assets/icons/EmailIcon';
 
 // ----------------------------------------------------------------------
 
@@ -40,20 +41,21 @@ export default function Footer() {
       sx={{
         bgcolor: (theme) => alpha(theme.palette.grey[500], 0.05),
         borderTop: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
-        borderTopLeftRadius: { xs: 24, md: 32 },
-        borderTopRightRadius: { xs: 24, md: 32 },
-        pt: { xs: 6, md: 8 },
-        pb: 4,
+        borderTopLeftRadius: { xs: 20, md: 32 },
+        borderTopRightRadius: { xs: 20, md: 32 },
+        pt: { xs: 5, md: 8 },
+        pb: { xs: 10, md: 5 }, // Extra bottom clearance for mobile navigation bars
         mt: 8,
+        overflow: 'hidden', // Prevents horizontal scroll leaks
       }}
     >
-      <Container maxWidth="lg">
-        <Grid container spacing={{ xs: 4, md: 6 }} justifyContent="space-between">
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
+        <Grid container spacing={{ xs: 4, sm: 4, md: 6 }} justifyContent="space-between">
           {/* Column 1: Social & Payment Methods */}
-          <Grid xs={12} sm={6} md={4}>
-            <Stack spacing={2.5}>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                {t('ConnectWithUs') || 'Connect With Us'}
+          <Grid item xs={12} sm={6} md={4}>
+            <Stack spacing={2}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
+                {t('Connect with us') || 'Connect With Us'}
               </Typography>
 
               <SocialMediaIcons />
@@ -65,9 +67,9 @@ export default function Footer() {
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     color: 'text.secondary',
-                    letterSpacing: 0.8,
+                    letterSpacing: 0.5,
                     display: 'block',
-                    mb: 1.5,
+                    mb: 1,
                   }}
                 >
                   {t('Accepted Payment Methods') || 'Accepted Payment Methods'}
@@ -76,9 +78,9 @@ export default function Footer() {
                   alt="Payment Methods"
                   src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/payment.png`}
                   sx={{
-                    maxWidth: 220,
+                    width: '100%',
+                    maxWidth: 200,
                     height: 'auto',
-                    filter: 'grayscale(10%)',
                     opacity: 0.9,
                   }}
                 />
@@ -87,10 +89,10 @@ export default function Footer() {
           </Grid>
 
           {/* Column 2: Quick Links */}
-          <Grid xs={12} sm={6} md={3}>
+          <Grid item xs={12} sm={6} md={3}>
             <Stack spacing={2}>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                {t('ImportantLinks') || 'Important Links'}
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
+                {t('Important links') || 'Important Links'}
               </Typography>
 
               <Stack spacing={1.25}>
@@ -118,17 +120,18 @@ export default function Footer() {
           </Grid>
 
           {/* Column 3: Contact Info */}
-          <Grid xs={12} sm={12} md={4}>
+          <Grid item xs={12} sm={12} md={4}>
             <Stack spacing={2}>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
                 {t('Contact Information') || 'Contact Information'}
               </Typography>
 
-              <Stack spacing={1.75}>
+              <Stack spacing={1.5}>
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                   RENTS S.A.R.L
                 </Typography>
 
+                {/* Address */}
                 <Stack direction="row" spacing={1.25} alignItems="flex-start">
                   <Box
                     sx={{
@@ -141,16 +144,17 @@ export default function Footer() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      mt: 0.2,
+                      mt: 0.1,
                     }}
                   >
-                    <LocationIcon width={16} height={16} />
+                    <LocationIcon width={15} height={15} />
                   </Box>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, wordBreak: 'break-word' }}>
                     Mamounia Galleries, Hassan Bounaamani Avenue, Agadir 80000, Morocco
                   </Typography>
                 </Stack>
 
+                {/* Phone */}
                 <Stack direction="row" spacing={1.25} alignItems="center">
                   <Box
                     sx={{
@@ -182,29 +186,51 @@ export default function Footer() {
                   </Typography>
                 </Stack>
 
-                <Typography variant="body2" sx={{ color: 'text.secondary', pl: 5 }}>
-                  Email:{' '}
+                {/* Phone */}
+                <Stack direction="row" spacing={1.25} alignItems="center">
                   <Box
+                    sx={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: '50%',
+                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                      color: 'primary.main',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <EmailIcon width={14} height={14} />
+                  </Box>
+                  <Typography
                     component="a"
-                    href="mailto:contact@rents.ma"
-                    sx={{ color: 'primary.main', textDecoration: 'none', fontWeight: 600 }}
+                    href="tel:+212673044836"
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                      textDecoration: 'none',
+                      fontWeight: 600,
+                      '&:hover': { color: 'primary.main' },
+                    }}
                   >
                     contact@rents.ma
-                  </Box>
-                </Typography>
+                  </Typography>
+                </Stack>
+
               </Stack>
             </Stack>
           </Grid>
         </Grid>
 
-        <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+        <Divider sx={{ borderStyle: 'dashed', my: { xs: 3.5, md: 5 } }} />
 
         {/* Bottom Sub-Footer */}
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          alignItems="center"
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
           justifyContent="space-between"
-          spacing={2}
+          spacing={1.5}
         >
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             © {currentYear} RENTS S.A.R.L. {t('allRightsReserved') || 'All rights reserved.'}

@@ -216,9 +216,10 @@ export default function ReviewItem({
                 fontSize: '0.75rem',
                 fontWeight: 600,
                 color: replyOpen.value ? 'primary.main' : 'text.secondary',
-                bgcolor: replyOpen.value
-                  ? alpha(theme.palette.primary.main, 0.08)
-                  : 'transparent',
+                bgcolor: (theme) =>
+                  replyOpen.value
+                    ? alpha(theme.palette.primary.main, 0.08)
+                    : 'transparent',
                 '&:hover': {
                   bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
                 },

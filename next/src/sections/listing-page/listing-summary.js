@@ -41,13 +41,11 @@ export default function ListingSummary({ specifications, description, category }
     : null;
 
   return (
-    <Stack spacing={4} sx={{ py: 1 }}>
+    <Stack spacing={4} sx={{ py: 3 }}>
       {/* Specifications Grid */}
       {renderedSpecs && renderedSpecs.length > 0 && (
         <Stack spacing={2.5}>
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
-            {t('Specifications')}
-          </Typography>
+
 
           <Box
             sx={{
@@ -56,7 +54,7 @@ export default function ListingSummary({ specifications, description, category }
               gridTemplateColumns: {
                 xs: 'repeat(1, 1fr)',
                 sm: 'repeat(2, 1fr)',
-                md: 'repeat(3, 1fr)',
+                md: 'repeat(2, 1fr)',
               },
             }}
           >
@@ -66,15 +64,13 @@ export default function ListingSummary({ specifications, description, category }
       )}
 
       {renderedSpecs && renderedSpecs.length > 0 && description && (
-        <Divider sx={{ borderStyle: 'dashed', opacity: 0.6 }} />
+        <Divider sx={{ borderStyle: 'dashed', opacity: 0.6, my: 5 }} />
       )}
 
       {/* Description / Overview Section */}
       {description && (
         <Stack spacing={2}>
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
-            {t('Overview')}
-          </Typography>
+
 
           <Box
             sx={{
