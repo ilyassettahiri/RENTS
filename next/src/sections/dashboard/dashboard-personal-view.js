@@ -1,94 +1,92 @@
-"use client";
+'use client';
 
-import {  useEffect, useContext, useMemo } from "react";
+import { useEffect, useMemo } from 'react';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm, Controller } from 'react-hook-form';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import dayjs from 'dayjs';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
+import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
+import { alpha } from '@mui/material/styles';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import Iconify from 'src/components/iconify';
-import AuthService from "src/services/auth-service";
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
-import { AuthContext } from 'src/context/AuthContextProvider';
+import AuthService from 'src/services/auth-service';
 import CrudService from 'src/services/cruds-service';
-import dayjs from 'dayjs';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
+const URL_PATTERN = /(https?:\/\/[^\s]+)/;
 
 export default function DashboardPersonalView() {
-
-  const { getCurrentUser } = useContext(AuthContext);
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
 
+  const passwordShow = useBoolean();
+  const passwordStatus = useBoolean(); // Feedback banner state
 
-
-  const { data: rawUserData, isLoading: isUserLoading, error: userError } = useQuery({
+  // Fetch user profile via React Query
+  const { data: rawUserData, isLoading: isUserLoading } = useQuery({
     queryKey: ['userProfile'],
     queryFn: () => AuthService.getProfile(),
-    onError: (error) => {
-      console.error('Failed to fetch user profile:', error);
-    },
   });
 
-
   const userData = useMemo(() => {
-    if (!rawUserData) return {
-      firstName: '',
-      lastName: '',
-      emailAddress: '',
-      phoneNumber: '',
-      birthday: null,
-      gender: 'Male',
-      streetAddress: '',
-      zipCode: '',
-      city: '',
-      country: 'United States',
+    if (!rawUserData?.data?.attributes) {
+      return {
+        firstName: '',
+        lastName: '',
+        emailAddress: '',
+        phoneNumber: '',
+        birthday: null,
+        gender: 'Male',
+        streetAddress: '',
+        zipCode: '',
+        city: '',
+        country: 'Morocco',
+      };
+    }
 
-    };
-
-    const userAttributes = rawUserData.data.attributes;
+    const attrs = rawUserData.data.attributes;
     return {
       id: rawUserData.data.id,
-      firstName: userAttributes.first_name,
-      lastName: userAttributes.last_name,
-      emailAddress: userAttributes.email,
-      profile_image: userAttributes.profile_image,
-      phoneNumber: userAttributes.phone_number,
-      birthday: userAttributes.birthday ? new Date(userAttributes.birthday) : null,
-      gender: userAttributes.gender,
-      streetAddress: userAttributes.address,
-      zipCode: userAttributes.zip,
-      city: userAttributes.city,
-      country: userAttributes.country,
-
+      firstName: attrs.first_name || attrs.firstName || '',
+      lastName: attrs.last_name || attrs.lastName || '',
+      emailAddress: attrs.email || '',
+      profile_image: attrs.profile_image || '',
+      phoneNumber: attrs.phone_number || attrs.phone || '',
+      birthday: attrs.birthday ? new Date(attrs.birthday) : null,
+      gender: attrs.gender || 'Male',
+      streetAddress: attrs.address || '',
+      zipCode: attrs.zip || '',
+      city: attrs.city || '',
+      country: attrs.country || 'Morocco',
     };
   }, [rawUserData]);
 
-
-  const passwordShow = useBoolean();
-
-  const urlPattern = /(https?:\/\/[^\s]+)/;
-
+  // Validation Schemas
   const personalInfoSchema = Yup.object().shape({
     firstName: Yup.string()
       .required('First name is required')
       .max(255, 'First name cannot exceed 255 characters')
-      .test('no-url', 'First name cannot contain a URL', (value) => !urlPattern.test(value)),
+      .test('no-url', 'First name cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     lastName: Yup.string()
       .required('Last name is required')
       .max(255, 'Last name cannot exceed 255 characters')
-      .test('no-url', 'Last name cannot contain a URL', (value) => !urlPattern.test(value)),
+      .test('no-url', 'Last name cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     emailAddress: Yup.string()
       .required('Email address is required')
       .email('Invalid email address')
@@ -98,42 +96,34 @@ export default function DashboardPersonalView() {
       .matches(/^\d+$/, 'Phone number must contain only numbers')
       .min(10, 'Phone number must be at least 10 digits')
       .max(15, 'Phone number cannot exceed 15 digits'),
-    birthday: Yup.mixed()
-      .nullable()
-      .required('Birthday is required'),
-    gender: Yup.string()
-      .required('Gender is required')
-      .max(255, 'Gender cannot exceed 255 characters'),
+    birthday: Yup.mixed().nullable().required('Birthday is required'),
+    gender: Yup.string().required('Gender is required').max(255),
     streetAddress: Yup.string()
       .required('Street address is required')
-      .max(255, 'Street address cannot exceed 255 characters')
-      .test('no-url', 'Street address cannot contain a URL', (value) => !urlPattern.test(value)),
+      .max(255)
+      .test('no-url', 'Street address cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     city: Yup.string()
       .required('City is required')
-      .max(255, 'City cannot exceed 255 characters')
-      .test('no-url', 'City cannot contain a URL', (value) => !urlPattern.test(value)),
+      .max(255)
+      .test('no-url', 'City cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     zipCode: Yup.string()
       .required('Zip code is required')
-      .max(255, 'Zip code cannot exceed 255 characters')
-      .test('no-url', 'Zip code cannot contain a URL', (value) => !urlPattern.test(value)),
+      .max(255)
+      .test('no-url', 'Zip code cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
   });
 
   const passwordSchema = Yup.object().shape({
-    oldPassword: Yup.string()
-      .required('Old password is required')
-      .max(255, 'Old password cannot exceed 255 characters'),
-    newPassword: Yup.string()
-      .required('New password is required')
-      .max(255, 'New password cannot exceed 255 characters'),
+    oldPassword: Yup.string().required('Old password is required').max(255),
+    newPassword: Yup.string().required('New password is required').max(255),
     confirmNewPassword: Yup.string()
       .oneOf([Yup.ref('newPassword'), null], 'Passwords must match')
       .required('Confirm new password is required')
-      .max(255, 'Confirm new password cannot exceed 255 characters'),
+      .max(255),
   });
 
   const personalInfoMethods = useForm({
     resolver: yupResolver(personalInfoSchema),
-    defaultValues: userData || {},
+    defaultValues: userData,
   });
 
   const passwordMethods = useForm({
@@ -145,40 +135,24 @@ export default function DashboardPersonalView() {
     },
   });
 
-
-    // Reset forms when userData changes using useEffect
-    useEffect(() => {
-      if (userData && !isUserLoading) {
-        personalInfoMethods.reset(userData);
-        passwordMethods.reset(userData);
-        passwordMethods.reset({
-          oldPassword: '',
-          newPassword: '',
-          confirmNewPassword: '',
-        });
-      }
-    }, [userData, isUserLoading, personalInfoMethods, passwordMethods]);
-
-
+  // Sync form defaults when profile query resolves
+  useEffect(() => {
+    if (userData && !isUserLoading) {
+      personalInfoMethods.reset(userData);
+    }
+  }, [userData, isUserLoading, personalInfoMethods]);
 
   const onSubmitPersonalInfo = personalInfoMethods.handleSubmit(async (data) => {
     try {
-      if (data.birthday) {
-        data.birthday = dayjs(data.birthday).format('YYYY-MM-DD');
-      }
-      await CrudService.updateUser(data, userData.id);
-      const response = await AuthService.getProfile();
-      const updatedUser = response.data.attributes;
+      const payload = {
+        ...data,
+        birthday: data.birthday ? dayjs(data.birthday).format('YYYY-MM-DD') : null,
+      };
 
-      personalInfoMethods.reset({
-        ...userData,
-        ...updatedUser,
-        birthday: updatedUser.birthday ? new Date(updatedUser.birthday) : null,
-      });
-
-
+      await CrudService.updateUser(payload, userData.id);
+      await queryClient.invalidateQueries({ queryKey: ['userProfile'] });
     } catch (error) {
-      console.error(error);
+      console.error('Failed to update personal details:', error);
     }
   });
 
@@ -190,151 +164,192 @@ export default function DashboardPersonalView() {
         newPassword: '',
         confirmNewPassword: '',
       });
-      alert('Password changed successfully');
+      passwordStatus.onTrue();
     } catch (error) {
-      console.error(error);
-      alert('Failed to change password. Please try again.');
+      console.error('Failed to change password:', error);
     }
   });
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <FormProvider methods={personalInfoMethods} onSubmit={onSubmitPersonalInfo}>
-        <Typography variant="h5" sx={{ mb: 3 }}>
-        {t('Personal')}
-        </Typography>
-
-        <Box
-          rowGap={2.5}
-          columnGap={2}
-          display="grid"
-          gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
+      <Stack spacing={4} sx={{ pb: 6 }}>
+        {/* Section 1: Personal Details */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 2.5, md: 4 },
+            borderRadius: 3,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+            boxShadow: (theme) => `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.04)}`,
+            bgcolor: 'background.paper',
+          }}
         >
-          <RHFTextField name="firstName" label={t('FirstName')} />
-          <RHFTextField name="lastName" label={t('LastName')}  />
-          <RHFTextField name="emailAddress" label={t('EmailAddress')} />
-          <RHFTextField name="phoneNumber" label={t('PhoneNumber')} />
+          <Box sx={{ mb: 3 }}>
+            <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              {t('Personal')}
+            </Typography>
 
-          <Controller
-            name="birthday"
-            render={({ field, fieldState: { error } }) => (
-              <DatePicker
-                label={t('Birthday')}
-                slotProps={{
-                  textField: {
-                    helperText: error?.message,
-                    error: !!error?.message,
-                  },
-                }}
-                {...field}
-                value={field.value}
+            <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+              {t('Update your personal details and address information.')}
+            </Typography>
+          </Box>
+
+          <Divider sx={{ borderStyle: 'dashed', mb: 3 }} />
+
+          <FormProvider methods={personalInfoMethods} onSubmit={onSubmitPersonalInfo}>
+            <Box
+              rowGap={2.5}
+              columnGap={2}
+              display="grid"
+              gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
+            >
+              <RHFTextField name="firstName" label={t('FirstName')} />
+              <RHFTextField name="lastName" label={t('LastName')} />
+              <RHFTextField name="emailAddress" label={t('EmailAddress')} />
+              <RHFTextField name="phoneNumber" label={t('PhoneNumber')} />
+
+              <Controller
+                name="birthday"
+                render={({ field, fieldState: { error } }) => (
+                  <DatePicker
+                    label={t('Birthday')}
+                    slotProps={{
+                      textField: {
+                        fullWidth: true,
+                        helperText: error?.message,
+                        error: !!error?.message,
+                      },
+                    }}
+                    {...field}
+                    value={field.value}
+                  />
+                )}
               />
-            )}
-          />
 
-          <RHFSelect native name="gender" label={t('Gender')}>
-            {GENDER_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </RHFSelect>
+              <RHFSelect native name="gender" label={t('Gender')}>
+                {GENDER_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </RHFSelect>
 
-          <RHFTextField name="streetAddress" label={t('StreetAddress')}/>
-          <RHFTextField name="zipCode" label={t('ZipCode')} />
-          <RHFTextField name="city" label={t('City')}/>
+              <RHFTextField name="streetAddress" label={t('StreetAddress')} />
+              <RHFTextField name="zipCode" label={t('ZipCode')} />
+              <RHFTextField name="city" label={t('City')} />
+            </Box>
 
-        </Box>
-
-        <Box sx={{ textAlign: 'right' }}>
-
-
+            <Box sx={{ textAlign: 'right', mt: 4 }}>
               <LoadingButton
-                sx={{ mt: 5 }}
                 color="primary"
                 size="large"
                 type="submit"
                 variant="contained"
                 loading={personalInfoMethods.formState.isSubmitting}
+                sx={{ borderRadius: 2, px: 4 }}
               >
                 {t('SaveChanges')}
               </LoadingButton>
+            </Box>
+          </FormProvider>
+        </Paper>
 
-        </Box>
+        {/* Section 2: Security & Change Password */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 2.5, md: 4 },
+            borderRadius: 3,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+            boxShadow: (theme) => `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.04)}`,
+            bgcolor: 'background.paper',
+          }}
+        >
+          <Box sx={{ mb: 3 }}>
+            <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              {t('ChangePassword')}
+            </Typography>
 
+            <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+              {t('Ensure your account is using a strong password to stay secure.')}
+            </Typography>
+          </Box>
 
+          <Divider sx={{ borderStyle: 'dashed', mb: 3 }} />
 
-      </FormProvider>
+          {passwordStatus.value && (
+            <Alert
+              severity="success"
+              onClose={() => passwordStatus.onFalse()}
+              sx={{ mb: 3, borderRadius: 2 }}
+            >
+              {t('Password changed successfully!')}
+            </Alert>
+          )}
 
-      <FormProvider methods={passwordMethods} onSubmit={onSubmitPassword}>
-        <Stack spacing={3} sx={{ my: 5 }}>
-          <Typography variant="h5"> {t('ChangePassword')} </Typography>
+          <FormProvider methods={passwordMethods} onSubmit={onSubmitPassword}>
+            <Stack spacing={2.5} sx={{ maxWidth: 600 }}>
+              <RHFTextField
+                name="oldPassword"
+                label={t('OldPassword')}
+                type={passwordShow.value ? 'text' : 'password'}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                        <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
 
-          <Stack spacing={2.5}>
-            <RHFTextField
-              name="oldPassword"
-              label={t('OldPassword')}
-              type={passwordShow.value ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Opt">
-                      <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+              <RHFTextField
+                name="newPassword"
+                label={t('NewPassword')}
+                type={passwordShow.value ? 'text' : 'password'}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                        <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
 
-            <RHFTextField
-              name="newPassword"
-              label={t('NewPassword')}
-              type={passwordShow.value ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Opchat">
-                      <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+              <RHFTextField
+                name="confirmNewPassword"
+                label={t('ConfirmPassword')}
+                type={passwordShow.value ? 'text' : 'password'}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                        <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Stack>
 
-            <RHFTextField
-              name="confirmNewPassword"
-              label={t('ConfirmPassword')}
-              type={passwordShow.value ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Open cha">
-                      <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Stack>
-
-        </Stack>
-
-
-        <Box sx={{ textAlign: 'right' }}>
-
+            <Box sx={{ textAlign: 'right', mt: 4 }}>
               <LoadingButton
                 color="primary"
                 size="large"
                 type="submit"
                 variant="contained"
                 loading={passwordMethods.formState.isSubmitting}
+                sx={{ borderRadius: 2, px: 4 }}
               >
                 {t('ChangePassword')}
               </LoadingButton>
-
-        </Box>
-
-      </FormProvider>
+            </Box>
+          </FormProvider>
+        </Paper>
+      </Stack>
     </LocalizationProvider>
   );
 }

@@ -5,12 +5,14 @@ import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import AuthService from 'src/services/auth-service';
 import { useTranslate } from 'src/locales/use-locales';
@@ -54,7 +56,6 @@ export default function ForgotPasswordView() {
     setServerError('');
     setIsSuccess(false);
 
-    // SUCCESS: Consistently sending a flat payload with no JSON:API nesting wrapper
     const myData = {
       email: data.email.trim(),
     };
@@ -62,7 +63,7 @@ export default function ForgotPasswordView() {
     try {
       await AuthService.forgotPassword(myData);
       setIsSuccess(true);
-      reset(); // Only clear inputs upon successful submission
+      reset();
     } catch (err) {
       console.error('Forgot password submission error:', err);
 
@@ -76,87 +77,98 @@ export default function ForgotPasswordView() {
     }
   };
 
+  const renderHead = (
+    <Box sx={{ mb: 3, textAlign: 'center' }}>
+      <Image
+        alt="reset password illustration"
+        src="/assets/icons/ic_lock_password.svg"
+        sx={{ mb: 3, width: 88, height: 88, mx: 'auto' }}
+      />
+
+      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+        Forgot Your Password?
+      </Typography>
+
+      <Typography variant="body2" sx={{ color: 'text.secondary', px: { xs: 0, sm: 1 } }}>
+        Enter the email address associated with your account and we’ll send you a link to reset your password.
+      </Typography>
+    </Box>
+  );
+
   return (
-    <Stack
-      spacing={4}
+    <Paper
+      elevation={0}
       sx={{
-        p: 4,
+        p: { xs: 3, sm: 4 },
         width: 1,
         mx: 'auto',
-        flexShrink: 0,
-        maxWidth: 480,
-        borderRadius: 2,
-        bgcolor: 'background.default',
-        boxShadow: theme.customShadows.z24,
+        maxWidth: 460,
+        borderRadius: 3,
+        bgcolor: 'background.paper',
+        border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+        boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.08)}`,
         textAlign: 'center',
       }}
     >
-      <Stack sx={{ textAlign: 'center' }}>
-        <Image
-          alt="reset password illustration"
-          src="/assets/icons/ic_lock_password.svg"
-          sx={{ mb: 4, width: 96, height: 96, mx: 'auto' }}
-        />
+      {renderHead}
 
-        <Typography variant="h3" paragraph>
-          Forgot Your Password?
-        </Typography>
+      <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+        <Stack spacing={2.5}>
+          {serverError && (
+            <Alert severity="error" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
+              {serverError}
+            </Alert>
+          )}
 
-        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
-          Please enter the email address associated with your account and we will email you a link to reset your password.
-        </Typography>
+          {isSuccess && (
+            <Alert severity="success" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
+              A reset link has been sent to your email. Please check your inbox (and spam folder).
+            </Alert>
+          )}
 
-        <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-          <Stack spacing={2.5}>
-            {serverError && (
-              <Alert severity="error" sx={{ width: 1, textAlign: 'left' }}>
-                {serverError}
-              </Alert>
-            )}
+          <RHFTextField name="email" label="Email address" />
 
-            {isSuccess && (
-              <Alert severity="success" sx={{ width: 1, textAlign: 'left' }}>
-                A reset link has been sent to your email. Please check your inbox (and spam folder).
-              </Alert>
-            )}
+          <LoadingButton
+            fullWidth
+            size="large"
+            color="primary"
+            type="submit"
+            variant="contained"
+            loading={isSubmitting}
+            sx={{
+              py: 1.5,
+              fontSize: '1rem',
+              fontWeight: 700,
+              borderRadius: 2,
+              boxShadow: theme.customShadows?.primary || 'none',
+            }}
+          >
+            Send Reset Link
+          </LoadingButton>
+        </Stack>
+      </FormProvider>
 
-            <RHFTextField name="email" placeholder="Email address" />
-
-            <LoadingButton
-              fullWidth
-              size="large"
-              color="primary"
-              type="submit"
-              variant="contained"
-              loading={isSubmitting}
-              sx={{ mt: 1.5 }}
-            >
-              Send Reset Link
-            </LoadingButton>
-          </Stack>
-        </FormProvider>
-
+      <Box sx={{ mt: 3 }}>
         <Link
           component={RouterLink}
           href={paths.login}
           color="inherit"
           variant="subtitle2"
           sx={{
-            mt: 4,
-            mx: 'auto',
             alignItems: 'center',
             display: 'inline-flex',
-            fontWeight: 'bold',
+            fontWeight: 700,
             textDecoration: 'none',
+            transition: theme.transitions.create('color'),
             '&:hover': {
-              textDecoration: 'underline',
+              color: 'primary.main',
             },
           }}
         >
-          <Iconify icon="carbon:chevron-left" width={16} sx={{ mr: 1 }} />
+          <Iconify icon="solar:alt-arrow-left-bold" width={18} sx={{ mr: 0.75 }} />
           Return to sign in
         </Link>
-      </Stack>
-    </Stack>
+      </Box>
+    </Paper>
   );
 }

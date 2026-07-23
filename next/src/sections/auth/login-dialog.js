@@ -1,15 +1,13 @@
 'use client';
 
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
+import Box from '@mui/material/Box';
 import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -19,6 +17,7 @@ import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Alert from '@mui/material/Alert';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import AuthService from 'src/services/auth-service';
@@ -34,11 +33,12 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 export default function LoginDialog({ open, onClose }) {
   const authContext = useContext(AuthContext);
+  const theme = useTheme();
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
   const passwordShow = useBoolean();
 
-  const [serverError, setServerError] = useState("");
+  const [serverError, setServerError] = useState('');
 
   const LoginSchema = Yup.object().shape({
     email: Yup.string()
@@ -65,18 +65,16 @@ export default function LoginDialog({ open, onClose }) {
     formState: { isSubmitting },
   } = methods;
 
-  // Reset local state errors and fields whenever the dialog re-opens or closes
   useEffect(() => {
     if (!open) {
       reset();
-      setServerError("");
+      setServerError('');
     }
   }, [open, reset]);
 
   const submitHandler = async (data) => {
-    setServerError("");
+    setServerError('');
 
-    // SUCCESS: Standardized flat payload matching the updated backend schema
     const myData = {
       email: data.email.trim(),
       password: data.password,
@@ -86,13 +84,12 @@ export default function LoginDialog({ open, onClose }) {
       const response = await AuthService.login(myData);
       authContext.login(response.access_token, response.refresh_token);
 
-      // Successfully authenticated: clear out form and reload state
       reset();
-      window.location.href = "/";
+      window.location.href = '/';
     } catch (err) {
-      console.error("Dialog Login failed:", err);
+      console.error('Dialog Login failed:', err);
 
-      let errMsg = "Invalid credentials. Please try again.";
+      let errMsg = 'Invalid credentials. Please try again.';
       if (err?.message) {
         errMsg = err.message;
       } else if (err?.errors?.[0]?.detail) {
@@ -103,70 +100,117 @@ export default function LoginDialog({ open, onClose }) {
   };
 
   const renderHead = (
-    <div>
+    <Box sx={{ mb: 3, textAlign: 'center' }}>
+      <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5 }}>
+        Welcome back
+      </Typography>
+
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {`Don’t have an account? `}
+        Don’t have an account?{' '}
         <Link
           component={RouterLink}
           href={paths.register}
           variant="subtitle2"
           color="primary"
-          onClick={onClose} // Closes modal when navigating to registration
+          onClick={onClose}
+          sx={{ fontWeight: 700 }}
         >
           Get started
         </Link>
       </Typography>
-    </div>
+    </Box>
   );
 
   const renderSocials = (
-    <Stack direction="row" spacing={2} justifyContent="center">
-      <Button size="large" color="primary" variant="outlined" fullWidth>
-        <Iconify icon="logos:google-icon" width={24} />
+    <Stack direction="row" spacing={2} sx={{ width: 1 }}>
+      <Button
+        fullWidth
+        size="large"
+        color="inherit"
+        variant="outlined"
+        startIcon={<Iconify icon="logos:google-icon" width={20} />}
+        sx={{
+          py: 1.2,
+          borderRadius: 2,
+          borderColor: alpha(theme.palette.grey[500], 0.24),
+          bgcolor: alpha(theme.palette.grey[500], 0.04),
+          fontWeight: 600,
+          '&:hover': {
+            bgcolor: alpha(theme.palette.grey[500], 0.08),
+            borderColor: alpha(theme.palette.grey[500], 0.36),
+          },
+        }}
+      >
+        Google
       </Button>
 
-      <Button size="large" color="primary" variant="outlined" fullWidth>
-        <Iconify icon="carbon:logo-facebook" width={24} sx={{ color: '#1877F2' }} />
+      <Button
+        fullWidth
+        size="large"
+        color="inherit"
+        variant="outlined"
+        startIcon={<Iconify icon="carbon:logo-facebook" width={22} sx={{ color: '#1877F2' }} />}
+        sx={{
+          py: 1.2,
+          borderRadius: 2,
+          borderColor: alpha(theme.palette.grey[500], 0.24),
+          bgcolor: alpha(theme.palette.grey[500], 0.04),
+          fontWeight: 600,
+          '&:hover': {
+            bgcolor: alpha(theme.palette.grey[500], 0.08),
+            borderColor: alpha(theme.palette.grey[500], 0.36),
+          },
+        }}
+      >
+        Facebook
       </Button>
     </Stack>
   );
 
   const renderForm = (
     <FormProvider methods={methods} onSubmit={handleSubmit(submitHandler)}>
-      <Stack spacing={2.5} alignItems="flex-end">
+      <Stack spacing={2.5}>
         {serverError && (
-          <Alert severity="error" sx={{ width: 1, textAlign: 'left' }}>
+          <Alert severity="error" sx={{ borderRadius: 2, width: 1 }}>
             {serverError}
           </Alert>
         )}
 
         <RHFTextField name="email" label="Email address" />
 
-        <RHFTextField
-          name="password"
-          label="Password"
-          type={passwordShow.value ? 'text' : 'password'}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
-                  <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
+        <Stack spacing={1}>
+          <RHFTextField
+            name="password"
+            label="Password"
+            type={passwordShow.value ? 'text' : 'password'}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                    <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
 
-        <Link
-          component={RouterLink}
-          href={paths.forgotPassword}
-          variant="body2"
-          underline="always"
-          color="text.secondary"
-          onClick={onClose}
-        >
-          Forgot password?
-        </Link>
+          <Box sx={{ textAlign: 'right' }}>
+            <Link
+              component={RouterLink}
+              href={paths.forgotPassword}
+              variant="body2"
+              color="text.secondary"
+              onClick={onClose}
+              sx={{
+                fontWeight: 600,
+                transition: theme.transitions.create('color'),
+                '&:hover': { color: 'primary.main' },
+              }}
+            >
+              Forgot password?
+            </Link>
+          </Box>
+        </Stack>
 
         <LoadingButton
           fullWidth
@@ -175,8 +219,15 @@ export default function LoginDialog({ open, onClose }) {
           type="submit"
           variant="contained"
           loading={isSubmitting}
+          sx={{
+            py: 1.5,
+            fontSize: '1rem',
+            fontWeight: 700,
+            borderRadius: 2,
+            boxShadow: theme.customShadows?.primary || 'none',
+          }}
         >
-          Login
+          Sign In
         </LoadingButton>
       </Stack>
     </FormProvider>
@@ -190,28 +241,40 @@ export default function LoginDialog({ open, onClose }) {
       onClose={onClose}
       PaperProps={{
         sx: {
-          px: 1,
-          py: 2,
-        }
+          p: { xs: 3, sm: 4 },
+          borderRadius: 3,
+          bgcolor: 'background.paper',
+          backgroundImage: 'none',
+          border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.16)}`,
+          position: 'relative',
+        },
       }}
     >
-      <DialogTitle sx={{ typography: 'h3', pb: 1 }}>Login</DialogTitle>
+      <IconButton
+        onClick={onClose}
+        sx={{
+          position: 'absolute',
+          right: 12,
+          top: 12,
+          color: 'text.disabled',
+          '&:hover': { color: 'text.primary' },
+        }}
+      >
+        <Iconify icon="mingcute:close-line" width={20} />
+      </IconButton>
 
-      <DialogContent sx={{ py: 1 }}>
-        <Stack spacing={3}>
-          {renderHead}
+      {renderHead}
 
-          {renderForm}
+      {renderForm}
 
-          <Divider>
-            <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-              or continue with
-            </Typography>
-          </Divider>
+      <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
+        <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
+          OR CONTINUE WITH
+        </Typography>
+      </Divider>
 
-          {renderSocials}
-        </Stack>
-      </DialogContent>
+      {renderSocials}
     </Dialog>
   );
 }

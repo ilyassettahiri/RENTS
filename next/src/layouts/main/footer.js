@@ -49,7 +49,7 @@ export default function Footer() {
         overflow: 'hidden', // Prevents horizontal scroll leaks
       }}
     >
-      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
+      <Container maxWidth="false" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
         <Grid container spacing={{ xs: 4, sm: 4, md: 6 }} justifyContent="space-between">
           {/* Column 1: Social & Payment Methods */}
           <Grid item xs={12} sm={6} md={4}>

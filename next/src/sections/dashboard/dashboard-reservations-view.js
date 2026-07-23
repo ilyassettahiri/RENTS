@@ -1,16 +1,17 @@
 'use client';
 
 import { useState, useCallback, useMemo } from 'react';
-import CrudService from "src/services/cruds-service";
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import Switch from '@mui/material/Switch';
+import Button from '@mui/material/Button';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 import TextField from '@mui/material/TextField';
@@ -18,24 +19,28 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import TableContainer from '@mui/material/TableContainer';
 import CircularProgress from '@mui/material/CircularProgress';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import TablePagination from '@mui/material/TablePagination';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import Divider from '@mui/material/Divider';
+import { alpha } from '@mui/material/styles';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
+import CrudService from 'src/services/cruds-service';
+
 import { stableSort, getComparator } from '../components/dashboard/account/utils';
 import EcommerceAccountOrdersTableRow from '../components/dashboard/account/dashboard-orders-table-row';
 import EcommerceAccountOrdersTableHead from '../components/dashboard/account/dashboard-orders-table-head';
 import EcommerceAccountOrdersTableToolbar from '../components/dashboard/account/dashboard-orders-table-toolbar';
 
-// ⚡ Updated Tabs matching your new reservation statuses
+// ⚡ Reservation statuses
 const TABS = ['All', 'Active', 'Completed', 'Paid', 'Archived', 'Cancelled'];
 
-// ⚡ Updated Table Headers to display Listing Title, Total Paid, Start/End Dates & Status
+// ⚡ Table Headers
 export const TABLE_HEAD = [
   { id: 'id', label: 'ID' },
   { id: 'title', label: 'Listing Title' },
@@ -62,13 +67,12 @@ export default function DashboardReservationsPage() {
   const [endDate, setEndDate] = useState(null);
 
   // Fetch customer reservations via React Query
-  // Fixed: arrow-body-style
   const { data: rawOrdersData, isLoading } = useQuery({
     queryKey: ['customer-reservations'],
     queryFn: () => CrudService.getCustomerReservations(),
   });
 
-  // ⚡ Extract listing title, total_paid, start/end dates, and updated status values
+  // Extract listing title, total_paid, dates, and normalized attributes
   const rawReservations = useMemo(() => {
     if (!rawOrdersData?.data) return [];
 
@@ -95,19 +99,27 @@ export default function DashboardReservationsPage() {
     });
   }, [rawOrdersData]);
 
-  // Filter reservations by Tab (Active/Completed/Paid/Archived/Cancelled), Search, and Date Range
-  const filteredReservations = useMemo(() => rawReservations.filter((item) => {
+  // Calculate dynamic tab counts
+  const statusCounts = useMemo(() => {
+    const counts = { all: rawReservations.length };
+    rawReservations.forEach((item) => {
+      const statusKey = (item.status || '').toLowerCase();
+      counts[statusKey] = (counts[statusKey] || 0) + 1;
+    });
+    return counts;
+  }, [rawReservations]);
+
+  // Filter reservations by Tab, Search Query, and Date Range
+  const filteredReservations = useMemo(() => {
+    return rawReservations.filter((item) => {
       // 1. Status Tab filter
       if (tab !== 'All') {
         const itemStatus = (item.status || '').toLowerCase();
         const targetTab = tab.toLowerCase();
-
-        if (itemStatus !== targetTab) {
-          return false;
-        }
+        if (itemStatus !== targetTab) return false;
       }
 
-      // 2. Search Text filter (Listing Title or Reservation ID)
+      // 2. Search Text filter
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesTitle = item.title.toLowerCase().includes(query);
@@ -120,15 +132,30 @@ export default function DashboardReservationsPage() {
         return false;
       }
 
-      // 4. End Date filter
-      if (endDate && new Date(item.reservationsend) > endDate) {
-        return false;
+      // 4. End Date filter (inclusive of end of day)
+      if (endDate) {
+        const endOfSelectedDay = new Date(endDate);
+        endOfSelectedDay.setHours(23, 59, 59, 999);
+        if (new Date(item.reservationsend) > endOfSelectedDay) {
+          return false;
+        }
       }
 
       return true;
-    }), [rawReservations, tab, searchQuery, startDate, endDate]);
+    });
+  }, [rawReservations, tab, searchQuery, startDate, endDate]);
 
-  const handleChangeTab = useCallback((event, newValue) => {
+  const isFiltered = Boolean(searchQuery || startDate || endDate || tab !== 'All');
+
+  const handleResetFilters = useCallback(() => {
+    setSearchQuery('');
+    setStartDate(null);
+    setEndDate(null);
+    setTab('All');
+    setPage(0);
+  }, []);
+
+  const handleChangeTab = useCallback((_, newValue) => {
     setTab(newValue);
     setPage(0);
   }, []);
@@ -179,7 +206,7 @@ export default function DashboardReservationsPage() {
     [selected]
   );
 
-  const handleChangePage = useCallback((event, newPage) => {
+  const handleChangePage = useCallback((_, newPage) => {
     setPage(newPage);
   }, []);
 
@@ -194,12 +221,11 @@ export default function DashboardReservationsPage() {
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - filteredReservations.length) : 0;
 
-  // Render helper to avoid nested ternaries in JSX
   const renderTableBodyContent = () => {
     if (isLoading) {
       return (
         <TableRow>
-          <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
+          <TableCell colSpan={8} align="center" sx={{ py: 10 }}>
             <CircularProgress />
           </TableCell>
         </TableRow>
@@ -210,9 +236,26 @@ export default function DashboardReservationsPage() {
       return (
         <TableRow>
           <TableCell colSpan={8} align="center" sx={{ py: 8 }}>
-            <Typography variant="subtitle1" color="text.secondary">
-              {t('No reservations found')}
-            </Typography>
+            <Stack alignItems="center" spacing={1.5}>
+              <Iconify icon="carbon:document-blank" width={48} sx={{ color: 'text.disabled' }} />
+              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                {t('No reservations found')}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t('Try adjusting your search query or clear existing filters.')}
+              </Typography>
+              {isFiltered && (
+                <Button
+                  size="small"
+                  color="error"
+                  startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
+                  onClick={handleResetFilters}
+                  sx={{ mt: 1 }}
+                >
+                  {t('Clear Filters')}
+                </Button>
+              )}
+            </Stack>
           </TableCell>
         </TableRow>
       );
@@ -232,118 +275,193 @@ export default function DashboardReservationsPage() {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <Typography variant="h5" sx={{ mb: 3 }}>
-        {t('Reservations')}
-      </Typography>
+      <Box sx={{ pb: 6 }}>
+        {/* Title Header */}
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+            {t('Reservations')}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+            {t('Manage and track all your rental reservations and bookings.')}
+          </Typography>
+        </Box>
 
-      <Tabs
-        value={tab}
-        scrollButtons="auto"
-        variant="scrollable"
-        allowScrollButtonsMobile
-        onChange={handleChangeTab}
-      >
-        {TABS.map((category) => (
-          <Tab key={category} value={category} label={t(category)} />
-        ))}
-      </Tabs>
-
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 3, mb: 3 }}>
-        <TextField
-          fullWidth
-          hiddenLabel
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t('Search by ID or listing title...')}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="carbon:search" width={24} sx={{ color: 'text.disabled' }} />
-              </InputAdornment>
-            ),
+        {/* Main Content Card */}
+        <Card
+          elevation={0}
+          sx={{
+            borderRadius: 3,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+            boxShadow: (theme) => `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.04)}`,
+            bgcolor: 'background.paper',
           }}
-        />
-        <Stack spacing={2} direction={{ xs: 'column', md: 'row' }} alignItems="center">
-          <DatePicker
-            label={t('Start Date')}
-            value={startDate}
-            onChange={(newValue) => setStartDate(newValue)}
-            sx={{ width: 1, minWidth: 180 }}
-          />
-          <DatePicker
-            label={t('End Date')}
-            value={endDate}
-            onChange={(newValue) => setEndDate(newValue)}
-            sx={{ width: 1, minWidth: 180 }}
-          />
-        </Stack>
-      </Stack>
+        >
+          {/* Tabs Filter Bar */}
+          <Tabs
+            value={tab}
+            scrollButtons="auto"
+            variant="scrollable"
+            allowScrollButtonsMobile
+            onChange={handleChangeTab}
+            sx={{
+              px: 2.5,
+              pt: 1,
+              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+              borderBottom: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+              '& .MuiTab-root': {
+                minHeight: 48,
+                fontWeight: 600,
+                fontSize: '0.875rem',
+              },
+            }}
+          >
+            {TABS.map((category) => {
+              const countKey = category.toLowerCase();
+              const count = statusCounts[countKey] || 0;
 
-      <TableContainer
-        sx={{
-          overflow: 'unset',
-          position: 'relative',
-          [`& .${tableCellClasses.head}`]: {
-            color: 'text.primary',
-          },
-          [`& .${tableCellClasses.root}`]: {
-            bgcolor: 'background.default',
-            borderBottomColor: (theme) => theme.palette.divider,
-          },
-        }}
-      >
-        <EcommerceAccountOrdersTableToolbar
-          rowCount={filteredReservations.length}
-          numSelected={selected.length}
-          onSelectAllRows={handleSelectAllRows}
-        />
+              return (
+                <Tab
+                  key={category}
+                  value={category}
+                  label={`${t(category)} (${count})`}
+                  disabled={count === 0 && category !== 'All'}
+                />
+              );
+            })}
+          </Tabs>
 
-        <Scrollbar>
-          <Table sx={{ minWidth: 720 }} size={dense ? 'small' : 'medium'}>
-            <EcommerceAccountOrdersTableHead
-              order={order}
-              orderBy={orderBy}
-              onSort={handleSort}
-              headCells={TABLE_HEAD}
+          {/* Search & Date Filters */}
+          <Stack
+            direction={{ xs: 'column', md: 'row' }}
+            spacing={2}
+            alignItems="center"
+            justifyContent="space-between"
+            sx={{ p: 2.5 }}
+          >
+            <TextField
+              fullWidth
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('Search by listing title or reservation ID...')}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Iconify icon="carbon:search" width={20} sx={{ color: 'text.disabled' }} />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{ maxWidth: { md: 360 } }}
+            />
+
+            <Stack
+              direction={{ xs: 'column', sm: 'row' }}
+              spacing={2}
+              alignItems="center"
+              sx={{ width: { xs: 1, md: 'auto' } }}
+            >
+              <DatePicker
+                label={t('Start Date')}
+                value={startDate}
+                onChange={(newValue) => setStartDate(newValue)}
+                slotProps={{ textField: { fullWidth: true, size: 'medium' } }}
+                sx={{ minWidth: 170 }}
+              />
+
+              <DatePicker
+                label={t('End Date')}
+                value={endDate}
+                onChange={(newValue) => setEndDate(newValue)}
+                slotProps={{ textField: { fullWidth: true, size: 'medium' } }}
+                sx={{ minWidth: 170 }}
+              />
+
+              {isFiltered && (
+                <Button
+                  color="error"
+                  variant="soft"
+                  onClick={handleResetFilters}
+                  startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
+                  sx={{ flexShrink: 0, height: 56, px: 2 }}
+                >
+                  {t('Clear')}
+                </Button>
+              )}
+            </Stack>
+          </Stack>
+
+          <Divider />
+
+          {/* Selection Toolbar */}
+          {selected.length > 0 && (
+            <EcommerceAccountOrdersTableToolbar
               rowCount={filteredReservations.length}
               numSelected={selected.length}
               onSelectAllRows={handleSelectAllRows}
             />
+          )}
 
-            <TableBody>
-              {renderTableBodyContent()}
+          {/* Reservations Table */}
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <Scrollbar>
+              <Table sx={{ minWidth: 800 }} size={dense ? 'small' : 'medium'}>
+                <EcommerceAccountOrdersTableHead
+                  order={order}
+                  orderBy={orderBy}
+                  onSort={handleSort}
+                  headCells={TABLE_HEAD}
+                  rowCount={filteredReservations.length}
+                  numSelected={selected.length}
+                  onSelectAllRows={handleSelectAllRows}
+                />
 
-              {!isLoading && emptyRows > 0 && (
-                <TableRow sx={{ height: (dense ? 36 : 57) * emptyRows }}>
-                  <TableCell colSpan={8} />
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </Scrollbar>
-      </TableContainer>
+                <TableBody>
+                  {renderTableBodyContent()}
 
-      <Box sx={{ position: 'relative' }}>
-        <TablePagination
-          page={page}
-          component="div"
-          count={filteredReservations.length}
-          rowsPerPage={rowsPerPage}
-          onPageChange={handleChangePage}
-          rowsPerPageOptions={[5, 10, 25]}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-        />
+                  {!isLoading && emptyRows > 0 && (
+                    <TableRow sx={{ height: (dense ? 36 : 57) * emptyRows }}>
+                      <TableCell colSpan={8} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </Scrollbar>
+          </TableContainer>
 
-        <FormControlLabel
-          control={<Switch checked={dense} onChange={handleChangeDense} />}
-          label={t('Dense padding')}
-          sx={{
-            pl: 2,
-            py: 1.5,
-            top: 0,
-            position: { sm: 'absolute' },
-          }}
-        />
+          <Divider />
+
+          {/* Pagination & Padding Toggle */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              px: 2,
+              py: 0.5,
+            }}
+          >
+            <FormControlLabel
+              control={<Switch checked={dense} onChange={handleChangeDense} size="small" />}
+              label={
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
+                  {t('Dense padding')}
+                </Typography>
+              }
+              sx={{ pl: 1 }}
+            />
+
+            <TablePagination
+              component="div"
+              page={page}
+              count={filteredReservations.length}
+              rowsPerPage={rowsPerPage}
+              onPageChange={handleChangePage}
+              rowsPerPageOptions={[5, 10, 25]}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+              sx={{ borderBottom: 'none' }}
+            />
+          </Box>
+        </Card>
       </Box>
     </LocalizationProvider>
   );

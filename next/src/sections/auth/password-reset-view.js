@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -15,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 
 import AuthService from 'src/services/auth-service';
@@ -73,7 +74,6 @@ export default function PasswordResetView({ searchParams }) {
     setServerError('');
     setIsSuccess(false);
 
-    // SUCCESS: Consistently sending a flat payload matching Laravel expectations
     const myData = {
       token,
       email: email.trim(),
@@ -85,7 +85,6 @@ export default function PasswordResetView({ searchParams }) {
       await AuthService.resetPassword(myData);
       setIsSuccess(true);
 
-      // Brief delay so the user sees the success message before redirecting
       setTimeout(() => {
         window.location.href = paths.login;
       }, 1500);
@@ -101,147 +100,169 @@ export default function PasswordResetView({ searchParams }) {
     }
   };
 
+  const paperStyles = {
+    p: { xs: 3, sm: 4 },
+    width: 1,
+    mx: 'auto',
+    maxWidth: 460,
+    borderRadius: 3,
+    bgcolor: 'background.paper',
+    border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+    boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.08)}`,
+    textAlign: 'center',
+  };
+
   // Render when security tokens are missing
   if (isParamsInvalid) {
     return (
-      <Stack
-        spacing={4}
-        sx={{
-          p: 4,
-          width: 1,
-          mx: 'auto',
-          maxWidth: 480,
-          borderRadius: 2,
-          bgcolor: 'background.default',
-          boxShadow: theme.customShadows.z24,
-          textAlign: 'center',
-        }}
-      >
+      <Paper elevation={0} sx={paperStyles}>
         <Image
           alt="invalid or expired link"
           src="/assets/icons/ic_lock_password.svg"
-          sx={{ mb: 2, width: 96, height: 96, mx: 'auto', filter: 'grayscale(1)' }}
+          sx={{ mb: 3, width: 88, height: 88, mx: 'auto', filter: 'grayscale(1)' }}
         />
-        <Typography variant="h4">{t('Invalid Link')}</Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+
+        <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+          {t('Invalid Link')}
+        </Typography>
+
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
           This password reset link is missing vital details or has already been used. Please try requesting a new one.
         </Typography>
+
         <Button
           component={RouterLink}
           href={paths.forgotPassword}
           variant="contained"
           color="primary"
           fullWidth
+          size="large"
+          sx={{
+            py: 1.5,
+            fontSize: '1rem',
+            fontWeight: 700,
+            borderRadius: 2,
+            boxShadow: theme.customShadows?.primary || 'none',
+          }}
         >
           Request New Link
         </Button>
-      </Stack>
+      </Paper>
     );
   }
 
+  const renderHead = (
+    <Box sx={{ mb: 3, textAlign: 'center' }}>
+      <Image
+        alt="reset password icon"
+        src="/assets/icons/ic_lock_password.svg"
+        sx={{ mb: 3, width: 88, height: 88, mx: 'auto' }}
+      />
+
+      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+        Reset Your Password
+      </Typography>
+
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        Please enter your new password below to update your account access.
+      </Typography>
+    </Box>
+  );
+
   return (
-    <Stack
-      spacing={4}
-      sx={{
-        p: 4,
-        width: 1,
-        mx: 'auto',
-        flexShrink: 0,
-        maxWidth: 480,
-        borderRadius: 2,
-        bgcolor: 'background.default',
-        boxShadow: theme.customShadows.z24,
-        textAlign: 'center',
-      }}
-    >
-      <Stack sx={{ textAlign: 'center' }}>
-        <Image
-          alt="reset password icon"
-          src="/assets/icons/ic_lock_password.svg"
-          sx={{ mb: 4, width: 96, height: 96, mx: 'auto' }}
-        />
+    <Paper elevation={0} sx={paperStyles}>
+      {renderHead}
 
-        <Typography variant="h3" paragraph>
-          Reset Your Password
-        </Typography>
+      <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+        <Stack spacing={2.5}>
+          {serverError && (
+            <Alert severity="error" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
+              {serverError}
+            </Alert>
+          )}
 
-        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
-          Please enter your new password below to reset your account password.
-        </Typography>
+          {isSuccess && (
+            <Alert severity="success" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
+              Password reset successful! Redirecting you to sign in...
+            </Alert>
+          )}
 
-        <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-          <Stack spacing={3}>
-            {serverError && (
-              <Alert severity="error" sx={{ width: 1, textAlign: 'left' }}>
-                {serverError}
-              </Alert>
-            )}
+          <RHFTextField
+            name="newPassword"
+            label="New Password"
+            type={passwordShow.value ? 'text' : 'password'}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    edge="end"
+                    onClick={passwordShow.onToggle}
+                    aria-label="Toggle password visibility"
+                  >
+                    <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
 
-            {isSuccess && (
-              <Alert severity="success" sx={{ width: 1, textAlign: 'left' }}>
-                Password reset successful! Redirecting you to login...
-              </Alert>
-            )}
+          <RHFTextField
+            name="confirmNewPassword"
+            label="Confirm New Password"
+            type={confirmPasswordShow.value ? 'text' : 'password'}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    edge="end"
+                    onClick={confirmPasswordShow.onToggle}
+                    aria-label="Toggle password visibility"
+                  >
+                    <Iconify icon={confirmPasswordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
 
-            <RHFTextField
-              name="newPassword"
-              label="New Password"
-              type={passwordShow.value ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      edge="end"
-                      onClick={passwordShow.onToggle}
-                      aria-label="Toggle password visibility"
-                    >
-                      <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+          <LoadingButton
+            fullWidth
+            size="large"
+            type="submit"
+            variant="contained"
+            loading={isSubmitting}
+            disabled={isSuccess}
+            sx={{
+              py: 1.5,
+              fontSize: '1rem',
+              fontWeight: 700,
+              borderRadius: 2,
+              boxShadow: theme.customShadows?.primary || 'none',
+            }}
+          >
+            Reset Password
+          </LoadingButton>
+        </Stack>
+      </FormProvider>
 
-            <RHFTextField
-              name="confirmNewPassword"
-              label="Confirm New Password"
-              type={confirmPasswordShow.value ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      edge="end"
-                      onClick={confirmPasswordShow.onToggle}
-                      aria-label="Toggle password visibility"
-                    >
-                      <Iconify icon={confirmPasswordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
-
-            <LoadingButton
-              fullWidth
-              size="large"
-              type="submit"
-              variant="contained"
-              loading={isSubmitting}
-              disabled={isSuccess}
-            >
-              Reset Password
-            </LoadingButton>
-          </Stack>
-        </FormProvider>
-
-        <Typography variant="body2" sx={{ mt: 3 }}>
+      <Box sx={{ mt: 3 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Remembered your password?{' '}
-          <Link component={RouterLink} href={paths.login} color="primary" sx={{ fontWeight: 'bold' }}>
-            Login
+          <Link
+            component={RouterLink}
+            href={paths.login}
+            color="primary"
+            sx={{
+              fontWeight: 700,
+              transition: theme.transitions.create('color'),
+              '&:hover': { color: 'primary.dark' },
+            }}
+          >
+            Sign in
           </Link>
         </Typography>
-      </Stack>
-    </Stack>
+      </Box>
+    </Paper>
   );
 }
 

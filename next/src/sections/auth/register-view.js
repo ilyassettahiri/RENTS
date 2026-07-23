@@ -1,19 +1,15 @@
 'use client';
 
-import { useContext, useState } from "react";
+import { useContext, useState } from 'react';
 import PropTypes from 'prop-types';
-
-import { AuthContext } from 'src/context/AuthContextProvider';
-import AuthService from 'src/services/auth-service';
-import { useRouter } from 'src/routes/hooks';
-import { useTheme } from '@mui/material/styles';
-
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -22,7 +18,11 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Alert from '@mui/material/Alert';
+import { alpha, useTheme } from '@mui/material/styles';
 
+import { AuthContext } from 'src/context/AuthContextProvider';
+import AuthService from 'src/services/auth-service';
+import { useRouter } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -42,9 +42,9 @@ export default function RegisterView() {
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-  const [serverError, setServerError] = useState("");
+  const [serverError, setServerError] = useState('');
 
-  // Modern schema mapping individual demographics
+  // Schema mapping individual demographics
   const RegisterSchema = Yup.object().shape({
     firstName: Yup.string()
       .required('First name is required')
@@ -57,10 +57,8 @@ export default function RegisterView() {
     email: Yup.string()
       .required('Email is required')
       .email('Please enter a valid email address'),
-    phoneNumber: Yup.string()
-      .required('Phone number is required'),
-    nationality: Yup.string()
-      .required('Nationality is required'),
+    phoneNumber: Yup.string().required('Phone number is required'),
+    nationality: Yup.string().required('Nationality is required'),
     age: Yup.number()
       .typeError('Age must be a number')
       .required('Age is required')
@@ -97,14 +95,13 @@ export default function RegisterView() {
   } = methods;
 
   const onSubmit = async (data) => {
-    setServerError("");
+    setServerError('');
 
     const fName = data.firstName.trim();
     const lName = data.lastName.trim();
 
-    // Structured flat database payload mapping
     const myData = {
-      name: `${fName} ${lName}`, // Synthesized string for downstream core API handling
+      name: `${fName} ${lName}`,
       first_name: fName,
       last_name: lName,
       email: data.email.trim(),
@@ -120,9 +117,9 @@ export default function RegisterView() {
       authContext.login(response.access_token);
       router.push(`/${currentLang.value}`);
     } catch (err) {
-      console.error("Sign up failed:", err);
+      console.error('Sign up failed:', err);
 
-      let errMsg = "Email is already taken or registration failed.";
+      let errMsg = 'Email is already taken or registration failed.';
       if (err?.message) {
         errMsg = err.message;
       } else if (err?.errors?.[0]?.detail) {
@@ -133,33 +130,68 @@ export default function RegisterView() {
   };
 
   const renderHead = (
-    <div>
-      <Typography variant="h3" paragraph>
+    <Box sx={{ mb: 4, textAlign: 'center' }}>
+      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
         Get Started
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {`Already have an account? `}
+        Already have an account?{' '}
         <Link
           component={RouterLink}
           href={paths.login}
           variant="subtitle2"
           color="primary"
+          sx={{ fontWeight: 700 }}
         >
-          Login
+          Sign in
         </Link>
       </Typography>
-    </div>
+    </Box>
   );
 
   const renderSocials = (
-    <Stack direction="row" spacing={2} justifyContent="center" sx={{ mt: -1 }}>
-      <Button size="large" color="primary" variant="outlined" fullWidth>
-        <Iconify icon="logos:google-icon" width={24} />
+    <Stack direction="row" spacing={2} sx={{ width: 1 }}>
+      <Button
+        fullWidth
+        size="large"
+        color="inherit"
+        variant="outlined"
+        startIcon={<Iconify icon="logos:google-icon" width={20} />}
+        sx={{
+          py: 1.2,
+          borderRadius: 2,
+          borderColor: alpha(theme.palette.grey[500], 0.24),
+          bgcolor: alpha(theme.palette.grey[500], 0.04),
+          fontWeight: 600,
+          '&:hover': {
+            bgcolor: alpha(theme.palette.grey[500], 0.08),
+            borderColor: alpha(theme.palette.grey[500], 0.36),
+          },
+        }}
+      >
+        Google
       </Button>
 
-      <Button size="large" color="primary" variant="outlined" fullWidth>
-        <Iconify icon="carbon:logo-facebook" width={24} sx={{ color: '#1877F2' }} />
+      <Button
+        fullWidth
+        size="large"
+        color="inherit"
+        variant="outlined"
+        startIcon={<Iconify icon="carbon:logo-facebook" width={22} sx={{ color: '#1877F2' }} />}
+        sx={{
+          py: 1.2,
+          borderRadius: 2,
+          borderColor: alpha(theme.palette.grey[500], 0.24),
+          bgcolor: alpha(theme.palette.grey[500], 0.04),
+          fontWeight: 600,
+          '&:hover': {
+            bgcolor: alpha(theme.palette.grey[500], 0.08),
+            borderColor: alpha(theme.palette.grey[500], 0.36),
+          },
+        }}
+      >
+        Facebook
       </Button>
     </Stack>
   );
@@ -169,13 +201,13 @@ export default function RegisterView() {
       <Grid container spacing={2.5}>
         {serverError && (
           <Grid item xs={12}>
-            <Alert severity="error" sx={{ width: 1 }}>
+            <Alert severity="error" sx={{ borderRadius: 2, width: 1 }}>
               {serverError}
             </Alert>
           </Grid>
         )}
 
-        {/* Row 1: Name Breakdown */}
+        {/* Name Breakdown */}
         <Grid item xs={12} sm={6}>
           <RHFTextField name="firstName" label="First Name" />
         </Grid>
@@ -184,7 +216,7 @@ export default function RegisterView() {
           <RHFTextField name="lastName" label="Last Name" />
         </Grid>
 
-        {/* Row 2: Contact Specifications */}
+        {/* Contact Specifications */}
         <Grid item xs={12} sm={6}>
           <RHFTextField name="email" label="Email address" />
         </Grid>
@@ -193,7 +225,7 @@ export default function RegisterView() {
           <RHFTextField name="phoneNumber" label="Phone Number" />
         </Grid>
 
-        {/* Row 3: Identity & Age metrics */}
+        {/* Identity & Demographics */}
         <Grid item xs={12} sm={6}>
           <RHFTextField name="nationality" label="Nationality" />
         </Grid>
@@ -202,7 +234,7 @@ export default function RegisterView() {
           <RHFTextField name="age" label="Age" type="number" />
         </Grid>
 
-        {/* Row 4: Security Parameters */}
+        {/* Passwords */}
         <Grid item xs={12} sm={6}>
           <RHFTextField
             name="password"
@@ -212,7 +244,7 @@ export default function RegisterView() {
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
-                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                    <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
                 </InputAdornment>
               ),
@@ -229,7 +261,7 @@ export default function RegisterView() {
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
-                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
+                    <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
                 </InputAdornment>
               ),
@@ -237,7 +269,7 @@ export default function RegisterView() {
           />
         </Grid>
 
-        <Grid item xs={12} sx={{ mt: 2 }}>
+        <Grid item xs={12} sx={{ mt: 1 }}>
           <LoadingButton
             fullWidth
             color="primary"
@@ -245,21 +277,29 @@ export default function RegisterView() {
             type="submit"
             variant="contained"
             loading={isSubmitting}
+            sx={{
+              py: 1.5,
+              fontSize: '1rem',
+              fontWeight: 700,
+              borderRadius: 2,
+              boxShadow: theme.customShadows?.primary || 'none',
+            }}
           >
-            Register
+            Create Account
           </LoadingButton>
         </Grid>
 
         <Grid item xs={12} sx={{ textAlign: 'center' }}>
-          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
-            {`I agree to `}
-            <Link color="text.primary" href="#" underline="always">
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+            By registering, I agree to the{' '}
+            <Link color="text.primary" href="#" underline="always" sx={{ fontWeight: 600 }}>
               Terms of Service
+            </Link>{' '}
+            and{' '}
+            <Link color="text.primary" href="#" underline="always" sx={{ fontWeight: 600 }}>
+              Privacy Policy
             </Link>
-            {` and `}
-            <Link color="text.primary" href="#" underline="always">
-              Privacy Policy.
-            </Link>
+            .
           </Typography>
         </Grid>
       </Grid>
@@ -267,31 +307,30 @@ export default function RegisterView() {
   );
 
   return (
-    <Stack
-      spacing={4}
+    <Paper
+      elevation={0}
       sx={{
-        p: 4,
+        p: { xs: 3, sm: 4 },
         width: 1,
         mx: 'auto',
-        flexShrink: 0,
-        maxWidth: 640,
-        borderRadius: 2,
-        bgcolor: 'background.default',
-        boxShadow: theme.customShadows.z24,
-        textAlign: { xs: 'center', md: 'left' },
+        maxWidth: 600,
+        borderRadius: 3,
+        bgcolor: 'background.paper',
+        border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+        boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.08)}`,
       }}
     >
       {renderHead}
 
       {renderForm}
 
-      <Divider>
-        <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-          or continue with
+      <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
+        <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
+          OR CONTINUE WITH
         </Typography>
       </Divider>
 
       {renderSocials}
-    </Stack>
+    </Paper>
   );
 }

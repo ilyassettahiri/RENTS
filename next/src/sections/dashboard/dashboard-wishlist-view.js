@@ -1,95 +1,77 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from "react";
-
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-
 import dynamic from 'next/dynamic';
-import Box from '@mui/material/Box';
 
-import CrudService from "src/services/cruds-service";
+import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
+
+import CrudService from 'src/services/cruds-service';
 import ListingList from 'src/sections/components/listings/list/listings-list';
-
 import BusinessList from 'src/sections/components/business/list/business-list';
-
-
-
 import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
+const ServiceList = dynamic(
+  () => import('src/sections/components/services/list/services-list'),
+  {
+    ssr: false,
+    loading: () => (
+      <Box
+        sx={{
+          columnGap: 3,
+          display: 'grid',
+          rowGap: { xs: 4, md: 6 },
+          gridTemplateColumns: {
+            xs: 'repeat(1, 1fr)',
+            sm: 'repeat(2, 1fr)',
+            md: 'repeat(4, 1fr)',
+          },
+        }}
+      >
+        {[...Array(8)].map((_, index) => (
+          <ListingsItemSkeleton key={index} />
+        ))}
+      </Box>
+    ),
+  }
+);
 
-const ServiceList = dynamic(() => import('src/sections/components/services/list/services-list'), {
-  ssr: false,
-  loading: () => (
-    <Box
-      sx={{
-        columnGap: { xs: 3, md: 3 },
-        display: 'grid',
-        rowGap: { xs: 8, md: 8 },
-        gridTemplateColumns: {
-          xs: 'repeat(1, 1fr)',
-          sm: 'repeat(2, 1fr)',
-          md: 'repeat(4, 1fr)',
-        },
-      }}
-    >
-      {[...Array(8)].map((_, index) => (
-        <ListingsItemSkeleton key={index} />
-      ))}
-    </Box>
-  ),
-});
 // ----------------------------------------------------------------------
-const categories = [
-  'Allcategories',
+
+const CATEGORIES = [
+  'All categories',
   'Business',
   'Services',
-
   'Activities',
   'Apartments',
-
   'Boats',
-
-
-
   'Caravans',
   'Cars',
-
-
-
   'Motorcycles',
-
   'Tours',
-
   'Excursions',
-
   'Riads',
-
   'Scooters',
-
   'Surf',
-
   'Airport-Taxis',
-
   'Transportation',
   'Bicycles',
-  'Villas'
+  'Villas',
 ];
 
 export default function DashboardWishlistView() {
-
+  const { t } = useTranslation();
+  const [tab, setTab] = useState('All categories');
 
   const [favorites, setFavorites] = useState([]);
   const [favoritestore, setFavoritestore] = useState([]);
-  const { t } = useTranslation();
 
-
-  const [tab, setTab] = useState('All categories');
-
-  const handleChangeTab = useCallback((event, newValue) => {
+  const handleChangeTab = useCallback((_, newValue) => {
     setTab(newValue);
   }, []);
 
@@ -97,182 +79,167 @@ export default function DashboardWishlistView() {
   const { data: favoriteListingsData, isLoading: isFavoritesLoading } = useQuery({
     queryKey: ['favorites'],
     queryFn: CrudService.getFavorites,
-    onError: (error) => {
-      console.error('Failed to fetch favorite listings:', error);
-    },
   });
-
 
   // Fetch favorite stores using React Query
   const { data: favoriteStoresData, isLoading: isStoresLoading } = useQuery({
     queryKey: ['favoriteStores'],
     queryFn: CrudService.getFavoritestore,
-    onError: (error) => {
-      console.error('Failed to fetch favorite stores:', error);
-    },
   });
 
+  // Sync favorites state from query response
+  useEffect(() => {
+    if (favoriteListingsData?.favorites) {
+      setFavorites(favoriteListingsData.favorites);
+    }
+  }, [favoriteListingsData]);
 
-    // Set favorites from home data
-    useEffect(() => {
-      if (favoriteListingsData?.favorites) {
-        setFavorites(favoriteListingsData.favorites);
-      }
-    }, [favoriteListingsData]);
-
-
-      // Set favorites from home data
   useEffect(() => {
     if (favoriteStoresData?.favorites) {
       setFavoritestore(favoriteStoresData.favorites);
     }
   }, [favoriteStoresData]);
 
-  // Memoized categories and counts
-  const { favoritelistings, categoryCounts = {}, filteredlistings, business } = useMemo(() => {
-    if (!favoriteListingsData || !favoriteStoresData) return {
-      favoritelistings: [],
-      categoryCounts: {},
-      filteredlistings: [],
-      business: [],
-    };
+  // Memoized listings data, category counts, and tab filtering
+  const { categoryCounts, filteredlistings, business } = useMemo(() => {
+    const rawListings = favoriteListingsData?.data || [];
+    const rawStores = favoriteStoresData?.data || [];
 
-    // Map favorite listings
-    const favoritelistingsData = favoriteListingsData.data.map(item => ({
+    const favoritelistingsData = rawListings.map((item) => ({
       type: item.type,
       id: item.id,
       attributes: {
         ...item.attributes,
-      }
+      },
     }));
 
-    // Calculate category counts
+    // Calculate category counts dynamically
     const counts = favoritelistingsData.reduce((acc, listing) => {
-      const category = listing.attributes.category.toLowerCase();
-      if (!acc[category]) acc[category] = 0;
-      acc[category] += 1;
+      const category = listing.attributes?.category?.toLowerCase() || '';
+      if (category) {
+        acc[category] = (acc[category] || 0) + 1;
+      }
       return acc;
     }, {});
 
+    // Count for 'All categories' excludes services and jobs
+    counts['all categories'] = favoritelistingsData.filter((listing) => {
+      const cat = listing.attributes?.category?.toLowerCase();
+      return cat !== 'services' && cat !== 'jobs';
+    }).length;
 
-    counts['all categories'] = favoritelistingsData.filter(listing =>
-      listing.attributes.category.toLowerCase() !== 'services' &&
-      listing.attributes.category.toLowerCase() !== 'jobs'
-    ).length;
+    // Count for business stores
+    counts['business'] = rawStores.length;
 
-    // Add business counts
-    counts.business = favoriteStoresData.data.length;
-
-    counts.jobs = favoritelistingsData.filter(listing => listing.attributes.category.toLowerCase() === 'jobs').length;
-
-    // Filter listings by selected tab
+    // Filter listings according to active tab
     let filteredListingsByTab = [];
-    if (tab === 'All categories') {
-      filteredListingsByTab = favoritelistingsData.filter(listing =>
-        listing.attributes.category.toLowerCase() !== 'services' &&
-        listing.attributes.category.toLowerCase() !== 'jobs'
+    const selectedTabLower = tab.toLowerCase();
+
+    if (selectedTabLower === 'all categories') {
+      filteredListingsByTab = favoritelistingsData.filter((listing) => {
+        const cat = listing.attributes?.category?.toLowerCase();
+        return cat !== 'services' && cat !== 'jobs';
+      });
+    } else if (selectedTabLower === 'jobs') {
+      filteredListingsByTab = favoritelistingsData.filter(
+        (listing) => listing.attributes?.category?.toLowerCase() === 'jobs'
       );
-    } else if (tab === 'Jobs') {
-      filteredListingsByTab = favoritelistingsData.filter(listing =>
-        listing.attributes.category.toLowerCase() === 'jobs'
-      );
-    } else if (tab !== 'Business') {
-      filteredListingsByTab = favoritelistingsData.filter(listing =>
-        listing.attributes.category.toLowerCase() === tab.toLowerCase()
+    } else if (selectedTabLower !== 'business') {
+      filteredListingsByTab = favoritelistingsData.filter(
+        (listing) => listing.attributes?.category?.toLowerCase() === selectedTabLower
       );
     }
-
 
     return {
       favoritelistings: favoritelistingsData,
       categoryCounts: counts,
       filteredlistings: filteredListingsByTab,
-      business: favoriteStoresData.data,
-      jobs: favoritelistingsData.filter(listing => listing.attributes.category.toLowerCase() === 'jobs'),
-
+      business: rawStores,
     };
   }, [favoriteListingsData, favoriteStoresData, tab]);
 
-
   const handleFavoriteToggle = useCallback((id, isFavorite) => {
-    setFavorites(prevFavorites =>
-      isFavorite ? [...prevFavorites, id] : prevFavorites.filter(favId => favId !== id)
+    setFavorites((prevFavorites) =>
+      isFavorite ? [...prevFavorites, id] : prevFavorites.filter((favId) => favId !== id)
     );
   }, []);
 
-  return (
-
-
-    <>
-    <Typography variant="h5" sx={{ mb: 3 }}>
-      {t('Wishlist')}
-    </Typography>
-
-    <Tabs
-      value={tab}
-      scrollButtons="auto"
-      variant="scrollable"
-      allowScrollButtonsMobile
-      onChange={handleChangeTab}
-      sx={{ mb: 3 }}
-    >
-      {categories.map((category) => (
-        <Tab
-          key={category}
-          value={category}
-          label={`${t(category)} (${categoryCounts[category.toLowerCase()] || 0})`}
-        />
-      ))}
-    </Tabs>
-
-    {(() => {
-      if (tab === 'Services') {
-        return (
-          <ServiceList
-            jobs={filteredlistings}
-            loading={isFavoritesLoading}
-            favorites={favorites}
-            onFavoriteToggle={handleFavoriteToggle}
-            columns={3}
-          />
-        );
-      }
-
-      if (tab === 'Business') {
-        return (
-          <BusinessList
-            businesses={business}
-            loading={isStoresLoading}
-            favorites={favoritestore}
-            onFavoriteToggle={handleFavoriteToggle}
-          />
-        );
-      }
-
-      if (tab === 'Jobs') {
-        return (
-          <ListingList
-            tours={filteredlistings}
-            loading={isFavoritesLoading}
-            favorites={favorites}
-            onFavoriteToggle={handleFavoriteToggle}
-            columns={3}
-          />
-        );
-      }
-
+  const renderContent = () => {
+    if (tab === 'Services') {
       return (
-        <ListingList
-          tours={filteredlistings}
+        <ServiceList
+          jobs={filteredlistings}
           loading={isFavoritesLoading}
           favorites={favorites}
           onFavoriteToggle={handleFavoriteToggle}
           columns={3}
         />
       );
-    })()}
-  </>
+    }
 
+    if (tab === 'Business') {
+      return (
+        <BusinessList
+          businesses={business}
+          loading={isStoresLoading}
+          favorites={favoritestore}
+          onFavoriteToggle={handleFavoriteToggle}
+        />
+      );
+    }
+
+    return (
+      <ListingList
+        tours={filteredlistings}
+        loading={isFavoritesLoading}
+        favorites={favorites}
+        onFavoriteToggle={handleFavoriteToggle}
+        columns={3}
+      />
+    );
+  };
+
+  return (
+    <Box sx={{ pb: 5 }}>
+      <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+        {t('Wishlist')}
+      </Typography>
+
+      <Tabs
+        value={tab}
+        scrollButtons="auto"
+        variant="scrollable"
+        allowScrollButtonsMobile
+        onChange={handleChangeTab}
+        sx={{
+          mb: 4,
+          minHeight: 44,
+          borderBottom: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+          '& .MuiTab-root': {
+            minHeight: 44,
+            fontWeight: 600,
+            fontSize: '0.875rem',
+            px: 1.5,
+            mr: 1,
+          },
+        }}
+      >
+        {CATEGORIES.map((category) => {
+          const countKey = category.toLowerCase();
+          const count = categoryCounts[countKey] || 0;
+
+          return (
+            <Tab
+              key={category}
+              value={category}
+              label={`${t(category)} (${count})`}
+              disabled={count === 0 && category !== 'All categories'}
+            />
+          );
+        })}
+      </Tabs>
+
+      {renderContent()}
+    </Box>
   );
-
 }
