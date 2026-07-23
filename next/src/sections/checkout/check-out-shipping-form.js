@@ -14,7 +14,7 @@ export default function TravelCheckOutShippingForm() {
         <Stack spacing={2.5}>
           {/* Row 1: First Name & Last Name */}
           <Stack spacing={{ xs: 2.5, md: 2 }} direction={{ xs: 'column', md: 'row' }}>
-            <RHFTextField name="billingAddress.name" label={t('FirstName')} />
+            <RHFTextField name="billingAddress.firstName" label={t('FirstName')} />
             <RHFTextField name="billingAddress.lastName" label={t('LastName')} />
           </Stack>
 

@@ -14,6 +14,9 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 
 import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
@@ -32,11 +35,10 @@ import CheckOutPaymentForm from './check-out-payment-form';
 import CheckOutShippingForm from './check-out-shipping-form';
 
 // ----------------------------------------------------------------------
-// ⚡ PERFORMANCE WIN: Hoisted static variables prevent memory thrashing on re-renders
-// ----------------------------------------------------------------------
+
 const CheckoutSchema = Yup.object().shape({
   billingAddress: Yup.object().shape({
-    name: Yup.string().required('First name is required'),
+    firstName: Yup.string().required('First name is required'),
     lastName: Yup.string().required('Last name is required'),
     gender: Yup.string().required('Gender is required'),
     age: Yup.number()
@@ -54,7 +56,7 @@ const CheckoutSchema = Yup.object().shape({
 
 const defaultValues = {
   billingAddress: {
-    name: '',
+    firstName: '',
     lastName: '',
     gender: '',
     age: '',
@@ -77,7 +79,6 @@ const defaultValues = {
 
 const getTodayDate = () => new Date();
 
-// Helper function to calculate age from birthday string (e.g., '1995-06-12')
 const calculateAge = (birthday) => {
   if (!birthday) return '';
   const birthDate = new Date(birthday);
@@ -94,9 +95,7 @@ export default function CheckoutView({ params }) {
   const paths = getPaths(currentLang.value);
   const sameBilling = useBoolean();
 
-  // 1. Consume AuthContext state
   const { user, isAuthenticated } = useContext(AuthContext);
-
   const [departureDay, setDepartureDay] = useState(() => [getTodayDate(), getTodayDate()]);
 
   const { data: reservationData, isLoading, error: reservationError } = useQuery({
@@ -137,25 +136,19 @@ export default function CheckoutView({ params }) {
     formState: { isSubmitting },
   } = methods;
 
-  // 2. Pre-fill form fields when user is authenticated
   useEffect(() => {
     if (isAuthenticated && user) {
-      // Extract attributes from JSON:API structure or direct object
       const attrs = user?.attributes || user || {};
-
       const fullName = attrs.name || '';
-
-
       const nameParts = fullName.trim().split(' ');
       const firstName = attrs.first_name || nameParts[0] || '';
       const lastName = attrs.last_name || nameParts.slice(1).join(' ') || '';
       const userAge = attrs.age || calculateAge(attrs.birthday);
 
-      // Pass direct object to react-hook-form reset()
       reset({
         ...defaultValues,
         billingAddress: {
-          name: firstName,
+          firstName,
           lastName,
           email: attrs.email || '',
           phoneNumber: attrs.phone_number || attrs.phone || '',
@@ -173,12 +166,10 @@ export default function CheckoutView({ params }) {
     try {
       const payload = new FormData();
 
-      // Append personal data fields
       Object.entries(formData.billingAddress).forEach(([key, value]) => {
         payload.append(key, value);
       });
 
-      // Append target payment method rules dynamically
       payload.append('payment_method', formData.paymentMethods.methods);
       if (formData.paymentMethods.methods === 'creditcard') {
         Object.entries(formData.paymentMethods.card).forEach(([key, value]) => {
@@ -204,8 +195,6 @@ export default function CheckoutView({ params }) {
     }
   });
 
-
-
   return (
     <Container
       maxWidth={false}
@@ -217,10 +206,9 @@ export default function CheckoutView({ params }) {
       }}
     >
       <FormProvider methods={methods} onSubmit={onSubmit}>
-        <Grid container spacing={{ xs: 5, md: 8 }}>
+        <Grid container spacing={{ xs: 4, md: 5 }}>
           <Grid xs={12} md={7}>
-            <Stack>
-              {/* 3. Guest Login / Register Prompt Banner */}
+            <Stack spacing={4}>
               {!isAuthenticated && (
                 <Alert
                   severity="info"
@@ -236,6 +224,7 @@ export default function CheckoutView({ params }) {
                             )}`
                           )
                         }
+                        sx={{ fontWeight: 700 }}
                       >
                         {t('Login')}
                       </Button>
@@ -250,42 +239,68 @@ export default function CheckoutView({ params }) {
                             )}`
                           )
                         }
+                        sx={{ borderRadius: 1.5, fontWeight: 700 }}
                       >
                         {t('Register')}
                       </Button>
                     </Stack>
                   }
-                  sx={{ mb: 3 }}
+                  sx={{ borderRadius: 2 }}
                 >
                   {t('Have an account? Log in for faster checkout.')}
                 </Alert>
               )}
 
-              <StepLabel title="Personal & Delivery Information" step="1" />
+              {/* Step 1: Personal & Delivery */}
+              <Paper
+                elevation={0}
+                sx={{
+                  p: { xs: 2.5, sm: 3.5 },
+                  borderRadius: 3,
+                  border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+                  boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
+                }}
+              >
+                <StepLabel title="Personal & Delivery Information" step="1" />
+                {isLoading ? (
+                  <ShippingFormSkeleton />
+                ) : (
+                  <CheckOutShippingForm
+                    sameBilling={sameBilling.value}
+                    onChangeSameBilling={sameBilling.onToggle}
+                  />
+                )}
+              </Paper>
 
-              {isLoading ? (
-                <ShippingFormSkeleton />
-              ) : (
-                <CheckOutShippingForm
-                  sameBilling={sameBilling.value}
-                  onChangeSameBilling={sameBilling.onToggle}
-                />
-              )}
-
-
+              {/* Step 2: Payment Method */}
+              <Paper
+                elevation={0}
+                sx={{
+                  p: { xs: 2.5, sm: 3.5 },
+                  borderRadius: 3,
+                  border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+                  boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
+                }}
+              >
+                <StepLabel title="Payment Method" step="2" />
+                <CheckOutPaymentForm />
+              </Paper>
             </Stack>
           </Grid>
 
+          {/* Sidebar Summary */}
           <Grid xs={12} md={5}>
-            {isLoading ? (
-              <CheckOutSummarySkeleton category={category} />
-            ) : (
-              <CheckOutSummary
-                tour={memoizedReservationData}
-                departureDay={departureDay}
-                isSubmitting={isSubmitting}
-              />
-            )}
+            <Box sx={{ position: { md: 'sticky' },  }}>
+              {isLoading ? (
+                <CheckOutSummarySkeleton category={category} />
+              ) : (
+                <CheckOutSummary
+                  tour={memoizedReservationData}
+                  departureDay={departureDay}
+                  isSubmitting={isSubmitting}
+                />
+              )}
+            </Box>
           </Grid>
         </Grid>
       </FormProvider>
@@ -302,25 +317,27 @@ CheckoutView.propTypes = {
 
 function StepLabel({ step, title }) {
   return (
-    <Stack direction="row" alignItems="center" sx={{ mb: 3, typography: 'h5' }}>
+    <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
       <Box
         sx={{
-          mr: 1.5,
-          width: 28,
-          height: 28,
-          flexShrink: 0,
-          display: 'flex',
-          typography: 'h6',
+          width: 32,
+          height: 32,
           borderRadius: '50%',
+          display: 'flex',
           alignItems: 'center',
-          bgcolor: 'primary.main',
           justifyContent: 'center',
+          bgcolor: 'primary.main',
           color: 'primary.contrastText',
+          typography: 'subtitle2',
+          fontWeight: 800,
+          boxShadow: (theme) => `0 4px 10px ${alpha(theme.palette.primary.main, 0.3)}`,
         }}
       >
         {step}
       </Box>
-      {title}
+      <Typography variant="h6" sx={{ fontWeight: 800 }}>
+        {title}
+      </Typography>
     </Stack>
   );
 }

@@ -12,18 +12,16 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+import { alpha } from '@mui/material/styles';
+
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import TextMaxLine from 'src/components/text-max-line';
 
-export default function CheckOutSummary({
-  tour,
-  departureDay,
-  isSubmitting,
-}) {
+export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category } = attributes || {};
 
@@ -34,7 +32,6 @@ export default function CheckOutSummary({
   const [subtotal, setSubtotal] = useState(price || 0);
   const [discountedPrice, setDiscountedPrice] = useState(subtotal);
 
-  // 🛡️ SECURITY & SPEED: Calculate final parameters locally based on locked parent variables
   useEffect(() => {
     if (!departureDay?.[0] || !departureDay?.[1]) return;
 
@@ -64,126 +61,156 @@ export default function CheckOutSummary({
   if (!tour || !attributes) {
     return (
       <Box sx={{ p: 3, textAlign: 'center' }}>
-        <Typography variant="subtitle2" color="text.secondary">Loading order summary details...</Typography>
+        <Typography variant="subtitle2" color="text.secondary">
+          Loading order summary details...
+        </Typography>
       </Box>
     );
   }
 
-  // Format presentation dates cleanly
-  const formattedStartDate = departureDay?.[0] ? new Date(departureDay[0]).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '';
-  const formattedEndDate = departureDay?.[1] ? new Date(departureDay[1]).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+  const formattedStartDate = departureDay?.[0]
+    ? new Date(departureDay[0]).toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      })
+    : '';
+  const formattedEndDate = departureDay?.[1]
+    ? new Date(departureDay[1]).toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      })
+    : '';
 
   const renderFinancials = (
-    <Stack spacing={2} sx={{ pt: 3 }}>
-      <Box display="flex">
-        <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
-          Sub total
+    <Stack spacing={2} sx={{ pt: 2 }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Subtotal
         </Typography>
-        <ProductPriceSample price={subtotal} sx={{ typography: 'subtitle1' }} />
-      </Box>
+        <ProductPriceSample price={subtotal} sx={{ typography: 'subtitle2' }} />
+      </Stack>
 
-      <Box display="flex">
-        <Typography component="span" variant="body2" sx={{ flexGrow: 1, color: 'text.secondary' }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Discount
         </Typography>
-        <Typography component="span" variant="subtitle2">
-          {discountValue ? `${discountValue}%` : '-'}
+        <Typography variant="subtitle2" sx={{ color: discountValue ? 'success.main' : 'text.primary' }}>
+          {discountValue ? `-${discountValue}%` : '-'}
         </Typography>
-      </Box>
+      </Stack>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Box display="flex">
-        <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
           Total
         </Typography>
-        <Box sx={{ textAlign: 'right' }}>
-          <ProductPriceSample price={discountedPrice} sx={{ typography: 'subtitle1', color: 'error.main' }} />
-        </Box>
+        <ProductPriceSample price={discountedPrice} sx={{ typography: 'h6', color: 'primary.main' }} />
+      </Stack>
+
+      <Box sx={{ pt: 1 }}>
+        <TextField
+          fullWidth
+          size="small"
+          placeholder="Discount code / Coupon"
+          value={discountCode}
+          onChange={(e) => setDiscountCode(e.target.value)}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <Button color="primary" onClick={applyDiscount} sx={{ fontWeight: 700, px: 2 }}>
+                  Apply
+                </Button>
+              </InputAdornment>
+            ),
+          }}
+          sx={{
+            '& .MuiOutlinedInput-root': { borderRadius: 1.5 },
+          }}
+        />
       </Box>
 
-      <TextField
-        fullWidth
-        placeholder="Discount codes / Gifts"
-        value={discountCode}
-        onChange={(e) => setDiscountCode(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <Button color="primary" onClick={applyDiscount}>
-                Apply
-              </Button>
-            </InputAdornment>
-          ),
-        }}
-      />
-
       {error && (
-        <Typography variant="body2" color="error">
+        <Typography variant="caption" color="error">
           {error}
         </Typography>
       )}
     </Stack>
   );
 
-  const content = category === 'jobs' ? (
-    <Stack spacing={3} sx={{ p: 3 }}>
-      <Divider sx={{ borderStyle: 'dashed' }} />
-      <LoadingButton type="submit" size="large" variant="contained" color="primary" loading={isSubmitting} sx={{ mt: 2 }}>
-        Apply now
-      </LoadingButton>
-    </Stack>
-  ) : (
-    <>
-      <Stack sx={{ px: 2, py: 4, pb: 3 }}>
-        {/* 🔒 FIXED DESIGN WIN: Interactive pickers removed to safeguard booking state flow consistency */}
-        <Stack
-          spacing={1}
+  return (
+    <Card
+      elevation={0}
+      sx={{
+        p: 3,
+        borderRadius: 3,
+        border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+        boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.common.black, 0.06)}`,
+      }}
+    >
+      <Typography variant="h6" sx={{ fontWeight: 800, mb: 2.5 }}>
+        Booking Summary
+      </Typography>
+
+      <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
+        <Avatar
+          variant="rounded"
+          alt={title}
+          src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
+          sx={{ width: 72, height: 72, borderRadius: 2 }}
+        />
+        <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
+          <TextMaxLine sx={{ typography: 'subtitle1', fontWeight: 700 }} line={1}>
+            {capitalizeFirstLetter(title)}
+          </TextMaxLine>
+          <ProductPrice price={price} per={per} sx={{ typography: 'caption' }} />
+        </Stack>
+      </Stack>
+
+      {category !== 'jobs' && (
+        <Box
           sx={{
-            p: 2.5,
+            p: 2,
+            mb: 2,
             borderRadius: 2,
-            bgcolor: 'background.neutral',
+            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06),
+            border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
           }}
         >
-          <Typography variant="caption" sx={{ color: 'text.disabled', fontWeight: 'bold', textTransform: 'uppercase' }}>
-            Rental Period
+          <Typography
+            variant="caption"
+            sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
+          >
+            Rental Dates
           </Typography>
-          <Typography variant="subtitle2" sx={{ color: 'text.primary' }}>
+          <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
             {formattedStartDate} — {formattedEndDate}
           </Typography>
-        </Stack>
+        </Box>
+      )}
 
-        {renderFinancials}
-      </Stack>
+      {renderFinancials}
 
-      <Stack spacing={3} sx={{ p: 3 }}>
-        <LoadingButton type="submit" size="large" variant="contained" color="primary" loading={isSubmitting}>
-          Complete Booking
-        </LoadingButton>
-      </Stack>
-    </>
-  );
-
-  return (
-    <Card>
-      <Box sx={{ px: 2, py: 4, pb: 0, gap: 3, display: 'grid', gridTemplateColumns: '1fr' }}>
-        <Stack spacing={2} direction="row" alignItems="center">
-          <Avatar
-            variant="rounded"
-            alt={title}
-            src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${picture}`}
-            sx={{ width: 70, height: 70 }}
-          />
-          <Stack spacing={1}>
-            <TextMaxLine sx={{ typography: 'bodyh6' }} line={1}>
-              {capitalizeFirstLetter(title)}
-            </TextMaxLine>
-            <ProductPrice price={price} per={per} sx={{ typography: 'caption' }} />
-          </Stack>
-        </Stack>
-      </Box>
-
-      {content}
+      <LoadingButton
+        type="submit"
+        size="large"
+        variant="contained"
+        color="primary"
+        loading={isSubmitting}
+        fullWidth
+        sx={{
+          mt: 3,
+          py: 1.5,
+          borderRadius: 2,
+          fontWeight: 800,
+          fontSize: '1rem',
+          boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.3)}`,
+        }}
+      >
+        {category === 'jobs' ? 'Apply Now' : 'Complete Booking'}
+      </LoadingButton>
     </Card>
   );
 }

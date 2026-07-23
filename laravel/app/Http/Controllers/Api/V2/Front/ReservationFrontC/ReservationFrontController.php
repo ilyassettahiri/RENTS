@@ -214,7 +214,7 @@ class ReservationFrontController extends Controller
     public function createReservation(Request $request, $category, $url)
     {
         $validatedData = $request->validate([
-            'name'             => 'required|string|max:255',
+            'firstName'        => 'required|string|max:255',
             'lastName'         => 'required|string|max:255',
             'gender'           => 'required|string|in:male,female',
             'age'              => 'required|integer|min:16|max:100',
@@ -223,9 +223,9 @@ class ReservationFrontController extends Controller
             'fullAddress'      => 'required|string|max:255',
             'email'            => 'required|email|max:255',
             'phoneNumber'      => 'required|string|max:30',
-            'payment_method'   => 'required|string|in:creditcard,ondelivery',
+            'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
-            'reservationsend'   => 'required|date',
+            'reservationsend'   => 'required|date|after:reservationstart',
         ]);
 
         $listing = Listing::where('category', $category)
@@ -237,40 +237,51 @@ class ReservationFrontController extends Controller
         }
 
         $sellerId = $listing->user_id; // Vendor/Merchant ID
+        $fullName = trim($validatedData['firstName'] . ' ' . $validatedData['lastName']);
 
-        // 🔍 Auto-Link Strategy:
-        // 1. Check if user is currently authenticated
-        // 2. Fall back to finding an existing User record with this email
-        $existingUser = User::where('email', $validatedData['email'])->first();
-        $resolvedUserId = Auth::id() ?? ($existingUser ? $existingUser->id : null);
+        // 🎯 1. Satisfy Non-Nullable `user_id` Constraint:
+        // Fetch authenticated user, or find existing user by email, or auto-create a guest user account
+        $user = Auth::user() ?? User::firstOrCreate(
+            ['email' => $validatedData['email']],
+            [
+                'name'       => $fullName,
+                'first_name' => $validatedData['firstName'],
+                'last_name'  => $validatedData['lastName'],
+                'phone'      => $validatedData['phoneNumber'],
+                'password'   => bcrypt(Str::random(16)), // Temporary password for guest auto-creation
+            ]
+        );
 
+        // ⏱️ 2. Hourly & Daily Rental Calculation
         $start = Carbon::parse($validatedData['reservationstart']);
-        $end = Carbon::parse($validatedData['reservationsend']);
+        $end   = Carbon::parse($validatedData['reservationsend']);
 
-        $reservationStart = $start->format('Y-m-d H:i:s');
-        $reservationEnd   = $end->format('Y-m-d H:i:s');
-
-        $rentalDays = $start->diffInDays($end);
-        if ($rentalDays < 1) {
-            $rentalDays = 1;
-        }
+        $rentalHours = max(1, $start->diffInHours($end));
+        $rentalDays  = max(1, (int) ceil($rentalHours / 24));
 
         $totalPrice = $rentalDays * (float) $listing->price;
-        $totalPaid = ($validatedData['payment_method'] === 'creditcard') ? $totalPrice : 0;
+
+        // 💳 3. Financial & Payment Status Rules
+        $isOnlinePayment = in_array($validatedData['payment_method'], ['creditcard', 'cmi']);
+        $totalPaid       = $isOnlinePayment ? $totalPrice : 0.00;
+        $paymentStatus   = $isOnlinePayment ? 'paid' : 'unpaid';
+
+        // 🚦 4. Operational Status Rules
+        // New bookings default to 'pending' for agency review (or 'upcoming' if paid online)
+        $operationalStatus = 'pending';
 
         $checkout_id = Str::random(30);
-        $fullName = trim($validatedData['name'] . ' ' . $validatedData['lastName']);
 
-        // 👥 1. Synchronize or create customer profile bound to vendor workspace (seller_id)
+        // 👥 5. Synchronize or create customer profile bound to vendor workspace (seller_id)
         $customer = Customer::updateOrCreate(
             [
                 'seller_id' => $sellerId,
                 'email'     => $validatedData['email'],
             ],
             [
-                'user_id'     => $resolvedUserId, // 🎯 Bound to user ID (or null for new guest)
+                'user_id'     => $user->id,
                 'listing_id'  => $listing->id,
-                'first_name'  => $validatedData['name'],
+                'first_name'  => $validatedData['firstName'],
                 'last_name'   => $validatedData['lastName'],
                 'name'        => $fullName,
                 'phone'       => $validatedData['phoneNumber'],
@@ -283,11 +294,11 @@ class ReservationFrontController extends Controller
             ]
         );
 
-        // 📝 2. Establish reservation record
+        // 📝 6. Establish reservation record
         $reservation = Reservation::create([
-            'seller_id'        => $sellerId,           // Multi-tenant vendor ownership key
-            'customer_id'      => $customer->id,       // Relation to vendor CRM profile
-            'user_id'          => $resolvedUserId,     // 🎯 Renter's account ID (or null for true guests)
+            'seller_id'        => $sellerId,           // Vendor ID
+            'customer_id'      => $customer->id,       // Vendor CRM profile
+            'user_id'          => $user->id,           // Bound user ID (Guaranteed non-null)
             'listing_id'       => $listing->id,
             'onlinestore_id'   => $listing->onlinestore_id ?? $sellerId,
 
@@ -302,15 +313,17 @@ class ReservationFrontController extends Controller
             'gender'           => $validatedData['gender'],
             'age'              => $validatedData['age'],
             'nationality'      => $validatedData['nationality'],
+
             'payment_method'   => $validatedData['payment_method'],
+            'payment_status'   => $paymentStatus,       // ⚡ 'paid' or 'unpaid'
+            'status'           => $operationalStatus,   // ⚡ 'pending'
+            'admin_status'     => 'approved',           // ⚡ Matched DB Enum ('approved')
 
             'total'            => $totalPrice,
             'total_paid'       => $totalPaid,
-            'status'           => 'pending',
-            'admin_status'     => 'pending',
 
-            'reservationstart' => $reservationStart,
-            'reservationsend'   => $reservationEnd,
+            'reservationstart' => $start->format('Y-m-d H:i:s'),
+            'reservationsend'   => $end->format('Y-m-d H:i:s'),
         ]);
 
         // 🛰️ Dispatch transaction updates asynchronously
@@ -328,7 +341,8 @@ class ReservationFrontController extends Controller
                     'total_paid'     => (float) $reservation->total_paid,
                     'days'           => $rentalDays,
                     'status'         => $reservation->status,
-                    'is_guest'       => is_null($resolvedUserId), // 💡 Hint for frontend to suggest account creation
+                    'payment_status' => $reservation->payment_status,
+                    'is_guest'       => !Auth::check(),
                 ],
             ],
         ]);
