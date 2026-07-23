@@ -39,48 +39,8 @@ export async function generateMetadata() {
 // ----------------------------------------------------------------------
 
 export default async function TermconditionPage() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const termconditionsEndpoint = `${API_URL}/termconditions`;
 
-  try {
-    // ✅ Use ISR with 1h revalidation
-    const response = await fetch(termconditionsEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 2592000 }, // ISR: rebuild every 1 hour
-    });
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch terms of service: ${response.statusText}`);
-    }
-
-    const termData = await response.json();
-
-    return (
-      <>
-        {/* Optional Structured Data for SEO */}
-        <Script
-          type="application/ld+json"
-          id="terms-of-service-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebPage',
-              name: 'Terms of Service - Rents.ma',
-              url: 'https://rents.ma/terms-of-service',
-              description:
-                'Read the terms of service for using Rents.ma. Learn about our policies, rules, and guidelines for a seamless experience.',
-            }),
-          }}
-        />
-
-        <TermconditionView termData={termData} />
-      </>
-    );
-  } catch (error) {
-    console.error('Error fetching terms of service:', error);
     return <TermconditionView termData={null} />;
-  }
+
 }

@@ -1,74 +1,71 @@
+'use client';
+
+import PropTypes from 'prop-types';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
-
-import { bgGradient } from 'src/theme/css';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
-export default function SupportHero() {
+export default function SupportHero({ searchQuery, onSearchChange }) {
   const theme = useTheme();
 
   return (
-    <Stack
+    <Box
       sx={{
-        ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
-          imgUrl: `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/illustrations/illustration_courses_hero.svg`,
-        }),
-        py: 15,
+        py: { xs: 8, md: 12 },
         px: 2.5,
-        alignItems: 'center',
+        textAlign: 'center',
+        bgcolor: 'grey.900',
+        color: 'common.white',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <Typography variant="homeH1" sx={{ textAlign: 'center', color: 'common.white', my: 5 }}>
+      <Stack spacing={2} alignItems="center" sx={{ position: 'relative', zIndex: 2, maxWidth: 680, mx: 'auto' }}>
+        <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 800, letterSpacing: 1.5 }}>
+          Help Center & FAQs
+        </Typography>
 
+        <Typography variant="h2" sx={{ fontWeight: 800 }}>
+          How Can We Help You?
+        </Typography>
 
-            Frequently Asked Questions
+        <Typography variant="body1" sx={{ color: 'grey.400', mb: 2 }}>
+          Find instant answers to common questions about rentals, bookings, hosting, and payments on Rents.ma.
+        </Typography>
 
-
-      </Typography>
-
-      <TextField
-        fullWidth
-        hiddenLabel
-        placeholder="Search..."
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <Iconify icon="carbon:search" width={24} sx={{ color: 'common.white' }} />
-            </InputAdornment>
-          ),
-          sx: {
-            color: 'common.white',
-            backgroundColor: alpha(theme.palette.common.white, 0.50), // semi-transparent white bg
-            borderRadius: 2,
-            px: 1.5,
-            py: 0.5,
-            '& input::placeholder': {
-              color: alpha(theme.palette.common.white, 0.7),
+        <TextField
+          fullWidth
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder="Search questions, keywords, or topics..."
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="solar:magnifer-linear" width={22} sx={{ color: 'text.disabled' }} />
+              </InputAdornment>
+            ),
+            sx: {
+              height: 56,
+              borderRadius: 2.5,
+              bgcolor: 'background.paper',
+              color: 'text.primary',
+              boxShadow: `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.16)}`,
+              '& fieldset': { border: 'none' },
             },
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: alpha(theme.palette.common.white, 0.4),
-            },
-            '&:hover .MuiOutlinedInput-notchedOutline': {
-              borderColor: theme.palette.primary.main,
-            },
-            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-              borderColor: theme.palette.primary.main,
-              boxShadow: `0 0 8px ${alpha(theme.palette.primary.main, 0.4)}`,
-            },
-          },
-        }}
-        variant="outlined"
-        sx={{ maxWidth: 600 }}
-      />
-
-    </Stack>
+          }}
+        />
+      </Stack>
+    </Box>
   );
 }
+
+SupportHero.propTypes = {
+  searchQuery: PropTypes.string,
+  onSearchChange: PropTypes.func.isRequired,
+};

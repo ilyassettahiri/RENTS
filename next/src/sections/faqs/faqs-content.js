@@ -1,63 +1,108 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Accordion from '@mui/material/Accordion';
 import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export default function SupportContent({ contents }) {
+  const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
 
   const handleChangeExpanded = useCallback(
-    (panel) => (event, isExpanded) => {
+    (panel) => (_, isExpanded) => {
       setExpanded(isExpanded ? panel : false);
     },
     []
   );
 
+  if (!contents || contents.length === 0) {
+    return (
+      <Stack alignItems="center" justifyContent="center" sx={{ py: 8, textAlign: 'center' }}>
+        <Iconify icon="solar:document-medicine-bold-duotone" width={56} sx={{ color: 'text.disabled', mb: 1.5 }} />
+        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+          No questions found
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Try searching for a different term or select another category.
+        </Typography>
+      </Stack>
+    );
+  }
+
   return (
-    <Box sx={{ pl: { md: 10 } }}>
-      {contents.map((faq) => (
-        <Accordion
-          key={faq.id}
-          expanded={expanded === faq.attributes.question}
-          onChange={handleChangeExpanded(faq.attributes.question)}
-        >
-          <AccordionSummary
+    <Stack spacing={1.5}>
+      {contents.map((faq) => {
+        const isCurrentExpanded = expanded === faq.id;
+
+        return (
+          <Accordion
+            key={faq.id}
+            expanded={isCurrentExpanded}
+            onChange={handleChangeExpanded(faq.id)}
+            elevation={0}
             sx={{
-              py: 2,
-              minHeight: 64,
-              [`& .${accordionSummaryClasses.content}`]: {
-                p: 0,
-                m: 0,
-              },
-              [`&.${accordionSummaryClasses.expanded}`]: {
-                bgcolor: 'action.selected',
+              borderRadius: '12px !important',
+              border: `1px solid ${
+                isCurrentExpanded
+                  ? alpha(theme.palette.primary.main, 0.32)
+                  : alpha(theme.palette.grey[500], 0.12)
+              }`,
+              transition: theme.transitions.create(['border-color', 'box-shadow']),
+              '&:before': { display: 'none' },
+              '&.Mui-expanded': {
+                boxShadow: `0 4px 16px -2px ${alpha(theme.palette.common.black, 0.04)}`,
               },
             }}
           >
-            <Typography variant="subtitle1" sx={{ flexGrow: 1 }}>
-              {faq.attributes.question}
-            </Typography>
+            <AccordionSummary
+              expandIcon={
+                <Iconify
+                  icon="solar:alt-arrow-down-bold-duotone"
+                  width={20}
+                  sx={{
+                    color: isCurrentExpanded ? 'primary.main' : 'text.disabled',
+                    transition: theme.transitions.create('transform'),
+                  }}
+                />
+              }
+              sx={{
+                px: 2.5,
+                py: 1,
+                borderRadius: 3,
+                [`& .${accordionSummaryClasses.content}`]: {
+                  my: 1,
+                },
+              }}
+            >
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  color: isCurrentExpanded ? 'primary.main' : 'text.primary',
+                }}
+              >
+                {faq.attributes?.question}
+              </Typography>
+            </AccordionSummary>
 
-            <Iconify
-              icon={expanded === faq.attributes.question ? 'carbon:chevron-down' : 'carbon:chevron-right'}
-            />
-          </AccordionSummary>
-
-          <AccordionDetails sx={{ color: 'text.secondary' }}>{faq.attributes.answer}</AccordionDetails>
-        </Accordion>
-      ))}
-    </Box>
+            <AccordionDetails sx={{ px: 2.5, pb: 2.5, pt: 0 }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
+                {faq.attributes?.answer}
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+        );
+      })}
+    </Stack>
   );
 }
 

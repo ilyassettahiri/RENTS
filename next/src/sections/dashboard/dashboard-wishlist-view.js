@@ -129,8 +129,7 @@ export default function DashboardWishlistView() {
     }).length;
 
     // Count for business stores
-    counts['business'] = rawStores.length;
-
+    counts.business = rawStores.length;
     // Filter listings according to active tab
     let filteredListingsByTab = [];
     const selectedTabLower = tab.toLowerCase();

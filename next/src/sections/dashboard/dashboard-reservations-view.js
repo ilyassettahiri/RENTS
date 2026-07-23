@@ -21,7 +21,7 @@ import TableContainer from '@mui/material/TableContainer';
 import CircularProgress from '@mui/material/CircularProgress';
 import TablePagination from '@mui/material/TablePagination';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableCell from '@mui/material/TableCell';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -109,41 +109,44 @@ export default function DashboardReservationsPage() {
     return counts;
   }, [rawReservations]);
 
+
   // Filter reservations by Tab, Search Query, and Date Range
-  const filteredReservations = useMemo(() => {
-    return rawReservations.filter((item) => {
-      // 1. Status Tab filter
-      if (tab !== 'All') {
-        const itemStatus = (item.status || '').toLowerCase();
-        const targetTab = tab.toLowerCase();
-        if (itemStatus !== targetTab) return false;
-      }
+  const filteredReservations = useMemo(
+    () =>
+      rawReservations.filter((item) => {
+        // 1. Status Tab filter
+        if (tab !== 'All') {
+          const itemStatus = (item.status || '').toLowerCase();
+          const targetTab = tab.toLowerCase();
+          if (itemStatus !== targetTab) return false;
+        }
 
-      // 2. Search Text filter
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        const matchesTitle = item.title.toLowerCase().includes(query);
-        const matchesId = String(item.id).toLowerCase().includes(query);
-        if (!matchesTitle && !matchesId) return false;
-      }
+        // 2. Search Text filter
+        if (searchQuery.trim()) {
+          const query = searchQuery.toLowerCase();
+          const matchesTitle = item.title.toLowerCase().includes(query);
+          const matchesId = String(item.id).toLowerCase().includes(query);
+          if (!matchesTitle && !matchesId) return false;
+        }
 
-      // 3. Start Date filter
-      if (startDate && new Date(item.reservationstart) < startDate) {
-        return false;
-      }
-
-      // 4. End Date filter (inclusive of end of day)
-      if (endDate) {
-        const endOfSelectedDay = new Date(endDate);
-        endOfSelectedDay.setHours(23, 59, 59, 999);
-        if (new Date(item.reservationsend) > endOfSelectedDay) {
+        // 3. Start Date filter
+        if (startDate && new Date(item.reservationstart) < startDate) {
           return false;
         }
-      }
 
-      return true;
-    });
-  }, [rawReservations, tab, searchQuery, startDate, endDate]);
+        // 4. End Date filter (inclusive of end of day)
+        if (endDate) {
+          const endOfSelectedDay = new Date(endDate);
+          endOfSelectedDay.setHours(23, 59, 59, 999);
+          if (new Date(item.reservationsend) > endOfSelectedDay) {
+            return false;
+          }
+        }
+
+        return true;
+      }),
+    [rawReservations, tab, searchQuery, startDate, endDate]
+  );
 
   const isFiltered = Boolean(searchQuery || startDate || endDate || tab !== 'All');
 

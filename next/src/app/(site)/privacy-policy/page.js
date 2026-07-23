@@ -39,49 +39,7 @@ export async function generateMetadata() {
 // ----------------------------------------------------------------------
 
 export default async function PrivacyPage() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const privacyEndpoint = `${API_URL}/termconditions`;
 
-  try {
-    // ✅ Use Next.js fetch with ISR (1 hour revalidation)
-    const response = await fetch(privacyEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 2592000 },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch privacy policy: ${response.statusText}`);
-    }
-
-    const termData = await response.json();
-
-    return (
-      <>
-        {/* Structured Data for SEO */}
-        <Script
-          type="application/ld+json"
-          id="privacy-policy-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebPage',
-              name: 'Privacy Policy - Rents.ma',
-              url: 'https://rents.ma/privacy-policy',
-              description:
-                'Learn how Rents.ma handles your personal information with transparency and care.',
-            }),
-          }}
-        />
-
-        {/* Render Privacy Policy Content */}
-        <PrivacyView termData={termData} />
-      </>
-    );
-  } catch (error) {
-    console.error('Error fetching privacy policy:', error);
     return <PrivacyView termData={null} />;
-  }
+
 }

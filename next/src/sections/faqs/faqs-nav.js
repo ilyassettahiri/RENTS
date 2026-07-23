@@ -1,140 +1,165 @@
+'use client';
+
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
+import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import Card from '@mui/material/Card';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
-import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import Tab, { tabClasses } from '@mui/material/Tab';
 import CardActionArea from '@mui/material/CardActionArea';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-
-import Image from 'src/components/image';
-import Scrollbar from 'src/components/scrollbar';
-import ChatIcon from 'src/assets/icons/ChatIcon';
-import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import  EmailIcon  from 'src/assets/icons/EmailIcon';
-
-
-// ----------------------------------------------------------------------
-
-const StyledButton = styled((props) => (
-  <CardActionArea sx={{ borderRadius: 1 }}>
-    <Stack direction="row" alignItems="center" spacing={2} {...props} />
-  </CardActionArea>
-))(({ theme }) => ({
-  ...theme.typography.subtitle2,
-  padding: theme.spacing(2),
-  borderRadius: theme.shape.borderRadius,
-  border: `solid 1px ${theme.palette.divider}`,
-}));
-
-// ----------------------------------------------------------------------
+import Iconify from 'src/components/iconify';
 
 export default function SupportNav({ topic, data, onChangeTopic, open, onClose }) {
+  const theme = useTheme();
   const mdUp = useResponsive('up', 'md');
 
+  const contactMethods = [
+    {
+      title: 'Email Us',
+      subtitle: 'contact@rents.ma',
+      icon: 'solar:letter-bold-duotone',
+      href: 'mailto:contact@rents.ma',
+      color: theme.palette.primary.main,
+    },
+    {
+      title: 'Call Support',
+      subtitle: '+212 673-044836',
+      icon: 'solar:phone-calling-bold-duotone',
+      href: 'tel:+212673044836',
+      color: theme.palette.info.main,
+    },
+  ];
+
   const renderContent = (
-    <Scrollbar
-      sx={{
-        py: { xs: 3, md: 0 },
-      }}
-    >
-      <Tabs
-        value={topic}
-        onChange={onChangeTopic}
-        orientation="vertical"
+    <Stack spacing={3} sx={{ p: { xs: 2.5, md: 0 }, width: { md: 280 } }}>
+      {/* Topics List Card */}
+      <Card
+        elevation={0}
         sx={{
-          pl: { xs: 2.5, md: 0 },
+          p: 1.5,
+          borderRadius: 3,
+          border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          bgcolor: 'background.paper',
         }}
       >
-        {data.map((item) => (
-          <Tab
-            key={item.title}
-            value={item.title}
-            label={item.title}
-            icon={
-              <Image
-                disabledEffect
-                alt={item.title}
+        <Typography variant="overline" sx={{ px: 1.5, pt: 1, pb: 1, display: 'block', color: 'text.secondary' }}>
+          Categories
+        </Typography>
 
-                src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/icons/faq/${item.icon}`}
-                sx={{ width: 40, height: 40, mr: `20px !important` }}
-              />
-            }
-            sx={{
-              height: 56,
-              typography: 'body2',
-              justifyContent: 'flex-start',
-              [`& .${tabClasses.selected}`]: {
-                typography: 'subtitle2',
-              },
-            }}
-          />
-        ))}
-      </Tabs>
+        <Tabs
+          value={topic}
+          onChange={onChangeTopic}
+          orientation="vertical"
+          sx={{
+            '& .MuiTabs-indicator': {
+              width: 3,
+              borderRadius: '2px',
+            },
+          }}
+        >
+          {data.map((item) => (
+            <Tab
+              key={item.title}
+              value={item.title}
+              label={item.title}
+              icon={<Iconify icon="solar:question-square-bold-duotone" width={22} />}
+              iconPosition="start"
+              sx={{
+                minHeight: 48,
+                borderRadius: 2,
+                justifyContent: 'flex-start',
+                fontWeight: 600,
+                fontSize: '0.875rem',
+                mb: 0.5,
+                '&.Mui-selected': {
+                  bgcolor: alpha(theme.palette.primary.main, 0.08),
+                  color: 'primary.main',
+                },
+              }}
+            />
+          ))}
+        </Tabs>
+      </Card>
 
-      <Box
+      {/* 24/7 Support Card */}
+      <Card
+        elevation={0}
         sx={{
-          mt: { xs: 2.5, md: 5 },
-          pl: { xs: 2.5, md: 0 },
-          pr: { xs: 2.5, md: 5 },
+          p: 2.5,
+          borderRadius: 3,
+          border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          bgcolor: 'background.paper',
         }}
       >
-        <Typography variant="h4" paragraph>
-          Do you still need help?
+        <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
+          Still need assistance?
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
+          Our support team is available to assist you with any inquiry.
         </Typography>
 
-        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
-          Always support whenever you need (24/7).
-        </Typography>
-
-        <Stack spacing={2}>
-          <StyledButton>
-          <EmailIcon width={24} />
-            <Typography variant="subtitle2">Email</Typography>
-          </StyledButton>
-
-          <StyledButton>
-            <ChatIcon width={24} />
-            <Typography variant="subtitle2">Chat Now</Typography>
-          </StyledButton>
-
-          <StyledButton>
-            <PhoneIcon width={24} />
-            <Typography variant="subtitle2">
-              Call
-
-            </Typography>
-          </StyledButton>
+        <Stack spacing={1.5}>
+          {contactMethods.map((method) => (
+            <CardActionArea
+              key={method.title}
+              component={Link}
+              href={method.href}
+              underline="none"
+              sx={{
+                p: 1.5,
+                borderRadius: 2,
+                border: `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+                bgcolor: alpha(theme.palette.grey[500], 0.02),
+                '&:hover': {
+                  bgcolor: alpha(method.color, 0.04),
+                  borderColor: alpha(method.color, 0.24),
+                },
+              }}
+            >
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Box
+                  sx={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 1.5,
+                    bgcolor: alpha(method.color, 0.1),
+                    color: method.color,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Iconify icon={method.icon} width={20} />
+                </Box>
+                <Stack>
+                  <Typography variant="subtitle2" color="text.primary">
+                    {method.title}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {method.subtitle}
+                  </Typography>
+                </Stack>
+              </Stack>
+            </CardActionArea>
+          ))}
         </Stack>
-      </Box>
-    </Scrollbar>
+      </Card>
+    </Stack>
   );
 
-  return mdUp ? (
-    <Drawer
-      variant="permanent"
-      PaperProps={{
-        sx: {
-          width: 280,
-          position: 'unset',
-          bgcolor: 'background.default',
-        },
-      }}
-    >
-      {renderContent}
-    </Drawer>
-  ) : (
-    <Drawer
-      open={open}
-      onClose={onClose}
-      PaperProps={{
-        sx: { width: 280 },
-      }}
-    >
+  if (mdUp) {
+    return renderContent;
+  }
+
+  return (
+    <Drawer open={open} onClose={onClose} PaperProps={{ sx: { width: 300, p: 2 } }}>
       {renderContent}
     </Drawer>
   );

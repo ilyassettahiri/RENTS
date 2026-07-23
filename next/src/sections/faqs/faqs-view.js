@@ -1,122 +1,133 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 
-import { useState, useCallback, useEffect, useMemo } from "react";
-
-
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-
 import Iconify from 'src/components/iconify';
 
 import SupportNav from './faqs-nav';
 import SupportHero from './faqs-hero';
 import SupportContent from './faqs-content';
 
-// ----------------------------------------------------------------------
-
 export default function FaqsView({ faqData }) {
-  const [topic, setTopic] = useState('');
+  const theme = useTheme();
   const mobileOpen = useBoolean();
 
+  const [topic, setTopic] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
-
-
-  const { faqSubjects, faqs, topics } = useMemo(() => {
-
-
+  const { topics, allFaqs } = useMemo(() => {
     const faqSubjectsData = faqData?.faqsubjects || [];
     const faqsData = faqData?.faqs || [];
 
-    // Create topics array from fetched data
     const topicsData = faqSubjectsData.map((subject) => ({
+      id: subject.id,
       title: subject.attributes.name,
       icon: subject.attributes.picture,
-      content: (
-        <SupportContent
-          contents={faqsData.filter(
-            (faq) => faq.relationships.faqsubject.data.id === subject.id
-          )}
-        />
-      ),
     }));
 
-    return { faqSubjects: faqSubjectsData, faqs: faqsData, topics: topicsData };
+    return { topics: topicsData, allFaqs: faqsData };
   }, [faqData]);
 
-
-  // Set default topic after data is fetched
+  // Set default active tab
   useEffect(() => {
-    if (topics.length > 0) {
-      setTopic(topics[0]?.title); // Set the first topic as default
+    if (topics.length > 0 && !topic) {
+      setTopic(topics[0]?.title);
     }
-  }, [topics]);
+  }, [topics, topic]);
 
-  const handleChangeTopic = useCallback((event, newValue) => {
+  const handleChangeTopic = useCallback((_, newValue) => {
     setTopic(newValue);
+    setSearchQuery('');
   }, []);
 
-  useEffect(() => {
-    if (mobileOpen.value) {
-      mobileOpen.onFalse();
+  // Filter FAQs based on tab or active search query
+  const filteredFaqs = useMemo(() => {
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return allFaqs.filter(
+        (faq) =>
+          faq.attributes.question.toLowerCase().includes(q) ||
+          faq.attributes.answer.toLowerCase().includes(q)
+      );
     }
-  }, [topic, mobileOpen]);
+
+    const currentSubject = topics.find((t) => t.title === topic);
+    if (!currentSubject) return [];
+
+    return allFaqs.filter(
+      (faq) => faq.relationships?.faqsubject?.data?.id === currentSubject.id
+    );
+  }, [allFaqs, topics, topic, searchQuery]);
 
   return (
-    <>
+    <Box sx={{ pb: { xs: 8, md: 12 },  }}>
+      <SupportHero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
+      {/* Mobile Drawer Toggle Bar */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        sx={{
+          py: 1.5,
+          px: 2.5,
+          display: { md: 'none' },
+          bgcolor: 'background.paper',
+          borderBottom: `solid 1px ${theme.palette.divider}`,
+        }}
+      >
+        <Typography variant="subtitle2" color="text.secondary">
+          Topics: <strong>{topic}</strong>
+        </Typography>
+        <IconButton onClick={mobileOpen.onTrue} aria-label="Open Topics Menu">
+          <Iconify icon="solar:hamburger-menu-bold-duotone" />
+        </IconButton>
+      </Stack>
 
-          <SupportHero />
+      <Container maxWidth="lg" sx={{ mt: { xs: 4, md: 6 } }}>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 3, md: 5 }}>
+          <SupportNav
+            data={topics}
+            topic={topic}
+            open={mobileOpen.value}
+            onChangeTopic={handleChangeTopic}
+            onClose={mobileOpen.onFalse}
+          />
 
-
-            <Stack
-              alignItems="flex-end"
+          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+            <Card
+              elevation={0}
               sx={{
-                py: 1.5,
-                px: 2.5,
-                display: { md: 'none' },
-                borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+                p: { xs: 3, md: 4 },
+                borderRadius: 3,
+                border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+                boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.04)}`,
+                bgcolor: 'background.paper',
               }}
             >
-              <IconButton onClick={mobileOpen.onTrue} aria-label="Oen chat">
-                <Iconify icon="carbon:menu" />
-              </IconButton>
-            </Stack>
-
-            <Container>
-              <Typography variant="h3" sx={{ py: { xs: 3, md: 10 } }}>
-                Frequently Asked Questions
+              <Typography variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
+                {searchQuery ? `Search Results for "${searchQuery}"` : topic}
               </Typography>
 
-              <Stack direction="row" sx={{ pb: { xs: 10, md: 15 } }}>
-                <SupportNav
-                  data={topics}
-                  topic={topic}
-                  open={mobileOpen.value}
-                  onChangeTopic={handleChangeTopic}
-                  onClose={mobileOpen.onFalse}
-                />
-
-                {topics.map(
-                  (item) =>
-                    item.title === topic && <div key={item.title}>{item.content}</div>
-                )}
-              </Stack>
-            </Container>
-
-
-
-    </>
+              <SupportContent contents={filteredFaqs} />
+            </Card>
+          </Box>
+        </Stack>
+      </Container>
+    </Box>
   );
 }
 
 FaqsView.propTypes = {
-  faqData: PropTypes.object, // Expect FAQ data or null
+  faqData: PropTypes.object,
 };
-
