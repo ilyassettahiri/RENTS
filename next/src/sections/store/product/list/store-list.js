@@ -1,12 +1,12 @@
 'use client';
 
-
 import { useState } from 'react';
-
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
+import { alpha } from '@mui/material/styles';
+
 import StoreViewListItem from '../item/store-view-list-item';
 import StoreViewGridItem from '../item/store-view-grid-item';
 import StoreViewListItemSkeleton from '../item/store-view-list-item-skeleton';
@@ -27,38 +27,27 @@ export default function StoreList({ loading, viewMode, products }) {
     <>
       {viewMode === 'grid' ? (
         <Box
-          rowGap={4}
-          columnGap={3}
           display="grid"
+          gap={3}
           gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
-            sm: 'repeat(3, 1fr)',
+            sm: 'repeat(2, 1fr)',
             md: 'repeat(3, 1fr)',
           }}
         >
           {(loading ? [...Array(itemsPerPage)] : paginatedProducts).map((product, index) =>
             product ? (
-              <StoreViewGridItem
-                key={product.id}
-                product={product}
-
-
-              />
+              <StoreViewGridItem key={product.id} product={product} />
             ) : (
               <StoreViewGridItemSkeleton key={index} />
             )
           )}
         </Box>
       ) : (
-        <Stack spacing={4}>
+        <Stack spacing={2.5}>
           {(loading ? [...Array(itemsPerPage)] : paginatedProducts).map((product, index) =>
             product ? (
-              <StoreViewListItem
-                key={product.id}
-                product={product}
-
-
-              />
+              <StoreViewListItem key={product.id} product={product} />
             ) : (
               <StoreViewListItemSkeleton key={index} />
             )
@@ -66,19 +55,33 @@ export default function StoreList({ loading, viewMode, products }) {
         </Stack>
       )}
 
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChangePage}
-        color="primary"
-        sx={{
-          mt: 10,
-          mb: 5,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      />
+      {totalPages > 1 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handleChangePage}
+          color="primary"
+          sx={{
+            mt: 8,
+            mb: 4,
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+              gap: 0.5,
+            },
+            '& .MuiPaginationItem-root': {
+              borderRadius: '10px',
+              fontWeight: 600,
+              fontSize: '0.875rem',
+              '&.Mui-selected': {
+                bgcolor: 'primary.main',
+                color: 'primary.contrastText',
+                boxShadow: (theme) =>
+                  `0 4px 12px -2px ${alpha(theme.palette.primary.main, 0.4)}`,
+              },
+            },
+          }}
+        />
+      )}
     </>
   );
 }
@@ -87,5 +90,4 @@ StoreList.propTypes = {
   loading: PropTypes.bool,
   products: PropTypes.array,
   viewMode: PropTypes.string,
-
 };

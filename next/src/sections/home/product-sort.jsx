@@ -1,12 +1,12 @@
 'use client';
 
-
+import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
-import PropTypes from 'prop-types';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
@@ -16,12 +16,20 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 export function ProductSort({ sort, onSort, sortOptions }) {
   const popover = usePopover();
 
-  const sortLabel = sortOptions.find((option) => option.value === sort)?.label;
+  const currentOption = sortOptions.find((option) => option.value === sort);
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center' }}>
-
-      <Typography variant="body2" >
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      <Typography
+        variant="caption"
+        sx={{
+          color: 'text.secondary',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: 0.5,
+          display: { xs: 'none', sm: 'inline-block' },
+        }}
+      >
         Sort by:
       </Typography>
 
@@ -29,35 +37,81 @@ export function ProductSort({ sort, onSort, sortOptions }) {
         disableRipple
         color="inherit"
         onClick={popover.onOpen}
-
         endIcon={
           <Iconify
-            icon={popover.open ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'}
+            icon={popover.open ? 'solar:alt-arrow-up-bold-duotone' : 'solar:alt-arrow-down-bold-duotone'}
+            width={16}
+            sx={{ transition: 'transform 0.2s' }}
           />
         }
-        sx={{ fontWeight: 'fontWeightSemiBold',borderColor: 'transparent' }}
+        sx={{
+          py: 0.8,
+          px: 1.5,
+          borderRadius: '10px',
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+          border: '1px solid',
+          borderColor: (theme) => alpha(theme.palette.grey[500], 0.16),
+          fontSize: '0.875rem',
+          fontWeight: 600,
+          transition: 'all 0.2s ease-in-out',
+          '&:hover': {
+            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.12),
+            borderColor: (theme) => alpha(theme.palette.grey[500], 0.28),
+          },
+        }}
       >
-
-        <Box component="span" sx={{ ml: 0.5, fontWeight: 'fontWeightBold' }}>
-          {sortLabel}
+        <Box component="span" sx={{ color: 'text.primary' }}>
+          {currentOption?.label || 'Select'}
         </Box>
       </Button>
 
-
-      <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
+      <CustomPopover
+        open={popover.open}
+        anchorEl={popover.anchorEl}
+        onClose={popover.onClose}
+        slotProps={{
+          paper: {
+            sx: {
+              p: 0.75,
+              width: 160,
+              borderRadius: '12px',
+              boxShadow: (theme) =>
+                `0 10px 30px -5px ${alpha(theme.palette.common.black, 0.12)}`,
+            },
+          },
+        }}
+      >
         <MenuList>
-          {sortOptions.map((option) => (
-            <MenuItem
-              key={option.value}
-              selected={option.value === sort}
-              onClick={() => {
-                popover.onClose();
-                onSort(option.value);
-              }}
-            >
-              {option.label}
-            </MenuItem>
-          ))}
+          {sortOptions.map((option) => {
+            const isSelected = option.value === sort;
+            return (
+              <MenuItem
+                key={option.value}
+                selected={isSelected}
+                onClick={() => {
+                  popover.onClose();
+                  onSort(option.value);
+                }}
+                sx={{
+                  borderRadius: '8px',
+                  typography: 'body2',
+                  fontWeight: isSelected ? 600 : 400,
+                  py: 1,
+                  px: 1.5,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  mb: 0.5,
+                  '&:last-of-type': { mb: 0 },
+                }}
+              >
+                {option.label}
+                {isSelected && (
+                  <Iconify icon="solar:check-read-bold" width={16} sx={{ color: 'primary.main' }} />
+                )}
+              </MenuItem>
+            );
+          })}
         </MenuList>
       </CustomPopover>
     </Box>

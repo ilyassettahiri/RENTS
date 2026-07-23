@@ -1,19 +1,32 @@
 'use client';
 
-
 import Chip from '@mui/material/Chip';
 import PropTypes from 'prop-types';
+import { alpha } from '@mui/material/styles';
 
-import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
+import { FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
 // ----------------------------------------------------------------------
 
-export function ProductFiltersResult({ filters, totalResults, sx }) {
-  const handleRemoveGender = (inputValue) => {
-    const newValue = filters.state.gender.filter((item) => item !== inputValue);
-    filters.setState({ gender: newValue });
-  };
+const chipStyle = {
+  borderRadius: '8px',
+  fontWeight: 600,
+  fontSize: '0.75rem',
+  height: 28,
+  bgcolor: (theme) => alpha(theme.palette.grey[500], 0.1),
+  border: '1px solid',
+  borderColor: (theme) => alpha(theme.palette.grey[500], 0.16),
+  '& .MuiChip-deleteIcon': {
+    width: 14,
+    height: 14,
+    color: 'text.secondary',
+    '&:hover': {
+      color: 'text.primary',
+    },
+  },
+};
 
+export function ProductFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveCategory = () => {
     filters.setState({ category: 'all' });
   };
@@ -25,7 +38,6 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveRating = () => {
     filters.setState({ rating: '' });
   };
-
 
   const priceLabel = (() => {
     const { start, end } = filters.state.priceRange;
@@ -41,24 +53,25 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
     return '';
   })();
 
-
   return (
     <FiltersResult totalResults={totalResults} onReset={filters.onResetState} sx={sx}>
-
-
       <FiltersBlock
         label="Price:"
         isShow={filters.state.priceRange.start !== 0 || filters.state.priceRange.end !== 0}
       >
         <Chip
-          {...chipProps}
-          label={priceLabel} // Updated label based on input
+          sx={chipStyle}
+          label={priceLabel}
           onDelete={handleRemovePrice}
         />
       </FiltersBlock>
 
       <FiltersBlock label="Rating:" isShow={!!filters.state.rating}>
-        <Chip {...chipProps} label={filters.state.rating} onDelete={handleRemoveRating} />
+        <Chip
+          sx={chipStyle}
+          label={`${filters.state.rating} Stars & Up`}
+          onDelete={handleRemoveRating}
+        />
       </FiltersBlock>
     </FiltersResult>
   );
@@ -67,7 +80,6 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
 ProductFiltersResult.propTypes = {
   filters: PropTypes.shape({
     state: PropTypes.shape({
-      gender: PropTypes.arrayOf(PropTypes.string).isRequired,
       category: PropTypes.string.isRequired,
       priceRange: PropTypes.shape({
         start: PropTypes.number.isRequired,

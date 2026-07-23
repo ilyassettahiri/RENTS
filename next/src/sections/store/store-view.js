@@ -1,93 +1,60 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo  } from "react";
+import { useState, useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useSetState } from 'src/hooks/use-set-state';
 import { orderBy } from 'src/utils/helper';
+import { alpha } from '@mui/material/styles';
 
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useBoolean } from 'src/hooks/use-boolean';
-
 import { useQuery } from '@tanstack/react-query';
 
 import CrudService from 'src/services/cruds-service';
-
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
-
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-
 import Iconify from 'src/components/iconify';
-
 import { ProductSort } from 'src/sections/home/product-sort';
-
-
 
 import {
   categoryFilterOptions,
-  defaultState
+  defaultState,
 } from 'src/sections/business-list/storeFilters';
 
-
-
-
-
-import  ProductFilters  from 'src/sections/store/product/filters/product-filters';
-
+import ProductFilters from 'src/sections/store/product/filters/product-filters';
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 import { EmptyContent } from 'src/components/empty-content';
 
-
 import StoreList from 'src/sections/store/product/list/store-list';
 import StoreHeroSkeleton from 'src/sections/store/landing/store-hero-skeleton';
-
 import StoreHero from './landing/store-hero';
-
-
 
 // ----------------------------------------------------------------------
 
 const VIEW_OPTIONS = [
-  { value: 'list', icon: <Iconify icon="carbon:list-boxes" /> },
-  { value: 'grid', icon: <Iconify icon="carbon:grid" /> },
+  { value: 'grid', icon: <Iconify icon="solar:chip-a-bold-duotone" width={20} /> },
+  { value: 'list', icon: <Iconify icon="solar:list-bold-duotone" width={20} /> },
 ];
-
-
 
 const PRODUCT_SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
   { value: 'featured', label: 'Featured' },
-
   { value: 'priceDesc', label: 'Price: High - Low' },
   { value: 'priceAsc', label: 'Price: Low - High' },
 ];
-
-
-
-
-
-
 
 export default function StoreView({ params }) {
   const mobileOpen = useBoolean();
   const { url } = params;
   const [viewMode, setViewMode] = useState('grid');
-
-
-
-
+  const [sortBy, setSortBy] = useState('newest');
 
   const storeKey = 'detail';
-
-  // Initialize the exact shape of { category, rating, priceRange }
   const filters = useSetState(defaultState[storeKey]);
-
-  // Pull in panels: ['category','price','ratings']
   const opts = categoryFilterOptions[storeKey];
-
 
   const { data: storeData, isLoading: isStoreLoading, error: storeError } = useQuery({
     queryKey: ['store', url],
@@ -97,34 +64,20 @@ export default function StoreView({ params }) {
     },
   });
 
+  const extractedListings = useMemo(
+    () => storeData?.data?.attributes?.listings || [],
+    [storeData]
+  );
 
-
-
-
-
-  // Extract listings from storeData using useMemo
-  const extractedListings = useMemo(() => storeData?.data?.attributes?.listings || [], [storeData]);
-
-
-  // Memoize listings and other store data values
   const memoizedStoreData = useMemo(() => {
     const listings = storeData?.data?.attributes?.listings || [];
-
-    const storeEmpty = !isStoreLoading && !listings.length;
-
     return {
       listings,
-
-
       storeLoading: isStoreLoading,
       storeError,
-      storeFetching: false, // Assuming there's no need for fetching state
-      storeEmpty,
+      storeEmpty: !isStoreLoading && !listings.length,
     };
   }, [storeData, isStoreLoading, storeError]);
-
-
-
 
   const handleChangeViewMode = useCallback((event, newAlignment) => {
     if (newAlignment !== null) {
@@ -132,169 +85,142 @@ export default function StoreView({ params }) {
     }
   }, []);
 
-
-
-
-
-
-
-
-
-
-  const openFilters = useBoolean();
-
-  const [sortBy, setSortBy] = useState('newest');
-
-
-
-
-  // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
   const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy });
 
-
   const canReset =
-
-
     filters.state.rating !== '' ||
     filters.state.category !== 'all' ||
-    filters.state.priceRange.start !== 0 || // Updated check
-    filters.state.priceRange.end !== 0;   // Updated check
+    filters.state.priceRange.start !== 0 ||
+    filters.state.priceRange.end !== 0;
 
-    const notFound = !dataFiltered.length && canReset;
+  const notFound = !dataFiltered.length && canReset;
 
   const handleSortBy = useCallback((newValue) => {
     setSortBy(newValue);
   }, []);
 
-
-
-  const productsEmpty = !extractedListings.length;
-
-
-
-  const renderResults = (
-    <ProductFiltersResult filters={filters} totalResults={dataFiltered.length} />
-  );
-
-  const renderNotFound = <EmptyContent filled sx={{ py: 10 }} />;
-
-
-
-
-
-
-
-
   return (
     <>
-
-
-        {memoizedStoreData.storeLoading ? (
-          <StoreHeroSkeleton />
-        ) : (
-          <StoreHero
-
-              StoreData={storeData?.data}
-
-
-          />
-        )}
+      {memoizedStoreData.storeLoading ? (
+        <StoreHeroSkeleton />
+      ) : (
+        <StoreHero StoreData={storeData?.data} />
+      )}
 
       <Container
         maxWidth={false}
         sx={{
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },
+          my:7,
         }}
       >
-        <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          sx={{
-            py: 6,
-            mt: 5,
-          }}
-        >
-          <Button
-            color="primary"
-            variant="contained"
-            startIcon={<Iconify icon="carbon:filter" width={18} />}
-            onClick={mobileOpen.onTrue}
-            sx={{
-              display: { md: 'none' },
-              mb: { xs: -3 },
-            }}
-          >
-            Filters
-          </Button>
-        </Stack>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={4}>
+          {/* Filters Sidebar */}
+          <Box sx={{ width: { xs: 1, md: 280 }, flexShrink: 0 }}>
+            <ProductFilters
+              filters={filters}
+              canReset={canReset}
+              open={mobileOpen.value}
+              onClose={mobileOpen.onFalse}
+              options={opts}
+            />
+          </Box>
 
-        <Stack
-          direction={{
-            xs: 'column-reverse',
-            md: 'row',
-          }}
-          sx={{ mb: { xs: 8, md: 10 } }}
-        >
-          <Stack spacing={5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
+          {/* Main Listings Content */}
+          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+            {/* Top Bar: View Mode, Filter Toggle (Mobile) & Sort */}
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+              sx={{
+                p: 1.5,
+                mb: 3,
+                borderRadius: '16px',
+                bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+                border: '1px solid',
+                borderColor: (theme) => alpha(theme.palette.grey[500], 0.12),
+              }}
+            >
+              <Stack direction="row" alignItems="center" spacing={1.5}>
+                <Button
+                  color="inherit"
+                  variant="outlined"
+                  startIcon={<Iconify icon="solar:filter-bold-duotone" width={18} />}
+                  onClick={mobileOpen.onTrue}
+                  sx={{
+                    display: { md: 'none' },
+                    borderRadius: '10px',
+                    borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
+                    fontWeight: 600,
+                  }}
+                >
+                  Filters
+                </Button>
 
+                <ToggleButtonGroup
+                  exclusive
+                  size="small"
+                  value={viewMode}
+                  onChange={handleChangeViewMode}
+                  sx={{
+                    p: 0.5,
+                    bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+                    borderRadius: '10px',
+                    border: 'none',
+                    '& .MuiToggleButton-root': {
+                      border: 'none',
+                      borderRadius: '8px',
+                      px: 1.25,
+                      py: 0.5,
+                      color: 'text.secondary',
+                      '&.Mui-selected': {
+                        bgcolor: 'background.paper',
+                        color: 'primary.main',
+                        boxShadow: (theme) =>
+                          `0 2px 8px -1px ${alpha(theme.palette.common.black, 0.1)}`,
+                      },
+                    },
+                  }}
+                >
+                  {VIEW_OPTIONS.map((option) => (
+                    <ToggleButton key={option.value} value={option.value}>
+                      {option.icon}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+              </Stack>
 
-                <ProductFilters
-                  filters={filters}
-                  canReset={canReset}
-                  open={mobileOpen.value}
-                  onClose={mobileOpen.onFalse}
-                  options={opts}
-                />
-
-
-          </Stack>
-
-          <Box
-            sx={{
-              flexGrow: 1,
-              pl: { md: 8 },
-              width: { md: `calc(100% - ${280}px)` },
-            }}
-          >
-
-
-            <Stack direction="row" justifyContent="space-between" >
-                <Stack spacing={2.5} sx={{ mb: 2 }}>
-                      {canReset && renderResults}
-                </Stack>
+              <ProductSort
+                sort={sortBy}
+                onSort={handleSortBy}
+                sortOptions={PRODUCT_SORT_OPTIONS}
+              />
             </Stack>
 
+            {/* Filter Results Summary */}
+            {canReset && (
+              <Box sx={{ mb: 3 }}>
+                <ProductFiltersResult filters={filters} totalResults={dataFiltered.length} />
+              </Box>
+            )}
 
+            {/* Empty State */}
+            {!memoizedStoreData.storeLoading && (notFound || memoizedStoreData.storeEmpty) && (
+              <EmptyContent
+                filled
+                title="No listings found"
+                description="Try resetting your filters or adjusting your search criteria."
+                sx={{ py: 10, my: 3 }}
+              />
+            )}
 
-            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 5 }}>
-              <ToggleButtonGroup
-                exclusive
-                size="small"
-                value={viewMode}
-                onChange={handleChangeViewMode}
-                sx={{ borderColor: 'transparent' }}
-              >
-                {VIEW_OPTIONS.map((option) => (
-                  <ToggleButton key={option.value} value={option.value}>
-                    {option.icon}
-                  </ToggleButton>
-                ))}
-              </ToggleButtonGroup>
-
-              <ProductSort  sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-
-            </Stack>
-
-
-
-
+            {/* Listings Grid/List */}
             <StoreList
               loading={memoizedStoreData.storeLoading}
               viewMode={viewMode}
               products={dataFiltered}
-
             />
           </Box>
         </Stack>
@@ -309,59 +235,44 @@ StoreView.propTypes = {
   }).isRequired,
 };
 
-
-
-
 function applyFilter({ inputData, filters, sortBy }) {
-
-  const {
-    category,
-    priceRange = { start: 0, end: 0 },
-    rating = ''
-  } = filters.state;
-
+  const { category, priceRange = { start: 0, end: 0 }, rating = '' } = filters.state;
 
   const min = priceRange.start;
   const max = priceRange.end;
 
+  let filtered = [...inputData];
 
-
-
-  // Sort by
+  // Sorting
   if (sortBy === 'featured') {
-    inputData = orderBy(inputData, ['totalSold'], ['desc']);
+    filtered = orderBy(filtered, ['totalSold'], ['desc']);
   }
-
   if (sortBy === 'newest') {
-    inputData = orderBy(inputData, [(item) => new Date(item.attributes.created_at)], ['desc']);
+    filtered = orderBy(filtered, [(item) => new Date(item.attributes.created_at)], ['desc']);
   }
-
   if (sortBy === 'priceDesc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['desc']);
+    filtered = orderBy(filtered, [(item) => Number(item.attributes.price)], ['desc']);
   }
-
   if (sortBy === 'priceAsc') {
-    inputData = orderBy(inputData, [(item) => Number(item.attributes.price)], ['asc']);
+    filtered = orderBy(filtered, [(item) => Number(item.attributes.price)], ['asc']);
   }
 
-
+  // Category Filter
   if (category !== 'all') {
-    inputData = inputData.filter((product) => product.category === category);
+    filtered = filtered.filter((product) => product.category === category);
   }
 
-
-  // Apply price filter based on user input only
+  // Price Filter
   if (min !== 0 || max !== 0) {
-    inputData = inputData.filter((product) => {
+    filtered = filtered.filter((product) => {
       const price = Number(product.attributes.price);
-      // Filter based on the existence of min and/or max
       return (min === 0 || price >= min) && (max === 0 || price <= max);
     });
   }
 
-
+  // Rating Filter
   if (rating) {
-    inputData = inputData.filter((product) => {
+    filtered = filtered.filter((product) => {
       const convertRating = (value) => {
         if (value === 'up4Star') return 4;
         if (value === 'up3Star') return 3;
@@ -372,7 +283,5 @@ function applyFilter({ inputData, filters, sortBy }) {
     });
   }
 
-
-
-  return inputData;
+  return filtered;
 }

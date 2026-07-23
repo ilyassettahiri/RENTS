@@ -1,105 +1,90 @@
 'use client';
 
-
-import { useState, useCallback, useEffect,  } from 'react';
-import PropTypes from 'prop-types';
-import Card from '@mui/material/Card';
-import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-import Checkbox from '@mui/material/Checkbox';
-import Avatar from '@mui/material/Avatar';
-import Popover from '@mui/material/Popover';
-import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { useTranslate } from 'src/locales/use-locales';
-
 import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
+import PropTypes from 'prop-types';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
-import useAuthDialog from 'src/hooks/use-authdialog';
-import { useRouter } from 'src/routes/hooks';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import { useState, useEffect, useCallback } from 'react';
 
-import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
-import { styled } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import Divider from '@mui/material/Divider';
+import Popover from '@mui/material/Popover';
+import Checkbox from '@mui/material/Checkbox';
+import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
+import { alpha, styled, useTheme } from '@mui/material/styles';
 
-import ChatIcon from 'src/assets/icons/ChatIcon';
-import TimeIcon from 'src/assets/icons/TimeIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
-import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
-import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
-import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
-
+import { useRouter } from 'src/routes/hooks';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+
+import useAuthDialog from 'src/hooks/use-authdialog';
+import { useTranslate } from 'src/locales/use-locales';
+import { capitalizeFirstLetter } from 'src/utils/format-time';
+
 import Image from 'src/components/image';
-import ProductPrice from 'src/sections/store/common/product-price';
-
-import Verified from 'src/sections/components/listings/list/verified';
-
+import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
-
+import ProductPrice from 'src/sections/store/common/product-price';
+import LoginDialog from 'src/sections/auth/login-dialog';
 import {
   Carousel,
   useCarousel,
-
   CarouselArrowNumberButtons,
 } from 'src/components/carousell';
 
-
-import LoginDialog from 'src/sections/auth/login-dialog';
-import { fontSize, fontWeight } from '@mui/system';
-
 dayjs.extend(relativeTime);
 
-const StyledButton = styled((props) => (
-  <CardActionArea >
-    <Stack direction="row" alignItems="center" spacing={2} {...props} />
-  </CardActionArea>
-))(({ theme }) => ({
-  ...theme.typography.subtitle2,
-  padding: `${theme.spacing(0)} ${theme.spacing(0)}`,
-
-
+const StyledIconButton = styled(CardActionArea)(({ theme }) => ({
+  width: 36,
+  height: 36,
+  borderRadius: '50%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: alpha(theme.palette.grey[500], 0.08),
+  transition: theme.transitions.create(['background-color', 'transform'], {
+    duration: theme.transitions.duration.shorter,
+  }),
+  '&:hover': {
+    backgroundColor: alpha(theme.palette.primary.main, 0.12),
+    transform: 'scale(1.05)',
+  },
 }));
 
-
-
 export default function ListingsItem({ tour }) {
-
-   const { attributes } = tour;
-
-  const { title, city,phone,per, is_favorited, price,seller,averageRating, created_at, category, url, id, images } = attributes;
-
+  const theme = useTheme();
+  const { attributes } = tour;
+  const {
+    title,
+    city,
+    phone,
+    per,
+    is_favorited,
+    price,
+    seller,
+    averageRating,
+    created_at,
+    category,
+    url,
+    id,
+    images,
+  } = attributes;
 
   const { currentLang } = useTranslate();
-
-
-
   const paths = getPaths(currentLang.value);
-
-
-
   dayjs.locale(currentLang.value);
 
-
-  const formattedDuration = dayjs(new Date(created_at)).fromNow();
-
-
-
-
   const [opencall, setOpencall] = useState(null);
-
   const [favorite, setFavorite] = useState(is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const router = useRouter();
-
 
   const handleOpenCall = useCallback((event) => {
     setOpencall(event.currentTarget);
@@ -109,300 +94,222 @@ export default function ListingsItem({ tour }) {
     setOpencall(null);
   }, []);
 
-
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        // Toggle optimization: flip UI instantly for snappy experience on rents.ma
         setFavorite((prev) => !prev);
-
         const response = await CrudService.createFavorite(category, id);
-
-        // Ensure state aligns with direct backend conversion response boolean
         setFavorite(!!response.favorite);
       } catch (error) {
-        // Rollback state if network request fails
         setFavorite((prev) => !prev);
         console.error('Failed to update favorite:', error);
       }
     });
   }, [requireAuth, category, id]);
 
-
-// Keep state matching backend if properties re-render from high level filters
   useEffect(() => {
     setFavorite(is_favorited);
   }, [is_favorited]);
 
-
-  const handleChatClick = useCallback(() => {
-    requireAuth(() => {
-      router.push(`${paths.eCommerce.chat}?userID=${seller.id}`);
-    });
-  }, [requireAuth, seller.id, router, paths.eCommerce.chat]);
-
-
-
-
   return (
-      <>
-        <Card sx={{ position: 'relative', boxShadow: (theme) => theme.customShadows.z4,
+    <>
+      <Card
+        elevation={0}
+        sx={{
+          position: 'relative',
+          borderRadius: 2.5,
+          border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          boxShadow: `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.06)}`,
+          transition: theme.transitions.create(['box-shadow', 'transform']),
+          '&:hover': {
+            boxShadow: `5px 5px 5px 5px ${alpha(theme.palette.common.black, 0.12)}`,
+          },
+        }}
+      >
+        {/* Carousel Portion with identical 4/3 image sizing */}
+        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: '16px 16px 0 0' }}>
+          <CarouselBasic1
+            data={images}
+            category={category}
+            title={title}
+            url={url}
+            city={city}
+            paths={paths}
+          />
 
-
-
-
-        }}>
-          {/* Carousel of Images */}
-          <Box sx={{ position: 'relative' }}>
-            <CarouselBasic1 data={images} category={category} title={title} url={url} city={city}  paths={paths}/>
-
-            {/* Price and Favorite at the Top */}
-            <Stack
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{
-                pt: 1.5,
-                pl: 2,
-                pr: 1.5,
-                top: 0,
-                width: 1,
-                zIndex: 9,
-                position: 'absolute',
-
-              }}
-            >
-
-                  <ProductPrice
-
-                  price={price}
-
-                  per={per}
-                  sx={{
-                    px: 1,
-                    borderRadius: 0.75,
-
-                    typography: 'body2',
-                    bgcolor: 'rgba(16, 16, 16, 0.8)',
-                    color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
-                  }}
-
-                  />
-
-
-
-              <Checkbox
-
-
-                color="error"
-                checked={favorite}
-                onChange={handleChangeFavorite}
-                icon={<FavoriteIcon color="white"/>}
-                checkedIcon={<FavoriteFilledIcon color="red"/>}
-
-                inputProps={{ 'aria-label': 'Mark as favorite' }}
-                sx={{ color: 'common.white' }}
-              />
-            </Stack>
-
-
-          </Box>
-
-
-
+          {/* Price & Favorite Overlay Bar */}
           <Stack
             direction="row"
             alignItems="center"
             justifyContent="space-between"
-
-            sx={{ px: 1,my:4 }}
-
-          >
-                <Stack  >
-
-
-
-                  <Link
-                    component={RouterLink}
-                    href={`${paths.travel.tour}/${city}/${category}/${url}`}
-                    color="inherit"
-                  >
-                    <TextMaxLine sx={{ typography: 'bodyh6' }}  line={1}>
-
-                      {capitalizeFirstLetter(title)}
-                    </TextMaxLine>
-                  </Link>
-                </Stack>
-
-                <Stack  direction={{ xs: 'column-reverse', md: 'row' }} >
-
-
-
-
-
-                    <Stack direction="row" alignItems="center" justifyContent="space-between" >
-
-                        <Stack spacing={0.5} direction="row" alignItems="center">
-                          <StarFilledIcon sx={{ color: 'black' }} />
-
-                          <Box sx={{ typography: 'subtitle2' }}>
-                          {averageRating ? `${parseFloat(averageRating).toFixed(1)}` : '5.0'}
-                          </Box>
-
-
-                        </Stack>
-
-                    </Stack>
-
-
-                </Stack>
-
-          </Stack>
-
-
-
-
-
-
-          <Divider sx={{ borderStyle: 'dashed',  }} />
-
-
-
-
-
-
-
-          {/* Seller */}
-
-          <Stack spacing={4} direction="row"
-
-          sx={{py: 1.5, px: 1, justifyContent: 'space-between' }}
-          >
-
-
-
-
-
-
-
-                <Stack spacing={0.8} direction="row" alignItems="center">
-
-
-
-
-
-
-
-
-
-
-
-
-
-                        <LocationIcon width={22} height={22} color="#000"  />
-
-
-
-                           <TextMaxLine variant="body2" line={1}>
-
-                            {capitalizeFirstLetter(city)}
-                            </TextMaxLine>
-
-
-
-
-
-
-
-                </Stack>
-
-
-
-
-              <Stack spacing={2} direction="row" alignItems="center" flexShrink={0}>
-
-                <StyledButton aria-label="facon">
-
-                  <PhoneIcon width={22} onClick={handleOpenCall} color={opencall ? 'primary' : 'default'}/>
-                </StyledButton>
-
-
-                <StyledButton aria-label="faok icon">
-
-                  <WhatsappIcon width={22}
-
-                    onClick={() => {
-                      const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-                      const message = encodeURIComponent(`Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${paths.travel.tour}/${city}/${category}/${url}`);
-
-                      window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
-
-                    }}
-
-                  />
-                </StyledButton>
-
-
-
-                {/* <StyledButton aria-label="faceboon">
-
-                  <ChatIcon width={22} onClick={handleChatClick}/>
-
-                </StyledButton> */}
-
-
-
-
-
-
-
-
-
-              </Stack>
-
-
-
-
-
-
-
-          </Stack>
-
-
-          <Popover
-            open={!!opencall}
-            onClose={handleCloseCall}
-            anchorEl={opencall}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            transformOrigin={{ vertical: 'top', horizontal: 'center' }}
-            slotProps={{
-              paper: {
-                sx: { width: 300,p: 2  },
-              },
+            sx={{
+              pt: 1.5,
+              pl: 1.5,
+              pr: 1.5,
+              top: 0,
+              width: 1,
+              zIndex: 9,
+              position: 'absolute',
             }}
           >
+            <ProductPrice
+              price={price}
+              per={per}
+              sx={{
+                px: 1.25,
+                py: 0.5,
+                borderRadius: 1.5,
+                typography: 'subtitle2',
+                fontWeight: 700,
+                backdropFilter: 'blur(8px)',
+                bgcolor: alpha(theme.palette.common.black, 0.65),
+                color: 'common.white',
+                border: `1px solid ${alpha(theme.palette.common.white, 0.2)}`,
+              }}
+            />
 
+            <Box
+              sx={{
+                width: 36,
+                height: 36,
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backdropFilter: 'blur(8px)',
+                bgcolor: alpha(theme.palette.common.black, 0.35),
+              }}
+            >
+              <Checkbox
+                color="error"
+                checked={favorite}
+                onChange={handleChangeFavorite}
+                icon={<Iconify icon="solar:heart-linear" width={20} sx={{ color: 'common.white' }} />}
+                checkedIcon={<Iconify icon="solar:heart-bold" width={20} sx={{ color: 'error.main' }} />}
+                inputProps={{ 'aria-label': 'Mark as favorite' }}
+                sx={{ p: 0 }}
+              />
+            </Box>
+          </Stack>
+        </Box>
 
-              <StyledButton aria-label="facebookon">
+        {/* Title & Rating Row */}
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ px: 2, pt: 2, pb: 1 }}
+        >
+          <Link
+            component={RouterLink}
+            href={`${paths.travel.tour}/${city}/${category}/${url}`}
+            color="inherit"
+            underline="none"
+            sx={{ flexGrow: 1, mr: 1 }}
+          >
+            <TextMaxLine
+              line={1}
+              sx={{
+                typography: 'subtitle1',
+                fontWeight: 700,
+                '&:hover': { color: 'primary.main' },
+              }}
+            >
+              {capitalizeFirstLetter(title)}
+            </TextMaxLine>
+          </Link>
 
-                <PhoneIcon width={24} />
-                <Typography variant="subtitle2">
+          <Stack direction="row" alignItems="center" spacing={0.5} sx={{ flexShrink: 0 }}>
+            <Iconify icon="solar:star-bold" width={16} sx={{ color: 'warning.main' }} />
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              {averageRating ? `${parseFloat(averageRating).toFixed(1)}` : '5.0'}
+            </Typography>
+          </Stack>
+        </Stack>
 
-                  <Box component="span" sx={{ color: 'primary.main' }}>
+        <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
 
-                    <a href={`tel:${phone}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      {phone}
-                    </a>
-                  </Box>
-                </Typography>
-              </StyledButton>
+        {/* Location & Quick Contact Buttons */}
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ pb: 2, px: 2 }}
+        >
+          <Stack direction="row" alignItems="center" spacing={0.5} sx={{ minWidth: 0, mr: 1 }}>
+            <Iconify
+              icon="solar:map-point-wave-bold-duotone"
+              width={20}
+              sx={{ color: 'primary.main', flexShrink: 0 }}
+            />
+            <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary', fontWeight: 600 }}>
+              {capitalizeFirstLetter(city)}
+            </TextMaxLine>
+          </Stack>
 
-          </Popover>
+          <Stack direction="row" alignItems="center" spacing={1} flexShrink={0}>
+            {/* Phone Action */}
+            <StyledIconButton aria-label="Call seller" onClick={handleOpenCall}>
+              <Iconify
+                icon="solar:phone-calling-bold-duotone"
+                width={20}
+                sx={{ color: opencall ? 'primary.main' : 'text.primary' }}
+              />
+            </StyledIconButton>
 
-        </Card>
+            {/* WhatsApp Action */}
+            <StyledIconButton
+              aria-label="WhatsApp seller"
+              onClick={() => {
+                const formattedPhone = phone.startsWith('+')
+                  ? phone
+                  : `+212${phone.replace(/^0/, '')}`;
+                const message = encodeURIComponent(
+                  `Hello, I'm contacting you about this listing on RENTS.ma: "${title}" - https://rents.ma${paths.travel.tour}/${city}/${category}/${url}`
+                );
+                window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+              }}
+            >
+              <Iconify icon="logos:whatsapp-icon" width={18} />
+            </StyledIconButton>
+          </Stack>
+        </Stack>
 
-        <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
-      </>
+        {/* Popover Call Details */}
+        <Popover
+          open={!!opencall}
+          onClose={handleCloseCall}
+          anchorEl={opencall}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'center' }}
+          slotProps={{
+            paper: {
+              sx: {
+                width: 240,
+                p: 2,
+                borderRadius: 2,
+                border: `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+                boxShadow: `0 12px 24px -4px ${alpha(theme.palette.common.black, 0.12)}`,
+              },
+            },
+          }}
+        >
+          <Stack direction="row" alignItems="center" spacing={1.5}>
+            <Iconify icon="solar:phone-calling-bold-duotone" width={22} sx={{ color: 'primary.main' }} />
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              <a
+                href={`tel:${phone}`}
+                style={{ color: theme.palette.primary.main, textDecoration: 'none' }}
+              >
+                {phone}
+              </a>
+            </Typography>
+          </Stack>
+        </Popover>
+      </Card>
+
+      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+    </>
   );
 }
 
@@ -415,7 +322,6 @@ ListingsItem.propTypes = {
       phone: PropTypes.string.isRequired,
       averageRating: PropTypes.number.isRequired,
       per: PropTypes.string.isRequired,
-
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       created_at: PropTypes.string.isRequired,
       category: PropTypes.string.isRequired,
@@ -423,70 +329,44 @@ ListingsItem.propTypes = {
       id: PropTypes.string.isRequired,
       images: PropTypes.array.isRequired,
       seller: PropTypes.array.isRequired,
-
     }).isRequired,
   }).isRequired,
-
 };
 
+// ----------------------------------------------------------------------
 
-
-// CarouselBasic1 Component
-
-function CarouselBasic1({ data, category,title, url, city, paths }) {
-  const carousel = useCarousel({
-    axis: 'x',
-
-
-  });
-
+function CarouselBasic1({ data, category, title, url, city, paths }) {
+  const carousel = useCarousel({ axis: 'x' });
 
   return (
     <>
-
       <Carousel carousel={carousel}>
-
         {data.map((item, index) => (
-
-            <Link
-              key={index}
-              href={`${paths.travel.tour}/${city}/${category}/${url}`}
-              component={RouterLink}
-
-            >
-
-                <Image
-                  key={index}
-
-                  alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
-
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-                  ratio={{ xs: '4/3', md: '4/3' }}
-                />
-            </Link>
-
-
+          <Link
+            key={index}
+            href={`${paths.travel.tour}/${city}/${category}/${url}`}
+            component={RouterLink}
+          >
+            <Image
+              alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
+              src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
+              ratio={{ xs: '4/3', md: '4/3' }}
+            />
+          </Link>
         ))}
-
-
       </Carousel>
 
-
-
-
-        <CarouselArrowNumberButtons
-          {...carousel.arrows}
-          options={carousel.options}
-          totalSlides={carousel.dots.dotCount}
-          selectedIndex={carousel.dots.selectedIndex + 1}
-          sx={{
-            position: 'absolute',
-            bottom: 16,
-            right: 16,
-
-          }}
-        />
-
+      <CarouselArrowNumberButtons
+        {...carousel.arrows}
+        options={carousel.options}
+        totalSlides={carousel.dots.dotCount}
+        selectedIndex={carousel.dots.selectedIndex + 1}
+        sx={{
+          position: 'absolute',
+          bottom: 15,
+          right: 12,
+        }}
+      />
     </>
   );
 }
@@ -498,6 +378,4 @@ CarouselBasic1.propTypes = {
   url: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   paths: PropTypes.object.isRequired,
-
-
 };

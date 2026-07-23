@@ -1,210 +1,206 @@
 'use client';
 
-
 import { useState, useCallback, useEffect } from 'react';
-
-import { useTranslate } from 'src/locales/use-locales';
-
+import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
 
-import PropTypes from 'prop-types';
+import { useTranslate } from 'src/locales/use-locales';
+import { alpha, useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import Checkbox from '@mui/material/Checkbox';
-import CrudService from 'src/services/cruds-service';
-import { capitalizeFirstLetter } from 'src/utils/format-time';
+import Tooltip from '@mui/material/Tooltip';
 
+import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import Label from 'src/components/label';
 import Image from 'src/components/image';
-
-import {
-  Carousel,
-  useCarousel,
-
-  CarouselArrowNumberButtons,
-} from 'src/components/carousell';
 import useAuthDialog from 'src/hooks/use-authdialog';
+import CrudService from 'src/services/cruds-service';
 import LoginDialog from 'src/sections/auth/login-dialog';
-import TimeIcon from 'src/assets/icons/TimeIcon';
-
-import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
-import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
-
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
 import ProductRating from '../../common/product-rating';
 
+import TimeIcon from 'src/assets/icons/TimeIcon';
+import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
+
+import {
+  Carousel,
+  useCarousel,
+  CarouselArrowNumberButtons,
+} from 'src/components/carousell';
 
 dayjs.extend(relativeTime);
 
-
 export default function StoreViewGridItem({ product, sx, ...other }) {
-
-
-    const { currentLang } = useTranslate();
-
+  const theme = useTheme();
+  const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-
   dayjs.locale(currentLang.value);
-
-
   const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
 
-
-
-
-  const { id, category, url, city,is_favorited, title  } = product.attributes;
-
+  const { id, category, url, city, is_favorited, title } = product.attributes;
 
   const [favorite, setFavorite] = useState(!!is_favorited);
 
-
   const getHref = () => {
-    if (category === 'services') {
-      return `${paths.career.root}/${city}/${url}`;
-    }
-
-
-
-
-    if (category === 'activities') {
-      return `${paths.activitie.activities}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
-    if (category === 'tours') {
-      return `${paths.tour.tours}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
-    if (category === 'excursions') {
-      return `${paths.excursion.excursions}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
+    if (category === 'services') return `${paths.career.root}/${city}/${url}`;
+    if (category === 'activities') return `${paths.activitie.activities}/${city}/${url}`;
+    if (category === 'tours') return `${paths.tour.tours}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.excursion.excursions}/${city}/${url}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 
-
-
-
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
-
 
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
-        // Toggle optimization: flip UI instantly for snappy experience on rents.ma
         setFavorite((prev) => !prev);
-
         const response = await CrudService.createFavorite(category, id);
-
-        // Ensure state aligns with direct backend conversion response boolean
         setFavorite(!!response.favorite);
       } catch (error) {
-        // Rollback state if network request fails
         setFavorite((prev) => !prev);
         console.error('Failed to update favorite:', error);
       }
     });
   }, [requireAuth, category, id]);
 
-
-
   useEffect(() => {
-    setFavorite(!!is_favorited); //  Fixed
+    setFavorite(!!is_favorited);
   }, [is_favorited]);
 
-
-
   return (
-
     <>
-        <Card sx={{ position: 'relative', }}>
+      <Card
+        sx={{
+          position: 'relative',
+          borderRadius: '20px',
+          border: '1px solid',
+          borderColor: (t) => alpha(t.palette.grey[500], 0.12),
+          transition: (t) =>
+            t.transitions.create(['box-shadow', 'transform', 'border-color'], {
+              duration: t.transitions.duration.shorter,
+            }),
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            borderColor: (t) => alpha(t.palette.primary.main, 0.24),
+            boxShadow: (t) => `0 16px 32px -4px ${alpha(t.palette.common.black, 0.1)}`,
+          },
+          ...sx,
+        }}
+        {...other}
+      >
+        {/* Top-Left Floating Price Badge */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 10,
+            left: 10,
+            zIndex: 9,
+            px: 1.25,
+            py: 0.5,
+            borderRadius: '10px',
+            backdropFilter: 'blur(10px)',
+            bgcolor: alpha(theme.palette.common.black, 0.72),
+            color: 'common.white',
+            boxShadow: `0 4px 12px ${alpha(theme.palette.common.black, 0.15)}`,
+          }}
+        >
+          <ProductPrice
+            price={product.attributes.price}
+            per={product.attributes.per}
+            sx={{ typography: 'caption', fontWeight: 700 }}
+          />
+        </Box>
 
-            <Label color="error" sx={{ position: 'absolute',
-              m: 1, top: 0, left: 0, zIndex: 9 ,
-              typography: 'body2',
-              bgcolor: 'text.primary',
-              color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
+        {/* Top-Right Glassmorphic Favorite Button */}
+        <Tooltip title={favorite ? 'Remove Favorite' : 'Save Favorite'}>
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 10,
+              right: 10,
+              zIndex: 9,
+              borderRadius: '50%',
+              backdropFilter: 'blur(8px)',
+              bgcolor: alpha(theme.palette.common.black, 0.35),
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transition: 'transform 0.2s ease',
+              '&:hover': { transform: 'scale(1.1)' },
             }}
-
-            >
-              <ProductPrice
-
-                price={product.attributes.price}
-
-                per={product.attributes.per}
-                sx={{ typography: 'body2' }}
-
-              />
-
-
-            </Label>
-
-                  <Checkbox
-                    color="error"
-                    checked={favorite}
-                    onChange={handleChangeFavorite}
-                    icon={<FavoriteIcon color="white"/>}
-                    inputProps={{ 'aria-label': 'Mark as favorite' }}
-                    checkedIcon={<FavoriteFilledIcon color="red"/>}
-                    sx={{ color: 'common.white', position: 'absolute', m: 1, top: 0, right: 0, zIndex: 9  }}
-                  />
-
-
-          <Box sx={{ position: 'relative',  }}>
-
-
-            <CarouselBasic1 data={product.attributes.images} category={category} title={title} url={url} city={city}  paths={paths}/>
-
+          >
+            <Checkbox
+              color="error"
+              checked={favorite}
+              onChange={handleChangeFavorite}
+              icon={<FavoriteIcon color="#FFFFFF" />}
+              checkedIcon={<FavoriteFilledIcon color="#EF4444" />}
+              inputProps={{ 'aria-label': 'Mark as favorite' }}
+              sx={{ p: 0.75 }}
+            />
           </Box>
+        </Tooltip>
 
-          <Stack spacing={0.5} sx={{ p: 2 }}>
+        {/* Image / Carousel */}
+        <Box sx={{ position: 'relative', overflow: 'hidden' }}>
+          <CarouselBasic1
+            data={product.attributes.images}
+            category={category}
+            title={title}
+            url={url}
+            city={city}
+            paths={paths}
+          />
+        </Box>
 
-
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      sx={{ typography: 'body2', color: 'text.secondary' }}
-                    >
-                        <TimeIcon color="#637381" width={13} />
-
-
-                          <Box sx={{ml: 0.5, typography: 'body2' }}>
-                          {formattedDuration}
-                          </Box>
-
-
-
-
-                    </Stack>
-
-
-
-            <Link
-              component={RouterLink}
-              href={getHref()}
-
-              color="inherit"
-            >
-              <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
-
-                {capitalizeFirstLetter(product.attributes.title)}
-              </TextMaxLine>
-            </Link>
-
-
-            <ProductRating ratingNumber={product.attributes.averageRating} label={`${product.attributes.totalReviews} reviews`} />
+        {/* Card Body Details */}
+        <Stack spacing={1} sx={{ p: 2 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={0.5}
+            sx={{ typography: 'caption', color: 'text.secondary' }}
+          >
+            <TimeIcon color={theme.palette.text.disabled} width={13} />
+            <Box component="span" sx={{ fontWeight: 500 }}>
+              {formattedDuration}
+            </Box>
           </Stack>
-        </Card>
-        <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
 
+          <Link
+            component={RouterLink}
+            href={getHref()}
+            color="inherit"
+            underline="none"
+            sx={{
+              '&:hover': { color: 'primary.main' },
+              transition: 'color 0.2s ease-in-out',
+            }}
+          >
+            <TextMaxLine variant="subtitle2" line={1} sx={{ fontWeight: 700 }}>
+              {capitalizeFirstLetter(product.attributes.title)}
+            </TextMaxLine>
+          </Link>
+
+          <ProductRating
+            ratingNumber={product.attributes.averageRating}
+            label={`${product.attributes.totalReviews} reviews`}
+          />
+        </Stack>
+      </Card>
+
+      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
     </>
   );
 }
@@ -223,106 +219,64 @@ StoreViewGridItem.propTypes = {
       city: PropTypes.string,
       per: PropTypes.string,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
-
-
-
       price: PropTypes.number,
       status: PropTypes.string,
-      url: PropTypes.string, // Added missing prop validation
+      url: PropTypes.string,
     }),
   }).isRequired,
   sx: PropTypes.object,
-
-
 };
 
-
-
-
-
 function CarouselBasic1({ data, category, title, url, city, paths }) {
-  const carousel = useCarousel({
-    autoplay: false,
-  });
-
-
+  const carousel = useCarousel({ autoplay: false });
 
   const getHref = () => {
-    if (category === 'services') {
-      return `${paths.career.root}/${city}/${url}`;
-    }
-
-
-
-    if (category === 'activities') {
-      return `${paths.activitie.activities}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
-     if (category === 'tours') {
-      return `${paths.tour.tours}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
-    if (category === 'excursions') {
-      return `${paths.excursion.excursions}/${city}/${url}`;  // Correct URL for jobs category
-    }
-
+    if (category === 'services') return `${paths.career.root}/${city}/${url}`;
+    if (category === 'activities') return `${paths.activitie.activities}/${city}/${url}`;
+    if (category === 'tours') return `${paths.tour.tours}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.excursion.excursions}/${city}/${url}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
-
-
 
   return (
     <>
       <Carousel carousel={carousel}>
-
         {data.map((item, index) => (
-
-
-
-            <Link
-              key={index}
-              href={getHref()}
-              component={RouterLink}
-            >
-
-                  <Image
-                    key={index}
-                    alt={title}
-
-                    src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-                    ratio={{ xs: '4/3', md: '4/3' }}
-                  />
-
-            </Link>
-
-
+          <Link key={index} href={getHref()} component={RouterLink}>
+            <Image
+              alt={title}
+              src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
+              ratio="4/3"
+              sx={{
+                transition: 'transform 0.4s ease-in-out',
+                '&:hover': { transform: 'scale(1.04)' },
+              }}
+            />
+          </Link>
         ))}
       </Carousel>
 
       <CarouselArrowNumberButtons
-          {...carousel.arrows}
-          options={carousel.options}
-          totalSlides={carousel.dots.dotCount}
-          selectedIndex={carousel.dots.selectedIndex + 1}
-          sx={{
-            position: 'absolute',
-            bottom: 16,
-            right: 16,
-          }}
-        />
+        {...carousel.arrows}
+        options={carousel.options}
+        totalSlides={carousel.dots.dotCount}
+        selectedIndex={carousel.dots.selectedIndex + 1}
+        sx={{
+          position: 'absolute',
+          bottom: 10,
+          right: 10,
+          scale: '0.85',
+        }}
+      />
     </>
   );
 }
 
 CarouselBasic1.propTypes = {
   data: PropTypes.array.isRequired,
-
   category: PropTypes.string.isRequired,
   city: PropTypes.string.isRequired,
-
   title: PropTypes.string.isRequired,
   paths: PropTypes.object.isRequired,
-
   url: PropTypes.string.isRequired,
 };
-

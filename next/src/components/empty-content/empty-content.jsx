@@ -1,8 +1,10 @@
+'use client';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
-
+import { alpha } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +15,7 @@ export function EmptyContent({
   filled,
   slotProps,
   description,
-  title = 'No data',
+  title = 'No data found',
   ...other
 }) {
   return (
@@ -23,30 +25,46 @@ export function EmptyContent({
       justifyContent="center"
       sx={{
         px: 3,
-        height: 1,
+        py: 8,
+        width: 1,
+        borderRadius: '20px',
         ...(filled && {
-          borderRadius: 2,
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+          border: '1px dashed',
+          borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
         }),
         ...sx,
       }}
       {...other}
     >
       <Box
-        component="img"
-        alt="empty content"
-        src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/empty/ic-content.svg`}
-        sx={{ width: 1, maxWidth: 160, ...slotProps?.img }}
-      />
+        sx={{
+          p: 2.5,
+          mb: 2,
+          borderRadius: '50%',
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.06),
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Box
+          component="img"
+          alt="empty content"
+          src={imgUrl || `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/empty/ic-content.svg`}
+          sx={{ width: 1, maxWidth: 120, ...slotProps?.img }}
+        />
+      </Box>
 
       {title && (
         <Typography
           variant="h6"
           component="span"
           sx={{
-            mt: 1,
             textAlign: 'center',
+            fontWeight: 700,
+            color: 'text.primary',
             ...slotProps?.title,
-            color: 'text.disabled',
           }}
         >
           {title}
@@ -55,11 +73,12 @@ export function EmptyContent({
 
       {description && (
         <Typography
-          variant="caption"
+          variant="body2"
           sx={{
-            mt: 1,
+            mt: 0.5,
+            maxWidth: 320,
             textAlign: 'center',
-            color: 'text.disabled',
+            color: 'text.secondary',
             ...slotProps?.description,
           }}
         >
@@ -67,7 +86,7 @@ export function EmptyContent({
         </Typography>
       )}
 
-      {action && action}
+      {action && <Box sx={{ mt: 3 }}>{action}</Box>}
     </Stack>
   );
 }
