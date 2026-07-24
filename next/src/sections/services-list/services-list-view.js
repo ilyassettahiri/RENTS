@@ -194,7 +194,7 @@ export default function ServicesListView({ listingData }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.excursions.list]);
+  }, [router, paths.services.list]);
 
 
 

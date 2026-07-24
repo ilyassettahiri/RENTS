@@ -283,7 +283,7 @@ export default function ServicesListViewCity({listingData, params }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.excursions.list]);
+  }, [router, paths.services.list]);
 
 
 

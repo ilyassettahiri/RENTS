@@ -274,7 +274,7 @@ export default function ExcursionsListViewCity({listingData, params }) {
     const location = searchLocation || "morocco";
 
     // Construct the base URL path
-    let newPath = `${paths.services.list}/${location}`;
+    let newPath = `${paths.excursions.list}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
