@@ -28,7 +28,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 
-const ServiceList = dynamic(() => import('src/sections/components/services/list/services-list'), {
+const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
   ssr: false,
   loading: () => (
     <Box
@@ -183,7 +183,7 @@ export default function ExcursionsListView({ listingData }) {
     const location = searchLocation || "morocco";
 
     // Construct the base URL path
-    let newPath = `${paths.career.root}/${location}`;
+    let newPath = `${paths.services.list}/${location}`;
     if (searchCategories) {
       newPath += `/${searchCategories}`;
     }
@@ -193,7 +193,7 @@ export default function ExcursionsListView({ listingData }) {
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.career.root]);
+  }, [router, paths.excursions.list]);
 
 
 
@@ -334,7 +334,7 @@ export default function ExcursionsListView({ listingData }) {
 
 
 
-            <ServiceList jobs={services} loading={isLoading}
+            <ListingList tours={services} loading={isLoading}
 
                 pagination={initialData?.pagination}
                 onPageChange={setCurrentPage}

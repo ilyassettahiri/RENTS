@@ -17,7 +17,7 @@ import BusinessList from 'src/sections/components/business/list/business-list';
 import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 const ServiceList = dynamic(
-  () => import('src/sections/components/services/list/services-list'),
+  () => import('src/sections/components/listings/list/listings-list'),
   {
     ssr: false,
     loading: () => (

@@ -18,7 +18,6 @@ import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
-import { useRouter } from 'src/routes/hooks';
 import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
@@ -39,6 +38,23 @@ import {
 } from 'src/components/carousell';
 
 dayjs.extend(relativeTime);
+
+// Helper function for dynamic path resolution
+const getListingHref = (category, city, url, paths) => {
+  if (category === 'services') {
+    return `${paths.services.list}/${city}/${url}`;
+  }
+  if (category === 'tours') {
+    return `${paths.tours.list}/${city}/${url}`;
+  }
+  if (category === 'excursions') {
+    return `${paths.excursions.list}/${city}/${url}`;
+  }
+  if (category === 'activities') {
+    return `${paths.activities.list}/${city}/${url}`;
+  }
+  return `${paths.travel.tour}/${city}/${category}/${url}`;
+};
 
 const StyledIconButton = styled(CardActionArea)(({ theme }) => ({
   width: 36,
@@ -67,9 +83,7 @@ export default function ListingsItem({ tour }) {
     per,
     is_favorited,
     price,
-    seller,
     averageRating,
-    created_at,
     category,
     url,
     id,
@@ -80,11 +94,11 @@ export default function ListingsItem({ tour }) {
   const paths = getPaths(currentLang.value);
   dayjs.locale(currentLang.value);
 
+
   const [opencall, setOpencall] = useState(null);
   const [favorite, setFavorite] = useState(is_favorited);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
-  const router = useRouter();
 
   const handleOpenCall = useCallback((event) => {
     setOpencall(event.currentTarget);
@@ -106,6 +120,8 @@ export default function ListingsItem({ tour }) {
       }
     });
   }, [requireAuth, category, id]);
+
+  const listingHref = getListingHref(category, city, url, paths);
 
   useEffect(() => {
     setFavorite(is_favorited);
@@ -202,7 +218,7 @@ export default function ListingsItem({ tour }) {
         >
           <Link
             component={RouterLink}
-            href={`${paths.travel.tour}/${city}/${category}/${url}`}
+            href={listingHref}
             color="inherit"
             underline="none"
             sx={{ flexGrow: 1, mr: 1 }}
@@ -265,7 +281,7 @@ export default function ListingsItem({ tour }) {
                   ? phone
                   : `+212${phone.replace(/^0/, '')}`;
                 const message = encodeURIComponent(
-                  `Hello, I'm contacting you about this listing on RENTS.ma: "${title}" - https://rents.ma${paths.travel.tour}/${city}/${category}/${url}`
+                  `Hello, I'm contacting you about this listing on RENTS.ma: "${title}" - https://rents.ma${listingHref}`
                 );
                 window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
               }}
@@ -318,17 +334,17 @@ ListingsItem.propTypes = {
     attributes: PropTypes.shape({
       title: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
-      price: PropTypes.number.isRequired,
+      price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
       phone: PropTypes.string.isRequired,
       averageRating: PropTypes.number.isRequired,
       per: PropTypes.string.isRequired,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
-      created_at: PropTypes.string.isRequired,
+      created_at: PropTypes.string,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
-      id: PropTypes.string.isRequired,
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       images: PropTypes.array.isRequired,
-      seller: PropTypes.array.isRequired,
+      seller: PropTypes.oneOfType([PropTypes.array, PropTypes.object]),
     }).isRequired,
   }).isRequired,
 };
@@ -337,6 +353,7 @@ ListingsItem.propTypes = {
 
 function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({ axis: 'x' });
+  const listingHref = getListingHref(category, city, url, paths);
 
   return (
     <>
@@ -344,7 +361,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
         {data.map((item, index) => (
           <Link
             key={index}
-            href={`${paths.travel.tour}/${city}/${category}/${url}`}
+            href={listingHref}
             component={RouterLink}
           >
             <Image

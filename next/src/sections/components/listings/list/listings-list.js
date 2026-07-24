@@ -10,7 +10,7 @@ import ListingsItemSkeleton from 'src/sections/components/listings/list/listings
 
 const ITEMS_PER_PAGE = 16;
 
-export default function ListingsList({ tours, loading,
+export default function ListingList({ tours, loading,
 
 
   pagination,
@@ -77,7 +77,7 @@ export default function ListingsList({ tours, loading,
   );
 }
 
-ListingsList.propTypes = {
+ListingList.propTypes = {
   tours: PropTypes.array.isRequired,
   loading: PropTypes.bool,
 

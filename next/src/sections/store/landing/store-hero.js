@@ -17,7 +17,6 @@ import Tooltip from '@mui/material/Tooltip';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-import Link from '@mui/material/Link';
 import Checkbox from '@mui/material/Checkbox';
 
 import { capitalizeFirstLetter } from 'src/utils/format-time';
@@ -107,20 +106,12 @@ export default function StoreHero({ StoreData }) {
   return (
     <>
       <Container
-
-
-           maxWidth={false}
-
-            sx={{
-
-              paddingLeft: { xs: '0px', lg: '0px' },
-              paddingRight: {xs: '0px', lg: '0px' },
-
-              position: 'relative',
-
-            }}
-
-
+        maxWidth={false}
+        sx={{
+          paddingLeft: { xs: '0px', lg: '0px' },
+          paddingRight: { xs: '0px', lg: '0px' },
+          position: 'relative',
+        }}
       >
         {/* Cover Hero Background */}
         <Box
@@ -145,11 +136,10 @@ export default function StoreHero({ StoreData }) {
               p: { xs: 2.5, md: 3.5 },
               borderRadius: '24px',
               backdropFilter: 'blur(20px)',
-              bgcolor: (t) => alpha(t.palette.background.paper, 0.88),
+              bgcolor: alpha(theme.palette.background.paper, 0.88),
               border: '1px solid',
-              borderColor: (t) => alpha(t.palette.common.white, 0.6),
-              boxShadow: (t) =>
-                `0 20px 40px -15px ${alpha(t.palette.common.black, 0.12)}`,
+              borderColor: alpha(theme.palette.common.white, 0.6),
+              boxShadow: `0 20px 40px -15px ${alpha(theme.palette.common.black, 0.12)}`,
             }}
           >
             <Stack
@@ -168,7 +158,7 @@ export default function StoreHero({ StoreData }) {
                     width: { xs: 72, md: 88 },
                     height: { xs: 72, md: 88 },
                     borderRadius: '18px',
-                    boxShadow: (t) => `0 8px 16px -4px ${alpha(t.palette.common.black, 0.15)}`,
+                    boxShadow: `0 8px 16px -4px ${alpha(theme.palette.common.black, 0.15)}`,
                     border: '3px solid',
                     borderColor: 'background.paper',
                   }}
@@ -222,9 +212,9 @@ export default function StoreHero({ StoreData }) {
                 sx={{
                   p: 1,
                   borderRadius: '16px',
-                  bgcolor: (t) => alpha(t.palette.grey[500], 0.06),
+                  bgcolor: alpha(theme.palette.grey[500], 0.06),
                   border: '1px solid',
-                  borderColor: (t) => alpha(t.palette.grey[500], 0.12),
+                  borderColor: alpha(theme.palette.grey[500], 0.12),
                   width: { xs: '100%', md: 'auto' },
                   justifyContent: { xs: 'space-between', md: 'flex-end' },
                 }}

@@ -98,17 +98,17 @@ export const navConfig = (lang = 'en') => {
 
   return [
 
-    { title: 'Activities', path: langPaths.activitie.activities },
+    { title: 'Activities', path: langPaths.activities.list },
 
-    { title: 'Excursions', path: langPaths.excursion.excursions },
-    { title: 'Tours', path: langPaths.tour.tours },
-
-
+    { title: 'Excursions', path: langPaths.excursions.list },
+    { title: 'Tours', path: langPaths.tours.list },
 
 
-    { title: 'Services', path: langPaths.career.jobs },
+
+
+    { title: 'Services', path: langPaths.services.list },
     // { title: 'Jobs', path: langPaths.job.jobbs },
-    { title: 'Stores', path: langPaths.eLearning.courses },
+    { title: 'Stores', path: langPaths.stores.list },
     {
       title: 'All',
       path: `/${lang}${paths.pages}`,

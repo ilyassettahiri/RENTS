@@ -28,7 +28,7 @@ import ListingHeader from 'src/sections/listing-page/listing-header';
 
 import ServicesItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton'; // Assuming you have a skeleton for service items
 
-const ServicesList = dynamic(() => import('src/sections/components/services/list/services-list'), {
+const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
   ssr: false,
   loading: () => (
     <Box
@@ -272,7 +272,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-            <ServicesList jobs={memoizedserviceData.recentListings}  favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
+            <ListingList tours={memoizedserviceData.recentListings}  favorites={favorites} onFavoriteToggle={handleFavoriteToggle}/>
 
 
         </Container>

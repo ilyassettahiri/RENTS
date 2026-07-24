@@ -1,158 +1,179 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
-import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
-import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
-import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
+import IconButton from '@mui/material/IconButton';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 export default function FilterGuests({
-  guests,
+  guests = 1,
   onIncrementGuests,
   onDecreaseGuests,
+  onChangeGuests,
+  minGuests = 1,
+  maxGuests = 20,
+  isMobile = false,
   sx,
-  ...other
 }) {
-  const totalGuests = guests.children + guests.adults;
+  const theme = useTheme();
   const { t } = useTranslation();
 
-  const [open, setOpen] = useState(null);
+  // Support both unified number and legacy { adults, children } object formats
+  const totalGuests =
+    typeof guests === 'number'
+      ? guests
+      : (guests?.adults || 0) + (guests?.children || 0);
 
-  const handleOpen = useCallback((event) => {
-    setOpen(event.currentTarget);
-  }, []);
+  const handleDecrease = (e) => {
+    e.stopPropagation();
+    if (onDecreaseGuests) {
+      onDecreaseGuests();
+    } else if (onChangeGuests && totalGuests > minGuests) {
+      onChangeGuests(totalGuests - 1);
+    }
+  };
 
-  const handleClose = useCallback(() => {
-    setOpen(null);
-  }, []);
+  const handleIncrement = (e) => {
+    e.stopPropagation();
+    if (onIncrementGuests) {
+      onIncrementGuests();
+    } else if (onChangeGuests && totalGuests < maxGuests) {
+      onChangeGuests(totalGuests + 1);
+    }
+  };
+
+  const guestLabel =
+    totalGuests === 1
+      ? `${totalGuests} ${t('Guest') || 'Guest'}`
+      : `${totalGuests} ${t('Guests') || 'Guests'}`;
 
   return (
-    <>
-      <InputBase
-        fullWidth
-        value={totalGuests > 0 ? `${totalGuests} Guests` : ''}
-        placeholder={t('Guest')}
-
-        onClick={handleOpen}
-        sx={{
-          height: 52,
-
-          [`& .${inputBaseClasses.input}`]: {
-            typography: 'body0',
-            willChange: 'transform, opacity',
-
-            // If needed, override transition to use transform/opacity only
-            transition: 'transform 0.3s ease, opacity 0.3s ease',
-
-            '&::placeholder': {
-                color: '#454F5B',
-              },
-          },
-          ...sx,
-        }}
-        {...other}
-      />
-
-      <Popover
-        open={!!open}
-        onClose={handleClose}
-        anchorEl={open}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-        slotProps={{
-          paper: {
-            sx: { width: 360, p: 3 },
-          },
-        }}
-      >
-        <Stack spacing={2.5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
-          <Input
-            title={t('Adults')}
-            caption={t('Agesabove')}
-            total={guests.adults}
-            onDecrease={onDecreaseGuests}
-            onIncrement={onIncrementGuests}
-          />
-
-          <Input
-            title={t('Children')}
-            caption={t('Ages')}
-            total={guests.children}
-            onDecrease={() => onDecreaseGuests('children')}
-            onIncrement={() => onIncrementGuests('children')}
-          />
-        </Stack>
-      </Popover>
-    </>
-  );
-}
-
-FilterGuests.propTypes = {
-  guests: PropTypes.shape({
-    adults: PropTypes.number,
-    children: PropTypes.number,
-  }),
-  onDecreaseGuests: PropTypes.func,
-  onIncrementGuests: PropTypes.func,
-  sx: PropTypes.object,
-};
-
-// ----------------------------------------------------------------------
-
-function Input({ title, caption, total, onDecrease, onIncrement }) {
-  return (
-    <Stack direction="row">
-      <Stack spacing={0.5} sx={{ flexGrow: 1 }}>
-        <Typography variant="subtitle0">{title}</Typography>
-        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {caption}
+    <Stack
+      direction="row"
+      alignItems="center"
+      justifyContent="space-between"
+      sx={{
+        width: 1,
+        height: 52,
+        px: 1.5,
+        borderRadius: isMobile ? '16px' : '50px',
+        bgcolor: isMobile
+          ? alpha(theme.palette.grey[500], 0.08)
+          : 'transparent',
+        transition: theme.transitions.create(['background-color', 'box-shadow']),
+        '&:hover': {
+          bgcolor: isMobile
+            ? alpha(theme.palette.grey[500], 0.12)
+            : alpha(theme.palette.action.hover, 0.04),
+        },
+        ...sx,
+      }}
+    >
+      {/* Icon & Label */}
+      <Stack direction="row" alignItems="center" spacing={1.25} sx={{ minWidth: 0, flexGrow: 1 }}>
+        <Iconify
+          icon="solar:user-bold-duotone"
+          width={22}
+          sx={{ color: 'text.secondary', flexShrink: 0 }}
+        />
+        <Typography
+          variant="body2"
+          noWrap
+          sx={{
+            fontWeight: 600,
+            color: 'text.primary',
+            userSelect: 'none',
+          }}
+        >
+          {guestLabel}
         </Typography>
       </Stack>
 
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ width: 100, typography: 'subtitle0' }}
-      >
+      {/* Direct Plus / Minus Stepper Buttons */}
+      <Stack direction="row" alignItems="center" spacing={0.75} sx={{ flexShrink: 0 }}>
         <IconButton
-          disabled={total < 1}
-          onClick={onDecrease}
-          aria-label="Open subtract-alt"
+          size="small"
+          onClick={handleDecrease}
+          disabled={totalGuests <= minGuests}
           sx={{
-            p: 0,
-            [`&.${iconButtonClasses.disabled}`]: {
-              opacity: 0.72,
+            width: 28,
+            height: 28,
+            border: '1px solid',
+            borderColor: alpha(theme.palette.grey[500], 0.28),
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            '&:hover': {
+              bgcolor: alpha(theme.palette.primary.main, 0.1),
+              borderColor: 'primary.main',
+            },
+            '&.Mui-disabled': {
+              opacity: 0.35,
             },
           }}
         >
-          <Iconify icon="carbon:subtract-alt" />
+          <Iconify icon="solar:minus-bold" width={14} />
         </IconButton>
 
-        {total}
+        <Typography
+          variant="subtitle2"
+          sx={{
+            minWidth: 20,
+            textAlign: 'center',
+            fontWeight: 700,
+            userSelect: 'none',
+          }}
+        >
+          {totalGuests}
+        </Typography>
 
-        <IconButton onClick={onIncrement} sx={{ p: 0 }} aria-label="Open add-alt">
-          <Iconify icon="carbon:add-alt" />
+        <IconButton
+          size="small"
+          onClick={handleIncrement}
+          disabled={totalGuests >= maxGuests}
+          sx={{
+            width: 28,
+            height: 28,
+            border: '1px solid',
+            borderColor: alpha(theme.palette.grey[500], 0.28),
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            '&:hover': {
+              bgcolor: alpha(theme.palette.primary.main, 0.1),
+              borderColor: 'primary.main',
+            },
+            '&.Mui-disabled': {
+              opacity: 0.35,
+            },
+          }}
+        >
+          <Iconify icon="solar:add-bold" width={14} />
         </IconButton>
       </Stack>
     </Stack>
   );
 }
 
-Input.propTypes = {
-  caption: PropTypes.string,
-  onDecrease: PropTypes.func,
-  onIncrement: PropTypes.func,
-  title: PropTypes.string,
-  total: PropTypes.number,
+FilterGuests.propTypes = {
+  guests: PropTypes.oneOfType([
+    PropTypes.number,
+    PropTypes.shape({
+      adults: PropTypes.number,
+      children: PropTypes.number,
+    }),
+  ]),
+  onDecreaseGuests: PropTypes.func,
+  onIncrementGuests: PropTypes.func,
+  onChangeGuests: PropTypes.func,
+  minGuests: PropTypes.number,
+  maxGuests: PropTypes.number,
+  isMobile: PropTypes.bool,
+  sx: PropTypes.object,
 };

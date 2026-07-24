@@ -1,19 +1,24 @@
 'use client';
 
-
 import { useState, useCallback } from 'react';
-import Box from '@mui/material/Box';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import SearchIcon from 'src/assets/icons/SearchIcon';
 
+import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
-import Grid from '@mui/material/Grid';
+import Divider from '@mui/material/Divider';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { useBoolean } from 'src/hooks/use-boolean';
+import SearchIcon from 'src/assets/icons/SearchIcon';
+import Iconify from 'src/components/iconify';
+
 import SearchKeyword from './search-keyword';
 import SearchCategories from './search-categories';
-
 
 // ----------------------------------------------------------------------
 
@@ -23,51 +28,48 @@ const defaultValues = {
   searchLocation: '',
 };
 
-export default function ServiceSearch({ onSearch, categories, keywordCategoryMap,
-
+export default function ServiceSearch({
+  onSearch,
+  categories,
+  keywordCategoryMap,
   initialKeyword = '',
-
   initialCategory = '',
   initialLocation = '',
-  sx
-
+  sx,
 }) {
+  const theme = useTheme();
   const mobileOpen = useBoolean();
 
-
   const [searchs, setSearchs] = useState({
-       ...defaultValues,
-       searchKeyword:   initialKeyword,
-       searchCategories: initialCategory,
-       searchLocation:   initialLocation,
+    ...defaultValues,
+    searchKeyword: initialKeyword,
+    searchCategories: initialCategory,
+    searchLocation: initialLocation,
   });
-
 
   const { t } = useTranslation();
 
-
-
-  const handleChangeKeyword = useCallback((newValue) => {
-    const mappedCategory = keywordCategoryMap[newValue] || ''; // Get the mapped category or default to empty
-    setSearchs((prevSearchs) => ({
-      ...prevSearchs,
-      searchKeyword: newValue,
-      searchCategories: mappedCategory, // Update the category based on the selected suggestion
-    }));
-  }, [keywordCategoryMap]);
-
-
+  const handleChangeKeyword = useCallback(
+    (newValue) => {
+      const mappedCategory = keywordCategoryMap[newValue] || '';
+      setSearchs((prev) => ({
+        ...prev,
+        searchKeyword: newValue,
+        searchCategories: mappedCategory,
+      }));
+    },
+    [keywordCategoryMap]
+  );
 
   const handleChangeCategory = useCallback((newValue) => {
-    setSearchs((prevSearchs) => ({ ...prevSearchs, searchCategories: newValue }));
+    setSearchs((prev) => ({ ...prev, searchCategories: newValue }));
   }, []);
 
   const handleChangeLocation = useCallback((newValue) => {
-    setSearchs((prevSearchs) => ({ ...prevSearchs, searchLocation: newValue }));
+    setSearchs((prev) => ({ ...prev, searchLocation: newValue }));
   }, []);
 
   const onSubmit = () => {
-    // Only include non-empty Searchs
     const nonEmptySearchs = Object.keys(searchs).reduce((acc, key) => {
       if (searchs[key]) {
         acc[key] = searchs[key];
@@ -76,118 +78,217 @@ export default function ServiceSearch({ onSearch, categories, keywordCategoryMap
     }, {});
 
     onSearch(nonEmptySearchs);
-
     mobileOpen.onFalse();
-
   };
 
-  const renderSearchs = (
-    <>
-      <Grid container spacing={5} alignItems="center" >
-        <Grid item xs={12} md={5}>
-          <SearchKeyword searchKeyword={searchs.searchKeyword}
+  const renderDesktopSearch = (
+    <Box
+      sx={{
+        display: { xs: 'none', md: 'flex' },
+        alignItems: 'center',
+        p: 2,
+        borderRadius: '50px',
+        bgcolor: (th) => alpha(th.palette.background.paper, 0.85),
+        backdropFilter: 'blur(16px)',
+        border: '1px solid',
+        borderColor: (th) => alpha(th.palette.common.white, 0.4),
+        boxShadow: (th) => `0 12px 32px -4px ${alpha(th.palette.common.black, 0.12)}`,
+        transition: theme.transitions.create(['box-shadow', 'background-color']),
+        '&:hover': {
+          bgcolor: (th) => alpha(th.palette.background.paper, 0.95),
+          boxShadow: (th) => `0 16px 40px -4px ${alpha(th.palette.common.black, 0.16)}`,
+        },
+        ...sx,
+      }}
+    >
+      <Box sx={{ flex: 1.5, minWidth: 0 }}>
+        <SearchKeyword
+          searchKeyword={searchs.searchKeyword}
           onChangeKeyword={handleChangeKeyword}
           keywordCategoryMap={keywordCategoryMap}
           mobileOpen={mobileOpen}
           placeholder={t('searchPlaceholder')}
           onSearch={onSearch}
-          sx={sx}
-          />
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <SearchCategories searchCategories={searchs.searchCategories}
+        />
+      </Box>
+
+      <Divider orientation="vertical" flexItem sx={{ my: 1.5, mx: 0.5, opacity: 0.5 }} />
+
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <SearchCategories
+          searchCategories={searchs.searchCategories}
           onChangeCategory={handleChangeCategory}
-          categories={categories}  placeholder={t('categoryPlaceholder')}
+          categories={categories}
+          placeholder={t('categoryPlaceholder')}
           icon="category"
-          sx={sx}
-          />
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <SearchCategories searchCategories={searchs.searchLocation}
-          onChangeCategory={handleChangeLocation} categories={cities}
-           placeholder={t('cityPlaceholder')}
+        />
+      </Box>
+
+      <Divider orientation="vertical" flexItem sx={{ my: 1.5, mx: 0.5, opacity: 0.5 }} />
+
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <SearchCategories
+          searchCategories={searchs.searchLocation}
+          onChangeCategory={handleChangeLocation}
+          categories={cities}
+          placeholder={t('cityPlaceholder')}
           icon="location"
-          sx={sx}
-          />
-        </Grid>
+        />
+      </Box>
 
-        <Grid item xs={12} md={1} sx={{ display: { xs: 'none', md: 'block' } }}>
-            <Button size="large" variant="contained" color="primary" onClick={onSubmit} sx={{ minWidth: { md: 48 }, p: 4 }} aria-label="Search">
-              <SearchIcon width={32} height={32} color="white"/>
-
-            </Button>
-        </Grid>
-
-      </Grid>
-
-
-      <Button size="large" variant="contained" color="primary" startIcon={<SearchIcon width={35} height={35} color="white"  />} sx={{py:3.5, mt: 8, display: { xs: 'flex', md: 'none' } }} onClick={onSubmit} aria-label="Searchpc">
-          Search
-      </Button>
-
-    </>
+      <IconButton
+        color="primary"
+        onClick={onSubmit}
+        aria-label="Search"
+        sx={{
+          ml: 1,
+          width: 48,
+          height: 48,
+          borderRadius: '50%',
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+          boxShadow: (th) => `0 6px 16px ${alpha(th.palette.primary.main, 0.35)}`,
+          '&:hover': {
+            bgcolor: 'primary.dark',
+            transform: 'scale(1.02)',
+          },
+          transition: theme.transitions.create(['transform', 'background-color']),
+        }}
+      >
+        <SearchIcon width={22} height={22} color="currentColor" />
+      </IconButton>
+    </Box>
   );
 
+  const renderMobileContent = (
+    <Stack spacing={2.5} sx={{ pt: 2, pb: 4, px: 2.5 }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+        <Typography variant="h6" sx={{ fontWeight: 700 }}>
+          {t('Filter Search') || 'Search'}
+        </Typography>
+        <IconButton onClick={mobileOpen.onFalse} size="small">
+          <Iconify icon="mingcute:close-line" width={20} />
+        </IconButton>
+      </Stack>
+
+      <SearchKeyword
+        searchKeyword={searchs.searchKeyword}
+        onChangeKeyword={handleChangeKeyword}
+        keywordCategoryMap={keywordCategoryMap}
+        mobileOpen={mobileOpen}
+        placeholder={t('searchPlaceholder')}
+        onSearch={onSearch}
+        isMobile
+      />
+
+      <SearchCategories
+        searchCategories={searchs.searchCategories}
+        onChangeCategory={handleChangeCategory}
+        categories={categories}
+        placeholder={t('categoryPlaceholder')}
+        icon="category"
+        isMobile
+      />
+
+      <SearchCategories
+        searchCategories={searchs.searchLocation}
+        onChangeCategory={handleChangeLocation}
+        categories={cities}
+        placeholder={t('cityPlaceholder')}
+        icon="location"
+        isMobile
+      />
+
+      <Button
+        size="large"
+        variant="contained"
+        color="primary"
+        startIcon={<SearchIcon width={22} height={22} color="currentColor" />}
+        onClick={onSubmit}
+        fullWidth
+        sx={{
+          py: 1.5,
+          mt: 2,
+          borderRadius: '16px',
+          fontWeight: 700,
+          boxShadow: (th) => `0 8px 20px ${alpha(th.palette.primary.main, 0.3)}`,
+        }}
+      >
+        {t('Search') || 'Search'}
+      </Button>
+    </Stack>
+  );
 
   return (
     <>
+      {renderDesktopSearch}
 
-      <Box sx={{  display: { xs: 'none', md: 'block' } ,  }}>
-
-        {renderSearchs}
-
-      </Box>
-      <Box  sx={{ mx: 4, display: { xs: 'block', md: 'none' }}}>
-        <Button size="large" sx={{py:3.2, ...sx}} fullWidth color="primary" variant="contained" startIcon={<SearchIcon width={35} height={35} color="white"  />} onClick={mobileOpen.onTrue} aria-label="Searchphone">
-          Search
+      {/* Mobile Search Bar Trigger */}
+      <Box sx={{ mx: 2, display: { xs: 'block', md: 'none' } }}>
+        <Button
+          size="large"
+          fullWidth
+          color="inherit"
+          variant="contained"
+          startIcon={<SearchIcon width={20} height={20} color={theme.palette.text.secondary} />}
+          onClick={mobileOpen.onTrue}
+          aria-label="Searchphone"
+          sx={{
+            py: 1.5,
+            px: 2.5,
+            justifyContent: 'flex-start',
+            borderRadius: '50px',
+            bgcolor: (th) => alpha(th.palette.background.paper, 0.9),
+            backdropFilter: 'blur(10px)',
+            color: 'text.secondary',
+            boxShadow: (th) => `0 8px 24px -4px ${alpha(th.palette.common.black, 0.1)}`,
+            border: '1px solid',
+            borderColor: (th) => alpha(th.palette.divider, 0.15),
+            typography: 'body2',
+            fontWeight: 500,
+            ...sx,
+          }}
+        >
+          {searchs.searchKeyword || t('searchPlaceholder') || 'Where to?'}
         </Button>
-
       </Box>
+
+      {/* Mobile Drawer */}
       <Drawer
-        anchor="right"
+        anchor="bottom"
         open={mobileOpen.value}
         onClose={mobileOpen.onFalse}
-        PaperProps={{
-          sx: { pt: 5, px: 3, width: '80%',
-
-
-
-          },
-        }}
-
-
-        sx={{
-          '& .MuiDrawer-paper': {
-            bgcolor: '#fff',           // or 'common.black'
-
+        slotProps={{
+          paper: {
+            sx: {
+              borderTopLeftRadius: '24px',
+              borderTopRightRadius: '24px',
+              bgcolor: 'background.paper',
+              maxHeight: '90vh',
+            },
           },
         }}
       >
-        {renderSearchs}
+        {renderMobileContent}
       </Drawer>
     </>
   );
 }
+
 ServiceSearch.propTypes = {
   onSearch: PropTypes.func.isRequired,
-
   categories: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
     })
   ).isRequired,
-
   sx: PropTypes.object,
-
-  initialKeyword:  PropTypes.string,
+  initialKeyword: PropTypes.string,
   initialCategory: PropTypes.string,
   initialLocation: PropTypes.string,
   keywordCategoryMap: PropTypes.object.isRequired,
-
 };
-
-
 
 const cities = [
   { value: 'marrakech', label: 'Marrakech' },

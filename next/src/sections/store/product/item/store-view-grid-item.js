@@ -25,7 +25,6 @@ import CrudService from 'src/services/cruds-service';
 import LoginDialog from 'src/sections/auth/login-dialog';
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
-import ProductRating from '../../common/product-rating';
 
 import TimeIcon from 'src/assets/icons/TimeIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
@@ -36,6 +35,9 @@ import {
   useCarousel,
   CarouselArrowNumberButtons,
 } from 'src/components/carousell';
+
+import ProductRating from '../../common/product-rating';
+
 
 dayjs.extend(relativeTime);
 
@@ -52,10 +54,10 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
   const [favorite, setFavorite] = useState(!!is_favorited);
 
   const getHref = () => {
-    if (category === 'services') return `${paths.career.root}/${city}/${url}`;
-    if (category === 'activities') return `${paths.activitie.activities}/${city}/${url}`;
-    if (category === 'tours') return `${paths.tour.tours}/${city}/${url}`;
-    if (category === 'excursions') return `${paths.excursion.excursions}/${city}/${url}`;
+    if (category === 'services') return `${paths.services.list}/${city}/${url}`;
+    if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
+    if (category === 'tours') return `${paths.tours.list}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.excursions.list}/${city}/${url}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 
@@ -231,10 +233,10 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({ autoplay: false });
 
   const getHref = () => {
-    if (category === 'services') return `${paths.career.root}/${city}/${url}`;
-    if (category === 'activities') return `${paths.activitie.activities}/${city}/${url}`;
-    if (category === 'tours') return `${paths.tour.tours}/${city}/${url}`;
-    if (category === 'excursions') return `${paths.excursion.excursions}/${city}/${url}`;
+    if (category === 'services') return `${paths.services.list}/${city}/${url}`;
+    if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
+    if (category === 'tours') return `${paths.tours.list}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.excursions.list}/${city}/${url}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 

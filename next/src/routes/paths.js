@@ -23,41 +23,40 @@ export const paths = (lang = 'en') => ({
   },
 
   // Career
-  career: {
-    root: `/${lang}/services`,
-    jobs: `/${lang}/services`,
-    job: `/${lang}/service`,
+  services: {
+    list: `/${lang}/services`,
+
+    page: `/${lang}/service`,
 
   },
 
 
 
-  tour: {
+  tours: {
     root: `/${lang}/tours`,
     tourr: `/${lang}/tour`,
-    tours: `/${lang}/tours`,
+    list: `/${lang}/tours`,
   },
 
-  excursion: {
-    root: `/${lang}/excursions`,
-    excursion: `/${lang}/excursion`,
-    excursions: `/${lang}/excursions`,
-  },
+  excursions: {
 
-
-  activitie: {
-    root: `/${lang}/activities`,
-    activitiee: `/${lang}/activities`,
-    activities: `/${lang}/activities`,
+    page: `/${lang}/excursion`,
+    list: `/${lang}/excursions`,
   },
 
 
-
-  // E-learning
-  eLearning: {
-    root: `/${lang}/business`,
-    courses: `/${lang}/stores`,
+  activities: {
+    page: `/${lang}/activities`,
+    list: `/${lang}/activities`,
   },
+
+
+  stores: {
+    page: `/${lang}/store`,
+    list: `/${lang}/stores`,
+  },
+
+
 
   // Dashboard
   eCommerce: {

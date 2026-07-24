@@ -1,21 +1,30 @@
 'use client';
 
-
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
-import { filledInputClasses } from '@mui/material/FilledInput';
-
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
-import Iconify from 'src/components/iconify';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { alpha, useTheme } from '@mui/material/styles';
+
+import Iconify from 'src/components/iconify';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 
 // ----------------------------------------------------------------------
 
-export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keywordCategoryMap, onSearch, placeholder, mobileOpen }) {
+export default function SearchKeyword({
+  searchKeyword,
+  onChangeKeyword,
+  sx,
+  keywordCategoryMap,
+  onSearch,
+  placeholder,
+  mobileOpen,
+  isMobile = false,
+}) {
+  const theme = useTheme();
   const [inputValue, setInputValue] = useState('');
   const autocompleteRef = useRef(null);
   const [open, setOpen] = useState(false);
@@ -29,67 +38,28 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
     if (value) {
       const mappedCategory = keywordCategoryMap[value] || 'Uncategorized';
 
-      onChangeKeyword(value);  // Call the onChangeKeyword with the selected value
-      setInputValue(value);  // Update input value to selected value
+      onChangeKeyword(value);
+      setInputValue(value);
       setOpen(false);
 
-      // Trigger search immediately after selecting an option
       onSearch({
         searchKeyword: value,
-        searchCategories: mappedCategory
+        searchCategories: mappedCategory,
       });
 
-      mobileOpen.onFalse();
-
+      if (mobileOpen) mobileOpen.onFalse();
     }
   };
 
   return (
     <Autocomplete
       ref={autocompleteRef}
-      sx={{ width: 1,
-
-
-        [`& .${filledInputClasses.root}`]: {
-          borderRadius: '50px',
-
-
-                  bgcolor: {
-                    xs: 'rgba(232,232,232,1)',
-                    md: 'rgba(255,255,255,0.4)',
-                  },
-
-
-                  '&:hover, &.Mui-focused': {
-                    bgcolor: {
-                      xs: 'rgba(232,232,232,1)',
-                      md: 'rgba(255,255,255,0.4)',
-                    },
-                  },
-
-        },
-
-
-
-        [`& .${filledInputClasses.input}`]: {
-          typography: 'body1',
-
-
-          '&::placeholder': {
-            color: { xs: 'text.secondary', md: 'white' },
-              opacity: 1,
-          },
-
-          },
-
-        ...sx }}
       options={Object.keys(keywordCategoryMap)}
       getOptionLabel={(option) => option}
       value={searchKeyword}
       inputValue={inputValue}
       onInputChange={handleInputChange}
       onChange={handleOptionSelect}
-
       open={open}
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
@@ -97,59 +67,84 @@ export default function SearchKeyword({ searchKeyword, onChangeKeyword, sx, keyw
       popupIcon={null}
       noOptionsText="No matches found"
       slotProps={{
-        popper: { placement: 'bottom-start', sx: { minWidth: 320,  } },
-        paper: { sx: { [` .${autocompleteClasses.option}`]: { pl: 0.75 } } },
+        popper: { placement: 'bottom-start', sx: { minWidth: 300 } },
+        paper: {
+          sx: {
+            borderRadius: '16px',
+            mt: 1,
+            boxShadow: (th) => `0 12px 32px -4px ${alpha(th.palette.common.black, 0.12)}`,
+            [`& .${autocompleteClasses.option}`]: { px: 2, py: 1.25 },
+          },
+        },
       }}
+      sx={{ width: 1, ...sx }}
       renderInput={(params) => (
         <TextField
           {...params}
           hiddenLabel
           placeholder={placeholder}
+          variant="standard"
           InputProps={{
             ...params.InputProps,
+            disableUnderline: true,
             autoComplete: 'search',
             startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon width={28} height={28} color='white'
-
-
-                />
+              <InputAdornment position="start" sx={{ ml: 1, mr: 0.5 }}>
+                <SearchIcon width={20} height={20} color={theme.palette.text.secondary} />
               </InputAdornment>
             ),
             endAdornment: null,
-            sx: { pb: 1, color: { xs: 'text.secondary', md: 'white' },
-              backgroundColor: {
-                xs: 'rgba(232,232,232, 1)',    // mobile
-                md: 'rgba(255, 255, 255, 0.4)'
+            sx: {
+              py: isMobile ? 1 : 0.5,
+              px: 1,
+              borderRadius: isMobile ? '12px' : '0px',
+              bgcolor: isMobile ? (th) => alpha(th.palette.grey[500], 0.08) : 'transparent',
+              typography: 'body2',
+              color: 'text.primary',
+              '& input': {
+                p: '0 !important',
+                typography: 'body2',
+                fontWeight: 600,
+                color: 'text.primary',
+                '&::placeholder': {
+                  color: 'text.secondary',
+                  opacity: 0.7,
+                },
               },
-
-             },
+            },
           }}
         />
       )}
-      renderOption={(props, option, { inputValue: searchInputValue }) => { // Renamed the destructured variable
+      renderOption={(props, option) => {
         const category = keywordCategoryMap[option] || 'Uncategorized';
 
         return (
           <Box
             component="li"
             {...props}
-            onClick={() => {
-              handleOptionSelect(null, option);
-              setOpen(false);
-            }}
+            onClick={() => handleOptionSelect(null, option)}
             key={option}
-            sx={{ display: 'flex', alignItems: 'center' }}
+            sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}
           >
-            <Iconify icon="carbon:tag" sx={{ mr: 1.5, color: 'primary.main' }} />
-            <div>
-              <Typography variant="body2" sx={{ fontWeight: 'fontWeightMedium' }}>
+            <Box
+              sx={{
+                p: 1,
+                borderRadius: '10px',
+                bgcolor: (th) => alpha(th.palette.primary.main, 0.08),
+                color: 'primary.main',
+                display: 'flex',
+              }}
+            >
+              <Iconify icon="solar:magnifer-bold-duotone" width={18} />
+            </Box>
+            <Box>
+              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                 {option}
               </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                Category: {category}
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+                {category}
               </Typography>
-            </div>
+            </Box>
           </Box>
         );
       }}
@@ -161,10 +156,9 @@ SearchKeyword.propTypes = {
   searchKeyword: PropTypes.string,
   onChangeKeyword: PropTypes.func.isRequired,
   sx: PropTypes.object,
-
   keywordCategoryMap: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
-  mobileOpen: PropTypes.object.isRequired, // Add mobileOpen prop type
+  mobileOpen: PropTypes.object,
   placeholder: PropTypes.string,
-
+  isMobile: PropTypes.bool,
 };

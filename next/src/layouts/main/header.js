@@ -1,18 +1,20 @@
 'use client';
 
-import { useState, useEffect, useCallback, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Badge from '@mui/material/Badge';
 import Button from '@mui/material/Button';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
-import Alert from "@mui/material/Alert";
+import Alert from '@mui/material/Alert';
 import IconButton from '@mui/material/IconButton';
-import { useTheme } from '@mui/material/styles';
+import Collapse from '@mui/material/Collapse';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
 import { initializeEcho } from 'src/utils/echo';
@@ -30,22 +32,30 @@ import { HEADER } from '../config-layout';
 import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
 
+// Dynamic imports with sleek skeletons
 const NavMobile = dynamic(() => import('./nav/mobile'), {
   ssr: false,
-  loading: () => <Box sx={{ width: 40, height: 40 }} />
+  loading: () => <Box sx={{ width: 40, height: 40 }} />,
 });
 
 const NavDesktop = dynamic(() => import('./nav/desktop'), {
   ssr: false,
-  loading: () => <Box sx={{ width: 100, height: 40 }} />
+  loading: () => <Box sx={{ width: 280, height: 40 }} />,
 });
 
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),
-  { ssr: false, loading: () => <Box sx={{ width: 33, height: 33, ml: 2 }} /> }
+  { ssr: false, loading: () => <Box sx={{ width: 36, height: 36 }} /> }
 );
 
-export default function Header({ headerOnDark, onOpenNav, headerColor = 'white', headerColorMobile = 'white' }) {
+// ----------------------------------------------------------------------
+
+export default function Header({
+  headerOnDark,
+  onOpenNav,
+  headerColor = 'white',
+  headerColorMobile = 'white',
+}) {
   const theme = useTheme();
   const offset = useOffSetTop();
   const { t, currentLang } = useTranslate();
@@ -56,7 +66,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
   const { emailVerified, userId, isAuthenticated, isLoading } = useContext(AuthContext);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // Laravel Echo clean channel cleanup
+  // Laravel Echo real-time listener
   useEffect(() => {
     if (!isAuthenticated || !userId) {
       return undefined;
@@ -70,7 +80,7 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
     const channelName = `notifications.${userId}`;
     const channel = echo.private(channelName);
 
-    channel.listen('.notification.sent', (event) => {
+    channel.listen('.notification.sent', () => {
       setUnreadCount((prev) => prev + 1);
     });
 
@@ -84,19 +94,34 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
     };
   }, [userId, isAuthenticated]);
 
+  const showVerificationAlert = !isLoading && !emailVerified && isAuthenticated;
+
   const renderContent = (
-    <>
-      <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+    <Stack
+      direction="row"
+      alignItems="center"
+      justifyContent="space-between"
+      sx={{
+        width: 1,
+        height: 1,
+        px: { xs: 2, md: 3 },
+      }}
+    >
+      {/* Mobile Drawer Trigger */}
+      <Box sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }}>
         <NavMobile data={navigationData} />
       </Box>
 
+      {/* Brand Logo */}
       <Box sx={{ lineHeight: 0, position: 'relative' }}>
         <Logo />
       </Box>
 
+      {/* Desktop Navigation Links */}
       <Stack
         flexGrow={1}
         alignItems="center"
+        justifyContent="center"
         sx={{
           height: 1,
           display: { xs: 'none', md: 'flex' },
@@ -105,89 +130,156 @@ export default function Header({ headerOnDark, onOpenNav, headerColor = 'white',
         <NavDesktop data={navigationData} />
       </Stack>
 
-      <Box sx={{ flexGrow: { xs: 1, md: 'unset' } }} />
+      {/* Action Toolbar */}
+      <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }}>
+        <LanguagePopover data-slot="localization" />
 
-      <Stack spacing={2} direction="row" alignItems="center" justifyContent="flex-end">
-        <Stack spacing={3} direction="row" alignItems="center" flexGrow={1} justifyContent="flex-end">
-          <LanguagePopover data-slot="localization" />
-
-          <IconButton
-            onClick={onOpenNav}
-            size="small"
-            color="inherit"
-            aria-label="user info"
+        <IconButton
+          onClick={onOpenNav}
+          aria-label="user profile"
+          sx={{
+            p: 0.75,
+            borderRadius: '50%',
+            color: 'inherit',
+            transition: theme.transitions.create(['background-color', 'transform'], {
+              duration: theme.transitions.duration.shortest,
+            }),
+            bgcolor: alpha(theme.palette.grey[500], 0.08),
+            '&:hover': {
+              bgcolor: alpha(theme.palette.primary.main, 0.12),
+              transform: 'scale(1.05)',
+            },
+          }}
+        >
+          <Badge
+            badgeContent={unreadCount}
+            color="error"
+            max={99}
+            sx={{
+              '& .MuiBadge-badge': {
+                fontWeight: 700,
+                fontSize: '0.65rem',
+                height: 18,
+                minWidth: 18,
+                px: 0.5,
+              },
+            }}
           >
-            <UserIcon width={26} height={26} />
-          </IconButton>
-        </Stack>
+            <UserIcon width={22} height={22} />
+          </Badge>
+        </IconButton>
       </Stack>
-
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
-    </>
+    </Stack>
   );
 
   return (
-    <AppBar>
-      <Toolbar
-        disableGutters
+    <>
+      {/* Floating Verification Banner */}
+      <Collapse in={showVerificationAlert}>
+        <Alert
+          severity="warning"
+          variant="filled"
+          sx={{
+            borderRadius: 0,
+            alignItems: 'center',
+            py: 0.5,
+            px: 2,
+            typography: 'caption',
+            fontWeight: 600,
+            bgcolor: 'warning.main',
+            color: 'warning.contrastText',
+            '& .MuiAlert-message': { py: 0.5, flexGrow: 1 },
+          }}
+          action={
+            <Button
+              component={RouterLink}
+              href={paths.verification}
+              size="small"
+              color="inherit"
+              variant="outlined"
+              sx={{
+                borderRadius: '8px',
+                borderColor: alpha(theme.palette.common.white, 0.4),
+                typography: 'caption',
+                fontWeight: 700,
+                py: 0.25,
+                px: 1.5,
+                '&:hover': {
+                  bgcolor: alpha(theme.palette.common.white, 0.15),
+                  borderColor: 'common.white',
+                },
+              }}
+            >
+              {t('Verify Now') || 'Verify Now'}
+            </Button>
+          }
+        >
+          {t('Your email is not verified. Please check your inbox.') ||
+            'Your email is not verified. Please check your inbox.'}
+        </Alert>
+      </Collapse>
+
+      {/* Main Glassmorphic Header */}
+      <AppBar
         sx={{
-          height: {
-            xs: HEADER.H_MOBILE,
-            md: HEADER.H_DESKTOP,
-          },
-          transition: theme.transitions.create(['height', 'background-color'], {
-            easing: theme.transitions.easing.easeInOut,
-            duration: theme.transitions.duration.shorter,
-          }),
-          ...(headerOnDark && {
-            color: {
-              xs: headerColorMobile === 'white' ? 'common.white' : 'text.primary',
-              md: headerColor === 'white' ? 'common.white' : 'text.primary',
-            },
-          }),
-          ...(offset && {
-            ...bgBlur({ color: theme.palette.background.default }),
-            color: 'text.primary',
-            height: {
-              md: HEADER.H_DESKTOP - 16,
-            },
-          }),
+          bgcolor: 'transparent',
+          boxShadow: 'none',
+          color: headerOnDark
+            ? {
+                xs: headerColorMobile === 'white' ? 'common.white' : 'text.primary',
+                md: headerColor === 'white' ? 'common.white' : 'text.primary',
+              }
+            : 'text.primary',
         }}
       >
-        <Container
-          maxWidth={false}
+        <Toolbar
+          disableGutters
           sx={{
-            height: 1,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            pl: { xs: '8px', lg: '50px' },
-            pr: { xs: '8px', lg: '50px' },
+            height: {
+              xs: HEADER.H_MOBILE,
+              md: HEADER.H_DESKTOP,
+            },
+            transition: theme.transitions.create(
+              ['height', 'background-color', 'box-shadow', 'padding'],
+              {
+                easing: theme.transitions.easing.easeInOut,
+                duration: theme.transitions.duration.shorter,
+              }
+            ),
+            ...(offset && {
+              ...bgBlur({
+                color: theme.palette.background.default,
+                opacity: 0.82,
+              }),
+              height: {
+                xs: HEADER.H_MOBILE - 8,
+                md: HEADER.H_DESKTOP - 16,
+              },
+              color: 'text.primary',
+              borderBottom: '1px solid',
+              borderColor: alpha(theme.palette.divider, 0.08),
+              boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.08)}`,
+            }),
           }}
         >
-          {!isLoading && !emailVerified && isAuthenticated && (
-            <Alert
-              severity="warning"
-              sx={{ position: "fixed", top: 0, left: 0, right: 0, width: "100%", zIndex: 2000 }}
-              action={
-                <Button
-                  component={RouterLink}
-                  href={paths.verification}
-                  color="primary"
-                  variant="contained"
-                >
-                  {t("Verify Now")}
-                </Button>
-              }
-            >
-              {t("Your email is not verified. Please check your inbox.")}
-            </Alert>
-          )}
-          {renderContent}
-        </Container>
-      </Toolbar>
-      {offset && <HeaderShadow />}
-    </AppBar>
+          <Container
+            maxWidth="xl"
+            sx={{
+              height: 1,
+              display: 'flex',
+              alignItems: 'center',
+              px: { xs: 1, lg: 4 },
+            }}
+          >
+            {renderContent}
+          </Container>
+        </Toolbar>
+
+        {offset && <HeaderShadow />}
+      </AppBar>
+
+      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+    </>
   );
 }
 

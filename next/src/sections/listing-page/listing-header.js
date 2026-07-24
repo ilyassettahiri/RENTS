@@ -107,10 +107,10 @@ export default function ListingHeader({ tour, seller }) {
   }, []);
 
   const getHref = () => {
-    if (category === 'services') return `${paths.career.root}/${city}/${url}`;
-    if (category === 'activities') return `${paths.activitie.activities}/${city}/${url}`;
-    if (category === 'tours') return `${paths.tour.tours}/${city}/${url}`;
-    if (category === 'excursions') return `${paths.excursion.excursions}/${city}/${url}`;
+    if (category === 'services') return `${paths.services.list}/${city}/${url}`;
+    if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
+    if (category === 'tours') return `${paths.tours.list}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.excursions.list}/${city}/${url}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 

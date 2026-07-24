@@ -1,13 +1,18 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
-import { inputBaseClasses } from '@mui/material/InputBase';
 import { useTranslation } from 'react-i18next';
+
+import Box from '@mui/material/Box';
+import InputAdornment from '@mui/material/InputAdornment';
+import { alpha, useTheme } from '@mui/material/styles';
+import { inputBaseClasses } from '@mui/material/InputBase';
 
 import { DateRangePicker } from '@mui/x-date-pickers-pro';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -18,14 +23,15 @@ export default function FilterTime({
   maxDate,
   disabledDateRanges = [],
   sx,
+  isMobile = false,
 }) {
+  const theme = useTheme();
+  const { t } = useTranslation();
 
-  const today = new Date(); // Current date
-  today.setHours(0, 0, 0, 0); // Normalize time to midnight
-
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
   const shouldDisableDate = (date) => {
-
     if (date < today) {
       return true;
     }
@@ -35,59 +41,149 @@ export default function FilterTime({
     }
     return disabledDateRanges.some((range) => date >= range.start && date <= range.end);
   };
-  const { t } = useTranslation();
 
   const localeText = {
-    start: t('StartDate'),
-    end: t('EndDate'),
+    start: t('StartDate') || 'Check-in',
+    end: t('EndDate') || 'Check-out',
   };
+
+  const formattedValue = [
+    departureDay?.[0] ? new Date(departureDay[0]) : null,
+    departureDay?.[1] ? new Date(departureDay[1]) : null,
+  ];
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <DateRangePicker
-        value={departureDay.map((date) => (date ? new Date(date) : null))}
-        onChange={onChangeDepartureDay}
-        minDate={minDate}
-        maxDate={maxDate}
-        shouldDisableDate={shouldDisableDate}
-        localeText={localeText}
-
-        slotProps={{
-          textField: {
-            fullWidth: true,
-            variant: 'outlined',
-
-            sx: {
-              [`& .${inputBaseClasses.input}`]: {
-                py: 0.5,
-                height: 52,
-                typography: 'body0',
-                color: '#454F5B',
-              },
-              [`& .MuiOutlinedInput-notchedOutline`]: {
-                border: 'none', // Removes the border
-              },
-              ...sx,
-            },
-          },
-
-
-        }}
-
-
+      <Box
         sx={{
-          [`& .MuiInputLabel-root`]: { // Target the input labels for start and end dates
-            typography: 'body0',
-            color: '#454F5B',
+          width: 1,
+          display: 'flex',
+          alignItems: 'center',
+          borderRadius: isMobile ? '16px' : '50px',
+          bgcolor: isMobile
+            ? (th) => alpha(th.palette.grey[500], 0.08)
+            : 'transparent',
+          px: 1,
+          py: 0.5,
+          transition: theme.transitions.create(['background-color', 'box-shadow']),
+          '&:hover': {
+            bgcolor: isMobile
+              ? (th) => alpha(th.palette.grey[500], 0.12)
+              : (th) => alpha(th.palette.action.hover, 0.04),
           },
+          ...sx,
         }}
-      />
+      >
+        <DateRangePicker
+          value={formattedValue}
+          onChange={onChangeDepartureDay}
+          minDate={minDate}
+          maxDate={maxDate}
+          shouldDisableDate={shouldDisableDate}
+          localeText={localeText}
+          slotProps={{
+            textField: {
+              fullWidth: true,
+              variant: 'standard',
+              InputProps: {
+                disableUnderline: true,
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ ml: 1, mr: 0.5 }}>
+                    <Iconify
+                      icon="solar:calendar-bold-duotone"
+                      width={20}
+                      sx={{ color: 'text.secondary' }}
+                    />
+                  </InputAdornment>
+                ),
+                sx: {
+                  typography: 'body2',
+                  color: 'text.primary',
+                  fontWeight: 600,
+                  [`& .${inputBaseClasses.input}`]: {
+                    py: 0.75,
+                    height: 'auto',
+                    typography: 'body2',
+                    fontWeight: 600,
+                    color: 'text.primary',
+                    '&::placeholder': {
+                      color: 'text.secondary',
+                      opacity: 0.7,
+                    },
+                  },
+                },
+              },
+            },
+            popper: {
+              sx: {
+                '& .MuiPaper-root': {
+                  borderRadius: '20px',
+                  mt: 1.5,
+                  p: 1.5,
+                  border: '1px solid',
+                  borderColor: (th) => alpha(th.palette.divider, 0.15),
+                  boxShadow: (th) =>
+                    `0 16px 40px -4px ${alpha(th.palette.common.black, 0.16)}`,
+                },
+
+                /* --- AVAILABLE DATES (HOVER STATE) --- */
+                '& .MuiPickersDay-root:not(.Mui-disabled):not(.Mui-selected)': {
+                  color: 'text.primary',
+                  fontWeight: 600,
+                  borderRadius: '10px',
+                  '&:hover': {
+                    bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
+                    color: 'primary.main',
+                  },
+                },
+
+                /* --- SELECTED DATE RANGE (PRIMARY BLUE) --- */
+                '& .MuiDateRangePickerDay-day.Mui-selected': {
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                  fontWeight: 700,
+                  borderRadius: '10px',
+                  boxShadow: (th) =>
+                    `0 4px 12px ${alpha(th.palette.primary.main, 0.4)}`,
+                },
+
+                /* --- RANGE HIGHLIGHT BETWEEN DATES --- */
+                '& .MuiDateRangePickerDay-rangeIntervalDayHighlight': {
+                  bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
+                },
+
+                /* --- UNAVAILABLE / DISABLED DATES (LIGHT GRAY) --- */
+                '& .MuiPickersDay-root.Mui-disabled': {
+                  bgcolor: (th) => alpha(th.palette.grey[500], 0.12),
+                  color: (th) => th.palette.grey[400],
+                  borderRadius: '10px',
+                  textDecoration: 'line-through',
+                  opacity: 0.7,
+                },
+              },
+            },
+          }}
+          sx={{
+            width: 1,
+            '& .MuiMultiInputDateRangeField-root': {
+              alignItems: 'center',
+            },
+            '& .MuiInputLabel-root': {
+              typography: 'body2',
+              fontWeight: 500,
+              color: 'text.secondary',
+            },
+          }}
+        />
+      </Box>
     </LocalizationProvider>
   );
 }
 
 FilterTime.propTypes = {
-  departureDay: PropTypes.arrayOf(PropTypes.string).isRequired,
+  departureDay: PropTypes.arrayOf(
+    PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
+  ).isRequired,
   onChangeDepartureDay: PropTypes.func.isRequired,
   minDate: PropTypes.instanceOf(Date),
   maxDate: PropTypes.instanceOf(Date),
@@ -98,4 +194,5 @@ FilterTime.propTypes = {
     })
   ),
   sx: PropTypes.object,
+  isMobile: PropTypes.bool,
 };
