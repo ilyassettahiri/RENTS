@@ -150,7 +150,7 @@ export default function Footer() {
                     <LocationIcon width={15} height={15} />
                   </Box>
                   <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, wordBreak: 'break-word' }}>
-                    Mamounia Galleries, Hassan Bounaamani Avenue, Agadir 80000, Morocco
+                    Tamraght, Agadir 80023, Morocco
                   </Typography>
                 </Stack>
 

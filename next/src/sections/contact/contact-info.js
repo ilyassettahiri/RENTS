@@ -14,9 +14,9 @@ import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 const offices = {
   name: 'Rents.ma',
   attributes: {
-    address: 'Office Suite No. 53, 4th Floor, Mamounia Galleries',
-    city: 'Agadir',
-    zip: '80000',
+    address: 'Tamraght',
+    city: 'Tamraght',
+    zip: '80023',
     country: 'Morocco',
   },
 };
@@ -126,7 +126,7 @@ export default function ContactInfo() {
                   Office Address
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.primary', lineHeight: 1.6 }}>
-                  Office Suite No. 53, 4th Floor, Mamounia Galleries, Hassan Bounaamani Avenue, Dakhla District, Agadir 80000, Morocco
+                  Tamraght, Agadir 80023, Morocco
                 </Typography>
               </Stack>
             </Stack>
