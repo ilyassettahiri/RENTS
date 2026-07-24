@@ -182,7 +182,7 @@ export default function ExcursionPageView({ params, serviceData}) {
 
 
 
-                      <Divider sx={{  my: 7 }} />
+                      <Divider sx={{borderStyle: 'dashed',  my: 7 }} />
 
 
 

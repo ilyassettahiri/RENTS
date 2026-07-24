@@ -118,18 +118,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           textAlign: 'center',
         }}
       >
-        <Typography
-          variant="caption"
-          sx={{
-            color: 'text.secondary',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: 0.8,
-            fontSize: '0.7rem',
-          }}
-        >
-          {t('Rental Rate') || 'Rental Rate'}
-        </Typography>
+
 
         <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ProductPrice price={price} per={per} sx={{ typography: 'h2', fontWeight: 800 }} />

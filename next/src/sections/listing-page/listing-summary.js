@@ -41,7 +41,7 @@ export default function ListingSummary({ specifications, description, category }
     : null;
 
   return (
-    <Stack spacing={4} sx={{ py: 3 }}>
+    <Stack spacing={10} >
       {/* Specifications Grid */}
       {renderedSpecs && renderedSpecs.length > 0 && (
         <Stack spacing={2.5}>
@@ -63,9 +63,7 @@ export default function ListingSummary({ specifications, description, category }
         </Stack>
       )}
 
-      {renderedSpecs && renderedSpecs.length > 0 && description && (
-        <Divider sx={{ borderStyle: 'dashed', opacity: 0.6, my: 5 }} />
-      )}
+
 
       {/* Description / Overview Section */}
       {description && (

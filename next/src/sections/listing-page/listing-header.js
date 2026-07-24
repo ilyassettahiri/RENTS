@@ -187,14 +187,7 @@ export default function ListingHeader({ tour, seller }) {
               bgcolor: (theme) => alpha(theme.palette.amber?.[500] || '#FFAB00', 0.12),
             }}
           >
-            {category === 'jobs' ? (
-              <Stack direction="row" alignItems="center" spacing={0.5}>
-                <ViewIcon width={18} />
-                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-                  4,600 {t('views')}
-                </Typography>
-              </Stack>
-            ) : (
+
               <Stack direction="row" alignItems="center" spacing={0.5}>
                 <StarFilledIcon color="#FFAB00" width={18} height={18} />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
@@ -204,7 +197,7 @@ export default function ListingHeader({ tour, seller }) {
                   ({fShortenNumber(total_reviews)} {t('Reviews')})
                 </Typography>
               </Stack>
-            )}
+
           </Stack>
         </Stack>
 

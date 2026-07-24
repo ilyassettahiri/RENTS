@@ -184,7 +184,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-                      <Divider sx={{  my: 7 }} />
+                      <Divider sx={{borderStyle: 'dashed',  my: 7 }} />
 
 
 
@@ -249,7 +249,6 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-              <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 11 }} />
 
 
               <Review
