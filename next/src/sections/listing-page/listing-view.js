@@ -126,60 +126,56 @@ export default function ListingView({ params, listingData}) {
           }}
         >
 
-          <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 1,  md: 3 } }}>
+          <Grid container columnSpacing={8} rowSpacing={5}  sx={{ mt: {xs: 1,  md: 3 } }}>
 
 
 
-                    <Grid
-                      xs={12}
-                      md={5}
-                      lg={4}
-                      sx={{
-                        display: { xs: 'block', md: 'block' },
 
-                      }}
-                    >
+
+
+
+
+                    <Grid xs={12} md={7} lg={8} >
+
+
+
+
+
+                        <ListingHeader
+                          tour={listingData.data}
+                          seller={memoizedListingData.seller}
+
+                        />
+
+
+                        <Divider sx={{  my: 7 }} />
+
+
+
+                          <ListingSummary
+                            specifications={memoizedListingData.specifications}
+                            description={memoizedListingData.description}
+                            category={category}
+                          />
+
+                          <Qa
+
+                            qas={listingData.data}
+                          />
+
+
+                    </Grid>
+
+
+
+                    <Grid xs={12} md={5} lg={4} >
+
 
                         <ListingForm tour={listingData.data} />
 
                     </Grid>
 
 
-
-            <Grid xs={12} md={7} lg={8}>
-
-
-
-
-
-                <ListingHeader
-                  tour={listingData.data}
-                  seller={memoizedListingData.seller}
-
-                />
-
-
-                <Divider sx={{  my: 7 }} />
-
-
-
-                  <ListingSummary
-                    specifications={memoizedListingData.specifications}
-                    description={memoizedListingData.description}
-                    category={category}
-                  />
-
-                  <Qa
-
-                    qas={listingData.data}
-                  />
-
-
-                  <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 4 }} />
-
-
-
-            </Grid>
           </Grid>
 
 
@@ -197,7 +193,12 @@ export default function ListingView({ params, listingData}) {
 
 
 
-          <Divider sx={{  my: 11 }} />
+
+
+
+
+                  <Map offices={listingData.data} sx={{ borderRadius: 2, my: 11 }} />
+
 
 
                   <Review

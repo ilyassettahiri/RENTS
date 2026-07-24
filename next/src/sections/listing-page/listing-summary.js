@@ -7,13 +7,13 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
+import Tooltip from '@mui/material/Tooltip';
 import { alpha } from '@mui/material/styles';
 
 import Markdown from 'src/components/markdown';
 
 // ----------------------------------------------------------------------
 
-// Map category key to image subfolder
 const CATEGORY_ICON_FOLDERS = {
   activities: 'activities',
   apartments: 'apartments',
@@ -45,16 +45,16 @@ export default function ListingSummary({ specifications, description, category }
       {/* Specifications Grid */}
       {renderedSpecs && renderedSpecs.length > 0 && (
         <Stack spacing={2.5}>
-
-
           <Box
             sx={{
               display: 'grid',
-              gap: 2,
+              gap: { xs: 1.5, sm: 2 },
+              width: '100%',
+              // minmax(0, 1fr) ensures rigid grid column widths that do not expand based on content
               gridTemplateColumns: {
-                xs: 'repeat(1, 1fr)',
-                sm: 'repeat(2, 1fr)',
-                md: 'repeat(2, 1fr)',
+                xs: 'repeat(1, minmax(0, 1fr))',
+                sm: 'repeat(2, minmax(0, 1fr))',
+                md: 'repeat(2, minmax(0, 1fr))',
               },
             }}
           >
@@ -70,8 +70,6 @@ export default function ListingSummary({ specifications, description, category }
       {/* Description / Overview Section */}
       {description && (
         <Stack spacing={2}>
-
-
           <Box
             sx={{
               p: { xs: 2.5, md: 3 },
@@ -127,17 +125,22 @@ function formatLabel(label) {
 
 function OverviewItem({ icon, label, text = '-' }) {
   const { t } = useTranslation();
+  const translatedText = t(text.split(',').join(', '));
+  const translatedLabel = t(label);
 
   return (
     <Stack
       direction="row"
       alignItems="center"
-      spacing={2}
+      spacing={{ xs: 1.25, sm: 2 }}
       sx={{
-        p: 2,
+        p: { xs: 1.5, sm: 2 },
+        width: '100%',
+        boxSizing: 'border-box',
         borderRadius: 2,
         border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
         bgcolor: 'background.paper',
+        minWidth: 0, // Prevents flex children from stretching parent box
         transition: 'all 0.2s ease-in-out',
         '&:hover': {
           borderColor: 'primary.main',
@@ -146,13 +149,14 @@ function OverviewItem({ icon, label, text = '-' }) {
         },
       }}
     >
+      {/* Icon Container with Rigid Dimensions */}
       <Box
         sx={{
-          width: 48,
-          height: 48,
+          width: { xs: 38, sm: 48 },
+          height: { xs: 38, sm: 48 },
           borderRadius: 2,
           display: 'flex',
-          flexShrink: 0,
+          flexShrink: 0, // Icon won't compress when text is long
           alignItems: 'center',
           justifyContent: 'center',
           bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
@@ -164,42 +168,49 @@ function OverviewItem({ icon, label, text = '-' }) {
           src={icon}
           alt={label}
           onError={(e) => {
-            // Graceful hide if specific SVG icon fails to load
             e.target.style.opacity = '0';
           }}
           sx={{
-            width: 28,
-            height: 28,
+            width: { xs: 22, sm: 28 },
+            height: { xs: 22, sm: 28 },
             objectFit: 'contain',
           }}
         />
       </Box>
 
-      <Stack spacing={0.25} sx={{ minWidth: 0, flexGrow: 1 }}>
+      {/* Text Container with Rigid Ellipsis Truncation */}
+      <Stack spacing={0.25} sx={{ minWidth: 0, flexGrow: 1, overflow: 'hidden' }}>
         <Typography
           variant="caption"
+          noWrap
           sx={{
             color: 'text.secondary',
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: 0.5,
-            fontSize: '0.7rem',
+            fontSize: { xs: '0.65rem', sm: '0.7rem' },
+            textOverflow: 'ellipsis',
+            overflow: 'hidden',
           }}
         >
-          {t(label)}
+          {translatedLabel}
         </Typography>
 
-        <Typography
-          variant="subtitle2"
-          noWrap
-          sx={{
-            fontWeight: 600,
-            color: 'text.primary',
-            fontSize: '0.925rem',
-          }}
-        >
-          {t(text.split(',').join(', '))}
-        </Typography>
+        <Tooltip title={translatedText} placement="top" arrow>
+          <Typography
+            variant="subtitle2"
+            noWrap
+            sx={{
+              fontWeight: 600,
+              color: 'text.primary',
+              fontSize: { xs: '0.825rem', sm: '0.925rem' },
+              textOverflow: 'ellipsis',
+              overflow: 'hidden',
+            }}
+          >
+            {translatedText}
+          </Typography>
+        </Tooltip>
       </Stack>
     </Stack>
   );

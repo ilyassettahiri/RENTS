@@ -156,21 +156,68 @@ export default function ActivitiePageView({ params, serviceData}) {
         >
 
 
-            <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse" sx={{ mt: {xs: 1,  md:3 } }}>
+            <Grid container columnSpacing={8} rowSpacing={5}  sx={{ mt: {xs: 1,  md:3 } }}>
 
 
 
 
 
 
-                  <Grid xs={12} md={5} lg={4}
 
-                  sx={{
-                    display: { xs: 'none', md: 'block' },
+                  <Grid xs={12} md={7} lg={8}>
 
-                  }}
 
-                  >
+
+
+
+
+                    <ListingHeader
+                      tour={serviceData.data}
+                      seller={memoizedserviceData.seller}
+                      favorites={favorites}
+                      onFavoriteToggle={handleFavoriteToggle}
+                    />
+
+
+
+
+
+
+                    <Divider sx={{  my: 7 }} />
+
+
+
+
+                      <ListingSummary
+                        specifications={memoizedserviceData.specifications}
+                        description={memoizedserviceData.description}
+                        category="activities"
+                      />
+
+
+
+                      <Itenirary
+
+                        iteniraries={serviceData.data}
+                        titleb="What to expect"
+                      />
+
+                      <Qa
+
+                        qas={serviceData.data}
+                      />
+
+
+
+
+                  </Grid>
+
+
+
+
+
+
+                  <Grid xs={12} md={5} lg={4} >
 
                       <ListingForm tour={serviceData.data} />
 
@@ -179,54 +226,6 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-              <Grid xs={12} md={7} lg={8}>
-
-
-
-
-
-
-                <ListingHeader
-                  tour={serviceData.data}
-                  seller={memoizedserviceData.seller}
-                  favorites={favorites}
-                  onFavoriteToggle={handleFavoriteToggle}
-                />
-
-
-
-
-
-
-                <Divider sx={{  my: 7 }} />
-
-
-
-
-                  <ListingSummary
-                    specifications={memoizedserviceData.specifications}
-                    description={memoizedserviceData.description}
-                    category="activities"
-                  />
-
-
-
-                  <Itenirary
-
-                    iteniraries={serviceData.data}
-                    titleb="What to expect"
-                  />
-
-                  <Qa
-
-                    qas={serviceData.data}
-                  />
-
-
-                  <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 4 }} />
-
-
-              </Grid>
             </Grid>
 
 
@@ -246,7 +245,8 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-            <Divider sx={{  my: 11 }} />
+              <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 11 }} />
+
 
 
               <Review
