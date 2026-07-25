@@ -174,6 +174,16 @@ export default function CheckoutView({ params }) {
     }
   }, [user, isAuthenticated, reset]);
 
+
+  const formatDateLocal = (date) => {
+    if (!date || Number.isNaN(date.getTime())) return '';
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+
   const onSubmit = handleSubmit(async (formData) => {
     try {
       const payload = new FormData();
@@ -190,13 +200,13 @@ export default function CheckoutView({ params }) {
       }
 
       if (departureDay?.[0] && departureDay?.[1]) {
-        const startDateString = departureDay[0].toISOString().split('T')[0];
-        const endDateString = departureDay[1].toISOString().split('T')[0];
+        // ✅ FIX: Use local date formatting instead of .toISOString()
+        const startDateString = formatDateLocal(departureDay[0]);
+        const endDateString = formatDateLocal(departureDay[1]);
 
         payload.append('reservationstart', startDateString);
         payload.append('reservationsend', endDateString);
       }
-
 
       payload.append('guests', guests);
 

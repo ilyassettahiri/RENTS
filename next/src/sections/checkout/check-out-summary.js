@@ -229,7 +229,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.3)}`,
         }}
       >
-        {'Complete Booking'}
+        Complete Booking
       </LoadingButton>
     </Card>
   );

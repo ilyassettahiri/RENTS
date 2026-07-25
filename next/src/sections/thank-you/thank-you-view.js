@@ -10,7 +10,6 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
-import Alert from '@mui/material/Alert';
 
 import { RouterLink } from 'src/routes/components';
 import { useRouter } from 'src/routes/hooks';
@@ -49,67 +48,26 @@ export default function ThankYouView({ params }) {
   }, [thankyouData, thankyouError]);
 
   return (
-    <Container maxWidth="lg" sx={{ py: 6 }}>
+    <Container maxWidth="false"
+
+      sx={{
+
+        pb: 6,
+        paddingLeft: {xs: '8px', lg: '80px' },
+        paddingRight: {xs: '8px', lg: '80px' },
+
+      }}
+
+    >
       <Stack spacing={1} alignItems="center" sx={{ mb: 4 }}>
         <Box sx={{ fontSize: 64 }}>🎉</Box>
-        <Typography variant="h3" fontWeight="bold">
+        <Typography variant="h1" fontWeight="bold">
           {t('Reservation Confirmed!')}
         </Typography>
-        <Typography variant="body1" color="text.secondary">
-          {t('Your booking reference is:')}{' '}
-          <Box
-            component="span"
-            sx={{ fontWeight: 'bold', color: 'text.primary', fontFamily: 'monospace' }}
-          >
-            {checkout_id}
-          </Box>
-        </Typography>
+
       </Stack>
 
-      {/* 2. Guest Customer Account & Tracking Banner */}
-      {!isAuthenticated && (
-        <Alert
-          severity="info"
-          icon={<Iconify icon="carbon:user-avatar-filled-alt" width={28} />}
-          action={
-            <Stack direction="row" spacing={1}>
-              <Button
-                color="inherit"
-                size="small"
-                onClick={() =>
-                  router.push(
-                    `/en/auth/login?returnTo=${encodeURIComponent('/dashboard/reservations')}`
-                  )
-                }
-              >
-                {t('Login')}
-              </Button>
-              <Button
-                color="primary"
-                variant="contained"
-                size="small"
-                onClick={() =>
-                  router.push(
-                    `/en/auth/register?returnTo=${encodeURIComponent('/dashboard/reservations')}`
-                  )
-                }
-              >
-                {t('Register')}
-              </Button>
-            </Stack>
-          }
-          sx={{ mb: 5, borderRadius: 2, py: 1.5 }}
-        >
-          <Typography variant="subtitle2" fontWeight="bold">
-            {t('Want to track your reservation status in real-time?')}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t(
-              'Create an account or log in using your booking email to check updates and manage your reservation.'
-            )}
-          </Typography>
-        </Alert>
-      )}
+
 
       <Box
         display="grid"
@@ -126,17 +84,23 @@ export default function ThankYouView({ params }) {
           reservationData && <ThankYouSummary reservation={reservationData} />
         )}
 
+              {/* 2. Guest Customer Account & Tracking Banner */}
+
+
         <Stack spacing={3}>
-          <Typography variant="h6" fontWeight="bold">
-            {t('Drop-off & Location Details')}
-          </Typography>
+
           {thankyouData && (
             <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden', height: 340 }}>
               <Map offices={thankyouData?.data} />
             </Paper>
           )}
         </Stack>
+
+
+
+
       </Box>
+
 
       {/* 3. Action Buttons tailored to Auth State */}
       <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }} justifyContent="center" sx={{ mt: 8 }}>

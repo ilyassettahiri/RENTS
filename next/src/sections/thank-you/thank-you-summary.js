@@ -1,3 +1,7 @@
+'use client';
+
+
+import { useEffect, useMemo, useContext } from 'react';
 import PropTypes from 'prop-types';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
@@ -5,6 +9,12 @@ import Typography from '@mui/material/Typography';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
+import Button from '@mui/material/Button';
+import { useTranslate } from 'src/locales/use-locales';
+
+import { AuthContext } from 'src/context/AuthContextProvider';
+
+import Alert from '@mui/material/Alert';
 
 import { fDate } from 'src/utils/format-time';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
@@ -13,6 +23,8 @@ import ThankYouInfo from './thank-you-info';
 
 export default function ThankYouSummary({ reservation }) {
   const { attributes } = reservation;
+  const { isAuthenticated } = useContext(AuthContext);
+  const { t } = useTranslate();
 
   return (
     <Card variant="outlined" sx={{ p: 4, borderRadius: 2 }}>
@@ -20,6 +32,8 @@ export default function ThankYouSummary({ reservation }) {
 
         {/* Pass the complete nested entity context down */}
         <ThankYouInfo reservation={reservation} />
+
+
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -54,7 +68,7 @@ export default function ThankYouSummary({ reservation }) {
           Financial Statement
         </Typography>
 
-        <Stack spacing={1.5}>
+        <Stack spacing={3}>
           <LineItem
             icon="carbon:purchase"
             label="Payment Method"
@@ -71,7 +85,55 @@ export default function ThankYouSummary({ reservation }) {
           <LineItem icon="carbon:wallet" label="Amount Deposited Already" value={attributes.total_paid} isPrice />
         </Stack>
 
+
+
+
       </Stack>
+
+
+
+        {!isAuthenticated && (
+          <Alert
+            severity="info"
+            icon={<Iconify icon="carbon:user-avatar-filled-alt" width={28} />}
+            action={
+              <Stack direction="row" spacing={1}>
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() =>
+                    router.push(
+                      `/en/auth/login?returnTo=${encodeURIComponent('/dashboard/reservations')}`
+                    )
+                  }
+                >
+                  {t('Login')}
+                </Button>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  size="small"
+                  onClick={() =>
+                    router.push(
+                      `/en/auth/register?returnTo=${encodeURIComponent('/dashboard/reservations')}`
+                    )
+                  }
+                >
+                  {t('Register')}
+                </Button>
+              </Stack>
+            }
+            sx={{ my: 5, borderRadius: 2, py: 1.5 }}
+          >
+            <Typography variant="subtitle2" fontWeight="bold">
+              {t('track your reservation status')}
+            </Typography>
+
+          </Alert>
+        )}
+
+
+
     </Card>
   );
 }

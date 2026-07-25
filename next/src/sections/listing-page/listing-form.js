@@ -223,12 +223,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                 <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                   {t('Total') || 'Total'}
                 </Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: 'text.secondary', fontStyle: 'italic', display: 'block' }}
-                >
-                  (VAT included if applicable)
-                </Typography>
+
               </Box>
 
               <Typography variant="title1" sx={{ color: 'primary.main', fontWeight: 800 }}>
