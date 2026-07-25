@@ -21,7 +21,7 @@ import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 
-export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
+export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting }) {
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category } = attributes || {};
 
@@ -169,7 +169,7 @@ export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
         </Stack>
       </Stack>
 
-      {category !== 'jobs' && (
+
         <Box
           sx={{
             p: 2,
@@ -179,17 +179,37 @@ export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
             border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
           }}
         >
-          <Typography
-            variant="caption"
-            sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
-          >
-            Rental Dates
-          </Typography>
-          <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
-            {formattedStartDate} — {formattedEndDate}
-          </Typography>
+          <Stack direction="row" justifyContent="space-between" alignItems="center">
+            {/* Rental Dates Box */}
+            <Box>
+              <Typography
+                variant="caption"
+                sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
+              >
+                Rental Dates
+              </Typography>
+              <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
+                {formattedStartDate} — {formattedEndDate}
+              </Typography>
+            </Box>
+
+            {/* Guests Box */}
+            {category !== 'services' && (
+              <Box sx={{ textAlign: 'right' }}>
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
+                >
+                  Persons
+                </Typography>
+                <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
+                  {guests} {guests === 1 ? 'Person' : 'Persons'}
+                </Typography>
+              </Box>
+            )}
+          </Stack>
         </Box>
-      )}
+
 
       {renderFinancials}
 
@@ -209,7 +229,7 @@ export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
           boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.3)}`,
         }}
       >
-        {category === 'jobs' ? 'Apply Now' : 'Complete Booking'}
+        {'Complete Booking'}
       </LoadingButton>
     </Card>
   );
@@ -217,6 +237,7 @@ export default function CheckOutSummary({ tour, departureDay, isSubmitting }) {
 
 CheckOutSummary.propTypes = {
   isSubmitting: PropTypes.bool,
+  guests: PropTypes.number,
   departureDay: PropTypes.arrayOf(PropTypes.instanceOf(Date)),
   tour: PropTypes.shape({
     attributes: PropTypes.shape({

@@ -3,7 +3,6 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -26,11 +25,8 @@ export default function FilterGuests({
   const theme = useTheme();
   const { t } = useTranslation();
 
-  // Support both unified number and legacy { adults, children } object formats
-  const totalGuests =
-    typeof guests === 'number'
-      ? guests
-      : (guests?.adults || 0) + (guests?.children || 0);
+  // Safely extract numeric value
+  const totalGuests = typeof guests === 'number' && !Number.isNaN(guests) ? guests : minGuests;
 
   const handleDecrease = (e) => {
     e.stopPropagation();
@@ -52,8 +48,8 @@ export default function FilterGuests({
 
   const guestLabel =
     totalGuests === 1
-      ? `${totalGuests} ${t('Guest') || 'Guest'}`
-      : `${totalGuests} ${t('Guests') || 'Guests'}`;
+      ? `${totalGuests} ${t('Person') || 'Person'}`
+      : `${totalGuests} ${t('Persons') || 'Persons'}`;
 
   return (
     <Stack
@@ -62,9 +58,9 @@ export default function FilterGuests({
       justifyContent="space-between"
       sx={{
         width: 1,
-        height: 52,
+        height: 48,
         px: 1.5,
-        borderRadius: isMobile ? '16px' : '50px',
+        borderRadius: isMobile ? '16px' : '12px',
         bgcolor: isMobile
           ? alpha(theme.palette.grey[500], 0.08)
           : 'transparent',
@@ -97,7 +93,7 @@ export default function FilterGuests({
         </Typography>
       </Stack>
 
-      {/* Direct Plus / Minus Stepper Buttons */}
+      {/* Plus / Minus Stepper */}
       <Stack direction="row" alignItems="center" spacing={0.75} sx={{ flexShrink: 0 }}>
         <IconButton
           size="small"
@@ -106,6 +102,7 @@ export default function FilterGuests({
           sx={{
             width: 28,
             height: 28,
+            p: 0,
             border: '1px solid',
             borderColor: alpha(theme.palette.grey[500], 0.28),
             bgcolor: 'background.paper',
@@ -119,7 +116,7 @@ export default function FilterGuests({
             },
           }}
         >
-          <Iconify icon="solar:minus-bold" width={14} />
+          <Iconify icon="carbon:subtract" width={16} />
         </IconButton>
 
         <Typography
@@ -141,6 +138,7 @@ export default function FilterGuests({
           sx={{
             width: 28,
             height: 28,
+            p: 0,
             border: '1px solid',
             borderColor: alpha(theme.palette.grey[500], 0.28),
             bgcolor: 'background.paper',
@@ -154,7 +152,7 @@ export default function FilterGuests({
             },
           }}
         >
-          <Iconify icon="solar:add-bold" width={14} />
+          <Iconify icon="carbon:add" width={16} />
         </IconButton>
       </Stack>
     </Stack>
@@ -162,13 +160,7 @@ export default function FilterGuests({
 }
 
 FilterGuests.propTypes = {
-  guests: PropTypes.oneOfType([
-    PropTypes.number,
-    PropTypes.shape({
-      adults: PropTypes.number,
-      children: PropTypes.number,
-    }),
-  ]),
+  guests: PropTypes.number,
   onDecreaseGuests: PropTypes.func,
   onIncrementGuests: PropTypes.func,
   onChangeGuests: PropTypes.func,

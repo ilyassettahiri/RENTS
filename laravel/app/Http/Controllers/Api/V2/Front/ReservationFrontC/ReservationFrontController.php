@@ -222,6 +222,7 @@ class ReservationFrontController extends Controller
             'city'             => 'required|string|max:100',
             'fullAddress'      => 'required|string|max:255',
             'email'            => 'required|email|max:255',
+            'guests'          => 'required|integer',
             'phoneNumber'      => 'required|string|max:30',
             'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
@@ -289,6 +290,7 @@ class ReservationFrontController extends Controller
                 'city'        => $validatedData['city'],
                 'gender'      => $validatedData['gender'],
                 'age'         => $validatedData['age'],
+
                 'nationality' => $validatedData['nationality'],
                 'status'      => 'active',
             ]
@@ -303,7 +305,7 @@ class ReservationFrontController extends Controller
             'onlinestore_id'   => $listing->onlinestore_id ?? $sellerId,
 
             'checkout_id'      => $checkout_id,
-            'first_name'       => $validatedData['name'],
+            'first_name'       => $validatedData['firstName'],
             'last_name'        => $validatedData['lastName'],
             'name'             => $fullName,
             'email'            => $validatedData['email'],
@@ -313,6 +315,8 @@ class ReservationFrontController extends Controller
             'gender'           => $validatedData['gender'],
             'age'              => $validatedData['age'],
             'nationality'      => $validatedData['nationality'],
+
+            'persons'          => $validatedData['guests'],
 
             'payment_method'   => $validatedData['payment_method'],
             'payment_status'   => $paymentStatus,       // ⚡ 'paid' or 'unpaid'

@@ -9,7 +9,6 @@ import { useState, useEffect, useMemo, useContext } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Alert from '@mui/material/Alert';
@@ -98,6 +97,9 @@ export default function CheckoutView({ params }) {
   const { user, isAuthenticated } = useContext(AuthContext);
   const [departureDay, setDepartureDay] = useState(() => [getTodayDate(), getTodayDate()]);
 
+  // State to store guest count retrieved from session
+  const [guests, setGuests] = useState(1);
+
   const { data: reservationData, isLoading, error: reservationError } = useQuery({
     queryKey: ['reservation', category, url],
     queryFn: async () => {
@@ -117,11 +119,21 @@ export default function CheckoutView({ params }) {
     return reservationData?.data || null;
   }, [reservationData, reservationError]);
 
+  // Read dates & guest count from sessionStorage
   useEffect(() => {
     const storedStartDate = sessionStorage.getItem('startDate');
     const storedEndDate = sessionStorage.getItem('endDate');
+    const storedGuests = sessionStorage.getItem('guests');
+
     if (storedStartDate && storedEndDate) {
       setDepartureDay([new Date(storedStartDate), new Date(storedEndDate)]);
+    }
+
+    if (storedGuests) {
+      const parsedGuests = parseInt(storedGuests, 10);
+      if (!Number.isNaN(parsedGuests) && parsedGuests > 0) {
+        setGuests(parsedGuests);
+      }
     }
   }, []);
 
@@ -184,6 +196,9 @@ export default function CheckoutView({ params }) {
         payload.append('reservationstart', startDateString);
         payload.append('reservationsend', endDateString);
       }
+
+
+      payload.append('guests', guests);
 
       const response = await CrudService.createReservationFront(payload, category, url);
       const checkout_id = response.data.attributes.checkout_id;
@@ -290,13 +305,14 @@ export default function CheckoutView({ params }) {
 
           {/* Sidebar Summary */}
           <Grid xs={12} md={5}>
-            <Box sx={{ position: { md: 'sticky' },  }}>
+            <Box sx={{ position: { md: 'sticky' }, top: 100 }}>
               {isLoading ? (
                 <CheckOutSummarySkeleton category={category} />
               ) : (
                 <CheckOutSummary
                   tour={memoizedReservationData}
                   departureDay={departureDay}
+                  guests={guests}
                   isSubmitting={isSubmitting}
                 />
               )}

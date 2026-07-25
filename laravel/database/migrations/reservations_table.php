@@ -82,8 +82,8 @@ return new class extends Migration
             $table->decimal('total_vat', 10, 2)->nullable();
 
             // Capacity Details
-            $table->string('adults')->nullable();
-            $table->string('children')->nullable();
+            $table->unsignedTinyInteger('persons')->nullable();
+            $table->unsignedTinyInteger('guests')->nullable();
 
             // Relations & Foreign Constraints
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();

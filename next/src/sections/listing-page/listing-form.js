@@ -41,7 +41,9 @@ const FilterTime = dynamic(
 export default function ListingForm({ tour, action = 'Book Now' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const [guests, setGuests] = useState({ adults: 1, children: 0 });
+
+  // Stored strictly as a numeric value (e.g., 1 person)
+  const [guests, setGuests] = useState(1);
 
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
@@ -75,19 +77,17 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     }
   }, []);
 
-  // Guest counters
-  const handleIncrementGuests = useCallback((guest) => {
-    setGuests((prev) => ({
-      ...prev,
-      [guest]: prev[guest] + 1,
-    }));
+  // Numeric person handlers
+  const handleIncrementGuests = useCallback(() => {
+    setGuests((prev) => prev + 1);
   }, []);
 
-  const handleDecreaseGuests = useCallback((guest) => {
-    setGuests((prev) => ({
-      ...prev,
-      [guest]: Math.max(0, prev[guest] - 1),
-    }));
+  const handleDecreaseGuests = useCallback(() => {
+    setGuests((prev) => Math.max(1, prev - 1));
+  }, []);
+
+  const handleChangeGuests = useCallback((val) => {
+    setGuests(val);
   }, []);
 
   // Price calculations
@@ -118,8 +118,6 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           textAlign: 'center',
         }}
       >
-
-
         <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ProductPrice price={price} per={per} sx={{ typography: 'h2', fontWeight: 800 }} />
         </Box>
@@ -164,8 +162,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             />
           </Box>
 
-          {/* Guest Selector (If applicable) */}
-          {category !== 'services' && (
+
             <Box>
               <Typography
                 variant="caption"
@@ -176,12 +173,11 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                   color: 'text.secondary',
                 }}
               >
-                {t('Guests') || 'Guests'}
+                {t('Persons') || 'Persons'}
               </Typography>
               <Box
                 sx={{
-                  p: 1,
-                  px: 1.5,
+                  p: 0.5,
                   borderRadius: 1.5,
                   bgcolor: 'background.paper',
                   border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
@@ -191,10 +187,13 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                   guests={guests}
                   onDecreaseGuests={handleDecreaseGuests}
                   onIncrementGuests={handleIncrementGuests}
+                  onChangeGuests={handleChangeGuests}
+                  minGuests={1}
+                  maxGuests={20}
                 />
               </Box>
             </Box>
-          )}
+
         </Stack>
 
         {/* Price Calculation Receipt */}
@@ -248,6 +247,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           onClick={() => {
             if (startDate) sessionStorage.setItem('startDate', startDate);
             if (endDate) sessionStorage.setItem('endDate', endDate);
+            sessionStorage.setItem('guests', String(guests));
           }}
           sx={{
             height: 52,
