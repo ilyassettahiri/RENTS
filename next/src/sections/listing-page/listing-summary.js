@@ -67,17 +67,19 @@ export default function ListingSummary({ specifications, description, category }
 
       {/* Description / Overview Section */}
       {description && (
-        <Stack spacing={2}>
-          <Box
-            sx={{
-              p: { xs: 2.5, md: 3 },
-              borderRadius: 2.5,
+        <Stack spacing={2}
 
-              border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
+            sx={{
+              p: { xs: 2, md: 3 },
+
+
+
             }}
-          >
+
+        >
+
             <Markdown content={description} />
-          </Box>
+
         </Stack>
       )}
     </Stack>
@@ -147,19 +149,7 @@ function OverviewItem({ icon, label, text = '-' }) {
       }}
     >
       {/* Icon Container with Rigid Dimensions */}
-      <Box
-        sx={{
-          width: { xs: 38, sm: 48 },
-          height: { xs: 38, sm: 48 },
-          borderRadius: 2,
-          display: 'flex',
-          flexShrink: 0, // Icon won't compress when text is long
-          alignItems: 'center',
-          justifyContent: 'center',
-          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-          p: 1,
-        }}
-      >
+
         <Box
           component="img"
           src={icon}
@@ -168,12 +158,12 @@ function OverviewItem({ icon, label, text = '-' }) {
             e.target.style.opacity = '0';
           }}
           sx={{
-            width: { xs: 22, sm: 28 },
-            height: { xs: 22, sm: 28 },
+            width: { xs: 42, sm: 55 },
+            height: { xs: 42, sm: 55 },
             objectFit: 'contain',
           }}
         />
-      </Box>
+
 
       {/* Text Container with Rigid Ellipsis Truncation */}
       <Stack spacing={0.25} sx={{ minWidth: 0, flexGrow: 1, overflow: 'hidden' }}>

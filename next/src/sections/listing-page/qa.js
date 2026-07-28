@@ -93,7 +93,7 @@ export default function Qa({ qas }) {
                       variant="subtitle1"
                       sx={{
                         flexGrow: 1,
-                        fontWeight: 600,
+                        fontWeight: 500,
                         color: isExpanded ? 'primary.main' : 'text.primary',
                         transition: 'color 0.2s',
                       }}
@@ -190,7 +190,7 @@ export default function Qa({ qas }) {
 
                 <Typography
                   variant="subtitle2"
-                  sx={{ fontWeight: 600, color: 'text.primary' }}
+                  sx={{ fontWeight: 500, color: 'text.primary' }}
                 >
                   {policy}
                 </Typography>

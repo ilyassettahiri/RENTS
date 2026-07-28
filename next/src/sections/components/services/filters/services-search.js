@@ -317,7 +317,7 @@ export default function ServiceSearch({
             border: '1px solid',
             borderColor: (th) => alpha(th.palette.divider, 0.2),
             typography: 'body1',
-            fontWeight: 500,
+            fontWeight: 600,
             ...sx,
           }}
         >

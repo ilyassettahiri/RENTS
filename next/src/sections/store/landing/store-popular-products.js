@@ -79,10 +79,7 @@ export default function StorePopularProducts({
         <Typography variant="h4" sx={{ fontWeight: 800 }}>
           {t('PopularCities') || 'Explore Popular Cities'}
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('Discover top rated vehicles and activities across Morocco') ||
-            'Discover top rated vehicles and activities across Morocco'}
-        </Typography>
+
       </Stack>
 
       {/* Horizontal Pill Scroller */}
