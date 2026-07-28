@@ -24,9 +24,13 @@ function generateItemListStructuredData(listingData, city) {
   const itemList = listingData.data.map((listing, index) => {
     const attributes = listing?.attributes || listing || {};
     const { title, url, picture, price, currency } = attributes;
-    const absoluteImage = picture
-      ? (picture.startsWith('http') ? picture : `${imageBaseUrl}${picture}`)
-      : 'https://rents.ma/android-chrome-512x512.png';
+
+
+    const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
+
+    const absoluteImage = rawPicture.startsWith('http')
+      ? rawPicture
+      : `${imageBaseUrl}${rawPicture}`;
 
     const tourUrl = `https://rents.ma/en/tours/${city}/${url || ''}`;
 

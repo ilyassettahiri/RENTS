@@ -157,9 +157,13 @@ export default async function ServicePage({ params }) {
   const listingDescription = stripHtmlTags(attributes.description) || `Find reliable ${serviceType} services in ${displayCity}.`;
 
   const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-  const listingPicture = attributes.picture
-    ? (attributes.picture.startsWith('http') ? attributes.picture : `${imageBase}${attributes.picture}`)
-    : 'https://rents.ma/android-chrome-512x512.png';
+
+
+const rawPicture = attributes.picture || 'https://rents.ma/android-chrome-512x512.png';
+
+const listingPicture = rawPicture.startsWith('http')
+  ? rawPicture
+  : `${imageBase}${rawPicture}`;
 
   const pageUrl = `https://rents.ma/en/services/${city}/${url}`;
   const seoH2 = `Top-Rated ${serviceType} Professionals in ${displayCity}`;

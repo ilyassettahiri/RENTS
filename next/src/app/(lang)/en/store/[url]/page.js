@@ -157,9 +157,12 @@ export default async function StorePage({ params }) {
     stripHtmlTags(rawDescription) || `Discover rentals, products, and services from ${storeName} on Rents.ma.`;
 
   const imageBase = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
-  const listingPicture = attributes.picture
-    ? (attributes.picture.startsWith('http') ? attributes.picture : `${imageBase}${attributes.picture}`)
-    : 'https://rents.ma/android-chrome-512x512.png';
+
+  const rawPicture = attributes.picture || 'https://rents.ma/android-chrome-512x512.png';
+
+  const listingPicture = rawPicture.startsWith('http')
+    ? rawPicture
+    : `${imageBase}${rawPicture}`;
 
   const seoH2 = `All Rentals and Services from ${storeName}`;
 

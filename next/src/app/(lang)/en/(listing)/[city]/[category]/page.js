@@ -66,9 +66,7 @@ function generateItemListStructuredData(listingData, citySlug, categorySlug) {
       : `Rent ${title} in ${formatLabel(citySlug)} on RENTS.ma`;
 
     const itemUrl = `${SITE_URL}/en/${citySlug}/${categorySlug}/${slug}`;
-    const imageUrl = picture
-      ? (picture.startsWith('http') ? picture : `${imageBaseUrl}${picture}`)
-      : `${SITE_URL}/og-image.png`;
+    const imageUrl = picture.startsWith('http') ? picture : `${imageBaseUrl}${picture}`;
 
     return {
       '@type': 'ListItem',

@@ -159,9 +159,14 @@ export default async function ExcursionPage({ params }) {
   const listingDescription = stripHtmlTags(attributes.description) || `Discover this excursion in ${displayCity}.`;
 
   const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-  const listingPicture = attributes.picture
-    ? (attributes.picture.startsWith('http') ? attributes.picture : `${imageBase}${attributes.picture}`)
-    : 'https://rents.ma/android-chrome-512x512.png';
+
+
+  const rawPicture = attributes?.picture || 'https://rents.ma/android-chrome-512x512.png';
+
+  const listingPicture = rawPicture.startsWith('http')
+    ? rawPicture
+    : `${imageBase}${rawPicture}`;
+
 
   const excursionUrl = `https://rents.ma/en/excursions/${city}/${url}`;
 

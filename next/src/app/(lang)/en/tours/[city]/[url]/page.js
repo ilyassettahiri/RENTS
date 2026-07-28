@@ -160,11 +160,12 @@ export default async function TourPage({ params }) {
     rawDescription || `Discover an exceptional tour experience in ${displayCity} on Rents.ma.`;
 
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-  const listingPicture = attributes.picture
-    ? attributes.picture.startsWith('http')
-      ? attributes.picture
-      : `${imageBaseUrl}${attributes.picture}`
-    : 'https://rents.ma/android-chrome-512x512.png';
+
+  const rawPicture = attributes.picture || 'https://rents.ma/android-chrome-512x512.png';
+
+  const listingPicture = rawPicture.startsWith('http')
+    ? rawPicture
+    : `${imageBaseUrl}${rawPicture}`;
 
   const pageUrl = `https://rents.ma/en/tours/${city}/${url}`;
 
