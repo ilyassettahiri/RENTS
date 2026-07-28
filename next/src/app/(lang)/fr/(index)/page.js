@@ -3,37 +3,53 @@ import Script from 'next/script';
 import { cookies } from 'next/headers';
 import HomeView from 'src/sections/home/home-view';
 
+// --- Server-Side Metadata Definition ---
 export const metadata = {
-  title: 'Le principal marché de location au Maroc - Rents.ma',
-  description: 'le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
-  robots: 'index,follow',
-  keywords: 'Locations au Maroc, Locations de voitures, Locations de propriétés, Locations de vélos, Locations d’équipements, Locations Marrakech, Locations Casablanca',
+  title: 'Rents.ma - Le Premier Marché de Location au Maroc',
+  description:
+    'Le premier marché de location au Maroc. Louez facilement des voitures, scooters, appartements, équipements et services à Marrakech, Agadir, Casablanca et partout au Maroc.',
+  keywords:
+    'Location Maroc, location voiture Maroc, location scooter Marrakech, location appartement Agadir, marché de location Maroc, location matériel surf, Rents.ma',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://rents.ma/fr',
-    title: 'Le principal marché de location au Maroc',
-    description: 'Trouvez des options de location fiables pour des voitures, vélos, propriétés et équipements au Maroc.',
+    siteName: 'Rents.ma',
+    title: 'Rents.ma - Le Premier Marché de Location au Maroc',
+    description:
+      'Trouvez et louez rapidement des voitures, motos, hébergements, équipements et services de qualité partout au Maroc.',
     images: [
       {
-        url: '/android-chrome-512x512.png',
+        url: 'https://rents.ma/android-chrome-512x512.png',
         width: 512,
         height: 512,
-        alt: 'Découvrez le principal marché de location au Maroc',
+        alt: 'Rents.ma - Le premier marché de location au Maroc',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Le principal marché de location au Maroc',
-    description: 'Découvrez Rents.ma, votre destination unique pour des services de location fiables au Maroc.',
-    image: '/android-chrome-512x512.png',
+    title: 'Rents.ma - Le Premier Marché de Location au Maroc',
+    description:
+      'Découvrez Rents.ma, la plateforme idéale pour louer véhicules, logements et équipements auprès de professionnels et propriétaires vérifiés au Maroc.',
+    images: ['https://rents.ma/android-chrome-512x512.png'],
   },
   alternates: {
     canonical: 'https://rents.ma/fr',
     languages: {
       en: 'https://rents.ma/en',
       fr: 'https://rents.ma/fr',
+      'x-default': 'https://rents.ma/en',
     },
   },
 };
@@ -43,24 +59,74 @@ export default async function HomePage() {
   const homeEndpoint = `${API_URL}/home`;
   const authToken = cookies().get('authToken')?.value;
 
-  // 1. Construire les paramètres de la requête de base
   const fetchOptions = {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+      Accept: 'application/json',
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
   };
 
-  // 2. Gestion intelligente du cache SSR selon le profil de session
+  // SSR Caching logic based on session identity
   if (authToken) {
-    // Les utilisateurs connectés évitent le cache pour charger les favoris en temps réel
     fetchOptions.cache = 'no-store';
   } else {
-    // Les invités partagent une version en cache mise à jour toutes les 10 minutes
     fetchOptions.next = { revalidate: 600 };
   }
+
+  // --- Schemas Generation (French Locale) ---
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://rents.ma/fr/#website',
+    'url': 'https://rents.ma/fr',
+    'name': 'Rents.ma',
+    'description': 'Le premier marché de location au Maroc',
+    'inLanguage': 'fr-FR',
+    'potentialAction': {
+      '@type': 'SearchAction',
+      'target': 'https://rents.ma/fr/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://rents.ma/#organization',
+    'name': 'Rents.ma',
+    'url': 'https://rents.ma',
+    'logo': 'https://rents.ma/android-chrome-512x512.png',
+    'description': 'La plus grande plateforme de location au Maroc',
+    'address': {
+      '@type': 'PostalAddress',
+      'addressCountry': 'MA',
+    },
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Comment louer un véhicule ou un équipement sur Rents.ma ?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Parcourez nos annonces de location au Maroc, comparez les offres et contactez directement les annonceurs vérifiés pour réserver votre véhicule, logement ou matériel.',
+        },
+      },
+      {
+        '@type': 'Question',
+        'name': 'Quelles sont les villes couvertes par Rents.ma au Maroc ?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Rents.ma couvre les principales villes du Maroc, notamment Marrakech, Agadir, Casablanca, Tanger, Rabat, Essaouira, Taghazout, Fès et bien d’autres.',
+        },
+      },
+    ],
+  };
 
   try {
     const response = await fetch(homeEndpoint, fetchOptions);
@@ -73,30 +139,50 @@ export default async function HomePage() {
 
     return (
       <MainLayout headerOnDark>
-        {/* Schéma JSON-LD spécifique à la page d'accueil (Version Française) */}
+        {/* JSON-LD Schemas */}
         <Script
           type="application/ld+json"
-          id="homepage-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebPage",
-              "@id": "https://rents.ma/fr/#webpage",
-              "name": "Accueil - Rents.ma",
-              "url": "https://rents.ma/fr",
-              "description": "Découvrez le principal marché de location au Maroc. Trouvez des voitures, vélos, propriétés et équipements à louer dans des villes comme Marrakech et Casablanca.",
-            }),
-          }}
+          id="homepage-website-schema"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
+        <Script
+          type="application/ld+json"
+          id="homepage-org-schema"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <Script
+          type="application/ld+json"
+          id="homepage-faq-schema"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+
+        {/* Visually Hidden Semantic Heading for Crawler Document Hierarchy */}
+        <h1 style={{ display: 'none' }}>
+          Rents.ma - Le Premier Marché de Location au Maroc
+        </h1>
 
         <HomeView homeData={homeData} />
       </MainLayout>
     );
-
   } catch (error) {
-    console.error("SSR French Data Retrieval Failed:", error);
+    console.error('SSR French Data Retrieval Failed:', error);
     return (
       <MainLayout headerOnDark>
+        <Script
+          type="application/ld+json"
+          id="homepage-website-schema"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <Script
+          type="application/ld+json"
+          id="homepage-org-schema"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+
+        <h1 style={{ display: 'none' }}>
+          Rents.ma - Le Premier Marché de Location au Maroc
+        </h1>
+
         <HomeView homeData={null} />
       </MainLayout>
     );

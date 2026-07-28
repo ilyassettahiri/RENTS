@@ -161,44 +161,127 @@ export default function ServiceSearch({
   );
 
   const renderMobileContent = (
-    <Stack spacing={2.5} sx={{ pt: 2, pb: 4, px: 2.5 }}>
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-        <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          {t('Filter Search') || 'Search'}
+    <Stack spacing={2.5} sx={{ pt: 1.5, pb: 4, px: 2.5 }}>
+      {/* Top Drag Handle */}
+      <Box
+        sx={{
+          width: 40,
+          height: 4,
+          borderRadius: 2,
+          bgcolor: 'text.disabled',
+          opacity: 0.4,
+          mx: 'auto',
+          mb: 1,
+        }}
+      />
+
+      {/* Header */}
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
+        <Typography variant="h6" sx={{ fontWeight: 800, fontSize: '1.25rem' }}>
+          {t('Filter Search') || 'Search Filters'}
         </Typography>
-        <IconButton onClick={mobileOpen.onFalse} size="small">
+        <IconButton
+          onClick={mobileOpen.onFalse}
+          size="small"
+          sx={{
+            bgcolor: (th) => alpha(th.palette.grey[500], 0.08),
+            '&:hover': { bgcolor: (th) => alpha(th.palette.grey[500], 0.16) },
+          }}
+        >
           <Iconify icon="mingcute:close-line" width={20} />
         </IconButton>
       </Stack>
 
-      <SearchKeyword
-        searchKeyword={searchs.searchKeyword}
-        onChangeKeyword={handleChangeKeyword}
-        keywordCategoryMap={keywordCategoryMap}
-        mobileOpen={mobileOpen}
-        placeholder={t('searchPlaceholder')}
-        onSearch={onSearch}
-        isMobile
-      />
+      {/* Field 1: Large Search Keyword */}
+      <Stack spacing={0.75}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, px: 0.5 }}>
+          {t('Where to?') || 'WHAT ARE YOU LOOKING FOR?'}
+        </Typography>
+        <Box
+          sx={{
+            p: 1.5,
+            borderRadius: '16px',
+            bgcolor: (th) => alpha(th.palette.grey[500], 0.06),
+            border: '1.5px solid',
+            borderColor: (th) => alpha(th.palette.grey[500], 0.16),
+            transition: 'border-color 0.2s ease',
+            '&:focus-within': {
+              borderColor: 'primary.main',
+              bgcolor: 'background.paper',
+            },
+          }}
+        >
+          <SearchKeyword
+            searchKeyword={searchs.searchKeyword}
+            onChangeKeyword={handleChangeKeyword}
+            keywordCategoryMap={keywordCategoryMap}
+            mobileOpen={mobileOpen}
+            placeholder={t('searchPlaceholder') || 'Search rentals, activities...'}
+            onSearch={onSearch}
+            isMobile
+          />
+        </Box>
+      </Stack>
 
-      <SearchCategories
-        searchCategories={searchs.searchCategories}
-        onChangeCategory={handleChangeCategory}
-        categories={categories}
-        placeholder={t('categoryPlaceholder')}
-        icon="category"
-        isMobile
-      />
+      {/* Field 2: Category Selector */}
+      <Stack spacing={0.75}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, px: 0.5 }}>
+          {t('Category') || 'CATEGORY'}
+        </Typography>
+        <Box
+          sx={{
+            p: 1.25,
+            borderRadius: '16px',
+            bgcolor: (th) => alpha(th.palette.grey[500], 0.06),
+            border: '1.5px solid',
+            borderColor: (th) => alpha(th.palette.grey[500], 0.16),
+            '&:focus-within': {
+              borderColor: 'primary.main',
+              bgcolor: 'background.paper',
+            },
+          }}
+        >
+          <SearchCategories
+            searchCategories={searchs.searchCategories}
+            onChangeCategory={handleChangeCategory}
+            categories={categories}
+            placeholder={t('categoryPlaceholder') || 'All Categories'}
+            icon="category"
+            isMobile
+          />
+        </Box>
+      </Stack>
 
-      <SearchCategories
-        searchCategories={searchs.searchLocation}
-        onChangeCategory={handleChangeLocation}
-        categories={cities}
-        placeholder={t('cityPlaceholder')}
-        icon="location"
-        isMobile
-      />
+      {/* Field 3: Location Selector */}
+      <Stack spacing={0.75}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, px: 0.5 }}>
+          {t('Location') || 'LOCATION'}
+        </Typography>
+        <Box
+          sx={{
+            p: 1.25,
+            borderRadius: '16px',
+            bgcolor: (th) => alpha(th.palette.grey[500], 0.06),
+            border: '1.5px solid',
+            borderColor: (th) => alpha(th.palette.grey[500], 0.16),
+            '&:focus-within': {
+              borderColor: 'primary.main',
+              bgcolor: 'background.paper',
+            },
+          }}
+        >
+          <SearchCategories
+            searchCategories={searchs.searchLocation}
+            onChangeCategory={handleChangeLocation}
+            categories={cities}
+            placeholder={t('cityPlaceholder') || 'Select City'}
+            icon="location"
+            isMobile
+          />
+        </Box>
+      </Stack>
 
+      {/* Action Button */}
       <Button
         size="large"
         variant="contained"
@@ -207,14 +290,18 @@ export default function ServiceSearch({
         onClick={onSubmit}
         fullWidth
         sx={{
-          py: 1.5,
-          mt: 2,
+          py: 1.75,
+          mt: 1,
           borderRadius: '16px',
           fontWeight: 700,
-          boxShadow: (th) => `0 8px 20px ${alpha(th.palette.primary.main, 0.3)}`,
+          fontSize: '1rem',
+          boxShadow: (th) => `0 8px 24px ${alpha(th.palette.primary.main, 0.35)}`,
+          '&:active': {
+            transform: 'scale(0.98)',
+          },
         }}
       >
-        {t('Search') || 'Search'}
+        {t('Search') || 'Search Now'}
       </Button>
     </Stack>
   );
@@ -223,7 +310,7 @@ export default function ServiceSearch({
     <>
       {renderDesktopSearch}
 
-      {/* Mobile Search Bar Trigger */}
+      {/* Mobile Search Bar Trigger Button */}
       <Box sx={{ mx: 2, display: { xs: 'block', md: 'none' } }}>
         <Button
           size="large"
@@ -234,17 +321,17 @@ export default function ServiceSearch({
           onClick={mobileOpen.onTrue}
           aria-label="Searchphone"
           sx={{
-            py: 1.5,
+            py: 4,
             px: 2.5,
             justifyContent: 'flex-start',
             borderRadius: '50px',
-            bgcolor: (th) => alpha(th.palette.background.paper, 0.9),
+            bgcolor: (th) => alpha(th.palette.background.paper, 0.95),
             backdropFilter: 'blur(10px)',
             color: 'text.secondary',
             boxShadow: (th) => `0 8px 24px -4px ${alpha(th.palette.common.black, 0.1)}`,
             border: '1px solid',
-            borderColor: (th) => alpha(th.palette.divider, 0.15),
-            typography: 'body2',
+            borderColor: (th) => alpha(th.palette.divider, 0.2),
+            typography: 'body1',
             fontWeight: 500,
             ...sx,
           }}
@@ -253,7 +340,7 @@ export default function ServiceSearch({
         </Button>
       </Box>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Bottom Sheet Drawer */}
       <Drawer
         anchor="bottom"
         open={mobileOpen.value}
@@ -261,10 +348,11 @@ export default function ServiceSearch({
         slotProps={{
           paper: {
             sx: {
-              borderTopLeftRadius: '24px',
-              borderTopRightRadius: '24px',
+              borderTopLeftRadius: '28px',
+              borderTopRightRadius: '28px',
               bgcolor: 'background.paper',
-              maxHeight: '90vh',
+              maxHeight: '92vh',
+              boxShadow: (th) => `0 -10px 40px ${alpha(th.palette.common.black, 0.2)}`,
             },
           },
         }}

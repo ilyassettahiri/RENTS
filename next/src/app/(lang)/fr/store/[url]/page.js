@@ -5,10 +5,30 @@ import StoreView from 'src/sections/store/store-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-// --- Helper Functions and Constants ---
-function stripHtmlTags(html) {
-  if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
+const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
+// --- Helper Functions ---
+function cleanText(text, maxLength = 160) {
+  if (!text) return '';
+  const plain = text.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= maxLength) return plain;
+  return `${plain.substring(0, maxLength).trim()}...`;
+}
+
+function buildImageUrl(picturePath) {
+  if (!picturePath) return DEFAULT_IMAGE;
+  if (picturePath.startsWith('http')) return picturePath;
+  const baseUrl = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
+  return `${baseUrl}${picturePath}`;
+}
+
+function formatPhone(phone) {
+  if (!phone) return undefined;
+  const cleaned = phone.replace(/\s+/g, '');
+  if (cleaned.startsWith('+')) return cleaned;
+  if (cleaned.startsWith('0')) return `+212${cleaned.substring(1)}`;
+  return `+212${cleaned}`;
 }
 
 // --- Dynamic Data Fetching Function with Conditional Caching ---
@@ -16,7 +36,6 @@ async function getStoreData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
 
-  // Read cookies on the server to adapt authorization layer states
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
@@ -25,16 +44,13 @@ async function getStoreData(url) {
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
   };
 
-  // Condition caching execution state based on identity profile context
   if (authToken) {
-    // Authenticated users bypass local framework cache definitions entirely
     fetchOptions.cache = 'no-store';
   } else {
-    // Unauthenticated traffic is safely retained on 1-hour intervals
     fetchOptions.next = { revalidate: 3600 };
   }
 
@@ -56,38 +72,66 @@ export async function generateMetadata({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
 
-  let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Magasin ${url} - Rents.ma | Découvrez des Entreprises de Confiance`;
-  let listingDescription = `Explorez le magasin ${url} sur Rents.ma. Découvrez des locations fiables de voitures, propriétés, équipements, et plus encore sur le plus grand marché de location au Maroc.`;
+  let listingPicture = DEFAULT_IMAGE;
+  let listingTitle = `Boutique ${url} | Agence & Magasin de Location | Rents.ma`;
+  let listingDescription = `Explorez la boutique ${url} sur Rents.ma. Retrouvez des véhicules, équipements et annonces de location vérifiées au Maroc.`;
 
   if (storeData?.data?.attributes) {
     const attributes = storeData.data.attributes;
-    listingTitle = attributes.name || listingTitle;
-    const plainDescription = stripHtmlTags(attributes.description || '');
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    const storeName = attributes.name || url;
+    listingTitle = `${storeName} - Agence de Location & Boutique | Rents.ma`;
+
+    if (attributes.description) {
+      listingDescription = cleanText(attributes.description, 160);
+    }
+
     if (attributes.picture) {
-      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}`;
+      listingPicture = buildImageUrl(attributes.picture);
     }
   }
 
   return {
-    title: `${listingTitle} | Rents.ma`,
+    title: listingTitle,
     description: listingDescription,
-    keywords: `Magasin ${url}, Entreprises de confiance, Services de location, Locations ${url}`,
+    keywords: `Magasin ${url}, boutique ${url}, agence de location ${url}, louer chez ${url}, partenaire Rents.ma, location Maroc`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/store/${url}`,
-      title: `${listingTitle} | Rents.ma`,
+      url: `${SITE_URL}/fr/store/${url}`,
+      siteName: 'Rents.ma',
+      title: listingTitle,
       description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
+      images: [
+        {
+          url: listingPicture,
+          width: 1200,
+          height: 630,
+          alt: listingTitle,
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title: `${listingTitle} | Rents.ma`, description: listingDescription, image: listingPicture },
+    twitter: {
+      card: 'summary_large_image',
+      title: listingTitle,
+      description: listingDescription,
+      images: [listingPicture],
+    },
     alternates: {
-      canonical: `https://rents.ma/fr/store/${url}`,
+      canonical: `${SITE_URL}/fr/store/${url}`,
       languages: {
-        en: `https://rents.ma/en/store/${url}`,
-        fr: `https://rents.ma/fr/store/${url}`,
+        en: `${SITE_URL}/en/store/${url}`,
+        fr: `${SITE_URL}/fr/store/${url}`,
+        'x-default': `${SITE_URL}/en/store/${url}`,
       },
     },
   };
@@ -102,55 +146,81 @@ export default async function StorePage({ params }) {
     notFound();
   }
 
-  const attributes = storeData.data.attributes;
+  const attributes = storeData.data.attributes || {};
 
-  // --- Start of SEO & Schema Variable Generation ---
-  const listingTitle = attributes.name || `Magasin ${url}`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Découvrez les produits et services de ${listingTitle}.`;
-  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}` : null;
+  const storeName = attributes.name || `Magasin ${url}`;
+  const rawDescription = attributes.description || `Découvrez toutes les offres et annonces de location de ${storeName} sur Rents.ma.`;
+  const cleanDescription = cleanText(rawDescription, 250);
+  const storePicture = buildImageUrl(attributes.picture);
 
-  const seoH2 = `Toutes les locations et services de ${listingTitle}`;
+  const seoH2 = `Toutes les annonces de location et services de ${storeName}`;
 
   const storeSchema = {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": listingTitle,
-    "description": listingDescription.substring(0, 250),
-    "image": listingPicture,
-    "url": `https://rents.ma/fr/store/${url}`,
-    "telephone": attributes.phone ? `+212${attributes.phone}` : undefined,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": attributes.address || "Adresse non fournie",
-      "addressLocality": attributes.city || "",
-      "postalCode": attributes.zip || "",
-      "addressCountry": "MA",
+    '@context': 'https://schema.org',
+    '@type': 'Store',
+    '@id': `${SITE_URL}/fr/store/${url}/#store`,
+    'name': storeName,
+    'description': cleanDescription,
+    'image': storePicture,
+    'url': `${SITE_URL}/fr/store/${url}`,
+    'telephone': formatPhone(attributes.phone),
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': attributes.address || 'Maroc',
+      'addressLocality': attributes.city || 'Maroc',
+      'postalCode': attributes.zip || '30000',
+      'addressCountry': 'MA',
     },
-    "priceRange": "€€",
+    'priceRange': 'MAD',
+    'areaServed': {
+      '@type': 'Country',
+      'name': 'Morocco',
+    },
   };
 
   const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
-        { "@type": "ListItem", "position": 2, "name": "Magasins", "item": `https://rents.ma/fr/stores` },
-        { "@type": "ListItem", "position": 3, "name": listingTitle, "item": `https://rents.ma/fr/store/${url}` },
-      ],
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Boutiques', 'item': `${SITE_URL}/fr/stores` },
+      { '@type': 'ListItem', 'position': 3, 'name': storeName, 'item': `${SITE_URL}/fr/store/${url}` },
+    ],
   };
-  // --- End of SEO & Schema Variable Generation ---
+
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/fr/store/${url}/#webpage`,
+    'name': `${storeName} | Rents.ma`,
+    'url': `${SITE_URL}/fr/store/${url}`,
+    'description': cleanDescription,
+  };
 
   return (
     <MainLayout>
       {/* JSON-LD Schemas */}
-      <Script id="store-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script
+        id="webpage-store-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <Script
+        id="store-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
-      {/* Semantic Visible HTML Content for Crawlers */}
+      {/* Visually Hidden Semantic HTML Content for Search Engine Crawlers */}
       <article style={{ display: 'none' }}>
-        <h1>{listingTitle}</h1>
+        <h1>{storeName}</h1>
         <h2>{seoH2}</h2>
-        <p>{listingDescription}</p>
+        <p>{cleanDescription}</p>
       </article>
 
       <StoreView params={params} storeData={storeData} />

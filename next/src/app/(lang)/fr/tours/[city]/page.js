@@ -4,38 +4,70 @@ import ToursListViewCity from 'src/sections/tours-list/tours-list-view-city';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
 
-// --- Helper Functions and Constants ---
-function generateItemListStructuredData(listingData, city) {
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
+const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
+// --- Helper Functions ---
+function formatCityName(city) {
+  if (!city) return 'Maroc';
+  const lower = city.toLowerCase();
+  if (lower === 'morocco' || lower === 'maroc') return 'Tout le Maroc';
+  return city
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
+function cleanText(text, maxLength = 160) {
+  if (!text) return '';
+  const plain = text.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= maxLength) return plain;
+  return `${plain.substring(0, maxLength).trim()}...`;
+}
+
+function generateItemListStructuredData(listingData, city, displayCity) {
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
-  if (!listingData || !listingData.data) return null;
+  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
+    return null;
+  }
 
   const itemList = listingData.data.map((listing, index) => {
-    const { title, url, picture, price } = listing.attributes;
+    const attr = listing?.attributes || listing || {};
+    const title = attr.title || `Excursion et circuit à ${displayCity}`;
+    const urlSlug = attr.url || '';
+    const price = attr.price ? String(attr.price) : '0';
+    const picture = attr.picture
+      ? attr.picture.startsWith('http')
+        ? attr.picture
+        : `${imageBaseUrl}${attr.picture}`
+      : DEFAULT_IMAGE;
 
     return {
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "Product",
-        "name": title,
-        "image": picture ? imageBaseUrl + picture : null,
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "MAD",
-          "price": price,
-          "availability": "https://schema.org/InStock",
-          "url": `https://rents.ma/fr/tours/${city}/${url}`
+      '@type': 'ListItem',
+      'position': index + 1,
+      'item': {
+        '@type': 'TouristTrip',
+        'name': title,
+        'description': cleanText(attr.description || `Excursion et circuit guidé à ${displayCity} disponible sur Rents.ma`),
+        'image': picture,
+        'offers': {
+          '@type': 'Offer',
+          'priceCurrency': 'MAD',
+          'price': price,
+          'availability': 'https://schema.org/InStock',
+          'url': `${SITE_URL}/fr/tours/${city}/${urlSlug}`,
         },
-        "url": `https://rents.ma/fr/tours/${city}/${url}`
-      }
+        'url': `${SITE_URL}/fr/tours/${city}/${urlSlug}`,
+      },
     };
   });
 
   return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "itemListElement": itemList
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'name': `Excursions, circuits et tours à ${displayCity}`,
+    'itemListElement': itemList,
   };
 }
 
@@ -52,16 +84,13 @@ async function getCityToursData(city) {
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
   };
 
-  // Condition caching execution state based on identity profile context
   if (authToken) {
-    // Authenticated users bypass local framework cache definitions entirely
     fetchOptions.cache = 'no-store';
   } else {
-    // Unauthenticated traffic is safely retained on 10-minute intervals
     fetchOptions.next = { revalidate: 600 };
   }
 
@@ -81,38 +110,53 @@ async function getCityToursData(city) {
 // --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'tout le maroc' : city.charAt(0).toUpperCase() + city.slice(1);
+  const displayCity = formatCityName(city);
+
+  const title = `Excursions & Tours à ${displayCity} - Circuits Guidés | Rents.ma`;
+  const description = `Découvrez les meilleures excursions, activités et tours guidés à ${displayCity} sur Rents.ma. Réservez des circuits de confiance pour explorer ${displayCity} et ses environs.`;
 
   return {
-    title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
-    description: `Découvrez les meilleurs tours à ${displayCity} sur Rents.ma. Explorez une sélection de circuits de confiance offrant des expériences de voyage exceptionnelles dans tout le Maroc.`,
-    keywords: `Tours à ${displayCity}, Excursions à ${displayCity}, Meilleurs tours au Maroc, Expériences de voyage à ${displayCity}, Tours de confiance à ${displayCity}`,
+    title,
+    description,
+    keywords: `Tours à ${displayCity}, excursions ${displayCity}, circuit touristique ${displayCity}, visites guidées ${displayCity}, activités ${displayCity}, Rents.ma`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/tours/${city}`,
-      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
-      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur Rents.ma.`,
+      url: `${SITE_URL}/fr/tours/${city}`,
+      siteName: 'Rents.ma',
+      title,
+      description,
       images: [
         {
-          url: '/android-chrome-512x512.png',
+          url: DEFAULT_IMAGE,
           width: 1200,
           height: 630,
-          alt: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
+          alt: `Meilleurs Tours et Excursions à ${displayCity} - Rents.ma`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Meilleurs Tours à ${displayCity} - Découvrez les Expériences de Voyage sur Rents.ma`,
-      description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez une sélection de circuits de confiance sur Rents.ma.`,
-      image: '/android-chrome-512x512.png',
+      title,
+      description,
+      images: [DEFAULT_IMAGE],
     },
     alternates: {
-      canonical: `https://rents.ma/fr/tours/${city}`,
+      canonical: `${SITE_URL}/fr/tours/${city}`,
       languages: {
-        en: `https://rents.ma/en/tours/${city}`,
-        fr: `https://rents.ma/fr/tours/${city}`,
+        en: `${SITE_URL}/en/tours/${city}`,
+        fr: `${SITE_URL}/fr/tours/${city}`,
+        'x-default': `${SITE_URL}/en/tours/${city}`,
       },
     },
   };
@@ -121,89 +165,85 @@ export async function generateMetadata({ params }) {
 // --- Page Component ---
 export default async function ToursPageCity({ params }) {
   const { city } = params;
-  const displayCity = city === 'morocco' ? 'tout le maroc' : city.charAt(0).toUpperCase() + city.slice(1);
+  const displayCity = formatCityName(city);
 
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Excursions & Tours', 'item': `${SITE_URL}/fr/tours` },
+      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `${SITE_URL}/fr/tours/${city}` },
+    ],
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "accueil",
-        "item": "https://rents.ma/fr"
+        '@type': 'Question',
+        'name': `Quelles sont les meilleures excursions à réserver à ${displayCity} ?`,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': `À ${displayCity}, vous pouvez trouver une variété d'excursions allant des visites guidées historiques aux circuits d'aventure dans la nature et le désert environnant.`,
+        },
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "tours",
-        "item": "https://rents.ma/fr/tours"
+        '@type': 'Question',
+        'name': `Comment réserver un tour guidé à ${displayCity} sur Rents.ma ?`,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': `Consultez les offres d'excursions disponibles à ${displayCity}, puis entrez en contact direct avec l'organisateur local pour confirmer vos dates et votre réservation.`,
+        },
       },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": displayCity,
-        "item": `https://rents.ma/fr/tours/${city}`
-      },
-    ]
+    ],
+  };
+
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/fr/tours/${city}/#webpage`,
+    'name': `Excursions & Tours à ${displayCity} | Rents.ma`,
+    'url': `${SITE_URL}/fr/tours/${city}`,
+    'description': `Explorez et réservez les meilleures excursions et activités à ${displayCity} avec des organisateurs locaux vérifiés.`,
   };
 
   const listingData = await getCityToursData(city);
-
-  // Return a safe error fallback structure down to the presentation layout if server responses disconnect
-  if (!listingData) {
-    return <ToursListViewCity params={params} listingData={null} />;
-  }
-
-  const itemListStructuredData = generateItemListStructuredData(listingData, city);
+  const itemListStructuredData = generateItemListStructuredData(listingData, city, displayCity);
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Page-Specific Structured Data */}
+      {/* Structured Data Scripts */}
       <Script
         type="application/ld+json"
-        id="tours-city-page-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: `Meilleurs Tours à ${displayCity} | Rents.ma`,
-            url: `https://rents.ma/fr/tours/${city}`,
-            description: `Découvrez les meilleurs tours à ${displayCity}. Réservez et explorez des circuits de confiance sur Rents.ma.`,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Tours Culturels',
-                  url: `https://rents.ma/fr/tours/${city}/culturels`,
-                },
-              ],
-            },
-          }),
-        }}
+        id="tours-city-webpage-structured-data"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-
       <Script
         type="application/ld+json"
         id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        type="application/ld+json"
+        id="faq-city-structured-data"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {itemListStructuredData && (
         <Script
           type="application/ld+json"
           id="itemlist-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(itemListStructuredData),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }}
         />
       )}
 
-      {/* Render Dynamic View */}
+      {/* Visually hidden semantic heading for search crawlers */}
+      <h1 style={{ display: 'none' }}>
+        {`Excursions, Circuits & Tours Guidés à ${displayCity}`}
+      </h1>
+
       <ToursListViewCity listingData={listingData} params={params} />
     </MainLayout>
   );

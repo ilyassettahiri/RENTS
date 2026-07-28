@@ -162,6 +162,7 @@ class ListingFrontController extends JsonApiController
                             'id'            => $recentlisting->id,
                             'category'      => $category,
                             'url'           => $recentlisting->url,
+                            'meta_description'    => $recentlisting->meta_description,
                             'created_at'    => $recentlisting->created_at->toIso8601String(),
                             'picture'       => $recentlisting->picture,
                             'averageRating' => round($averageRating, 1),
@@ -764,6 +765,8 @@ class ListingFrontController extends JsonApiController
                 'policieb'    => $listingcategory->policieb,
                 'policiec'    => $listingcategory->policiec,
                 'policied'    => $listingcategory->policied,
+                'meta_description'    => $listingcategory->meta_description,
+
 
                 // ✅ Dynamically injected from our switch block above
                 'specifications' => $specifications,

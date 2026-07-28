@@ -1,42 +1,68 @@
-import BlogView from 'src/sections/blog/blog-view';
+import MainLayout from 'src/layouts/main';
 import Script from 'next/script';
+import BlogView from 'src/sections/blog/blog-view';
 
-// ----------------------------------------------------------------------
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
+const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
+// --- Server-Side Metadata Generation ---
 export async function generateMetadata() {
+  const title = 'Blog & Travel Guides - RENTS.ma | Morocco Rental Insights';
+  const description =
+    'Explore the RENTS.ma blog for the latest guides, tips, and insights on renting cars, scooters, surf gear, and properties across Morocco.';
+
   return {
-    title: 'Blog - Rents.ma | Discover Tips and Insights on Rentals in Morocco',
-    description:
-      'Explore the Rents.ma blog for the latest updates, tips, and insights on renting cars, properties, and more in Morocco.',
+    title,
+    description,
     keywords:
-      'Rental blog, Rents.ma tips, Morocco rental insights, Rental guides, Rents.ma blog',
+      'Rental blog Morocco, RENTS.ma tips, Morocco rental guides, Car rental tips Morocco, Scooter rental Agadir blog, RENTS.ma blog',
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://rents.ma/blog',
-      title: 'Blog - Rents.ma | Discover Tips and Insights on Rentals in Morocco',
+      url: `${SITE_URL}/blog`,
+      siteName: 'RENTS.ma',
+      title,
       description:
-        'Stay informed with the Rents.ma blog. Discover helpful guides, rental tips, and the latest updates on Morocco’s rental market.',
+        'Stay informed with the RENTS.ma blog. Discover helpful guides, rental tips, and the latest updates on Morocco’s rental market.',
       images: [
         {
-          url: '/android-chrome-512x512.png',
+          url: DEFAULT_IMAGE,
           width: 1200,
           height: 630,
-          alt: 'Blog - Rents.ma',
+          alt: 'RENTS.ma Blog - Morocco Rental Guides & Insights',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Blog - Rents.ma | Discover Tips and Insights on Rentals in Morocco',
+      title,
       description:
-        'Explore helpful guides and insights on renting in Morocco with the Rents.ma blog.',
-      image: '/android-chrome-512x512.png',
+        'Explore helpful guides and insights on renting in Morocco with the RENTS.ma blog.',
+      images: [DEFAULT_IMAGE],
+    },
+    alternates: {
+      canonical: `${SITE_URL}/blog`,
+      languages: {
+        en: `${SITE_URL}/en/blog`,
+        fr: `${SITE_URL}/fr/blog`,
+        'x-default': `${SITE_URL}/blog`,
+      },
     },
   };
 }
 
-export default async function BlogPage() {
+// --- Dynamic Data Fetching Function ---
+async function getBlogsData() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const blogsEndpoint = `${API_URL}/blogs`;
 
@@ -46,60 +72,94 @@ export default async function BlogPage() {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      next: { revalidate: 600 }, // ✅ ISR: revalidate every 10 minutes
+      next: { revalidate: 600 }, // ISR: revalidate every 10 minutes
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch blog data: ${response.statusText}`);
+      return null;
     }
 
-    const blogData = await response.json();
-
-    return (
-      <>
-        {/* Page-Specific Structured Data */}
-        <Script
-          type="application/ld+json"
-          id="blog-page-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Blog',
-              name: 'RENTS.ma Blog',
-              url: 'https://rents.ma/blog',
-              description:
-                'Discover insights, tips, and the latest updates on renting cars, properties, and more in Morocco with the Rents.ma blog.',
-              blogPost: {
-                '@type': 'BlogPosting',
-                headline: 'Discover the Best Rental Tips in Morocco',
-                alternativeHeadline: 'Tips and Insights on Morocco Rentals',
-                author: {
-                  '@type': 'Organization',
-                  name: 'RENTS.ma',
-                },
-                publisher: {
-                  '@type': 'Organization',
-                  name: 'RENTS.ma',
-                  logo: {
-                    '@type': 'ImageObject',
-                    url: 'https://rents.ma/android-chrome-192x192.png',
-                  },
-                },
-                mainEntityOfPage: {
-                  '@type': 'WebPage',
-                  '@id': 'https://rents.ma/blog',
-                },
-              },
-            }),
-          }}
-        />
-
-        {/* Render Blog Content */}
-        <BlogView blogData={blogData} />
-      </>
-    );
+    return response.json();
   } catch (error) {
     console.error('Error fetching blog data:', error);
-    return <BlogView blogData={null} />;
+    return null;
   }
+}
+
+// --- Page Component ---
+export default async function BlogPage() {
+  const blogData = await getBlogsData();
+
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/blog/#blog`,
+    'name': 'RENTS.ma Blog',
+    'url': `${SITE_URL}/blog`,
+    'description':
+      'Insights, travel guides, and expert advice on renting cars, scooters, properties, and equipment across Morocco.',
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'RENTS.ma',
+      'url': SITE_URL,
+      'logo': DEFAULT_IMAGE,
+    },
+  };
+
+  const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/blog/#webpage`,
+    'name': 'Blog & Travel Guides - RENTS.ma',
+    'url': `${SITE_URL}/blog`,
+    'description':
+      'Explore articles, travel tips, and rental advice for navigating Morocco on RENTS.ma.',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Blog',
+        'item': `${SITE_URL}/blog`,
+      },
+    ],
+  };
+
+  return (
+    <MainLayout>
+      {/* Structured Data Scripts */}
+      <Script
+        type="application/ld+json"
+        id="blog-schema-ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+      />
+      <Script
+        type="application/ld+json"
+        id="blog-webpage-ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageSchema) }}
+      />
+      <Script
+        type="application/ld+json"
+        id="blog-breadcrumb-ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
+      {/* Visually hidden semantic heading for search crawlers */}
+      <h1 style={{ display: 'none' }}>
+        RENTS.ma Blog - Morocco Rental Guides, Travel Tips & Insights
+      </h1>
+
+      <BlogView blogData={blogData} />
+    </MainLayout>
+  );
 }

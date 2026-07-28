@@ -100,6 +100,8 @@ class TourPageController extends JsonApiController
                         'picture' => $listing->picture,
                         'id' => $listing->id,
                         'is_favorited' => in_array($listing->id, $favoriteIds),
+                        'meta_description'    => $listing->meta_description,
+
 
                         // QA fields
                         'questiona'   => $listing->questiona,

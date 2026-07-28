@@ -1,6 +1,6 @@
 import MainLayout from 'src/layouts/main';
 import { notFound } from 'next/navigation';
-import { cookies } from 'next/headers'; // Imported for server-side auth checking
+import { cookies } from 'next/headers';
 import StoreView from 'src/sections/store/store-view';
 import PropTypes from 'prop-types';
 import Script from 'next/script';
@@ -8,7 +8,19 @@ import Script from 'next/script';
 // --- Helper Functions and Constants ---
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+  return html
+    .replace(/<\/?[^>]+(>|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatStoreName(name, urlSlug) {
+  if (name && name.trim().length > 0) return name.trim();
+  if (!urlSlug) return 'Store';
+  return urlSlug
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 }
 
 // --- Dynamic Data Fetching Function with Conditional Caching ---
@@ -16,7 +28,6 @@ async function getStoreData(url) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const listingEndpoint = `${API_URL}/stores/${url}`;
 
-  // Read token directly on the server to adapt cache behavior
   const cookieStore = cookies();
   const authToken = cookieStore.get('authToken')?.value;
 
@@ -24,16 +35,15 @@ async function getStoreData(url) {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      'Accept': 'application/json',
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
     },
   };
 
-  // Your logic: condition caching state based on identity profile context
   if (authToken) {
-    fetchOptions.cache = 'no-store'; // Authenticated users bypass local framework cache
+    fetchOptions.cache = 'no-store';
   } else {
-    fetchOptions.next = { revalidate: 3600 }; // Unauthenticated traffic safely retained for 1 hour
+    fetchOptions.next = { revalidate: 3600 };
   }
 
   try {
@@ -53,38 +63,75 @@ async function getStoreData(url) {
 export async function generateMetadata({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
+  const attributes = storeData?.data?.attributes || storeData?.data;
 
-  let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `${url} Store - Rents.ma | Discover Trusted Businesses`;
-  let listingDescription = `Explore the ${url} store on Rents.ma. Discover trusted rentals for cars, properties, equipment, and more from the largest rental marketplace in Morocco.`;
+  const storeName = formatStoreName(attributes?.name, url);
+  const pageUrl = `https://rents.ma/en/store/${url}`;
 
-  if (storeData?.data?.attributes) {
-    const attributes = storeData.data.attributes;
-    listingTitle = attributes.name || listingTitle;
-    const plainDescription = stripHtmlTags(attributes.description || '');
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+  let listingPicture = 'https://rents.ma/android-chrome-512x512.png';
+  let listingTitle = `${storeName} | Rental Store on Rents.ma`;
+  let listingDescription = `Explore ${storeName} on Rents.ma. Discover trusted rental options, vehicles, equipment, and services direct from local Moroccan providers.`;
+
+  if (attributes) {
+    if (attributes.name) {
+      listingTitle = `${attributes.name} | Rents.ma`;
+    }
+
+    // Priority: meta_description -> stripped description -> generated default
+    const rawDescription = attributes.meta_description || attributes.description || '';
+    const plainDescription = stripHtmlTags(rawDescription);
+    if (plainDescription) {
+      listingDescription = plainDescription.substring(0, 160).trim();
+    }
+
     if (attributes.picture) {
-      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}`;
+      const imageBase = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
+      listingPicture = attributes.picture.startsWith('http')
+        ? attributes.picture
+        : `${imageBase}${attributes.picture}`;
     }
   }
 
   return {
-    title: `${listingTitle} | Rents.ma`,
+    title: listingTitle,
     description: listingDescription,
-    keywords: `${url} store, Trusted businesses, Rental services, ${url} rentals`,
+    keywords: `${storeName}, ${storeName} rentals, Morocco rental store, Hire from ${storeName}, Rents.ma`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: `https://rents.ma/store/${url}`,
-      title: `${listingTitle} | Rents.ma`,
+      url: pageUrl,
+      siteName: 'Rents.ma',
+      title: listingTitle,
       description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
+      images: [
+        {
+          url: listingPicture,
+          width: 1200,
+          height: 630,
+          alt: `${storeName} Store on Rents.ma`,
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title: `${listingTitle} | Rents.ma`, description: listingDescription, image: listingPicture },
+    twitter: {
+      card: 'summary_large_image',
+      title: listingTitle,
+      description: listingDescription,
+      images: [listingPicture],
+    },
     alternates: {
-      canonical: `https://rents.ma/store/${url}`,
+      canonical: pageUrl,
       languages: {
-        en: `https://rents.ma/en/store/${url}`,
+        en: pageUrl,
         fr: `https://rents.ma/fr/store/${url}`,
       },
     },
@@ -100,52 +147,73 @@ export default async function StorePage({ params }) {
     notFound();
   }
 
-  const attributes = storeData.data.attributes;
+  const attributes = storeData.data.attributes || storeData.data;
+  const storeName = formatStoreName(attributes.name, url);
+  const pageUrl = `https://rents.ma/en/store/${url}`;
 
-  // --- Start of SEO & Schema Variable Generation ---
-  const listingTitle = attributes.name || `${url} Store`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Discover products and services from ${listingTitle}.`;
-  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.picture}` : null;
+  // Prioritize meta_description over regular description
+  const rawDescription = attributes.meta_description || attributes.description || '';
+  const listingDescription =
+    stripHtmlTags(rawDescription) || `Discover rentals, products, and services from ${storeName} on Rents.ma.`;
 
-  const seoH2 = `All Rentals and Services from ${listingTitle}`;
+  const imageBase = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
+  const listingPicture = attributes.picture
+    ? (attributes.picture.startsWith('http') ? attributes.picture : `${imageBase}${attributes.picture}`)
+    : 'https://rents.ma/android-chrome-512x512.png';
+
+  const seoH2 = `All Rentals and Services from ${storeName}`;
 
   const storeSchema = {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": listingTitle,
-    "description": listingDescription.substring(0, 250),
-    "image": listingPicture,
-    "url": `https://rents.ma/store/${url}`,
-    "telephone": attributes.phone ? `+212${attributes.phone}` : undefined,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": attributes.address || "Address not provided",
-      "addressLocality": attributes.city || "",
-      "postalCode": attributes.zip || "",
-      "addressCountry": "MA",
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    'name': storeName,
+    'description': listingDescription.substring(0, 250),
+    'image': listingPicture,
+    'url': pageUrl,
+    'priceRange': '$$',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': attributes.address || 'Morocco',
+      'addressLocality': attributes.city || 'Morocco',
+      'postalCode': attributes.zip || '',
+      'addressCountry': 'MA',
     },
-    "priceRange": "$$",
+    'areaServed': {
+      '@type': 'Country',
+      'name': 'Morocco',
+    },
+    ...(attributes.phone && {
+      'telephone': `+212${attributes.phone.replace(/^\+?212/, '')}`,
+    }),
   };
 
   const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
-        { "@type": "ListItem", "position": 2, "name": "Stores", "item": `https://rents.ma/en/stores` },
-        { "@type": "ListItem", "position": 3, "name": listingTitle, "item": `https://rents.ma/store/${url}` },
-      ],
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Stores', 'item': 'https://rents.ma/en/stores' },
+      { '@type': 'ListItem', 'position': 3, 'name': storeName, 'item': pageUrl },
+    ],
   };
 
   return (
     <MainLayout>
       {/* JSON-LD Schemas */}
-      <Script id="store-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script
+        id="store-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       {/* Semantic HTML for SEO */}
       <article style={{ display: 'none' }}>
-        <h1>{listingTitle}</h1>
+        <h1>{storeName}</h1>
         <h2>{seoH2}</h2>
         <p>{listingDescription}</p>
       </article>

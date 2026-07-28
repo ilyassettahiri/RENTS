@@ -115,6 +115,8 @@ class StoreController extends JsonApiController
                         'picture' => $store->picture,
 
                         'profile' => $store->profile_picture,
+                        'meta_description'    => $store->meta_description,
+
 
 
                         'seller' => [

@@ -3,38 +3,54 @@ import Script from 'next/script';
 import { cookies } from 'next/headers';
 import HomeView from 'src/sections/home/home-view';
 
+const SITE_URL = 'https://rents.ma';
+
 export const metadata = {
-  title: 'Rent Anything in Morocco: Cars, Bikes & More | Rentals in Morocco',
-  description: 'Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.',
-  robots: 'index,follow',
-  keywords: 'Rentals in Morocco, Car rentals, Property rentals, Bike rentals, Equipment rentals, Agadir rentals, Marrakech rentals, Casablanca rentals',
+  title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
+  description:
+    'Morocco’s rental marketplace. Rent scooters with surf racks in Taghazout & Tamraght, cars in Agadir, apartments, and gear across Morocco.',
+  keywords: [
+    'Rentals in Morocco',
+    'Scooter rental Taghazout',
+    'Rent a scooter Tamraght',
+    'Car rental Agadir airport',
+    'Surfboard rental Taghazout',
+    'Long term rental Morocco',
+    'Motorcycle hire Morocco',
+  ],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://rents.ma/en',
-    title: 'Morocco’s Leading Marketplace for Rentals',
-    description: 'Find trusted rental options for cars, bikes, properties, and equipment in Morocco.',
+    url: `${SITE_URL}/en`,
+    title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
+    description:
+      'Book verified rentals directly in Morocco. Vehicles, surfboards, housing, and local equipment made simple.',
     images: [
       {
-        url: '/android-chrome-512x512.png',
-        width: 512,
-        height: 512,
-        alt: 'Your Trusted Rental Marketplace in Morocco',
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'RENTS.ma - Morocco Rental Marketplace',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Morocco’s Leading Marketplace for Rentals',
-    description: 'Discover Rents.ma, your one-stop destination for trusted rental services in Morocco.',
-    image: '/android-chrome-512x512.png',
+    title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
+    description: 'Find trusted rental options across Taghazout, Agadir, Marrakech, and all of Morocco.',
+    images: ['/og-image.png'],
   },
   alternates: {
-    canonical: 'https://rents.ma/en',
+    canonical: `${SITE_URL}/en`,
     languages: {
-      en: 'https://rents.ma/en',
-      fr: 'https://rents.ma/fr',
+      en: `${SITE_URL}/en`,
+      fr: `${SITE_URL}/fr`,
+      'x-default': `${SITE_URL}/en`,
     },
+  },
+  other: {
+    'geo.region': 'MA',
+    'geo.placename': 'Taghazout, Tamraght, Agadir, Morocco',
   },
 };
 
@@ -43,24 +59,36 @@ export default async function HomePage() {
   const homeEndpoint = `${API_URL}/home`;
   const authToken = cookies().get('authToken')?.value;
 
-  // 1. Build common request initialization values
   const fetchOptions = {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
   };
 
-  // 2. Condition caching execution state based on identity profile context
   if (authToken) {
-    // Authenticated users bypass local framework cache definitions entirely
     fetchOptions.cache = 'no-store';
   } else {
-    // Unauthenticated traffic is safely retained on 10-minute intervals
+    // 10-minute SSR revalidation for public visitors
     fetchOptions.next = { revalidate: 600 };
   }
+
+  // Page-specific schema referencing the layout's global WebSite
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/en/#webpage`,
+    url: `${SITE_URL}/en`,
+    name: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
+    description: 'Browse Morocco’s top rental options. Rent scooters, cars, homes, and surf gear directly.',
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/en/#website`,
+    },
+    inLanguage: 'en-US',
+  };
 
   try {
     const response = await fetch(homeEndpoint, fetchOptions);
@@ -73,28 +101,18 @@ export default async function HomePage() {
 
     return (
       <MainLayout headerOnDark>
-        {/* Page-Specific WebPage Schema */}
         <Script
           type="application/ld+json"
-          id="homepage-structured-data"
+          id="homepage-page-ld"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebPage",
-              "@id": "https://rents.ma/en/#webpage",
-              "name": "Home",
-              "url": "https://rents.ma/en",
-              "description": "Browse Morocco’s top rental options on Rents.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy.",
-            }),
+            __html: JSON.stringify(pageSchema),
           }}
         />
-
         <HomeView homeData={homeData} />
       </MainLayout>
     );
-
   } catch (error) {
-    console.error("SSR Data Retrieval Failed:", error);
+    console.error('SSR Data Retrieval Failed:', error);
     return (
       <MainLayout headerOnDark>
         <HomeView homeData={null} />

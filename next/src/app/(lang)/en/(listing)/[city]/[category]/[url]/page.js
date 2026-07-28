@@ -6,23 +6,23 @@ import ListingView from 'src/sections/listing-page/listing-view';
 import PropTypes from 'prop-types';
 
 const seoCategoryMap = {
-  villa:           'Villa',
-  car:             'Car',
-  apartment:       'Apartment',
-  motorcycle:      'Motorcycle',
-  surf:            'Surf',
-  transportation:  'Transportation',
-  bicycle:         'Bicycle',
-  boat:            'Boat',
-  'airport-taxi':  'Airport taxi',
-  riad:            'Riad',
-  scooter:         'Scooter',
-  caravan:         'Caravan',
+  villa:          'Villa',
+  car:            'Car',
+  apartment:      'Apartment',
+  motorcycle:     'Motorcycle',
+  surf:           'Surf',
+  transportation: 'Transportation',
+  bicycle:        'Bicycle',
+  boat:           'Boat',
+  'airport-taxi': 'Airport taxi',
+  riad:           'Riad',
+  scooter:        'Scooter',
+  caravan:        'Caravan',
 };
 
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+  return html.replace(/<\/?[^>]+(>|$)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -46,10 +46,8 @@ async function getListingData(category, url) {
   };
 
   if (authToken) {
-    // Authenticated sessions bypass the shared cache layout entirely
     fetchOptions.cache = 'no-store';
   } else {
-    // Unauthenticated guest requests are safely cached for 1 hour
     fetchOptions.next = { revalidate: 3600 };
   }
 
@@ -68,30 +66,51 @@ export async function generateMetadata({ params }) {
   const { category, city, url } = params;
   const listingData = await getListingData(category, url);
 
-  const displayCity = city === 'morocco' ? 'Morocco' : city;
+  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
   const seoCategory = seoCategoryMap[category] || category;
-  let listingPicture = '/android-chrome-512x512.png';
+
+  let listingPicture = 'https://rents.ma/android-chrome-512x512.png';
   let listingTitle = `Best ${seoCategory} for Rent in ${displayCity}`;
   let listingDescription = `Discover this exclusive ${seoCategory} for rent in ${displayCity}. Explore details on Rents.ma, the largest rental marketplace in Morocco.`;
 
   if (listingData?.data?.attributes) {
     const attributes = listingData.data.attributes;
-    listingTitle = attributes.title || listingTitle;
-    const plainDescription = stripHtmlTags(attributes.description || '');
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    listingTitle = attributes.title ? `${attributes.title}` : listingTitle;
+
+    // Use custom DB meta_description first; fall back to stripped body description
+    if (attributes.meta_description && attributes.meta_description.trim() !== '') {
+      listingDescription = attributes.meta_description.trim();
+    } else if (attributes.description) {
+      const plainDescription = stripHtmlTags(attributes.description);
+      listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    }
+
     if (attributes.picture) {
       listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
     }
   }
 
+  const pageUrl = `https://rents.ma/en/${city}/${category}/${url}`;
+
   return {
     title: `${listingTitle} | Rents.ma`,
     description: listingDescription,
-    keywords: `${seoCategory} rental in ${displayCity}, ${displayCity} ${seoCategory} for rent, Best ${category} in ${displayCity}, Trusted ${seoCategory} rental providers in ${displayCity}`,
+    keywords: `${seoCategory} rental in ${displayCity}, ${displayCity} ${seoCategory} for rent, Best ${category} in ${displayCity}, Trusted ${seoCategory} rental providers in ${displayCity}, Rents.ma`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'article',
       locale: 'en_US',
-      url: `https://rents.ma/en/${city}/${category}/${url}`,
+      url: pageUrl,
+      siteName: 'Rents.ma',
       title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
       images: [
@@ -99,7 +118,7 @@ export async function generateMetadata({ params }) {
           url: listingPicture,
           width: 1200,
           height: 630,
-          alt: `Image of ${listingTitle}`,
+          alt: listingTitle,
         },
       ],
     },
@@ -107,10 +126,10 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${listingTitle} | Rents.ma`,
       description: listingDescription,
-      image: listingPicture,
+      images: [listingPicture],
     },
     alternates: {
-      canonical: `https://rents.ma/en/${city}/${category}/${url}`,
+      canonical: pageUrl,
       languages: {
         en: `https://rents.ma/en/${city}/${category}/${url}`,
         fr: `https://rents.ma/fr/${city}/${category}/${url}`,
@@ -120,7 +139,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-  const { category, url, city, type } = params;
+  const { category, url, city } = params;
   const listingData = await getListingData(category, url);
 
   if (!listingData || !listingData.data) {
@@ -128,27 +147,36 @@ export default async function ListingPage({ params }) {
   }
 
   const attributes = listingData.data.attributes;
-  const displayCity = city === 'morocco' ? 'Morocco' : city;
+  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
   const seoCategory = seoCategoryMap[category] || category;
 
   // --- Start of JSON-LD Schema Generation ---
   const listingTitle = attributes.title || '';
   const price = attributes.price || '0';
-  const description = attributes.description || '';
-  const picture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : 'https://rents.ma/android-chrome-512x512.png';
+  const description = attributes.meta_description || stripHtmlTags(attributes.description || '').substring(0, 200);
+
+  const picture = attributes.picture
+    ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`
+    : 'https://rents.ma/android-chrome-512x512.png';
+
+  const galleryImages = (attributes.images || []).map(
+    (img) => `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${img.picture}`
+  );
+  const allImages = [picture, ...galleryImages];
+
   const reviewsArray = attributes.reviewslistings || [];
 
   const reviewObjects = reviewsArray.map((review) => ({
     '@type': 'Review',
     'author': {
       '@type': 'Person',
-      'name': review.name || 'Anonymous'
+      'name': review.name || 'Anonymous',
     },
     'datePublished': review.created_at || new Date().toISOString(),
     'reviewBody': review.message || '',
     'reviewRating': {
       '@type': 'Rating',
-      'ratingValue': review.rating || '5',
+      'ratingValue': String(review.rating || '5'),
       'bestRating': '5',
       'worstRating': '1',
     },
@@ -158,8 +186,8 @@ export default async function ListingPage({ params }) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     'name': listingTitle,
-    'image': picture,
-    'description': stripHtmlTags(description).substring(0, 200),
+    'image': allImages,
+    'description': description,
     'sku': String(listingData.data.id),
     'brand': {
       '@type': 'Brand',
@@ -171,7 +199,8 @@ export default async function ListingPage({ params }) {
       'priceCurrency': attributes.currency || 'MAD',
       'price': String(price),
       'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-      'availability': 'http://schema.org/InStock',
+      'availability': 'https://schema.org/InStock',
+      'itemCondition': 'https://schema.org/UsedCondition',
       'hasMerchantReturnPolicy': {
         '@type': 'MerchantReturnPolicy',
         'url': 'https://rents.ma/privacy-policy',
@@ -185,14 +214,18 @@ export default async function ListingPage({ params }) {
         },
       },
     },
-    ...(reviewObjects.length > 0 && {
-      'review': reviewObjects,
-      'aggregateRating': {
-        '@type': 'AggregateRating',
-        'ratingValue': String(attributes.averageRating || '4.8'),
-        'reviewCount': String(reviewObjects.length),
-      }
-    })
+    ...(reviewsArray.length > 0
+      ? {
+          'review': reviewObjects,
+          'aggregateRating': {
+            '@type': 'AggregateRating',
+            'ratingValue': String(attributes.averageRating || '5.0'),
+            'reviewCount': String(attributes.total_reviews || reviewsArray.length),
+            'bestRating': '5',
+            'worstRating': '1',
+          },
+        }
+      : {}),
   };
 
   const breadcrumbSchema = {
@@ -219,13 +252,23 @@ export default async function ListingPage({ params }) {
       'addressCountry': 'MA',
     },
     'url': `https://rents.ma/en/${city}/${category}/${url}`,
-    'telephone': attributes.phone ? `+212${attributes.phone}` : '',
+    'telephone': attributes.phone ? `+212${attributes.phone.replace(/^\+212/, '')}` : '',
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+  // Build FAQ items dynamically from DB Q&A fields or fallback
+  const faqList = [];
+  if (attributes.questiona && attributes.answera) {
+    faqList.push({ '@type': 'Question', 'name': attributes.questiona, 'acceptedAnswer': { '@type': 'Answer', 'text': attributes.answera } });
+  }
+  if (attributes.questionb && attributes.answerb) {
+    faqList.push({ '@type': 'Question', 'name': attributes.questionb, 'acceptedAnswer': { '@type': 'Answer', 'text': attributes.answerb } });
+  }
+  if (attributes.questionc && attributes.answerc) {
+    faqList.push({ '@type': 'Question', 'name': attributes.questionc, 'acceptedAnswer': { '@type': 'Answer', 'text': attributes.answerc } });
+  }
+
+  if (faqList.length === 0) {
+    faqList.push(
       {
         '@type': 'Question',
         'name': `How much does it cost to rent this ${seoCategory} in ${displayCity}?`,
@@ -234,9 +277,15 @@ export default async function ListingPage({ params }) {
       {
         '@type': 'Question',
         'name': `Where can I pick up this ${seoCategory}?`,
-        'acceptedAnswer': { '@type': 'Answer', 'text': `This asset is located in ${attributes.city || displayCity}, Morocco. Exact logistics can be confirmed with the provider.` },
-      },
-    ],
+        'acceptedAnswer': { '@type': 'Answer', 'text': `This item is located in ${attributes.city || displayCity}, Morocco. Specific pickup and delivery arrangements can be confirmed directly with the owner.` },
+      }
+    );
+  }
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqList,
   };
   // --- End of JSON-LD Schema Generation ---
 
@@ -247,16 +296,12 @@ export default async function ListingPage({ params }) {
       <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-
-
       <h1 style={{ display: 'none' }}>{listingTitle}</h1>
 
       <ListingView params={params} listingData={listingData} />
     </MainLayout>
   );
 }
-
-
 
 ListingPage.propTypes = {
   params: PropTypes.shape({

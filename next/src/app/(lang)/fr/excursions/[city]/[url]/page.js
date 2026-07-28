@@ -5,10 +5,32 @@ import { cookies } from 'next/headers';
 import ExcursionPageView from 'src/sections/excursion-page/excursion-page-view';
 import PropTypes from 'prop-types';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
+const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
 // --- Helper Functions ---
-function stripHtmlTags(html) {
+function formatCityName(city) {
+  if (!city) return 'Maroc';
+  const lower = city.toLowerCase();
+  if (lower === 'morocco' || lower === 'maroc') return 'Tout le Maroc';
+  return city
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
+function stripHtmlTags(html, maxLength = 160) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+  const plain = html.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= maxLength) return plain;
+  return `${plain.substring(0, maxLength).trim()}...`;
+}
+
+function buildImageUrl(picturePath) {
+  if (!picturePath) return DEFAULT_IMAGE;
+  if (picturePath.startsWith('http')) return picturePath;
+  const baseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+  return `${baseUrl}${picturePath}`;
 }
 
 // --- Context-Aware Data Fetching ---
@@ -20,8 +42,8 @@ async function getExcursionData(url) {
 
   const headers = {
     'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    Accept: 'application/json',
+    ...(authToken && { Authorization: `Bearer ${authToken}` }),
   };
 
   const fetchOptions = {
@@ -54,46 +76,70 @@ async function getExcursionData(url) {
 export async function generateMetadata({ params }) {
   const { city, url } = params;
   const type = params.type || 'guidee';
+  const displayCity = formatCityName(city);
   const excursionData = await getExcursionData(url);
-  const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
 
-  let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `Réservez une Excursion ${type} à ${displayCity} | Rents.ma`;
-  let listingDescription = `Découvrez et réservez les meilleures excursions ${type} à ${displayCity}. Trouvez des guides touristiques fiables et des expériences uniques sur Rents.ma.`;
+  let listingPicture = DEFAULT_IMAGE;
+  let listingTitle = `Excursion Guidée à ${displayCity} | Rents.ma`;
+  let listingDescription = `Découvrez et réservez les meilleures excursions et circuits guidés à ${displayCity}. Trouvez des guides touristiques certifiés et des expériences uniques sur Rents.ma.`;
 
   if (excursionData?.data?.attributes) {
     const attributes = excursionData.data.attributes;
-    listingTitle = attributes.title || listingTitle;
-    const plainDescription = stripHtmlTags(attributes.description || '');
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+    listingTitle = attributes.title
+      ? `${attributes.title} - Excursion à ${displayCity} | Rents.ma`
+      : listingTitle;
+
+    if (attributes.description) {
+      listingDescription = stripHtmlTags(attributes.description, 160);
+    }
+
     if (attributes.picture) {
-      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
+      listingPicture = buildImageUrl(attributes.picture);
     }
   }
 
   return {
     title: listingTitle,
     description: listingDescription,
-    keywords: `Excursion ${type} à ${displayCity}, Réserver un tour à ${displayCity}, Visites touristiques ${displayCity}`,
+    keywords: `Excursion ${type} à ${displayCity}, Réserver excursion ${displayCity}, Visites touristiques ${displayCity}, Circuit guidé ${displayCity}, Guide touristique ${displayCity}`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/excursions/${city}/${url}`,
+      url: `${SITE_URL}/fr/excursions/${city}/${url}`,
+      siteName: 'Rents.ma',
       title: listingTitle,
       description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: listingTitle }],
+      images: [
+        {
+          url: listingPicture,
+          width: 1200,
+          height: 630,
+          alt: listingTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: listingTitle,
       description: listingDescription,
-      image: listingPicture,
+      images: [listingPicture],
     },
     alternates: {
-      canonical: `https://rents.ma/fr/excursions/${city}/${url}`,
+      canonical: `${SITE_URL}/fr/excursions/${city}/${url}`,
       languages: {
-        en: `https://rents.ma/en/excursions/${city}/${url}`,
-        fr: `https://rents.ma/fr/excursions/${city}/${url}`,
+        en: `${SITE_URL}/en/excursions/${city}/${url}`,
+        fr: `${SITE_URL}/fr/excursions/${city}/${url}`,
+        'x-default': `${SITE_URL}/en/excursions/${city}/${url}`,
       },
     },
   };
@@ -116,41 +162,42 @@ export default async function ExcursionPage({ params }) {
     notFound();
   }
 
-  const attributes = serviceData.data.attributes;
-  const displayCity = city === 'morocco' ? 'tout le Maroc' : city;
+  const attributes = serviceData.data.attributes || {};
+  const displayCity = formatCityName(city);
 
   const listingTitle = attributes.title || `Excursion à ${displayCity}`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Découvrez cette excursion à ${displayCity}.`;
-  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
+  const rawDescription = attributes.description || `Découvrez cette excursion à ${displayCity}.`;
+  const cleanDescription = stripHtmlTags(rawDescription, 250);
+  const listingPicture = buildImageUrl(attributes.picture);
 
-  const excursionSchema = {
-    "@context": "https://schema.org",
-    "@type": "TouristTrip",
-    "name": listingTitle,
-    "description": listingDescription.substring(0, 250),
-    "image": listingPicture,
-    "touristType": type,
-    "provider": {
-      "@type": "Organization",
-      "name": attributes.seller?.name || "RENTS.ma",
-      "url": "https://rents.ma",
+  const touristTripSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    'name': listingTitle,
+    'description': cleanDescription,
+    'image': listingPicture,
+    'touristType': type || 'Excursion',
+    'provider': {
+      '@type': 'Organization',
+      'name': attributes.seller?.name || 'Rents.ma',
+      'url': SITE_URL,
     },
-    "offers": {
-      "@type": "Offer",
-      "price": attributes.price || "0",
-      "priceCurrency": "MAD",
-      "availability": "https://schema.org/InStock",
-      "url": `https://rents.ma/fr/excursions/${city}/${url}`,
+    'offers': {
+      '@type': 'Offer',
+      'price': attributes.price ? String(attributes.price) : '0',
+      'priceCurrency': 'MAD',
+      'availability': 'https://schema.org/InStock',
+      'url': `${SITE_URL}/fr/excursions/${city}/${url}`,
     },
-    "itinerary": {
-      "@type": "ItemList",
-      "itemListElement": [
+    'itinerary': {
+      '@type': 'ItemList',
+      'itemListElement': [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "TouristAttraction",
-            "name": `Départ de ${displayCity}`,
+          '@type': 'ListItem',
+          'position': 1,
+          'item': {
+            '@type': 'TouristAttraction',
+            'name': `Départ de ${displayCity}`,
           },
         },
       ],
@@ -158,38 +205,49 @@ export default async function ExcursionPage({ params }) {
   };
 
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
-      { "@type": "ListItem", "position": 2, "name": "Excursions", "item": "https://rents.ma/fr/excursions" },
-      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/excursions/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/excursions/${city}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/excursions/${city}/${url}` },
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Excursions', 'item': `${SITE_URL}/fr/excursions` },
+      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `${SITE_URL}/fr/excursions/${city}` },
+      { '@type': 'ListItem', 'position': 4, 'name': listingTitle, 'item': `${SITE_URL}/fr/excursions/${city}/${url}` },
     ],
   };
 
   const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": attributes.seller?.name || "RENTS.ma",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": attributes.address || "Adresse non fournie",
-      "addressLocality": attributes.city || city,
-      "postalCode": attributes.zip || "Code postal non fourni",
-      "addressCountry": "MA",
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    'name': attributes.seller?.name || 'Rents.ma',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': attributes.address || 'Adresse non fournie',
+      'addressLocality': attributes.city || displayCity,
+      'postalCode': attributes.zip || '30000',
+      'addressCountry': 'MA',
     },
-    "url": `https://rents.ma/fr/excursions/${city}/${url}`,
-    "telephone": attributes.phone ? `+212${attributes.phone}` : "",
+    'url': `${SITE_URL}/fr/excursions/${city}/${url}`,
+    'telephone': attributes.phone ? (attributes.phone.startsWith('+') ? attributes.phone : `+212${attributes.phone}`) : '',
   };
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
       {/* JSON-LD Schemas */}
-      <Script id="excursion-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(excursionSchema) }} />
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <Script id="local-business-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+      <Script
+        id="excursion-tourist-trip-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(touristTripSchema) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
 
       {/* Semantic DOM structural node for Search Crawlers */}
       <h1 style={{ display: 'none' }}>{listingTitle}</h1>

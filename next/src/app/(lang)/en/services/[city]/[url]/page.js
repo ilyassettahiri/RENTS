@@ -8,7 +8,19 @@ import PropTypes from 'prop-types';
 // --- Helper Functions and Constants ---
 function stripHtmlTags(html) {
   if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, '');
+  return html
+    .replace(/<\/?[^>]+(>|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatCityName(city) {
+  if (!city) return 'Morocco';
+  if (city.toLowerCase() === 'morocco') return 'Morocco';
+  return city
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 }
 
 // --- Dynamic Data Fetching Function with Conditional Caching ---
@@ -23,17 +35,14 @@ async function getServiceData(url) {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      Accept: 'application/json',
+      'Accept': 'application/json',
       ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
     },
   };
 
-  // Condition caching execution state based on identity profile context
   if (authToken) {
-    // Authenticated users bypass local framework cache definitions entirely
     fetchOptions.cache = 'no-store';
   } else {
-    // Unauthenticated traffic is safely retained on 1-hour intervals
     fetchOptions.next = { revalidate: 3600 };
   }
 
@@ -55,42 +64,70 @@ async function getServiceData(url) {
 export async function generateMetadata({ params }) {
   const { city, url } = params;
   const serviceData = await getServiceData(url);
-  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
+  const displayCity = formatCityName(city);
 
-  // Safely grab service category type from data since it is not in the directory path
-  const serviceType = serviceData?.data?.attributes?.type || 'Professional';
+  const attributes = serviceData?.data?.attributes || serviceData?.data;
+  const serviceType = attributes?.type || 'Professional';
 
-  let listingPicture = '/android-chrome-512x512.png';
+  let listingPicture = 'https://rents.ma/android-chrome-512x512.png';
   let listingTitle = `Hire ${serviceType} Service in ${displayCity} | Rents.ma`;
-  let listingDescription = `Looking for a reliable ${serviceType} service in ${displayCity}? Find and connect with trusted professionals on Rents.ma.`;
+  let listingDescription = `Looking for a reliable ${serviceType} service in ${displayCity}? Find and connect directly with trusted local professionals on Rents.ma.`;
 
-  if (serviceData?.data?.attributes) {
-    const attributes = serviceData.data.attributes;
-    listingTitle = attributes.title || listingTitle;
+  if (attributes) {
+    listingTitle = attributes.title ? `${attributes.title} | Rents.ma` : listingTitle;
     const plainDescription = stripHtmlTags(attributes.description || '');
     listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
+
     if (attributes.picture) {
-      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}`;
+      const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+      listingPicture = attributes.picture.startsWith('http')
+        ? attributes.picture
+        : `${imageBase}${attributes.picture}`;
     }
   }
 
+  const pageUrl = `https://rents.ma/en/services/${city}/${url}`;
+
   return {
-    title: `${listingTitle}`,
+    title: listingTitle,
     description: listingDescription,
-    keywords: `${serviceType} in ${displayCity}, Hire ${serviceType} in ${displayCity}, Reliable ${serviceType} services ${displayCity}`,
-    openGraph: {
-      type: 'website',
-      locale: 'en_US',
-      url: `https://rents.ma/en/services/${city}/${url}`,
-      title: `${listingTitle}`,
-      description: listingDescription,
-      images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
+    keywords: `${serviceType} in ${displayCity}, Hire ${serviceType} ${displayCity}, Handyman ${displayCity}, Professional services ${displayCity}, Rents.ma`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-    twitter: { card: 'summary_large_image', title: `${listingTitle}`, description: listingDescription, image: listingPicture },
+    openGraph: {
+      type: 'article',
+      locale: 'en_US',
+      url: pageUrl,
+      siteName: 'Rents.ma',
+      title: listingTitle,
+      description: listingDescription,
+      images: [
+        {
+          url: listingPicture,
+          width: 1200,
+          height: 630,
+          alt: listingTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: listingTitle,
+      description: listingDescription,
+      images: [listingPicture],
+    },
     alternates: {
-      canonical: `https://rents.ma/en/services/${city}/${url}`,
+      canonical: pageUrl,
       languages: {
-        en: `https://rents.ma/en/services/${city}/${url}`,
+        en: pageUrl,
         fr: `https://rents.ma/fr/services/${city}/${url}`,
       },
     },
@@ -106,8 +143,8 @@ export default async function ServicePage({ params }) {
     notFound();
   }
 
-  const attributes = serviceData.data.attributes;
-  const displayCity = city === 'morocco' ? 'Morocco' : city.charAt(0).toUpperCase() + city.slice(1);
+  const attributes = serviceData.data.attributes || serviceData.data;
+  const displayCity = formatCityName(city);
   const serviceType = attributes.type || 'Professional';
 
   const enhancedParams = {
@@ -116,57 +153,76 @@ export default async function ServicePage({ params }) {
     category: params.category || 'services',
   };
 
-  // --- Start of SEO & Schema Variable Generation ---
   const listingTitle = attributes.title || `Professional ${serviceType} Service`;
   const listingDescription = stripHtmlTags(attributes.description) || `Find reliable ${serviceType} services in ${displayCity}.`;
-  const listingPicture = attributes.picture ? `${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${attributes.picture}` : null;
 
+  const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+  const listingPicture = attributes.picture
+    ? (attributes.picture.startsWith('http') ? attributes.picture : `${imageBase}${attributes.picture}`)
+    : 'https://rents.ma/android-chrome-512x512.png';
+
+  const pageUrl = `https://rents.ma/en/services/${city}/${url}`;
   const seoH2 = `Top-Rated ${serviceType} Professionals in ${displayCity}`;
 
   const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": listingTitle,
-    "serviceType": serviceType,
-    "description": listingDescription.substring(0, 250),
-    "image": listingPicture,
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": attributes.seller?.name || "Professional Provider",
-      "address": attributes.address || "Morocco",
-      "telephone": attributes.phone ? `+212${attributes.phone}` : undefined,
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': listingTitle,
+    'serviceType': serviceType,
+    'description': listingDescription.substring(0, 250),
+    'image': listingPicture,
+    'provider': {
+      '@type': 'LocalBusiness',
+      'name': attributes.seller?.name || 'Professional Provider',
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': attributes.address || 'Morocco',
+        'addressLocality': attributes.city || displayCity,
+        'addressCountry': 'MA',
+      },
+      ...(attributes.phone && {
+        'telephone': `+212${attributes.phone.replace(/^\+?212/, '')}`,
+      }),
     },
-    "areaServed": {
-      "@type": "City",
-      "name": displayCity,
+    'areaServed': {
+      '@type': 'City',
+      'name': displayCity,
     },
-    "offers": {
-      "@type": "Offer",
-      "price": attributes.price || "0",
-      "priceCurrency": "MAD",
+    'offers': {
+      '@type': 'Offer',
+      'price': String(attributes.price || '0'),
+      'priceCurrency': attributes.currency || 'MAD',
+      'availability': 'https://schema.org/InStock',
+      'url': pageUrl,
     },
   };
 
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rents.ma/en" },
-      { "@type": "ListItem", "position": 2, "name": "Services", "item": `https://rents.ma/en/services` },
-      { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/en/services/${city}` },
-      { "@type": "ListItem", "position": 4, "name": serviceType, "item": `https://rents.ma/en/services/${city}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/en/services/${city}/${url}` },
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': 'https://rents.ma/en/services' },
+      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `https://rents.ma/en/services/${city}` },
+      { '@type': 'ListItem', 'position': 4, 'name': listingTitle, 'item': pageUrl },
     ],
   };
-  // --- End of SEO & Schema Variable Generation ---
 
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
       {/* JSON-LD Schemas */}
-      <Script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Script
+        id="service-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
-      {/* Visually Hidden Semantic HTML for SEO */}
+      {/* Visually Hidden Semantic HTML for Search Engine Crawlers */}
       <article style={{ display: 'none' }}>
         <h1>{listingTitle}</h1>
         <h2>{seoH2}</h2>

@@ -1,6 +1,5 @@
 'use client';
 
-
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 
@@ -17,37 +16,19 @@ import FilterGuests from './filter-guests';
 
 export default function ListingsFilters({ sx, ...other }) {
   const [departureDay, setDepartureDay] = useState([null, null]);
-
-  const [guests, setGuests] = useState({
-    adults: 0,
-    children: 0,
-  });
+  const [guests, setGuests] = useState(1);
 
   const handleChangeDepartureDay = useCallback((newValue) => {
     setDepartureDay(newValue);
   }, []);
 
-  const handleIncrementGuests = useCallback(
-    (guest) => {
-      if (guest === 'children') {
-        setGuests({ ...guests, children: guests.children + 1 });
-      } else {
-        setGuests({ ...guests, adults: guests.adults + 1 });
-      }
-    },
-    [guests]
-  );
+  const handleIncrementGuests = useCallback(() => {
+    setGuests((prev) => prev + 1);
+  }, []);
 
-  const handleDecreaseGuests = useCallback(
-    (guest) => {
-      if (guest === 'children') {
-        setGuests({ ...guests, children: guests.children - 1 });
-      } else {
-        setGuests({ ...guests, adults: guests.adults - 1 });
-      }
-    },
-    [guests]
-  );
+  const handleDecreaseGuests = useCallback(() => {
+    setGuests((prev) => Math.max(1, prev - 1));
+  }, []);
 
   return (
     <Stack
@@ -57,10 +38,6 @@ export default function ListingsFilters({ sx, ...other }) {
       sx={{ p: 4, borderRadius: 2, bgcolor: 'background.neutral', ...sx }}
       {...other}
     >
-
-
-      <Divider flexItem orientation="vertical" />
-
       <FilterTime departureDay={departureDay} onChangeDepartureDay={handleChangeDepartureDay} />
 
       <Divider flexItem orientation="vertical" />

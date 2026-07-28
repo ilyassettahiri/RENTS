@@ -3,47 +3,110 @@ import { cookies } from 'next/headers';
 import ExcursionsView from 'src/sections/excursions-list/excursions-list-view';
 import Script from 'next/script';
 
-// --- Configuration Constants ---
-const topCitiesInMorocco = [
-  { name: 'Casablanca', url: 'casablanca' },
-  { name: 'Rabat', url: 'rabat' },
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
+const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
+// --- Configuration des Villes Principales pour les Excursions ---
+const topCitiesInMoroccoFr = [
   { name: 'Marrakech', url: 'marrakech' },
-  { name: 'Tangier', url: 'tangier' },
-  { name: 'Fes', url: 'fes' },
   { name: 'Agadir', url: 'agadir' },
-  { name: 'Oujda', url: 'oujda' },
-  { name: 'Meknes', url: 'meknes' },
-  { name: 'Tetouan', url: 'tetouan' },
-  { name: 'Kenitra', url: 'kenitra' },
+  { name: 'Casablanca', url: 'casablanca' },
+  { name: 'Fès', url: 'fes' },
+  { name: 'Tanger', url: 'tanger' },
+  { name: 'Rabat', url: 'rabat' },
+  { name: 'Taghazout', url: 'taghazout' },
+  { name: 'Tamraght', url: 'tamraght' },
+  { name: 'Tétouan', url: 'tetouan' },
+  { name: 'Essaouira', url: 'essaouira' },
+  { name: 'Chefchaouen', url: 'chefchaouen' },
+  { name: 'Merzouga', url: 'merzouga' },
+  { name: 'Ouarzazate', url: 'ouarzazate' },
+  { name: 'Errachidia', url: 'errachidia' },
+  { name: 'Dakhla', url: 'dakhla' },
+  { name: 'Al Hoceïma', url: 'al-hoceima' },
+  { name: 'Imsouane', url: 'imsouane' },
 ];
 
-const generateCityExcursionsListItems = (cities) =>
-  cities.map((city, index) => ({
-    "@type": "ListItem",
-    "position": index + 1,
-    "name": `Excursions à ${city.name}`,
-    "url": `https://rents.ma/fr/excursions/${city.url}`,
+function generateCityExcursionsListItems(cities) {
+  return cities.map((city, index) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'name': `Excursions et circuits à ${city.name}`,
+    'url': `${SITE_URL}/fr/excursions/${city.url}`,
   }));
+}
 
-// --- Server-Side Static Metadata ---
+function cleanText(html, maxLength = 160) {
+  if (!html) return '';
+  const plain = html.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= maxLength) return plain;
+  return `${plain.substring(0, maxLength).trim()}...`;
+}
+
+function generateDynamicExcursionsItemList(listingData) {
+  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
+    return generateCityExcursionsListItems(topCitiesInMorocco);
+  }
+
+  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+
+  return listingData.data.map((item, index) => {
+    const attr = item?.attributes || item || {};
+    const title = attr.title || 'Excursion au Maroc';
+    const slug = attr.url || '';
+    const city = attr.city || 'morocco';
+    const category = attr.category || 'excursions';
+    const picture = attr.picture
+      ? attr.picture.startsWith('http')
+        ? attr.picture
+        : `${imageBaseUrl}${attr.picture}`
+      : DEFAULT_IMAGE;
+
+    return {
+      '@type': 'ListItem',
+      'position': index + 1,
+      'item': {
+        '@type': 'Thing',
+        'name': title,
+        'description': cleanText(attr.description || '', 160),
+        'image': picture,
+        'url': `${SITE_URL}/fr/${city}/${category}/${slug}`,
+      },
+    };
+  });
+}
+
+// --- Métadonnées Statiques Améliorées ---
 export const metadata = {
-  title: 'Excursions & Circuits Guidés au Maroc | Rents.ma',
+  title: 'Excursions & Circuits Guidés au Maroc - Sorties d’une Journée | Rents.ma',
   description:
-    'Découvrez et réservez une large sélection d’excursions, de sorties à la journée et de circuits en plein air à travers le Maroc sur Rents.ma. Connectez-vous avec des guides locaux de confiance.',
-  keywords: 'Excursions au Maroc, Circuits touristiques Maroc, Visites guidées Maroc, Sorties en plein air Maroc, Prestataires de confiance Maroc, Rents.ma excursions',
+    'Découvrez et réservez les meilleures excursions, circuits guidés et journées découverte au Maroc sur Rents.ma. Désert de Merzouga, Vallée de l’Ourika, cascades d’Ouzoud et plus.',
+  keywords:
+    'Excursions au Maroc, circuits guidés Maroc, désert Merzouga, journée Ouzoud, excursion Ourika, visites touristiques Maroc, Rents.ma excursions',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://rents.ma/fr/excursions',
+    url: `${SITE_URL}/fr/excursions`,
+    siteName: 'Rents.ma',
     title: 'Excursions & Circuits Guidés au Maroc | Rents.ma',
     description:
-      'Explorez des excursions fiables et des activités touristiques au Maroc. Connectez-vous directement avec des professionnels locaux pour vos excursions.',
+      'Explorez des excursions fiables et des circuits guidés au Maroc. Contactez directement les organisateurs locaux de confiance sur Rents.ma.',
     images: [
       {
-        url: '/android-chrome-512x512.png',
+        url: DEFAULT_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Excursions et Circuits Guidés au Maroc | Rents.ma',
+        alt: 'Excursions et Circuits Guidés au Maroc – Rents.ma',
       },
     ],
   },
@@ -51,14 +114,15 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Excursions & Circuits Guidés au Maroc | Rents.ma',
     description:
-      'Découvrez les meilleures excursions et circuits touristiques au Maroc. Connectez-vous avec des guides et agences vérifiés.',
-    image: '/android-chrome-512x512.png',
+      'Découvrez et réservez vos excursions au Maroc : circuits dans le désert, sorties en montagne, randonnées et visites guidées.',
+    images: [DEFAULT_IMAGE],
   },
   alternates: {
-    canonical: 'https://rents.ma/fr/excursions',
+    canonical: `${SITE_URL}/fr/excursions`,
     languages: {
-      en: 'https://rents.ma/en/excursions',
-      fr: 'https://rents.ma/fr/excursions',
+      en: `${SITE_URL}/en/excursions`,
+      fr: `${SITE_URL}/fr/excursions`,
+      'x-default': `${SITE_URL}/en/excursions`,
     },
   },
 };
@@ -66,12 +130,43 @@ export const metadata = {
 // --- Page Component ---
 export default async function ExcursionsPage() {
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "accueil", "item": "https://rents.ma/fr" },
-      { "@type": "ListItem", "position": 2, "name": "excursions", "item": "https://rents.ma/fr/excursions" },
-    ]
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Excursions', 'item': `${SITE_URL}/fr/excursions` },
+    ],
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Comment réserver une excursion au Maroc sur Rents.ma ?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Sélectionnez la destination ou le type d’excursions qui vous intéresse, consultez les détails du circuit puis contactez directement le prestataire ou guide local vérifié sur Rents.ma.',
+        },
+      },
+      {
+        '@type': 'Question',
+        'name': 'Quelles sont les meilleures excursions d’une journée au Maroc ?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Parmi les excursions les plus prisées figurent les cascades d’Ouzoud et la Vallée de l’Ourika depuis Marrakech, le désert d’Agafay, la cité fortifiée d’Essaouira et la ville bleue de Chefchaouen.',
+        },
+      },
+      {
+        '@type': 'Question',
+        'name': 'Les excursions incluent-elles le transport et un guide ?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'La plupart des excursions incluent le transport aller-retour en véhicule climatisé avec chauffeur et un guide local francophone. Les détails spécifiques sont indiqués sur la fiche de chaque excursion.',
+        },
+      },
+    ],
   };
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -80,8 +175,8 @@ export default async function ExcursionsPage() {
 
   const headers = {
     'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+    Accept: 'application/json',
+    ...(authToken && { Authorization: `Bearer ${authToken}` }),
   };
 
   const fetchOptions = {
@@ -89,7 +184,6 @@ export default async function ExcursionsPage() {
     headers,
   };
 
-  // Switch context caching policies dynamically based on verification tokens
   if (authToken) {
     fetchOptions.cache = 'no-store';
   } else {
@@ -104,36 +198,45 @@ export default async function ExcursionsPage() {
     }
 
     const listingData = await res.json();
+    const itemListElements = generateDynamicExcursionsItemList(listingData);
+
+    const webPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/fr/excursions/#webpage`,
+      'name': 'Excursions et Circuits Guidés au Maroc | Rents.ma',
+      'url': `${SITE_URL}/fr/excursions`,
+      'description':
+        'Découvrez des activités en plein air, sorties d’une journée et visites guidées authentiques au Maroc avec des guides locaux certifiés.',
+      'mainEntity': {
+        '@type': 'ItemList',
+        'numberOfItems': itemListElements.length,
+        'itemListElement': itemListElements,
+      },
+    };
 
     return (
       <MainLayout headerOnDark headerColor="white">
-        {/* Page Context Structured Data */}
         <Script
           type="application/ld+json"
-          id="excursions-page-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebPage",
-              "name": "Excursions au Maroc | Rents.ma",
-              "url": "https://rents.ma/fr/excursions",
-              "description":
-                "Découvrez des activités en plein air et des visites guidées authentiques au Maroc. Filtrez par destination touristique principale.",
-              "mainEntity": {
-                "@type": "ItemList",
-                "itemListElement": generateCityExcursionsListItems(topCitiesInMorocco),
-              },
-            }),
-          }}
+          id="excursions-webpage-structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
         />
-
         <Script
           type="application/ld+json"
           id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
+        <Script
+          type="application/ld+json"
+          id="faq-structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+
+        {/* Visually Hidden Semantic Heading */}
+        <h1 style={{ display: 'none' }}>
+          Meilleures Excursions, Circuits Guidés et Journées Découverte au Maroc
+        </h1>
 
         <ExcursionsView listingData={listingData} />
       </MainLayout>
@@ -141,9 +244,16 @@ export default async function ExcursionsPage() {
   } catch (error) {
     console.error('Error fetching Listing data:', error);
 
-    // Render layout wrapper safely even during backend downtime
     return (
       <MainLayout headerOnDark headerColor="white">
+        <Script
+          type="application/ld+json"
+          id="breadcrumb-structured-data"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <h1 style={{ display: 'none' }}>
+          Meilleures Excursions, Circuits Guidés et Journées Découverte au Maroc
+        </h1>
         <ExcursionsView listingData={null} />
       </MainLayout>
     );

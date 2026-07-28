@@ -219,6 +219,8 @@ protected function executeSearchQuery($searchKeyword, $page, $perPage, array $fa
                 'url'           => $listing->url,
                 'created_at'    => $listing->created_at,
                 'picture'       => $listing->picture,
+                'meta_description'    => $listing->meta_description,
+
 
                 'is_favorited'  => in_array($listing->id, $favoriteIds),
 
