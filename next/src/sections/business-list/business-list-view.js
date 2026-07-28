@@ -334,17 +334,7 @@ export default function BusinessListView() {
                                 keywordCategoryMap={keywordCategoryMap}
 
                                 onSearch={handleSearch}
-                                sx={{
-                                  color: { md: 'common.white' },
 
-                                  colorr: "white",
-
-                                  placeholderColor: {
-                                    xs: '#919EAB',
-                                    md: '#F4F6F8',
-                                  },
-
-                                  }}
                               />
 
 

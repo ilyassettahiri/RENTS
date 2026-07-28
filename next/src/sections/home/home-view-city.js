@@ -319,16 +319,7 @@ export default function HomeViewCity({listingData, params }) {
 
                     initialKeyword={getsearchKeyword}
                     keywordCategoryMap={keywordCategoryMap}
-                    sx={{
-                      color: { md: 'common.white' },
-                      colorr: "white",
-                      placeholderColor: {
-                        xs: '#919EAB',
-                        md: '#F4F6F8',
-                      },
 
-
-                      }}
                   />
 
 

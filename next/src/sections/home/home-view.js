@@ -312,18 +312,7 @@ export default function HomeView({ homeData }) {
                     onSearch={handleSearch}
                     categories={categories}
                     keywordCategoryMap={keywordCategoryMap}
-                    sx={{
-                      color: { md: 'white' },
 
-                      colorr: "white",
-
-                      placeholderColor: {
-                        xs: 'white',
-                        md: 'white',
-                      },
-
-
-                      }}
                   />
 
 

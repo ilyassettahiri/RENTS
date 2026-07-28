@@ -418,18 +418,7 @@ export default function HomeViewCategory({listingData, params,category}) {
                                 initialCategory={category}
                                 initialKeyword={getsearchKeyword}
                                 keywordCategoryMap={keywordCategoryMap}
-                                sx={{
-                                  color: { md: 'common.white' },
 
-                                  colorr: "white",
-
-                                  placeholderColor: {
-                                    xs: '#919EAB',
-                                    md: '#F4F6F8',
-                                  },
-
-
-                                  }}
                               />
 
 

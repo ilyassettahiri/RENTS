@@ -79,11 +79,7 @@ export default function SearchCategories({
                 p: '0 !important',
                 typography: 'body2',
                 fontWeight: 600,
-                color: 'text.primary',
-                '&::placeholder': {
-                  color: 'text.secondary',
-                  opacity: 0.7,
-                },
+
               },
             },
           }}
