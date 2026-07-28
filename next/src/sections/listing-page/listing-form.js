@@ -111,7 +111,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
       {/* Rate Header */}
       <Box
         sx={{
-          p: 3,
+          p: 2,
           pb: 2.5,
           bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
           borderBottom: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
@@ -124,10 +124,10 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
       </Box>
 
       {/* Form Content */}
-      <Stack spacing={3} sx={{ p: 3 }}>
+      <Stack spacing={5} sx={{ px: 2, py:4 }}>
         {/* Unified Input Box */}
         <Stack
-          spacing={1.5}
+          spacing={3}
           sx={{
             p: 1.5,
             borderRadius: 2.5,
@@ -140,7 +140,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             <Typography
               variant="caption"
               sx={{
-                mb: 0.75,
+                mb: 2,
                 display: 'block',
                 fontWeight: 600,
                 color: 'text.secondary',
@@ -167,7 +167,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               <Typography
                 variant="caption"
                 sx={{
-                  mb: 0.75,
+                  mb: 2,
                   display: 'block',
                   fontWeight: 600,
                   color: 'text.secondary',

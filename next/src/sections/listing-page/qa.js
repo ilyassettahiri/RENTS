@@ -107,17 +107,13 @@ export default function Qa({ qas }) {
 
                     <Box
                       sx={{
-                        width: 32,
-                        height: 32,
+                        width: 40,
+                        height: 40,
                         borderRadius: '50%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        bgcolor: (theme) =>
-                          isExpanded
-                            ? 'primary.main'
-                            : alpha(theme.palette.text.primary, 0.05),
-                        color: isExpanded ? 'common.white' : 'text.secondary',
+
                         transition: 'all 0.2s ease-in-out',
                       }}
                     >

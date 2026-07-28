@@ -52,6 +52,61 @@ export default function FilterTime({
     departureDay?.[1] ? new Date(departureDay[1]) : null,
   ];
 
+  // Shared date-picker styles for both Mobile Dialog and Desktop Popper
+  const pickerCalendarStyles = {
+    /* --- CALENDAR HEADER & MONTH TITLES --- */
+    '& .MuiPickersCalendarHeader-root': {
+      px: 1,
+      my: 0.5,
+    },
+    '& .MuiPickersCalendarHeader-label': {
+      fontWeight: 700,
+      fontSize: '0.95rem',
+    },
+
+    /* --- DAY HEADERS (Mon, Tue, Wed...) --- */
+    '& .MuiDayCalendar-weekDayLabel': {
+      fontWeight: 600,
+      color: 'text.secondary',
+      fontSize: '0.8rem',
+    },
+
+    /* --- AVAILABLE DATES --- */
+    '& .MuiPickersDay-root:not(.Mui-disabled):not(.Mui-selected)': {
+      color: 'text.primary',
+      fontWeight: 600,
+      borderRadius: '10px',
+      fontSize: '0.875rem',
+      '&:hover': {
+        bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
+        color: 'primary.main',
+      },
+    },
+
+    /* --- SELECTED DATE RANGE START/END --- */
+    '& .MuiDateRangePickerDay-day.Mui-selected': {
+      bgcolor: 'primary.main',
+      color: 'primary.contrastText',
+      fontWeight: 700,
+      borderRadius: '10px',
+      boxShadow: (th) => `0 4px 12px ${alpha(th.palette.primary.main, 0.4)}`,
+    },
+
+    /* --- RANGE HIGHLIGHT BETWEEN DATES --- */
+    '& .MuiDateRangePickerDay-rangeIntervalDayHighlight': {
+      bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
+    },
+
+    /* --- UNAVAILABLE / DISABLED DATES --- */
+    '& .MuiPickersDay-root.Mui-disabled': {
+      bgcolor: (th) => alpha(th.palette.grey[500], 0.1),
+      color: (th) => alpha(th.palette.text.disabled, 0.6),
+      borderRadius: '10px',
+      textDecoration: 'line-through',
+      opacity: 0.6,
+    },
+  };
+
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Box
@@ -103,9 +158,12 @@ export default function FilterTime({
                   [`& .${inputBaseClasses.input}`]: {
                     py: 0.75,
                     height: 'auto',
-                    typography: 'body2',
                     fontWeight: 600,
                     color: 'text.primary',
+                    fontSize: '16px !important', // Prevents iOS mobile auto-zoom
+                    [theme.breakpoints.up('sm')]: {
+                      fontSize: '14px !important',
+                    },
                     '&::placeholder': {
                       color: 'text.secondary',
                       opacity: 0.7,
@@ -114,6 +172,8 @@ export default function FilterTime({
                 },
               },
             },
+
+            // Desktop Popper Overlay Styling
             popper: {
               sx: {
                 '& .MuiPaper-root': {
@@ -124,42 +184,32 @@ export default function FilterTime({
                   borderColor: (th) => alpha(th.palette.divider, 0.15),
                   boxShadow: (th) =>
                     `0 16px 40px -4px ${alpha(th.palette.common.black, 0.16)}`,
+                  ...pickerCalendarStyles,
                 },
+              },
+            },
 
-                /* --- AVAILABLE DATES (HOVER STATE) --- */
-                '& .MuiPickersDay-root:not(.Mui-disabled):not(.Mui-selected)': {
-                  color: 'text.primary',
-                  fontWeight: 600,
-                  borderRadius: '10px',
-                  '&:hover': {
-                    bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
-                    color: 'primary.main',
+            // Mobile Dialog Sheet Styling
+            mobilePaper: {
+              sx: {
+                borderRadius: '24px',
+                p: 1,
+                maxHeight: '85vh',
+                '& .MuiPickersLayout-root': {
+                  bgcolor: 'background.paper',
+                },
+                // Action Buttons (Cancel / OK) bar at bottom
+                '& .MuiDialogActions-root': {
+                  px: 2,
+                  pb: 2,
+                  pt: 1,
+                  '& .MuiButton-root': {
+                    borderRadius: '12px',
+                    fontWeight: 700,
+                    px: 2.5,
                   },
                 },
-
-                /* --- SELECTED DATE RANGE (PRIMARY BLUE) --- */
-                '& .MuiDateRangePickerDay-day.Mui-selected': {
-                  bgcolor: 'primary.main',
-                  color: 'primary.contrastText',
-                  fontWeight: 700,
-                  borderRadius: '10px',
-                  boxShadow: (th) =>
-                    `0 4px 12px ${alpha(th.palette.primary.main, 0.4)}`,
-                },
-
-                /* --- RANGE HIGHLIGHT BETWEEN DATES --- */
-                '& .MuiDateRangePickerDay-rangeIntervalDayHighlight': {
-                  bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
-                },
-
-                /* --- UNAVAILABLE / DISABLED DATES (LIGHT GRAY) --- */
-                '& .MuiPickersDay-root.Mui-disabled': {
-                  bgcolor: (th) => alpha(th.palette.grey[500], 0.12),
-                  color: (th) => th.palette.grey[400],
-                  borderRadius: '10px',
-                  textDecoration: 'line-through',
-                  opacity: 0.7,
-                },
+                ...pickerCalendarStyles,
               },
             },
           }}

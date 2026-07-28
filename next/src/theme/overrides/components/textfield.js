@@ -67,6 +67,10 @@ export function textField(theme) {
         },
         input: {
           ...font.value,
+          fontSize: '16px', // 👈 Prevents iOS mobile viewport auto-zoom on focus
+          [theme.breakpoints.up('sm')]: {
+            fontSize: font.value.fontSize, // 👈 Restores body2 size for desktop/tablet
+          },
           '&::placeholder': {
             opacity: 1,
             color: color.placeholder,

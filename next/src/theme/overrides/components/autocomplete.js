@@ -14,8 +14,15 @@ export function autocomplete(theme) {
       styleOverrides: {
         root: {
           [`& .${inputBaseClasses.root}.${filledInputClasses.root}`]: {
-            paddingTop: theme.spacing(0.9), // Add padding top
-            paddingBottom: theme.spacing(0.9), // Add padding bottom
+            paddingTop: theme.spacing(0.9),
+            paddingBottom: theme.spacing(0.9),
+          },
+          // 🛑 FIX MOBILE ZOOM: Ensure Autocomplete native input is at least 16px on mobile
+          [`& .${autocompleteClasses.input}`]: {
+            fontSize: '16px',
+            [theme.breakpoints.up('sm')]: {
+              fontSize: theme.typography.body2.fontSize,
+            },
           },
           [`& span.${autocompleteClasses.tag}`]: {
             ...theme.typography.subtitle2,
