@@ -109,31 +109,18 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
       }}
     >
       {/* Rate Header */}
-      <Box
-        sx={{
-          p: 2,
-          pb: 2.5,
-          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-          borderBottom: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
-          textAlign: 'center',
-        }}
-      >
-        <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+
+        <Box sx={{ mt: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ProductPrice price={price} per={per} sx={{ typography: 'h2', fontWeight: 800 }} />
         </Box>
-      </Box>
+
 
       {/* Form Content */}
       <Stack spacing={5} sx={{ px: 2, py:4 }}>
         {/* Unified Input Box */}
         <Stack
           spacing={3}
-          sx={{
-            p: 1.5,
-            borderRadius: 2.5,
-            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-            border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
-          }}
+
         >
           {/* Date Range Selector */}
           <Box>

@@ -163,14 +163,14 @@ export default function ListingHeader({ tour, seller }) {
             alignItems="center"
             spacing={0.5}
             sx={{
-              px: 1.5,
-              py: 0.75,
+              px: 2,
+              py: 1.7,
               borderRadius: '20px',
               bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             }}
           >
             <LocationIcon width={18} height={18} />
-            <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            <Typography variant="caption" sx={{ fontWeight: 500 }}>
               {capitalizeFirstLetter(city)}
             </Typography>
           </Stack>
