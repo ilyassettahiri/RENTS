@@ -166,7 +166,7 @@ export default function ListingHeader({ tour, seller }) {
               px: 1.5,
               py: 0.75,
               borderRadius: '20px',
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             }}
           >
             <LocationIcon width={18} height={18} />
@@ -184,7 +184,7 @@ export default function ListingHeader({ tour, seller }) {
               px: 1.5,
               py: 0.75,
               borderRadius: '20px',
-              bgcolor: (theme) => alpha(theme.palette.amber?.[500] || '#FFAB00', 0.12),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             }}
           >
 
@@ -326,7 +326,7 @@ export default function ListingHeader({ tour, seller }) {
             sx={{
               flex: { xs: 1, sm: 'initial' },
               minWidth: { sm: 120 },
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
               color: 'primary.main',
               border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
               '&:hover': {
@@ -387,7 +387,7 @@ export default function ListingHeader({ tour, seller }) {
           component="a"
           href={`tel:${phone}`}
           sx={{
-            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             color: 'primary.main',
             textDecoration: 'none',
             '&:hover': {

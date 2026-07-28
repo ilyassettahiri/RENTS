@@ -65,7 +65,7 @@ export default function ReviewToolbar({
               px: 1.25,
               py: 0.25,
               borderRadius: '12px',
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
               color: 'primary.main',
               fontWeight: 700,
               fontSize: '0.85rem',

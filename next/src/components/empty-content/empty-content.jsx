@@ -29,7 +29,7 @@ export function EmptyContent({
         width: 1,
         borderRadius: '20px',
         ...(filled && {
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
           border: '1px dashed',
           borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
         }),

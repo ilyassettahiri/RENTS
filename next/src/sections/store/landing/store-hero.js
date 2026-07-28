@@ -227,7 +227,7 @@ export default function StoreHero({ StoreData }) {
                       borderRadius: '12px',
                       color: opencall ? 'primary.main' : 'text.secondary',
                       bgcolor: opencall ? alpha(theme.palette.primary.main, 0.1) : 'transparent',
-                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.08), color: 'primary.main' },
+                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.03), color: 'primary.main' },
                     }}
                   >
                     <Iconify icon="solar:phone-calling-bold-duotone" width={22} />
@@ -264,7 +264,7 @@ export default function StoreHero({ StoreData }) {
                       borderRadius: '12px',
                       color: openmap ? 'primary.main' : 'text.secondary',
                       bgcolor: openmap ? alpha(theme.palette.primary.main, 0.1) : 'transparent',
-                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.08), color: 'primary.main' },
+                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.03), color: 'primary.main' },
                     }}
                   >
                     <Iconify icon="solar:map-point-bold-duotone" width={22} />
@@ -279,7 +279,7 @@ export default function StoreHero({ StoreData }) {
                       borderRadius: '12px',
                       color: openShare ? 'primary.main' : 'text.secondary',
                       bgcolor: openShare ? alpha(theme.palette.primary.main, 0.1) : 'transparent',
-                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.08), color: 'primary.main' },
+                      '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.03), color: 'primary.main' },
                     }}
                   >
                     <Iconify icon="solar:share-bold-duotone" width={22} />

@@ -56,7 +56,7 @@ export default function ContactInfo() {
                   width: 44,
                   height: 44,
                   borderRadius: 2,
-                  bgcolor: alpha(theme.palette.primary.main, 0.08),
+                  bgcolor: alpha(theme.palette.primary.main, 0.03),
                   color: 'primary.main',
                   flexShrink: 0,
                 }}

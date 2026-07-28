@@ -57,7 +57,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
             displayEmpty
             sx={{
               borderRadius: '10px',
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
               fontSize: '0.875rem',
               fontWeight: 500,
               '& .MuiOutlinedInput-notchedOutline': {

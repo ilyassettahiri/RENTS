@@ -221,7 +221,7 @@ export default function ReviewItem({
                     ? alpha(theme.palette.primary.main, 0.08)
                     : 'transparent',
                 '&:hover': {
-                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
                 },
               }}
             >
@@ -243,7 +243,7 @@ export default function ReviewItem({
               sx={{
                 '& .MuiOutlinedInput-root': {
                   borderRadius: 2,
-                  bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
                 },
               }}
             />

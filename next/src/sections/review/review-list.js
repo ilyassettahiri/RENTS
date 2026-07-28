@@ -54,7 +54,7 @@ export default function ReviewList({ reviews, category, url }) {
           px: 3,
           textAlign: 'center',
           borderRadius: 3,
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
           border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
         }}
       >

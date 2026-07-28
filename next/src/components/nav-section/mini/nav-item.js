@@ -210,7 +210,7 @@ const StyledNavItem = styled(ListItemButton, {
       },
       ...(active && {
         fontWeight: theme.typography.fontWeightBold,
-        backgroundColor: alpha(theme.palette.primary.main, 0.08),
+        backgroundColor: alpha(theme.palette.primary.main, 0.03),
         color: lightMode ? theme.palette.primary.main : theme.palette.primary.light,
         '&:hover': {
           backgroundColor: alpha(theme.palette.primary.main, 0.16),

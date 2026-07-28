@@ -138,7 +138,7 @@ export default function StoreView({ params }) {
                 p: 1.5,
                 mb: 3,
                 borderRadius: '16px',
-                bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
                 border: '1px solid',
                 borderColor: (theme) => alpha(theme.palette.grey[500], 0.12),
               }}

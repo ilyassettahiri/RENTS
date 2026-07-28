@@ -309,7 +309,7 @@ export default function DashboardReservationsPage() {
             sx={{
               px: 2.5,
               pt: 1,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
               borderBottom: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
               '& .MuiTab-root': {
                 minHeight: 48,

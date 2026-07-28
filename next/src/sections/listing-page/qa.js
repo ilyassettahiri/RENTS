@@ -62,21 +62,17 @@ export default function Qa({ qas }) {
                   sx={{
                     borderRadius: '16px !important',
                     border: (theme) =>
-                      `1px solid ${
-                        isExpanded
-                          ? theme.palette.primary.main
-                          : alpha(theme.palette.grey[500], 0.2)
-                      }`,
+
+
+                           `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
+
+
                     boxShadow: 'none',
                     bgcolor: (theme) =>
                       isExpanded
                         ? alpha(theme.palette.primary.main, 0.02)
                         : 'background.paper',
-                    transition: (theme) =>
-                      theme.transitions.create(
-                        ['border-color', 'background-color', 'box-shadow'],
-                        { duration: 200 }
-                      ),
+
                     '&:before': { display: 'none' }, // Removes standard MUI divider line
                     '&:hover': {
                       borderColor: 'primary.main',
@@ -171,12 +167,8 @@ export default function Qa({ qas }) {
                   borderRadius: 2,
                   border: (theme) =>
                     `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
-                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-                  transition: 'all 0.2s ease-in-out',
-                  '&:hover': {
-                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06),
-                    transform: 'translateY(-2px)',
-                  },
+
+
                 }}
               >
                 <Box
@@ -188,10 +180,9 @@ export default function Qa({ qas }) {
                     flexShrink: 0,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    bgcolor: 'primary.main',
-                    color: 'common.white',
-                    boxShadow: (theme) =>
-                      `0 2px 6px ${alpha(theme.palette.primary.main, 0.35)}`,
+
+                    color: 'common.black',
+
                   }}
                 >
                   <Iconify icon="carbon:checkmark" width={16} />

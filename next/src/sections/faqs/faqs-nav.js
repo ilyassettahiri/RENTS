@@ -79,7 +79,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
                 fontSize: '0.875rem',
                 mb: 0.5,
                 '&.Mui-selected': {
-                  bgcolor: alpha(theme.palette.primary.main, 0.08),
+                  bgcolor: alpha(theme.palette.primary.main, 0.03),
                   color: 'primary.main',
                 },
               }}

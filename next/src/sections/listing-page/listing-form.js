@@ -131,7 +131,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           sx={{
             p: 1.5,
             borderRadius: 2.5,
-            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
           }}
         >

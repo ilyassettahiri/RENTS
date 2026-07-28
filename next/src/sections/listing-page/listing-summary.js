@@ -72,8 +72,8 @@ export default function ListingSummary({ specifications, description, category }
             sx={{
               p: { xs: 2.5, md: 3 },
               borderRadius: 2.5,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
-              border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+
+              border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
             }}
           >
             <Markdown content={description} />
@@ -136,7 +136,6 @@ function OverviewItem({ icon, label, text = '-' }) {
         width: '100%',
         boxSizing: 'border-box',
         borderRadius: 2,
-        border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
         bgcolor: 'background.paper',
         minWidth: 0, // Prevents flex children from stretching parent box
         transition: 'all 0.2s ease-in-out',
@@ -157,7 +156,7 @@ function OverviewItem({ icon, label, text = '-' }) {
           flexShrink: 0, // Icon won't compress when text is long
           alignItems: 'center',
           justifyContent: 'center',
-          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
           p: 1,
         }}
       >
