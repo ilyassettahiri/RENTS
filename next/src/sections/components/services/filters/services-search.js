@@ -175,22 +175,7 @@ export default function ServiceSearch({
         }}
       />
 
-      {/* Header */}
-      <Stack direction="row" alignItems="center" justifyContent="space-between">
-        <Typography variant="h6" sx={{ fontWeight: 800, fontSize: '1.25rem' }}>
-          {t('Filter Search') || 'Search Filters'}
-        </Typography>
-        <IconButton
-          onClick={mobileOpen.onFalse}
-          size="small"
-          sx={{
-            bgcolor: (th) => alpha(th.palette.grey[500], 0.08),
-            '&:hover': { bgcolor: (th) => alpha(th.palette.grey[500], 0.16) },
-          }}
-        >
-          <Iconify icon="mingcute:close-line" width={20} />
-        </IconButton>
-      </Stack>
+
 
       {/* Field 1: Large Search Keyword */}
       <Stack spacing={0.75}>
@@ -218,7 +203,7 @@ export default function ServiceSearch({
             mobileOpen={mobileOpen}
             placeholder={t('searchPlaceholder') || 'Search rentals, activities...'}
             onSearch={onSearch}
-            isMobile
+
           />
         </Box>
       </Stack>
@@ -247,7 +232,7 @@ export default function ServiceSearch({
             categories={categories}
             placeholder={t('categoryPlaceholder') || 'All Categories'}
             icon="category"
-            isMobile
+
           />
         </Box>
       </Stack>
@@ -276,7 +261,7 @@ export default function ServiceSearch({
             categories={cities}
             placeholder={t('cityPlaceholder') || 'Select City'}
             icon="location"
-            isMobile
+
           />
         </Box>
       </Stack>
@@ -290,8 +275,8 @@ export default function ServiceSearch({
         onClick={onSubmit}
         fullWidth
         sx={{
-          py: 1.75,
-          mt: 1,
+          py: 4,
+          mt: 2,
           borderRadius: '16px',
           fontWeight: 700,
           fontSize: '1rem',

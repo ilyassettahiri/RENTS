@@ -26,7 +26,7 @@ export default function SearchCategories({
   categories,
   placeholder,
   icon,
-  isMobile = false,
+
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -69,10 +69,10 @@ export default function SearchCategories({
               </InputAdornment>
             ),
             sx: {
-              py: isMobile ? 1 : 0.5,
+              py: 1 ,
               px: 1,
-              borderRadius: isMobile ? '12px' : '0px',
-              bgcolor: isMobile ? (th) => alpha(th.palette.grey[500], 0.08) : 'transparent',
+              borderRadius: '12px',
+              bgcolor: 'transparent',
               typography: 'body2',
               color: 'text.primary',
               '& input': {
@@ -108,5 +108,5 @@ SearchCategories.propTypes = {
     })
   ).isRequired,
   icon: PropTypes.string,
-  isMobile: PropTypes.bool,
+
 };

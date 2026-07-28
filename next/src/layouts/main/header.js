@@ -104,7 +104,7 @@ export default function Header({
       sx={{
         width: 1,
         height: 1,
-        px: { xs: 2, md: 3 },
+
       }}
     >
       {/* Mobile Drawer Trigger */}

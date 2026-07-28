@@ -22,7 +22,7 @@ export default function SearchKeyword({
   onSearch,
   placeholder,
   mobileOpen,
-  isMobile = false,
+
 }) {
   const theme = useTheme();
   const [inputValue, setInputValue] = useState('');
@@ -95,10 +95,10 @@ export default function SearchKeyword({
             ),
             endAdornment: null,
             sx: {
-              py: isMobile ? 1 : 0.5,
+              py: 1 ,
               px: 1,
-              borderRadius: isMobile ? '12px' : '0px',
-              bgcolor: isMobile ? (th) => alpha(th.palette.grey[500], 0.08) : 'transparent',
+              borderRadius: '12px',
+              bgcolor: 'transparent',
               typography: 'body2',
               color: 'text.primary',
               '& input': {
@@ -156,5 +156,5 @@ SearchKeyword.propTypes = {
   onSearch: PropTypes.func.isRequired,
   mobileOpen: PropTypes.object,
   placeholder: PropTypes.string,
-  isMobile: PropTypes.bool,
+
 };
