@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
 const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 // --- Helper Functions and Constants ---
-const topCitiesInMoroccoFr = [
+const topCitiesInMorocco = [
   { name: 'Marrakech', url: 'marrakech' },
   { name: 'Agadir', url: 'agadir' },
   { name: 'Casablanca', url: 'casablanca' },
@@ -44,11 +44,12 @@ function generateItemListStructuredData(listingData) {
       const urlSlug = attr.url || '';
       const citySlug = attr.city_slug || attr.city || 'morocco';
       const price = attr.price ? String(attr.price) : '0';
-      const picture = attr.picture
-        ? attr.picture.startsWith('http')
-          ? attr.picture
-          : `${imageBaseUrl}${attr.picture}`
-        : DEFAULT_IMAGE;
+
+      const rawPicture = attr.picture || DEFAULT_IMAGE;
+
+      const picture = rawPicture.startsWith('http')
+        ? rawPicture
+        : `${imageBaseUrl}${rawPicture}`;
 
       return {
         '@type': 'ListItem',

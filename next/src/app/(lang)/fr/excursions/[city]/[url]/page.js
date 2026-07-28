@@ -227,7 +227,7 @@ export default async function ExcursionPage({ params }) {
       'addressCountry': 'MA',
     },
     'url': `${SITE_URL}/fr/excursions/${city}/${url}`,
-    'telephone': attributes.phone ? (attributes.phone.startsWith('+') ? attributes.phone : `+212${attributes.phone}`) : '',
+    'telephone': attributes.phone ,
   };
 
   return (

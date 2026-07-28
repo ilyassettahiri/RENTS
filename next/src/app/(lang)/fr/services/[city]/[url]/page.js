@@ -188,7 +188,7 @@ export default async function ServicePage({ params }) {
         'postalCode': attributes.zip || '30000',
         'addressCountry': 'MA',
       },
-      'telephone': attributes.phone ? (attributes.phone.startsWith('+') ? attributes.phone : `+212${attributes.phone}`) : undefined,
+      'telephone': attributes.phone,
     },
     'areaServed': {
       '@type': 'City',
@@ -226,7 +226,7 @@ export default async function ServicePage({ params }) {
       'addressCountry': 'MA',
     },
     'url': `${SITE_URL}/fr/services/${city}/${url}`,
-    'telephone': attributes.phone ? (attributes.phone.startsWith('+') ? attributes.phone : `+212${attributes.phone}`) : '',
+    'telephone': attributes.phone ,
   };
 
   return (

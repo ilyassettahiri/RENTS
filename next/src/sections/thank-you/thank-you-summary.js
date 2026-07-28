@@ -1,6 +1,5 @@
 'use client';
 
-
 import { useEffect, useMemo, useContext } from 'react';
 import PropTypes from 'prop-types';
 import Stack from '@mui/material/Stack';
@@ -10,11 +9,11 @@ import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
-import { useTranslate } from 'src/locales/use-locales';
-
-import { AuthContext } from 'src/context/AuthContextProvider';
-
 import Alert from '@mui/material/Alert';
+
+import { useRouter } from 'src/routes/hooks'; // 👈 Added router hook import
+import { useTranslate } from 'src/locales/use-locales';
+import { AuthContext } from 'src/context/AuthContextProvider';
 
 import { fDate } from 'src/utils/format-time';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
@@ -22,6 +21,7 @@ import Iconify from 'src/components/iconify';
 import ThankYouInfo from './thank-you-info';
 
 export default function ThankYouSummary({ reservation }) {
+  const router = useRouter(); // 👈 Initialized router
   const { attributes } = reservation;
   const { isAuthenticated } = useContext(AuthContext);
   const { t } = useTranslate();
@@ -32,8 +32,6 @@ export default function ThankYouSummary({ reservation }) {
 
         {/* Pass the complete nested entity context down */}
         <ThankYouInfo reservation={reservation} />
-
-
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -85,12 +83,7 @@ export default function ThankYouSummary({ reservation }) {
           <LineItem icon="carbon:wallet" label="Amount Deposited Already" value={attributes.total_paid} isPrice />
         </Stack>
 
-
-
-
       </Stack>
-
-
 
         {!isAuthenticated && (
           <Alert
@@ -131,8 +124,6 @@ export default function ThankYouSummary({ reservation }) {
 
           </Alert>
         )}
-
-
 
     </Card>
   );

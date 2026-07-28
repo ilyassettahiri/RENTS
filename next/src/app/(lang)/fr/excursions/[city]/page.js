@@ -37,11 +37,14 @@ function generateItemListStructuredData(listingData, city, displayCity) {
     const title = attr.title || `Excursion à ${displayCity}`;
     const urlSlug = attr.url || '';
     const price = attr.price ? String(attr.price) : '0';
-    const picture = attr.picture
-      ? attr.picture.startsWith('http')
-        ? attr.picture
-        : `${imageBaseUrl}${attr.picture}`
-      : DEFAULT_IMAGE;
+
+
+    const rawPicture = attr.picture || DEFAULT_IMAGE;
+
+    const picture = rawPicture.startsWith('http')
+      ? rawPicture
+      : `${imageBaseUrl}${rawPicture}`;
+
 
     return {
       '@type': 'ListItem',

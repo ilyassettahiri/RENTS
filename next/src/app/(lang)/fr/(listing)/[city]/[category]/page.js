@@ -82,11 +82,11 @@ function generateItemListStructuredData(listingData, city, categoryKey) {
       currency = 'MAD',
     } = attributes;
 
-    const absoluteImage = picture
-      ? picture.startsWith('http')
-        ? picture
-        : `${imageBaseUrl}${picture}`
-      : 'https://rents.ma/android-chrome-512x512.png';
+    const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
+
+    const absoluteImage = rawPicture.startsWith('http')
+      ? rawPicture
+      : `${imageBaseUrl}${rawPicture}`;
 
     const itemUrl = `https://rents.ma/fr/${city}/${categoryKey}/${categoryKey}-for-rent/${url}`;
 

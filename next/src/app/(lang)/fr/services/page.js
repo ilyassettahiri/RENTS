@@ -6,7 +6,7 @@ import Script from 'next/script';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
 const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
-const topCitiesInMoroccoFr = [
+const topCitiesInMorocco = [
   { name: 'Marrakech', url: 'marrakech' },
   { name: 'Agadir', url: 'agadir' },
   { name: 'Casablanca', url: 'casablanca' },
@@ -55,11 +55,13 @@ function generateDynamicServicesItemList(listingData) {
     const slug = attr.url || '';
     const city = attr.city || 'morocco';
     const category = attr.category || 'services';
-    const picture = attr.picture
-      ? attr.picture.startsWith('http')
-        ? attr.picture
-        : `${imageBaseUrl}${attr.picture}`
-      : DEFAULT_IMAGE;
+
+    const rawPicture = attr.picture || DEFAULT_IMAGE;
+
+    const picture = rawPicture.startsWith('http')
+      ? rawPicture
+      : `${imageBaseUrl}${rawPicture}`;
+
 
     return {
       '@type': 'ListItem',
