@@ -52,7 +52,7 @@ export default function ListingSummary({ specifications, description, category }
               width: '100%',
               // minmax(0, 1fr) ensures rigid grid column widths that do not expand based on content
               gridTemplateColumns: {
-                xs: 'repeat(1, minmax(0, 1fr))',
+                xs: 'repeat(2, minmax(0, 1fr))',
                 sm: 'repeat(2, minmax(0, 1fr))',
                 md: 'repeat(2, minmax(0, 1fr))',
               },
@@ -69,12 +69,6 @@ export default function ListingSummary({ specifications, description, category }
       {description && (
         <Stack spacing={2}
 
-            sx={{
-              p: { xs: 2, md: 3 },
-
-
-
-            }}
 
         >
 
@@ -134,7 +128,7 @@ function OverviewItem({ icon, label, text = '-' }) {
       alignItems="center"
       spacing={{ xs: 1.25, sm: 2 }}
       sx={{
-        p: { xs: 1.5, sm: 2 },
+        py: { xs: 1.5, sm: 2 },
         width: '100%',
         boxSizing: 'border-box',
         borderRadius: 2,

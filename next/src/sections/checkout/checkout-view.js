@@ -315,7 +315,7 @@ export default function CheckoutView({ params }) {
 
           {/* Sidebar Summary */}
           <Grid xs={12} md={5}>
-            <Box sx={{ position: { md: 'sticky' }, top: 100 }}>
+            <Box sx={{ position: { md: 'sticky' }, }}>
               {isLoading ? (
                 <CheckOutSummarySkeleton category={category} />
               ) : (

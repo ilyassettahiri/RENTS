@@ -104,12 +104,7 @@ export default function ReviewToolbar({
               px: 3,
               fontWeight: 700,
               textTransform: 'none',
-              boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.28)}`,
-              transition: 'all 0.2s ease-in-out',
-              '&:hover': {
-                boxShadow: (theme) => `0 12px 24px ${alpha(theme.palette.primary.main, 0.38)}`,
-                transform: 'translateY(-1px)',
-              },
+
             }}
           >
             {t('WriteaReview')}

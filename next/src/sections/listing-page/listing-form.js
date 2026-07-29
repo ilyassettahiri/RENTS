@@ -232,20 +232,12 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             sessionStorage.setItem('guests', String(guests));
           }}
           sx={{
-            height: 52,
+            height: 60,
             borderRadius: 2,
             fontSize: '1rem',
             fontWeight: 700,
             textTransform: 'none',
-            boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.3)}`,
-            transition: 'all 0.2s ease-in-out',
-            '&:hover': {
-              boxShadow: (theme) => `0 12px 24px ${alpha(theme.palette.primary.main, 0.4)}`,
-              transform: 'translateY(-1px)',
-            },
-            '&:active': {
-              transform: 'scale(0.98)',
-            },
+
           }}
         >
           {t(action)}

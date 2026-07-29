@@ -139,7 +139,7 @@ export default function ListingHeader({ tour, seller }) {
         component="h1"
         sx={{
           fontWeight: 800,
-          lineHeight: 1.2,
+          lineHeight: 1.8,
           py:2,
           textAlign: { xs: 'left', md: 'left' },
 

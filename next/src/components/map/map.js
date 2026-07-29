@@ -199,7 +199,6 @@ export default function Map({ offices, sx, ...other }) {
               whiteSpace: 'nowrap',
               px: 1.75,
               py: 0.75,
-              boxShadow: (theme) => `0 4px 12px ${alpha(theme.palette.primary.main, 0.25)}`,
             }}
           >
             Directions

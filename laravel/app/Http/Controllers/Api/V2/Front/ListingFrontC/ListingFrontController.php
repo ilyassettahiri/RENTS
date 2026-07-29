@@ -534,7 +534,6 @@ class ListingFrontController extends JsonApiController
                                         'fuel'                         => $listingcategory->listable?->fuel,
                                         'clothing'                      => $listingcategory->listable?->clothing,
                                         'insurance'                     => $listingcategory->listable?->insurance,
-                                        'more details'                  => $listingcategory->listable?->more_details,
 
                                         // Numeric fields
                                         'year'                          => $listingcategory->listable?->year,
@@ -542,9 +541,10 @@ class ListingFrontController extends JsonApiController
                                         'engine'                     => $listingcategory->listable?->engine,
 
                                         // Boolean fields
-                                        'includes top box'              => (bool) $listingcategory->listable?->includes_top_box,
-                                        'has surf rack'                 => (bool) $listingcategory->listable?->has_surf_rack,
-                                        'requires motorcycle license'   => (bool) $listingcategory->listable?->requires_motorcycle_license,
+                                        'includes_top_box'              => (bool) $listingcategory->listable?->includes_top_box,
+                                        'has_surf_rack'                 => (bool) $listingcategory->listable?->has_surf_rack,
+                                        'requires_motorcycle_license'   => (bool) $listingcategory->listable?->requires_motorcycle_license,
+                                        'more_details'                  => $listingcategory->listable?->more_details,
 
 
                         ];

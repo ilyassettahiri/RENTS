@@ -1,18 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
-import InputAdornment from '@mui/material/InputAdornment';
+import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import { inputBaseClasses } from '@mui/material/InputBase';
 
-import { DateRangePicker } from '@mui/x-date-pickers-pro';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-
-import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -28,8 +27,14 @@ export default function FilterTime({
   const theme = useTheme();
   const { t } = useTranslation();
 
+  const [openStart, setOpenStart] = useState(false);
+  const [openEnd, setOpenEnd] = useState(false);
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
+  const startDate = departureDay?.[0] ? new Date(departureDay[0]) : null;
+  const endDate = departureDay?.[1] ? new Date(departureDay[1]) : null;
 
   const shouldDisableDate = (date) => {
     if (date < today) {
@@ -42,19 +47,18 @@ export default function FilterTime({
     return disabledDateRanges.some((range) => date >= range.start && date <= range.end);
   };
 
-  const localeText = {
-    start: t('StartDate') || 'Check-in',
-    end: t('EndDate') || 'Check-out',
+  const handleStartChange = (newStart) => {
+    const updatedEnd = endDate && newStart > endDate ? null : endDate;
+    onChangeDepartureDay([newStart, updatedEnd]);
+    setOpenStart(false);
   };
 
-  const formattedValue = [
-    departureDay?.[0] ? new Date(departureDay[0]) : null,
-    departureDay?.[1] ? new Date(departureDay[1]) : null,
-  ];
+  const handleEndChange = (newEnd) => {
+    onChangeDepartureDay([startDate, newEnd]);
+    setOpenEnd(false);
+  };
 
-  // Shared date-picker styles for both Mobile Dialog and Desktop Popper
   const pickerCalendarStyles = {
-    /* --- CALENDAR HEADER & MONTH TITLES --- */
     '& .MuiPickersCalendarHeader-root': {
       px: 1,
       my: 0.5,
@@ -63,15 +67,11 @@ export default function FilterTime({
       fontWeight: 700,
       fontSize: '0.95rem',
     },
-
-    /* --- DAY HEADERS (Mon, Tue, Wed...) --- */
     '& .MuiDayCalendar-weekDayLabel': {
       fontWeight: 600,
       color: 'text.secondary',
       fontSize: '0.8rem',
     },
-
-    /* --- AVAILABLE DATES --- */
     '& .MuiPickersDay-root:not(.Mui-disabled):not(.Mui-selected)': {
       color: 'text.primary',
       fontWeight: 600,
@@ -82,28 +82,63 @@ export default function FilterTime({
         color: 'primary.main',
       },
     },
-
-    /* --- SELECTED DATE RANGE START/END --- */
-    '& .MuiDateRangePickerDay-day.Mui-selected': {
+    '& .MuiPickersDay-root.Mui-selected': {
       bgcolor: 'primary.main',
       color: 'primary.contrastText',
       fontWeight: 700,
       borderRadius: '10px',
       boxShadow: (th) => `0 4px 12px ${alpha(th.palette.primary.main, 0.4)}`,
     },
-
-    /* --- RANGE HIGHLIGHT BETWEEN DATES --- */
-    '& .MuiDateRangePickerDay-rangeIntervalDayHighlight': {
-      bgcolor: (th) => alpha(th.palette.primary.main, 0.12),
-    },
-
-    /* --- UNAVAILABLE / DISABLED DATES --- */
     '& .MuiPickersDay-root.Mui-disabled': {
       bgcolor: (th) => alpha(th.palette.grey[500], 0.1),
       color: (th) => alpha(th.palette.text.disabled, 0.6),
       borderRadius: '10px',
       textDecoration: 'line-through',
       opacity: 0.6,
+    },
+  };
+
+  const sharedSlotProps = {
+    popper: {
+      sx: {
+        '& .MuiPaper-root': {
+          borderRadius: '20px',
+          mt: 1.5,
+          p: 1.5,
+          border: '1px solid',
+          borderColor: (th) => alpha(th.palette.divider, 0.15),
+          boxShadow: (th) =>
+            `0 16px 40px -4px ${alpha(th.palette.common.black, 0.16)}`,
+          ...pickerCalendarStyles,
+        },
+      },
+    },
+    desktopPaper: {
+      sx: {
+        borderRadius: '20px',
+        ...pickerCalendarStyles,
+      },
+    },
+    mobilePaper: {
+      sx: {
+        borderRadius: '24px',
+        p: 1,
+        maxHeight: '85vh',
+        '& .MuiPickersLayout-root': {
+          bgcolor: 'background.paper',
+        },
+        '& .MuiDialogActions-root': {
+          px: 2,
+          pb: 2,
+          pt: 1,
+          '& .MuiButton-root': {
+            borderRadius: '12px',
+            fontWeight: 700,
+            px: 2.5,
+          },
+        },
+        ...pickerCalendarStyles,
+      },
     },
   };
 
@@ -114,11 +149,12 @@ export default function FilterTime({
           width: 1,
           display: 'flex',
           alignItems: 'center',
+          gap: 1,
           borderRadius: isMobile ? '16px' : '50px',
           bgcolor: isMobile
             ? (th) => alpha(th.palette.grey[500], 0.08)
             : 'transparent',
-          px: 1,
+          px: 1.5,
           py: 0.5,
           transition: theme.transitions.create(['background-color', 'box-shadow']),
           '&:hover': {
@@ -129,38 +165,48 @@ export default function FilterTime({
           ...sx,
         }}
       >
-        <DateRangePicker
-          value={formattedValue}
-          onChange={onChangeDepartureDay}
+        {/* START DATE (CHECK-IN) */}
+        <DatePicker
+          open={openStart}
+          onOpen={() => setOpenStart(true)}
+          onClose={() => setOpenStart(false)}
+          label={t('StartDate') || 'Check-in'}
+          value={startDate}
+          onChange={handleStartChange}
           minDate={minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
-          localeText={localeText}
+          format="MM/dd/yyyy"
+          slots={{
+            openPickerIcon: () => null,
+          }}
           slotProps={{
+            ...sharedSlotProps,
+            field: {
+              clearable: false,
+            },
             textField: {
               fullWidth: true,
               variant: 'standard',
+              onClick: () => setOpenStart(true),
+              InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
+              inputProps: {
+                placeholder: 'MM/DD/YYYY',
+              },
               InputProps: {
                 disableUnderline: true,
-                startAdornment: (
-                  <InputAdornment position="start" sx={{ ml: 1, mr: 0.5 }}>
-                    <Iconify
-                      icon="solar:calendar-bold-duotone"
-                      width={20}
-                      sx={{ color: 'text.secondary' }}
-                    />
-                  </InputAdornment>
-                ),
                 sx: {
+                  cursor: 'pointer',
                   typography: 'body2',
                   color: 'text.primary',
                   fontWeight: 600,
                   [`& .${inputBaseClasses.input}`]: {
+                    cursor: 'pointer',
                     py: 0.75,
                     height: 'auto',
                     fontWeight: 600,
                     color: 'text.primary',
-                    fontSize: '16px !important', // Prevents iOS mobile auto-zoom
+                    fontSize: '16px !important',
                     [theme.breakpoints.up('sm')]: {
                       fontSize: '14px !important',
                     },
@@ -172,58 +218,70 @@ export default function FilterTime({
                 },
               },
             },
+          }}
+          sx={{ flex: 1 }}
+        />
 
-            // Desktop Popper Overlay Styling
-            popper: {
-              sx: {
-                '& .MuiPaper-root': {
-                  borderRadius: '20px',
-                  mt: 1.5,
-                  p: 1.5,
-                  border: '1px solid',
-                  borderColor: (th) => alpha(th.palette.divider, 0.15),
-                  boxShadow: (th) =>
-                    `0 16px 40px -4px ${alpha(th.palette.common.black, 0.16)}`,
-                  ...pickerCalendarStyles,
-                },
-              },
+        {/* SEPARATOR */}
+        <Typography variant="body2" sx={{ color: 'text.disabled', px: 0.5 }}>
+          –
+        </Typography>
+
+        {/* END DATE (CHECK-OUT) */}
+        <DatePicker
+          open={openEnd}
+          onOpen={() => setOpenEnd(true)}
+          onClose={() => setOpenEnd(false)}
+          label={t('EndDate') || 'Check-out'}
+          value={endDate}
+          onChange={handleEndChange}
+          minDate={startDate || minDate}
+          maxDate={maxDate}
+          shouldDisableDate={shouldDisableDate}
+          format="MM/dd/yyyy"
+          slots={{
+            openPickerIcon: () => null,
+          }}
+          slotProps={{
+            ...sharedSlotProps,
+            field: {
+              clearable: false,
             },
-
-            // Mobile Dialog Sheet Styling
-            mobilePaper: {
-              sx: {
-                borderRadius: '24px',
-                p: 1,
-                maxHeight: '85vh',
-                '& .MuiPickersLayout-root': {
-                  bgcolor: 'background.paper',
-                },
-                // Action Buttons (Cancel / OK) bar at bottom
-                '& .MuiDialogActions-root': {
-                  px: 2,
-                  pb: 2,
-                  pt: 1,
-                  '& .MuiButton-root': {
-                    borderRadius: '12px',
-                    fontWeight: 700,
-                    px: 2.5,
+            textField: {
+              fullWidth: true,
+              variant: 'standard',
+              onClick: () => setOpenEnd(true),
+              InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
+              inputProps: {
+                placeholder: 'MM/DD/YYYY',
+              },
+              InputProps: {
+                disableUnderline: true,
+                sx: {
+                  cursor: 'pointer',
+                  typography: 'body2',
+                  color: 'text.primary',
+                  fontWeight: 600,
+                  [`& .${inputBaseClasses.input}`]: {
+                    cursor: 'pointer',
+                    py: 0.75,
+                    height: 'auto',
+                    fontWeight: 600,
+                    color: 'text.primary',
+                    fontSize: '16px !important',
+                    [theme.breakpoints.up('sm')]: {
+                      fontSize: '14px !important',
+                    },
+                    '&::placeholder': {
+                      color: 'text.secondary',
+                      opacity: 0.7,
+                    },
                   },
                 },
-                ...pickerCalendarStyles,
               },
             },
           }}
-          sx={{
-            width: 1,
-            '& .MuiMultiInputDateRangeField-root': {
-              alignItems: 'center',
-            },
-            '& .MuiInputLabel-root': {
-              typography: 'body2',
-              fontWeight: 500,
-              color: 'text.secondary',
-            },
-          }}
+          sx={{ flex: 1 }}
         />
       </Box>
     </LocalizationProvider>
