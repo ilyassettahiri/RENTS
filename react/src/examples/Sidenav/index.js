@@ -35,6 +35,7 @@ function Sidenav({
   reservationUpcoming = 0, 
   reservationCheckout = 0, 
   reservationCurrently = 0, 
+  reservationCanceled = 0, 
   
   ...rest 
 }) {
@@ -72,12 +73,17 @@ function Sidenav({
   const getCount = (key) => {
     switch (key) {
       
-      case "Upcoming":
-        return reservationUpcoming;
-      case "Ending Today":
-        return reservationCheckout;
       case "Active":
         return reservationCurrently;
+
+      case "Upcoming":
+        return reservationUpcoming;
+
+      case "Ending Today":
+        return reservationCheckout;
+
+      case "Canceled":
+        return reservationCanceled;
       
       default:
         return undefined;
@@ -254,6 +260,7 @@ Sidenav.propTypes = {
   reservationUpcoming: PropTypes.number,
   reservationCheckout: PropTypes.number,
   reservationCurrently: PropTypes.number,
+  reservationCanceled: PropTypes.number,
   
 };
 

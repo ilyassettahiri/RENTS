@@ -15,6 +15,10 @@ import DetailReservation from "admin/reservation/all/detail-reservation";
 
 
 import ListCheckingOut from "admin/reservation/checking-out";
+
+import ListCanceled from "admin/reservation/canceled";
+
+
 import DetailCheckingOut from "admin/reservation/checking-out/detail-checking-out";
 
 
@@ -22,7 +26,7 @@ import ListCurrentlyHosting from "admin/reservation/active";
 import DetailCurrentlyHosting from "admin/reservation/active/detail-currently-hosting";
 
 
-import Tracking from "admin/reservation/tracking";
+
 
 import ListUpcoming from "admin/reservation/upcoming";
 import DetailUpcoming from "admin/reservation/upcoming/detail-upcoming";
@@ -229,6 +233,14 @@ const routes = [
         key: "checking-out",
         route: "/reservation/checking-out",
         component: <ListCheckingOut />,
+      },
+
+
+      {
+        name: "Canceled",
+        key: "canceled",
+        route: "/reservation/canceled",
+        component: <ListCanceled />,
       },
       
       // {

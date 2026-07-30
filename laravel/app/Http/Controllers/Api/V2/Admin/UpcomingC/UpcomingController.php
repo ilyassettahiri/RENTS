@@ -14,7 +14,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 class UpcomingController extends JsonApiController
 {
     /**
-     * Display a listing of upcoming/pending reservations for the authenticated seller.
+     * Display a listing of upcoming/upcoming reservations for the authenticated seller.
      */
     public function index(JsonApiRoute $route, Store $store)
     {
@@ -23,7 +23,7 @@ class UpcomingController extends JsonApiController
         // High-speed multi-tenant isolation using seller_id
         $reservations = Reservation::with(['listing', 'customer'])
             ->where('seller_id', $user->id)
-            ->where('status', 'pending')
+            ->where('status', 'upcoming')
             ->orderBy('created_at', 'desc')
             ->get();
 

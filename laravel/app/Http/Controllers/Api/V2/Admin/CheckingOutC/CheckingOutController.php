@@ -14,7 +14,7 @@ use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 class CheckingOutController extends JsonApiController
 {
     /**
-     * Display a listing of reservations currently in the 'checking out' pipeline state.
+     * Display a listing of reservations currently in the 'ending_today' pipeline state.
      */
     public function index(JsonApiRoute $route, Store $store)
     {
@@ -23,7 +23,7 @@ class CheckingOutController extends JsonApiController
         // High-speed multi-tenant isolation using seller_id
         $reservations = Reservation::with(['listing', 'customer'])
             ->where('seller_id', $user->id)
-            ->where('status', 'checking out')
+            ->where('status', 'ending_today')
             ->orderBy('created_at', 'desc')
             ->get();
 
