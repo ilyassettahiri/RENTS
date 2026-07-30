@@ -30,28 +30,15 @@ use App\JsonApi\V2\Conversations\ConversationSchema;
 use App\JsonApi\V2\Reviewreplys\ReviewreplySchema;
 
 
-use App\JsonApi\V2\Checkingouts\CheckingoutSchema;
-use App\JsonApi\V2\Upcomings\UpcomingSchema;
+use App\JsonApi\V2\Reservationendingtoday\ReservationendingtodaySchema;
+use App\JsonApi\V2\Reservationupcoming\ReservationupcomingSchema;
 
-use App\JsonApi\V2\Currentlyhostings\CurrentlyhostingSchema;
+use App\JsonApi\V2\Reservationactive\ReservationactiveSchema;
+
+use App\JsonApi\V2\Reservationcompleted\ReservationcompletedSchema;
 
 
 use App\JsonApi\V2\Reservations\ReservationSchema;
-use App\JsonApi\V2\Activities\ActivitySchema;
-use App\JsonApi\V2\Apartments\ApartmentSchema;
-use App\JsonApi\V2\Boats\BoatSchema;
-use App\JsonApi\V2\Caravans\CaravanSchema;
-use App\JsonApi\V2\Cars\CarSchema;
-
-use App\JsonApi\V2\Motos\MotoSchema;
-use App\JsonApi\V2\Riads\RiadSchema;
-use App\JsonApi\V2\Scooters\ScooterSchema;
-use App\JsonApi\V2\Services\ServiceSchema;
-use App\JsonApi\V2\Surfs\SurfSchema;
-use App\JsonApi\V2\Taxiaeroports\TaxiaeroportSchema;
-use App\JsonApi\V2\Transportations\TransportationSchema;
-use App\JsonApi\V2\Velos\VeloSchema;
-use App\JsonApi\V2\Villas\VillaSchema;
 
 use App\JsonApi\V2\Onlinestores\OnlinestoreSchema;
 
@@ -70,7 +57,6 @@ use App\JsonApi\V2\Businesslists\BusinesslistSchema;
 use App\JsonApi\V2\Cancelleds\CancelledSchema;
 use App\JsonApi\V2\Checkouts\CheckoutSchema;
 use App\JsonApi\V2\Completedfronts\CompletedfrontSchema;
-use App\JsonApi\V2\Completeds\CompletedSchema;
 use App\JsonApi\V2\Contacts\ContactSchema;
 use App\JsonApi\V2\Currentlyhostingfronts\CurrentlyhostingfrontSchema;
 use App\JsonApi\V2\Dashboardfronts\DashboardfrontSchema;
@@ -90,7 +76,7 @@ use App\JsonApi\V2\Payments\PaymentSchema;
 use App\JsonApi\V2\Plans\PlanSchema;
 use App\JsonApi\V2\Reservationfronts\ReservationfrontSchema;
 use App\JsonApi\V2\Reviewfronts\ReviewfrontSchema;
-use App\JsonApi\V2\Servicepages\ServicepageSchema;
+
 use App\JsonApi\V2\Stores\StoreSchema;
 use App\JsonApi\V2\Termconditions\TermconditionSchema;
 use App\JsonApi\V2\Thankyous\ThankyouSchema;
@@ -147,11 +133,13 @@ class Server extends BaseServer
             TagSchema::class,
             UserSchema::class,
 
-            UpcomingSchema::class,
+            ReservationupcomingSchema::class,
 
-            CheckingoutSchema::class,
+            ReservationendingtodaySchema::class,
+            ReservationcompletedSchema::class,
 
-            CurrentlyhostingSchema::class,
+
+            ReservationactiveSchema::class,
 
             ReservationSchema::class,
             ReviewSchema::class,
@@ -168,21 +156,6 @@ class Server extends BaseServer
             TeamSchema::class,
 
             ListingSchema::class,
-            ActivitySchema::class,
-            ApartmentSchema::class,
-            BoatSchema::class,
-            CaravanSchema::class,
-            CarSchema::class,
-
-            MotoSchema::class,
-            RiadSchema::class,
-            ScooterSchema::class,
-            ServiceSchema::class,
-            SurfSchema::class,
-            TaxiaeroportSchema::class,
-            TransportationSchema::class,
-            VeloSchema::class,
-            VillaSchema::class,
 
 
 
@@ -198,7 +171,7 @@ class Server extends BaseServer
             CancelledSchema::class,
             CheckoutSchema::class,
             CompletedfrontSchema::class,
-            CompletedSchema::class,
+
             ContactSchema::class,
             CurrentlyhostingfrontSchema::class,
             DashboardfrontSchema::class,
@@ -219,7 +192,6 @@ class Server extends BaseServer
             ReservationfrontSchema::class,
             ReviewfrontSchema::class,
             SecuritySchema::class,
-            ServicepageSchema::class,
             StoreSchema::class,
             TermconditionSchema::class,
             ThankyouSchema::class,

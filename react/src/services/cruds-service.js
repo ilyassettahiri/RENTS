@@ -300,23 +300,28 @@ class CrudService {
 
   
        // Reservation requests
-    getUpcomings = async () => {
-      const upcomingsEndpoint = "upcomings";
-      return await HttpService.get(upcomingsEndpoint);
+    getUpcoming = async () => {
+      const upcomingEndpoint = "reservationupcomings";
+      return await HttpService.get(upcomingEndpoint);
     };
 
 
-    getCheckingOuts = async () => {
-      const checkingoutsEndpoint = "checkingouts";
+    getReservationEndingToday = async () => {
+      const checkingoutsEndpoint = "reservationendingtodays";
       return await HttpService.get(checkingoutsEndpoint);
     };
 
 
-    getCurrentlyHostings = async () => {
-      const currentlyhostingsEndpoint = "currentlyhostings";
+    getReservationActive= async () => {
+      const currentlyhostingsEndpoint = "reservationactives";
       return await HttpService.get(currentlyhostingsEndpoint);
     };
 
+
+    getReservationCompleted= async () => {
+      const currentlyhostingsEndpoint = "reservationcompleteds";
+      return await HttpService.get(currentlyhostingsEndpoint);
+    };
 
 
 

@@ -33,9 +33,9 @@ function Sidenav({
   hasStore,
  
   reservationUpcoming = 0, 
-  reservationCheckout = 0, 
-  reservationCurrently = 0, 
-  reservationCanceled = 0, 
+  reservationEndingToday = 0, 
+  reservationActive = 0, 
+  reservationCompleted = 0, 
   
   ...rest 
 }) {
@@ -74,16 +74,16 @@ function Sidenav({
     switch (key) {
       
       case "Active":
-        return reservationCurrently;
+        return reservationActive;
 
       case "Upcoming":
         return reservationUpcoming;
 
       case "Ending Today":
-        return reservationCheckout;
+        return reservationEndingToday;
 
-      case "Canceled":
-        return reservationCanceled;
+      case "Completed":
+        return reservationCompleted;
       
       default:
         return undefined;
@@ -258,9 +258,9 @@ Sidenav.propTypes = {
   hasStore: PropTypes.bool.isRequired, 
   
   reservationUpcoming: PropTypes.number,
-  reservationCheckout: PropTypes.number,
-  reservationCurrently: PropTypes.number,
-  reservationCanceled: PropTypes.number,
+  reservationEndingToday: PropTypes.number,
+  reservationActive: PropTypes.number,
+  reservationCompleted: PropTypes.number,
   
 };
 

@@ -245,9 +245,9 @@ function ListUpcoming() {
         } else if (params.value === 'draft') {
           color = 'warning';
           badgeContent = 'Draft';
-        } else if (params.value === 'pending') {
-          color = 'success';
-          badgeContent = 'Pending';
+        } else if (params.value === 'upcoming') {
+          color = 'warning';
+          badgeContent = 'Upcoming';
         }
     
         return (

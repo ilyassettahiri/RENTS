@@ -89,7 +89,7 @@ const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
 
 
 
-function Active() {
+function ListActive() {
   const { t } = useTranslation();
 
   let { state } = useLocation();
@@ -122,7 +122,7 @@ function Active() {
     // Use React Query to fetch data
     const { data: listingsData, isLoading, error } = useQuery({
       queryKey: ['currentlyHostings'],
-      queryFn: () => CrudService.getCurrentlyHostings(),
+      queryFn: () => CrudService.getReservationActive(),
       onError: (error) => {
         console.error('Failed to fetch currently hosting data:', error);
       },
@@ -475,7 +475,7 @@ function Active() {
   );
 }
 
-export default Active;
+export default ListActive;
 
 
 

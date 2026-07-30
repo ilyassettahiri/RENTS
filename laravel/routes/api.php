@@ -39,14 +39,14 @@ use App\Http\Controllers\Api\V2\Admin\AnalyticsC\DetailAnalyticsController;
 use App\Http\Controllers\Api\V2\Admin\AnalyticsC\AnalyticsController;
 use App\Http\Controllers\Api\V2\Admin\BoostedC\DetailBoostedController;
 use App\Http\Controllers\Api\V2\Admin\BoostedC\BoostedController;
-use App\Http\Controllers\Api\V2\Admin\CheckingOutC\DetailCheckingOutController;
-use App\Http\Controllers\Api\V2\Admin\CheckingOutC\CheckingOutController;
+use App\Http\Controllers\Api\V2\Admin\ReservationEndingToday\DetailReservationEndingTodayController;
+use App\Http\Controllers\Api\V2\Admin\ReservationEndingToday\ReservationEndingTodayController;
 use App\Http\Controllers\Api\V2\Admin\CollectionC\DetailCollectionController;
 use App\Http\Controllers\Api\V2\Admin\CollectionC\CollectionController;
-use App\Http\Controllers\Api\V2\Admin\CompletedC\DetailCompletedController;
-use App\Http\Controllers\Api\V2\Admin\CompletedC\CompletedController;
-use App\Http\Controllers\Api\V2\Admin\CurrentlyHostingC\DetailCurrentlyHostingController;
-use App\Http\Controllers\Api\V2\Admin\CurrentlyHostingC\CurrentlyHostingController;
+use App\Http\Controllers\Api\V2\Admin\ReservationCompleted\DetailReservationCompletedController;
+use App\Http\Controllers\Api\V2\Admin\ReservationCompleted\ReservationCompletedController;
+use App\Http\Controllers\Api\V2\Admin\ReservationActive\DetailReservationActiveController;
+use App\Http\Controllers\Api\V2\Admin\ReservationActive\ReservationActiveController;
 use App\Http\Controllers\Api\V2\Admin\CustomerC\CustomerController;
 use App\Http\Controllers\Api\V2\Admin\CustomerC\DetailCustomerController;
 use App\Http\Controllers\Api\V2\Admin\DashboardC\DashboardController;
@@ -82,8 +82,8 @@ use App\Http\Controllers\Api\V2\Admin\TeamC\DetailTeamController;
 use App\Http\Controllers\Api\V2\Admin\TeamC\TeamController;
 use App\Http\Controllers\Api\V2\Admin\TrackingC\DetailTrackingController;
 use App\Http\Controllers\Api\V2\Admin\TrackingC\TrackingController;
-use App\Http\Controllers\Api\V2\Admin\UpcomingC\DetailUpcomingController;
-use App\Http\Controllers\Api\V2\Admin\UpcomingC\UpcomingController;
+use App\Http\Controllers\Api\V2\Admin\ReservationUpcoming\DetailReservationUpcomingController;
+use App\Http\Controllers\Api\V2\Admin\ReservationUpcoming\ReservationUpcomingController;
 
 
 use App\Http\Requests\CustomEmailVerificationRequest;
@@ -224,10 +224,10 @@ JsonApiRoute::server('v2')
 
         // Booking Pipelines (Seller/Admin Engine)
         $server->resource('reservations', ReservationController::class);
-        $server->resource('upcomings', UpcomingController::class);
-        $server->resource('checkingouts', CheckingOutController::class);
-        $server->resource('currentlyhostings', CurrentlyHostingController::class);
-        $server->resource('completeds', CompletedController::class);
+        $server->resource('reservationupcomings', ReservationUpcomingController::class);
+        $server->resource('reservationactives', ReservationActiveController::class);
+        $server->resource('reservationendingtodays', ReservationEndingTodayController::class);
+        $server->resource('reservationcompleteds', ReservationCompletedController::class);
         $server->resource('customers', CustomerController::class);
         $server->resource('reviews', ReviewController::class);
         $server->resource('dashboards', DashboardController::class);
@@ -243,6 +243,8 @@ JsonApiRoute::server('v2')
         $server->resource('teams', TeamController::class);
         $server->resource('trackings', TrackingController::class);
         $server->resource('helps', HelpController::class);
+
+
 
         // Client Panel Private Views
         $server->resource('accountfronts', AccountFrontController::class);
@@ -351,8 +353,7 @@ JsonApiRoute::server('v2')
 
         $server->resource('homes', HomeController::class);
         $server->resource('listingfronts', ListingFrontController::class);
-        $server->resource('services', ServiceController::class);
-        $server->resource('servicepages', ServicePageController::class);
+
         $server->resource('stores', StoreController::class);
         $server->resource('termconditions', TermConditionController::class);
         $server->resource('thankyous', ThankYouController::class);

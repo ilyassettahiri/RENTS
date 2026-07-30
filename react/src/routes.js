@@ -14,16 +14,16 @@ import CreateReservation from "admin/reservation/all/create-reservation";
 import DetailReservation from "admin/reservation/all/detail-reservation";
 
 
-import ListCheckingOut from "admin/reservation/checking-out";
+import ListEndingToday from "admin/reservation/ending-today";
 
-import ListCanceled from "admin/reservation/canceled";
-
-
-import DetailCheckingOut from "admin/reservation/checking-out/detail-checking-out";
+import ListCompleted from "admin/reservation/completed";
 
 
-import ListCurrentlyHosting from "admin/reservation/active";
-import DetailCurrentlyHosting from "admin/reservation/active/detail-currently-hosting";
+import DetailEndingToday from "admin/reservation/ending-today/detail-ending-today";
+
+
+import ListActive from "admin/reservation/active";
+import DetailActive from "admin/reservation/active/detail-active";
 
 
 
@@ -75,7 +75,6 @@ import Verification from "admin/verification";
 import DetailCollection from "admin/listing/collection/detail-collection";
 
 
-import ListCompleted from "admin/listing/completed";
 import EditCompleted from "admin/listing/completed/edit-completed";
 
 
@@ -217,7 +216,7 @@ const routes = [
         name: "Active",
         key: "active",
         route: "/reservation/active",
-        component: <ListCurrentlyHosting />,
+        component: <ListActive />,
       },
 
       {
@@ -230,17 +229,17 @@ const routes = [
       
       {
         name: "Ending Today",
-        key: "checking-out",
-        route: "/reservation/checking-out",
-        component: <ListCheckingOut />,
+        key: "ending-today",
+        route: "/reservation/ending-today",
+        component: <ListEndingToday />,
       },
 
 
       {
-        name: "Canceled",
-        key: "canceled",
-        route: "/reservation/canceled",
-        component: <ListCanceled />,
+        name: "Completed",
+        key: "completed",
+        route: "/reservation/completed",
+        component: <ListCompleted />,
       },
       
       // {
@@ -421,17 +420,17 @@ const routes = [
       
       {
         name: "Detail Checking Out",
-        key: "detail-checking-out",
-        route: "/reservation/detail-checking-out/:id",
-        component: <DetailCheckingOut />,
+        key: "detail-ending-today",
+        route: "/reservation/detail-ending-today/:id",
+        component: <DetailEndingToday />,
       },
 
     
       {
         name: "Detail Currently Hosting",
         key: "detail-currently-hosting",
-        route: "/reservation/detail-currently-hosting/:id",
-        component: <DetailCurrentlyHosting />,
+        route: "/reservation/detail-active/:id",
+        component: <DetailActive />,
       },
 
 
