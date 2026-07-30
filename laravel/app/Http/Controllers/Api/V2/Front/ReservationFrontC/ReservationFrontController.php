@@ -269,7 +269,7 @@ class ReservationFrontController extends Controller
 
         // 🚦 4. Operational Status Rules
         // New bookings default to 'pending' for agency review (or 'upcoming' if paid online)
-        $operationalStatus = 'pending';
+        $operationalStatus = 'active';
 
         $checkout_id = Str::random(30);
 

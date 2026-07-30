@@ -206,8 +206,12 @@ class ListingFrontController extends JsonApiController
         ->where('url', $url)
         ->firstOrFail();
 
-        $reservations = $listingcategory->reservation()->orderBy('reservationstart')->get();
         $reviewslistings = $listingcategory->review()->orderBy('created_at')->get();
+
+        $reservations = $listingcategory->reservation()
+        ->where('status', 'active')
+        ->orderBy('reservationstart')
+        ->get();
 
         $user = $listingcategory->user;
         $userStore = $user ? $user->onlinestore : null;

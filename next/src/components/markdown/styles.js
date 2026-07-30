@@ -34,6 +34,7 @@ const StyledMarkdown = styled('div', {
     margin: 0,
     '& li': {
       lineHeight: 2,
+      marginBottom: 15,
     },
   },
 
