@@ -209,7 +209,7 @@ class ListingFrontController extends JsonApiController
         $reviewslistings = $listingcategory->review()->orderBy('created_at')->get();
 
         $reservations = $listingcategory->reservation()
-        ->where('status', 'active')
+        ->whereIn('status', ['active', 'upcoming'])
         ->orderBy('reservationstart')
         ->get();
 

@@ -172,25 +172,36 @@ class ReservationController extends JsonApiController
         $user = Auth::user();
 
         $reservation = Reservation::where('seller_id', $user->id)->findOrFail($id);
-        $status = $request->input('status');
 
         $allowedStatuses = [
-            'checking out', 'boosted', 'refunded', 'active',
-            'inactive', 'pending', 'draft', 'archived',
-            'deleted', 'canceled', 'paid', 'completed'
+            'pending',
+            'upcoming',
+            'starting_today',
+            'active',
+            'ending_today',
+            'overdue',
+            'completed',
+            'canceled',
+            'rejected'
         ];
 
-        if (in_array($status, $allowedStatuses)) {
-            $reservation->status = $status;
-            $reservation->save();
-        }
+        $request->validate([
+            'status' => ['required', 'string', 'in:' . implode(',', $allowedStatuses)],
+        ]);
+
+        $status = $request->input('status');
+
+        $reservation->status = $status;
+        $reservation->save();
 
         return response()->json([
             'data' => [
                 'type' => 'reservations',
                 'id' => (string) $reservation->id,
                 'attributes' => [
+                    'id' => $reservation->id,
                     'status' => $reservation->status,
+                    'updated_at' => $reservation->updated_at->toIso8601String(),
                 ],
             ],
         ]);

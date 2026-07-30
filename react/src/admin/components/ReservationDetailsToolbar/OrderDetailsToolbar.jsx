@@ -55,7 +55,7 @@ export function OrderDetailsToolbar({
         <SoftButton
           variant="gradient"
           color="warning"
-          onClick={() => onChangeStatus('pending')}
+          onClick={() => onChangeStatus('canceled')}
           sx={{ px: 3, py: 1.5 }}
         >
           <SoftTypography color="white" variant="caption" fontWeight="medium">
