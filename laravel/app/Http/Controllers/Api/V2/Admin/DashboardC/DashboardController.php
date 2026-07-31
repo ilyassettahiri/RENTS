@@ -27,10 +27,41 @@ class DashboardController extends JsonApiController
         }
 
         $now = Carbon::now();
+        $today = Carbon::today();
+        $lastMonthDate = $now->copy()->subMonth();
 
-        // 📊 Today's reservation velocity for this seller
+        // 🟢 1. Active Reservations Count (Currently ongoing rentals)
+        $activeReservationsCount = Reservation::where('seller_id', $user->id)
+            ->where(function ($query) use ($today) {
+                $query->where('status', 'active')
+                      ->orWhere(function ($q) use ($today) {
+                          $q->whereDate('reservationstart', '<=', $today)
+                            ->whereDate('reservationsend', '>=', $today)
+                            ->whereNotIn('status', ['canceled', 'completed']);
+                      });
+            })
+            ->count();
+
+        // ⏳ 2. Upcoming Reservations Count (Scheduled to start in the future)
+        $upcomingReservationsCount = Reservation::where('seller_id', $user->id)
+            ->where(function ($query) use ($today) {
+                $query->where('status', 'upcoming')
+                      ->orWhere(function ($q) use ($today) {
+                          $q->whereDate('reservationstart', '>', $today)
+                            ->whereNotIn('status', ['canceled', 'completed']);
+                      });
+            })
+            ->count();
+
+        // 🔔 3. Ending Today Reservations Count (Checking out today)
+        $endingTodayReservationsCount = Reservation::where('seller_id', $user->id)
+            ->whereDate('reservationsend', $today)
+            ->whereNotIn('status', ['canceled', 'completed'])
+            ->count();
+
+        // 📊 Today's and Monthly total counts
         $totalReservationsToday = Reservation::where('seller_id', $user->id)
-            ->whereDate('created_at', Carbon::today())
+            ->whereDate('created_at', $today)
             ->count();
 
         $totalReservationsThisMonth = Reservation::where('seller_id', $user->id)
@@ -38,13 +69,12 @@ class DashboardController extends JsonApiController
             ->whereMonth('created_at', $now->month)
             ->count();
 
-        // 💰 Allowed statuses that count towards active business revenue
-        $revenueStatuses = ['paid', 'completed', 'active', 'pending', 'boosted', 'checking out'];
+        // 💰 Revenue calculations
+        $revenueStatuses = ['paid', 'completed', 'active', 'pending', 'boosted', 'checking out', 'ending_today'];
 
-        // 💰 Revenue calculations: Sum total_paid if non-zero, otherwise fall back to 'total' column
         $totalRevenueToday = Reservation::where('seller_id', $user->id)
             ->whereIn('status', $revenueStatuses)
-            ->whereDate('created_at', Carbon::today())
+            ->whereDate('created_at', $today)
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
         $totalRevenueThisMonth = Reservation::where('seller_id', $user->id)
@@ -52,6 +82,20 @@ class DashboardController extends JsonApiController
             ->whereYear('created_at', $now->year)
             ->whereMonth('created_at', $now->month)
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+        $totalRevenueLastMonth = Reservation::where('seller_id', $user->id)
+            ->whereIn('status', $revenueStatuses)
+            ->whereYear('created_at', $lastMonthDate->year)
+            ->whereMonth('created_at', $lastMonthDate->month)
+            ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+        // 📈 Monthly Revenue Growth Rate (%)
+        $revenueGrowthPercentage = 0;
+        if ($totalRevenueLastMonth > 0) {
+            $revenueGrowthPercentage = (($totalRevenueThisMonth - $totalRevenueLastMonth) / $totalRevenueLastMonth) * 100;
+        } else if ($totalRevenueThisMonth > 0) {
+            $revenueGrowthPercentage = 100;
+        }
 
         // 📈 Daily Breakdown: Current Month
         $currentMonthReservations = Reservation::selectRaw('DATE(created_at) as date, COUNT(*) as count')
@@ -62,7 +106,6 @@ class DashboardController extends JsonApiController
             ->get();
 
         // 📈 Daily Breakdown: Last Month
-        $lastMonthDate = $now->copy()->subMonth();
         $lastMonthReservations = Reservation::selectRaw('DATE(created_at) as date, COUNT(*) as count')
             ->where('seller_id', $user->id)
             ->whereYear('created_at', $lastMonthDate->year)
@@ -70,14 +113,7 @@ class DashboardController extends JsonApiController
             ->groupBy(DB::raw('DATE(created_at)'))
             ->get();
 
-        // 🗓️ Monthly Breakdown: Current Year
-        $reservationsPerMonthThisYear = Reservation::selectRaw('MONTH(created_at) as month, COUNT(*) as count')
-            ->where('seller_id', $user->id)
-            ->whereYear('created_at', $now->year)
-            ->groupBy(DB::raw('MONTH(created_at)'))
-            ->get();
-
-        // 🏆 Top 5 listings owned by this user (listings.user_id = $user->id)
+        // 🏆 Top 5 listings
         $listings = Listing::where('user_id', $user->id)
             ->whereHas('reservations', function ($query) use ($user, $now) {
                 $query->where('seller_id', $user->id)
@@ -93,7 +129,6 @@ class DashboardController extends JsonApiController
             ->limit(5)
             ->get();
 
-        // Fallback: Default to standard vendor catalog if no bookings occurred this month
         if ($listings->isEmpty()) {
             $listings = Listing::where('user_id', $user->id)->limit(5)->get();
         }
@@ -103,37 +138,43 @@ class DashboardController extends JsonApiController
                 'type' => 'dashboards',
                 'id' => (string) $user->id,
                 'attributes' => [
+                    // Status KPI Counts
+                    'activeReservationsCount'      => $activeReservationsCount,
+                    'upcomingReservationsCount'    => $upcomingReservationsCount,
+                    'endingTodayReservationsCount' => $endingTodayReservationsCount,
+
+                    // Operational Summaries
                     'totalReservationsToday'     => $totalReservationsToday,
                     'totalReservationsThisMonth' => $totalReservationsThisMonth,
+
+                    // Revenue Metrics & Growth
                     'totalRevenueToday'          => (float) $totalRevenueToday,
                     'totalRevenueThisMonth'      => (float) $totalRevenueThisMonth,
+                    'totalRevenueLastMonth'      => (float) $totalRevenueLastMonth,
+                    'revenueGrowthPercentage'    => round($revenueGrowthPercentage, 1),
 
+                    // Chart Data
                     'currentMonthReservationHistory' => $currentMonthReservations->map(fn($r) => [
                         'date'  => $r->date,
                         'count' => (int) $r->count,
                     ]),
-
                     'lastMonthReservationHistory' => $lastMonthReservations->map(fn($r) => [
                         'date'  => $r->date,
                         'count' => (int) $r->count,
                     ]),
 
-                    'reservationsPerMonthThisYear' => $reservationsPerMonthThisYear->map(fn($r) => [
-                        'month' => (int) $r->month,
-                        'count' => (int) $r->count,
-                    ]),
-
+                    // Top Listings
                     'topListingsThisMonths' => $listings->map(fn($l) => [
-                        'id'         => (string) $l->id,
-                        'title'      => $l->title,
+                        'id'            => (string) $l->id,
+                        'title'         => $l->title,
                         'booking_count' => (int) ($l->booking_count ?? 0),
-                        'price'      => (float) ($l->price ?? 0),
-                        'currency'   => $l->currency ?? 'DH',
-                        'status'     => $l->status ?? 'pending',
-                        'picture'    => $l->picture,
-                        'category'   => $l->category,
-                        'city'       => $l->city,
-                        'per'        => $l->per,
+                        'price'         => (float) ($l->price ?? 0),
+                        'currency'      => $l->currency ?? 'DH',
+                        'status'        => $l->status ?? 'pending',
+                        'picture'       => $l->picture,
+                        'category'      => $l->category,
+                        'city'          => $l->city,
+                        'per'           => $l->per,
                     ])
                 ],
             ]

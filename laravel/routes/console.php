@@ -2,18 +2,26 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 /*
 |--------------------------------------------------------------------------
-| Console Routes
+| Console Routes & Scheduled Tasks
 |--------------------------------------------------------------------------
-|
-| This file is where you may define all of your Closure based console
-| commands. Each Closure is bound to a command instance allowing a
-| simple approach to interacting with each command's IO methods.
-|
 */
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+/**
+ * Automate Reservation Status Lifecycle:
+ * - Moves 'upcoming' -> 'active' (Start date reached)
+ * - Moves 'active' -> 'ending_today' (End date is today)
+ * - Moves 'ending_today' -> 'completed' (End date passed)
+ */
+Schedule::command('reservations:process-statuses')
+    ->hourly()
+    ->withoutOverlapping()
+    ->runInBackground()
+    ->appendOutputTo(storage_path('logs/reservation-statuses.log'));

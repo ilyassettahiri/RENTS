@@ -1,4 +1,3 @@
-// react-router-dom components
 import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from '@tanstack/react-query';
@@ -21,7 +20,6 @@ import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 
 // Soft UI Dashboard PRO React base styles
 import typography from "assets/theme/base/typography";
-import breakpoints from "assets/theme/base/breakpoints";
 
 import CrudService from "services/cruds-service";
 
@@ -29,7 +27,7 @@ function Dashboard() {
   const { t } = useTranslation();
   const { size } = typography;
 
-  // Use React Query to fetch dashboard data fields securely from the server
+  // Fetch dashboard metrics
   const { data: dashboardData, isLoading, error } = useQuery({
     queryKey: ['dashboard'],
     queryFn: () => CrudService.getDashboard(),
@@ -37,7 +35,7 @@ function Dashboard() {
 
   const attributes = dashboardData?.data?.attributes;
 
-  // Process and sanitize Top 5 Listings data rows
+  // Process Top 5 Listings
   const topListingsRows = useMemo(() => {
     if (!attributes?.topListingsThisMonths) return [];
 
@@ -47,7 +45,7 @@ function Dashboard() {
       price: `${parseFloat(listing.price).toFixed(2)} ${listing.currency || 'dh'}`,
       status: listing.status || "Active",
     }));
-  }, [attributes]);
+  }, [attributes, t]);
 
   const currentMonthReservations = useMemo(() => {
     return attributes?.currentMonthReservationHistory || [];
@@ -57,8 +55,7 @@ function Dashboard() {
     return attributes?.lastMonthReservationHistory || [];
   }, [attributes]);
 
-  
-
+  // Process Chart Data
   const chartData = useMemo(() => {
     const labels = currentMonthReservations.map((item) => {
       try {
@@ -69,8 +66,6 @@ function Dashboard() {
     });
 
     const currentData = currentMonthReservations.map((item) => item.count);
-    
-    // ⚡ FIX: Map lastMonthReservations to match the labels length so Chart.js doesn't crash/offset
     const lastData = labels.map((_, index) => lastMonthReservations[index]?.count || 0);
 
     return {
@@ -108,45 +103,81 @@ function Dashboard() {
     );
   }
 
+  const growth = attributes.revenueGrowthPercentage || 0;
+  const isPositiveGrowth = growth >= 0;
+
   return (
     <SoftBox py={3}>
       <Grid container spacing={3}>
         
-        {/* 📈 Real-time Summary Cards Section */}
+        {/* 📈 Operational Status & Financial KPI Cards */}
         <Grid item xs={12}>
           <Grid container spacing={3}>
-            <Grid item xs={12} sm={6} xl={4}>
+            
+            {/* 🟢 Active Reservations */}
+            <Grid item xs={12} sm={4} md={4} xl={4}>
               <MiniStatisticsCard
-                title={{ text: t("Today Reservations"), fontWeight: "bold" }}
-                count={attributes.totalReservationsToday}
-                percentage={{ color: "success", text: "0%" }}
-                icon={{ color: "info", component: "calendar_today" }}
+                title={{ text: t("Active Reservations"), fontWeight: "bold" }}
+                count={attributes.activeReservationsCount || 0}
+                icon={{ color: "success", component: "directions_car" }}
+              />
+            </Grid>
+
+            {/* ⏳ Upcoming Reservations */}
+            <Grid item xs={12} sm={4} md={4} xl={4}>
+              <MiniStatisticsCard
+                title={{ text: t("Upcoming"), fontWeight: "bold" }}
+                count={attributes.upcomingReservationsCount || 0}
+                icon={{ color: "info", component: "event" }}
+              />
+            </Grid>
+
+            {/* 🔔 Ending Today */}
+            <Grid item xs={12} sm={4} md={4} xl={4}>
+              <MiniStatisticsCard
+                title={{ text: t("Ending Today"), fontWeight: "bold" }}
+                count={attributes.endingTodayReservationsCount || 0}
+                icon={{ color: "warning", component: "alarm" }}
               />
             </Grid>
 
             
 
-            <Grid item xs={12} sm={6} xl={4}>
+          </Grid>
+        </Grid>
+
+
+        <Grid item xs={12}>
+          <Grid container spacing={3}>
+            
+
+            {/* 💰 Today Revenue */}
+            <Grid item xs={12} sm={6} md={4} xl={6}>
               <MiniStatisticsCard
                 title={{ text: t("Today Revenue"), fontWeight: "bold" }}
-                count={attributes.totalRevenueToday}
-                percentage={{ color: "success", text: "0%" }}
-                icon={{ color: "success", component: "paid" }}
+                count={attributes.totalRevenueToday || 0}
+                icon={{ color: "success", component: "payments" }}
                 isPrice={true}
               />
             </Grid>
 
-            <Grid item xs={12} sm={6} xl={4}>
+            {/* 📊 This Month Revenue & Growth */}
+            <Grid item xs={12} sm={6} md={4} xl={6}>
               <MiniStatisticsCard
                 title={{ text: t("This Month Revenue"), fontWeight: "bold" }}
-                count={attributes.totalRevenueThisMonth}
-                percentage={{ color: "success", text: "0%" }}
-                icon={{ color: "info", component: "shopping_cart" }}
+                count={attributes.totalRevenueThisMonth || 0}
+                percentage={{
+                  color: isPositiveGrowth ? "success" : "error",
+                  text: `${isPositiveGrowth ? '+' : ''}${growth}%`,
+                }}
+                icon={{ color: "dark", component: "account_balance_wallet" }}
                 isPrice={true}
               />
             </Grid>
+
           </Grid>
         </Grid>
+
 
         {/* 🏆 Top Product Performances Listing Table */}
         <Grid item xs={12}>
@@ -161,13 +192,15 @@ function Dashboard() {
             title={t("Reservation Overview")}
             description={
               <SoftBox display="flex" alignItems="center">
-                <SoftBox fontSize={size.lg} color="success" mb={0.3} mr={0.5} lineHeight={0}>
-                  <Icon sx={{ fontWeight: "bold" }}>arrow_upward</Icon>
+                <SoftBox fontSize={size.lg} color={isPositiveGrowth ? "success" : "error"} mb={0.3} mr={0.5} lineHeight={0}>
+                  <Icon sx={{ fontWeight: "bold" }}>
+                    {isPositiveGrowth ? "arrow_upward" : "arrow_downward"}
+                  </Icon>
                 </SoftBox>
                 <SoftTypography variant="button" color="text" fontWeight="medium">
-                  0% {t("more")}{" "}
+                  {growth}% {isPositiveGrowth ? t("more") : t("less")}{" "}
                   <SoftTypography variant="button" color="text" fontWeight="regular">
-                    ({t("Current vs. Last Month")})
+                    ({t("Current vs. Last Month Revenue")})
                   </SoftTypography>
                 </SoftTypography>
               </SoftBox>
