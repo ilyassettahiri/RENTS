@@ -8,90 +8,72 @@ import AuthService from "services/auth-service";
 
 const SoftUI = createContext(null);
 
-// The authentication context
 export const AuthContext = createContext({
   isAuthenticated: false,
-  initialized: false, // Tracks token bootstrapping
+  initialized: false,
   hasStore: false,
+  user: null, // 👈 Store authenticated user profile in Context
   login: () => {},
   loginseller: () => {},
-  register: () => {},
   logout: () => {},
-  getCurrentUser: () => {},
-  getRole: () => {},
+  fetchUserData: () => {},
 });
 
 export const AuthContextProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [initialized, setInitialized] = useState(false); // Tracks if initial cookie verification has completed
+  const [initialized, setInitialized] = useState(false);
   const [hasStore, setHasStore] = useState(false);
+  const [user, setUser] = useState(null); // 👈 Profile state
 
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Helper method to resolve current user's primary role string
-  const getRole = async () => {
+  // Unified single fetcher for Profile + Roles
+  const fetchUserData = async () => {
     try {
       const res = await AuthService.getProfile();
-      const id = res?.data?.id;
-      if (!id) return 'customer';
+      const profileData = res?.data;
+      if (!profileData?.id) return { role: 'customer', profileData: null };
 
-      // Update store presence state on the fly
-      setHasStore(res?.data?.attributes?.has_store || false);
+      setUser(profileData);
+      setHasStore(profileData?.attributes?.has_store || false);
 
-      const userRes = await CrudService.getUser(id);
-      
+      // Fetch user role info
+      const userRes = await CrudService.getUser(profileData.id);
       const roleRelation = userRes?.included?.find(
         (item) => item.type === 'roles' || item.type === 'role'
       );
 
       const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+      let mappedRole = 'customer';
+      if (dbRoleName === 'super-admin') mappedRole = 'super admin';
+      if (dbRoleName === 'seller')      mappedRole = 'seller';
 
-      if (dbRoleName === 'super-admin') return 'super admin';
-      if (dbRoleName === 'seller')      return 'seller';
-      
-      return 'customer';
+      return { role: mappedRole, profileData };
     } catch (err) {
-      console.error("Error evaluating role constraints:", err);
-      return 'customer';
+      console.error("Error retrieving user data:", err);
+      return { role: 'customer', profileData: null };
     }
   };
 
-  const getCurrentUser = async () => {
-    try {
-      const res = await AuthService.getProfile();
-      const currentStoreState = res?.data?.attributes?.has_store || false;
-      
-      setHasStore(currentStoreState);
-      return res?.data?.id || null;
-    } catch (err) {
-      console.error("Error retrieving dashboard profile info:", err);
-      return null;
-    }
-  };
-
-  // Unified Single Bootstrapping Effect Hook with Customer Guard
   useEffect(() => {
     const checkUserRoleAndRedirect = async () => {
       const token = Cookies.get("authToken");
       if (token) {
         setIsAuthenticated(true);
 
-        // Verify role before routing
-        const role = await getRole();
+        const { role } = await fetchUserData();
 
         if (role === 'customer') {
-          // Keep customer on become-seller route
           if (!location.pathname.startsWith('/auth/become-seller')) {
             navigate("/auth/become-seller", { replace: true });
           }
         } else if (location.pathname.startsWith('/auth')) {
-          // Merchants/Admins go straight to the dashboard
           navigate("/dashboard", { replace: true });
         }
       } else if (!location.pathname.startsWith('/auth')) {
-        // Token dropped mid-session
         setIsAuthenticated(false);
+        setUser(null);
         navigate("/auth/login", { replace: true });
       }
 
@@ -101,12 +83,11 @@ export const AuthContextProvider = ({ children }) => {
     checkUserRoleAndRedirect();
   }, [navigate, location.pathname]);
 
-  // Handle Login and auto-route according to role
   const login = async (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
 
-    const role = await getRole();
+    const { role } = await fetchUserData();
     if (role === 'customer') {
       navigate("/auth/become-seller", { replace: true });
     } else {
@@ -115,14 +96,15 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
 
   const logout = () => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
+    setUser(null);
     navigate("/auth/login", { replace: true });
   };
 
@@ -130,13 +112,12 @@ export const AuthContextProvider = ({ children }) => {
     isAuthenticated,
     initialized,
     hasStore,
-    setIsAuthenticated,
+    user,
     loginseller,
     login,
     logout,
-    getRole,
-    getCurrentUser
-  }), [isAuthenticated, initialized, hasStore]);
+    fetchUserData,
+  }), [isAuthenticated, initialized, hasStore, user]);
 
   return (
     <AuthContext.Provider value={authContextValue}>

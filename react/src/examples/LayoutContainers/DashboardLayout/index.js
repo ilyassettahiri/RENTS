@@ -3,7 +3,6 @@ import { Outlet } from 'react-router-dom';
 import routes from "routes";
 
 import CrudService from "services/cruds-service";
-import AuthService from "services/auth-service";
 import { getPermissions } from "config/Permissions";
 
 // Soft UI Dashboard PRO React components
@@ -19,77 +18,54 @@ function DashboardLayout() {
   const { miniSidenav } = controller;
   const authContext = useContext(AuthContext);
 
-  const [userDetails, setUserDetails] = useState({ 
-    name: "", 
-    email: "", 
-    image: "", 
-    emailVerified: true, 
-    userId: null 
-  });
-
   // Consolidated Fleet Statistics State
   const [metrics, setMetrics] = useState({
-   
     reservationUpcoming: 0,
-    reservationCurrently: 0,
-    reservationCheckout: 0,
-    reservationCanceled: 0,
+    reservationActive: 0,
+    reservationEndingToday: 0,
+    reservationCompleted: 0,
   });
 
   const [isLoading, setIsLoading] = useState(true);
 
+  // Derive user details directly from Context (Zero API Calls)
+  const profileData = authContext.user;
+  const userDetails = {
+    name: profileData?.attributes?.name || "",
+    email: profileData?.attributes?.email || "",
+    emailVerified: profileData?.attributes?.email_verified_at,
+    userId: profileData?.id || null,
+    image: profileData?.attributes?.profile_image || "",
+  };
+
   useEffect(() => {
     const fetchDashboardCoreData = async () => {
       try {
-        if (!authContext.isAuthenticated) return;
+        if (!authContext.isAuthenticated || !profileData?.id) return;
 
-        // Fetch profile once and read directly from its attributes
-        const response = await AuthService.getProfile();
-        const profileData = response?.data;
-        const userId = profileData?.id;
+        // Hydrate permissions safely
+        await getPermissions(profileData.id);
 
-        setUserDetails({
-          name: profileData?.attributes?.name || "",
-          email: profileData?.attributes?.email || "",
-          emailVerified: profileData?.attributes?.email_verified_at,
-          userId: userId,
-          image: profileData?.attributes?.profile_image || "",
-        });
-
-        // Hydrate global context permissions hooks safely
-        if (userId) {
-          await getPermissions(userId);
-          // Sync context state if necessary (e.g., if context needs to fetch again)
-          await authContext.getCurrentUser();
-        }
-
-        // Concurrent metric aggregation requests
-        const [reservationsResponse] = await Promise.all([
-          
-          CrudService.getReservations()
-        ]);
-
-        
+        // Fetch ONLY reservations (Single API call)
+        const reservationsResponse = await CrudService.getReservations();
         const reservations = reservationsResponse?.data || [];
 
         setMetrics({
-          
           reservationUpcoming: reservations.filter(res => res?.attributes?.status === 'upcoming').length,
-          reservationCurrently: reservations.filter(res => res?.attributes?.status === 'active').length,
-          reservationCheckout: reservations.filter(res => res?.attributes?.status === 'ending_today').length,
-          reservationCanceled: reservations.filter(res => res?.attributes?.status === 'canceled').length,
-
+          reservationActive: reservations.filter(res => res?.attributes?.status === 'active').length,
+          reservationEndingToday: reservations.filter(res => res?.attributes?.status === 'ending_today').length,
+          reservationCompleted: reservations.filter(res => ['completed', 'canceled'].includes(res?.attributes?.status)).length,
         });
 
       } catch (err) {
-        console.error('Error hydrating dashboard layout states:', err);
+        console.error('Error hydrating dashboard metrics:', err);
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchDashboardCoreData();
-  }, [authContext.isAuthenticated]);
+  }, [authContext.isAuthenticated, profileData?.id]);
 
   return (
     <SoftBox
@@ -109,15 +85,13 @@ function DashboardLayout() {
       
       <Sidenav
         routes={routes}
-        hasStore={authContext.hasStore} // Read directly from centralized Context state
-       
+        hasStore={authContext.hasStore}
         reservationUpcoming={metrics.reservationUpcoming}
-        reservationCheckout={metrics.reservationCheckout}
-        reservationCurrently={metrics.reservationCurrently}
-        reservationCanceled={metrics.reservationCanceled}
+        reservationEndingToday={metrics.reservationEndingToday}
+        reservationActive={metrics.reservationActive}
+        reservationCompleted={metrics.reservationCompleted}
       />
       
-      {/* Dynamic sub-route rendering window */}
       <Outlet />
       
       <Footer />

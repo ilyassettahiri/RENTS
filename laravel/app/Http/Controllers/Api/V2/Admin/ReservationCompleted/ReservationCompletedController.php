@@ -13,7 +13,9 @@ use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
 use App\Enums\ItemStatus;
+use App\Models\Reservation;
 
+use Carbon\Carbon;
 
 
 use App\Models\Listing;
@@ -35,34 +37,60 @@ class ReservationCompletedController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
-        $listings = Listing::where('user_id', $user->id)
-        ->where('status', 'completed')
+
+        // High-speed multi-tenant isolation using seller_id
+        $reservations = Reservation::with(['listing', 'customer'])
+        ->where('seller_id', $user->id)
+        ->whereIn('status', ['completed', 'canceled'])
         ->orderBy('created_at', 'desc')
         ->get();
 
-        // Ensure JSON:API compliance
         return response()->json([
-            'data' => $listings->map(function ($listing) use ($user) {
+            'data' => $reservations->map(function ($reservation) use ($user) {
+                $listing = $reservation->listing;
+
                 return [
-                    'type' => 'listings',
-                    'id' => $listing->id,
+                    'type' => 'reservations',
+                    'id' => (string) $reservation->id,
                     'attributes' => [
-                        'category' => $listing->category,
-                        'url' => $listing->url,
-                        'id' => $listing->id,
-                        'title' => $listing->title,
-                        'price' => $listing->price,
-                        'status' => $listing->status,
-                        'picture' => $listing->picture,
-                        'user_id' => $listing->user_id,
-                        'created_at' => $listing->created_at,
-                        'updated_at' => $listing->updated_at,
+                        'id' => $reservation->id,
+                        'name' => $reservation->name ?? trim("{$reservation->first_name} {$reservation->last_name}"),
+                        'first_name' => $reservation->first_name,
+                        'last_name' => $reservation->last_name,
+                        'email' => $reservation->email,
+                        'phone' => $reservation->phone,
+                        'status' => $reservation->status,
+                        'admin_status' => $reservation->admin_status,
+                        'created_at' => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
+
+                        // Active Rental Schedule
+                        'reservationstart' => $reservation->reservationstart ? Carbon::parse($reservation->reservationstart)->toIso8601String() : null,
+                        'reservationsend' => $reservation->reservationsend ? Carbon::parse($reservation->reservationsend)->toIso8601String() : null,
+
+                        // Financial Specs
+                        'checkout_id' => $reservation->checkout_id,
+                        'payment_method' => $reservation->payment_method,
+                        'total' => (float) ($reservation->total ?? 0),
+                        'total_paid' => (float) ($reservation->total_paid ?? 0),
+
+                        // Inventory Reference
+                        'listing_id' => $reservation->listing_id ? (string) $reservation->listing_id : null,
+                        'title' => $listing->title ?? 'N/A',
+                        'price' => (float) ($listing->price ?? 0),
+                        'picture' => $listing->picture ?? null,
+                        'currency' => $listing->currency ?? 'DH',
                     ],
                     'relationships' => [
-                        'user' => [
+                        'seller' => [
                             'data' => [
                                 'type' => 'users',
-                                'id' => $user->id,
+                                'id' => (string) $user->id,
+                            ],
+                        ],
+                        'customer' => [
+                            'data' => [
+                                'type' => 'customers',
+                                'id' => (string) $reservation->customer_id,
                             ],
                         ],
                     ],
@@ -73,153 +101,7 @@ class ReservationCompletedController extends JsonApiController
 
 
 
-    public function store(JsonApiRoute $route, Store $store)
-    {
-        $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
 
-        // Validate the request
-        $request->validate([
-            'data.attributes.name' => 'required|string',
-            'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
-        ]);
-
-        // Initialize an array to hold the image paths
-        $picturerelativePath = null;
-
-                // Handle image uploads
-                if ($request->hasFile('data.attributes.picture')) {
-                    $picturefile = $request->file('data.attributes.picture');
-                    $picturePath = Storage::disk('public')->put('images', $picturefile);
-                    $picturerelativePath = '/' . $picturePath; // Prepend '/' to make it a relative path
-                }
-
-
-        $name = $request->input('data.attributes.name');
-        $description = $request->input('data.attributes.description');
-
-
-
-        $collection = new Collection();
-        $collection->description = $description;
-        $collection->name = $name;
-
-        $collection->picture = $picturerelativePath;
-
-        $collection->user_id = $user->id;
-        $collection->save();
-
-
-
-
-
-        // Return a JSON:API compliant response
-        return response()->json([
-            'data' => [
-                'type' => 'collections',
-                'id' => $collection->id,
-                'attributes' => [
-                    'name' => $collection->name,
-                    'picture' => $collection->picture,
-
-                    'created_at' => $collection->created_at,
-
-                ],
-                'relationships' => [
-                    'user' => [
-                        'data' => [
-                            'type' => 'users',
-                            'id' => $user->id,
-                        ],
-                    ],
-                ],
-            ]
-        ], 201); // 201 Created status code
-    }
-
-
-
-
-
-
-    public function update(JsonApiRoute $route, Store $store)
-    {
-        $user = Auth::user();
-        $request = app('request'); // Retrieve the current request
-
-        // Validate the request
-        $request->validate([
-            'data.attributes.name' => 'required|string',
-            'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
-        ]);
-
-        $collection = Collection::findOrFail($route->resourceId());
-
-        // Handle image uploads
-        if ($request->hasFile('data.attributes.picture')) {
-            // Delete the old picture if exists
-            if ($collection->picture) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $collection->picture));
-            }
-            $pictureFile = $request->file('data.attributes.picture');
-            $picturePath = Storage::disk('public')->put('images', $pictureFile);
-            $collection->picture = '/' . $picturePath; // Prepend '/' to make it a relative path
-        }
-
-        $collection->name = $request->input('data.attributes.name');
-        $collection->description = $request->input('data.attributes.description');
-        $collection->save();
-
-        // Return a JSON:API compliant response
-        return response()->json([
-            'data' => [
-                'type' => 'collections',
-                'id' => $collection->id,
-                'attributes' => [
-                    'name' => $collection->name,
-                    'picture' => $collection->picture,
-                    'created_at' => $collection->created_at,
-                ],
-                'relationships' => [
-                    'user' => [
-                        'data' => [
-                            'type' => 'users',
-                            'id' => $user->id,
-                        ],
-                    ],
-                ],
-            ]
-        ], 200); // 200 OK status code
-    }
-
-    public function show(JsonApiRoute $route, Store $store)
-    {
-        $user = Auth::user();
-        $collection = Collection::where('user_id', $user->id)->findOrFail($route->resourceId());
-
-        return response()->json([
-            'data' => [
-                'type' => 'collections',
-                'id' => $collection->id,
-                'attributes' => [
-                    'name' => $collection->name,
-                    'picture' => $collection->picture,
-                    'description' => $collection->description,
-                    'created_at' => $collection->created_at,
-                ],
-                'relationships' => [
-                    'user' => [
-                        'data' => [
-                            'type' => 'users',
-                            'id' => $user->id,
-                        ],
-                    ],
-                ],
-            ]
-        ]);
-    }
 
 
 

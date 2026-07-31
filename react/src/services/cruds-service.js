@@ -300,7 +300,7 @@ class CrudService {
 
   
        // Reservation requests
-    getUpcoming = async () => {
+    getReservationupcoming = async () => {
       const upcomingEndpoint = "reservationupcomings";
       return await HttpService.get(upcomingEndpoint);
     };

@@ -1,49 +1,28 @@
 /* eslint-disable react/prop-types */
 
-
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-
 import CrudService from "services/cruds-service";
-import { AbilityContext } from "Can";
-import { useAbility } from "@casl/react";
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 
-
-import { Card, Box, Button, Tooltip, IconButton, Stack } from "@mui/material";
-import { Label } from 'components/label';
+import { Card, Button, Stack, Typography } from "@mui/material";
 
 import SoftAlert from "components/SoftAlert";
 import SoftBadge from "components/SoftBadge";
-
-
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
-import ViewIcon from "@mui/icons-material/Visibility";
+import SoftBox from "components/SoftBox";
+import SoftTypography from "components/SoftTypography";
 
 import { useBoolean } from 'hooks/use-boolean';
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
 
-import SoftBox from "components/SoftBox";
-
-import SoftTypography from "components/SoftTypography";
-
 import { toast } from 'components/snackbar';
 import { Iconify } from 'components/iconify';
 import { EmptyContent } from 'components/empty-content';
-import { ConfirmDialog } from 'components/custom-dialog';
-
-
-// Soft UI Dashboard PRO React example components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-
-
-import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 import {
   DataGrid,
@@ -56,137 +35,87 @@ import {
   GridToolbarColumnsButton,
 } from '@mui/x-data-grid';
 
-
-
-import { ProductTableToolbar } from 'admin/listing/all/product-table-toolbar';
-import { ProductTableFiltersResult } from 'admin/listing/all/product-table-filters-result';
 import {
-  RenderCellStock,
   RenderCellPrice,
-  RenderCellPublish,
   RenderCellProduct,
   RenderCellCustomer,
-
-  RenderCellCreatedAt,
 } from 'admin/listing/all/product-table-row';
 
-
-
-const PRODUCT_STOCK_OPTIONS = [
-  { value: 'in stock', label: 'In stock' },
-  { value: 'low stock', label: 'Low stock' },
-  { value: 'out of stock', label: 'Out of stock' },
-];
-
-const PUBLISH_OPTIONS = [
-  { value: 'published', label: 'Published' },
-  { value: 'draft', label: 'Draft' },
-];
-
-const HIDE_COLUMNS = { category: false };
-
-const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
-
-
+const HIDE_COLUMNS = {};
+const HIDE_COLUMNS_TOGGLABLE = ['actions'];
 
 function ListUpcoming() {
   const { t } = useTranslation();
-
   let { state } = useLocation();
-  
   const navigate = useNavigate();
 
-
   const confirmRows = useBoolean();
-
-
   const filters = useSetState({ publish: [], stock: [] });
 
   const [tableData, setTableData] = useState([]);
-
   const [selectedRowIds, setSelectedRowIds] = useState([]);
-
   const [filterButtonEl, setFilterButtonEl] = useState(null);
-
   const [columnVisibilityModel, setColumnVisibilityModel] = useState(HIDE_COLUMNS);
 
- 
   const [notification, setNotification] = useState({
     value: false,
     text: "",
   });
 
+  // Use React Query to fetch upcoming reservations
+  const { data: listingsData, isLoading } = useQuery({
+    queryKey: ['upcomings'],
+    queryFn: () => CrudService.getReservationupcoming(),
+    onError: (error) => {
+      console.error('Failed to fetch upcoming reservations:', error);
+    },
+  });
 
+  useEffect(() => {
+    if (listingsData?.data?.length) {
+      const transformedData = listingsData.data.map((row) => {
+        // Extract real backend reservation ID
+        const realReservationId = row.attributes?.id || row.id;
 
+        return {
+          id: realReservationId, // Real unique reservation ID used for data grid key
+          reservationId: realReservationId,
+          listingId: row.attributes?.listing_id,
+          title: row.attributes?.title,
+          price: row.attributes?.price,
+          status: row.attributes?.status,
+          createdAt: row.attributes?.created_at,
+          name: row.attributes?.name,
+          email: row.attributes?.email,
+          phone: row.attributes?.phone,
+          picture: row.attributes?.picture,
+          reservationStart: row.attributes?.reservationstart,
+          reservationEnd: row.attributes?.reservationsend,
+          total: row.attributes?.total,
+          currency: row.attributes?.currency || 'DH',
+        };
+      });
 
-    // Use React Query to fetch data
-    const { data: listingsData, isLoading, error } = useQuery({
-      queryKey: ['upcomings'],
-      queryFn: () => CrudService.getUpcomings(),
-      onError: (error) => {
-        console.error('Failed to fetch upcoming reservations:', error);
-      },
-    });
-
-
-
-
-    useEffect(() => {
-      if (listingsData?.data?.length) {
-        const transformedData = listingsData.data.map((row, index) => ({
-          id: index + 1, // Assign consecutive IDs starting from 1
-          listingId: row.id, // Keep the original listing ID
-          title: row.attributes.title,
-          price: row.attributes.price,
-          status: row.attributes.status,
-          createdAt: row.attributes.created_at,
-          name: row.attributes.name,
-
-          email: row.attributes.email,
-
-
-          picture: row.attributes.picture,
-        }));
-    
-        setTableData(transformedData);
-      }
-    }, [listingsData]);
-    
-    
-  
-   
-
-
-
+      setTableData(transformedData);
+    } else if (listingsData?.data) {
+      setTableData([]);
+    }
+  }, [listingsData]);
 
   const canReset = filters.state.publish.length > 0 || filters.state.stock.length > 0;
-
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
 
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData.filter((row) => row.id !== id);
-
       toast.success('Delete success!');
-
       setTableData(deleteRow);
     },
     [tableData]
   );
 
-  const handleDeleteRows = useCallback(() => {
-    const deleteRows = tableData.filter((row) => !selectedRowIds.includes(row.id));
-
-    toast.success('Delete success!');
-
-    setTableData(deleteRows);
-  }, [selectedRowIds, tableData]);
-
   const handleEditRow = useCallback((id) => navigate(`/reservation/edit-reservation/${id}`), [navigate]);
-
-
   const handleViewRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
-
 
   const CustomToolbarCallback = useCallback(
     () => (
@@ -199,57 +128,41 @@ function ListUpcoming() {
         onOpenConfirmDeleteRows={confirmRows.onTrue}
       />
     ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filters.state, selectedRowIds]
+    [filters.state, selectedRowIds, canReset, dataFiltered.length, confirmRows.onTrue]
   );
 
+  // Table Columns Definition
   const columns = [
-
-
-
-    {
-      field: 'id',
-      headerName: 'ID',
-      width: 40,
-
-    },
-
-
+   
     {
       field: 'name',
       headerName: 'Customer',
       flex: 1,
-      minWidth: 300,
+      minWidth: 220,
       hideable: false,
       renderCell: (params) => (
-        <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
+        <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
- 
-
-
-    
-     
     {
       field: 'status',
       headerName: 'Status',
-      width: 100,
+      width: 120,
       renderCell: (params) => {
-        let color = 'default';
-        let badgeContent = 'unknown';
-    
-        // Dynamically set color and badgeContent based on status value
+        let color = 'warning';
+        let badgeContent = 'Upcoming';
+
         if (params.value === 'active') {
           color = 'success';
           badgeContent = 'Active';
-        } else if (params.value === 'draft') {
-          color = 'warning';
-          badgeContent = 'Draft';
         } else if (params.value === 'upcoming') {
           color = 'warning';
           badgeContent = 'Upcoming';
+        } else if (params.value === 'draft') {
+          color = 'secondary';
+          badgeContent = 'Draft';
         }
-    
+
         return (
           <SoftBadge
             variant="contained"
@@ -261,43 +174,42 @@ function ListUpcoming() {
         );
       },
     },
-    
-   
-   
-
-
     {
       field: 'price',
       headerName: 'Revenue',
-      width: 100,
-      editable: true,
+      width: 110,
       renderCell: (params) => <RenderCellPrice params={params} />,
     },
-
-
-    
-
-
     {
       field: 'title',
       headerName: 'Listing',
       flex: 1,
-      minWidth: 300,
+      minWidth: 240,
       hideable: false,
       renderCell: (params) => (
-        <RenderCellProduct params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
+        <RenderCellProduct params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
-
-    
     {
-      field: 'createdAt',
-      headerName: 'Create at',
-      width: 100,
-      renderCell: (params) => <RenderCellCreatedAt params={params} />,
+      field: 'reservationStart',
+      headerName: 'Start Date',
+      width: 130,
+      renderCell: (params) => (
+        <Typography variant="caption" fontWeight="medium">
+          {params.value ? format(parseISO(params.value), 'MMM dd, yyyy') : 'N/A'}
+        </Typography>
+      ),
     },
-    
-
+    {
+      field: 'reservationEnd',
+      headerName: 'End Date',
+      width: 130,
+      renderCell: (params) => (
+        <Typography variant="caption" fontWeight="medium">
+          {params.value ? format(parseISO(params.value), 'MMM dd, yyyy') : 'N/A'}
+        </Typography>
+      ),
+    },
     {
       type: 'actions',
       field: 'actions',
@@ -310,32 +222,25 @@ function ListUpcoming() {
       disableColumnMenu: true,
       getActions: (params) => [
         <GridActionsCellItem
-          key={`${params.row.id}-view`} 
-
+          key={`${params.row.id}-view`}
           showInMenu
           icon={<Iconify icon="solar:eye-bold" />}
           label="View"
-          onClick={() => handleViewRow(params.row.listingId)}
+          onClick={() => handleViewRow(params.row.reservationId)}
         />,
         <GridActionsCellItem
-
-          key={`${params.row.id}-edit`} 
-
+          key={`${params.row.id}-edit`}
           showInMenu
           icon={<Iconify icon="solar:pen-bold" />}
           label="Edit"
-          onClick={() => handleEditRow(params.row.listingId)}
+          onClick={() => handleEditRow(params.row.reservationId)}
         />,
         <GridActionsCellItem
-
-          key={`${params.row.id}-delete`} 
-
+          key={`${params.row.id}-delete`}
           showInMenu
           icon={<Iconify icon="solar:trash-bin-trash-bold" />}
           label="Delete"
-          onClick={() => {
-            handleDeleteRow(params.row.listingId);
-          }}
+          onClick={() => handleDeleteRow(params.row.reservationId)}
           sx={{ color: 'error.main' }}
         />,
       ],
@@ -347,11 +252,6 @@ function ListUpcoming() {
       .filter((column) => !HIDE_COLUMNS_TOGGLABLE.includes(column.field))
       .map((column) => column.field);
 
-
-
-
-
-
   useEffect(() => {
     if (!state) return;
     setNotification({
@@ -360,7 +260,6 @@ function ListUpcoming() {
     });
   }, [state]);
 
- 
   useEffect(() => {
     if (notification.value === true) {
       let timer = setTimeout(() => {
@@ -373,34 +272,9 @@ function ListUpcoming() {
     }
   }, [notification]);
 
- 
-
-
-
-
-  const clickOpenHandler = (category, url, city) => {
-    
-    // Build the full URL based on category
-    const baseUrl = category === 'services'
-      ? `en/${city}/${url}`
-      : category === 'jobs'
-      ? `en/${city}/${url}`
-      : `en/${city}/${category}/${url}`; // Default URL for other categories
-    
-      window.open(`https://rents.ma/${baseUrl}`, '_blank'); 
-  };
-  
-  
-
-  
- 
-
-  
-    
   const clickAddHandler = () => {
     navigate("/reservation/create-reservation");
   };
-
 
   return (
     <>
@@ -412,63 +286,47 @@ function ListUpcoming() {
         </SoftAlert>
       )}
       <SoftBox my={3}>
+        <ListActionHeader title="New reservation" clickAddHandler={clickAddHandler} />
 
-      <ListActionHeader title="New reservation" clickAddHandler={clickAddHandler} />
-
-
-          
-            <Card>
-
-              <DataGrid
-                checkboxSelection
-                disableRowSelectionOnClick
-                rows={dataFiltered}
-                columns={columns}
-                rowHeight={90}
-                loading={isLoading}
-                pageSizeOptions={[100, 200, 500]}
-                initialState={{ pagination: { paginationModel: { pageSize: 100 } } }}
-                onRowSelectionModelChange={(newSelectionModel) => setSelectedRowIds(newSelectionModel)}
-                columnVisibilityModel={columnVisibilityModel}
-                onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
-                slots={{
-                  toolbar: CustomToolbarCallback,
-                  
-                  noRowsOverlay: () => <EmptyContent />,
-                  noResultsOverlay: () => <EmptyContent title="No results found" />,
-                }}
-                slotProps={{
-                  panel: { anchorEl: filterButtonEl },
-                  toolbar: { setFilterButtonEl },
-                  columnsManagement: { getTogglableColumns },
-                }}
-                sx={{ 
-                  border: 'none',
-                  
-
-                  [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex',  },
-
-                  fontSize: '14px',
-  
-                        // Override the problematic width on the input element with class "css-1sltude"
-                    "& .css-1sltude": {
-                      width: "auto !important",
-                    },
-                    // Override the problematic width on the select container element
-                    "& .css-1cdw6bk-MuiInputBase-root-MuiTablePagination-select": {
-                      width: "auto !important",
-                    },
-
-                    '& .MuiButtonBase-root.MuiButton-root': {
-                      color: 'black', // Set button color to black
-                    },
-  
-                
-                  }}
-              />
-            </Card>
-
-          
+        <Card>
+          <DataGrid
+            checkboxSelection
+            disableRowSelectionOnClick
+            rows={dataFiltered}
+            columns={columns}
+            loading={isLoading}
+            rowHeight={90}
+            pageSizeOptions={[100, 200, 500]}
+            initialState={{ pagination: { paginationModel: { pageSize: 100 } } }}
+            onRowSelectionModelChange={(newSelectionModel) => setSelectedRowIds(newSelectionModel)}
+            columnVisibilityModel={columnVisibilityModel}
+            onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
+            slots={{
+              toolbar: CustomToolbarCallback,
+              noRowsOverlay: () => <EmptyContent title="No upcoming reservations" />,
+              noResultsOverlay: () => <EmptyContent title="No results found" />,
+            }}
+            slotProps={{
+              panel: { anchorEl: filterButtonEl },
+              toolbar: { setFilterButtonEl },
+              columnsManagement: { getTogglableColumns },
+            }}
+            sx={{
+              border: 'none',
+              [`& .${gridClasses.cell}`]: { alignItems: 'center', display: 'inline-flex' },
+              fontSize: '14px',
+              "& .css-1sltude": {
+                width: "auto !important",
+              },
+              "& .css-1cdw6bk-MuiInputBase-root-MuiTablePagination-select": {
+                width: "auto !important",
+              },
+              '& .MuiButtonBase-root.MuiButton-root': {
+                color: 'black',
+              },
+            }}
+          />
+        </Card>
       </SoftBox>
     </>
   );
@@ -476,51 +334,40 @@ function ListUpcoming() {
 
 export default ListUpcoming;
 
-
-
-
 function CustomToolbar({
   filters,
-  canReset,
   selectedRowIds,
-  filteredResults,
   setFilterButtonEl,
   onOpenConfirmDeleteRows,
 }) {
   return (
     <SoftBox py={2} px={2}>
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter />
 
+        <Stack
+          spacing={1}
+          flexGrow={1}
+          direction="row"
+          alignItems="center"
+          justifyContent="flex-end"
+        >
+          {!!selectedRowIds.length && (
+            <Button
+              size="small"
+              color="error"
+              startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
+              onClick={onOpenConfirmDeleteRows}
+            >
+              Delete ({selectedRowIds.length})
+            </Button>
+          )}
 
-          <GridToolbarContainer>
-            
-
-                <GridToolbarQuickFilter />
-
-                <Stack
-                  spacing={1}
-                  flexGrow={1}
-                  direction="row"
-                  alignItems="center"
-                  justifyContent="flex-end"
-                >
-                  {!!selectedRowIds.length && (
-                    <Button
-                      size="small"
-                      color="error"
-                      startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
-                      onClick={onOpenConfirmDeleteRows}
-                    >
-                      Delete ({selectedRowIds.length})
-                    </Button>
-                  )}
-
-                  <GridToolbarColumnsButton />
-                  <GridToolbarFilterButton ref={setFilterButtonEl} />
-                  <GridToolbarExport />
-                </Stack>
-          </GridToolbarContainer>
-
-      
+          <GridToolbarColumnsButton />
+          <GridToolbarFilterButton ref={setFilterButtonEl} />
+          <GridToolbarExport />
+        </Stack>
+      </GridToolbarContainer>
     </SoftBox>
   );
 }
