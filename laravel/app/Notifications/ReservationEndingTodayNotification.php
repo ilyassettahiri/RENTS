@@ -19,7 +19,7 @@ class ReservationEndingTodayNotification extends Notification
 
     public function via($notifiable)
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', 'broadcast'];
     }
 
     public function toMail($notifiable)
@@ -40,8 +40,11 @@ class ReservationEndingTodayNotification extends Notification
     {
         return [
             'reservation_id' => $this->reservation->id,
+            'customer_name'  => $this->reservation->name ?? 'Customer',
+            'listing_title'  => $this->reservation->listing->title ?? 'Your Rental',
             'message'        => "Reservation #{$this->reservation->id} ends today.",
             'type'           => 'ending_today',
+            'url'            => "/reservation/detail-reservation/{$this->reservation->id}",
         ];
     }
 }

@@ -1,4 +1,3 @@
-
 function navbar(theme, ownerState) {
   const { palette, boxShadows, functions, transitions, breakpoints, borders } = theme;
   const { transparentNavbar, absolute, light } = ownerState;
@@ -6,26 +5,18 @@ function navbar(theme, ownerState) {
   const { dark, white, text, transparent } = palette;
   const { navbarBoxShadow } = boxShadows;
   const { rgba, pxToRem } = functions;
-  const { borderRadius } = borders;
+  const { borderRadius, borderWidth } = borders;
 
   return {
     boxShadow: transparentNavbar || absolute ? "none" : navbarBoxShadow,
     backdropFilter: transparentNavbar || absolute ? "none" : `saturate(200%) blur(${pxToRem(30)})`,
     backgroundColor:
-      transparentNavbar || absolute ? `${transparent.main} !important` : rgba(white.main, 0.8),
-
+      transparentNavbar || absolute ? `${transparent.main} !important` : rgba(white.main, 0.85),
+    border: transparentNavbar || absolute ? "none" : `${borderWidth[1]} solid ${rgba(white.main, 0.4)}`,
     color: () => {
-      let color;
-
-      if (light) {
-        color = white.main;
-      } else if (transparentNavbar) {
-        color = text.main;
-      } else {
-        color = dark.main;
-      }
-
-      return color;
+      if (light) return white.main;
+      if (transparentNavbar) return text.main;
+      return dark.main;
     },
     top: absolute ? 0 : pxToRem(12),
     minHeight: pxToRem(75),
@@ -36,6 +27,10 @@ function navbar(theme, ownerState) {
     paddingBottom: pxToRem(8),
     paddingRight: absolute ? pxToRem(8) : 0,
     paddingLeft: absolute ? pxToRem(16) : 0,
+    transition: transitions.create(["background-color", "box-shadow", "backdrop-filter", "border"], {
+      easing: transitions.easing.easeInOut,
+      duration: transitions.duration.standard,
+    }),
 
     "& > *": {
       transition: transitions.create("all", {
@@ -89,23 +84,43 @@ const navbarRow = ({ breakpoints }, { isMini }) => ({
   },
 });
 
-const navbarIconButton = ({ typography: { size }, breakpoints }) => ({
-  px: 0.75,
+const navbarIconButton = ({ palette, functions, transitions, borders, breakpoints }) => {
+  const { dark } = palette;
+  const { rgba, pxToRem } = functions;
+  const { borderRadius } = borders;
 
-  "& .material-icons, .material-icons-round": {
-    fontSize: `25px !important`,
-  },
+  return {
+    p: 1,
+    borderRadius: borderRadius.md,
+    transition: transitions.create(["background-color", "transform", "color"], {
+      easing: transitions.easing.easeInOut,
+      duration: transitions.duration.short,
+    }),
 
-  "& .MuiTypography-root": {
-    display: "none",
-
-    [breakpoints.up("sm")]: {
-      display: "inline-block",
-      lineHeight: 1.2,
-      ml: 0.5,
+    "&:hover": {
+      backgroundColor: rgba(dark.main, 0.06),
+      transform: "translateY(-1px)",
     },
-  },
-});
+
+    "&:active": {
+      transform: "translateY(0)",
+    },
+
+    "& .material-icons, .material-icons-round": {
+      fontSize: `${pxToRem(22)} !important`,
+    },
+
+    "& .MuiTypography-root": {
+      display: "none",
+
+      [breakpoints.up("sm")]: {
+        display: "inline-block",
+        lineHeight: 1.2,
+        ml: 0.5,
+      },
+    },
+  };
+};
 
 const navbarDesktopMenu = ({ breakpoints }) => ({
   display: "none !important",
@@ -116,14 +131,30 @@ const navbarDesktopMenu = ({ breakpoints }) => ({
   },
 });
 
-const navbarMobileMenu = ({ breakpoints }) => ({
-  display: "inline-block",
-  lineHeight: 0,
+const navbarMobileMenu = ({ palette, functions, transitions, borders, breakpoints }) => {
+  const { dark } = palette;
+  const { rgba } = functions;
+  const { borderRadius } = borders;
 
-  [breakpoints.up("xl")]: {
-    display: "none",
-  },
-});
+  return {
+    display: "inline-block",
+    lineHeight: 0,
+    p: 1,
+    borderRadius: borderRadius.md,
+    transition: transitions.create(["background-color", "transform"], {
+      easing: transitions.easing.easeInOut,
+      duration: transitions.duration.short,
+    }),
+
+    "&:hover": {
+      backgroundColor: rgba(dark.main, 0.06),
+    },
+
+    [breakpoints.up("xl")]: {
+      display: "none",
+    },
+  };
+};
 
 export {
   navbar,

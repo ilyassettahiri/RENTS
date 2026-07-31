@@ -9,16 +9,21 @@ import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
 import Icon from "@mui/material/Icon";
 import Alert from "@mui/material/Alert";
+import Divider from "@mui/material/Divider";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import { alpha, useTheme } from "@mui/material/styles";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import Image from 'components/image';
+import { Iconify } from 'components/iconify';
 import NotificationItem from "examples/Items/NotificationItem";
-import DefaultItem from "examples/Items/DefaultItem";
 import Nav from 'examples/Navbars/DashboardNavbar/nav';
 
 import { initializeEcho } from 'utils/echo';
@@ -37,10 +42,16 @@ import {
   useSoftUIController,
 } from "context";
 
+const LANGUAGES = [
+  { code: 'en', label: 'English', icon: 'flagpack:us' },
+  { code: 'fr', label: 'Français', icon: 'flagpack:fr' },
+];
+
 export function DashboardNavbar({ userDetails }) {
   const { t, i18n } = useTranslation(); 
   const navigate = useNavigate();
   const location = useLocation();
+  const theme = useTheme();
 
   const [controller, dispatch] = useSoftUIController();
   const { miniSidenav } = controller;
@@ -54,6 +65,8 @@ export function DashboardNavbar({ userDetails }) {
   const isDashboard = location.pathname === "/dashboard" || location.pathname === "/";
   const shouldShowButton = isDashboard;
 
+  const currentLang = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
+
   useEffect(() => {
     if (!userDetails || !userDetails.userId) {
       return;
@@ -65,33 +78,53 @@ export function DashboardNavbar({ userDetails }) {
       return;
     }
 
-    const channel = echo.private(`reservations.${userDetails.userId}`);
-
-    channel.listen('.reservation.placed', (event) => {
+    // 1. Listen for new reservation bookings (.reservation.placed)
+    const resChannel = echo.private(`reservations.${userDetails.userId}`);
+    resChannel.listen('.reservation.placed', (event) => {
       console.log('New reservation placed:', event);
 
-      setNotifications((prev) => [
-        ...prev,
-        {
-          id: event.reservation.id,
-          customerName: event.reservation.name,
-          thumb: event.reservation.listings_thumb,
-          createdAt: event.reservation.created_at,
-        },
-      ]);
+      const newNotif = {
+        id: `placed-${event.reservation.id}-${Date.now()}`,
+        title: t("New Reservation"),
+        message: `${t("Reservation from")} ${event.reservation.name}`,
+        url: `/reservation/detail-reservation/${event.reservation.id}`,
+        thumb: event.reservation.listings_thumb,
+        type: 'placed',
+        createdAt: event.reservation.created_at || "Just now",
+      };
 
+      setNotifications((prev) => [newNotif, ...prev]);
       setUnreadCount((prev) => prev + 1);
     });
 
-    channel.error((err) => {
-      console.error('Channel error:', err);
+    resChannel.error((err) => {
+      console.error('Reservation Channel error:', err);
+    });
+
+    // 2. Listen for automated status change notifications (Active, Ending Today)
+    const userChannel = echo.private(`App.Models.User.${userDetails.userId}`);
+    userChannel.notification((notification) => {
+      console.log('Status change notification received:', notification);
+
+      const newNotif = {
+        id: notification.id || `notif-${Date.now()}`,
+        title: notification.type === 'active' ? t("Rental Active") : t("Checkout Today"),
+        message: notification.message || t("Reservation status updated"),
+        url: notification.url || (notification.reservation_id ? `/reservation/detail-reservation/${notification.reservation_id}` : null),
+        type: notification.type || 'info',
+        createdAt: "Just now",
+      };
+
+      setNotifications((prev) => [newNotif, ...prev]);
+      setUnreadCount((prev) => prev + 1);
     });
 
     return () => {
-      channel.stopListening('.reservation.placed');
-      console.log(`Stopped listening for reservations on: reservations.${userDetails.userId}`);
+      echo.leave(`reservations.${userDetails.userId}`);
+      echo.leave(`App.Models.User.${userDetails.userId}`);
+      console.log(`Stopped listening for notifications for user: ${userDetails.userId}`);
     };
-  }, [userDetails]);
+  }, [userDetails, t]);
 
   const clickAddHandler = () => {
     navigate("/listing/create-listing");
@@ -102,7 +135,19 @@ export function DashboardNavbar({ userDetails }) {
   const handleOpenMenu = (event) => setOpenMenu(event.currentTarget);
   const handleCloseMenu = () => {
     setOpenMenu(false);
-    setUnreadCount(0); 
+  };
+
+  const handleClearNotifications = () => {
+    setUnreadCount(0);
+    setNotifications([]);
+    handleCloseMenu();
+  };
+
+  const handleNotificationClick = (url) => {
+    handleCloseMenu();
+    if (url) {
+      navigate(url);
+    }
   };
 
   const handleNavOpen = () => setNavOpen(true);  
@@ -111,34 +156,106 @@ export function DashboardNavbar({ userDetails }) {
   const handleOpenLanguage = (event) => setOpenLanguage(event.currentTarget);
   const handleCloseLanguage = () => setOpenLanguage(false);
 
-  // SUCCESS: Stripped dynamic direction management; exclusively switches between EN and FR
-  const changeLanguage = (language) => {
-    i18n.changeLanguage(language);
+  const changeLanguage = (languageCode) => {
+    i18n.changeLanguage(languageCode);
     handleCloseLanguage();
+  };
+
+  const getNotificationIcon = (type) => {
+    switch (type) {
+      case 'active':
+        return { name: 'check_circle', color: 'success' };
+      case 'ending_today':
+        return { name: 'alarm', color: 'warning' };
+      case 'placed':
+        return { name: 'shopping_bag', color: 'info' };
+      default:
+        return { name: 'notifications', color: 'dark' };
+    }
   };
 
   const renderMenu = () => (
     <Menu
       anchorEl={openMenu}
       anchorReference={null}
-      anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+      anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      transformOrigin={{ vertical: "top", horizontal: "right" }}
       open={Boolean(openMenu)}
       onClose={handleCloseMenu}
       PaperProps={{
-        sx: { width: "300px" },
+        sx: { 
+          width: "340px", 
+          maxHeight: "420px",
+          borderRadius: "16px",
+          boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.08)",
+          border: `1px solid ${alpha(theme.palette.grey[300], 0.5)}`,
+          py: 1
+        },
       }}
     >
-      {notifications.length > 0 &&
-        notifications.map((notification) => (
-          <NotificationItem
-            key={notification.id}
-            image={notification.thumb}
-            title={[t("Reservation from"), notification.customerName]}
-            date={notification.createdAt}
-            onClick={handleCloseMenu}
-          />
-        ))
-      }
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" px={2} py={1}>
+        <SoftTypography variant="button" fontWeight="bold" color="dark">
+          {t("Notifications")}
+        </SoftTypography>
+        {notifications.length > 0 && (
+          <SoftTypography
+            variant="caption"
+            color="info"
+            fontWeight="bold"
+            sx={{ cursor: "pointer" }}
+            onClick={handleClearNotifications}
+          >
+            {t("Clear all")}
+          </SoftTypography>
+        )}
+      </SoftBox>
+      <Divider sx={{ my: 1 }} />
+
+      {notifications.length > 0 ? (
+        notifications.map((notif) => {
+          const iconConfig = getNotificationIcon(notif.type);
+
+          return (
+            <NotificationItem
+              key={notif.id}
+              image={
+                notif.thumb ? (
+                  <Avatar
+                    src={`${process.env.REACT_APP_IMAGE_BASE_URL}${notif.thumb}`}
+                    alt="thumb"
+                    variant="rounded"
+                    sx={{ width: 36, height: 36 }}
+                  />
+                ) : (
+                  <Avatar
+                    variant="rounded"
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      bgcolor: `${iconConfig.color}.main`,
+                      color: "#fff"
+                    }}
+                  >
+                    <Icon fontSize="small">{iconConfig.name}</Icon>
+                  </Avatar>
+                )
+              }
+              title={[notif.title || t("Reservation"), notif.message]}
+              date={notif.createdAt}
+              onClick={() => handleNotificationClick(notif.url)}
+            />
+          );
+        })
+      ) : (
+        <SoftBox p={3} textAlign="center">
+          <Icon sx={{ fontSize: "2rem !important", color: "text.secondary", mb: 1 }}>
+            notifications_none
+          </Icon>
+          <SoftTypography variant="button" color="secondary" display="block" fontWeight="regular">
+            {t("No new notifications")}
+          </SoftTypography>
+        </SoftBox>
+      )}
     </Menu>
   );
 
@@ -146,29 +263,74 @@ export function DashboardNavbar({ userDetails }) {
     <Menu
       anchorEl={openLanguage}
       anchorReference={null}
-      anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+      anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      transformOrigin={{ vertical: "top", horizontal: "right" }}
       open={Boolean(openLanguage)}
       onClose={handleCloseLanguage}
       PaperProps={{
-        sx: { width: "200px" },
+        sx: { 
+          width: "210px",
+          p: 0.75,
+          borderRadius: "14px",
+          boxShadow: "0px 10px 25px rgba(0,0,0,0.08)",
+          border: `1px solid ${alpha(theme.palette.grey[300], 0.5)}`,
+        },
       }}
     >
-      <DefaultItem
-        countryCode="GB"
-        title="English"
-        onClick={() => changeLanguage("en")}
-      />
-      <DefaultItem
-        countryCode="FR"
-        title="French"
-        onClick={() => changeLanguage("fr")}
-      />
+      <Box px={1.5} py={1} mb={0.5}>
+        <SoftTypography variant="caption" color="text" fontWeight="bold" textTransform="uppercase" letterSpacing={0.5}>
+          {t("Select Language")}
+        </SoftTypography>
+      </Box>
+
+      {LANGUAGES.map((lang) => {
+        const isSelected = lang.code === currentLang.code;
+
+        return (
+          <MenuItem
+            key={lang.code}
+            selected={isSelected}
+            onClick={() => changeLanguage(lang.code)}
+            sx={{
+              py: 1,
+              px: 1.5,
+              borderRadius: "10px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 0.5,
+              transition: "all 0.2s ease-in-out",
+              bgcolor: isSelected ? alpha(theme.palette.info.main, 0.08) : "transparent",
+              "&:hover": {
+                bgcolor: isSelected 
+                  ? alpha(theme.palette.info.main, 0.14) 
+                  : alpha(theme.palette.dark.main, 0.04),
+              },
+            }}
+          >
+            <Box display="flex" alignItems="center" gap={1.5}>
+              <Iconify icon={lang.icon} width={20} style={{ borderRadius: '3px' }} />
+              <SoftTypography 
+                variant="button" 
+                fontWeight={isSelected ? "bold" : "regular"} 
+                color={isSelected ? "info" : "dark"}
+              >
+                {lang.label}
+              </SoftTypography>
+            </Box>
+
+            {isSelected && (
+              <Iconify icon="carbon:checkmark" width={18} style={{ color: theme.palette.info.main }} />
+            )}
+          </MenuItem>
+        );
+      })}
     </Menu>
   );
 
   return (
     <>
-      {userDetails.emailVerified === null && (
+      {userDetails?.emailVerified === null && (
         <Alert severity="warning">
           <SoftTypography variant="button" color="dark" fontWeight="regular">
             {t("Your email is not verified. Please check your inbox.")}
@@ -193,9 +355,9 @@ export function DashboardNavbar({ userDetails }) {
           <SoftBox />
           <SoftBox sx={(theme) => navbarRow(theme, 'false')}>
             <SoftBox pr={1} />
-            <SoftBox display="flex" gap={1}>
+            <SoftBox display="flex" alignItems="center" gap={1}>
               {shouldShowButton && (
-                <SoftBox mr={2}>
+                <SoftBox mr={1}>
                   <SoftButton variant="gradient" onClick={clickAddHandler} color="info">
                     {t("Create Listing")}
                   </SoftButton>
@@ -211,15 +373,31 @@ export function DashboardNavbar({ userDetails }) {
                 <Icon>{miniSidenav ? "menu_open" : "menu"}</Icon>
               </IconButton>
 
+              {/* Modern Language Selector Trigger Pill */}
               <IconButton
-                size="large"
+                size="medium"
                 color="inherit"
-                sx={navbarIconButton}
                 aria-controls="language-menu"
                 aria-haspopup="true"
                 onClick={handleOpenLanguage}
+                sx={{
+                  px: 1.2,
+                  py: 0.6,
+                  borderRadius: '10px',
+                  bgcolor: alpha(theme.palette.dark.main, 0.04),
+                  transition: 'all 0.2s ease-in-out',
+                  '&:hover': {
+                    bgcolor: alpha(theme.palette.dark.main, 0.08),
+                  },
+                }}
               >
-                <Icon>language</Icon>
+                <Box display="flex" alignItems="center" gap={0.8}>
+                  <Iconify icon={currentLang.icon} width={18} style={{ borderRadius: '2px' }} />
+                  <SoftTypography variant="caption" fontWeight="bold" color="dark">
+                    {currentLang.code.toUpperCase()}
+                  </SoftTypography>
+                  <Iconify icon="carbon:chevron-down" width={14} style={{ opacity: 0.6 }} />
+                </Box>
               </IconButton>
 
               {renderLanguage()}
@@ -255,7 +433,7 @@ export function DashboardNavbar({ userDetails }) {
                 onClick={handleNavOpen} 
               >
                 <Image
-                  src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
+                  src={userDetails?.image ? `${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}` : ''}
                   ratio="1/1"
                   sx={{ width: 40, height: 40, borderRadius: '50px' }}
                 />
@@ -278,7 +456,7 @@ DashboardNavbar.propTypes = {
     userId: PropTypes.number,
     image: PropTypes.string,
     emailVerified: PropTypes.string,
-  }).isRequired,
+  }),
 };
 
 export default DashboardNavbar;

@@ -40,6 +40,14 @@ class Reservation extends Model
     }
 
 
+    public function seller()
+    {
+        return $this->belongsTo(User::class, 'seller_id');
+        // If your seller ID column in reservations table is named user_id,
+        // change 'seller_id' above to 'user_id'
+    }
+
+
     public function discount(): BelongsTo {
 
         return $this->belongsTo(Discount::class);
