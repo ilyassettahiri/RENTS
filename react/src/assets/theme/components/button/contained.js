@@ -1,91 +1,83 @@
-
-
-// Soft UI Dashboard PRO React Base Styles
 import colors from "assets/theme/base/colors";
 import typography from "assets/theme/base/typography";
-import boxShadows from "assets/theme/base/boxShadows";
-
-// Soft UI Dashboard PRO React Helper Functions
+import rgba from "assets/theme/functions/rgba";
 import pxToRem from "assets/theme/functions/pxToRem";
 
-const { white, text, info, secondary } = colors;
+const { white, text, info, secondary, dark } = colors;
 const { size } = typography;
-const { buttonBoxShadow } = boxShadows;
 
 const contained = {
   base: {
     backgroundColor: white.main,
-    minHeight: pxToRem(40),
     color: text.main,
-    boxShadow: buttonBoxShadow.main,
-    padding: `${pxToRem(12)} ${pxToRem(24)}`,
+    minHeight: pxToRem(40),
+    padding: `${pxToRem(9)} ${pxToRem(18)}`,
+    fontSize: size.sm || pxToRem(14),
+    boxShadow: `0 2px 6px ${rgba(dark.main, 0.08)}`,
 
     "&:hover": {
       backgroundColor: white.main,
-      boxShadow: buttonBoxShadow.stateOf,
+      boxShadow: `0 4px 12px ${rgba(dark.main, 0.12)}`,
     },
 
-    "&:focus": {
-      boxShadow: buttonBoxShadow.stateOf,
+    "&:focus:not(:hover)": {
+      boxShadow: `0 0 0 3px ${rgba(info.main, 0.25)}`,
     },
 
-    "&:active, &:active:focus, &:active:hover": {
-      opacity: 0.85,
-      boxShadow: buttonBoxShadow.stateOf,
-    },
-
-    "&:disabled": {
-      boxShadow: buttonBoxShadow.main,
-    },
-
-    "& .material-icon, .material-icons-round, svg": {
+    "& .material-icons, .material-icons-round, svg": {
       fontSize: `${pxToRem(16)} !important`,
     },
   },
 
   small: {
     minHeight: pxToRem(32),
-    padding: `${pxToRem(8)} ${pxToRem(32)}`,
-    fontSize: size.xs,
+    padding: `${pxToRem(6)} ${pxToRem(14)}`,
+    fontSize: size.xs || pxToRem(12),
 
-    "& .material-icon, .material-icons-round, svg": {
-      fontSize: `${pxToRem(12)} !important`,
+    "& .material-icons, .material-icons-round, svg": {
+      fontSize: `${pxToRem(14)} !important`,
     },
   },
 
   large: {
-    minHeight: pxToRem(47),
-    padding: `${pxToRem(14)} ${pxToRem(64)}`,
-    fontSize: size.sm,
+    minHeight: pxToRem(48),
+    padding: `${pxToRem(12)} ${pxToRem(24)}`,
+    fontSize: size.md || pxToRem(16),
 
-    "& .material-icon, .material-icons-round, svg": {
-      fontSize: `${pxToRem(22)} !important`,
+    "& .material-icons, .material-icons-round, svg": {
+      fontSize: `${pxToRem(20)} !important`,
     },
   },
 
   primary: {
     backgroundColor: info.main,
+    color: white.main,
+    boxShadow: `0 4px 14px ${rgba(info.main, 0.35)}`,
 
     "&:hover": {
-      backgroundColor: info.main,
+      backgroundColor: info.focus || info.main,
+      boxShadow: `0 6px 18px ${rgba(info.main, 0.45)}`,
     },
 
     "&:focus:not(:hover)": {
-      backgroundColor: info.focus,
-      boxShadow: buttonBoxShadow.stateOfNotHover,
+      backgroundColor: info.focus || info.main,
+      boxShadow: `0 0 0 3px ${rgba(info.main, 0.3)}`,
     },
   },
 
   secondary: {
     backgroundColor: secondary.main,
+    color: white.main,
+    boxShadow: `0 4px 14px ${rgba(secondary.main, 0.3)}`,
 
     "&:hover": {
-      backgroundColor: secondary.main,
+      backgroundColor: secondary.focus || secondary.main,
+      boxShadow: `0 6px 18px ${rgba(secondary.main, 0.4)}`,
     },
 
     "&:focus:not(:hover)": {
-      backgroundColor: secondary.focus,
-      boxShadow: buttonBoxShadow.stateOfNotHover,
+      backgroundColor: secondary.focus || secondary.main,
+      boxShadow: `0 0 0 3px ${rgba(secondary.main, 0.3)}`,
     },
   },
 };

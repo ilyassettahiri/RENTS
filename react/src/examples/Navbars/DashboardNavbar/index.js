@@ -47,6 +47,8 @@ const LANGUAGES = [
   { code: 'fr', label: 'Français', icon: 'flagpack:fr' },
 ];
 
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
+
 export function DashboardNavbar({ userDetails }) {
   const { t, i18n } = useTranslation(); 
   const navigate = useNavigate();
@@ -67,18 +69,85 @@ export function DashboardNavbar({ userDetails }) {
 
   const currentLang = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
 
+  // Helper to save notifications array to localStorage
+  const saveToStorage = (userId, items) => {
+    if (!userId) return;
+    try {
+      localStorage.setItem(`notifications_${userId}`, JSON.stringify(items));
+    } catch (err) {
+      console.error('Failed to save notifications to localStorage:', err);
+    }
+  };
+
+  // 1. Dedicated Dev Helper (Allows console testing anytime without early returns)
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      window.triggerTestNotif = (title = "New Reservation Test", type = "placed") => {
+        const fakeNotif = {
+          id: `test-${Date.now()}`,
+          title: title,
+          message: "This is a test notification injected locally",
+          url: "/reservation/detail-reservation/123",
+          thumb: null,
+          type: type, // Options: 'placed', 'active', 'ending_today'
+          createdAt: "Just now",
+          timestamp: Date.now(),
+          read: false,
+        };
+
+        setNotifications((prev) => {
+          const updated = [fakeNotif, ...prev];
+          const activeUid = userDetails?.userId || 'test_user';
+          saveToStorage(activeUid, updated);
+          return updated;
+        });
+
+        setUnreadCount((prev) => prev + 1);
+        console.log("⚡ Injected fake notification:", fakeNotif);
+      };
+    }
+
+    return () => {
+      delete window.triggerTestNotif;
+    };
+  }, [userDetails]);
+
+  // 2. Real WebSockets & Storage Restoration
   useEffect(() => {
     if (!userDetails || !userDetails.userId) {
       return;
     }
 
+    const storageKey = `notifications_${userDetails.userId}`;
+
+    // Load existing notifications & purge ones older than 7 days
+    try {
+      const savedNotifs = localStorage.getItem(storageKey);
+      if (savedNotifs) {
+        const parsed = JSON.parse(savedNotifs);
+        const now = Date.now();
+
+        // Keep only notifications created within the last 7 days
+        const validNotifs = parsed.filter(
+          (notif) => notif.timestamp && now - notif.timestamp < ONE_WEEK_MS
+        );
+
+        setNotifications(validNotifs);
+        setUnreadCount(validNotifs.filter((n) => !n.read).length);
+        saveToStorage(userDetails.userId, validNotifs);
+      }
+    } catch (err) {
+      console.error('Error parsing stored notifications:', err);
+    }
+
+    // Initialize Echo WebSockets
     const echo = initializeEcho();
     if (!echo) {
       console.log('Echo not initialized due to missing auth token.');
       return;
     }
 
-    // 1. Listen for new reservation bookings (.reservation.placed)
+    // Listen for new reservation bookings (.reservation.placed)
     const resChannel = echo.private(`reservations.${userDetails.userId}`);
     resChannel.listen('.reservation.placed', (event) => {
       console.log('New reservation placed:', event);
@@ -91,9 +160,15 @@ export function DashboardNavbar({ userDetails }) {
         thumb: event.reservation.listings_thumb,
         type: 'placed',
         createdAt: event.reservation.created_at || "Just now",
+        timestamp: Date.now(),
+        read: false,
       };
 
-      setNotifications((prev) => [newNotif, ...prev]);
+      setNotifications((prev) => {
+        const updated = [newNotif, ...prev];
+        saveToStorage(userDetails.userId, updated);
+        return updated;
+      });
       setUnreadCount((prev) => prev + 1);
     });
 
@@ -101,7 +176,7 @@ export function DashboardNavbar({ userDetails }) {
       console.error('Reservation Channel error:', err);
     });
 
-    // 2. Listen for automated status change notifications (Active, Ending Today)
+    // Listen for automated status change notifications (Active, Ending Today)
     const userChannel = echo.private(`App.Models.User.${userDetails.userId}`);
     userChannel.notification((notification) => {
       console.log('Status change notification received:', notification);
@@ -113,9 +188,15 @@ export function DashboardNavbar({ userDetails }) {
         url: notification.url || (notification.reservation_id ? `/reservation/detail-reservation/${notification.reservation_id}` : null),
         type: notification.type || 'info',
         createdAt: "Just now",
+        timestamp: Date.now(),
+        read: false,
       };
 
-      setNotifications((prev) => [newNotif, ...prev]);
+      setNotifications((prev) => {
+        const updated = [newNotif, ...prev];
+        saveToStorage(userDetails.userId, updated);
+        return updated;
+      });
       setUnreadCount((prev) => prev + 1);
     });
 
@@ -132,7 +213,20 @@ export function DashboardNavbar({ userDetails }) {
 
   const handleMiniSidenav = () => setMiniSidenav(dispatch, !miniSidenav);
 
-  const handleOpenMenu = (event) => setOpenMenu(event.currentTarget);
+  // When opening menu: mark all notifications as read (badge count goes to 0) but KEEP them in the menu
+  const handleOpenMenu = (event) => {
+    setOpenMenu(event.currentTarget);
+
+    if (unreadCount > 0 && userDetails?.userId) {
+      setUnreadCount(0);
+      setNotifications((prev) => {
+        const updated = prev.map((item) => ({ ...item, read: true }));
+        saveToStorage(userDetails.userId, updated);
+        return updated;
+      });
+    }
+  };
+
   const handleCloseMenu = () => {
     setOpenMenu(false);
   };
@@ -140,6 +234,9 @@ export function DashboardNavbar({ userDetails }) {
   const handleClearNotifications = () => {
     setUnreadCount(0);
     setNotifications([]);
+    if (userDetails?.userId) {
+      localStorage.removeItem(`notifications_${userDetails.userId}`);
+    }
     handleCloseMenu();
   };
 
@@ -184,8 +281,8 @@ export function DashboardNavbar({ userDetails }) {
       onClose={handleCloseMenu}
       PaperProps={{
         sx: { 
-          width: "340px", 
-          maxHeight: "420px",
+          width: "350px", 
+          maxHeight: "450px",
           borderRadius: "16px",
           boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.08)",
           border: `1px solid ${alpha(theme.palette.grey[300], 0.5)}`,
@@ -194,15 +291,21 @@ export function DashboardNavbar({ userDetails }) {
       }}
     >
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" px={2} py={1}>
-        <SoftTypography variant="button" fontWeight="bold" color="dark">
-          {t("Notifications")}
-        </SoftTypography>
+        <SoftBox display="flex" alignItems="center" gap={1}>
+          <SoftTypography variant="button" fontWeight="bold" color="dark">
+            {t("Notifications")}
+          </SoftTypography>
+          <SoftTypography variant="caption" color="text" fontWeight="regular">
+            ({t("Last 7 days")})
+          </SoftTypography>
+        </SoftBox>
+        
         {notifications.length > 0 && (
           <SoftTypography
             variant="caption"
             color="info"
             fontWeight="bold"
-            sx={{ cursor: "pointer" }}
+            sx={{ cursor: "pointer", "&:hover": { textDecoration: "underline" } }}
             onClick={handleClearNotifications}
           >
             {t("Clear all")}
@@ -211,51 +314,60 @@ export function DashboardNavbar({ userDetails }) {
       </SoftBox>
       <Divider sx={{ my: 1 }} />
 
-      {notifications.length > 0 ? (
-        notifications.map((notif) => {
-          const iconConfig = getNotificationIcon(notif.type);
+      <Box sx={{ overflowY: 'auto', maxHeight: '350px' }}>
+        {notifications.length > 0 ? (
+          notifications.map((notif) => {
+            const iconConfig = getNotificationIcon(notif.type);
 
-          return (
-            <NotificationItem
-              key={notif.id}
-              image={
-                notif.thumb ? (
-                  <Avatar
-                    src={`${process.env.REACT_APP_IMAGE_BASE_URL}${notif.thumb}`}
-                    alt="thumb"
-                    variant="rounded"
-                    sx={{ width: 36, height: 36 }}
-                  />
-                ) : (
-                  <Avatar
-                    variant="rounded"
-                    sx={{
-                      width: 36,
-                      height: 36,
-                      bgcolor: `${iconConfig.color}.main`,
-                      color: "#fff"
-                    }}
-                  >
-                    <Icon fontSize="small">{iconConfig.name}</Icon>
-                  </Avatar>
-                )
-              }
-              title={[notif.title || t("Reservation"), notif.message]}
-              date={notif.createdAt}
-              onClick={() => handleNotificationClick(notif.url)}
-            />
-          );
-        })
-      ) : (
-        <SoftBox p={3} textAlign="center">
-          <Icon sx={{ fontSize: "2rem !important", color: "text.secondary", mb: 1 }}>
-            notifications_none
-          </Icon>
-          <SoftTypography variant="button" color="secondary" display="block" fontWeight="regular">
-            {t("No new notifications")}
-          </SoftTypography>
-        </SoftBox>
-      )}
+            return (
+              <Box
+                key={notif.id}
+                sx={{
+                  bgcolor: notif.read ? 'transparent' : alpha(theme.palette.info.main, 0.04),
+                  transition: 'background-color 0.2s ease',
+                }}
+              >
+                <NotificationItem
+                  image={
+                    notif.thumb ? (
+                      <Avatar
+                        src={`${process.env.REACT_APP_IMAGE_BASE_URL}${notif.thumb}`}
+                        alt="thumb"
+                        variant="rounded"
+                        sx={{ width: 36, height: 36 }}
+                      />
+                    ) : (
+                      <Avatar
+                        variant="rounded"
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          bgcolor: `${iconConfig.color}.main`,
+                          color: "#fff"
+                        }}
+                      >
+                        <Icon fontSize="small">{iconConfig.name}</Icon>
+                      </Avatar>
+                    )
+                  }
+                  title={[notif.title || t("Reservation"), notif.message]}
+                  date={notif.createdAt}
+                  onClick={() => handleNotificationClick(notif.url)}
+                />
+              </Box>
+            );
+          })
+        ) : (
+          <SoftBox p={3} textAlign="center">
+            <Icon sx={{ fontSize: "2rem !important", color: "text.secondary", mb: 1 }}>
+              notifications_none
+            </Icon>
+            <SoftTypography variant="button" color="secondary" display="block" fontWeight="regular">
+              {t("No new notifications")}
+            </SoftTypography>
+          </SoftBox>
+        )}
+      </Box>
     </Menu>
   );
 
@@ -373,7 +485,7 @@ export function DashboardNavbar({ userDetails }) {
                 <Icon>{miniSidenav ? "menu_open" : "menu"}</Icon>
               </IconButton>
 
-              {/* Modern Language Selector Trigger Pill */}
+              {/* Language Selector Button */}
               <IconButton
                 size="medium"
                 color="inherit"
@@ -402,29 +514,62 @@ export function DashboardNavbar({ userDetails }) {
 
               {renderLanguage()}
 
-              <Badge
-                badgeContent={unreadCount}
-                color="error"
-                overlap="circular"
+              {/* Modern Notification Trigger & Pulse Badge */}
+              <IconButton
+                size="medium"
+                color="inherit"
+                aria-controls="notification-menu"
+                aria-haspopup="true"
+                onClick={handleOpenMenu}
                 sx={{
-                  "& .MuiBadge-badge": {
-                    fontSize: "0.75rem",
-                    height: "20px",
-                    minWidth: "20px",
+                  width: 38,
+                  height: 38,
+                  borderRadius: '10px',
+                  bgcolor: unreadCount > 0 
+                    ? alpha(theme.palette.info.main, 0.1) 
+                    : alpha(theme.palette.dark.main, 0.04),
+                  color: unreadCount > 0 ? 'info.main' : 'dark.main',
+                  transition: 'all 0.2s ease-in-out',
+                  '&:hover': {
+                    bgcolor: unreadCount > 0 
+                      ? alpha(theme.palette.info.main, 0.18) 
+                      : alpha(theme.palette.dark.main, 0.08),
+                    transform: 'translateY(-1px)',
                   },
                 }}
               >
-                <IconButton
-                  size="large"
-                  color="inherit"
-                  sx={navbarIconButton}
-                  aria-controls="notification-menu"
-                  aria-haspopup="true"
-                  onClick={handleOpenMenu}
+                <Badge
+                  badgeContent={unreadCount}
+                  max={99}
+                  sx={{
+                    "& .MuiBadge-badge": {
+                      fontSize: "0.65rem",
+                      fontWeight: 700,
+                      height: "18px",
+                      minWidth: "18px",
+                      padding: "0 4px",
+                      borderRadius: "10px",
+                      bgcolor: theme.palette.error.main,
+                      color: "#fff",
+                      border: `2px solid ${theme.palette.background.paper || '#fff'}`,
+                      boxShadow: `0 2px 8px ${alpha(theme.palette.error.main, 0.4)}`,
+                      ...(unreadCount > 0 && {
+                        animation: 'badgePulse 2s infinite ease-in-out',
+                        '@keyframes badgePulse': {
+                          '0%': { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0.7)}` },
+                          '70%': { boxShadow: `0 0 0 6px ${alpha(theme.palette.error.main, 0)}` },
+                          '100%': { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0)}` },
+                        },
+                      }),
+                    },
+                  }}
                 >
-                  <Icon>notifications</Icon>
-                </IconButton>
-              </Badge>
+                  <Iconify 
+                    icon={unreadCount > 0 ? "carbon:notification-filled" : "carbon:notification"} 
+                    width={20} 
+                  />
+                </Badge>
+              </IconButton>
 
               <IconButton
                 size="large"

@@ -1,107 +1,77 @@
-/**
-=========================================================
-* Soft UI Dashboard PRO React - v4.0.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-pro-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// Soft UI Dashboard PRO React Base Styles
 import colors from "assets/theme/base/colors";
 import typography from "assets/theme/base/typography";
-
-// Soft UI Dashboard PRO React Helper Functions
+import rgba from "assets/theme/functions/rgba";
 import pxToRem from "assets/theme/functions/pxToRem";
 
-const { transparent, info, secondary, grey } = colors;
+const { transparent, info, secondary, dark } = colors;
 const { size } = typography;
 
 const buttonText = {
   base: {
     backgroundColor: transparent.main,
-    height: "max-content",
-    color: info.main,
+    color: dark ? dark.main : "#1e293b",
+    minHeight: pxToRem(40),
+    padding: `${pxToRem(9)} ${pxToRem(18)}`,
+    fontSize: size.sm || pxToRem(14),
     boxShadow: "none",
-    padding: `${pxToRem(6)} ${pxToRem(12)}`,
 
     "&:hover": {
-      backgroundColor: transparent.main,
-      boxShadow: "none",
-      color: info.focus,
-    },
-
-    "&:focus": {
-      boxShadow: "none",
-      color: info.focus,
-    },
-
-    "&:active, &:active:focus, &:active:hover": {
-      opacity: 0.85,
+      backgroundColor: rgba(dark ? dark.main : "#000", 0.06),
       boxShadow: "none",
     },
 
-    "&:disabled": {
-      color: grey[600],
-      boxShadow: "none",
+    "&:focus:not(:hover)": {
+      boxShadow: `0 0 0 3px ${rgba(info.main, 0.2)}`,
     },
 
-    "& .material-icons, .material-icons-round, svg, span": {
+    "& .material-icons, .material-icons-round, svg": {
       fontSize: `${pxToRem(16)} !important`,
     },
   },
 
   small: {
-    fontSize: size.xs,
+    minHeight: pxToRem(32),
+    padding: `${pxToRem(6)} ${pxToRem(14)}`,
+    fontSize: size.xs || pxToRem(12),
 
-    "& .material-icons, .material-icons-round, svg, span": {
-      fontSize: `${pxToRem(12)} !important`,
+    "& .material-icons, .material-icons-round, svg": {
+      fontSize: `${pxToRem(14)} !important`,
     },
   },
 
   large: {
-    fontSize: size.sm,
+    minHeight: pxToRem(48),
+    padding: `${pxToRem(12)} ${pxToRem(24)}`,
+    fontSize: size.md || pxToRem(16),
 
-    "& .material-icons, .material-icons-round, svg, span": {
-      fontSize: `${pxToRem(22)} !important`,
+    "& .material-icons, .material-icons-round, svg": {
+      fontSize: `${pxToRem(20)} !important`,
     },
   },
 
   primary: {
     color: info.main,
-    backgroundColor: transparent.main,
 
     "&:hover": {
-      color: info.focus,
-      backgroundColor: transparent.main,
+      color: info.focus || info.main,
+      backgroundColor: rgba(info.main, 0.08),
     },
 
     "&:focus:not(:hover)": {
-      color: info.focus,
-      backgroundColor: transparent.focus,
-      boxShadow: "none",
+      backgroundColor: rgba(info.main, 0.12),
     },
   },
 
   secondary: {
-    color: secondary.focus,
-    backgroundColor: transparent.main,
+    color: secondary.main,
 
     "&:hover": {
-      color: secondary.focus,
-      backgroundColor: transparent.main,
+      color: secondary.focus || secondary.main,
+      backgroundColor: rgba(secondary.main, 0.08),
     },
 
     "&:focus:not(:hover)": {
-      color: secondary.focus,
-      backgroundColor: transparent.focus,
-      boxShadow: "none",
+      backgroundColor: rgba(secondary.main, 0.12),
     },
   },
 };

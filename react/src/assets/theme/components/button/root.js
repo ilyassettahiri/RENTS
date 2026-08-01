@@ -1,56 +1,42 @@
-/**
-=========================================================
-* Soft UI Dashboard PRO React - v4.0.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-pro-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// Soft UI Dashboard PRO React Base Styles
 import typography from "assets/theme/base/typography";
 import borders from "assets/theme/base/borders";
-
-// Soft UI Dashboard PRO React Helper Functions
 import pxToRem from "assets/theme/functions/pxToRem";
 
-const { fontWeightBold, size } = typography;
+const { fontWeightSemiBold, fontWeightBold } = typography;
 const { borderRadius } = borders;
 
 const root = {
   display: "inline-flex",
   justifyContent: "center",
   alignItems: "center",
-  fontSize: size.xs,
-  fontWeight: fontWeightBold,
-  borderRadius: borderRadius.md,
-  padding: `${pxToRem(12)} ${pxToRem(24)}`,
+  fontWeight: fontWeightSemiBold || fontWeightBold || 600,
+  borderRadius: borderRadius.lg || pxToRem(10),
   lineHeight: 1.4,
   textAlign: "center",
-  textTransform: "uppercase",
+  textTransform: "none", // Modern SaaS non-uppercase
+  letterSpacing: "0.2px",
   userSelect: "none",
-  backgroundSize: "150% !important",
-  backgroundPositionX: "25% !important",
-  transition: `all 150ms ease-in`,
+  whiteSpace: "nowrap",
+  transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
 
   "&:hover": {
-    transform: "scale(1.02)",
+    transform: "translateY(-1px)",
+  },
+
+  "&:active": {
+    transform: "scale(0.98)",
   },
 
   "&:disabled": {
-    pointerEvent: "none",
-    opacity: 0.65,
+    pointerEvents: "none",
+    opacity: 0.5,
+    boxShadow: "none !important",
+    transform: "none !important",
   },
 
-  "& .material-icons": {
-    fontSize: pxToRem(15),
-    marginTop: pxToRem(-2),
+  "& .material-icons, .material-icons-round, svg": {
+    fontSize: `${pxToRem(18)} !important`,
+    marginRight: pxToRem(6),
   },
 };
 

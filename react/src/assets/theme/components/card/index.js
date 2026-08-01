@@ -1,18 +1,3 @@
-/**
-=========================================================
-* Soft UI Dashboard PRO React - v4.0.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-pro-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
 // Soft UI Dashboard PRO React Base Styles
 import colors from "assets/theme/base/colors";
 import borders from "assets/theme/base/borders";
@@ -22,8 +7,8 @@ import boxShadows from "assets/theme/base/boxShadows";
 import rgba from "assets/theme/functions/rgba";
 
 const { black, white } = colors;
-const { borderWidth, borderRadius } = borders;
-const { xxl } = boxShadows;
+const { borderRadius } = borders;
+const { sm } = boxShadows;
 
 const card = {
   styleOverrides: {
@@ -35,9 +20,12 @@ const card = {
       wordWrap: "break-word",
       backgroundColor: white.main,
       backgroundClip: "border-box",
-      border: `${borderWidth[0]} solid ${rgba(black.main, 0.125)}`,
+      // Crisp 1px hairline border + soft ambient shadow
+      border: `1px solid ${rgba(black.main, 0.08)}`,
       borderRadius: borderRadius.xl,
-      boxShadow: xxl,
+      boxShadow: sm,
+      overflow: "hidden",
+      transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
     },
   },
 };

@@ -115,6 +115,8 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         </Box>
 
 
+         <Divider sx={{ borderStyle: 'dashed', mt: 2 }} />
+
       {/* Form Content */}
       <Stack spacing={5} sx={{ px: 2, py:4 }}>
         {/* Unified Input Box */}

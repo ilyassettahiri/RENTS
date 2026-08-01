@@ -4,55 +4,51 @@ import colors from "assets/theme/base/colors";
 // Soft UI Dashboard PRO React Helper Functions
 import boxShadow from "assets/theme/functions/boxShadow";
 
-const { black, white, info, inputColors, tabs } = colors;
+const { black, info, inputColors } = colors;
+
+/**
+ * Single Unified Modern SaaS Ambient Shadow
+ * Ultra-soft, multi-layered diffusion used universally across rents.ma
+ */
+const singleModernShadow = `${boxShadow([0, 0], [0, 0], black.main, 0.05)}, ${boxShadow(
+  [0, 2],
+  [6, -1],
+  black.main,
+  0.025
+)}`;
 
 const boxShadows = {
-  xs: boxShadow([0, 1], [6, 2], black.main, 0.08),
-  sm: boxShadow([0, 1], [6, 2], black.main, 0.08),
-  md: `${boxShadow([0, 4], [6, -1], black.light, 0.12)}, ${boxShadow(
-    [0, 4], [6, -1],
-    black.light,
-    0.07
-  )}`,
-  lg: `${boxShadow([0, 4], [6, -1], black.light, 0.15)}, ${boxShadow(
-    [0, 4], [6, -1],
-    black.light,
-    0.06
-  )}`,
-  xl: boxShadow([0, 1], [6, 2], black.main, 0.08),
-  xxl: boxShadow([0, 1], [6, 2], black.main, 0.07),
-  inset: boxShadow([0, 4], [6, -1], black.main, 0.075, "inset"),
-  navbarBoxShadow: `${boxShadow([0, 4], [6, -1], white.main, 0.9, "inset")}, ${boxShadow(
-    [0, 20],
-    [27, 0],
-    black.main,
-    0.05
-  )}`,
+  // --- Universal Scale Tiers ---
+  xs: singleModernShadow,
+  sm: singleModernShadow,
+  md: singleModernShadow,
+  lg: singleModernShadow,
+  xl: singleModernShadow,
+  xxl: singleModernShadow,
+
+  inset: "inset 0 2px 4px 0 rgba(0, 0, 0, 0.04)",
+
+  // --- Specialized Component Shadows ---
+  navbarBoxShadow: singleModernShadow,
+
   buttonBoxShadow: {
-    main: `${boxShadow([0, 4], [7, -1], black.main, 0.11)}, ${boxShadow(
-      [0, 2],
-      [4, -1],
-      black.main,
-      0.07
-    )}`,
-    stateOf: `${boxShadow([0, 3], [5, -1], black.main, 0.09)}, ${boxShadow(
-      [0, 2],
-      [5, -1],
-      black.main,
-      0.07
-    )}`,
-    stateOfNotHover: boxShadow([0, 0], [0, 3.2], info.main, 0.5),
+    main: singleModernShadow,
+    stateOf: singleModernShadow,
+    stateOfNotHover: boxShadow([0, 0], [0, 3], info.main, 0.25),
   },
+
   inputBoxShadow: {
-    focus: boxShadow([0, 0], [0, 2], inputColors.boxShadow, 1),
-    error: boxShadow([0, 0], [0, 2], inputColors.error, 0.6),
-    success: boxShadow([0, 0], [0, 2], inputColors.success, 0.6),
+    focus: boxShadow([0, 0], [0, 3], inputColors?.boxShadow || info.main, 0.2),
+    error: "0 0 0 3px rgba(245, 54, 92, 0.2)",
+    success: "0 0 0 3px rgba(45, 206, 137, 0.2)",
   },
+
   sliderBoxShadow: {
-    thumb: boxShadow([0, 4], [6, -1], black.main, 0.2),
+    thumb: singleModernShadow,
   },
+
   tabsBoxShadow: {
-    indicator: boxShadow([0, 4], [6, -1], tabs.indicator.boxShadow, 1),
+    indicator: singleModernShadow,
   },
 };
 
