@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V2\Auth\LoginRequest;
 use App\Http\Requests\Api\V2\Auth\RegisterRequest;
 use App\Models\User;
+use App\Mail\WelcomeMail; // 1. Added WelcomeMail import
+use Illuminate\Support\Facades\Mail; // 2. Added Mail facade import
 use Illuminate\Http\JsonResponse;
 
 class RegisterController extends Controller
@@ -33,6 +35,9 @@ class RegisterController extends Controller
 
         // Switched role allocation to 'customer' profile context
         $user->assignRole('customer');
+
+        // 3. Dispatch the welcome email to Redis queue
+        Mail::to($user->email)->send(new WelcomeMail($user));
 
         // Fire the Registered event to handle email verification pipelines
         event(new Registered($user));

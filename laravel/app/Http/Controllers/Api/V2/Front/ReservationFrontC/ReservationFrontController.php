@@ -15,6 +15,10 @@ use App\Models\Discount;
 use App\Models\User;
 use App\Jobs\BroadcastReservationJob;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ReservationConfirmationMail;
+
+
 class ReservationFrontController extends Controller
 {
     /**
@@ -332,6 +336,13 @@ class ReservationFrontController extends Controller
 
         // 🛰️ Dispatch transaction updates asynchronously
         BroadcastReservationJob::dispatch($reservation);
+
+
+        Mail::to($reservation->email)->queue(new ReservationConfirmationMail($reservation, $listing));
+
+        // 🛰️ Dispatch transaction updates asynchronously
+        BroadcastReservationJob::dispatch($reservation);
+
 
         return response()->json([
             'data' => [

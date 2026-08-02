@@ -84,7 +84,7 @@ export const AuthContextProvider = ({ children }) => {
   }, [navigate, location.pathname]);
 
   const login = async (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
 
     const { role } = await fetchUserData();
@@ -96,13 +96,13 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
 
   const logout = () => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     setUser(null);
     navigate("/auth/login", { replace: true });

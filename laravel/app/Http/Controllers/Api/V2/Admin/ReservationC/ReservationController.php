@@ -11,6 +11,10 @@ use App\Models\Reservation;
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
+use App\Mail\ReservationCancelledMail;
+use Illuminate\Support\Facades\Mail;
+
+
 class ReservationController extends JsonApiController
 {
     /**
@@ -164,9 +168,8 @@ class ReservationController extends JsonApiController
         ]);
     }
 
-    /**
-     * Update booking lifecycle status.
-     */
+
+
     public function updateStatus(Request $request, $id)
     {
         $user = Auth::user();
@@ -187,12 +190,30 @@ class ReservationController extends JsonApiController
 
         $request->validate([
             'status' => ['required', 'string', 'in:' . implode(',', $allowedStatuses)],
+            'reason' => ['nullable', 'string', 'max:255'], // Optional cancellation reason from seller
         ]);
 
         $status = $request->input('status');
 
         $reservation->status = $status;
         $reservation->save();
+
+        // Trigger email notification if the booking is canceled or rejected by seller
+        if (in_array($status, ['canceled', 'rejected'])) {
+            // Make sure customer user and listing relations are loaded for the email
+            $reservation->load(['user', 'listing']);
+
+            if ($reservation->user && $reservation->user->email) {
+                $reason = $request->input(
+                    'reason',
+                    $status === 'rejected' ? 'Booking rejected by vendor' : 'Booking canceled by vendor'
+                );
+
+                Mail::to($reservation->user->email)->send(
+                    new ReservationCancelledMail($reservation, $reason)
+                );
+            }
+        }
 
         return response()->json([
             'data' => [
@@ -206,6 +227,7 @@ class ReservationController extends JsonApiController
             ],
         ]);
     }
+
 
     /**
      * Delete a reservation from the vendor's workspace.
