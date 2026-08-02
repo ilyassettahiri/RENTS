@@ -15,6 +15,8 @@ use App\Models\Discount;
 use App\Models\User;
 use App\Jobs\BroadcastReservationJob;
 
+use App\Mail\NewBookingSellerMail;
+
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ReservationConfirmationMail;
 
@@ -340,8 +342,16 @@ class ReservationFrontController extends Controller
 
         Mail::to($reservation->email)->queue(new ReservationConfirmationMail($reservation, $listing));
 
-        // 🛰️ Dispatch transaction updates asynchronously
-        BroadcastReservationJob::dispatch($reservation);
+
+
+        // 📧 3. Send New Booking Alert to Seller / Host
+        $listing->load('user'); // Ensure listing owner is loaded
+        $sellerEmail = $listing->user->email ?? null;
+
+        if ($sellerEmail) {
+            Mail::to($sellerEmail)->send(new NewBookingSellerMail($reservation));
+        }
+
 
 
         return response()->json([

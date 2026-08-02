@@ -11,6 +11,9 @@ use App\Models\Reviewreply;
 use App\Models\Listing;
 use App\Models\Reservation;
 
+use App\Mail\NewReviewSellerMail;
+use Illuminate\Support\Facades\Mail;
+
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
 
@@ -73,6 +76,14 @@ class DetailListingFrontController extends JsonApiController
             'admin_status'   => 'approved',
         ]);
 
+        // 📧 6. Queue New Review Alert to Seller / Host
+        $listing->load('user');
+        $sellerEmail = $listing->user->email ?? null;
+
+        if ($sellerEmail) {
+            Mail::to($sellerEmail)->queue(new NewReviewSellerMail($review));
+        }
+
         return response()->json([
             'success' => true,
             'data' => [
@@ -89,7 +100,6 @@ class DetailListingFrontController extends JsonApiController
             ],
         ], 201);
     }
-
 
 
     /**

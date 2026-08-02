@@ -25,3 +25,6 @@ Schedule::command('reservations:process-statuses')
     ->withoutOverlapping()
     ->runInBackground()
     ->appendOutputTo(storage_path('logs/reservation-statuses.log'));
+
+
+Schedule::command('reservations:send-pickup-reminders')->dailyAt('08:00');
