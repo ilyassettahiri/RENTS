@@ -29,7 +29,7 @@ import CustomFileInput from "admin/listing/all/create-listing/components/CustomF
 import SoftEditor from "components/MDEditor";
 import SoftSelect from "components/SoftSelect";
 import SoftTypography from "components/SoftTypography";
-import DateRange from "components/DateRange";
+//import DateRange from "components/DateRange";
 import dayjs from 'dayjs';
 
 import CrudService from "services/cruds-service";
@@ -1945,7 +1945,7 @@ function CreateListing() {
                     )}
                   </SoftBox>
                 </SoftBox>
-                <SoftBox mt={8}>
+                {/* <SoftBox mt={8}>
                   
                     
                         <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
@@ -1958,9 +1958,9 @@ function CreateListing() {
                         </SoftBox>
                         <SoftBox mt={2}>
                           <DateRange value={dateRange} onChange={setDateRange} />
-                        </SoftBox>
+                        </SoftBox> 
                   
-                </SoftBox>
+                </SoftBox> */}
               </SoftBox>
             </Card>
 

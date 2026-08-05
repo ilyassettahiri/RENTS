@@ -22,7 +22,7 @@ import SoftButton from "components/SoftButton";
 import SoftEditor from "components/MDEditor";
 import SoftSelect from "components/SoftSelect";
 import SoftTypography from "components/SoftTypography";
-import DateRange from "components/DateRange";
+// import DateRange from "components/DateRange";
 import dayjs from "dayjs";
 
 // NewProduct page components
@@ -2705,7 +2705,7 @@ function EditListing() {
                                     )}
                               </SoftBox>
                             </SoftBox>
-                            <SoftBox mt={8}>
+                            {/* <SoftBox mt={8}>
                               
                                 
                                     <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
@@ -2720,7 +2720,7 @@ function EditListing() {
                                       <DateRange value={dateRange} onChange={setDateRange} />
                                     </SoftBox>
                               
-                            </SoftBox>
+                            </SoftBox> */}
                           </SoftBox>
                         </Card>
 
