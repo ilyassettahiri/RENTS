@@ -1,28 +1,27 @@
-
 import PropTypes from "prop-types";
 
 // @mui material components
 import Link from "@mui/material/Link";
-import Icon from "@mui/material/Icon";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
 
 // Soft UI Dashboard PRO React base styles
 import typography from "assets/theme/base/typography";
 
 function Footer({ company, links }) {
-  const { href, name } = company;
+  // Safely fallback company props
+  const { href = "#", name = "RENTS.ma" } = company || {};
   const { size } = typography;
 
+  // Safely map links with optional chaining
   const renderLinks = () =>
-    links.map((link) => (
-      <SoftBox key={link.name} component="li" px={2} lineHeight={1}>
-        <Link href={link.href} target="_blank">
+    (links || []).map((link, index) => (
+      <SoftBox key={link?.name || index} component="li" px={2} lineHeight={1}>
+        <Link href={link?.href || "#"} target="_blank">
           <SoftTypography variant="button" fontWeight="regular" color="text">
-            {link.name}
+            {link?.name || ""}
           </SoftTypography>
         </Link>
       </SoftBox>
@@ -46,11 +45,10 @@ function Footer({ company, links }) {
         fontSize={size.sm}
         px={1.5}
       >
-        &copy; {new Date().getFullYear()}, 
-        
-        RENTS.ma
-        
-        
+        &copy; {new Date().getFullYear()},{" "}
+        <Link href={href} target="_blank" rel="noreferrer">
+          {name}
+        </Link>
       </SoftBox>
       <SoftBox
         component="ul"
@@ -75,21 +73,27 @@ function Footer({ company, links }) {
   );
 }
 
-// settings default values for the props of Footer
+// Settings default values for the props of Footer
 Footer.defaultProps = {
-  company: { href: "#", name: "Rents.ma" },
+  company: { href: "https://rents.ma", name: "RENTS.ma" },
   links: [
-    
     { href: "https://rents.ma/contact/", name: "Contact us" },
     { href: "https://rents.ma/blog/", name: "Blog" },
-    
   ],
 };
 
 // Typechecking props for the Footer
 Footer.propTypes = {
-  company: PropTypes.objectOf(PropTypes.string),
-  links: PropTypes.arrayOf(PropTypes.object),
+  company: PropTypes.shape({
+    href: PropTypes.string,
+    name: PropTypes.string,
+  }),
+  links: PropTypes.arrayOf(
+    PropTypes.shape({
+      href: PropTypes.string,
+      name: PropTypes.string,
+    })
+  ),
 };
 
 export default Footer;

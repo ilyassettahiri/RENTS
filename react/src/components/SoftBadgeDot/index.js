@@ -1,18 +1,3 @@
-/**
-=========================================================
-* Soft UI Dashboard PRO React - v4.0.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-pro-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
 import { forwardRef } from "react";
 
 // prop-types is a library for typechecking of props
@@ -58,6 +43,7 @@ const SoftBadgeDot = forwardRef(({ variant, color, size, badgeContent, font, ...
   ];
 
   const validColorIndex = validColors.findIndex((el) => el === color);
+  const badgeColor = validColorIndex !== -1 ? validColors[validColorIndex] : "info";
 
   return (
     <SoftBox ref={ref} display="flex" alignItems="center" p={padding} {...rest}>
@@ -67,14 +53,14 @@ const SoftBadgeDot = forwardRef(({ variant, color, size, badgeContent, font, ...
         width={finalSize}
         height={finalSize}
         borderRadius="50%"
-        bgColor={validColors[validColorIndex]}
+        bgColor={badgeColor}
         variant={variant}
         mr={1}
       />
       <SoftTypography
         variant={fontSize}
-        fontWeight={font.weight ? font.weight : "regular"}
-        color={font.color ? font.color : "dark"}
+        fontWeight={font?.weight || "regular"}
+        color={font?.color || "dark"}
         sx={{ lineHeight: 0 }}
       >
         {badgeContent}
@@ -83,12 +69,17 @@ const SoftBadgeDot = forwardRef(({ variant, color, size, badgeContent, font, ...
   );
 });
 
+SoftBadgeDot.displayName = "SoftBadgeDot";
+
 // settings default values for the props of SoftBadge
 SoftBadgeDot.defaultProps = {
   variant: "contained",
   color: "info",
   size: "xs",
-  font: {},
+  font: {
+    color: "dark",
+    weight: "regular",
+  },
 };
 
 // Typechecking props of the SoftBadge

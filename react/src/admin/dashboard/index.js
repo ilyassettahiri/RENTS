@@ -1,20 +1,22 @@
+/* eslint-disable react/prop-types */
+
+
 import { useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useQuery } from '@tanstack/react-query';
-import { format } from 'date-fns';
-import { useTranslation } from 'react-i18next';
+import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
 import Icon from "@mui/material/Icon";
 import Card from "@mui/material/Card";
 import CircularProgress from "@mui/material/CircularProgress";
+import Box from "@mui/material/Box";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
-import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCard";
 import SalesTable from "examples/Tables/SalesTable";
 import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 
@@ -23,13 +25,88 @@ import typography from "assets/theme/base/typography";
 
 import CrudService from "services/cruds-service";
 
+/**
+ * Modern Stat Card Component
+ * Replaces legacy MiniStatisticsCard with a clean, elevated layout.
+ */
+function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
+  const formattedCount = isPrice
+    ? `${parseFloat(count || 0).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })} DH`
+    : (count || 0).toLocaleString();
+
+  return (
+    <Card
+      sx={{
+        p: 2.5,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        borderRadius: "1rem",
+       
+      }}
+    >
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1.5}>
+        <SoftTypography variant="button" fontWeight="bold" color="text" textTransform="uppercase">
+          {title}
+        </SoftTypography>
+        <Box
+          sx={{
+            width: 44,
+            height: 44,
+            borderRadius: "0.75rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: (theme) =>
+              theme.palette?.gradients?.[icon.color]?.main ||
+              "linear-gradient(310deg, #17ad37 0%, #98ec2d 100%)",
+            color: "#fff",
+            boxShadow: "0 4px 10px 0 rgba(0,0,0,0.12)",
+          }}
+        >
+          <Icon size="small">{icon.component}</Icon>
+        </Box>
+      </SoftBox>
+
+      <SoftBox display="flex" alignItems="baseline" justifyContent="space-between">
+        <SoftTypography variant="h4" fontWeight="bold" color="dark">
+          {formattedCount}
+        </SoftTypography>
+
+        {percentage && (
+          <SoftBox display="flex" alignItems="center" ml={1}>
+            <SoftTypography
+              variant="caption"
+              fontWeight="bold"
+              color={percentage.color}
+              sx={{
+                bgcolor: (theme) =>
+                  percentage.color === "success" ? "rgba(45,206,137,0.12)" : "rgba(245,54,92,0.12)",
+                px: 1,
+                py: 0.3,
+                borderRadius: "0.5rem",
+              }}
+            >
+              {percentage.text}
+            </SoftTypography>
+          </SoftBox>
+        )}
+      </SoftBox>
+    </Card>
+  );
+}
+
 function Dashboard() {
   const { t } = useTranslation();
   const { size } = typography;
 
   // Fetch dashboard metrics
   const { data: dashboardData, isLoading, error } = useQuery({
-    queryKey: ['dashboard'],
+    queryKey: ["dashboard"],
     queryFn: () => CrudService.getDashboard(),
   });
 
@@ -40,9 +117,9 @@ function Dashboard() {
     if (!attributes?.topListingsThisMonths) return [];
 
     return attributes.topListingsThisMonths.map((listing) => ({
-      title: [listing.picture, listing.title],
-      reservations: `${listing.booking_count || 0} ${t("bookings")}`, 
-      price: `${parseFloat(listing.price).toFixed(2)} ${listing.currency || 'dh'}`,
+      title: [listing.picture || "", listing.title || "Untitled"],
+      reservations: `${listing.booking_count || 0} ${t("bookings")}`,
+      price: `${parseFloat(listing.price || 0).toFixed(2)} ${listing.currency || "dh"}`,
       status: listing.status || "Active",
     }));
   }, [attributes, t]);
@@ -109,79 +186,70 @@ function Dashboard() {
   return (
     <SoftBox py={3}>
       <Grid container spacing={3}>
-        
-        {/* 📈 Operational Status & Financial KPI Cards */}
+        {/* 📈 Operational Status Cards */}
         <Grid item xs={12}>
           <Grid container spacing={3}>
-            
             {/* 🟢 Active Reservations */}
-            <Grid item xs={12} sm={4} md={4} xl={4}>
-              <MiniStatisticsCard
-                title={{ text: t("Active Reservations"), fontWeight: "bold" }}
-                count={attributes.activeReservationsCount || 0}
+            <Grid item xs={12} sm={4}>
+              <ModernStatCard
+                title={t("Active Reservations")}
+                count={attributes.activeReservationsCount}
                 icon={{ color: "success", component: "directions_car" }}
               />
             </Grid>
 
             {/* ⏳ Upcoming Reservations */}
-            <Grid item xs={12} sm={4} md={4} xl={4}>
-              <MiniStatisticsCard
-                title={{ text: t("Upcoming"), fontWeight: "bold" }}
-                count={attributes.upcomingReservationsCount || 0}
+            <Grid item xs={12} sm={4}>
+              <ModernStatCard
+                title={t("Upcoming")}
+                count={attributes.upcomingReservationsCount}
                 icon={{ color: "info", component: "event" }}
               />
             </Grid>
 
             {/* 🔔 Ending Today */}
-            <Grid item xs={12} sm={4} md={4} xl={4}>
-              <MiniStatisticsCard
-                title={{ text: t("Ending Today"), fontWeight: "bold" }}
-                count={attributes.endingTodayReservationsCount || 0}
+            <Grid item xs={12} sm={4}>
+              <ModernStatCard
+                title={t("Ending Today")}
+                count={attributes.endingTodayReservationsCount}
                 icon={{ color: "warning", component: "alarm" }}
               />
             </Grid>
-
-            
-
           </Grid>
         </Grid>
 
-
+        {/* 💰 Financial KPI Cards */}
         <Grid item xs={12}>
           <Grid container spacing={3}>
-            
-
-            {/* 💰 Today Revenue */}
-            <Grid item xs={12} sm={6} md={4} xl={6}>
-              <MiniStatisticsCard
-                title={{ text: t("Today Revenue"), fontWeight: "bold" }}
-                count={attributes.totalRevenueToday || 0}
+            {/* Today Revenue */}
+            <Grid item xs={12} sm={6}>
+              <ModernStatCard
+                title={t("Today Revenue")}
+                count={attributes.totalRevenueToday}
                 icon={{ color: "success", component: "payments" }}
                 isPrice={true}
               />
             </Grid>
 
-            {/* 📊 This Month Revenue & Growth */}
-            <Grid item xs={12} sm={6} md={4} xl={6}>
-              <MiniStatisticsCard
-                title={{ text: t("This Month Revenue"), fontWeight: "bold" }}
-                count={attributes.totalRevenueThisMonth || 0}
+            {/* This Month Revenue & Growth */}
+            <Grid item xs={12} sm={6}>
+              <ModernStatCard
+                title={t("This Month Revenue")}
+                count={attributes.totalRevenueThisMonth}
                 percentage={{
                   color: isPositiveGrowth ? "success" : "error",
-                  text: `${isPositiveGrowth ? '+' : ''}${growth}%`,
+                  text: `${isPositiveGrowth ? "+" : ""}${growth}%`,
                 }}
                 icon={{ color: "dark", component: "account_balance_wallet" }}
                 isPrice={true}
               />
             </Grid>
-
           </Grid>
         </Grid>
 
-
         {/* 🏆 Top Product Performances Listing Table */}
         <Grid item xs={12}>
-          <Card sx={{ overflow: "hidden" }}>
+          <Card sx={{ overflow: "hidden", borderRadius: "1rem" }}>
             <SalesTable title={t("Top 5 booked listings")} rows={topListingsRows} />
           </Card>
         </Grid>
@@ -192,7 +260,13 @@ function Dashboard() {
             title={t("Reservation Overview")}
             description={
               <SoftBox display="flex" alignItems="center">
-                <SoftBox fontSize={size.lg} color={isPositiveGrowth ? "success" : "error"} mb={0.3} mr={0.5} lineHeight={0}>
+                <SoftBox
+                  fontSize={size.lg}
+                  color={isPositiveGrowth ? "success" : "error"}
+                  mb={0.3}
+                  mr={0.5}
+                  lineHeight={0}
+                >
                   <Icon sx={{ fontWeight: "bold" }}>
                     {isPositiveGrowth ? "arrow_upward" : "arrow_downward"}
                   </Icon>
@@ -208,7 +282,6 @@ function Dashboard() {
             chart={chartData}
           />
         </Grid>
-
       </Grid>
     </SoftBox>
   );

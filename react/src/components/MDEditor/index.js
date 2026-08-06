@@ -1,3 +1,5 @@
+import React, { useRef } from "react";
+
 
 import ReactQuill from "react-quill";
 
@@ -10,6 +12,8 @@ import MDEditorRoot from "components/MDEditor/MDEditorRoot";
 import { useSoftUIController } from "context";
 
 function MDEditor(props) {
+  const quillRef = useRef(null);
+
   const [controller] = useSoftUIController();
   const { darkMode } = controller;
 
@@ -27,6 +31,8 @@ function MDEditor(props) {
   return (
     <MDEditorRoot ownerState={{ darkMode }}>
       <ReactQuill theme="snow" placeholder="Write something..."  {...props} 
+
+      ref={quillRef}
       
       modules={{ toolbar: toolbarOptions }}
       />
