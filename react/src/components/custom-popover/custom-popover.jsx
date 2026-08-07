@@ -1,6 +1,3 @@
-/* eslint-disable react/prop-types */
-
-
 import Popover from '@mui/material/Popover';
 import { listClasses } from '@mui/material/List';
 import { menuItemClasses } from '@mui/material/MenuItem';

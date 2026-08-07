@@ -1,6 +1,3 @@
-/* eslint-disable react/prop-types */
-
-
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';

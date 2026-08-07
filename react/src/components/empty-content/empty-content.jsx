@@ -1,13 +1,9 @@
-/* eslint-disable react/prop-types */
-
-
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-
-import { varAlpha } from 'theme/styles';
+import { CONFIG } from 'src/config-global';
+import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -21,10 +17,6 @@ export function EmptyContent({
   title = 'No data',
   ...other
 }) {
-
-
-    const imageUrl = `${process.env.REACT_APP_IMAGE_BASE_URL}/ic-file.svg`;
-
   return (
     <Stack
       flexGrow={1}
@@ -42,11 +34,11 @@ export function EmptyContent({
       }}
       {...other}
     >
-       <Box
+      <Box
         component="img"
         alt="empty content"
-        src={imageUrl}   // 👈 display the image here
-        sx={{ width: 1, maxWidth: 60, ...slotProps?.img }}
+        src={imgUrl ?? `${CONFIG.site.basePath}/assets/icons/empty/ic-content.svg`}
+        sx={{ width: 1, maxWidth: 160, ...slotProps?.img }}
       />
 
       {title && (

@@ -1,7 +1,3 @@
-/* eslint-disable react/prop-types */
-
-
-
 import dynamic from 'next/dynamic';
 
 import { useTheme } from '@mui/material/styles';

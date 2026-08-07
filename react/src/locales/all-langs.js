@@ -5,7 +5,7 @@ import {
   frFR as frFRCore,
   viVN as viVNCore,
   zhCN as zhCNCore,
-
+  arSA as arSACore,
 } from '@mui/material/locale';
 // date pickers (MUI)
 import {
@@ -66,7 +66,16 @@ export const allLangs = [
       components: { ...zhCNCore.components, ...zhCNDate.components, ...zhCNDataGrid.components },
     },
   },
-  
+  {
+    value: 'ar',
+    label: 'Arabic',
+    countryCode: 'SA',
+    adapterLocale: 'ar-sa',
+    numberFormat: { code: 'ar', currency: 'AED' },
+    systemValue: {
+      components: { ...arSACore.components, ...arSDDataGrid.components },
+    },
+  },
 ];
 
 /**

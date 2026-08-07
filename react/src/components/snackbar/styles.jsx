@@ -1,11 +1,8 @@
-/* eslint-disable react/prop-types */
-
-
 import { Toaster } from 'sonner';
 
 import { styled } from '@mui/material/styles';
 
-import { varAlpha } from 'theme/styles';
+import { varAlpha } from 'src/theme/styles';
 
 import { toasterClasses } from './classes';
 

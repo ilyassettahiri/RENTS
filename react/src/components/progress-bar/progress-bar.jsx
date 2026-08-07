@@ -1,4 +1,5 @@
-/* eslint-disable react/prop-types */
+'use client';
+
 import './styles.css';
 
 import NProgress from 'nprogress';
@@ -13,11 +14,11 @@ export function ProgressBar() {
     NProgress.configure({ showSpinner: false });
 
     const handleAnchorClick = (event) => {
-      // Safe guard against undefined currentTarget or missing href
-      const targetUrl = event.currentTarget?.href;
-      const currentUrl = window.location?.href;
+      const targetUrl = event.currentTarget.href;
 
-      if (targetUrl && currentUrl && targetUrl !== currentUrl) {
+      const currentUrl = window.location.href;
+
+      if (targetUrl !== currentUrl) {
         NProgress.start();
       }
     };
@@ -27,36 +28,28 @@ export function ProgressBar() {
 
       const filteredAnchors = Array.from(anchorElements).filter((element) => {
         const rel = element.getAttribute('rel');
+
         const href = element.getAttribute('href');
+
         const target = element.getAttribute('target');
 
         return href?.startsWith('/') && target !== '_blank' && rel !== 'noopener';
       });
 
-      filteredAnchors.forEach((anchor) => {
-        // Remove existing listener before adding to avoid duplicate triggers
-        anchor.removeEventListener('click', handleAnchorClick);
-        anchor.addEventListener('click', handleAnchorClick);
-      });
+      filteredAnchors.forEach((anchor) => anchor.addEventListener('click', handleAnchorClick));
     };
 
     const mutationObserver = new MutationObserver(handleMutation);
+
     mutationObserver.observe(document, { childList: true, subtree: true });
 
-    const originalPushState = window.history.pushState;
-    window.history.pushState = new Proxy(originalPushState, {
+    window.history.pushState = new Proxy(window.history.pushState, {
       apply: (target, thisArg, argArray) => {
         NProgress.done();
         return target.apply(thisArg, argArray);
       },
     });
-
-    // Cleanup observer on unmount
-    return () => {
-      mutationObserver.disconnect();
-      window.history.pushState = originalPushState;
-    };
-  }, []); // 👈 Fixed: Empty dependency array ensures it runs ONCE on mount
+  });
 
   return (
     <Suspense fallback={null}>
@@ -69,7 +62,9 @@ export function ProgressBar() {
 
 function NProgressDone() {
   const pathname = usePathname();
+
   const router = useRouter();
+
   const searchParams = useSearchParams();
 
   useEffect(() => {

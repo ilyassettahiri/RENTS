@@ -1,6 +1,3 @@
-/* eslint-disable react/prop-types */
-
-
 import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import ButtonBase from '@mui/material/ButtonBase';

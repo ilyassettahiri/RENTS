@@ -1,41 +1,49 @@
-/* eslint-disable react/prop-types */
+'use client';
 
+import i18next from 'i18next';
+import { useMemo } from 'react';
+import resourcesToBackend from 'i18next-resources-to-backend';
+import LanguageDetector from 'i18next-browser-languagedetector';
+import { initReactI18next, I18nextProvider as Provider } from 'react-i18next';
 
-import React, { useMemo } from 'react';
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import { localStorageGetItem } from 'src/utils/storage-available';
 
+import { CONFIG } from 'src/config-global';
 
-// Import translation files with corrected paths
-import enTranslation from 'locales/langs/en/common.json';
-import frTranslation from 'locales/langs/fr/common.json';
+import { i18nOptions, fallbackLng } from './config-locales';
 
-// Initialize i18n
-i18n
-  
-  .use(initReactI18next) // Connects i18n to React
-  .init({
-    resources: {
-      en: { translation: enTranslation },
-      fr: { translation: frTranslation },
-      
-    },
-    fallbackLng: 'en', // Fallback language
-    debug: true, // Enable debug mode in development
-    interpolation: {
-      escapeValue: false, // React already does escaping
-    },
-  });
+// ----------------------------------------------------------------------
 
-// Create I18nProvider component
-export const I18nProvider = ({ children, lang }) => {
+let lng;
+
+/**
+ * [1] localStorage
+ * Auto detection:
+ * const lng = localStorageGetItem('i18nextLng')
+ */
+if (CONFIG.isStaticExport) {
+  lng = localStorageGetItem('i18nextLng', fallbackLng);
+}
+
+const init = CONFIG.isStaticExport
+  ? { ...i18nOptions(lng), detection: { caches: ['localStorage'] } }
+  : { ...i18nOptions(), detection: { caches: ['cookie'] } };
+
+i18next
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .use(resourcesToBackend((lang, ns) => import(`./langs/${lang}/${ns}.json`)))
+  .init(init);
+
+// ----------------------------------------------------------------------
+
+export function I18nProvider({ lang, children }) {
   useMemo(() => {
     if (lang) {
-      i18n.changeLanguage(lang);
+      i18next.changeLanguage(lang);
     }
-  }, [lang]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  return <>{children}</>;
-};
-
-export default I18nProvider;
+  return <Provider i18n={i18next}>{children}</Provider>;
+}

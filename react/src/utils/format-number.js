@@ -1,4 +1,4 @@
-import { formatNumberLocale } from 'locales';
+import { formatNumberLocale } from 'src/locales';
 
 // ----------------------------------------------------------------------
 

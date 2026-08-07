@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+'use client';
 
 import { forwardRef } from 'react';
 import { Icon, disableCache } from '@iconify/react';

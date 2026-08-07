@@ -1,6 +1,7 @@
 import { styled } from '@mui/material/styles';
 
-import { varAlpha } from 'theme/styles';
+import { CONFIG } from 'src/config-global';
+import { varAlpha, stylesMode } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +22,7 @@ export const StyledArrow = styled('span', {
   const backgroundStyles = (color) => ({
     backgroundRepeat: 'no-repeat',
     backgroundSize: `${size * 3}px ${size * 3}px`,
-    
+    backgroundImage: `url(${CONFIG.site.basePath}/assets/${color}-blur.png)`,
     ...(color === 'cyan' && {
       backgroundPosition: 'top right',
     }),
@@ -39,7 +40,9 @@ export const StyledArrow = styled('span', {
     clipPath: 'polygon(0% 0%, 100% 100%, 0% 100%)',
     backgroundColor: theme.vars.palette.background.paper,
     border: `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.12)}`,
-    
+    [stylesMode.dark]: {
+      border: `solid 1px ${varAlpha(theme.vars.palette.common.blackChannel, 0.12)}`,
+    },
     /**
      * Top
      */

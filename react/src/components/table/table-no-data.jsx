@@ -1,7 +1,3 @@
-/* eslint-disable react/prop-types */
-
-
-
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 

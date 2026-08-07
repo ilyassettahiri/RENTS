@@ -1,9 +1,12 @@
+'use client';
+
 import dayjs from 'dayjs';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 
-import { toast } from 'components/snackbar';
+import { useRouter } from 'src/routes/hooks';
+
+import { toast } from 'src/components/snackbar';
 
 import { allLangs } from './all-langs';
 import { fallbackLng, changeLangMessages as messages } from './config-locales';
@@ -11,8 +14,7 @@ import { fallbackLng, changeLangMessages as messages } from './config-locales';
 // ----------------------------------------------------------------------
 
 export function useTranslate(ns) {
-  const navigate = useNavigate(); // React Router's navigate function
-  const params = useParams(); // Access route parameters
+  const router = useRouter();
 
   const { t, i18n } = useTranslation(ns);
 
@@ -37,14 +39,12 @@ export function useTranslate(ns) {
           dayjs.locale(currentLang.adapterLocale);
         }
 
-        // You can navigate or refresh as needed in React Router
-        // Example: Navigate to a new path with the selected language
-        navigate(`/${newLang}`);
+        router.refresh();
       } catch (error) {
         console.error(error);
       }
     },
-    [currentLang, i18n, navigate]
+    [currentLang, i18n, router]
   );
 
   return {
