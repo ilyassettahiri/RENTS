@@ -7,10 +7,10 @@ import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
 
-function FormField({ label, ...rest }) {
+function FormField({  ...rest }) {
   return (
     <>
-      <SoftBox  lineHeight={0} >
+      <SoftBox >
         
       
         <SoftInput {...rest} />
@@ -20,9 +20,5 @@ function FormField({ label, ...rest }) {
   );
 }
 
-// typechecking props for FormField
-FormField.propTypes = {
-  label: PropTypes.string.isRequired,
-};
 
 export default FormField;

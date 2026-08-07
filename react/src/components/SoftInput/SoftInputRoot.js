@@ -90,6 +90,12 @@ export default styled(InputBase)(({ theme, ownerState }) => {
     ...(success && successStyles()),
     ...((iconDirection === "left" || iconDirection === "right") && withIconStyles()),
 
+    // Target the actual inner <input> tag directly
+    "& .MuiInputBase-input": {
+      padding: `${pxToRem(8)} ${pxToRem(5)} !important`,
+      height: "auto !important",
+    },
+
     "&.Mui-focused": {
       borderColor: focusedBorderColorValue,
       paddingLeft: focusedPaddingLeftValue,

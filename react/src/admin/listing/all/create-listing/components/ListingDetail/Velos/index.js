@@ -164,15 +164,23 @@ function Velos({ onDataChange, initialState, isOpen }) {
   const [collapse9, setCollapse9] = useState(isOpen);
   const [collapse10, setCollapse10] = useState(isOpen);
 
+// Sync state only if initialState actually changes from external source (e.g. edit mode load)
   useEffect(() => {
-    setInitiallistingsData(initialState);
+    if (initialState && Object.keys(initialState).length > 0) {
+      setInitiallistingsData((prev) => ({ ...prev, ...initialState }));
+    }
   }, [initialState]);
 
   const handleSelectChange = (name, value) => {
-    const updatedData = { ...initiallistingsData, [name]: value };
-    setInitiallistingsData(updatedData);
-    onDataChange(name, value);
+    setInitiallistingsData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    if (onDataChange) {
+      onDataChange(name, value);
+    }
   };
+  
 
   return (
     <SoftBox mt={3}>
