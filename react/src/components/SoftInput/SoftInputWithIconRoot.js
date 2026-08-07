@@ -1,13 +1,17 @@
+
+
+// @mui material components
 import { styled } from "@mui/material/styles";
 
 export default styled("div")(({ theme, ownerState }) => {
   const { palette, functions, borders } = theme;
   const { error, success, disabled } = ownerState;
 
-  const { inputColors, grey } = palette;
+  const { inputColors, grey, white } = palette;
   const { pxToRem } = functions;
   const { borderRadius, borderWidth } = borders;
 
+  // border color value
   let borderColorValue = inputColors.borderColor.main;
 
   if (error) {

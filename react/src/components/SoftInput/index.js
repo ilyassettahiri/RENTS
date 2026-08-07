@@ -1,4 +1,7 @@
+
 import { forwardRef } from "react";
+
+// prop-types is a library for typechecking of props
 import PropTypes from "prop-types";
 
 // Custom styles for SoftInput
@@ -7,14 +10,16 @@ import SoftInputWithIconRoot from "components/SoftInput/SoftInputWithIconRoot";
 import SoftInputIconBoxRoot from "components/SoftInput/SoftInputIconBoxRoot";
 import SoftInputIconRoot from "components/SoftInput/SoftInputIconRoot";
 
+// Soft UI Dashboard PRO React contexts
+import { useSoftUIController } from "context";
+
 const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest }, ref) => {
   let template;
+  const [controller] = useSoftUIController();
+  const { direction } = controller;
+  const iconDirection = icon.direction;
 
-  // Safely check icon and its direction property
-  const iconDirection = icon?.direction || "none";
-  const hasIconComponent = Boolean(icon?.component);
-
-  if (hasIconComponent && iconDirection === "left") {
+  if (icon.component && icon.direction === "left") {
     template = (
       <SoftInputWithIconRoot ref={ref} ownerState={{ error, success, disabled }}>
         <SoftInputIconBoxRoot ownerState={{ size }}>
@@ -24,16 +29,17 @@ const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest },
         </SoftInputIconBoxRoot>
         <SoftInputRoot
           {...rest}
-          ownerState={{ size, error, success, iconDirection, disabled }}
+          ownerState={{ size, error, success, iconDirection, direction, disabled }}
         />
       </SoftInputWithIconRoot>
     );
-  } else if (hasIconComponent && iconDirection === "right") {
+  } else if (icon.component && icon.direction === "right") {
     template = (
       <SoftInputWithIconRoot ref={ref} ownerState={{ error, success, disabled }}>
         <SoftInputRoot
           {...rest}
-          ownerState={{ size, error, success, iconDirection, disabled }}
+          ownerState={{ size, error, success, iconDirection, direction, disabled }}
+          autoComplete={autocomplete}
         />
         <SoftInputIconBoxRoot ownerState={{ size }}>
           <SoftInputIconRoot fontSize="small" ownerState={{ size }}>
@@ -44,18 +50,14 @@ const SoftInput = forwardRef(({ size, icon, error, success, disabled, ...rest },
     );
   } else {
     template = (
-      <SoftInputRoot
-        {...rest}
-        ref={ref}
-        ownerState={{ size, error, success, disabled }}
-      />
+      <SoftInputRoot {...rest} ref={ref} ownerState={{ size, error, success, disabled }} />
     );
   }
 
   return template;
 });
 
-// Settings default values for the props of SoftInput
+// settings default values for the props of SoftInput
 SoftInput.defaultProps = {
   size: "large",
   icon: {

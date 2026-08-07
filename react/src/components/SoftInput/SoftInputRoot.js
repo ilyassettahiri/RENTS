@@ -1,11 +1,12 @@
+
 import InputBase from "@mui/material/InputBase";
 import { styled } from "@mui/material/styles";
 
 export default styled(InputBase)(({ theme, ownerState }) => {
   const { palette, boxShadows, functions, typography, borders } = theme;
-  const { size, error, success, iconDirection, disabled } = ownerState;
+  const { size, error, success, iconDirection, direction, disabled } = ownerState;
 
-  const { inputColors, grey, transparent } = palette;
+  const { inputColors, grey, white, transparent } = palette;
   const { inputBoxShadow } = boxShadows;
   const { pxToRem, boxShadow } = functions;
   const { size: fontSize } = typography;
@@ -14,12 +15,12 @@ export default styled(InputBase)(({ theme, ownerState }) => {
   // styles for the input with size="small"
   const smallStyles = () => ({
     fontSize: fontSize.xs,
-    padding: pxToRem(20),
+    padding: `${pxToRem(4)} ${pxToRem(15)}`,
   });
 
   // styles for the input with size="large"
   const largeStyles = () => ({
-    padding: pxToRem(20),
+    padding: pxToRem(15),
   });
 
   // styles for the focused state of the input
@@ -31,8 +32,29 @@ export default styled(InputBase)(({ theme, ownerState }) => {
     focusedBorderColorValue = inputColors.success;
   }
 
-  const focusedPaddingLeftValue = pxToRem(12);
-  const focusedPaddingRightValue = pxToRem(12);
+  let focusedPaddingLeftValue;
+
+  if (direction === "rtl" && iconDirection === "left") {
+    focusedPaddingLeftValue = pxToRem(12);
+  } else if (direction === "rtl" && iconDirection === "right") {
+    focusedPaddingLeftValue = pxToRem(12);
+  } else if (direction === "ltr" && iconDirection === "right") {
+    focusedPaddingLeftValue = pxToRem(12);
+  } else if (direction === "ltr" && iconDirection === "left") {
+    focusedPaddingLeftValue = pxToRem(12);
+  }
+
+  let focusedPaddingRightValue;
+
+  if (direction === "rtl" && iconDirection === "left") {
+    focusedPaddingRightValue = pxToRem(12);
+  } else if (direction === "rtl" && iconDirection === "right") {
+    focusedPaddingRightValue = pxToRem(12);
+  } else if (direction === "ltr" && iconDirection === "right") {
+    focusedPaddingRightValue = pxToRem(12);
+  } else if (direction === "ltr" && iconDirection === "left") {
+    focusedPaddingRightValue = pxToRem(12);
+  }
 
   let focusedBoxShadowValue = boxShadow([0, 0], [0, 2], inputColors.boxShadow, 1);
 
@@ -66,18 +88,43 @@ export default styled(InputBase)(({ theme, ownerState }) => {
   const withIconStyles = () => {
     let withIconBorderRadiusValue = `0 ${borderRadius.md} ${borderRadius.md} 0`;
 
-    if (iconDirection === "right") {
+    if (direction === "rtl" && iconDirection === "left") {
+      withIconBorderRadiusValue = `0 ${borderRadius.md} ${borderRadius.md} 0`;
+    } else if (direction === "rtl" && iconDirection === "right") {
+      withIconBorderRadiusValue = `${borderRadius.md} 0 0 ${borderRadius.md}`;
+    } else if (direction === "ltr" && iconDirection === "right") {
       withIconBorderRadiusValue = `${borderRadius.md} 0 0 ${borderRadius.md}`;
     }
 
-    const withIconPaddingLeftValue = iconDirection === "right" ? pxToRem(12) : 0;
-    const withIconPaddingRightValue = iconDirection === "left" ? pxToRem(12) : 0;
+    let withIconPaddingLeftValue;
+    if (direction === "rtl" && iconDirection === "left") {
+      withIconPaddingLeftValue = 0;
+    } else if (direction === "rtl" && iconDirection === "right") {
+      withIconPaddingLeftValue = pxToRem(12);
+    } else if (direction === "ltr" && iconDirection === "right") {
+      withIconPaddingLeftValue = pxToRem(12);
+    } else if (direction === "ltr" && iconDirection === "left") {
+      withIconPaddingLeftValue = 0;
+    }
+
+    let withIconPaddingRightValue;
+
+    if (direction === "rtl" && iconDirection === "left") {
+      withIconPaddingRightValue = pxToRem(12);
+    } else if (direction === "rtl" && iconDirection === "right") {
+      withIconPaddingRightValue = 0;
+    } else if (direction === "ltr" && iconDirection === "right") {
+      withIconPaddingRightValue = 0;
+    } else if (direction === "ltr" && iconDirection === "left") {
+      withIconPaddingRightValue = pxToRem(12);
+    }
 
     return {
       borderColor: transparent.main,
       borderRadius: withIconBorderRadiusValue,
       paddingLeft: withIconPaddingLeftValue,
       paddingRight: withIconPaddingRightValue,
+
     };
   };
 
@@ -99,7 +146,7 @@ export default styled(InputBase)(({ theme, ownerState }) => {
     },
 
     "&.MuiInputBase-multiline": {
-      padding: `${pxToRem(12)} ${pxToRem(12)}`,
+      padding: `${pxToRem(10)} ${pxToRem(12)}`,
     },
   };
 });

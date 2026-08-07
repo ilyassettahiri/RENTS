@@ -42,11 +42,11 @@ export default (selectSize, selectError, selectSuccess) => {
   }
 
   if (selectSize === "small") {
-    selectSizeValue = pxToRem(64);
+    selectSizeValue = pxToRem(54);
   } else if (selectSize === "large") {
-    selectSizeValue = pxToRem(64);
+    selectSizeValue = pxToRem(54);
   } else {
-    selectSizeValue = pxToRem(64);
+    selectSizeValue = pxToRem(54);
   }
 
   // animations
