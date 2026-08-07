@@ -12,7 +12,7 @@ const icon = (name) => <SvgColor src={`${CONFIG.site.basePath}/assets/icons/navb
 
 const ICONS = {
   job: icon('ic-job'),
-  blog: icon('ic-blog'),
+
   chat: icon('ic-chat'),
   mail: icon('ic-mail'),
   user: icon('ic-user'),
@@ -107,17 +107,7 @@ export const navData = [
           { title: 'Edit', path: paths.dashboard.invoice.demo.edit },
         ],
       },
-      {
-        title: 'Blog',
-        path: paths.dashboard.post.root,
-        icon: ICONS.blog,
-        children: [
-          { title: 'List', path: paths.dashboard.post.root },
-          { title: 'Details', path: paths.dashboard.post.demo.details },
-          { title: 'Create', path: paths.dashboard.post.new },
-          { title: 'Edit', path: paths.dashboard.post.demo.edit },
-        ],
-      },
+
       {
         title: 'Job',
         path: paths.dashboard.job.root,
@@ -153,7 +143,7 @@ export const navData = [
       },
       { title: 'Chat', path: paths.dashboard.chat, icon: ICONS.chat },
       { title: 'Calendar', path: paths.dashboard.calendar, icon: ICONS.calendar },
-      { title: 'Kanban', path: paths.dashboard.kanban, icon: ICONS.kanban },
+
     ],
   },
   /**
