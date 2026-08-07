@@ -1,4 +1,4 @@
-'use client';
+/* eslint-disable react/prop-types */
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';

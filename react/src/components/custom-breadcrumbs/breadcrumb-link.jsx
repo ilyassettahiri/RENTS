@@ -1,9 +1,9 @@
+/* eslint-disable react/prop-types */
+
+import React from 'react';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-
-import { RouterLink } from 'src/routes/components';
-
-// ----------------------------------------------------------------------
+import { Link as RouterLink } from 'react-router-dom';
 
 export function BreadcrumbsLink({ link, activeLast, disabled }) {
   const styles = {
@@ -32,18 +32,19 @@ export function BreadcrumbsLink({ link, activeLast, disabled }) {
           {link.icon}
         </Box>
       )}
-
       {link.name}
     </>
   );
 
   if (link.href) {
     return (
-      <Link component={RouterLink} href={link.href} sx={styles}>
+      <Link component={RouterLink} to={link.href} sx={styles}>
         {renderContent}
       </Link>
     );
   }
 
-  return <Box sx={styles}> {renderContent} </Box>;
+  return <Box sx={styles}>{renderContent}</Box>;
 }
+
+export default BreadcrumbsLink;

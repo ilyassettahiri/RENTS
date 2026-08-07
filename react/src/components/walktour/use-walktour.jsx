@@ -1,3 +1,6 @@
+/* eslint-disable react/prop-types */
+
+
 import { STATUS } from 'react-joyride';
 import { useRef, useState } from 'react';
 

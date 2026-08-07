@@ -1,6 +1,449 @@
 {
-  "demo": {
-    "lang": "English",
-    "description": "The starting point for your next project is based on MUI. Easy customization helps you build apps faster and better."
-  }
+  
+  "clientUsage": "Use Client",
+  "createListing": "Create Listing",
+
+   "What To Expect 1 (Title)": "What To Expect 1 (Title)",
+  "What To Expect 2 (Title)": "What To Expect 2 (Title)",
+  "What To Expect 3 (Title)": "What To Expect 3 (Title)",
+  "What To Expect 4 (Title)": "What To Expect 4 (Title)",
+  "What To Expect 5 (Title)": "What To Expect 5 (Title)",
+  "Chefchaouen": "Chefchaouen",
+  "Merzouga": "Merzouga",
+  "El Kelaa des Sraghna": "El Kelaa des Sraghna",
+  "Half Day": "Half Day",
+  "Night": "Night",
+  "Meal": "Meal",
+  "Trip": "Trip",
+  "Tour": "Tour",
+
+  "Meta Description": "Meta Description",
+
+  "Excursion": "Excursion",
+  "Excursions": "Excursions",
+
+  "Question 1": "Question 1",
+    "Answer 1": "Answer 1",
+    "Question 2": "Question 2",
+    "Answer 2": "Answer 2",
+    "Question 3": "Question 3",
+    "Answer 3": "Answer 3",
+    "Policy 1": "Policy 1",
+    "Policy 2": "Policy 2",
+    "Policy 3": "Policy 3",
+    "Policy 4": "Policy 4",
+
+    "Casablanca": "Casablanca",
+    "casablanca": "casablanca",
+    "tamraght": "tamraght",
+    "Marrakech": "Marrakech",
+    "Fes": "Fes",
+    "Sale": "Sale",
+    "Tangier": "Tangier",
+    "Rabat": "Rabat",
+    "Meknes": "Meknes",
+    "Oujda": "Oujda",
+    "Kenitra": "Kenitra",
+    "Agadir": "Agadir",
+    "Tetouan": "Tetouan",
+    "Safi": "Safi",
+    "Temara": "Temara",
+    "Inzegan": "Inzegan",
+    "Mohammedia": "Mohammedia",
+    "Laayoune": "Laayoune",
+    "Khouribga": "Khouribga",
+    "Beni Mellal": "Beni Mellal",
+    "El Jadida": "El Jadida",
+    "Taza": "Taza",
+    "Ait Melloul": "Ait Melloul",
+    "Nador": "Nador",
+    "Settat": "Settat",
+    "Ksar El Kbir": "Ksar El Kbir",
+    "Larache": "Larache",
+    "Khemisset": "Khemisset",
+    "Guelmim": "Guelmim",
+    "Berrechid": "Berrechid",
+    "Wad Zam": "Wad Zam",
+    "Fkih Ben Saleh": "Fkih Ben Saleh",
+    "Taourirt": "Taourirt",
+    "Berkane": "Berkane",
+    "Sidi Slimane": "Sidi Slimane",
+    "Errachidia": "Errachidia",
+    "Sidi Kacem": "Sidi Kacem",
+    "Khenifra": "Khenifra",
+    "Tifelt": "Tifelt",
+    "Ouarzazate": "Ouarzazate",
+    "Zagora": "Zagora",
+    "Taghazout": "Taghazout",
+    "Tamraght": "Tamraght",
+    "motorcycles": "motos",
+    
+    "Imsouane": "Imsouane",
+    "Essaouira": "Essaouira",
+    "Taroudant": "Taroudant",
+    "El Kelaa Des Sraghna": "El Kelaa Des Sraghna",
+    "Oulad Teima": "Oulad Teima",
+    "Youssoufia": "Youssoufia",
+    "Sefrou": "Sefrou",
+    "Ben Guerir": "Ben Guerir",
+    "Tan-Tan": "Tan-Tan",
+    "Ouazzane": "Ouazzane",
+    "Guercif": "Guercif",
+    "Dakhla": "Dakhla",
+    "Hoceima": "Hoceima",
+  
+
+
+        "Apartments": "Apartments",
+        "Cars": "Cars",
+        
+        "Activities": "Activities",
+        "Transportation": "Transportation",
+        "Bicycles": "Bicycles",
+        "Villas": "Villas",
+        "Boats": "Boats",
+        
+       
+        "Caravans": "Caravans",
+        "Electrical Tools": "Electrical Tools",
+        "Mechanical Tools": "Mechanical Tools",
+        "Motorcycles": "Motorcycles",
+        "Tours": "Tours",
+        "Riads": "Riads",
+        "Scooters": "Scooters",
+        "Surf": "Surf",
+        "Airport Taxis": "Airport Taxis",
+        
+
+        "Month": "Month",
+          "Year": "Year",
+          "boats": "boats",
+          "Services": "Services",
+       
+          "Images": "Images",
+          "Hour": "Hour",
+          "Week": "Week",
+  
+
+
+        "Dashboard": "Dashboard",
+        
+        "Upcoming": "Upcoming",
+        "Checking out": "Checking out",
+        "Currently hosting": "Currently hosting",
+        "All Reservations": "All Reservations",
+        "Listings": "Listings",
+        
+        "Draft": "Draft",
+        "Boosted": "Boosted",
+        "Collections": "Collections",
+        "Discounts": "Discounts",
+        "Create Listing": "Create Listing",
+        "Edit Listing": "Edit Listing",
+        "Detail Listing": "Detail Listing",
+        "Edit Boosted": "Edit Boosted",
+        "Detail Boosted": "Detail Boosted",
+        "Edit Completed": "Edit Completed",
+        "Create Collection": "Create Collection",
+        "Detail Collection": "Detail Collection",
+        "Create Discount": "Create Discount",
+        "Detail Discount": "Detail Discount",
+        "Create Reservation": "Create Reservation",
+        "Detail Reservation": "Detail Reservation",
+        "Detail Checking Out": "Detail Checking Out",
+        "Detail Currently Hosting": "Detail Currently Hosting",
+        "Detail Upcoming": "Detail Upcoming",
+        "Detail Review": "Detail Review",
+        "Create Customer": "Create Customer",
+        "Detail Customer": "Detail Customer",
+        "Customers": "Customers",
+        
+        "Analytics": "Analytics",
+        "Finances": "Finances",
+        "Overview": "Overview",
+        "Invoices": "Invoices",
+        "Store": "Store",
+        "Create Store": "Create Store",
+        "Detail Store": "Detail Store",
+        "Settings": "Settings",
+        "Account": "Account",
+        "Security": "Security",
+
+        "Today Reservations": "Today Reservations",
+  "Today Visitors": "Today Visitors",
+  "Today Revenue": "Today Revenue",
+  "This Month Revenue": "This Month Revenue",
+
+
+
+  "Team": "Team",
+  "Compte": "Account",
+  "Top 5 Listings": "Top 5 Listings",
+  "Address": "Address",
+  "Eg. Center Ville": "Eg. Center Ville",
+ 
+  "Eg. Marrakech": "Eg. Marrakech",
+
+  "Store Name": "Store Name",
+  "Enter store name": "Enter store name",
+  "Select Category": "Select Category",
+  "Saving...": "Saving...",
+  
+  
+  "Morocco": "Morocco",
+  "Zip": "Zip",
+  "Phone Number": "Phone Number",
+  "Phone": "Phone Number",
+
+  
+  "Per": "Per",
+  
+  "Currency": "Currency",
+  "Availability": "Availability",
+  "Category": "Category",
+  
+
+
+          "Vehicule": "Vehicle",
+
+          "Immobilier": "Real Estate",
+
+          "Electronic": "Electronic",
+
+          "MaterielProfessionnel": "Professional Equipment",
+
+          "EquipementpourEvenements": "Event Equipment",
+
+          "LoisirsetDivertissements": "Leisure and Entertainment",
+
+
+          "BienetreSport": "Well-being & Sport",
+          "Habillement": "Clothing",
+          "MaisonetetJardin": "Home & Garden",
+
+
+              "Home": "Home",
+
+              "Business": "Business",
+              "Categories": "Categories",
+
+
+
+              "importantLinks": "Important Links",
+              "contactUs": "Contact Us",
+              "helpCenter": "Help Center",
+              "blog": "Blog",
+              "privacyPolicy": "Privacy Policy",
+              "termsOfService": "Terms of Service",
+              "about": "About",
+              "social": "Social",
+              "apps": "Apps",
+              "downloadOnThe": "Download on the",
+              "appleStore": "Apple Store",
+              "downloadFrom": "Download from",
+              "googlePlay": "Google Play",
+              "allRightsReserved": "All rights reserved",
+
+              "signUpForNewsletter": "Sign Up For Newsletter",
+              "receiveDiscount": "Receive 50% discount on the first project",
+              "enterYourEmail": "Enter your email",
+              "signUp": "Sign Up",
+
+              "ourClients": "Our Clients",
+              "filters": "Filters",
+              "viewAll": "View all",
+              "newApartmentListings": "New Apartment Listings",
+              "newBicycleListings": "New Bicycle Listings",
+              
+              "latestPosts": "Latest Posts",
+
+              "searchPlaceholder": "What are you looking for...",
+              "categoryPlaceholder": "Category",
+              "cityPlaceholder": "City",
+
+
+              "Description": "Description",
+              "Location": "Location",
+              "Reviews": "Reviews",
+              "WriteaReview": "Write a Review",
+              "Recommendedforyou": "Recommended for you",
+              "PopularCities": "Popular Cities",
+              "Specifications": "Specifications",
+              "StartDate": "Start Date",
+              "EndDate": "End Date",
+              "Guest": "Guests",
+              "Call": "Call",
+              "Chat": "Chat",
+              "Whatsapp": "Whatsapp",
+              "Reserve": "Reserve",
+              "Day": "Day",
+              "TotalDays": "Total Days",
+              "Total": "Total",
+              "ViewStore": "View Store",
+              "Joined": "Joined",
+              "reference": "Don't forget to mention the property reference when you call.",
+              "Sharevia": "Share via",
+              "Helpful": "Helpful",
+              "Reply": "Reply",
+              "Submit": "Submit",
+              "Yourrating": "Your rating:",
+              "Cancel": "Cancel",
+              "PostReview": "Post Review",
+              "Membersince": "Member since",
+              "Adults": "Adults",
+              "Children": "Children",
+              "Agesabove": "Ages 13 or above",
+              "Ages": "Ages 2 - 12",
+              "Review": "Review",
+              "Name": "Name",
+             "Profile": "Profile",
+  
+  "Sessions": "Sessions",
+  "Delete Account": "Delete Account",
+
+  "Once you delete your account, there is no going back. Please be certain.": "Once you delete your account, there is no going back. Please be certain.",
+  "Confirm": "Confirm",
+  "I want to delete my account.": "I want to delete my account.",
+  "Deactivate": "Deactivate",
+
+  "Update Password": "Update Password",
+
+  "This is a list of devices that have logged into your account. Remove those that you do not recognize.": "This is a list of devices that have logged into your account. Remove those that you do not recognize.",
+  "Bucharest 68.133.163.201": "Bucharest 68.133.163.201",
+  "Your current session": "Your current session",
+  "Active": "Active",
+  "EU": "EU",
+  "See more": "See more",
+
+ "Two-factor authentication": "Two-factor authentication",
+  "Enable": "Enable",
+  "Two-factor authentication adds an additional layer of security to your account by requiring more than just a password to log in.": "Two-factor authentication adds an additional layer of security to your account by requiring more than just a password to log in.",
+  "Questions about security?": "Questions about security?",
+  "Have a question, concern, or comment about security? Please contact us.": "Have a question, concern, or comment about security? Please contact us.",
+  "Contact us": "Contact us",
+
+  "Current Password": "Current Password",
+  "New Password": "New Password",
+  "Confirm New Password": "Confirm New Password",
+  "Password requirements": "Password requirements",
+  "Please follow this guide for a strong password:": "Please follow this guide for a strong password:",
+  "One special characters": "One special character",
+  "Min 6 characters": "Min 6 characters",
+  "One number (2 are recommended)": "One number (2 are recommended)",
+  "Change it often": "Change it often",
+
+              "Basic Info": "Basic Info",
+            "First Name": "First Name",
+            "Enter your first name": "Enter your first name",
+            "First name is required": "First name is required",
+            "Last Name": "Last Name",
+            "Enter your last name": "Enter your last name",
+            "Last name is required": "Last name is required",
+            "I'm": "I'm",
+            "Select Gender": "Select Gender",
+            "Male": "Male",
+            "Female": "Female",
+            "Gender is required": "Gender is required",
+            
+            "Select a date": "Select a date",
+            "Birthday is required": "Birthday is required",
+            
+            "Valid email is required": "Valid email is required",
+            "Confirmation Email": "Confirmation Email",
+            
+            "Enter your address": "Enter your address",
+            "Address is required": "Address is required",
+            
+            "Phone number is required": "Phone number is required",
+
+            "Enter your city": "Enter your city",
+            "City is required": "City is required",
+  
+  
+  
+  
+  "Select your country": "Select your country",
+  
+  
+  
+  "Save Changes": "Save Changes",
+
+              "PersonalInfo": "Personal Info",
+              "Wishlist": "Wishlist",
+              "Messages": "Messages",
+              "Reservations": "Reservations",
+              "Payment": "Payment",
+              "Edit": "Edit",
+              "Save": "Save",
+              "LightMode": "Light Mode",
+              "DarkMode": "Dark Mode",
+              "Logout": "Logout",
+
+              "Personal": "Personal",
+              "FirstName": "First Name",
+              "LastName": "Last Name",
+              "Email": "Email Address",
+              "PhoneNumber": "Phone Number",
+              "Birthday": "Birthday",
+              "Gender": "Gender",
+              "StreetAddress": "Street Address",
+              "ZipCode": "Zip Code",
+              "City": "City",
+              "Country": "Country",
+              "Choosecountry": "Choose a country",
+              "SaveChanges": "Save Changes",
+              "ChangePassword": "Change Password",
+              "OldPassword": "Old Password",
+              "NewPassword": "New Password",
+              "ConfirmPassword": "Confirm New Password",
+              "Allcategories": "All categories",
+              "ChatWith": "Chat With",
+              "Typemessage": "Type a message",
+              "Searchcontacts": "Search contacts...",
+
+
+              "PaymentMethod": "Payment Method",
+              "Paypal": "Paypal",
+              "CardHolder": "Card Holder",
+              "ExpiryDate": "Expiry Date",
+              "Visa": "Visa",
+              "Mastercard": "Mastercard",
+              "Primary": "Primary",
+              "AddCard": "Add New Card",
+
+              "All": "All",
+              "Completed": "Completed",
+              "ToProcess": "To Process",
+              "Cancelled": "Cancelled",
+              "ID": "ID",
+              "Title": "Title",
+              "Price": "Price",
+              "Start": "Start",
+              "End": "End",
+              "Createdat": "Created at",
+              "Setpayment": "Set primary payment",
+              "Delete": "Delete",
+
+
+
+
+
+              "Rooms": "Rooms",
+              "Living Rooms": "Living Rooms",
+              "Bathrooms": "Bathrooms",
+              "Bedrooms": "Bedrooms",
+              "Security System": "Security System",
+              "Equipped Kitchen": "Equipped Kitchen",
+              "Service": "Service",
+              "Facilities": "Facilities",
+
+              "More Details": "More Details"
+
+
+
+
+
+
+
+
 }

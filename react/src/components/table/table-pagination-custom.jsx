@@ -1,3 +1,7 @@
+/* eslint-disable react/prop-types */
+
+
+
 import Box from '@mui/material/Box';
 import Switch from '@mui/material/Switch';
 import TablePagination from '@mui/material/TablePagination';
@@ -9,7 +13,7 @@ export function TablePaginationCustom({
   sx,
   dense,
   onChangeDense,
-  rowsPerPageOptions = [5, 10, 25],
+  rowsPerPageOptions = [100, 200, 500],
   ...other
 }) {
   return (

@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
-import { isEqual } from 'src/utils/helper';
+import { isEqual } from 'utils/helper';
 
 // ----------------------------------------------------------------------
 

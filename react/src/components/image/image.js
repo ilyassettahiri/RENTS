@@ -1,0 +1,64 @@
+'use client';
+
+import PropTypes from 'prop-types';
+import { forwardRef } from 'react';
+
+import Box from '@mui/material/Box';
+import { getRatio } from './utils';
+
+// ----------------------------------------------------------------------
+
+const Image = forwardRef(
+  (
+    { ratio, overlay, alt, src, sx, ...other },
+    ref
+  ) => (
+
+
+      <Box
+        ref={ref}
+        component="span"
+        className="component-image"
+        sx={{
+          overflow: 'hidden',
+          position: 'relative',
+          display: 'inline-block',
+          paddingTop: getRatio(1 / 1),
+          width: 1,
+          ...sx,
+        }}
+        {...other}
+      >
+        <Box
+          component="img"
+          alt={alt}
+          src={src}
+          loading="lazy"
+          sx={{
+            position: ratio ? 'absolute' : 'static',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            verticalAlign: 'bottom',
+          }}
+        />
+      </Box>
+
+  )
+);
+
+Image.propTypes = {
+  alt: PropTypes.string,
+  overlay: PropTypes.string,
+
+  ratio: PropTypes.shape({
+    xs: PropTypes.string.isRequired,
+    md: PropTypes.string.isRequired,
+  }).isRequired,
+  src: PropTypes.string.isRequired,
+  sx: PropTypes.object,
+};
+
+export default Image;

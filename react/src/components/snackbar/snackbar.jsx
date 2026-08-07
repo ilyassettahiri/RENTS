@@ -1,4 +1,4 @@
-'use client';
+/* eslint-disable react/prop-types */
 
 import Portal from '@mui/material/Portal';
 

@@ -1,0 +1,31 @@
+import { styled } from "@mui/material/styles";
+
+export default styled("div")(({ theme, ownerState }) => {
+  const { palette, functions, borders } = theme;
+  const { error, success, disabled } = ownerState;
+
+  const { inputColors, grey } = palette;
+  const { pxToRem } = functions;
+  const { borderRadius, borderWidth } = borders;
+
+  let borderColorValue = inputColors.borderColor.main;
+
+  if (error) {
+    borderColorValue = inputColors.error;
+  } else if (success) {
+    borderColorValue = inputColors.success;
+  }
+
+  return {
+    display: "flex",
+    alignItems: "center",
+    backgroundColor: disabled ? grey[200] : `${grey[100]} !important`,
+    border: `${borderWidth[1]} solid`,
+    borderRadius: borderRadius.md,
+    borderColor: borderColorValue,
+
+    "& .MuiInputBase-input": {
+      height: pxToRem(20),
+    },
+  };
+});

@@ -1,3 +1,7 @@
+/* eslint-disable react/prop-types */
+
+
+
 import Stack from '@mui/material/Stack';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';

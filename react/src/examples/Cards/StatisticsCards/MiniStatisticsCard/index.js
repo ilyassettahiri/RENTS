@@ -1,0 +1,132 @@
+// prop-types is a library for typechecking of props
+import PropTypes from "prop-types";
+
+// @mui material components
+import Card from "@mui/material/Card";
+import Grid from "@mui/material/Grid";
+import Icon from "@mui/material/Icon";
+
+import ProductPriceSample from "admin/listing/all/product-price-sample";
+
+// Soft UI Dashboard PRO React components
+import SoftBox from "components/SoftBox";
+import SoftTypography from "components/SoftTypography";
+
+function MiniStatisticsCard({ bgColor, title, count, percentage, icon, isPrice }) {
+  return (
+    <Card>
+      <SoftBox bgColor={bgColor} variant="gradient">
+        <SoftBox p={3}>
+          <Grid container alignItems="center" justifyContent="space-between">
+            
+            {/* Metadata Text Core (Left Side) */}
+            <Grid item xs={8}>
+              <SoftBox 
+                display="flex" 
+                flexDirection="column" 
+                gap={2} 
+                lineHeight={1}
+              >
+                <SoftTypography
+                  variant="button"
+                  color={bgColor === "white" ? "text" : "white"}
+                  opacity={bgColor === "white" ? 1 : 0.7}
+                  textTransform="capitalize"
+                  fontWeight={title.fontWeight}
+                >
+                  {title.text}
+                </SoftTypography>
+                
+                <SoftTypography
+                  variant="h5"
+                  fontWeight="bold"
+                  color={bgColor === "white" ? "dark" : "white"}
+                >
+                  {isPrice ? (
+                    <ProductPriceSample price={count} />
+                  ) : (
+                    count
+                  )}
+                </SoftTypography>
+              </SoftBox>
+            </Grid>
+
+            {/* Icon Visual Indicator Frame (Right Side) */}
+            <Grid item xs={4} display="flex" justifyContent="flex-end">
+              <SoftBox
+                variant="gradient"
+                bgColor={bgColor === "white" ? icon.color : "white"}
+                color={bgColor === "white" ? "white" : "dark"}
+                width="2.5rem"
+                height="2.5rem"
+                borderRadius="md"
+                display="flex"
+                justifyContent="center"
+                alignItems="center"
+                shadow="md"
+              >
+                <Icon fontSize="small" color="inherit">
+                  {icon.component}
+                </Icon>
+              </SoftBox>
+            </Grid>
+
+          </Grid>
+        </SoftBox>
+      </SoftBox>
+    </Card>
+  );
+}
+
+// setting default values for the props of MiniStatisticsCard
+MiniStatisticsCard.defaultProps = {
+  bgColor: "white",
+  title: {
+    fontWeight: "medium",
+    text: "",
+  },
+  percentage: {
+    color: "success",
+    text: "",
+  },
+  isPrice: false,
+};
+
+// Typechecking props for the MiniStatisticsCard
+MiniStatisticsCard.propTypes = {
+  bgColor: PropTypes.oneOf([
+    "white",
+    "primary",
+    "secondary",
+    "info",
+    "success",
+    "warning",
+    "error",
+    "dark",
+  ]),
+  title: PropTypes.shape({
+    fontWeight: PropTypes.oneOf(["light", "regular", "medium", "bold"]),
+    text: PropTypes.string,
+  }),
+  count: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  percentage: PropTypes.shape({
+    color: PropTypes.oneOf([
+      "primary",
+      "secondary",
+      "info",
+      "success",
+      "warning",
+      "error",
+      "dark",
+      "white",
+    ]),
+    text: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  }),
+  icon: PropTypes.shape({
+    color: PropTypes.oneOf(["primary", "secondary", "info", "success", "warning", "error", "dark"]),
+    component: PropTypes.node.isRequired,
+  }).isRequired,
+  isPrice: PropTypes.bool,
+};
+
+export default MiniStatisticsCard;
