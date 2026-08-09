@@ -22,7 +22,8 @@ class Kernel extends ConsoleKernel
         $scheduledInterval = $hour !== '' ? (($min !== '' && $min != 0) ?  $min . ' */' . $hour . ' * * *' : '0 */' . $hour . ' * * *') : '*/' . $min . ' * * * *';
 
 
-        $schedule->command('reservations:update-status')->hourly();
+        $schedule->command('reservations:process-statuses')->hourly();
+
 
     }
 

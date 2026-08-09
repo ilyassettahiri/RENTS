@@ -24,16 +24,19 @@ class ReservationActivatedNotification extends Notification
 
     public function toMail($notifiable)
     {
-        $listingTitle = $this->reservation->listing->title ?? 'Your Rental';
-        $customerName = $this->reservation->name ?? 'Customer';
+        $listingTitle = $this->reservation->listing->title ?? 'Your Rental Listing';
+        $customerName = $this->reservation->name ?? $this->reservation->user->name ?? 'Customer';
+        $actionUrl = "https://accounts.rents.ma/reservation/detail-reservation/{$this->reservation->id}";
 
         return (new MailMessage)
             ->subject("Rental Started: Reservation #{$this->reservation->id}")
-            ->greeting("Hello {$notifiable->name},")
-            ->line("Good news! Reservation #{$this->reservation->id} for **{$listingTitle}** starts today.")
-            ->line("Customer **{$customerName}** is scheduled to pick up / start their rental period today.")
-            ->action('View Reservation Details', url("/reservation/detail-reservation/{$this->reservation->id}"))
-            ->line('Thank you for using rents.ma!');
+            ->view('emails.reservation_activated', [
+                'notifiable'   => $notifiable,
+                'reservation'  => $this->reservation,
+                'listingTitle' => $listingTitle,
+                'customerName' => $customerName,
+                'actionUrl'    => $actionUrl,
+            ]);
     }
 
     public function toArray($notifiable)

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { useNavigate, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 
@@ -21,12 +21,12 @@ import { alpha, useTheme } from "@mui/material/styles";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
-import Image from 'components/image';
-import { Iconify } from 'components/iconify';
+import Image from "components/image";
+import { Iconify } from "components/iconify";
 import NotificationItem from "examples/Items/NotificationItem";
-import Nav from 'examples/Navbars/DashboardNavbar/nav';
+import Nav from "examples/Navbars/DashboardNavbar/nav";
 
-import { initializeEcho } from 'utils/echo';
+import { initializeEcho } from "utils/echo";
 
 // Custom styles for DashboardNavbar
 import {
@@ -37,30 +37,27 @@ import {
 } from "examples/Navbars/DashboardNavbar/styles";
 
 // Soft UI Dashboard PRO React context
-import {
-  setMiniSidenav,
-  useSoftUIController,
-} from "context";
+import { setMiniSidenav, useSoftUIController } from "context";
 
 const LANGUAGES = [
-  { code: 'en', label: 'English', icon: 'flagpack:us' },
-  { code: 'fr', label: 'Français', icon: 'flagpack:fr' },
+  { code: "en", label: "English", icon: "flagpack:us" },
+  { code: "fr", label: "Français", icon: "flagpack:fr" },
 ];
 
-const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export function DashboardNavbar({ userDetails }) {
-  const { t, i18n } = useTranslation(); 
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
 
   const [controller, dispatch] = useSoftUIController();
   const { miniSidenav } = controller;
-  
+
   const [openMenu, setOpenMenu] = useState(false);
-  const [navOpen, setNavOpen] = useState(false); 
-  const [unreadCount, setUnreadCount] = useState(0); 
+  const [navOpen, setNavOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const [openLanguage, setOpenLanguage] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
@@ -69,65 +66,31 @@ export function DashboardNavbar({ userDetails }) {
 
   const currentLang = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
 
-  // Helper to save notifications array to localStorage
+  // Helper to sync notifications with localStorage
   const saveToStorage = (userId, items) => {
     if (!userId) return;
     try {
       localStorage.setItem(`notifications_${userId}`, JSON.stringify(items));
     } catch (err) {
-      console.error('Failed to save notifications to localStorage:', err);
+      console.error("Failed to save notifications to localStorage:", err);
     }
   };
 
-  // 1. Dedicated Dev Helper (Allows console testing anytime without early returns)
+  // Real-time WebSockets & Persistent Storage Sync
   useEffect(() => {
-    if (process.env.NODE_ENV === 'development') {
-      window.triggerTestNotif = (title = "New Reservation Test", type = "placed") => {
-        const fakeNotif = {
-          id: `test-${Date.now()}`,
-          title: title,
-          message: "This is a test notification injected locally",
-          url: "/reservation/detail-reservation/123",
-          thumb: null,
-          type: type, // Options: 'placed', 'active', 'ending_today'
-          createdAt: "Just now",
-          timestamp: Date.now(),
-          read: false,
-        };
-
-        setNotifications((prev) => {
-          const updated = [fakeNotif, ...prev];
-          const activeUid = userDetails?.userId || 'test_user';
-          saveToStorage(activeUid, updated);
-          return updated;
-        });
-
-        setUnreadCount((prev) => prev + 1);
-        console.log("⚡ Injected fake notification:", fakeNotif);
-      };
-    }
-
-    return () => {
-      delete window.triggerTestNotif;
-    };
-  }, [userDetails]);
-
-  // 2. Real WebSockets & Storage Restoration
-  useEffect(() => {
-    if (!userDetails || !userDetails.userId) {
+    if (!userDetails?.userId) {
       return;
     }
 
     const storageKey = `notifications_${userDetails.userId}`;
 
-    // Load existing notifications & purge ones older than 7 days
+    // 1. Restore local storage and clear items older than 7 days
     try {
       const savedNotifs = localStorage.getItem(storageKey);
       if (savedNotifs) {
         const parsed = JSON.parse(savedNotifs);
         const now = Date.now();
 
-        // Keep only notifications created within the last 7 days
         const validNotifs = parsed.filter(
           (notif) => notif.timestamp && now - notif.timestamp < ONE_WEEK_MS
         );
@@ -137,28 +100,25 @@ export function DashboardNavbar({ userDetails }) {
         saveToStorage(userDetails.userId, validNotifs);
       }
     } catch (err) {
-      console.error('Error parsing stored notifications:', err);
+      console.error("Error parsing stored notifications:", err);
     }
 
-    // Initialize Echo WebSockets
+    // 2. Initialize Echo WebSockets
     const echo = initializeEcho();
     if (!echo) {
-      console.log('Echo not initialized due to missing auth token.');
       return;
     }
 
-    // Listen for new reservation bookings (.reservation.placed)
+    // Channel for new bookings (.reservation.placed)
     const resChannel = echo.private(`reservations.${userDetails.userId}`);
-    resChannel.listen('.reservation.placed', (event) => {
-      console.log('New reservation placed:', event);
-
+    resChannel.listen(".reservation.placed", (event) => {
       const newNotif = {
         id: `placed-${event.reservation.id}-${Date.now()}`,
         title: t("New Reservation"),
         message: `${t("Reservation from")} ${event.reservation.name}`,
         url: `/reservation/detail-reservation/${event.reservation.id}`,
         thumb: event.reservation.listings_thumb,
-        type: 'placed',
+        type: "placed",
         createdAt: event.reservation.created_at || "Just now",
         timestamp: Date.now(),
         read: false,
@@ -172,21 +132,26 @@ export function DashboardNavbar({ userDetails }) {
       setUnreadCount((prev) => prev + 1);
     });
 
-    resChannel.error((err) => {
-      console.error('Reservation Channel error:', err);
-    });
-
-    // Listen for automated status change notifications (Active, Ending Today)
+    // Channel for status updates (Active, Ending Today, Completed)
     const userChannel = echo.private(`App.Models.User.${userDetails.userId}`);
     userChannel.notification((notification) => {
-      console.log('Status change notification received:', notification);
+      let notifTitle = t("Reservation Update");
+      if (notification.type === "active") {
+        notifTitle = t("Rental Active");
+      } else if (notification.type === "ending_today") {
+        notifTitle = t("Checkout Today");
+      }
 
       const newNotif = {
         id: notification.id || `notif-${Date.now()}`,
-        title: notification.type === 'active' ? t("Rental Active") : t("Checkout Today"),
+        title: notifTitle,
         message: notification.message || t("Reservation status updated"),
-        url: notification.url || (notification.reservation_id ? `/reservation/detail-reservation/${notification.reservation_id}` : null),
-        type: notification.type || 'info',
+        url:
+          notification.url ||
+          (notification.reservation_id
+            ? `/reservation/detail-reservation/${notification.reservation_id}`
+            : null),
+        type: notification.type || "info",
         createdAt: "Just now",
         timestamp: Date.now(),
         read: false,
@@ -203,7 +168,6 @@ export function DashboardNavbar({ userDetails }) {
     return () => {
       echo.leave(`reservations.${userDetails.userId}`);
       echo.leave(`App.Models.User.${userDetails.userId}`);
-      console.log(`Stopped listening for notifications for user: ${userDetails.userId}`);
     };
   }, [userDetails, t]);
 
@@ -213,7 +177,6 @@ export function DashboardNavbar({ userDetails }) {
 
   const handleMiniSidenav = () => setMiniSidenav(dispatch, !miniSidenav);
 
-  // When opening menu: mark all notifications as read (badge count goes to 0) but KEEP them in the menu
   const handleOpenMenu = (event) => {
     setOpenMenu(event.currentTarget);
 
@@ -247,8 +210,8 @@ export function DashboardNavbar({ userDetails }) {
     }
   };
 
-  const handleNavOpen = () => setNavOpen(true);  
-  const handleCloseNav = () => setNavOpen(false);  
+  const handleNavOpen = () => setNavOpen(true);
+  const handleCloseNav = () => setNavOpen(false);
 
   const handleOpenLanguage = (event) => setOpenLanguage(event.currentTarget);
   const handleCloseLanguage = () => setOpenLanguage(false);
@@ -260,14 +223,14 @@ export function DashboardNavbar({ userDetails }) {
 
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'active':
-        return { name: 'check_circle', color: 'success' };
-      case 'ending_today':
-        return { name: 'alarm', color: 'warning' };
-      case 'placed':
-        return { name: 'shopping_bag', color: 'info' };
+      case "active":
+        return { name: "check_circle", color: "success" };
+      case "ending_today":
+        return { name: "alarm", color: "warning" };
+      case "placed":
+        return { name: "shopping_bag", color: "info" };
       default:
-        return { name: 'notifications', color: 'dark' };
+        return { name: "notifications", color: "dark" };
     }
   };
 
@@ -280,13 +243,13 @@ export function DashboardNavbar({ userDetails }) {
       open={Boolean(openMenu)}
       onClose={handleCloseMenu}
       PaperProps={{
-        sx: { 
-          width: "350px", 
+        sx: {
+          width: "350px",
           maxHeight: "450px",
           borderRadius: "16px",
           boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.08)",
           border: `1px solid ${alpha(theme.palette.grey[300], 0.5)}`,
-          py: 1
+          py: 1,
         },
       }}
     >
@@ -299,7 +262,7 @@ export function DashboardNavbar({ userDetails }) {
             ({t("Last 7 days")})
           </SoftTypography>
         </SoftBox>
-        
+
         {notifications.length > 0 && (
           <SoftTypography
             variant="caption"
@@ -314,7 +277,7 @@ export function DashboardNavbar({ userDetails }) {
       </SoftBox>
       <Divider sx={{ my: 1 }} />
 
-      <Box sx={{ overflowY: 'auto', maxHeight: '350px' }}>
+      <Box sx={{ overflowY: "auto", maxHeight: "350px" }}>
         {notifications.length > 0 ? (
           notifications.map((notif) => {
             const iconConfig = getNotificationIcon(notif.type);
@@ -323,8 +286,8 @@ export function DashboardNavbar({ userDetails }) {
               <Box
                 key={notif.id}
                 sx={{
-                  bgcolor: notif.read ? 'transparent' : alpha(theme.palette.info.main, 0.04),
-                  transition: 'background-color 0.2s ease',
+                  bgcolor: notif.read ? "transparent" : alpha(theme.palette.info.main, 0.04),
+                  transition: "background-color 0.2s ease",
                 }}
               >
                 <NotificationItem
@@ -343,7 +306,7 @@ export function DashboardNavbar({ userDetails }) {
                           width: 36,
                           height: 36,
                           bgcolor: `${iconConfig.color}.main`,
-                          color: "#fff"
+                          color: "#fff",
                         }}
                       >
                         <Icon fontSize="small">{iconConfig.name}</Icon>
@@ -380,7 +343,7 @@ export function DashboardNavbar({ userDetails }) {
       open={Boolean(openLanguage)}
       onClose={handleCloseLanguage}
       PaperProps={{
-        sx: { 
+        sx: {
           width: "210px",
           p: 0.75,
           borderRadius: "14px",
@@ -414,17 +377,17 @@ export function DashboardNavbar({ userDetails }) {
               transition: "all 0.2s ease-in-out",
               bgcolor: isSelected ? alpha(theme.palette.info.main, 0.08) : "transparent",
               "&:hover": {
-                bgcolor: isSelected 
-                  ? alpha(theme.palette.info.main, 0.14) 
+                bgcolor: isSelected
+                  ? alpha(theme.palette.info.main, 0.14)
                   : alpha(theme.palette.dark.main, 0.04),
               },
             }}
           >
             <Box display="flex" alignItems="center" gap={1.5}>
-              <Iconify icon={lang.icon} width={20} style={{ borderRadius: '3px' }} />
-              <SoftTypography 
-                variant="button" 
-                fontWeight={isSelected ? "bold" : "regular"} 
+              <Iconify icon={lang.icon} width={20} style={{ borderRadius: "3px" }} />
+              <SoftTypography
+                variant="button"
+                fontWeight={isSelected ? "bold" : "regular"}
                 color={isSelected ? "info" : "dark"}
               >
                 {lang.label}
@@ -452,20 +415,20 @@ export function DashboardNavbar({ userDetails }) {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              marginLeft: '16px',
-              color: '#1976d2', 
-              fontSize: '15px'
+              marginLeft: "16px",
+              color: "#1976d2",
+              fontSize: "15px",
             }}
           >
             {t("Verify now")}
           </a>
         </Alert>
       )}
-      
+
       <AppBar position="static" color="inherit" sx={{ my: 3 }}>
         <Toolbar sx={(theme) => navbarContainer(theme)}>
           <SoftBox />
-          <SoftBox sx={(theme) => navbarRow(theme, 'false')}>
+          <SoftBox sx={(theme) => navbarRow(theme, "false")}>
             <SoftBox pr={1} />
             <SoftBox display="flex" alignItems="center" gap={1}>
               {shouldShowButton && (
@@ -495,16 +458,16 @@ export function DashboardNavbar({ userDetails }) {
                 sx={{
                   px: 1.2,
                   py: 0.6,
-                  borderRadius: '10px',
+                  borderRadius: "10px",
                   bgcolor: alpha(theme.palette.dark.main, 0.04),
-                  transition: 'all 0.2s ease-in-out',
-                  '&:hover': {
+                  transition: "all 0.2s ease-in-out",
+                  "&:hover": {
                     bgcolor: alpha(theme.palette.dark.main, 0.08),
                   },
                 }}
               >
                 <Box display="flex" alignItems="center" gap={0.8}>
-                  <Iconify icon={currentLang.icon} width={18} style={{ borderRadius: '2px' }} />
+                  <Iconify icon={currentLang.icon} width={18} style={{ borderRadius: "2px" }} />
                   <SoftTypography variant="caption" fontWeight="bold" color="dark">
                     {currentLang.code.toUpperCase()}
                   </SoftTypography>
@@ -514,7 +477,7 @@ export function DashboardNavbar({ userDetails }) {
 
               {renderLanguage()}
 
-              {/* Modern Notification Trigger & Pulse Badge */}
+              {/* Notification Trigger Button */}
               <IconButton
                 size="medium"
                 color="inherit"
@@ -524,17 +487,19 @@ export function DashboardNavbar({ userDetails }) {
                 sx={{
                   width: 38,
                   height: 38,
-                  borderRadius: '10px',
-                  bgcolor: unreadCount > 0 
-                    ? alpha(theme.palette.info.main, 0.1) 
-                    : alpha(theme.palette.dark.main, 0.04),
-                  color: unreadCount > 0 ? 'info.main' : 'dark.main',
-                  transition: 'all 0.2s ease-in-out',
-                  '&:hover': {
-                    bgcolor: unreadCount > 0 
-                      ? alpha(theme.palette.info.main, 0.18) 
-                      : alpha(theme.palette.dark.main, 0.08),
-                    transform: 'translateY(-1px)',
+                  borderRadius: "10px",
+                  bgcolor:
+                    unreadCount > 0
+                      ? alpha(theme.palette.info.main, 0.1)
+                      : alpha(theme.palette.dark.main, 0.04),
+                  color: unreadCount > 0 ? "info.main" : "dark.main",
+                  transition: "all 0.2s ease-in-out",
+                  "&:hover": {
+                    bgcolor:
+                      unreadCount > 0
+                        ? alpha(theme.palette.info.main, 0.18)
+                        : alpha(theme.palette.dark.main, 0.08),
+                    transform: "translateY(-1px)",
                   },
                 }}
               >
@@ -551,22 +516,22 @@ export function DashboardNavbar({ userDetails }) {
                       borderRadius: "10px",
                       bgcolor: theme.palette.error.main,
                       color: "#fff",
-                      border: `2px solid ${theme.palette.background.paper || '#fff'}`,
+                      border: `2px solid ${theme.palette.background.paper || "#fff"}`,
                       boxShadow: `0 2px 8px ${alpha(theme.palette.error.main, 0.4)}`,
                       ...(unreadCount > 0 && {
-                        animation: 'badgePulse 2s infinite ease-in-out',
-                        '@keyframes badgePulse': {
-                          '0%': { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0.7)}` },
-                          '70%': { boxShadow: `0 0 0 6px ${alpha(theme.palette.error.main, 0)}` },
-                          '100%': { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0)}` },
+                        animation: "badgePulse 2s infinite ease-in-out",
+                        "@keyframes badgePulse": {
+                          "0%": { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0.7)}` },
+                          "70%": { boxShadow: `0 0 0 6px ${alpha(theme.palette.error.main, 0)}` },
+                          "100%": { boxShadow: `0 0 0 0 ${alpha(theme.palette.error.main, 0)}` },
                         },
                       }),
                     },
                   }}
                 >
-                  <Iconify 
-                    icon={unreadCount > 0 ? "carbon:notification-filled" : "carbon:notification"} 
-                    width={20} 
+                  <Iconify
+                    icon={unreadCount > 0 ? "carbon:notification-filled" : "carbon:notification"}
+                    width={20}
                   />
                 </Badge>
               </IconButton>
@@ -575,15 +540,19 @@ export function DashboardNavbar({ userDetails }) {
                 size="large"
                 color="inherit"
                 sx={navbarIconButton}
-                onClick={handleNavOpen} 
+                onClick={handleNavOpen}
               >
                 <Image
-                  src={userDetails?.image ? `${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}` : ''}
+                  src={
+                    userDetails?.image
+                      ? `${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`
+                      : ""
+                  }
                   ratio="1/1"
-                  sx={{ width: 40, height: 40, borderRadius: '50px' }}
+                  sx={{ width: 40, height: 40, borderRadius: "50px" }}
                 />
               </IconButton>
-              
+
               <Nav open={navOpen} onClose={handleCloseNav} userDetails={userDetails} />
               {renderMenu()}
             </SoftBox>
@@ -598,7 +567,7 @@ DashboardNavbar.propTypes = {
   userDetails: PropTypes.shape({
     name: PropTypes.string,
     email: PropTypes.string,
-    userId: PropTypes.number,
+    userId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
     image: PropTypes.string,
     emailVerified: PropTypes.string,
   }),

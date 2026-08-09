@@ -19,7 +19,7 @@ class ListingStatusMail extends Mailable implements ShouldQueue
     /**
      * Create a new message instance.
      */
-    public function __construct(Listing $listing, string $status = 'approved', ?string $reason = null)
+    public function __construct(Listing $listing, string $status = 'active', ?string $reason = null)
     {
         $this->listing = $listing;
         $this->status = strtolower($status);
@@ -33,7 +33,7 @@ class ListingStatusMail extends Mailable implements ShouldQueue
     {
         $title = $this->listing->title ?? 'Your Listing';
 
-        $subject = $this->status === 'approved'
+        $subject = $this->status === 'active'
             ? "🎉 Great News! Your listing \"{$title}\" is now Live - Rents.ma"
             : "⚠️ Action Needed: Update requested for \"{$title}\" - Rents.ma";
 

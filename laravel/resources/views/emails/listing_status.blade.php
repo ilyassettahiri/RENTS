@@ -131,7 +131,7 @@
             <h1>RENTS</h1>
         </div>
         <div class="content">
-            @if($status === 'approved')
+            @if($status === 'active')
                 <span class="badge-approved">✓ Listing Approved</span>
                 <h2>Your listing is now live! 🚀</h2>
                 <p>Hello Host,</p>
@@ -168,7 +168,7 @@
             </div>
 
             <div class="btn-wrapper">
-                @if($status === 'approved')
+                @if($status === 'active')
                     <a href="https://accounts.rents.ma/listing/all" class="btn-blue">View Public Listing</a>
                 @else
                     <a href="https://accounts.rents.ma/listing/all" class="btn-dark">Edit & Resubmit Listing</a>
