@@ -22,11 +22,11 @@ const PAYMENT_OPTIONS = [
     value: 'ondelivery',
     description: 'Pay directly during vehicle hand-over using Cash, or portable TPE/POS terminal.',
   },
-  {
-    label: 'Pay Online',
-    value: 'creditcard',
-    description: 'Secure instant payment using Mastercard, Visa, or international debit cards.',
-  },
+  // {
+  //   label: 'Pay Online',
+  //   value: 'creditcard',
+  //   description: 'Secure instant payment using Mastercard, Visa, or international debit cards.',
+  // },
 ];
 
 // ----------------------------------------------------------------------

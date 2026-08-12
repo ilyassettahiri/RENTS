@@ -228,7 +228,7 @@ export default function Footer() {
         {/* Bottom Sub-Footer */}
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          alignItems={{ xs: 'center', sm: 'center' }}
           justifyContent="space-between"
           spacing={1.5}
         >
@@ -236,9 +236,7 @@ export default function Footer() {
             © {currentYear} RENTS S.A.R.L. {t('allRightsReserved') || 'All rights reserved.'}
           </Typography>
 
-          <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-            Morocco’s Premier Rental Marketplace
-          </Typography>
+
         </Stack>
       </Container>
     </Box>

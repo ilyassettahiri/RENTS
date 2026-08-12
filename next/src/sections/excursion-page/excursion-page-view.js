@@ -246,7 +246,7 @@ export default function ExcursionPageView({ params, serviceData}) {
 
 
 
-              <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 11 }} />
+              <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 7 }} />
 
 
 

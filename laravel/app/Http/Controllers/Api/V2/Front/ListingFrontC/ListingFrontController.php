@@ -145,7 +145,7 @@ class ListingFrontController extends JsonApiController
                 ->where('category', $category)
                 ->where('city', $cityName)
                 ->orderBy('created_at', 'desc')
-                ->take(12)
+                ->take(8)
                 ->get();
 
             return $listings->map(function ($recentlisting) use ($category) {

@@ -197,7 +197,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-                  <Map offices={listingData.data} sx={{ borderRadius: 2, my: 11 }} />
+                  <Map offices={listingData.data} sx={{ borderRadius: 2, my: 5 }} />
 
 
 
@@ -206,6 +206,7 @@ export default function ListingView({ params, listingData}) {
                     url={url}
                     reviews={memoizedListingData.reviewsListings}
                     seller={memoizedListingData.seller}
+
                   />
 
 

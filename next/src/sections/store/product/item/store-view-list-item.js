@@ -271,10 +271,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
               alt={title}
               src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
               ratio="1/1"
-              sx={{
-                transition: 'transform 0.4s ease-in-out',
-                '&:hover': { transform: 'scale(1.04)' },
-              }}
+
             />
           </Link>
         ))}
