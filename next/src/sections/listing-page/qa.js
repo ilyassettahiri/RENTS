@@ -41,10 +41,10 @@ export default function Qa({ qas }) {
   ].filter(Boolean);
 
   return (
-    <Stack spacing={10} sx={{ py: 10 }}>
+    <Stack spacing={10} >
       {/* Q&A Section */}
       {qaPairs.length > 0 && (
-        <Stack spacing={2.5}>
+        <Stack spacing={2.5} sx={{ mt: 10 }}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Frequently Asked Questions
           </Typography>
@@ -141,7 +141,7 @@ export default function Qa({ qas }) {
 
       {/* Policies Section */}
       {policies.length > 0 && (
-        <Stack spacing={2.5}>
+        <Stack spacing={2.5} >
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Rental Policies
           </Typography>

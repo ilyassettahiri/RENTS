@@ -33,7 +33,7 @@ export default function Review({ category, url, reviews, seller }) {
   }, [requireAuth, formOpen]);
 
   return (
-    <Box component="section" sx={{ py: 3 }}>
+    <Box component="section" sx={{ mt: 15 }}>
       <Container maxWidth={false} disableGutters sx={{ overflow: 'hidden' }}>
         <Grid container spacing={{ xs: 3, md: 6 }}>
           <Grid

@@ -126,63 +126,43 @@ export default function ListingView({ params, listingData}) {
           }}
         >
 
-          <Grid container columnSpacing={8} rowSpacing={5}  sx={{ mt: {xs: 1,  md: 3 } }}>
 
 
 
 
 
+                  <Grid container columnSpacing={8} rowSpacing={5} sx={{ mt: { xs: 1, md: 3 } }}>
+
+                    {/* MAIN LEFT COLUMN (Desktop Layout Preserved Intact) */}
+                    <Grid item xs={12} md={7} lg={8}>
+                      <ListingHeader
+                        tour={listingData.data}
+                        seller={memoizedListingData.seller}
+                      />
 
 
 
-                    <Grid xs={12} md={7} lg={8} >
+                      <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
 
-
-
-
-
-                        <ListingHeader
-                          tour={listingData.data}
-                          seller={memoizedListingData.seller}
-
-                        />
-
-
-                        <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
-
-
-
-                          <ListingSummary
-                            specifications={memoizedListingData.specifications}
-                            description={memoizedListingData.description}
-                            category={category}
-                          />
-
-                          <Qa
-
-                            qas={listingData.data}
-                          />
-
-
-                    </Grid>
-
-
-
-                    <Grid xs={12} md={5} lg={4} >
-
-
+                      <Box sx={{ display: { xs: 'block', md: 'none' }, my: 10 }}>
                         <ListingForm tour={listingData.data} />
+                      </Box>
 
+                      <ListingSummary
+                        specifications={memoizedListingData.specifications}
+                        description={memoizedListingData.description}
+                        category={category}
+                      />
+
+                      <Qa qas={listingData.data} />
                     </Grid>
 
+                    {/* RIGHT SIDEBAR COLUMN (Form shown ONLY on Desktop) */}
+                    <Grid item xs={12} md={5} lg={4} sx={{ display: { xs: 'none', md: 'block' } }}>
+                      <ListingForm tour={listingData.data} />
+                    </Grid>
 
-          </Grid>
-
-
-
-
-
-
+                  </Grid>
 
 
 
@@ -194,10 +174,7 @@ export default function ListingView({ params, listingData}) {
 
 
 
-
-
-
-                  <Map offices={listingData.data} sx={{ borderRadius: 2, my: 5 }} />
+                  <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 15 }} />
 
 
 
