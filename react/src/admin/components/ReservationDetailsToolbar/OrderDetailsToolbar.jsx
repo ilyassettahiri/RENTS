@@ -41,7 +41,7 @@ export function OrderDetailsToolbar({
       return (
         <SoftButton
           variant="gradient"
-          color="secondary"
+          color="info"
           onClick={() => onChangeStatus('active')}
           sx={{ px: 3, py: 1.5 }}
         >
@@ -54,7 +54,7 @@ export function OrderDetailsToolbar({
       return (
         <SoftButton
           variant="gradient"
-          color="warning"
+          color="info"
           onClick={() => onChangeStatus('canceled')}
           sx={{ px: 3, py: 1.5 }}
         >
@@ -81,7 +81,7 @@ export function OrderDetailsToolbar({
 
           <Stack spacing={0.5}>
             <Stack spacing={1} direction="row" alignItems="center">
-              <Typography variant="h4"> Order #{orderNumber} </Typography>
+              <Typography variant="h4"> Reservation #{orderNumber} </Typography>
               <Chip
                 label={status}
                 color={
@@ -90,7 +90,7 @@ export function OrderDetailsToolbar({
                   (status === 'cancelled' && 'error') ||
                   'default'
                 }
-                variant="outlined"
+                variant="gradient"
               />
             </Stack>
 
@@ -113,12 +113,7 @@ export function OrderDetailsToolbar({
           {renderStatusButton()}
 
 
-          <SoftButton color="black"  variant="outlined"  >
           
-                {t('Print')} 
-          
-            
-          </SoftButton>
 
           
         </Stack>

@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
-import Image from 'components/image';
 
 function ListingCard({ title, picture, category, city, price, currency }) {
   const imageSource = picture 
@@ -17,15 +17,19 @@ function ListingCard({ title, picture, category, city, price, currency }) {
     <SoftBox bgColor="grey-100" borderRadius="xl" p={2.5}>
       <Grid container spacing={2} alignItems="center">
         <Grid item xs={12} sm={3} md={2.5}>
-          <Image
+          <Box
+            component="img"
             src={imageSource}
             alt={title || "Rental Asset"}
-            ratio="1/1"
-            width="100%"
-            sx={{ 
-              borderRadius: '12px',
+            loading="lazy"
+            sx={{
+              width: "100%",
+              height: "100px", // or aspectRatio: "1/1"
+              aspectRatio: "1/1",
+              objectFit: "cover",
+              borderRadius: "12px",
               boxShadow: ({ boxShadows: { md } }) => md,
-              objectFit: "cover"
+              display: "block",
             }}
           />
         </Grid>
@@ -49,7 +53,7 @@ function ListingCard({ title, picture, category, city, price, currency }) {
                 </SoftTypography>
               )}
 
-              <SoftTypography variant="subtitle2" fontWeight="bold" color="info">
+              <SoftTypography variant="subtitle2" fontWeight="medium" >
                 {formattedPrice} {unitCurrency} / day
               </SoftTypography>
             </SoftBox>

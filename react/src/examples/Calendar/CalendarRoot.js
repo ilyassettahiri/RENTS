@@ -1,19 +1,4 @@
-/**
-=========================================================
-* Soft UI Dashboard PRO React - v4.0.2
-=========================================================
 
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-pro-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// @mui material components
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 
@@ -127,43 +112,43 @@ export default styled(Box)(({ theme }) => {
     },
 
     "& .event-primary": {
-      backgroundImage: linearGradient(gradients.primary.main, gradients.primary.state),
+     
       "& *": { color: white.main },
     },
 
     "& .event-secondary": {
-      backgroundImage: linearGradient(gradients.secondary.main, gradients.secondary.state),
+      
       "& *": { color: white.main },
     },
 
     "& .event-info": {
-      backgroundImage: linearGradient(gradients.info.main, gradients.info.state),
+    
       "& *": { color: white.main },
     },
 
     "& .event-success": {
-      backgroundImage: linearGradient(gradients.success.main, gradients.success.state),
+      
       "& *": { color: white.main },
     },
 
     "& .event-warning": {
-      backgroundImage: linearGradient(gradients.warning.main, gradients.warning.state),
+      
       "& *": { color: white.main },
     },
 
     "& .event-error": {
-      backgroundImage: linearGradient(gradients.error.main, gradients.error.state),
+    
       "& *": { color: white.main },
     },
 
     "& .event-light": {
-      backgroundImage: linearGradient(gradients.light.main, gradients.light.state),
+      
 
       "& *": { color: dark.main },
     },
 
     "& .event-dark": {
-      backgroundImage: linearGradient(gradients.dark.main, gradients.dark.state),
+     
       "& *": { color: white.main },
     },
   };

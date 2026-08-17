@@ -18,14 +18,9 @@ import CalendarRoot from "examples/Calendar/CalendarRoot";
 
 function EventCalendar({ header, ...rest }) {
   const validClassNames = [
-    "primary",
-    "secondary",
+    
     "info",
-    "success",
-    "warning",
-    "error",
-    "light",
-    "dark",
+    
   ];
 
   // Convert semantic classification strings safely into matching dashboard styles

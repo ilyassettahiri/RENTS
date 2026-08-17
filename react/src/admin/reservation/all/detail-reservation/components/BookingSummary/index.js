@@ -32,7 +32,7 @@ function BookingSummary({ summary, rentalDays }) {
         <SoftTypography variant="button" color="text">
           {t('Duration')}:
         </SoftTypography>
-        <SoftTypography variant="button" fontWeight="medium" color="info">
+        <SoftTypography variant="button" fontWeight="medium" >
           {rentalDays} {rentalDays === 1 ? t('Day') : t('Days')}
         </SoftTypography>
       </SoftBox>
@@ -43,7 +43,7 @@ function BookingSummary({ summary, rentalDays }) {
         <SoftTypography variant="button" fontWeight="bold">
           {t('Total Rental Fee')}:
         </SoftTypography>
-        <SoftTypography variant="button" fontWeight="bold">
+        <SoftTypography variant="button" fontWeight="medium">
           {totalAmount.toFixed(2)} {currency}
         </SoftTypography>
       </SoftBox>
@@ -52,7 +52,7 @@ function BookingSummary({ summary, rentalDays }) {
         <SoftTypography variant="button" color="text">
           {t('Advance Paid')}:
         </SoftTypography>
-        <SoftTypography variant="button" fontWeight="bold" color="success">
+        <SoftTypography variant="button" fontWeight="medium" >
           {totalPaid.toFixed(2)} {currency}
         </SoftTypography>
       </SoftBox>
@@ -63,7 +63,7 @@ function BookingSummary({ summary, rentalDays }) {
         </SoftTypography>
         <SoftTypography 
           variant="subtitle2" 
-          fontWeight="bold" 
+          fontWeight="medium" 
           color={remainingBalance > 0 ? "error" : "success"}
         >
           {remainingBalance.toFixed(2)} {currency}

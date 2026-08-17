@@ -153,9 +153,9 @@ function DetailReservation() {
 
       {/* 📅 Booking Quick Highlights Banner */}
       <Card sx={{ p: 2.5, mb: 3 }}>
-        <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} sm={3}>
-            <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
+        <Grid container spacing={4} alignItems="center">
+          <Grid item xs={12} sm={3} >
+            <SoftBox textAlign={{ xs: 'left', sm: 'center' }} >
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
                 {t('Check-In')}
               </SoftTypography>
@@ -181,7 +181,7 @@ function DetailReservation() {
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
                 {t('Duration')}
               </SoftTypography>
-              <SoftTypography variant="h6" fontWeight="bold">
+              <SoftTypography variant="h6" fontWeight="bold" color="info">
                 {rentalDays} {rentalDays === 1 ? t('Day') : t('Days')}
               </SoftTypography>
             </SoftBox>
@@ -195,9 +195,10 @@ function DetailReservation() {
               <SoftBox mt={0.5}>
                 <SoftBadge
                   badgeContent={t(localStatus || attributes.status || 'pending')}
-                  color={getStatusColor(localStatus || attributes.status)}
+                 fontWeight="medium"
                   variant="gradient"
-                  size="md"
+                  size="lg"
+                  
                 />
               </SoftBox>
             </SoftBox>
@@ -255,6 +256,10 @@ function DetailReservation() {
           </Grid>
         </Grid>
 
+        
+
+
+
         {/* Right Column: Renter Profile */}
         <Grid item xs={12} lg={4}>
           <Card sx={{ overflow: "visible", height: "100%" }}>
@@ -272,17 +277,31 @@ function DetailReservation() {
             <SoftBox p={2}>
               <RenterInfoCard
                 renter={{
-                  name: attributes.name,
-                  phone: attributes.phone,
+                  name: attributes.name || `${attributes.first_name || ''} ${attributes.last_name || ''}`.trim(),
+                  firstName: attributes.first_name,
+                  lastName: attributes.last_name,
                   email: attributes.email,
-                  city: attributes.city,
+                  phone: attributes.phone,
+                  gender: attributes.gender,
+                  age: attributes.age,
+                  nationality: attributes.nationality,
                   address: attributes.address,
+                  city: attributes.city,
                   zip: attributes.zip,
+                  country: attributes.country,
                 }}
               />
             </SoftBox>
           </Card>
         </Grid>
+
+
+
+
+
+
+
+
       </Grid>
 
       <EditDialog onClose={handleCloseDialog} open={dialogOpen} />

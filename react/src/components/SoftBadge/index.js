@@ -1,56 +1,54 @@
-
-import { forwardRef } from "react";
-
-// prop-types is a library for typechecking of props
 import PropTypes from "prop-types";
+import Chip from "@mui/material/Chip";
 
-// Custom styles for the SoftBadge
-import SoftBadgeRoot from "components/SoftBadge/SoftBadgeRoot";
+function SoftBadge({ color, variant, badgeContent, children, label, status, sx, ...rest }) {
+  const badgeLabel = label || status || badgeContent || children;
 
-const SoftBadge = forwardRef(
-  ({ color, variant, size, circular, indicator, border, container, children, ...rest }, ref) => (
-    <SoftBadgeRoot
+  // Map custom status colors if passing a status prop
+  const statusColor =
+    status ? (
+      (status === 'completed' && 'success') ||
+      (status === 'pending' && 'warning') ||
+      (status === 'cancelled' && 'error') ||
+      'default'
+    ) : color;
+
+  return (
+    <Chip
+      label={badgeLabel}
+      color={statusColor}
+      variant={variant}
+      sx={{
+        fontSize: "14px",
+        fontWeight: 500,
+        height: "auto",
+        padding: "9px 14px",
+        borderRadius: "25px",
+        "& .MuiChip-label": {
+          padding: 0,
+          lineHeight: 1.2,
+          
+        },
+        ...sx,
+      }}
       {...rest}
-      ownerState={{ color, variant, size, circular, indicator, border, container, children }}
-      ref={ref}
-      color="default"
-    >
-      {children}
-    </SoftBadgeRoot>
-  )
-);
+    />
+  );
+}
 
-// settings default values for the props of SoftBadge
 SoftBadge.defaultProps = {
-  color: "info",
-  variant: "gradient",
-  size: "sm",
-  circular: false,
-  indicator: false,
-  border: false,
-  children: false,
-  container: false,
+  color: "default",
+  variant: "filled",
 };
 
-// Typechecking props of the SoftBadge
 SoftBadge.propTypes = {
-  color: PropTypes.oneOf([
-    "primary",
-    "secondary",
-    "info",
-    "success",
-    "warning",
-    "error",
-    "light",
-    "dark",
-  ]),
-  variant: PropTypes.oneOf(["gradient", "contained"]),
-  size: PropTypes.oneOf(["xs", "sm", "md", "lg"]),
-  circular: PropTypes.bool,
-  indicator: PropTypes.bool,
-  border: PropTypes.bool,
+  color: PropTypes.string,
+  variant: PropTypes.oneOf(["filled", "outlined"]),
+  badgeContent: PropTypes.node,
   children: PropTypes.node,
-  container: PropTypes.bool,
+  label: PropTypes.node,
+  status: PropTypes.string,
+  sx: PropTypes.object,
 };
 
 export default SoftBadge;

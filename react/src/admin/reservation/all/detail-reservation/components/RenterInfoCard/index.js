@@ -6,17 +6,24 @@ import { useTranslation } from 'react-i18next';
 function RenterInfoCard({ renter }) {
   const { t } = useTranslation();
 
+  // Combine full address string
+  const formattedAddress = [renter.address, renter.city, renter.zip, renter.country]
+    .filter(Boolean)
+    .join(', ');
+
   return (
     <SoftBox display="flex" flexDirection="column" gap={1.5}>
+      {/* Full Name */}
       <SoftBox>
         <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
           {t('Full Name')}
         </SoftTypography>
-        <SoftTypography variant="body2" fontWeight="bold" color="dark">
+        <SoftTypography variant="body2" fontWeight="medium">
           {renter.name || t('N/A')}
         </SoftTypography>
       </SoftBox>
 
+      {/* Phone Number */}
       <SoftBox>
         <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
           {t('Phone Number')}
@@ -30,6 +37,7 @@ function RenterInfoCard({ renter }) {
         </SoftTypography>
       </SoftBox>
 
+      {/* Email */}
       <SoftBox>
         <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
           {t('Email')}
@@ -43,12 +51,47 @@ function RenterInfoCard({ renter }) {
         </SoftTypography>
       </SoftBox>
 
+      {/* Age & Gender Row */}
+      <SoftBox display="flex" gap={2}>
+        <SoftBox flex={1}>
+          <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+            {t('Age')}
+          </SoftTypography>
+          <SoftTypography variant="body2" fontWeight="medium">
+            {renter.age ? `${renter.age} ${t('yrs')}` : t('N/A')}
+          </SoftTypography>
+        </SoftBox>
+
+
+      </SoftBox>
+
+
+      <SoftBox flex={1}>
+          <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+            {t('Gender')}
+          </SoftTypography>
+          <SoftTypography variant="body2" fontWeight="medium" textTransform="capitalize">
+            {renter.gender ? t(renter.gender) : t('N/A')}
+          </SoftTypography>
+      </SoftBox>
+
+      {/* Nationality */}
+      <SoftBox>
+        <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+          {t('Nationality')}
+        </SoftTypography>
+        <SoftTypography variant="body2" fontWeight="medium">
+          {renter.nationality || t('N/A')}
+        </SoftTypography>
+      </SoftBox>
+
+      {/* Location / Pickup Address */}
       <SoftBox>
         <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
           {t('Location / Pickup Address')}
         </SoftTypography>
         <SoftTypography variant="body2" fontWeight="medium">
-          {renter.address || renter.city ? `${renter.address || ''} ${renter.city ? `(${renter.city})` : ''}` : t('N/A')}
+          {formattedAddress || t('N/A')}
         </SoftTypography>
       </SoftBox>
     </SoftBox>
@@ -60,9 +103,13 @@ RenterInfoCard.propTypes = {
     name: PropTypes.string,
     phone: PropTypes.string,
     email: PropTypes.string,
-    city: PropTypes.string,
+    age: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    gender: PropTypes.string,
+    nationality: PropTypes.string,
     address: PropTypes.string,
+    city: PropTypes.string,
     zip: PropTypes.string,
+    country: PropTypes.string,
   }).isRequired,
 };
 
