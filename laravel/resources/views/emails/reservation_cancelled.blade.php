@@ -103,7 +103,7 @@
         <div class="content">
             <span class="badge-cancelled">Booking Cancelled</span>
             <h2>Reservation #{{ $reservation->id }} Notice</h2>
-            <p>Hello {{ $reservation->user->name ?? 'Renter' }},</p>
+            <p>Hello {{ $reservation->name ?? 'Renter' }},</p>
             <p>Your booking for <strong>{{ $reservation->listing->title ?? 'Rental Vehicle' }}</strong> has been officially cancelled.</p>
 
             <div class="details-box">

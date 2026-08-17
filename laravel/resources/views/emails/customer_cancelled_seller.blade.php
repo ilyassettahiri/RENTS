@@ -113,7 +113,7 @@
             <span class="badge-cancelled">Cancellation Notice</span>
             <h2>Reservation #{{ $reservation->id }} has been cancelled</h2>
             <p>Hello Host,</p>
-            <p>The customer <strong>{{ $reservation->user->name ?? $reservation->name ?? 'Renter' }}</strong> has cancelled their reservation for: <strong>{{ $reservation->listing->title ?? 'Rental Listing' }}</strong>.</p>
+            <p>The customer <strong>{{ $reservation->name ?? 'Renter' }}</strong> has cancelled their reservation for: <strong>{{ $reservation->listing->title ?? 'Rental Listing' }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">

@@ -32,31 +32,19 @@ class DashboardController extends JsonApiController
 
         // 🟢 1. Active Reservations Count (Currently ongoing rentals)
         $activeReservationsCount = Reservation::where('seller_id', $user->id)
-            ->where(function ($query) use ($today) {
-                $query->where('status', 'active')
-                      ->orWhere(function ($q) use ($today) {
-                          $q->whereDate('reservationstart', '<=', $today)
-                            ->whereDate('reservationsend', '>=', $today)
-                            ->whereNotIn('status', ['canceled', 'completed']);
-                      });
-            })
+            ->where('status', 'active')
             ->count();
+
+
 
         // ⏳ 2. Upcoming Reservations Count (Scheduled to start in the future)
         $upcomingReservationsCount = Reservation::where('seller_id', $user->id)
-            ->where(function ($query) use ($today) {
-                $query->where('status', 'upcoming')
-                      ->orWhere(function ($q) use ($today) {
-                          $q->whereDate('reservationstart', '>', $today)
-                            ->whereNotIn('status', ['canceled', 'completed']);
-                      });
-            })
-            ->count();
+        ->where('status', 'upcoming')
+        ->count();
 
         // 🔔 3. Ending Today Reservations Count (Checking out today)
         $endingTodayReservationsCount = Reservation::where('seller_id', $user->id)
-            ->whereDate('reservationsend', $today)
-            ->whereNotIn('status', ['canceled', 'completed'])
+            ->where('status', 'ending_today')
             ->count();
 
         // 📊 Today's and Monthly total counts

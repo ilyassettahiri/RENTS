@@ -120,7 +120,7 @@
         <div class="content">
             <span class="badge-upcoming">Pickup Tomorrow</span>
             <h2>Get ready for your rental! 🔑</h2>
-            <p>Hello {{ $reservation->user->name ?? 'Renter' }},</p>
+            <p>Hello {{ $reservation->name ?? 'Renter' }},</p>
             <p>This is a quick reminder that your booking for <strong>{{ $reservation->listing->title ?? 'Rental Vehicle' }}</strong> starts tomorrow.</p>
 
             <div class="details-box">

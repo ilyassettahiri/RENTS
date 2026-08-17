@@ -134,11 +134,11 @@
             <div class="details-box">
                 <div class="details-row">
                     <span class="label">Customer Name:</span>
-                    <span class="value">{{ $reservation->user->name ?? 'Customer' }}</span>
+                    <span class="value">{{ $reservation->name ?? 'Customer' }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">Customer Phone:</span>
-                    <span class="value">{{ $reservation->user->phone ?? 'N/A' }}</span>
+                    <span class="value">{{ $reservation->phone ?? 'N/A' }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">Start Date:</span>
