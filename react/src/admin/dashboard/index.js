@@ -48,7 +48,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
       }}
     >
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1.5}>
-        <SoftTypography variant="button" fontWeight="meduim" color="text" textTransform="Capitalize">
+        <SoftTypography variant="button" fontWeight="medium" color="text" textTransform="capitalize">
           {title}
         </SoftTypography>
 
@@ -120,16 +120,15 @@ function ModernTopListings({ listings, title, t }) {
 
   return (
     <Card sx={{ p: 3, borderRadius: "1rem", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)" }}>
-      <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={4}>
         <SoftBox>
-          <SoftTypography variant="h6" fontWeight="meduim" color="text" textTransform="Capitalize">
+          <SoftTypography variant="h6" fontWeight="medium" color="text" textTransform="capitalize">
             {title}
           </SoftTypography>
-         
         </SoftBox>
       </SoftBox>
 
-      <Grid container spacing={2}>
+      <Grid container spacing={3}>
         {listings.map((item, index) => {
           const bookingCount = Number(item.booking_count) || 0;
           const percentageOfMax = Math.round((bookingCount / maxBookings) * 100);
@@ -145,7 +144,6 @@ function ModernTopListings({ listings, title, t }) {
                 sx={{
                   p: 2,
                   borderRadius: "0.75rem",
-                  
                   border: "1px solid #f1f5f9",
                   transition: "all 0.2s ease-in-out",
                   "&:hover": {
@@ -164,7 +162,7 @@ function ModernTopListings({ listings, title, t }) {
                         width: 28,
                         height: 28,
                         borderRadius: "50%",
-                        bgcolor: "#e2e8f0",
+                        bgcolor: "#3447670a",
                         color: "#475569",
                         display: "flex",
                         alignItems: "center",
@@ -199,8 +197,8 @@ function ModernTopListings({ listings, title, t }) {
                       <SoftBox overflow="hidden">
                         <SoftTypography
                           variant="button"
-                          fontWeight="bold"
-                          color="dark"
+                          fontWeight="medium"
+                          color="text"
                           noWrap
                           display="block"
                         >
@@ -217,7 +215,7 @@ function ModernTopListings({ listings, title, t }) {
                   <Grid item xs={12} sm={3} md={4}>
                     <SoftBox display="flex" flexDirection="column" gap={0.5}>
                       <SoftBox display="flex" justifyContent="space-between" alignItems="center">
-                        <SoftTypography variant="caption" fontWeight="bold" color="text">
+                        <SoftTypography variant="caption" fontWeight="medium" color="text">
                           {bookingCount} {t("bookings")}
                         </SoftTypography>
                         <SoftTypography variant="caption" fontWeight="medium" color="text">
@@ -230,10 +228,10 @@ function ModernTopListings({ listings, title, t }) {
                         sx={{
                           height: 6,
                           borderRadius: 3,
-                          bgcolor: "#e2e8f0",
+                          bgcolor: "#f1f5f9",
                           "& .MuiLinearProgress-bar": {
                             borderRadius: 3,
-                            bgcolor: "#0f172a",
+                            bgcolor: "#17c1e8",
                           },
                         }}
                       />
@@ -262,12 +260,14 @@ function ModernTopListings({ listings, title, t }) {
 
 function Dashboard() {
   const { t } = useTranslation();
-  const { size } = typography;
 
-  // Fetch dashboard metrics
+  // Fetch dashboard metrics with fresh-data cache settings
   const { data: dashboardData, isLoading, error } = useQuery({
     queryKey: ["dashboard"],
     queryFn: () => CrudService.getDashboard(),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 
   const attributes = dashboardData?.data?.attributes;
@@ -279,6 +279,22 @@ function Dashboard() {
   const lastMonthReservations = useMemo(() => {
     return attributes?.lastMonthReservationHistory || [];
   }, [attributes]);
+
+  // Aggregate reservation counts for chart header summary
+  const currentMonthTotalBookings = useMemo(() => {
+    return currentMonthReservations.reduce((acc, curr) => acc + (Number(curr.count) || 0), 0);
+  }, [currentMonthReservations]);
+
+  const lastMonthTotalBookings = useMemo(() => {
+    return lastMonthReservations.reduce((acc, curr) => acc + (Number(curr.count) || 0), 0);
+  }, [lastMonthReservations]);
+
+  // Compute Daily & Monthly Growth Rate Calculations
+  const dailyGrowth = Number(attributes?.dailyRevenueGrowthPercentage || 0);
+  const isPositiveDailyGrowth = dailyGrowth >= 0;
+  
+  const growth = Number(attributes?.revenueGrowthPercentage || 0);
+  const isPositiveGrowth = growth >= 0;
 
   // Process Chart Data
   const chartData = useMemo(() => {
@@ -328,9 +344,6 @@ function Dashboard() {
     );
   }
 
-  const growth = attributes.revenueGrowthPercentage || 0;
-  const isPositiveGrowth = growth >= 0;
-
   return (
     <SoftBox py={3}>
       <Grid container spacing={3}>
@@ -361,24 +374,31 @@ function Dashboard() {
           </Grid>
         </Grid>
 
-        {/* Financial KPI Cards */}
+        {/* 💰 Financial KPI Cards */}
         <Grid item xs={12}>
           <Grid container spacing={3}>
+            {/* Today Revenue vs. Yesterday */}
             <Grid item xs={12} sm={6}>
               <ModernStatCard
                 title={t("Today Revenue")}
                 count={attributes.totalRevenueToday}
+                percentage={{
+                  color: isPositiveDailyGrowth ? "success" : "error",
+                  text: `${dailyGrowth > 0 ? "+" : ""}${dailyGrowth}%`,
+                }}
                 icon={{ color: "success", component: "paid" }}
                 isPrice={true}
               />
             </Grid>
+
+            {/* This Month Revenue */}
             <Grid item xs={12} sm={6}>
               <ModernStatCard
                 title={t("This Month Revenue")}
                 count={attributes.totalRevenueThisMonth}
                 percentage={{
                   color: isPositiveGrowth ? "success" : "error",
-                  text: `${isPositiveGrowth ? "+" : ""}${growth}%`,
+                  text: `${growth > 0 ? "+" : ""}${growth}%`,
                 }}
                 icon={{ color: "dark", component: "trending_up" }}
                 isPrice={true}
@@ -396,33 +416,114 @@ function Dashboard() {
           />
         </Grid>
 
-        {/* Analytical Timeline Chart */}
+        {/* 📈 Modern Analytical Timeline Chart */}
         <Grid item xs={12}>
-          <GradientLineChart
-            title={t("Reservation Overview")}
-            description={
-              <SoftBox display="flex" alignItems="center">
-                <SoftBox
-                  fontSize={size.lg}
-                  color={isPositiveGrowth ? "success" : "error"}
-                  mb={0.3}
-                  mr={0.5}
-                  lineHeight={0}
-                >
-                  <Icon sx={{ fontWeight: "bold" }}>
-                    {isPositiveGrowth ? "arrow_upward" : "arrow_downward"}
-                  </Icon>
-                </SoftBox>
-                <SoftTypography variant="button" color="text" fontWeight="medium">
-                  {growth}% {isPositiveGrowth ? t("more") : t("less")}{" "}
-                  <SoftTypography variant="button" color="text" fontWeight="regular">
-                    ({t("Current vs. Last Month Revenue")})
+          <Card
+            sx={{
+              p: 3,
+              borderRadius: "1rem",
+              boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
+            }}
+          >
+            {/* Modern Header Row */}
+            <SoftBox
+              display="flex"
+              flexDirection={{ xs: "column", sm: "row" }}
+              justifyContent="space-between"
+              alignItems={{ xs: "flex-start", sm: "center" }}
+              gap={2}
+              mb={2}
+            >
+              <SoftBox>
+                <SoftBox display="flex" alignItems="center" gap={1.5} mb={0.5}>
+                  <SoftTypography variant="h6" fontWeight="bold" color="dark">
+                    {t("Reservation Overview")}
                   </SoftTypography>
+                  <SoftBox
+                    display="flex"
+                    alignItems="center"
+                    gap={0.5}
+                    sx={{
+                      bgcolor: isPositiveGrowth ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
+                      color: isPositiveGrowth ? "#2dce89" : "#f5365c",
+                      px: 1.2,
+                      py: 0.4,
+                      borderRadius: "0.5rem",
+                      fontSize: "0.75rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    <Icon sx={{ fontSize: "14px !important", fontWeight: "bold" }}>
+                      {isPositiveGrowth ? "arrow_upward" : "arrow_downward"}
+                    </Icon>
+                    {Math.abs(growth)}% {isPositiveGrowth ? t("more") : t("less")}
+                  </SoftBox>
+                </SoftBox>
+                <SoftTypography variant="caption" color="text" fontWeight="regular">
+                  {t("Daily reservation volume comparing current vs last month")}
                 </SoftTypography>
               </SoftBox>
-            }
-            chart={chartData}
-          />
+
+              {/* Dataset Legend Pills */}
+              <SoftBox display="flex" alignItems="center" gap={2} flexWrap="wrap">
+                <SoftBox
+                  display="flex"
+                  alignItems="center"
+                  gap={1}
+                  sx={{
+                    bgcolor: "#f8fafc",
+                    px: 1.5,
+                    py: 0.75,
+                    borderRadius: "0.75rem",
+                    border: "1px solid #f1f5f9",
+                  }}
+                >
+                  <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#17c1e8" }} />
+                  <SoftBox display="flex" flexDirection="column">
+                    <SoftTypography variant="caption" fontWeight="bold" color="dark" lineHeight={1}>
+                      {currentMonthTotalBookings}
+                    </SoftTypography>
+                    <SoftTypography variant="caption" color="text" fontSize="10px" lineHeight={1} mt={0.3}>
+                      {t("Current Month")}
+                    </SoftTypography>
+                  </SoftBox>
+                </SoftBox>
+
+                <SoftBox
+                  display="flex"
+                  alignItems="center"
+                  gap={1}
+                  sx={{
+                    bgcolor: "#f8fafc",
+                    px: 1.5,
+                    py: 0.75,
+                    borderRadius: "0.75rem",
+                    border: "1px solid #f1f5f9",
+                  }}
+                >
+                  <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#344767" }} />
+                  <SoftBox display="flex" flexDirection="column">
+                    <SoftTypography variant="caption" fontWeight="bold" color="dark" lineHeight={1}>
+                      {lastMonthTotalBookings}
+                    </SoftTypography>
+                    <SoftTypography variant="caption" color="text" fontSize="10px" lineHeight={1} mt={0.3}>
+                      {t("Last Month")}
+                    </SoftTypography>
+                  </SoftBox>
+                </SoftBox>
+              </SoftBox>
+            </SoftBox>
+
+            {/* Gradient Line Chart Container */}
+           
+              <GradientLineChart
+                title=""
+                description=""
+                chart={chartData}
+                height="300px"
+              />
+            
+          </Card>
         </Grid>
       </Grid>
     </SoftBox>

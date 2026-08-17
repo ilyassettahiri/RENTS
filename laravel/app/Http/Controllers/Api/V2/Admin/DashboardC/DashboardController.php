@@ -58,12 +58,38 @@ class DashboardController extends JsonApiController
             ->count();
 
         // 💰 Revenue calculations
-        $revenueStatuses = ['paid', 'completed', 'active', 'pending', 'boosted', 'checking out', 'ending_today'];
 
-        $totalRevenueToday = Reservation::where('seller_id', $user->id)
+        $revenueStatuses = [
+            'pending',
+            'upcoming',
+            'starting_today',
+            'active',
+            'ending_today',
+            'overdue',
+            'completed'
+        ];
+
+
+        $yesterday = Carbon::yesterday();
+
+        $totalRevenueToday = (float) Reservation::where('seller_id', $user->id)
             ->whereIn('status', $revenueStatuses)
             ->whereDate('created_at', $today)
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+        $totalRevenueYesterday = (float) Reservation::where('seller_id', $user->id)
+            ->whereIn('status', $revenueStatuses)
+            ->whereDate('created_at', $yesterday)
+            ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+        // 📈 Daily Revenue Growth Calculation
+        if ($totalRevenueYesterday > 0) {
+            $dailyRevenueGrowthPercentage = (($totalRevenueToday - $totalRevenueYesterday) / $totalRevenueYesterday) * 100;
+        } else {
+            // If yesterday was 0 and today has revenue, represent full new growth (100%)
+            $dailyRevenueGrowthPercentage = $totalRevenueToday > 0 ? 100 : 0;
+        }
+
 
         $totalRevenueThisMonth = Reservation::where('seller_id', $user->id)
             ->whereIn('status', $revenueStatuses)
@@ -137,6 +163,8 @@ class DashboardController extends JsonApiController
 
                     // Revenue Metrics & Growth
                     'totalRevenueToday'          => (float) $totalRevenueToday,
+                    'totalRevenueYesterday'        => (float) $totalRevenueYesterday,
+                    'dailyRevenueGrowthPercentage' => round($dailyRevenueGrowthPercentage, 1),
                     'totalRevenueThisMonth'      => (float) $totalRevenueThisMonth,
                     'totalRevenueLastMonth'      => (float) $totalRevenueLastMonth,
                     'revenueGrowthPercentage'    => round($revenueGrowthPercentage, 1),
