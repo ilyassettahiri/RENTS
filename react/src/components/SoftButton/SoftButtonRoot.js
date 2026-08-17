@@ -1,5 +1,3 @@
-
-
 // @mui material components
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
@@ -8,11 +6,11 @@ export default styled(Button)(({ theme, ownerState }) => {
   const { palette, functions, borders } = theme;
   const { color, variant, size, circular, iconOnly } = ownerState;
 
-  const { white, dark, text, transparent, gradients } = palette;
-  const { boxShadow, linearGradient, pxToRem, rgba } = functions;
+  const { white, dark, text, transparent } = palette;
+  const { boxShadow, pxToRem, rgba } = functions;
   const { borderRadius } = borders;
 
-  // styles for the button with variant="contained"
+  // styles for the button with variant="contained" or fallback variant="gradient"
   const containedStyles = () => {
     // background color value
     const backgroundValue = palette[color] ? palette[color].main : white.main;
@@ -29,24 +27,25 @@ export default styled(Button)(({ theme, ownerState }) => {
     let colorValue = white.main;
 
     if (color === "white" || !palette[color]) {
-      colorValue = text.main;
+      colorValue = text?.main || "#000000";
     } else if (color === "light") {
-      colorValue = gradients.dark.state;
+      colorValue = dark?.main || "#000000";
     }
 
     // color value when button is focused
     let focusedColorValue = white.main;
 
     if (color === "white") {
-      focusedColorValue = text.main;
+      focusedColorValue = text?.main || "#000000";
     } else if (color === "primary" || color === "error" || color === "dark") {
       focusedColorValue = white.main;
     }
 
     return {
       background: backgroundValue,
+      backgroundColor: backgroundValue,
       color: colorValue,
-      textTransform: "capitalize", 
+      textTransform: "capitalize",
       "&:hover": {
         backgroundColor: backgroundValue,
       },
@@ -64,24 +63,9 @@ export default styled(Button)(({ theme, ownerState }) => {
   };
 
   // styles for the button with variant="outlined"
-  const outliedStyles = () => {
-    // background color value
-    const backgroundValue = "#f3f3f3";
-
+  const outlinedStyles = () => {
     // color value
     const colorValue = palette[color] ? palette[color].main : white.main;
-
-    // boxShadow value
-    const boxShadowValue = palette[color]
-      ? boxShadow([0, 0], [0, 3.2], palette[color].main, 0.5)
-      : boxShadow([0, 0], [0, 3.2], white.main, 0.5);
-
-    // border color value
-    let borderColorValue = palette[color] ? palette[color].main : rgba(white.main, 0.75);
-
-    if (color === "white") {
-      borderColorValue = rgba(white.main, 0.75);
-    }
 
     return {
       background: "white",
@@ -95,7 +79,6 @@ export default styled(Button)(({ theme, ownerState }) => {
 
       "&:focus:not(:hover)": {
         background: "white",
-        
       },
 
       "&:active:not(:hover)": {
@@ -107,38 +90,6 @@ export default styled(Button)(({ theme, ownerState }) => {
       "&:disabled": {
         color: colorValue,
         borderColor: "#AFAFAF",
-      },
-    };
-  };
-
-  // styles for the button with variant="gradient"
-  const gradientStyles = () => {
-    // background value
-    const backgroundValue =
-      color === "white" || !gradients[color]
-        ? white.main
-        : linearGradient(gradients[color].main, gradients[color].state);
-
-    // color value
-    let colorValue = white.main;
-
-    if (color === "white") {
-      colorValue = text.main;
-    } else if (color === "light") {
-      colorValue = gradients.dark.state;
-    }
-
-    return {
-      background: backgroundValue,
-      color: colorValue,
-
-      "&:focus:not(:hover)": {
-        boxShadow: "none",
-      },
-
-      "&:disabled": {
-        background: backgroundValue,
-        color: colorValue,
       },
     };
   };
@@ -171,7 +122,6 @@ export default styled(Button)(({ theme, ownerState }) => {
 
   // styles for the button with iconOnly={true}
   const iconOnlyStyles = () => {
-    // width, height, minWidth and minHeight values
     let sizeValue = pxToRem(38);
 
     if (size === "small") {
@@ -180,7 +130,6 @@ export default styled(Button)(({ theme, ownerState }) => {
       sizeValue = pxToRem(52);
     }
 
-    // padding value
     let paddingValue = `${pxToRem(11)} ${pxToRem(11)} ${pxToRem(10)}`;
 
     if (size === "small") {
@@ -207,13 +156,11 @@ export default styled(Button)(({ theme, ownerState }) => {
   };
 
   return {
-    ...(variant === "contained" && containedStyles()),
-    ...(variant === "outlined" && outliedStyles()),
-    ...(variant === "gradient" && gradientStyles()),
+    ...((variant === "contained" || variant === "gradient") && containedStyles()),
+    ...(variant === "outlined" && outlinedStyles()),
     ...(variant === "text" && textStyles()),
     ...(circular && circularStyles()),
     ...(iconOnly && iconOnlyStyles()),
-    textTransform: "capitalize", 
-    
+    textTransform: "capitalize",
   };
 });

@@ -144,36 +144,16 @@ function ListUpcoming() {
         <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
+
+    
+
     {
       field: 'status',
       headerName: 'Status',
-      width: 120,
-      renderCell: (params) => {
-        let color = 'warning';
-        let badgeContent = 'Upcoming';
-
-        if (params.value === 'active') {
-          color = 'success';
-          badgeContent = 'Active';
-        } else if (params.value === 'upcoming') {
-          color = 'warning';
-          badgeContent = 'Upcoming';
-        } else if (params.value === 'draft') {
-          color = 'secondary';
-          badgeContent = 'Draft';
-        }
-
-        return (
-          <SoftBadge
-            variant="contained"
-            color={color}
-            badgeContent={badgeContent}
-            container
-            size="xs"
-          />
-        );
-      },
+      width: 150,
+      renderCell: (params) => <SoftBadge status={params.value} />,
     },
+
     {
       field: 'price',
       headerName: 'Revenue',

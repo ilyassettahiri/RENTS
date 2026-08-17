@@ -29,6 +29,8 @@ import CrudService from "services/cruds-service";
  * Modern Stat Card Component
  * Replaces legacy MiniStatisticsCard with a clean, elevated layout.
  */
+
+
 function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
   const formattedCount = isPrice
     ? `${parseFloat(count || 0).toLocaleString(undefined, {
@@ -46,13 +48,15 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
         flexDirection: "column",
         justifyContent: "space-between",
         borderRadius: "1rem",
-       
+        boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
       }}
     >
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1.5}>
         <SoftTypography variant="button" fontWeight="bold" color="text" textTransform="uppercase">
           {title}
         </SoftTypography>
+
+        {/* Soft Flat Icon Badge */}
         <Box
           sx={{
             width: 44,
@@ -61,14 +65,14 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: (theme) =>
-              theme.palette?.gradients?.[icon.color]?.main ||
-              "linear-gradient(310deg, #17ad37 0%, #98ec2d 100%)",
-            color: "#fff",
-            boxShadow: "0 4px 10px 0 rgba(0,0,0,0.12)",
+            bgcolor: (theme) => {
+              const mainColor = theme.palette[icon.color]?.main || theme.palette.info.main;
+              return theme.palette.functions?.rgba ? theme.palette.functions.rgba(mainColor, 0.12) : "rgba(2, 132, 199, 0.12)";
+            },
+            color: (theme) => theme.palette[icon.color]?.main || theme.palette.info.main,
           }}
         >
-          <Icon size="small">{icon.component}</Icon>
+          <Icon sx={{ fontSize: "22px !important" }}>{icon.component}</Icon>
         </Box>
       </SoftBox>
 
@@ -85,7 +89,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
               color={percentage.color}
               sx={{
                 bgcolor: (theme) =>
-                  percentage.color === "success" ? "rgba(45,206,137,0.12)" : "rgba(245,54,92,0.12)",
+                  percentage.color === "success" ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
                 px: 1,
                 py: 0.3,
                 borderRadius: "0.5rem",
@@ -99,6 +103,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
     </Card>
   );
 }
+
 
 function Dashboard() {
   const { t } = useTranslation();
@@ -194,7 +199,7 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Active Reservations")}
                 count={attributes.activeReservationsCount}
-                icon={{ color: "success", component: "directions_car" }}
+                icon={{ color: "success", component: "key" }}
               />
             </Grid>
 
@@ -203,7 +208,7 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Upcoming")}
                 count={attributes.upcomingReservationsCount}
-                icon={{ color: "info", component: "event" }}
+                icon={{ color: "info", component: "calendar_month" }}
               />
             </Grid>
 
@@ -212,7 +217,7 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Ending Today")}
                 count={attributes.endingTodayReservationsCount}
-                icon={{ color: "warning", component: "alarm" }}
+                icon={{ color: "warning", component: "hourglass_bottom" }}
               />
             </Grid>
           </Grid>
@@ -226,7 +231,7 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Today Revenue")}
                 count={attributes.totalRevenueToday}
-                icon={{ color: "success", component: "payments" }}
+                icon={{ color: "success", component: "paid" }}
                 isPrice={true}
               />
             </Grid>
@@ -240,7 +245,7 @@ function Dashboard() {
                   color: isPositiveGrowth ? "success" : "error",
                   text: `${isPositiveGrowth ? "+" : ""}${growth}%`,
                 }}
-                icon={{ color: "dark", component: "account_balance_wallet" }}
+                icon={{ color: "dark", component: "trending_up" }}
                 isPrice={true}
               />
             </Grid>

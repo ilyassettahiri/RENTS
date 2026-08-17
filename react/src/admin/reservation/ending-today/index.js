@@ -143,33 +143,17 @@ function ListEndingToday() {
         <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
+    
+
+
     {
       field: 'status',
       headerName: 'Status',
-      width: 130,
-      renderCell: (params) => {
-        let color = 'warning';
-        let badgeContent = 'Ending Today';
-
-        if (params.value === 'active') {
-          color = 'success';
-          badgeContent = 'Active';
-        } else if (params.value === 'ending_today') {
-          color = 'warning';
-          badgeContent = 'Ending Today';
-        }
-
-        return (
-          <SoftBadge
-            variant="contained"
-            color={color}
-            badgeContent={badgeContent}
-            container
-            size="xs"
-          />
-        );
-      },
+      width: 150,
+      renderCell: (params) => <SoftBadge status={params.value} />,
     },
+
+
     {
       field: 'title',
       headerName: 'Listing',

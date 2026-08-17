@@ -194,10 +194,8 @@ function DetailReservation() {
               </SoftTypography>
               <SoftBox mt={0.5}>
                 <SoftBadge
-                  badgeContent={t(localStatus || attributes.status || 'pending')}
-                 fontWeight="medium"
-                  variant="gradient"
-                  size="lg"
+                  
+                  status={attributes.status} 
                   
                 />
               </SoftBox>

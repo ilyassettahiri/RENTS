@@ -143,36 +143,17 @@ function ListCompleted() {
         <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
+    
+
+
     {
       field: 'status',
       headerName: 'Status',
-      width: 120,
-      renderCell: (params) => {
-        let color = 'default';
-        let badgeContent = params.value || 'Completed';
-
-        if (params.value === 'completed') {
-          color = 'success';
-          badgeContent = 'Completed';
-        } else if (params.value === 'canceled') {
-          color = 'error';
-          badgeContent = 'Canceled';
-        } else if (params.value === 'rejected') {
-          color = 'secondary';
-          badgeContent = 'Rejected';
-        }
-
-        return (
-          <SoftBadge
-            variant="contained"
-            color={color}
-            badgeContent={badgeContent}
-            container
-            size="xs"
-          />
-        );
-      },
+      width: 150,
+      renderCell: (params) => <SoftBadge status={params.value} />,
     },
+
+
     {
       field: 'title',
       headerName: 'Listing',

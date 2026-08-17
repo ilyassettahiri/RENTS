@@ -1,33 +1,98 @@
 import PropTypes from "prop-types";
 import Chip from "@mui/material/Chip";
 
-function SoftBadge({ color, variant, badgeContent, children, label, status, sx, ...rest }) {
-  const badgeLabel = label || status || badgeContent || children;
+const STATUS_CONFIG = {
+  pending: {
+    label: "Pending",
+    color: "#b45309",
+    bgColor: "#fef3c7",
+    muiColor: "warning",
+  },
+  upcoming: {
+    label: "Upcoming",
+    color: "#0369a1",
+    bgColor: "#e0f2fe",
+    muiColor: "info",
+  },
+  starting_today: {
+    label: "Starting Today",
+    color: "#4338ca",
+    bgColor: "#e0e7ff",
+    muiColor: "primary",
+  },
+  active: {
+    label: "Active",
+    color: "#15803d",
+    bgColor: "#dcfce7",
+    muiColor: "success",
+  },
+  ending_today: {
+    label: "Ending Today",
+    color: "#c2410c",
+    bgColor: "#ffedd5",
+    muiColor: "warning",
+  },
+  overdue: {
+    label: "Overdue",
+    color: "#b91c1c",
+    bgColor: "#fee2e2",
+    muiColor: "error",
+  },
+  completed: {
+    label: "Completed",
+    color: "#0f766e",
+    bgColor: "#ccfbf1",
+    muiColor: "success",
+  },
+  canceled: {
+    label: "Canceled",
+    color: "#475569",
+    bgColor: "#f1f5f9",
+    muiColor: "default",
+  },
+  rejected: {
+    label: "Rejected",
+    color: "#9f1239",
+    bgColor: "#ffe4e6",
+    muiColor: "error",
+  },
+};
 
-  // Map custom status colors if passing a status prop
-  const statusColor =
-    status ? (
-      (status === 'completed' && 'success') ||
-      (status === 'pending' && 'warning') ||
-      (status === 'cancelled' && 'error') ||
-      'default'
-    ) : color;
+function SoftBadge({ color, variant, badgeContent, children, label, status, sx, ...rest }) {
+  const config = status ? STATUS_CONFIG[status] : null;
+
+  // Auto-format status text or fall back to standard label/children
+  const badgeLabel =
+    label ||
+    (config ? config.label : null) ||
+    (status ? status.replace(/_/g, " ") : null) ||
+    badgeContent ||
+    children;
+
+  const statusStyle = config
+    ? {
+        backgroundColor: config.bgColor,
+        color: config.color,
+      }
+    : {};
 
   return (
     <Chip
       label={badgeLabel}
-      color={statusColor}
+      color={config ? config.muiColor : color}
       variant={variant}
       sx={{
-        fontSize: "14px",
-        fontWeight: 500,
+        fontSize: "13px",
+        fontWeight: 600,
         height: "auto",
-        padding: "9px 14px",
-        borderRadius: "25px",
+        padding: "5px 12px",
+        borderRadius: "20px",
+        border: "none",
+        ...statusStyle,
         "& .MuiChip-label": {
           padding: 0,
           lineHeight: 1.2,
-          
+          textTransform: "capitalize",
         },
         ...sx,
       }}
@@ -47,7 +112,17 @@ SoftBadge.propTypes = {
   badgeContent: PropTypes.node,
   children: PropTypes.node,
   label: PropTypes.node,
-  status: PropTypes.string,
+  status: PropTypes.oneOf([
+    "pending",
+    "upcoming",
+    "starting_today",
+    "active",
+    "ending_today",
+    "overdue",
+    "completed",
+    "canceled",
+    "rejected",
+  ]),
   sx: PropTypes.object,
 };
 

@@ -229,37 +229,11 @@ function ListReservation() {
 
 
     
-     
     {
       field: 'status',
       headerName: 'Status',
-      width: 100,
-      renderCell: (params) => {
-        let color = 'default';
-        let badgeContent = 'unknown';
-    
-        // Dynamically set color and badgeContent based on status value
-        if (params.value === 'active') {
-          color = 'success';
-          badgeContent = 'Active';
-        } else if (params.value === 'draft') {
-          color = 'warning';
-          badgeContent = 'Draft';
-        } else if (params.value === 'pending') {
-          color = 'success';
-          badgeContent = 'Pending';
-        }
-    
-        return (
-          <SoftBadge
-            variant="contained"
-            color={color}
-            badgeContent={badgeContent}
-            container
-            size="xs"
-          />
-        );
-      },
+      width: 150,
+      renderCell: (params) => <SoftBadge status={params.value} />,
     },
     
    

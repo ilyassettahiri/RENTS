@@ -138,30 +138,18 @@ function ListActive() {
         <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.reservationId)} />
       ),
     },
+
+
+
     {
       field: 'status',
       headerName: 'Status',
-      width: 110,
-      renderCell: (params) => {
-        let color = 'default';
-        let badgeContent = params.value || 'Active';
-
-        if (params.value === 'active') {
-          color = 'success';
-          badgeContent = 'Active';
-        }
-
-        return (
-          <SoftBadge
-            variant="contained"
-            color={color}
-            badgeContent={badgeContent}
-            container
-            size="xs"
-          />
-        );
-      },
+      width: 150,
+      renderCell: (params) => <SoftBadge status={params.value} />,
     },
+
+
+
     {
       field: 'title',
       headerName: 'Listing',
