@@ -58,6 +58,7 @@ class DetailListingController extends Controller
                     'currency'   => $listing->currency ?? 'dh',
                     'status'     => $listing->status,
                     'category'   => $listing->category,
+                    'picture'   => $listing->picture,
                     'url'        => $listing->url,
                     'created_at' => $listing->created_at ? $listing->created_at->toIso8601String() : null,
 

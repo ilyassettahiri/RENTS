@@ -2540,7 +2540,8 @@ function EditListing() {
     }
   };
 
-
+  const clickAddHandler = () => navigate("/listing/create-listing");
+  const clickEditHandler = (listingId) => navigate(`/listing/edit-listing/${listingId}`);
 
 
 
@@ -2552,23 +2553,19 @@ function EditListing() {
 
 
 
-        {data && (<ListingDetailsToolbar
-            backLink="/reservation/list"
-            listingNumber={data?.id}
-            createdAt={data?.created_at}
-            status={data?.status}
-            title="Delete"
-            clickAddHandler={clickDeleteHandler}
-            
-            clickOpenHandler={() => clickOpenHandler(category, url, city)}
+        {data && (
 
-            statusOptions={[
-              { value: 'pending', label: 'Pending' },
-              { value: 'active', label: 'Active' },
-              { value: 'completed', label: 'Completed' },
-              { value: 'cancelled', label: 'Cancelled' }
-            ]}
-          />
+                <ListingDetailsToolbar
+                  backLink="/listing/all"
+                  listingNumber={id}
+                  createdAt={data?.created_at}
+                  status={data?.status || "pending"}
+                  title={data?.title || t("Untitled Listing")}
+                  picture={data?.picture || data?.image}
+                  clickAddHandler={clickAddHandler}
+                  clickEditHandler={() => clickEditHandler(id)}
+                  clickOpenHandler={() => clickOpenHandler(data?.category, data?.url)}
+                />
         )}
 
 

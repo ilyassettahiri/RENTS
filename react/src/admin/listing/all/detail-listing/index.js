@@ -316,7 +316,7 @@ function DetailListing() {
   return (
     <SoftBox my={3}>
       <ListingDetailsToolbar
-        backLink="/reservation/list"
+        backLink="/listing/all"
         listingNumber={id}
         createdAt={data?.created_at}
         status={data?.status || "pending"}
