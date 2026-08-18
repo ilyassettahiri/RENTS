@@ -12,6 +12,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Tooltip from "@mui/material/Tooltip";
 import IconButton from "@mui/material/IconButton";
 import Divider from "@mui/material/Divider";
+import Box from "@mui/material/Box";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -138,21 +139,6 @@ export default function DetailCustomer() {
     }
   };
 
-  const getStatusBadgeColor = (status) => {
-    switch ((status || "").toLowerCase()) {
-      case "active":
-        return "success";
-      case "completed":
-      case "paid":
-        return "info";
-      case "cancelled":
-        return "error";
-      case "pending":
-      default:
-        return "warning";
-    }
-  };
-
   if (isLoading) {
     return (
       <SoftBox display="flex" justifyContent="center" alignItems="center" minHeight="60vh">
@@ -188,46 +174,46 @@ export default function DetailCustomer() {
       )}
 
       {/* Renter Key Metrics Banner */}
-      <Grid container spacing={3} mb={3}>
+      <Grid container spacing={5} mb={5}>
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ p: 2, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+          <Card sx={{ p: 3, textAlign: "center" }}>
+            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Reservations")}
             </SoftTypography>
-            <SoftTypography variant="h4" fontWeight="bold" color="dark">
+            <SoftTypography variant="h5" fontWeight="meduim" color="info">
               {metrics.totalBookings}
             </SoftTypography>
           </Card>
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ p: 2, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+          <Card sx={{ p: 3, textAlign: "center" }}>
+            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Active Rentals")}
             </SoftTypography>
-            <SoftTypography variant="h4" fontWeight="bold" color="success">
+            <SoftTypography variant="h5" fontWeight="meduim" color="info">
               {metrics.activeRentals}
             </SoftTypography>
           </Card>
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ p: 2, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+          <Card sx={{ p: 3, textAlign: "center" }}>
+            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Completed Trips")}
             </SoftTypography>
-            <SoftTypography variant="h4" fontWeight="bold" color="info">
+            <SoftTypography variant="h5" fontWeight="meduim" color="info">
               {metrics.completedRentals}
             </SoftTypography>
           </Card>
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ p: 2, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+          <Card sx={{ p: 3, textAlign: "center" }}>
+            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Revenue")}
             </SoftTypography>
-            <SoftTypography variant="h4" fontWeight="bold" color="dark">
+            <SoftTypography variant="h5" fontWeight="meduim" color="info">
               {metrics.totalSpent.toFixed(2)} MAD
             </SoftTypography>
           </Card>
@@ -263,6 +249,11 @@ export default function DetailCustomer() {
                 {reservations.map((res) => {
                   const resAttrs = res.attributes || {};
                   const listingTitle = resAttrs.title || resAttrs.listing?.title || t("Rental Item");
+                  const picturePath = resAttrs.picture || resAttrs.listing?.picture;
+                  const imageSource = picturePath
+                    ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picturePath}`
+                    : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
+
                   const startDate = resAttrs.reservationstart ? format(new Date(resAttrs.reservationstart), "MMM dd, yyyy") : "-";
                   const endDate = resAttrs.reservationsend ? format(new Date(resAttrs.reservationsend), "MMM dd, yyyy") : "-";
                   const totalAmount = parseFloat(resAttrs.total || 0).toFixed(2);
@@ -278,26 +269,39 @@ export default function DetailCustomer() {
                         border: (theme) => `1px solid ${theme.palette.divider}`,
                       }}
                     >
-                      <Grid container spacing={2} alignItems="center">
+                      <Grid container spacing={3} alignItems="center">
                         <Grid item xs={12} sm={6} md={4}>
-                          <SoftBox display="flex" alignItems="center" gap={1}>
-                            <SoftTypography variant="caption" fontWeight="bold" color="secondary">
-                              #{res.id}
-                            </SoftTypography>
-                            <SoftBadge
-                              badgeContent={t(resAttrs.status || "pending")}
-                              color={getStatusBadgeColor(resAttrs.status)}
-                              variant="gradient"
-                              size="xs"
+                          <SoftBox display="flex" alignItems="center" gap={2}>
+                            <Box
+                              component="img"
+                              src={imageSource}
+                              alt={listingTitle}
+                              loading="lazy"
+                              sx={{
+                                width: "60px",
+                                height: "60px",
+                                objectFit: "cover",
+                                borderRadius: "8px",
+                                flexShrink: 0,
+                                boxShadow: ({ boxShadows: { sm } }) => sm,
+                              }}
                             />
+                            <SoftBox display="flex" flexDirection="column">
+                              <SoftBox display="flex" alignItems="center" gap={1}>
+                                <SoftTypography variant="caption" fontWeight="bold" color="secondary">
+                                  #{res.id}
+                                </SoftTypography>
+                                <SoftBadge status={resAttrs.status} />
+                              </SoftBox>
+                              <SoftTypography variant="subtitle2" fontWeight="bold" color="dark" mt={0.5}>
+                                {listingTitle}
+                              </SoftTypography>
+                            </SoftBox>
                           </SoftBox>
-                          <SoftTypography variant="subtitle2" fontWeight="bold" color="dark" mt={0.5}>
-                            {listingTitle}
-                          </SoftTypography>
                         </Grid>
 
                         <Grid item xs={12} sm={6} md={4}>
-                          <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                          <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                             {t("Rental Dates")}
                           </SoftTypography>
                           <SoftTypography variant="body2" fontWeight="medium" color="dark">
@@ -306,7 +310,7 @@ export default function DetailCustomer() {
                         </Grid>
 
                         <Grid item xs={8} sm={4} md={3}>
-                          <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                          <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                             {t("Total Paid / Due")}
                           </SoftTypography>
                           <SoftTypography variant="subtitle2" fontWeight="bold" color="info">
@@ -353,35 +357,35 @@ export default function DetailCustomer() {
 
               <SoftBox display="flex" flexDirection="column" gap={1.5} mt={1}>
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                     {t("Full Name")}
                   </SoftTypography>
-                  <SoftTypography variant="body2" fontWeight="bold" color="dark">
+                  <SoftTypography variant="body2" fontWeight="meduim" color="dark">
                     {customerName}
                   </SoftTypography>
                 </SoftBox>
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                     {t("Phone Number")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">
                     {attrs.phone ? (
                       <a href={`tel:${attrs.phone}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                        📞 {attrs.phone}
+                         {attrs.phone}
                       </a>
                     ) : t("N/A")}
                   </SoftTypography>
                 </SoftBox>
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                     {t("Email Address")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">
                     {attrs.email ? (
                       <a href={`mailto:${attrs.email}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                        ✉️ {attrs.email}
+                         {attrs.email}
                       </a>
                     ) : t("N/A")}
                   </SoftTypography>
@@ -390,7 +394,7 @@ export default function DetailCustomer() {
                 <Grid container spacing={1}>
                   {attrs.gender && (
                     <Grid item xs={6}>
-                      <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                      <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                         {t("Gender")}
                       </SoftTypography>
                       <SoftTypography variant="body2" fontWeight="medium" textTransform="capitalize">
@@ -398,9 +402,12 @@ export default function DetailCustomer() {
                       </SoftTypography>
                     </Grid>
                   )}
-                  {attrs.age && (
+                 
+                </Grid>
+
+                 {attrs.age && (
                     <Grid item xs={6}>
-                      <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                      <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                         {t("Age")}
                       </SoftTypography>
                       <SoftTypography variant="body2" fontWeight="medium">
@@ -408,25 +415,24 @@ export default function DetailCustomer() {
                       </SoftTypography>
                     </Grid>
                   )}
-                </Grid>
 
                 {attrs.nationality && (
                   <SoftBox>
-                    <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                    <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                       {t("Nationality")}
                     </SoftTypography>
                     <SoftTypography variant="body2" fontWeight="medium">
-                      🌐 {attrs.nationality}
+                     {attrs.nationality}
                     </SoftTypography>
                   </SoftBox>
                 )}
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
                     {t("Address / City")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">
-                    📍 {attrs.address || attrs.city ? `${attrs.address || ''} ${attrs.city ? `(${attrs.city})` : ''}` : t("N/A")}
+                     {attrs.address || attrs.city ? `${attrs.address || ''} ${attrs.city ? `(${attrs.city})` : ''}` : t("N/A")}
                   </SoftTypography>
                 </SoftBox>
               </SoftBox>

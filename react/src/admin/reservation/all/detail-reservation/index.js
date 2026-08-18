@@ -156,10 +156,10 @@ function DetailReservation() {
         <Grid container spacing={4} alignItems="center">
           <Grid item xs={12} sm={3} >
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }} >
-              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Check-In')}
               </SoftTypography>
-              <SoftTypography variant="h6" fontWeight="bold" color="info">
+              <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'MMM dd, yyyy') : '-'}
               </SoftTypography>
             </SoftBox>
@@ -167,10 +167,10 @@ function DetailReservation() {
 
           <Grid item xs={12} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
-              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Check-Out')}
               </SoftTypography>
-              <SoftTypography variant="h6" fontWeight="bold" color="info">
+              <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'MMM dd, yyyy') : '-'}
               </SoftTypography>
             </SoftBox>
@@ -178,10 +178,10 @@ function DetailReservation() {
 
           <Grid item xs={12} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
-              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Duration')}
               </SoftTypography>
-              <SoftTypography variant="h6" fontWeight="bold" color="info">
+              <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {rentalDays} {rentalDays === 1 ? t('Day') : t('Days')}
               </SoftTypography>
             </SoftBox>
@@ -189,10 +189,10 @@ function DetailReservation() {
 
           <Grid item xs={12} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
-              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold">
+              <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" > 
                 {t('Booking Status')}
               </SoftTypography>
-              <SoftBox mt={0.5}>
+              <SoftBox mt={0.5} sx={{ mt:1 }}>
                 <SoftBadge
                   
                   status={attributes.status} 
