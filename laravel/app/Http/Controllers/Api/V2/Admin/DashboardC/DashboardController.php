@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
 use App\Models\Listing;
 use App\Models\Reservation;
 use LaravelJsonApi\Contracts\Store\Store;
@@ -82,13 +84,38 @@ class DashboardController extends JsonApiController
             ->whereDate('created_at', $yesterday)
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
-        // 📈 Daily Revenue Growth Calculation
+
+
+
+
+        // 1. Today Revenue Query
+        $todayQuery = Reservation::where('seller_id', $user->id)
+            ->whereIn('status', $revenueStatuses)
+            ->whereDate('created_at', $today);
+
+        $totalRevenueToday = (float) (clone $todayQuery)->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+        // 2. Yesterday Revenue Query
+        $yesterdayQuery = Reservation::where('seller_id', $user->id)
+            ->whereIn('status', $revenueStatuses)
+            ->whereDate('created_at', $yesterday);
+
+        $totalRevenueYesterday = (float) (clone $yesterdayQuery)->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
+
+
+
+
+        // 4. Growth calculation
+        $dailyRevenueGrowthPercentage = 0;
+
         if ($totalRevenueYesterday > 0) {
+            // Formula: ((Today - Yesterday) / Yesterday) * 100
             $dailyRevenueGrowthPercentage = (($totalRevenueToday - $totalRevenueYesterday) / $totalRevenueYesterday) * 100;
-        } else {
-            // If yesterday was 0 and today has revenue, represent full new growth (100%)
-            $dailyRevenueGrowthPercentage = $totalRevenueToday > 0 ? 100 : 0;
+        } else if ($totalRevenueToday > 0) {
+            // Yesterday was 0 DH, Today is > 0 DH -> 100% growth
+            $dailyRevenueGrowthPercentage = 100;
         }
+
 
 
         $totalRevenueThisMonth = Reservation::where('seller_id', $user->id)

@@ -13,6 +13,7 @@ import Tooltip from "@mui/material/Tooltip";
 import IconButton from "@mui/material/IconButton";
 import Divider from "@mui/material/Divider";
 import Box from "@mui/material/Box";
+import AddIcon from "@mui/icons-material/Add";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -233,8 +234,9 @@ export default function DetailCustomer() {
                 color="info"
                 size="small"
                 onClick={() => navigate("/reservation/create")}
+                startIcon={<AddIcon />}
               >
-                + {t("New Booking")}
+                 {t("New Booking")}
               </SoftButton>
             </SoftBox>
 

@@ -16,6 +16,7 @@ import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 
 
+import AddIcon from "@mui/icons-material/Add";
 
 
 
@@ -113,7 +114,7 @@ function ListActionHeader({ title, clickAddHandler }) {
                     <SoftBox display="flex" alignItems="center">
 
                         <SoftBox mr={2}>
-                            <SoftButton    variant="gradient" type="submit" onClick={clickAddHandler} color="info">
+                            <SoftButton    variant="gradient" type="submit" onClick={clickAddHandler} color="info" startIcon={<AddIcon />}>
 
                             
                                 {t(title)} 

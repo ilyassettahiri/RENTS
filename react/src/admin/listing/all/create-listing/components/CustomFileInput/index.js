@@ -4,6 +4,7 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 
+import AddIcon from "@mui/icons-material/Add";
 
 import { useTranslation } from 'react-i18next';
 import "./CustomFileInput.css"; // Import the custom styles
@@ -131,7 +132,7 @@ function CustomFileInput({ onFilesChange }) {
 
           </SoftBox>
 
-          <SoftButton  variant="gradient"  color="info">
+          <SoftButton  variant="gradient"  color="info" startIcon={<AddIcon />}>
 
                             
           upload  images

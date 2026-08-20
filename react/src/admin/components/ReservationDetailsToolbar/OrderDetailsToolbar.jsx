@@ -68,7 +68,7 @@ export function OrderDetailsToolbar({
           
           </SoftButton>
           <SoftButton
-            variant="outlined"
+            variant="contained"
             color="error"
             onClick={() => onChangeStatus('canceled')}
             sx={{ px: 2.5, py: 1.2 }}

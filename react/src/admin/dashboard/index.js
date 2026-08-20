@@ -48,7 +48,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
       }}
     >
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1.5}>
-        <SoftTypography variant="button" fontWeight="medium" color="text" textTransform="capitalize">
+        <SoftTypography variant="h6" fontWeight="bold" color="dark">
           {title}
         </SoftTypography>
 
@@ -72,7 +72,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
       </SoftBox>
 
       <SoftBox display="flex" alignItems="baseline" justifyContent="space-between">
-        <SoftTypography variant="h4" fontWeight="bold" color="dark">
+        <SoftTypography variant="h5" fontWeight="bold" color="dark">
           {formattedCount}
         </SoftTypography>
 
@@ -122,7 +122,7 @@ function ModernTopListings({ listings, title, t }) {
     <Card sx={{ p: 3, borderRadius: "1rem", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)" }}>
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={4}>
         <SoftBox>
-          <SoftTypography variant="h6" fontWeight="medium" color="text" textTransform="capitalize">
+          <SoftTypography variant="h6" fontWeight="bold" color="dark">
             {title}
           </SoftTypography>
         </SoftBox>
@@ -228,10 +228,10 @@ function ModernTopListings({ listings, title, t }) {
                         sx={{
                           height: 6,
                           borderRadius: 3,
-                          bgcolor: "#f1f5f9",
+                          bgcolor: "#1e90ff",
                           "& .MuiLinearProgress-bar": {
                             borderRadius: 3,
-                            bgcolor: "#17c1e8",
+                            bgcolor: "#1e90ff",
                           },
                         }}
                       />
@@ -354,21 +354,21 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Active Reservations")}
                 count={attributes.activeReservationsCount}
-                icon={{ color: "success", component: "key" }}
+                icon={{ color: "dark", component: "key" }}
               />
             </Grid>
             <Grid item xs={12} sm={4}>
               <ModernStatCard
                 title={t("Upcoming")}
                 count={attributes.upcomingReservationsCount}
-                icon={{ color: "info", component: "calendar_month" }}
+                icon={{ color: "dark", component: "calendar_month" }}
               />
             </Grid>
             <Grid item xs={12} sm={4}>
               <ModernStatCard
                 title={t("Ending Today")}
                 count={attributes.endingTodayReservationsCount}
-                icon={{ color: "warning", component: "hourglass_bottom" }}
+                icon={{ color: "dark", component: "hourglass_bottom" }}
               />
             </Grid>
           </Grid>
@@ -386,7 +386,7 @@ function Dashboard() {
                   color: isPositiveDailyGrowth ? "success" : "error",
                   text: `${dailyGrowth > 0 ? "+" : ""}${dailyGrowth}%`,
                 }}
-                icon={{ color: "success", component: "paid" }}
+                icon={{ color: "dark", component: "paid" }}
                 isPrice={true}
               />
             </Grid>
@@ -478,7 +478,7 @@ function Dashboard() {
                     border: "1px solid #f1f5f9",
                   }}
                 >
-                  <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#17c1e8" }} />
+                  <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#1e90ff" }} />
                   <SoftBox display="flex" flexDirection="column">
                     <SoftTypography variant="caption" fontWeight="bold" color="dark" lineHeight={1}>
                       {currentMonthTotalBookings}

@@ -16,6 +16,7 @@ import Divider from "@mui/material/Divider";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import { alpha, useTheme } from "@mui/material/styles";
+import AddIcon from "@mui/icons-material/Add";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -433,8 +434,8 @@ export function DashboardNavbar({ userDetails }) {
             <SoftBox display="flex" alignItems="center" gap={1}>
               {shouldShowButton && (
                 <SoftBox mr={1}>
-                  <SoftButton variant="gradient" onClick={clickAddHandler} color="info">
-                    {t("Create Listing")}
+                  <SoftButton variant="gradient" onClick={clickAddHandler} color="info" startIcon={<AddIcon />}>
+                     {t("Create Listing")}
                   </SoftButton>
                 </SoftBox>
               )}
