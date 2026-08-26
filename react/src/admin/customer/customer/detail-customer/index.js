@@ -247,17 +247,41 @@ export default function DetailCustomer() {
                 </SoftTypography>
               </SoftBox>
             ) : (
+            
+
+              
+
+
+
+
+              
+
+
+
+
+
               <Stack spacing={2}>
                 {reservations.map((res) => {
-                  const resAttrs = res.attributes || {};
-                  const listingTitle = resAttrs.title || resAttrs.listing?.title || t("Rental Item");
-                  const picturePath = resAttrs.picture || resAttrs.listing?.picture;
-                  const imageSource = picturePath
-                    ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picturePath}`
+                  const resAttrs = res?.attributes || res || {};
+                  
+                  // Safely parse Strapi relation structures (data.attributes) or flat objects
+                  const listing = resAttrs.listing?.data?.attributes || resAttrs.listing || {};
+                  const listingTitle = resAttrs.title || listing.title || t("Rental Item");
+                  
+                  const rawPicture = resAttrs.picture || listing.picture?.data?.attributes?.url || listing.picture;
+                  const imageSource = rawPicture
+                    ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${rawPicture}`
                     : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
 
-                  const startDate = resAttrs.reservationstart ? format(new Date(resAttrs.reservationstart), "MMM dd, yyyy") : "-";
-                  const endDate = resAttrs.reservationsend ? format(new Date(resAttrs.reservationsend), "MMM dd, yyyy") : "-";
+                  // Safe date parsing to prevent date-fns crashes on invalid strings
+                  const formatDateSafe = (dateString) => {
+                    if (!dateString) return "-";
+                    const parsedDate = new Date(dateString);
+                    return isNaN(parsedDate.getTime()) ? "-" : format(parsedDate, "MMM dd, yyyy");
+                  };
+
+                  const startDate = formatDateSafe(resAttrs.reservationstart);
+                  const endDate = formatDateSafe(resAttrs.reservationsend);
                   const totalAmount = parseFloat(resAttrs.total || 0).toFixed(2);
                   const currency = resAttrs.currency || "MAD";
 
@@ -266,7 +290,7 @@ export default function DetailCustomer() {
                       key={res.id}
                       sx={{
                         p: 2,
-                        bgcolor: "grey-100",
+                        bgcolor: "grey.100",
                         boxShadow: "none",
                         border: (theme) => `1px solid ${theme.palette.divider}`,
                       }}
@@ -285,7 +309,7 @@ export default function DetailCustomer() {
                                 objectFit: "cover",
                                 borderRadius: "8px",
                                 flexShrink: 0,
-                                boxShadow: ({ boxShadows: { sm } }) => sm,
+                                boxShadow: 1,
                               }}
                             />
                             <SoftBox display="flex" flexDirection="column">
@@ -293,9 +317,22 @@ export default function DetailCustomer() {
                                 <SoftTypography variant="caption" fontWeight="bold" color="secondary">
                                   #{res.id}
                                 </SoftTypography>
-                                <SoftBadge status={resAttrs.status} />
+                                <SoftBadge status={resAttrs.status || "pending"} />
                               </SoftBox>
-                              <SoftTypography variant="subtitle2" fontWeight="bold" color="dark" mt={0.5}>
+                              
+                              <SoftTypography
+                                variant="subtitle2"
+                                fontWeight="bold"
+                                color="dark"
+                                mt={0.5}
+                                sx={{
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                  display: "block",
+                                  maxWidth: "180px"
+                                }}
+                              >
                                 {listingTitle}
                               </SoftTypography>
                             </SoftBox>
@@ -336,6 +373,11 @@ export default function DetailCustomer() {
                   );
                 })}
               </Stack>
+
+
+
+
+
             )}
           </Card>
         </Grid>

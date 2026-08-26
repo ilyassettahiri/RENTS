@@ -182,6 +182,13 @@ export default function RootLayout({ children }) {
           }}
         />
 
+        {/* Google Adsense
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9668916780037634"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />*/}
 
         <Script
           type="application/ld+json"

@@ -115,9 +115,23 @@ export function ListingDetailsToolbar({
             />
           </SoftBox>
 
-          <SoftBox display="flex" flexDirection="column">
-            <SoftBox display="flex" alignItems="center" gap={1.5} flexWrap="wrap">
-              <SoftTypography variant="h5" fontWeight="bold" color="dark">
+          
+
+
+          <SoftBox display="flex" flexDirection="column" minWidth={0} sx={{ flex: 1 }}>
+            <SoftBox display="flex" alignItems="center" gap={1.5} minWidth={0}>
+              <SoftTypography
+                variant="h5"
+                fontWeight="bold"
+                color="dark"
+                noWrap
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  display: "block",
+                }}
+              >
                 {title || `${t("Listing")} #${listingNumber}`}
               </SoftTypography>
 
@@ -134,6 +148,7 @@ export function ListingDetailsToolbar({
                     p: 0.6,
                     transition: "all 0.2s ease-in-out",
                     "&:hover": { bgcolor: "#e2e8f0" },
+                    flexShrink: 0,
                   }}
                 >
                   <VisibilityIcon sx={{ fontSize: "18px", color: "#64748b" }} />
@@ -157,6 +172,9 @@ export function ListingDetailsToolbar({
               )}
             </SoftBox>
           </SoftBox>
+
+
+
         </Stack>
 
         {/* Action Controls */}

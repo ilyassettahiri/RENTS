@@ -61,6 +61,9 @@ function CreateStore() {
     email: "",
     category: "",
     description: "",
+    patente_number: "",
+    cin_passport: "",
+    legal_document: "",
   });
 
   const [address, setAddress] = useState({
@@ -77,6 +80,9 @@ function CreateStore() {
     email: "",
     category: "",
     description: "",
+    patente_number: "",
+    cin_passport: "",
+    legal_document: "", 
   });
 
   useEffect(() => {
@@ -119,16 +125,39 @@ function CreateStore() {
       return t("The Email format is invalid.");
     }
 
+    if (["Patente Number", "CIN/Passport", "ICE / Legal Document"].includes(fieldName) && textValue.length > 255) {
+      return t(`The ${fieldName} cannot exceed 255 characters.`);
+    }
+
+    if (fieldName === "Phone") {
+      if (!/^\d+$/.test(textValue)) {
+        return t("The Phone must contain only numbers.");
+      }
+      if (textValue.length < 10 || textValue.length > 15) {
+        return t("The Phone must be between 10 and 15 digits.");
+      }
+    }
+
     return "";
   };
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormValues((prev) => ({ ...prev, [name]: value }));
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setFormValues((prev) => ({ ...prev, [name]: value }));
 
-    const readableLabel = name.charAt(0).toUpperCase() + name.slice(1);
-    setErrors((prev) => ({ ...prev, [name]: validateField(readableLabel, value) }));
-  };
+        const readableLabels = {
+          name: "Store Name",
+          seo: "Seo",
+          phone: "Phone",
+          email: "Email",
+          patente_number: "Patente Number",
+          cin_passport: "CIN/Passport",
+          legal_document: "ICE / Legal Document",
+        };
+
+        const label = readableLabels[name] || name;
+        setErrors((prev) => ({ ...prev, [name]: validateField(label, value) }));
+      };
 
   const handleCategoryChange = (selectedOption) => {
     const val = selectedOption ? selectedOption.value : "";
@@ -198,15 +227,17 @@ function CreateStore() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Validate main forms variables
-    const formErrors = {
-      name: validateField("Store Name", formValues.name),
-      seo: validateField("Seo", formValues.seo),
-      category: formValues.category ? "" : t("A category must be selected."),
-      phone: validateField("Phone", formValues.phone),
-      email: validateField("Email", formValues.email),
-      description: "",
-    };
+      const formErrors = {
+        name: validateField("Store Name", formValues.name),
+        seo: validateField("Seo", formValues.seo),
+        category: formValues.category ? "" : t("A category must be selected."),
+        phone: validateField("Phone", formValues.phone),
+        email: validateField("Email", formValues.email),
+        patente_number: validateField("Patente Number", formValues.patente_number),
+        cin_passport: validateField("CIN/Passport", formValues.cin_passport),
+        legal_document: validateField("ICE / Legal Document", formValues.legal_document),
+        description: "",
+      };
 
     // Description validation
     const descNoTags = formValues.description.replace(/(<([^>]+)>)/gi, "").trim();
@@ -268,6 +299,11 @@ function CreateStore() {
     formData.append("data[attributes][city]", address.city.value);
     formData.append("data[attributes][country]", address.country.value);
     formData.append("data[attributes][zip]", address.zip.value);
+
+    // Moroccan Legal Fields
+    formData.append("data[attributes][patente_number]", formValues.patente_number);
+    formData.append("data[attributes][cin_passport]", formValues.cin_passport);
+    formData.append("data[attributes][legal_document]", formValues.legal_document);
 
     if (profileImage) {
       formData.append("data[attributes][profil_picture]", profileImage);
@@ -411,6 +447,85 @@ function CreateStore() {
                 </Grid>
               </SoftBox>
 
+
+
+
+
+
+
+
+
+
+
+              {/* Legal & Verification Details Section */}
+              <SoftBox mt={3}>
+                
+                <Grid container spacing={3}>
+                  <Grid item xs={12} sm={4}>
+                    <SoftBox p={1}>
+                      <FormField
+                        type="text"
+                        label={t("ICE (Legal Document)")}
+                        placeholder="Eg: 003730262000063"
+                        name="legal_document"
+                        value={formValues.legal_document}
+                        onChange={handleInputChange}
+                        error={!!errors.legal_document}
+                      />
+                      {errors.legal_document && (
+                        <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                          {errors.legal_document}
+                        </SoftTypography>
+                      )}
+                    </SoftBox>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <SoftBox p={1}>
+                      <FormField
+                        type="text"
+                        label={t("Patente Number")}
+                        placeholder="Eg: 12345678"
+                        name="patente_number"
+                        value={formValues.patente_number}
+                        onChange={handleInputChange}
+                        error={!!errors.patente_number}
+                      />
+                      {errors.patente_number && (
+                        <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                          {errors.patente_number}
+                        </SoftTypography>
+                      )}
+                    </SoftBox>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <SoftBox p={1}>
+                      <FormField
+                        type="text"
+                        label={t("CIN / Passport Number")}
+                        placeholder="Eg: AB123456"
+                        name="cin_passport"
+                        value={formValues.cin_passport}
+                        onChange={handleInputChange}
+                        error={!!errors.cin_passport}
+                      />
+                      {errors.cin_passport && (
+                        <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                          {errors.cin_passport}
+                        </SoftTypography>
+                      )}
+                    </SoftBox>
+                  </Grid>
+                </Grid>
+              </SoftBox>
+
+
+
+
+
+
+
+
+
               <SoftBox mt={2}>
                 <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                   <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
@@ -429,28 +544,35 @@ function CreateStore() {
                 <Address address={address} onAddressChange={handleAddressChange} />
               </SoftBox>
             </SoftBox>
+
+
+
+
+
+            <SoftBox p={3}>
+              <FormField
+                type="text"
+                placeholder="Eg: apartment for rent..."
+                label={t("Meta Description")}
+                name="seo"
+                value={formValues.seo}
+                onChange={handleInputChange}
+                error={!!errors.seo}
+              />
+              {errors.seo && (
+                <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  {errors.seo}
+                </SoftTypography>
+              )}
+            </SoftBox>
+
+
+
           </Card>
         </Grid>
       </Grid>
 
-      <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
-        <SoftBox p={3}>
-          <FormField
-            type="text"
-            placeholder="Eg: apartment for rent..."
-            label={t("Meta Description")}
-            name="seo"
-            value={formValues.seo}
-            onChange={handleInputChange}
-            error={!!errors.seo}
-          />
-          {errors.seo && (
-            <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-              {errors.seo}
-            </SoftTypography>
-          )}
-        </SoftBox>
-      </Card>
+      
 
       <Grid container justifyContent="center">
         <Grid item xs={12} lg={12}>

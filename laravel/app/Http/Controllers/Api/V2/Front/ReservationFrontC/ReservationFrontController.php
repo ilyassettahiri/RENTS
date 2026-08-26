@@ -219,6 +219,14 @@ class ReservationFrontController extends Controller
      */
     public function createReservation(Request $request, $category, $url)
     {
+        // 🧼 0. Sanitize phone number to standard E.164 (+212612345678) before validation
+        if ($request->has('phoneNumber')) {
+            $rawPhone = $request->input('phoneNumber');
+            // Retains leading '+' and digits only, stripping all spaces, dashes, and brackets
+            $sanitizedPhone = preg_replace('/[^\d+]/', '', $rawPhone);
+            $request->merge(['phoneNumber' => $sanitizedPhone]);
+        }
+
         $validatedData = $request->validate([
             'firstName'        => 'required|string|max:255',
             'lastName'         => 'required|string|max:255',
@@ -228,11 +236,11 @@ class ReservationFrontController extends Controller
             'city'             => 'required|string|max:100',
             'fullAddress'      => 'required|string|max:255',
             'email'            => 'required|email|max:255',
-            'guests'          => 'required|integer',
-            'phoneNumber'      => 'required|string|max:30',
+            'guests'           => 'required|integer',
+            'phoneNumber'      => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
             'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
-            'reservationsend'   => 'required|date|after:reservationstart',
+            'reservationsend'  => 'required|date|after:reservationstart',
         ]);
 
         $listing = Listing::where('category', $category)

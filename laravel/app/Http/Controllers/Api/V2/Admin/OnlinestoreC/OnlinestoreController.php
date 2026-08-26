@@ -10,7 +10,7 @@ use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use App\Models\Onlinestore;
 use LaravelJsonApi\Contracts\Store\Store;
 use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
-
+use Illuminate\Support\Facades\DB;
 
 use Illuminate\Support\Facades\Log;
 
@@ -49,11 +49,14 @@ class OnlinestoreController extends JsonApiController
                         'id' => $onlinestore->id,
 
                         'email' => $onlinestore->email,
-                        'category' => $onlinestore->type,
+                        'category' => $onlinestore->category,
                         'address' => $onlinestore->address,
-                       'city' => $onlinestore->city,
+                        'city' => $onlinestore->city,
                         'country' => $onlinestore->country,
                         'zip' => $onlinestore->zip,
+                        'patente_number' => $onlinestore->patente_number,
+                        'cin_passport' => $onlinestore->cin_passport,
+                        'legal_document' => $onlinestore->legal_document,
                         'description' => $onlinestore->description,
 
 
@@ -121,7 +124,32 @@ class OnlinestoreController extends JsonApiController
             'data.attributes.description' => 'required|string',
             'data.attributes.picture' => 'sometimes|image|max:6000000', // Validate images if present
             'data.attributes.profil_picture' => 'sometimes|image|max:6000000', // Validate images if present
+
+            'data.attributes.patente_number'  => 'nullable|string|max:255',
+            'data.attributes.cin_passport'    => 'nullable|string|max:255',
+            'data.attributes.legal_document'  => 'nullable|string|max:255',
+
         ]);
+
+
+        $attrs = $request->input('data.attributes', []);
+
+        // 2. Generate and verify unique store URL slug
+        $url = $this->generateUrl($attrs['name']);
+        if (Onlinestore::where('url', $url)->exists()) {
+            return response()->json([
+                'errors' => [
+                    [
+                        'status' => '409',
+                        'title' => 'Conflict',
+                        'detail' => 'Name already exists. Please choose a different name.',
+                    ],
+                ],
+            ], 409);
+        }
+
+
+
 
         // Initialize variables for image paths
         $picturerelativePath = null;
@@ -129,7 +157,8 @@ class OnlinestoreController extends JsonApiController
 
 
 
-        /* $manager = new ImageManager(new Driver());
+
+        $manager = new ImageManager(new Driver());
 
         if ($request->hasFile('data.attributes.picture')) {
             $file = $request->file('data.attributes.picture');
@@ -230,13 +259,13 @@ class OnlinestoreController extends JsonApiController
                     Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                 }
 
-        }*/
+        }
 
 
 
 
 
-        if ($request->hasFile('data.attributes.picture')) {
+       /*if ($request->hasFile('data.attributes.picture')) {
             $picturefile = $request->file('data.attributes.picture');
             $picturePath = Storage::disk('public')->put('images', $picturefile, 'public');
             $picturerelativePath = '/' . str_replace('storage/', '', $picturePath); // Ensure the path is relative
@@ -246,65 +275,38 @@ class OnlinestoreController extends JsonApiController
             $profil_picturefile = $request->file('data.attributes.profil_picture');
             $profil_picturePath = Storage::disk('public')->put('images', $profil_picturefile, 'public');
             $profil_picturerelativePath = '/' . str_replace('storage/', '', $profil_picturePath); // Ensure the path is relative
-        }
+        }*/
 
 
 
 
 
-        // Retrieve other input values
-        $name = $request->input('data.attributes.name');
-        $seo = $request->input('data.attributes.seo');
-
-        $description = $request->input('data.attributes.description');
-
-        $phone = preg_replace('/\D/', '', $request->input('data.attributes.phone'));
-
-        $email = $request->input('data.attributes.email');
-        $type = $request->input('data.attributes.category');
-
-        $address = $request->input('data.attributes.address');
-
-        $city = strtolower($request->input('data.attributes.city'));
-
-        $country = $request->input('data.attributes.country');
-        $zip = $request->input('data.attributes.zip');
-        $url = $this->generateUrl($name);
-
-        $existingStore = Onlinestore::where('url', $url)->first();
-        if ($existingStore) {
-            return response()->json([
-                'errors' => [
-                    [
-                        'status' => '409',
-                        'title' => 'Conflict',
-                        'detail' => 'Name already exists. Please choose a different name.',
-                    ],
-                ],
-            ], 409); // 409 Conflict status code
-        }
 
 
-
-        // Create a new Onlinestore instance
+        // 4. Create the store record
         $onlinestore = new Onlinestore();
-        $onlinestore->name = $name;
-        $onlinestore->meta_description = $seo;
-        $onlinestore->phone = $phone;
-        $onlinestore->email = $email;
-        $onlinestore->type = $type;
-        $onlinestore->description = $description;
+        $onlinestore->name           = $attrs['name'];
+        $onlinestore->meta_description = $attrs['seo'] ?? null;
+        $onlinestore->phone          = preg_replace('/\D/', '', $attrs['phone'] ?? '');
+        $onlinestore->email          = $attrs['email'];
+        $onlinestore->category           = $attrs['category'] ?? null;
+        $onlinestore->description    = $attrs['description'];
 
+        // Moroccan Legal Info (Strings / Numbers)
+        $onlinestore->patente_number = $attrs['patente_number'] ?? null;
+        $onlinestore->cin_passport   = $attrs['cin_passport'] ?? null;
+        $onlinestore->legal_document = $attrs['legal_document'] ?? null; // Stores ICE number
 
-        $onlinestore->picture = $picturerelativePath;
+        $onlinestore->picture        = $picturerelativePath;
         $onlinestore->profile_picture = $profil_picturerelativePath;
-        $onlinestore->url = $url;
-        $onlinestore->address = $address;
-        $onlinestore->city = $city;
-        $onlinestore->country = $country;
-        $onlinestore->zip = $zip;
-        $onlinestore->user_id = $user->id;
+        $onlinestore->url            = $url;
+        $onlinestore->address        = $attrs['address'] ?? null;
+        $onlinestore->city           = isset($attrs['city']) ? strtolower($attrs['city']) : null;
+        $onlinestore->country        = $attrs['country'] ?? null;
+        $onlinestore->zip            = $attrs['zip'] ?? null;
+        $onlinestore->user_id        = $user->id;
         $onlinestore->save();
+
 
         // Update all listings of the user to have the onlinestore_id set to the newly created store's ID
         Listing::where('user_id', $user->id)->update(['onlinestore_id' => $onlinestore->id]);
@@ -380,12 +382,16 @@ class OnlinestoreController extends JsonApiController
         $name = $request->input('attributes.name');
         $seo = $request->input('attributes.seo');
 
+        $patenteNumber = $request->input('attributes.patente_number');
+        $cinPassport = $request->input('attributes.cin_passport');
+        $legalDocument = $request->input('attributes.legal_document');
+
         $description = $request->input('attributes.description');
 
         $phone = preg_replace('/\D/', '', $request->input('attributes.phone'));
 
         $email = $request->input('attributes.email');
-        $type = $request->input('attributes.category');
+        $category = $request->input('attributes.category');
 
         $address = $request->input('attributes.address');
         $city = strtolower($request->input('attributes.city'));
@@ -422,8 +428,12 @@ class OnlinestoreController extends JsonApiController
         $onlinestore->meta_description = $seo;
         $onlinestore->phone = $phone;
         $onlinestore->email = $email;
-        $onlinestore->type = $type;
 
+        $onlinestore->category = $category;
+
+        $onlinestore->patente_number = $patenteNumber;
+        $onlinestore->cin_passport = $cinPassport;
+        $onlinestore->legal_document = $legalDocument;
 
         $onlinestore->picture = $picturerelativePath;
         $onlinestore->profile_picture = $profil_picturerelativePath;
@@ -432,6 +442,7 @@ class OnlinestoreController extends JsonApiController
         $onlinestore->city = $city;
         $onlinestore->country = $country;
         $onlinestore->zip = $zip;
+        $onlinestore->description = $description;
 
         $onlinestore->save();
 
@@ -477,43 +488,65 @@ class OnlinestoreController extends JsonApiController
 
 
 
-    public function deleteStore(Request $request, $id )
+
+
+    public function deleteStore(Request $request, $id)
     {
+        $store = Onlinestore::find($id);
+
+        if (!$store) {
+            return response()->json(['message' => 'Store not found'], 404);
+        }
+
+        try {
+            DB::transaction(function () use ($store) {
+                // Unlink associated listings to prevent foreign key errors
+                Listing::where('onlinestore_id', $store->id)->update(['onlinestore_id' => null]);
+
+
+                /*if ($store->picture) {
+                    $picturePath = ltrim($store->picture, '/');
+                    if (Storage::disk('public')->exists($picturePath)) {
+                        Storage::disk('public')->delete($picturePath);
+                    }
+                }
+
+                if ($store->profile_picture) {
+                    $profilePath = ltrim($store->profile_picture, '/');
+                    if (Storage::disk('public')->exists($profilePath)) {
+                        Storage::disk('public')->delete($profilePath);
+                    }
+                }*/
 
 
 
 
+                    if ($store->picture) {
+                        Storage::disk('spaces')->delete('storage/' . $store->picture);
+                    }
 
-            $listing = Onlinestore::find($id);
-
-
-            if ($listing) {
-
-
-
-
-
-                    Storage::disk('spaces')->delete('storage/' . $listing->picture);
+                    if ($store->profile_picture) {
+                        Storage::disk('spaces')->delete('storage/' . $store->profile_picture);
+                    }
 
 
 
+                $store->delete();
+            });
 
+            return response()->json(['message' => 'Store deleted successfully'], 200);
 
-
-
-                    Storage::disk('spaces')->delete('storage/' . $listing->profile_picture);
-
-
-
-
-                $listing->delete(); // Delete the listing
-                return response()->json(['message' => 'Listing deleted successfully'], 200);
-            }
-
-            // Return error if listing not found
-            return response()->json(['message' => 'Listing not found'], 404);
-
+        } catch (\Exception $e) {
+            Log::error('Store deletion failed: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'Failed to delete store',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
+
+
+
 
 
 

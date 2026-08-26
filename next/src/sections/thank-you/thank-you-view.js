@@ -10,11 +10,10 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
+import Chip from '@mui/material/Chip';
 
 import { RouterLink } from 'src/routes/components';
-import { useRouter } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
-
 import Map from 'src/components/map';
 import Iconify from 'src/components/iconify';
 import CrudService from 'src/services/cruds-service';
@@ -25,10 +24,7 @@ import ThankYouSummary from './thank-you-summary';
 
 export default function ThankYouView({ params }) {
   const { checkout_id } = params;
-  const router = useRouter();
   const { t } = useTranslate();
-
-  // 1. Check authentication status
   const { isAuthenticated } = useContext(AuthContext);
 
   const { data: thankyouData, isLoading, error: thankyouError } = useQuery({
@@ -36,82 +32,110 @@ export default function ThankYouView({ params }) {
     queryFn: () => CrudService.getThankYou(checkout_id),
   });
 
-  useEffect(() => {
-    if (thankyouData) {
-      console.log('Thank You Data:', thankyouData);
-    }
-  }, [thankyouData]);
-
   const reservationData = useMemo(() => {
     if (thankyouError) return null;
     return thankyouData?.data || null;
   }, [thankyouData, thankyouError]);
 
   return (
-    <Container maxWidth="false"
+    <Container
+
+      maxWidth="false"
+
+
 
       sx={{
 
-        pb: 6,
-        paddingLeft: {xs: '8px', lg: '80px' },
-        paddingRight: {xs: '8px', lg: '80px' },
+
+
+      pb: 6,
+
+      paddingLeft: {xs: '8px', lg: '80px' },
+
+      paddingRight: {xs: '8px', lg: '80px' },
+
+
 
       }}
 
     >
-      <Stack spacing={1} alignItems="center" sx={{ mb: 4 }}>
-        <Box sx={{ fontSize: 64 }}>🎉</Box>
-        <Typography variant="h1" fontWeight="bold">
-          {t('Reservation Confirmed!')}
-        </Typography>
+      {/* 🎉 Modern Hero Confirmation Header */}
+      <Stack spacing={2} alignItems="center" textAlign="center" sx={{ mb: 5 }}>
+        <Box
+          sx={{
+            width: 80,
+            height: 80,
+            borderRadius: '50%',
+            bgcolor: 'success.lighter',
+            color: 'success.main',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: (theme) => `0 0 24px ${theme.palette.success.main}33`,
+          }}
+        >
+          <Iconify icon="solar:check-circle-bold-duotone" width={48} />
+        </Box>
+
+        <Box>
+          <Typography variant="h3" fontWeight="bold" gutterBottom>
+            {t('Reservation Confirmed!')}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {t('Thank you for booking with RENTS.ma. We have sent your summary details below.')}
+          </Typography>
+        </Box>
+
 
       </Stack>
 
-
-
+      {/* Grid Content Layout */}
       <Box
         display="grid"
         gap={4}
         gridTemplateColumns={{
-          xs: 'repeat(1, 1fr)',
+          xs: '1fr',
           md: '3fr 2fr',
         }}
         sx={{ alignItems: 'flex-start' }}
       >
+        {/* Left Column: Summary */}
         {isLoading ? (
           <ThankYouSummarySkeleton />
         ) : (
           reservationData && <ThankYouSummary reservation={reservationData} />
         )}
 
-              {/* 2. Guest Customer Account & Tracking Banner */}
-
-
+        {/* Right Column: Interactive Location Map Card */}
         <Stack spacing={3}>
 
           {thankyouData && (
-            <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden', height: 340 }}>
-              <Map offices={thankyouData?.data} />
-            </Paper>
+
+
+
+              <Box sx={{ height: 360 }}>
+                <Map offices={thankyouData?.data} />
+              </Box>
+
           )}
         </Stack>
-
-
-
-
       </Box>
 
-
-      {/* 3. Action Buttons tailored to Auth State */}
-      <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }} justifyContent="center" sx={{ mt: 8 }}>
+      {/* Action Buttons */}
+      <Stack
+        spacing={2}
+        direction={{ xs: 'column', sm: 'row' }}
+        justifyContent="center"
+        sx={{ mt: 6 }}
+      >
         <Button
           component={RouterLink}
           href="/"
           variant="outlined"
           size="large"
           color="inherit"
-          startIcon={<Iconify icon="carbon:chevron-left" />}
-          sx={{ px: 4 }}
+          startIcon={<Iconify icon="solar:alt-arrow-left-bold" />}
+          sx={{ px: 4, borderRadius: 1.5 }}
         >
           {t('Back Home')}
         </Button>
@@ -123,8 +147,8 @@ export default function ThankYouView({ params }) {
             variant="contained"
             size="large"
             color="primary"
-            startIcon={<Iconify icon="carbon:list-checked" />}
-            sx={{ px: 4 }}
+            startIcon={<Iconify icon="solar:document-text-bold-duotone" />}
+            sx={{ px: 4, borderRadius: 1.5 }}
           >
             {t('My Reservations')}
           </Button>
@@ -133,8 +157,8 @@ export default function ThankYouView({ params }) {
             variant="contained"
             size="large"
             color="primary"
-            startIcon={<Iconify icon="carbon:document-download" />}
-            sx={{ px: 4 }}
+            startIcon={<Iconify icon="solar:download-bold-duotone" />}
+            sx={{ px: 4, borderRadius: 1.5 }}
           >
             {t('Download Voucher')}
           </Button>

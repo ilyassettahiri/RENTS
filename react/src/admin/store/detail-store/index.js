@@ -147,6 +147,24 @@ function DetailStore() {
     textError: "",
   });
 
+
+  const [patenteNumber, setPatenteNumber] = useState({
+    text: "",
+    error: false,
+    textError: "",
+  });
+
+  const [cinPassport, setCinPassport] = useState({
+    text: "",
+    error: false,
+    textError: "",
+  });
+
+  const [legalDocument, setLegalDocument] = useState({
+    text: "",
+    error: false,
+    textError: "",
+  });
  
    const [profileImage, setProfileImage] = useState(null);
    const [backgroundImage, setBackgroundImage] = useState(null);
@@ -173,6 +191,10 @@ function DetailStore() {
       setEmail({ text: storeAttributes.email, error: false, textError: "" });
       
     
+      setPatenteNumber({ text: storeAttributes.patente_number || "", error: false, textError: "" });
+      setCinPassport({ text: storeAttributes.cin_passport || "", error: false, textError: "" });
+      setLegalDocument({ text: storeAttributes.legal_document || "", error: false, textError: "" });
+
       setSelectedCategory({ value: storeAttributes.category, error: false, textError: "" });
 
       setDescription({
@@ -270,7 +292,39 @@ function DetailStore() {
           : "",
     });
   };
-  
+
+
+
+  const changePatenteNumberHandler = (e) => {
+    const newValue = e.target.value;
+    setPatenteNumber({
+      ...patenteNumber,
+      text: newValue,
+      error: newValue.trim().length < 1,
+      textError: newValue.trim().length < 1 ? "The Patente Number is required" : "",
+    });
+  };
+
+  const changeCinPassportHandler = (e) => {
+    const newValue = e.target.value;
+    setCinPassport({
+      ...cinPassport,
+      text: newValue,
+      error: newValue.trim().length < 1,
+      textError: newValue.trim().length < 1 ? "The CIN / Passport is required" : "",
+    });
+  };
+
+  const changeLegalDocumentHandler = (e) => {
+    const newValue = e.target.value;
+    setLegalDocument({
+      ...legalDocument,
+      text: newValue,
+      error: newValue.trim().length < 1,
+      textError: newValue.trim().length < 1 ? "The Legal Document (ICE) is required" : "",
+    });
+  };
+    
   const changeEmailHandler = (e) => {
     const newValue = e.target.value;
     setEmail({
@@ -426,7 +480,39 @@ function DetailStore() {
         });
         return;
       }
-      
+
+
+      if (patenteNumber.text.trim().length < 1) {
+        setIsSubmitting(false);
+        setPatenteNumber({
+          ...patenteNumber,
+          error: true,
+          textError: "The Patente Number is required.",
+        });
+        return;
+      }
+
+      if (cinPassport.text.trim().length < 1) {
+        setIsSubmitting(false);
+        setCinPassport({
+          ...cinPassport,
+          error: true,
+          textError: "The CIN / Passport is required.",
+        });
+        return;
+      }
+
+      if (legalDocument.text.trim().length < 1) {
+        setIsSubmitting(false);
+        setLegalDocument({
+          ...legalDocument,
+          error: true,
+          textError: "The Legal Document (ICE) is required.",
+        });
+        return;
+      }
+
+            
 
  
      if (selectedCategory.value.trim().length < 1) {
@@ -610,6 +696,10 @@ function DetailStore() {
             category: selectedCategory.value,
             phone: phone.text,
             email: email.text,
+            patente_number: patenteNumber.text,
+            cin_passport: cinPassport.text,
+            legal_document: legalDocument.text,
+
             description: description.value,
             address: address.address.value,
             city: address.city.value,
@@ -730,7 +820,7 @@ function DetailStore() {
 
 
 
-              <Grid item xs={12} lg={8}>
+              <Grid item xs={12} lg={12}>
 
                   <Grid container justifyContent="center">
                     <Grid item xs={12} lg={12}>
@@ -895,6 +985,85 @@ function DetailStore() {
 
 
 
+
+
+
+
+
+
+
+
+                            {/* Legal & Verification Details Section */}
+                            <SoftBox mt={3}>
+                              
+                              <Grid container spacing={3}>
+                                <Grid item xs={12} sm={4}>
+                                  <SoftBox p={1}>
+                                    <FormField
+                                      type="text"
+                                      label={t("ICE (Legal Document)")}
+                                      placeholder="Eg: 003730262000063"
+                                      name="legal_document"
+                                      value={legalDocument.text}
+                                      onChange={changeLegalDocumentHandler}
+                                      error={legalDocument.error}
+                                    />
+                                    {legalDocument.error && (
+                                      <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                                        {legalDocument.error}
+                                      </SoftTypography>
+                                    )}
+                                  </SoftBox>
+                                </Grid>
+                                <Grid item xs={12} sm={4}>
+                                  <SoftBox p={1}>
+                                    <FormField
+                                      type="text"
+                                      label={t("Patente Number")}
+                                      placeholder="Eg: 12345678"
+                                      name="patente_number"
+                                      value={patenteNumber.text}
+                                      onChange={changePatenteNumberHandler}
+                                      error={patenteNumber.error}
+                                    />
+                                    {patenteNumber.error && (
+                                      <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                                        {patenteNumber.error}
+                                      </SoftTypography>
+                                    )}
+                                  </SoftBox>
+                                </Grid>
+                                <Grid item xs={12} sm={4}>
+                                  <SoftBox p={1}>
+                                    <FormField
+                                      type="text"
+                                      label={t("CIN / Passport Number")}
+                                      placeholder="Eg: AB123456"
+                                      name="cin_passport"
+                                      value={cinPassport.text}
+                                      onChange={changeCinPassportHandler}
+                                      error={cinPassport.error}
+                                    />
+                                    {cinPassport.error && (
+                                      <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                                        {cinPassport.error}
+                                      </SoftTypography>
+                                    )}
+                                  </SoftBox>
+                                </Grid>
+                              </Grid>
+                            </SoftBox>
+
+
+
+
+
+
+
+
+
+
+
                           <SoftBox mt={2}>
                             <SoftBox mt={2}>
                               <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
@@ -922,6 +1091,31 @@ function DetailStore() {
                             <Address address={address} onAddressChange={handleAddressChange} />
                           </SoftBox>
                         </SoftBox>
+
+
+                        <SoftBox p={3}>
+
+                              
+
+                              <FormField
+                                    type="text"
+                                    placeholder="Eg: apartment for rent..."
+                                    label={t("Meta Description")}
+                                    name="seo"
+                                    value={seo.text}
+                                    onChange={changeSeoHandler}
+                                    error={seo.error}
+                                  />
+                                  {seo.error && (
+                                    <SoftTypography variant="caption" color="error" fontWeight="light">
+                                      {seo.textError}
+                                    </SoftTypography>
+                                  )}
+
+
+                        </SoftBox>
+
+
                       </Card>
                     </Grid>
                     
@@ -929,29 +1123,14 @@ function DetailStore() {
 
 
 
-                <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
-                  <SoftBox p={3}>
-
-                        
-
-                        <FormField
-                              type="text"
-                              placeholder="Eg: apartment for rent..."
-                              label={t("Meta Description")}
-                              name="seo"
-                              value={seo.text}
-                              onChange={changeSeoHandler}
-                              error={seo.error}
-                            />
-                            {seo.error && (
-                              <SoftTypography variant="caption" color="error" fontWeight="light">
-                                {seo.textError}
-                              </SoftTypography>
-                            )}
+                 
 
 
-                  </SoftBox>
-                </Card>
+
+
+
+                
+
 
 
                   <Grid container justifyContent="center">
@@ -973,71 +1152,20 @@ function DetailStore() {
                   </Grid>
 
 
-              </Grid>
 
 
 
-
-
-              <Grid item xs={12} lg={4}>
-
-
-                <Grid item xs={12}>
-                  <SoftBox mb={3}>
-
-
-
-                      <Card sx={{ overflow: "visible", }}>
-                        <SoftBox mb={3} sx={{ p: 2 }} >
-                          <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
-                            <SoftTypography
-                              component="label"
-                              variant="caption"
-                              fontWeight="bold"
-                              textTransform="capitalize"
-                            >
-                              Status
-                            </SoftTypography>
-                          </SoftBox>
-                          <SoftSelect
-                            
-                            value={{ value: selectedStatus, label: selectedStatus || "Select Status" }}
-
-                            options={[
-                            
-                              { value: "active", label: "Active" },
-                              { value: "draft", label: "Draft" },
-                              { value: "pending", label: "Pending" },
-
-                            ]}
-                            onChange={handleStatusChange}
-                          />
-                        </SoftBox>
-
-                          {/* Only show the save button if the status has changed */}
-                          {selectedStatus !== initialStatus && (
-                            <SoftBox mb={2} display="flex" justifyContent="center">
-                              <SoftButton onClick={handleSave} variant="gradient" color="info" size="small">
-                                save
-                              </SoftButton>
-                            </SoftBox>
-                          )}
-
-
-                      </Card>
-
-
-
-
-
-                  </SoftBox>
-                </Grid>
 
 
 
 
               </Grid>
 
+
+
+
+
+             
 
 
 
