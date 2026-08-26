@@ -19,12 +19,18 @@ class RegisterSellerController extends Controller
      */
     public function __invoke(RegisterRequest $request): JsonResponse
     {
+
+
+        $cleanPhone = $request->filled('phone_number')
+            ? preg_replace('/[^\+0-9]/', '', $request->phone_number)
+            : null;
+
         $user = User::create([
             'first_name'    => $request->first_name,
             'last_name'     => $request->last_name,
             'name'          => $request->name,
             'email'         => $request->email,
-            'phone_number'  => $request->phone_number,
+            'phone_number'  => $cleanPhone,
             'gender'        => $request->gender,
             'age'           => $request->age,
             'address'       => $request->address,

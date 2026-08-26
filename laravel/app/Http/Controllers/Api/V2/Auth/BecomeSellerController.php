@@ -20,6 +20,7 @@ class BecomeSellerController extends Controller
      * @param string|int|null $id Optional explicit User ID (falls back to Auth::id())
      * @return JsonResponse
      */
+
     public function updateSeller(Request $request, $id = null): JsonResponse
     {
         // 1. Resolve user by provided ID or current authenticated bearer token session
@@ -35,20 +36,25 @@ class BecomeSellerController extends Controller
         // 2. Extract input payload (Supports JSON:API wrapper or flat key-value pairs)
         $rawAttributes = $request->input('data.attributes') ?? $request->all();
 
-        // 3. Map flexible payload formats (both camelCase and snake_case)
+        // 3. Extract and sanitize raw phone number
+        $rawPhone = $rawAttributes['phoneNumber'] ?? $rawAttributes['phone_number'] ?? $user->phone_number;
+        $cleanPhone = $rawPhone ? preg_replace('/[^\+0-9]/', '', $rawPhone) : null;
+
+        // 4. Map flexible payload formats
         $data = [
-            'first_name'   => $rawAttributes['firstName'] ?? $rawAttributes['first_name'] ?? $user->first_name,
-            'last_name'    => $rawAttributes['lastName'] ?? $rawAttributes['last_name'] ?? $user->last_name,
-            'name'         => $rawAttributes['name'] ?? trim(($rawAttributes['firstName'] ?? $user->first_name) . ' ' . ($rawAttributes['lastName'] ?? $user->last_name)),
-            'email'        => $rawAttributes['email'] ?? $user->email,
-            'phone_number' => $rawAttributes['phoneNumber'] ?? $rawAttributes['phone_number'] ?? $user->phone_number,
-            'address'      => $rawAttributes['streetAddress'] ?? $rawAttributes['address'] ?? $rawAttributes['street_address'] ?? $user->address,
-            'city'         => $rawAttributes['city'] ?? $user->city,
-            'zip'          => $rawAttributes['zipCode'] ?? $rawAttributes['zip'] ?? $rawAttributes['zip_code'] ?? $user->zip,
+            'first_name'   => trim($rawAttributes['firstName'] ?? $rawAttributes['first_name'] ?? $user->first_name),
+            'last_name'    => trim($rawAttributes['lastName'] ?? $rawAttributes['last_name'] ?? $user->last_name),
+            'name'         => trim($rawAttributes['name'] ?? (($rawAttributes['firstName'] ?? $user->first_name) . ' ' . ($rawAttributes['lastName'] ?? $user->last_name))),
+            'email'        => strtolower(trim($rawAttributes['email'] ?? $user->email)),
+            'raw_phone'    => $rawPhone,
+            'phone_number' => $cleanPhone,
+            'address'      => trim($rawAttributes['streetAddress'] ?? $rawAttributes['address'] ?? $rawAttributes['street_address'] ?? $user->address),
+            'city'         => trim($rawAttributes['city'] ?? $user->city),
+            'zip'          => trim($rawAttributes['zipCode'] ?? $rawAttributes['zip'] ?? $rawAttributes['zip_code'] ?? $user->zip),
             'country'      => $rawAttributes['country'] ?? $user->country ?? 'Morocco',
         ];
 
-        // 4. Validate user data constraints
+        // 5. Validate user data constraints with phone regex and unique checks
         $validator = Validator::make($data, [
             'first_name'   => 'required|string|max:255',
             'last_name'    => 'required|string|max:255',
@@ -60,11 +66,23 @@ class BecomeSellerController extends Controller
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
-            'phone_number' => 'required|string|max:20',
+            'raw_phone'    => [
+                'required',
+                'string',
+                'regex:/^\+?[\d\s()\-[#\]]{7,20}$/',
+            ],
+            'phone_number' => [
+                'required',
+                'string',
+                Rule::unique('users', 'phone_number')->ignore($user->id),
+            ],
             'address'      => 'nullable|string|max:255',
             'city'         => 'nullable|string|max:255',
             'zip'          => 'nullable|string|max:20',
             'country'      => 'nullable|string|max:255',
+        ], [
+            'raw_phone.regex'     => 'The phone number must include a valid country code (e.g., +212 6 12 34 56 78).',
+            'phone_number.unique' => 'This phone number is already registered to another account.',
         ]);
 
         if ($validator->fails()) {
@@ -74,7 +92,7 @@ class BecomeSellerController extends Controller
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        // 5. Update user database record
+        // 6. Update user database record
         $user->first_name   = $data['first_name'];
         $user->last_name    = $data['last_name'];
         $user->name         = $data['name'];
@@ -87,12 +105,12 @@ class BecomeSellerController extends Controller
 
         $user->save();
 
-        // 6. Transition role to 'seller' (Spatie uses User::$guard_name = 'api')
+        // 7. Transition role to 'seller'
         if (!$user->hasRole('seller')) {
             $user->assignRole('seller');
         }
 
-        // 7. Return refreshed user profile payload with seller role
+        // 8. Return refreshed user profile payload
         return response()->json([
             'message' => 'Account successfully upgraded to merchant seller status.',
             'user'    => [
@@ -110,4 +128,5 @@ class BecomeSellerController extends Controller
             ],
         ], Response::HTTP_OK);
     }
+
 }

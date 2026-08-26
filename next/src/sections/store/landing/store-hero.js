@@ -243,7 +243,7 @@ export default function StoreHero({ StoreData }) {
                       const message = encodeURIComponent(
                         `Hello, I'm contacting you about your store on RENTS.ma : "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`
                       );
-                      window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+                      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
                     }}
                     sx={{
                       p: 1.25,

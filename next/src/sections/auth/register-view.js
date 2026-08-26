@@ -57,7 +57,19 @@ export default function RegisterView() {
     email: Yup.string()
       .required('Email is required')
       .email('Please enter a valid email address'),
-    phoneNumber: Yup.string().required('Phone number is required'),
+
+    phoneNumber: Yup.string()
+      .required('Phone number is required')
+      .matches(
+        /^\+[\d\s()-]{7,20}$/,
+        'Phone number must include country code (e.g., +49 1512 3456789)'
+      )
+      .test('digit-count', 'Phone number must contain between 8 and 15 digits', (value) => {
+        if (!value) return false;
+        const digitsOnly = value.replace(/\D/g, '');
+        return digitsOnly.length >= 8 && digitsOnly.length <= 15;
+      }),
+
     nationality: Yup.string().required('Nationality is required'),
     age: Yup.number()
       .typeError('Age must be a number')

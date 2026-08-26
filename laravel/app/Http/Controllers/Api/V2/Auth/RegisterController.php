@@ -21,12 +21,17 @@ class RegisterController extends Controller
      */
     public function __invoke(RegisterRequest $request): JsonResponse
     {
+
+        $cleanPhone = $request->filled('phone_number')
+            ? preg_replace('/[^\+0-9]/', '', $request->phone_number)
+            : null;
+
         $user = User::create([
             'first_name'    => $request->first_name,
             'last_name'     => $request->last_name,
             'name'          => $request->name,
             'email'         => $request->email,
-            'phone_number'  => $request->phone_number,
+            'phone_number'  => $cleanPhone,
             'nationality'   => $request->nationality,
             'age'           => $request->age,
             'password'      => $request->password, // Handled automatically if password hashing is casted in your User model

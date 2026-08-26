@@ -92,10 +92,16 @@ export default function DashboardPersonalView() {
       .email('Invalid email address')
       .max(255, 'Email address cannot exceed 255 characters'),
     phoneNumber: Yup.string()
-      .required('Phone number is required')
-      .matches(/^\d+$/, 'Phone number must contain only numbers')
-      .min(10, 'Phone number must be at least 10 digits')
-      .max(15, 'Phone number cannot exceed 15 digits'),
+            .required('Phone number is required')
+            .matches(
+              /^\+[\d\s()-]{7,20}$/,
+              'Phone number must include country code (e.g., +49 1512 3456789)'
+            )
+            .test('digit-count', 'Phone number must contain between 8 and 15 digits', (value) => {
+              if (!value) return false;
+              const digitsOnly = value.replace(/\D/g, '');
+              return digitsOnly.length >= 8 && digitsOnly.length <= 15;
+            }),
     birthday: Yup.mixed().nullable().required('Birthday is required'),
     gender: Yup.string().required('Gender is required').max(255),
     streetAddress: Yup.string()

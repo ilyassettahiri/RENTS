@@ -283,7 +283,7 @@ export default function ListingsItem({ tour }) {
                 const message = encodeURIComponent(
                   `Hello, I'm contacting you about this listing on RENTS.ma: "${title}" - https://rents.ma${listingHref}`
                 );
-                window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+                window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
               }}
             >
               <Iconify icon="logos:whatsapp-icon" width={18} />

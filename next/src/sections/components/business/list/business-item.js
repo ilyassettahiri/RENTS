@@ -275,7 +275,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                   const message = encodeURIComponent(
                     `Hello, I'm contacting you about your store on RENTS.ma: "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`
                   );
-                  window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+                  window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
                 }}
               >
                 <Iconify icon="logos:whatsapp-icon" width={18} />

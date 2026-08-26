@@ -345,7 +345,7 @@ export default function ListingHeader({ tour, seller }) {
               const message = encodeURIComponent(
                 `Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`
               );
-              window.open(`https://wa.me/${formattedPhone}?text=${message}`, '_blank');
+              window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
             }}
             sx={{
               flex: { xs: 1, sm: 'initial' },
