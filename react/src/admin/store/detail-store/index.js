@@ -275,25 +275,32 @@ function DetailStore() {
     }));
   };
   
-  
+
+
   const changePhoneHandler = (e) => {
     const newValue = e.target.value;
+    
+    // Allows optional leading '+', digits, spaces, and hyphens
+    const phoneRegex = /^\+?[0-9\s\-]+$/;
+    const digitsOnly = newValue.replace(/\D/g, "");
+
+    const isEmpty = newValue.trim().length < 1;
+    const isFormatInvalid = !phoneRegex.test(newValue);
+    const isLengthInvalid = digitsOnly.length < 8 || digitsOnly.length > 15;
+
     setPhone({
       ...phone,
       text: newValue,
-      error: newValue.trim().length < 1 || !/^\d+$/.test(newValue) || newValue.length < 10 || newValue.length > 15,
-      textError:
-        newValue.trim().length < 1
-          ? "The Phone is required"
-          : !/^\d+$/.test(newValue)
-          ? "The Phone must contain only numbers"
-          : newValue.length < 10 || newValue.length > 15
-          ? "The Phone must be between 10 and 15 digits"
-          : "",
+      error: isEmpty || isFormatInvalid || isLengthInvalid,
+      textError: isEmpty
+        ? "The Phone is required"
+        : isFormatInvalid
+        ? "Invalid phone number. Include country code (e.g. +212 6 12 34 56 78)"
+        : isLengthInvalid
+        ? "The Phone must be between 8 and 15 digits"
+        : "",
     });
   };
-
-
 
   const changePatenteNumberHandler = (e) => {
     const newValue = e.target.value;
@@ -532,28 +539,25 @@ function DetailStore() {
      
  
 
+      const phoneDigitsOnly = phone.text.replace(/\D/g, "");
+      const isPhoneEmpty = phone.text.trim().length < 1;
+      const isPhoneFormatInvalid = !/^\+?[0-9\s\-]+$/.test(phone.text);
+      const isPhoneLengthInvalid = phoneDigitsOnly.length < 8 || phoneDigitsOnly.length > 15;
 
-    
-
-    if (
-      phone.text.trim().length < 1 ||
-      !/^\d+$/.test(phone.text) ||
-      phone.text.length < 10 ||
-      phone.text.length > 15
-    ) {
-      setIsSubmitting(false);
-      setPhone({
-        ...phone,
-        error: true,
-        textError:
-          phone.text.trim().length < 1
+      if (isPhoneEmpty || isPhoneFormatInvalid || isPhoneLengthInvalid) {
+        setIsSubmitting(false);
+        setPhone({
+          ...phone,
+          error: true,
+          textError: isPhoneEmpty
             ? "The Phone is required."
-            : !/^\d+$/.test(phone.text)
-            ? "The Phone must contain only numbers."
-            : "The Phone must be between 10 and 15 digits.",
-      });
-      return;
-    }
+            : isPhoneFormatInvalid
+            ? "Invalid phone number. Include country code (e.g. +212 6 12 34 56 78)."
+            : "The Phone must be between 8 and 15 digits.",
+        });
+        return;
+      }
+
 
     
 

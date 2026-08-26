@@ -38,7 +38,7 @@ function Pricing({ pricing, onPricingChange }) {
               type="text"
               label={t("Phone Number")}
 
-              placeholder="Eg: 0611111111"
+              placeholder="Eg: +212673044836"
               name="phone"
               value={pricing.phone.value}
               onChange={onPricingChange}

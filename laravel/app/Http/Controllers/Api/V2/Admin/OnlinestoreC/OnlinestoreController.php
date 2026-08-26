@@ -287,7 +287,7 @@ class OnlinestoreController extends JsonApiController
         $onlinestore = new Onlinestore();
         $onlinestore->name           = $attrs['name'];
         $onlinestore->meta_description = $attrs['seo'] ?? null;
-        $onlinestore->phone          = preg_replace('/\D/', '', $attrs['phone'] ?? '');
+        $onlinestore->phone = preg_replace('/[^\+0-9]/', '', $attrs['phone'] ?? '');
         $onlinestore->email          = $attrs['email'];
         $onlinestore->category           = $attrs['category'] ?? null;
         $onlinestore->description    = $attrs['description'];
@@ -388,7 +388,7 @@ class OnlinestoreController extends JsonApiController
 
         $description = $request->input('attributes.description');
 
-        $phone = preg_replace('/\D/', '', $request->input('attributes.phone'));
+        $phone = preg_replace('/[^\+0-9]/', '', $request->input('attributes.phone'));
 
         $email = $request->input('attributes.email');
         $category = $request->input('attributes.category');

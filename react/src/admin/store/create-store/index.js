@@ -57,7 +57,7 @@ function CreateStore() {
   const [formValues, setFormValues] = useState({
     name: "",
     seo: "",
-    phone: "0673044836",
+    phone: "+212673044836",
     email: "",
     category: "",
     description: "",
@@ -112,12 +112,16 @@ function CreateStore() {
       return t("The Seo cannot exceed 255 characters.");
     }
 
+    // Updated International Phone Validation
     if (fieldName === "Phone") {
-      if (!/^\d+$/.test(textValue)) {
-        return t("The Phone must contain only numbers.");
+      const phoneRegex = /^\+?[0-9\s\-]+$/;
+      const digitsOnly = textValue.replace(/\D/g, "");
+
+      if (!phoneRegex.test(textValue)) {
+        return t("Invalid phone number. Include country code (e.g. +212 6 12 34 56 78).");
       }
-      if (textValue.length < 10 || textValue.length > 15) {
-        return t("The Phone must be between 10 and 15 digits.");
+      if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+        return t("The Phone must be between 8 and 15 digits.");
       }
     }
 
@@ -288,11 +292,14 @@ function CreateStore() {
       return;
     }
 
+    // 👇 Strip spaces/dashes, keep leading '+' and digits
+    const cleanPhone = formValues.phone.replace(/[^\+0-9]/g, "");
+
     const formData = new FormData();
     formData.append("data[attributes][name]", formValues.name);
     formData.append("data[attributes][category]", formValues.category);
     formData.append("data[attributes][seo]", formValues.seo);
-    formData.append("data[attributes][phone]", formValues.phone);
+    formData.append("data[attributes][phone]", cleanPhone);
     formData.append("data[attributes][email]", formValues.email);
     formData.append("data[attributes][description]", formValues.description);
     formData.append("data[attributes][address]", address.address.value);

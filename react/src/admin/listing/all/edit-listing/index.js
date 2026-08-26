@@ -771,12 +771,14 @@ function EditListing() {
 
 
   const handlePricingChange = (e, nameOverride, valueOverride) => {
-    // Determine name and value based on event or provided overrides (for select inputs)
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
-  
-    
-  
+
+    // Phone validation helpers: allows leading '+', spaces, dashes
+    const phoneRegex = /^\+?[0-9\s\-]+$/;
+    const digitsOnly = value.replace(/\D/g, ""); // Strip non-digits to count length
+    const isPhoneValid = phoneRegex.test(value) && digitsOnly.length >= 8 && digitsOnly.length <= 15;
+
     setPricing((prevPricing) => ({
       ...prevPricing,
       [name]: {
@@ -784,15 +786,15 @@ function EditListing() {
         value: value,
         error:
           value.trim().length === 0 ||
-          (name === "price" && (isNaN(value) || Number(value) <= 0)) || // Price must be a positive number
-          (name === "phone" && (!/^\d+$/.test(value) || value.length < 10 || value.length > 15)), // Phone validation
+          (name === "price" && (isNaN(value) || Number(value) <= 0)) ||
+          (name === "phone" && !isPhoneValid),
         textError:
           value.trim().length === 0
             ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
             : name === "price" && (isNaN(value) || Number(value) <= 0)
             ? "Price must be a positive number."
-            : name === "phone" && (!/^\d+$/.test(value) || value.length < 10 || value.length > 15)
-            ? "Phone must be a number between 10 and 15 digits."
+            : name === "phone" && !isPhoneValid
+            ? "Invalid phone number. Include country code (e.g. +212 6 12 34 56 78)."
             : "",
       },
     }));
@@ -2292,31 +2294,31 @@ function EditListing() {
       return;
     }
     
-    if (
-      safeTrim(pricing.phone.value).length < 1 ||
-      !/^\d+$/.test(pricing.phone.value) ||
-      pricing.phone.value.length < 10 ||
-      pricing.phone.value.length > 15
-    ) {
-      setIsSubmitting(false);
+   
+    const phoneDigitsOnly = pricing.phone.value.replace(/\D/g, "");
+    const isPhoneValidOnSubmit =
+      /^\+?[0-9\s\-]+$/.test(pricing.phone.value) &&
+      phoneDigitsOnly.length >= 8 &&
+      phoneDigitsOnly.length <= 15;
+      
     
+
+    if (pricing.phone.value.trim().length < 1 || !isPhoneValidOnSubmit) {
+      setIsSubmitting(false);
+
       setPricing((prevPricing) => ({
         ...prevPricing,
         phone: {
           ...prevPricing.phone,
           error: true,
-          textError: safeTrim(pricing.phone.value).length < 1
-            ? "Phone number is required."
-            : !/^\d+$/.test(pricing.phone.value)
-            ? "Phone number must contain only digits."
-            : pricing.phone.value.length < 10 || pricing.phone.value.length > 15
-            ? "Phone number must be between 10 and 15 digits."
-            : "",
+          textError:
+            pricing.phone.value.trim().length < 1
+              ? "Phone number is required."
+              : "Invalid phone number. Include country code (e.g. +212673044836).",
         },
       }));
       return;
     }
-    
 
 
 

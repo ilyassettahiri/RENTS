@@ -48,12 +48,7 @@ const CheckoutSchema = Yup.object().shape({
     nationality: Yup.string().required('Nationality is required'),
     city: Yup.string().required('Current city in Morocco is required'),
 
-    phoneNumber: Yup.string()
-      .required('Phone number is required')
-      .matches(
-        /^\+[\d\s()\-]{7,20}$/,
-        'Phone number must include country code (e.g., +49 1512 3456789)'
-      ),
+    phoneNumber: Yup.string().required('Phone number is required').matches(/^\+[\d\s()-]{7,20}$/,'Phone number must include country code (e.g., +49 1512 3456789)'),
 
     email: Yup.string().required('Email is required').email('Email is invalid'),
     fullAddress: Yup.string().required('Moroccan stay name or drop-off location is required'),

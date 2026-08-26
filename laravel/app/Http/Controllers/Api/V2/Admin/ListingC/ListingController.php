@@ -232,6 +232,7 @@ class ListingController extends JsonApiController
 
         $onlinestore_id = $userstore ? $userstore->id : 0;
 
+
         // Validate the request
         $request->validate([
             'data.attributes.category' => 'required|string',
@@ -444,8 +445,7 @@ class ListingController extends JsonApiController
         $startdate = $request->input('data.attributes.startdate');
         $enddate = $request->input('data.attributes.enddate');
         $price = $request->input('data.attributes.price');
-        $phone = preg_replace('/\D/', '', $request->input('data.attributes.phone'));
-
+        $phone = preg_replace('/[^\+0-9]/', '', $request->input('data.attributes.phone'));
         $url = $this->generateUrl($title);
 
 
@@ -2356,7 +2356,8 @@ class ListingController extends JsonApiController
         $enddate = $request->input('attributes.enddate');
         $price = $request->input('attributes.price');
 
-        $phone = preg_replace('/\D/', '', $request->input('attributes.phone'));
+
+        $phone = preg_replace('/[^\+0-9]/', '', $request->input('data.attributes.phone'));
         $currency = $request->input('attributes.currency');
 
         $per = $request->input('attributes.per');

@@ -37,7 +37,7 @@ function Register() {
     confirmPass: "",
     agree: true,
     streetAddress: "",
-    phoneNumber: "",
+    phoneNumber: "+212673044836", // 👈 Default international phone value
     city: "",
     zipCode: "",
     country: "Morocco",
@@ -94,7 +94,10 @@ function Register() {
     }
 
     const phone = inputs.phoneNumber.trim();
-    if (phone.length < 10 || phone.length > 15 || !/^\d+$/.test(phone)) {
+    const phoneDigitsOnly = phone.replace(/\D/g, "");
+    const isValidPhone = /^\+?[0-9\s\-]+$/.test(phone) && phoneDigitsOnly.length >= 8 && phoneDigitsOnly.length <= 15;
+
+    if (!isValidPhone) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, phoneNumberError: true }));
       return;
@@ -158,15 +161,18 @@ function Register() {
     const fName = inputs.firstName.trim();
     const lName = inputs.lastName.trim();
 
+    // Clean phone number: retains '+' and digits, strips spaces/dashes
+    const cleanPhone = inputs.phoneNumber.replace(/[^\+0-9]/g, "");
+
     // Standardized database mapping configuration
     const myData = {
-      name: `${fName} ${lName}`, // Synthesized full name key
+      name: `${fName} ${lName}`,
       first_name: fName,
       last_name: lName,
       email: inputs.email.trim(),
       password: inputs.password,
       password_confirmation: inputs.confirmPass,
-      phone_number: inputs.phoneNumber.trim(),
+      phone_number: cleanPhone, // 👈 Cleaned payload (+212673044836)
       gender: inputs.gender,
       age: parseAge,
       address: inputs.streetAddress.trim(),
@@ -214,7 +220,8 @@ function Register() {
               {/* Identity Details */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="First Name"
+                  label={t("First Name")}
+                  placeholder="Eg: Youssef"
                   name="firstName"
                   value={inputs.firstName}
                   onChange={changeHandler}
@@ -229,7 +236,8 @@ function Register() {
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Last Name"
+                  label={t("Last Name")}
+                  placeholder="Eg: Benali"
                   name="lastName"
                   value={inputs.lastName}
                   onChange={changeHandler}
@@ -245,7 +253,8 @@ function Register() {
               {/* Contact Information */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Phone Number"
+                  label={t("Phone Number")}
+                  placeholder="Eg: +212 6 12 34 56 78"
                   inputProps={{ type: "tel" }}
                   name="phoneNumber"
                   value={inputs.phoneNumber}
@@ -254,14 +263,15 @@ function Register() {
                 />
                 {errors.phoneNumberError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Phone must be numbers between 10 and 15 digits.")}
+                    {t("Invalid phone number. Include country code (e.g. +212 6 12 34 56 78).")}
                   </SoftTypography>
                 )}
               </Grid>
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Email Address"
+                  label={t("Email Address")}
+                  placeholder="Eg: seller@rents.ma"
                   inputProps={{ type: "email" }}
                   name="email"
                   value={inputs.email}
@@ -304,7 +314,8 @@ function Register() {
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Age"
+                  label={t("Age")}
+                  placeholder="Eg: 28"
                   inputProps={{ type: "number", min: "18", max: "100" }}
                   name="age"
                   value={inputs.age}
@@ -360,7 +371,8 @@ function Register() {
               {/* Location Matrix */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Street Address"
+                  label={t("Street Address")}
+                  placeholder="Eg: Boulevard Zerktouni"
                   name="streetAddress"
                   value={inputs.streetAddress}
                   onChange={changeHandler}
@@ -375,7 +387,8 @@ function Register() {
 
               <Grid item xs={12} sm={3}>
                 <FormField
-                  placeholder="City"
+                  label={t("City")}
+                  placeholder="Eg: Taghazout"
                   name="city"
                   value={inputs.city}
                   onChange={changeHandler}
@@ -390,7 +403,8 @@ function Register() {
 
               <Grid item xs={12} sm={3}>
                 <FormField
-                  placeholder="Zip Code"
+                  label={t("Zip Code")}
+                  placeholder="Eg: 80000"
                   name="zipCode"
                   value={inputs.zipCode}
                   onChange={changeHandler}
@@ -405,7 +419,8 @@ function Register() {
 
               <Grid item xs={12}>
                 <FormField
-                  placeholder="Country"
+                  label={t("Country")}
+                  placeholder="Eg: Morocco"
                   name="country"
                   value={inputs.country}
                   onChange={changeHandler}

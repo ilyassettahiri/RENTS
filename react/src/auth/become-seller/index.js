@@ -38,7 +38,7 @@ function BecomeSeller() {
     firstName: "",
     lastName: "",
     email: "",
-    phoneNumber: "",
+    phoneNumber: "+212673044836",
     nationality: "",
     age: "",
     streetAddress: "",
@@ -61,13 +61,12 @@ function BecomeSeller() {
     submissionError: false,
   });
 
-  // 1. Fetch current profile and pre-fill existing customer information along with user ID
+  // Fetch current profile and pre-fill existing customer information along with user ID
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await AuthService.getProfile();
         
-        // Extract user ID and attributes safely
         const currentUserId = response?.data?.id || response?.id || null;
         const attrs = response?.data?.attributes || response?.data || {};
 
@@ -80,7 +79,7 @@ function BecomeSeller() {
           firstName: attrs.first_name || attrs.name?.split(" ")[0] || "",
           lastName: attrs.last_name || attrs.name?.split(" ").slice(1).join(" ") || "",
           email: attrs.email || "",
-          phoneNumber: attrs.phone_number || attrs.phone || "",
+          phoneNumber: attrs.phone_number || attrs.phone || "+212673044836",
           nationality: attrs.nationality || "",
           age: attrs.age || "",
           streetAddress: attrs.address || attrs.street_address || "",
@@ -114,7 +113,6 @@ function BecomeSeller() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Validation Rules for Missing/Required Parameters
     if (!inputs.agree) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, agreeError: true }));
@@ -133,15 +131,20 @@ function BecomeSeller() {
       return;
     }
 
-    if (inputs.streetAddress.trim().length === 0) {
+    // International Phone Number Validation (E.164: + prefix, digits, spaces, hyphens, 8-15 digits)
+    const phone = inputs.phoneNumber.trim();
+    const phoneDigitsOnly = phone.replace(/\D/g, "");
+    const isValidPhone = /^\+?[0-9\s\-]+$/.test(phone) && phoneDigitsOnly.length >= 8 && phoneDigitsOnly.length <= 15;
+
+    if (!isValidPhone) {
       setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, streetAddressError: true }));
+      setErrors((prev) => ({ ...prev, phoneNumberError: true }));
       return;
     }
 
-    if (inputs.phoneNumber.trim().length === 0) {
+    if (inputs.streetAddress.trim().length === 0) {
       setIsSubmitting(false);
-      setErrors((prev) => ({ ...prev, phoneNumberError: true }));
+      setErrors((prev) => ({ ...prev, streetAddressError: true }));
       return;
     }
 
@@ -158,14 +161,14 @@ function BecomeSeller() {
     }
 
     const fullName = `${inputs.firstName.trim()} ${inputs.lastName.trim()}`;
+    const cleanPhone = inputs.phoneNumber.replace(/[^\+0-9]/g, "");
 
-    // Flattened data object for multi-tenant vendor conversion
     const myData = {
       name: fullName,
       first_name: inputs.firstName.trim(),
       last_name: inputs.lastName.trim(),
       email: inputs.email.trim(),
-      phone_number: inputs.phoneNumber.trim(),
+      phone_number: cleanPhone,
       nationality: inputs.nationality.trim(),
       age: inputs.age ? Number(inputs.age) : null,
       street_address: inputs.streetAddress.trim(),
@@ -175,14 +178,12 @@ function BecomeSeller() {
     };
 
     try {
-      // Execute patch endpoint using payload and user ID
       await CrudService.becomeSeller(myData, userId);
 
       if (authContext.setIsAuthenticated) {
         authContext.setIsAuthenticated(true);
       }
       
-      // Redirect directly to vendor operational dashboard
       navigate("/dashboard");
     } catch (err) {
       setIsSubmitting(false);
@@ -215,28 +216,45 @@ function BecomeSeller() {
           <SoftBox component="form" role="form" onSubmit={submitHandler}>
             <Grid container spacing={3}>
               
-              {/* Existing User Demographics (Read-only / Pre-filled) */}
+              {/* Identity Matrix */}
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder={t("First Name")}
+                  label={t("First Name")}
+                  placeholder="Eg: Youssef"
                   name="firstName"
                   value={inputs.firstName}
                   onChange={changeHandler}
                   error={errors.firstNameError}
                 />
+                {errors.firstNameError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {t("First name is required.")}
+                  </SoftTypography>
+                )}
               </Grid>
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder={t("Last Name")}
+                  label={t("Last Name")}
+                  placeholder="Eg: Benali"
                   name="lastName"
                   value={inputs.lastName}
                   onChange={changeHandler}
                   error={errors.lastNameError}
                 />
+                {errors.lastNameError && (
+                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    {t("Last name is required.")}
+                  </SoftTypography>
+                )}
               </Grid>
 
               <Grid item xs={12} sm={6}>
+                <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                  <SoftTypography component="label" variant="caption" fontWeight="bold">
+                    {t("Email Address")}
+                  </SoftTypography>
+                </SoftBox>
                 <SoftInput 
                   type="email"
                   fullWidth
@@ -244,13 +262,14 @@ function BecomeSeller() {
                   value={inputs.email}
                   onChange={changeHandler}
                   disabled
-                  placeholder="Email Address"
+                  placeholder="Eg: seller@rents.ma"
                 />
               </Grid>
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Phone Number"
+                  label={t("Phone Number")}
+                  placeholder="Eg: +212 6 12 34 56 78"
                   inputProps={{ type: "tel" }}
                   name="phoneNumber"
                   value={inputs.phoneNumber}
@@ -259,15 +278,16 @@ function BecomeSeller() {
                 />
                 {errors.phoneNumberError && (
                   <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Valid phone number is required.")}
+                    {t("Invalid phone number. Include country code (e.g. +212 6 12 34 56 78).")}
                   </SoftTypography>
                 )}
               </Grid>
 
-              {/* Missing Fleet Location Specifications */}
+              {/* Fleet Location Details */}
               <Grid item xs={12} sm={8}>
                 <FormField
-                  placeholder={t("Street / Shop Address")}
+                  label={t("Street / Shop Address")}
+                  placeholder="Eg: Boulevard Zerktouni"
                   name="streetAddress"
                   value={inputs.streetAddress}
                   onChange={changeHandler}
@@ -282,7 +302,8 @@ function BecomeSeller() {
 
               <Grid item xs={12} sm={4}>
                 <FormField
-                  placeholder="City"
+                  label={t("City")}
+                  placeholder="Eg: Taghazout"
                   name="city"
                   value={inputs.city}
                   onChange={changeHandler}
@@ -297,7 +318,8 @@ function BecomeSeller() {
 
               <Grid item xs={12} sm={6}>
                 <FormField
-                  placeholder="Zip Code"
+                  label={t("Zip Code")}
+                  placeholder="Eg: 80000"
                   name="zipCode"
                   value={inputs.zipCode}
                   onChange={changeHandler}
@@ -311,8 +333,12 @@ function BecomeSeller() {
               </Grid>
 
               <Grid item xs={12} sm={6}>
+                <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                  <SoftTypography component="label" variant="caption" fontWeight="bold">
+                    {t("Country")}
+                  </SoftTypography>
+                </SoftBox>
                 <SoftSelect
-                  label={t("Country")}
                   placeholder={t("Country")}
                   options={[
                     { value: "Morocco", label: "Morocco" },
