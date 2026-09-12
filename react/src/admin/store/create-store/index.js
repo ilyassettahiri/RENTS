@@ -112,7 +112,7 @@ function CreateStore() {
       return t("The Seo cannot exceed 255 characters.");
     }
 
-    // Updated International Phone Validation
+    // International Phone Validation (allows country code +, spaces, hyphens, and 8-15 digits)
     if (fieldName === "Phone") {
       const phoneRegex = /^\+?[0-9\s\-]+$/;
       const digitsOnly = textValue.replace(/\D/g, "");
@@ -133,35 +133,26 @@ function CreateStore() {
       return t(`The ${fieldName} cannot exceed 255 characters.`);
     }
 
-    if (fieldName === "Phone") {
-      if (!/^\d+$/.test(textValue)) {
-        return t("The Phone must contain only numbers.");
-      }
-      if (textValue.length < 10 || textValue.length > 15) {
-        return t("The Phone must be between 10 and 15 digits.");
-      }
-    }
-
     return "";
   };
 
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormValues((prev) => ({ ...prev, [name]: value }));
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormValues((prev) => ({ ...prev, [name]: value }));
 
-        const readableLabels = {
-          name: "Store Name",
-          seo: "Seo",
-          phone: "Phone",
-          email: "Email",
-          patente_number: "Patente Number",
-          cin_passport: "CIN/Passport",
-          legal_document: "ICE / Legal Document",
-        };
+    const readableLabels = {
+      name: "Store Name",
+      seo: "Seo",
+      phone: "Phone",
+      email: "Email",
+      patente_number: "Patente Number",
+      cin_passport: "CIN/Passport",
+      legal_document: "ICE / Legal Document",
+    };
 
-        const label = readableLabels[name] || name;
-        setErrors((prev) => ({ ...prev, [name]: validateField(label, value) }));
-      };
+    const label = readableLabels[name] || name;
+    setErrors((prev) => ({ ...prev, [name]: validateField(label, value) }));
+  };
 
   const handleCategoryChange = (selectedOption) => {
     const val = selectedOption ? selectedOption.value : "";
@@ -231,17 +222,17 @@ function CreateStore() {
     e.preventDefault();
     setIsSubmitting(true);
 
-      const formErrors = {
-        name: validateField("Store Name", formValues.name),
-        seo: validateField("Seo", formValues.seo),
-        category: formValues.category ? "" : t("A category must be selected."),
-        phone: validateField("Phone", formValues.phone),
-        email: validateField("Email", formValues.email),
-        patente_number: validateField("Patente Number", formValues.patente_number),
-        cin_passport: validateField("CIN/Passport", formValues.cin_passport),
-        legal_document: validateField("ICE / Legal Document", formValues.legal_document),
-        description: "",
-      };
+    const formErrors = {
+      name: validateField("Store Name", formValues.name),
+      seo: validateField("Seo", formValues.seo),
+      category: formValues.category ? "" : t("A category must be selected."),
+      phone: validateField("Phone", formValues.phone),
+      email: validateField("Email", formValues.email),
+      patente_number: validateField("Patente Number", formValues.patente_number),
+      cin_passport: validateField("CIN/Passport", formValues.cin_passport),
+      legal_document: validateField("ICE / Legal Document", formValues.legal_document),
+      description: "",
+    };
 
     // Description validation
     const descNoTags = formValues.description.replace(/(<([^>]+)>)/gi, "").trim();
@@ -292,7 +283,7 @@ function CreateStore() {
       return;
     }
 
-    // 👇 Strip spaces/dashes, keep leading '+' and digits
+    // Strip spaces/dashes, keep leading '+' and digits
     const cleanPhone = formValues.phone.replace(/[^\+0-9]/g, "");
 
     const formData = new FormData();
@@ -418,9 +409,9 @@ function CreateStore() {
                   <Grid item xs={12} sm={6}>
                     <SoftBox p={1}>
                       <FormField
-                        type="text"
+                        type="tel"
                         label={t("Phone")}
-                        placeholder="Eg: 0611111111"
+                        placeholder="Eg: +212673044836"
                         name="phone"
                         value={formValues.phone}
                         onChange={handleInputChange}
@@ -454,19 +445,8 @@ function CreateStore() {
                 </Grid>
               </SoftBox>
 
-
-
-
-
-
-
-
-
-
-
               {/* Legal & Verification Details Section */}
               <SoftBox mt={3}>
-                
                 <Grid container spacing={3}>
                   <Grid item xs={12} sm={4}>
                     <SoftBox p={1}>
@@ -525,14 +505,6 @@ function CreateStore() {
                 </Grid>
               </SoftBox>
 
-
-
-
-
-
-
-
-
               <SoftBox mt={2}>
                 <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                   <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
@@ -552,10 +524,6 @@ function CreateStore() {
               </SoftBox>
             </SoftBox>
 
-
-
-
-
             <SoftBox p={3}>
               <FormField
                 type="text"
@@ -573,13 +541,9 @@ function CreateStore() {
               )}
             </SoftBox>
 
-
-
           </Card>
         </Grid>
       </Grid>
-
-      
 
       <Grid container justifyContent="center">
         <Grid item xs={12} lg={12}>

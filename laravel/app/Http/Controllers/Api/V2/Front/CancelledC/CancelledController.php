@@ -208,76 +208,59 @@ class CancelledController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
-        $listings = Listing::all();
-        $stores = Onlinestore::all();
-        $articles = Article::all();
 
 
+        // 1. Fetch all listings with valid URL and city
+        $listings = Listing::query()
+            ->whereNotNull('url')
+            ->whereNotNull('city')
+            ->select(['id', 'category', 'url', 'city', 'updated_at'])
+            ->get()
+            ->map(fn ($listing) => [
+                'type' => 'listings',
+                'id' => $listing->id,
+                'attributes' => [
+                    'category' => $listing->category,
+                    'url' => $listing->url,
+                    'city' => $listing->city,
+                    'updated_at' => $listing->updated_at?->toIso8601String(),
+                ],
+            ]);
 
+        // 2. Fetch all stores with valid URL
+        $stores = Onlinestore::query()
+            ->whereNotNull('url')
+            ->select(['id', 'url', 'updated_at'])
+            ->get()
+            ->map(fn ($store) => [
+                'type' => 'stores',
+                'id' => $store->id,
+                'attributes' => [
+                    'url' => $store->url,
+                    'updated_at' => $store->updated_at?->toIso8601String(),
+                ],
+            ]);
 
+        // 3. Fetch all articles with valid URL
+        $articles = Article::query()
+            ->whereNotNull('url')
+            ->select(['id', 'url', 'updated_at'])
+            ->get()
+            ->map(fn ($article) => [
+                'type' => 'articles',
+                'id' => $article->id,
+                'attributes' => [
+                    'url' => $article->url,
+                    'updated_at' => $article->updated_at?->toIso8601String(),
+                ],
+            ]);
 
-
-
-        // Ensure JSON:API compliance
         return response()->json([
-            'listings' => $listings->map(function ($listing) {
-
-
-                return [
-                    'type' => 'listings',
-                    'id' => $listing->id,
-                    'attributes' => [
-                        'category' => $listing->category,
-                        'url' => $listing->url,
-                        'title' => $listing->title,
-                        'city' => $listing->city,
-                        'price' => $listing->price,
-
-                        'status' => $listing->status,
-                        'picture' => $listing->picture,
-                        'id' => $listing->id,
-                        'user_id' => $listing->user_id,
-                        'created_at' => $listing->created_at,
-                        'updated_at' => $listing->updated_at,
-                    ],
-                    'relationships' => [
-                        'user' => [
-                            'data' => [
-                                'type' => 'users',
-                                'id' => $listing->user_id,
-                            ],
-                        ],
-                    ],
-                ];
-            }),
-            'stores' => $stores->map(function ($store) {
-                return [
-                    'type' => 'stores',
-                    'id' => $store->id,
-                    'attributes' => [
-                        'url' => $store->url,
-                        'name' => $store->name,
-                        'created_at' => $store->created_at,
-                        'updated_at' => $store->updated_at,
-                    ],
-                ];
-            }),
-            'articles' => $articles->map(function ($article) {
-                return [
-                    'type' => 'articles',
-                    'id' => $article->id,
-                    'attributes' => [
-                        'url' => $article->url,
-                        'title' => $article->title,
-                        'created_at' => $article->created_at,
-                        'updated_at' => $article->updated_at,
-                        'image' => $article->thumb,
-                        'content' => $article->content,
-
-                    ],
-                ];
-            }),
+            'listings' => $listings,
+            'stores'   => $stores,
+            'articles' => $articles,
         ]);
+
     }
 
 

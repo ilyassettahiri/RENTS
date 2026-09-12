@@ -11,16 +11,17 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
-import FormField from "admin/components/FormFieldCollap";
+import FormField from "admin/components/FormField";
+import SoftSelect from "components/SoftSelect";
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import Separator from "auth/components/Separator";
 import Socials from "auth/components/Socials";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
 
-const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
+const imagePath = process.env.REACT_APP_IMAGE_PATH || "";
 const curved6 = `${imagePath}/curved-images/curved9.jpg`;
 export { curved6 };
 
@@ -37,7 +38,7 @@ function Register() {
     confirmPass: "",
     agree: true,
     streetAddress: "",
-    phoneNumber: "+212673044836", // 👈 Default international phone value
+    phoneNumber: "+212673044836",
     city: "",
     zipCode: "",
     country: "Morocco",
@@ -68,10 +69,20 @@ function Register() {
     const resolvedValue = type === "checkbox" ? checked : value;
 
     setInputs((prev) => ({ ...prev, [name]: resolvedValue }));
-    setErrors((prev) => ({ 
-      ...prev, 
+    setErrors((prev) => ({
+      ...prev,
       [`${name}Error`]: false,
-      emailTaken: false 
+      emailTaken: false,
+    }));
+  };
+
+  // Dedicated change handler for SoftSelect component
+  const handleGenderChange = (selectedOption) => {
+    const genderValue = selectedOption ? selectedOption.value : "";
+    setInputs((prev) => ({ ...prev, gender: genderValue }));
+    setErrors((prev) => ({
+      ...prev,
+      genderError: !genderValue,
     }));
   };
 
@@ -95,7 +106,10 @@ function Register() {
 
     const phone = inputs.phoneNumber.trim();
     const phoneDigitsOnly = phone.replace(/\D/g, "");
-    const isValidPhone = /^\+?[0-9\s\-]+$/.test(phone) && phoneDigitsOnly.length >= 8 && phoneDigitsOnly.length <= 15;
+    const isValidPhone =
+      /^\+?[0-9\s\-]+$/.test(phone) &&
+      phoneDigitsOnly.length >= 8 &&
+      phoneDigitsOnly.length <= 15;
 
     if (!isValidPhone) {
       setIsSubmitting(false);
@@ -103,7 +117,10 @@ function Register() {
       return;
     }
 
-    if (inputs.email.trim().length === 0 || !inputs.email.trim().match(mailFormat)) {
+    if (
+      inputs.email.trim().length === 0 ||
+      !inputs.email.trim().match(mailFormat)
+    ) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, emailError: true }));
       return;
@@ -134,7 +151,10 @@ function Register() {
       return;
     }
 
-    if (inputs.streetAddress.trim().length === 0 || inputs.streetAddress.length > 255) {
+    if (
+      inputs.streetAddress.trim().length === 0 ||
+      inputs.streetAddress.length > 255
+    ) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, streetAddressError: true }));
       return;
@@ -145,7 +165,7 @@ function Register() {
       setErrors((prev) => ({ ...prev, cityError: true }));
       return;
     }
-    
+
     if (inputs.zipCode.trim().length === 0 || !/^\d+$/.test(inputs.zipCode)) {
       setIsSubmitting(false);
       setErrors((prev) => ({ ...prev, zipCodeError: true }));
@@ -172,7 +192,7 @@ function Register() {
       email: inputs.email.trim(),
       password: inputs.password,
       password_confirmation: inputs.confirmPass,
-      phone_number: cleanPhone, // 👈 Cleaned payload (+212673044836)
+      phone_number: cleanPhone,
       gender: inputs.gender,
       age: parseAge,
       address: inputs.streetAddress.trim(),
@@ -216,7 +236,6 @@ function Register() {
         <SoftBox pt={2} pb={3} px={3}>
           <SoftBox component="form" role="form" onSubmit={submitHandler}>
             <Grid container spacing={3}>
-              
               {/* Identity Details */}
               <Grid item xs={12} sm={6}>
                 <FormField
@@ -228,7 +247,12 @@ function Register() {
                   error={errors.firstNameError}
                 />
                 {errors.firstNameError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     {t("First name is required (2-30 chars).")}
                   </SoftTypography>
                 )}
@@ -244,7 +268,12 @@ function Register() {
                   error={errors.lastNameError}
                 />
                 {errors.lastNameError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     {t("Last name is required (2-30 chars).")}
                   </SoftTypography>
                 )}
@@ -262,8 +291,15 @@ function Register() {
                   error={errors.phoneNumberError}
                 />
                 {errors.phoneNumberError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Invalid phone number. Include country code (e.g. +212 6 12 34 56 78).")}
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
+                    {t(
+                      "Invalid phone number. Include country code (e.g. +212 6 12 34 56 78)."
+                    )}
                   </SoftTypography>
                 )}
               </Grid>
@@ -279,12 +315,22 @@ function Register() {
                   error={errors.emailError}
                 />
                 {errors.emailError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     Please provide a valid email address.
                   </SoftTypography>
                 )}
                 {errors.emailTaken && (
-                  <SoftTypography variant="caption" color="error" fontWeight="medium" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="medium"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     This email address has already been taken.
                   </SoftTypography>
                 )}
@@ -292,21 +338,40 @@ function Register() {
 
               {/* Demographics */}
               <Grid item xs={12} sm={6}>
-                <SoftInput
-                  select
-                  name="gender"
-                  value={inputs.gender}
-                  onChange={changeHandler}
-                  error={errors.genderError}
-                  native
+                <SoftTypography
+                  component="label"
+                  variant="caption"
+                  fontWeight="bold"
+                  textTransform="capitalize"
                 >
-                  <option value="">Select Gender</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
-                </SoftInput>
+                  {t("Gender")}{" "}
+                  <span style={{ color: "red" }}> * </span>
+                </SoftTypography>
+
+                <SoftSelect
+                  placeholder={t("Select gender")}
+                  value={
+                    inputs.gender
+                      ? {
+                          value: inputs.gender,
+                          label: inputs.gender === "male" ? t("Male") : t("Female"),
+                        }
+                      : null
+                  }
+                  options={[
+                    { value: "male", label: t("Male") },
+                    { value: "female", label: t("Female") },
+                  ]}
+                  onChange={handleGenderChange}
+                  error={errors.genderError}
+                />
                 {errors.genderError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     Please select your gender.
                   </SoftTypography>
                 )}
@@ -323,16 +388,30 @@ function Register() {
                   error={errors.ageError}
                 />
                 {errors.ageError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     Must be a valid number (18 or older).
                   </SoftTypography>
                 )}
               </Grid>
 
               {/* Credentials */}
-              <Grid item xs={12} sm={6}>    
+              <Grid item xs={12} sm={6}>
+                <SoftTypography
+                  component="label"
+                  variant="caption"
+                  fontWeight="bold"
+                  textTransform="capitalize"
+                >
+                  {t("Password")}{" "}
+                  <span style={{ color: "red" }}> * </span>
+                </SoftTypography>
                 <SoftBox>
-                  <SoftInput 
+                  <SoftInput
                     placeholder="Password"
                     type="password"
                     fullWidth
@@ -342,16 +421,31 @@ function Register() {
                     error={errors.passwordError}
                   />
                   {errors.passwordError && (
-                    <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    <SoftTypography
+                      variant="caption"
+                      color="error"
+                      fontWeight="light"
+                      sx={{ mt: 0.5, display: "block" }}
+                    >
                       Password must be at least 8 characters.
                     </SoftTypography>
                   )}
                 </SoftBox>
               </Grid>
 
-              <Grid item xs={12} sm={6}> 
+              <Grid item xs={12} sm={6}>
+                <SoftTypography
+                  component="label"
+                  variant="caption"
+                  fontWeight="bold"
+                  textTransform="capitalize"
+                >
+                  {t("Confirm Password")}{" "}
+                  <span style={{ color: "red" }}> * </span>
+                </SoftTypography>
+
                 <SoftBox>
-                  <SoftInput 
+                  <SoftInput
                     placeholder="Confirm Password"
                     type="password"
                     fullWidth
@@ -361,7 +455,12 @@ function Register() {
                     error={errors.confirmPassError}
                   />
                   {errors.confirmPassError && (
-                    <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                    <SoftTypography
+                      variant="caption"
+                      color="error"
+                      fontWeight="light"
+                      sx={{ mt: 0.5, display: "block" }}
+                    >
                       The passwords must match.
                     </SoftTypography>
                   )}
@@ -379,7 +478,12 @@ function Register() {
                   error={errors.streetAddressError}
                 />
                 {errors.streetAddressError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     {t("Address is required.")}
                   </SoftTypography>
                 )}
@@ -395,7 +499,12 @@ function Register() {
                   error={errors.cityError}
                 />
                 {errors.cityError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     {t("City is required.")}
                   </SoftTypography>
                 )}
@@ -411,35 +520,24 @@ function Register() {
                   error={errors.zipCodeError}
                 />
                 {errors.zipCodeError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
+                  <SoftTypography
+                    variant="caption"
+                    color="error"
+                    fontWeight="light"
+                    sx={{ mt: 0.5, display: "block" }}
+                  >
                     {t("Zip Code is required.")}
                   </SoftTypography>
                 )}
               </Grid>
 
               <Grid item xs={12}>
-                <FormField
-                  label={t("Country")}
-                  placeholder="Eg: Morocco"
-                  name="country"
-                  value={inputs.country}
-                  onChange={changeHandler}
-                  error={errors.countryError}
-                />
-                {errors.countryError && (
-                  <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                    {t("Country is required.")}
-                  </SoftTypography>
-                )}
-              </Grid>
-
-              <Grid item xs={12}>
                 <SoftBox mt={2}>
-                  <SoftButton 
-                    sx={{ py: 2 }} 
-                    variant="gradient" 
-                    color="info" 
-                    fullWidth 
+                  <SoftButton
+                    sx={{ py: 2 }}
+                    variant="gradient"
+                    color="info"
+                    fullWidth
                     type="submit"
                     disabled={isSubmitting}
                   >
