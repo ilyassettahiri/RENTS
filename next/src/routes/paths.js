@@ -38,11 +38,6 @@ export const paths = (lang = 'en') => ({
     list: `/${lang}/tours`,
   },
 
-  excursions: {
-
-    page: `/${lang}/excursion`,
-    list: `/${lang}/excursions`,
-  },
 
 
   activities: {

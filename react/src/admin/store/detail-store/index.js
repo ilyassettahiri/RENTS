@@ -39,7 +39,6 @@ const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
@@ -67,7 +66,6 @@ export {
   ActivitiesIcon,
   
  
-  ExcursionsIcon,
   
   ServicesIcon,
  
@@ -904,7 +902,6 @@ function DetailStore() {
                                                 
                                             { value: "services", label: t("Services"), icon: ServicesIcon },
                                                                             
-                                            { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                                                             
                                             { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                                 

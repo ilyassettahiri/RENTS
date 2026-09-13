@@ -368,7 +368,7 @@ JsonApiRoute::server('v2')
 */
 Route::prefix('v2')->group(function () {
 
-    // HIGH-TRAFFIC CACHED FEEDS: Bypasses heavy database computations
+    // HIGH-TRAFFIC STATIC FEEDS: Safe for public HTTP browser caching
     Route::middleware('cache.headers:public;max_age=600;etag')->group(function () {
         Route::get('home', [HomeController::class, 'index']);
         Route::get('service', [ServiceController::class, 'index']);
@@ -378,46 +378,43 @@ Route::prefix('v2')->group(function () {
         Route::get('business', [BusinessController::class, 'index']);
     });
 
-    // SEARCH CRITICAL SHORT CACHING: Prevents query abuse during fast user typing
-    Route::middleware('cache.headers:public;max_age=60;etag')->group(function () {
-        Route::get('search', [SearchController::class, 'getSearchListings']);
-        Route::get('service/search', [SearchServiceController::class, 'getSearchServiceListings']);
-        Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
-        Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
-        Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
-        Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
+    // DYNAMIC SEARCH ROUTES: Publicly accessible without HTTP proxy header caching
+    Route::get('search', [SearchController::class, 'getSearchListings']);
+    Route::get('service/search', [SearchServiceController::class, 'getSearchServiceListings']);
+    Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
+    Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
+    Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
+    Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
 
-        // Localized geo-searches
-        Route::get('search/{city}', [SearchController::class, 'getSearchCity']);
-        Route::get('search/{city}/{category}', [SearchController::class, 'getSearchCategory']);
-        Route::get('search/{city}/{category}/{type}', [SearchController::class, 'getSearchType']);
+    // Localized geo-searches
+    Route::get('search/{city}', [SearchController::class, 'getSearchCity']);
+    Route::get('search/{city}/{category}', [SearchController::class, 'getSearchCategory']);
+    Route::get('search/{city}/{category}/{type}', [SearchController::class, 'getSearchType']);
 
-        Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
-        Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
+    Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
+    Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
 
-        Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
-        Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
+    Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
+    Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
 
-        Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
-        Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
+    Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
+    Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
 
-        Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
-        Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
-    });
+    Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
+    Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
 
-    // Catalog details & profiles (Keep real-time accurate for checkouts)
+    // Catalog details & profiles
     Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListingsFront']);
     Route::get('listingpic/{category}/{url}', [DetailListingFrontController::class, 'getListingpic']);
     Route::get('stores/{url}', [StoreController::class, 'getStore']);
 
-    // CMS & Dynamic SEO content hubs (Case-sensitive controllers verified)
+    // CMS & Dynamic SEO content hubs
     Route::get('article/{url}', [ArticleController::class, 'getArticle']);
     Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
     Route::get('blogsdata', [DetailBlogController::class, 'index']);
 
     Route::get('checkoutdetails/{category}/{url}', [ReservationFrontController::class, 'getCheckoutDetails']);
     Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);
-
 
     Route::get('services/{url}', [ServicePageController::class, 'getService']);
     Route::get('servicepic/{url}', [ServicePageController::class, 'getServicepic']);
@@ -433,7 +430,6 @@ Route::prefix('v2')->group(function () {
 
     Route::get('thank-you/{checkout_id}', [ThankYouController::class, 'getThankYou']);
 });
-
 
 
 

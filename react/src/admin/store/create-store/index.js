@@ -30,7 +30,6 @@ export const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 export const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 export const VillasIcon = `${imagePath}/categories/Villas.svg`;
 export const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-export const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 export const ServicesIcon = `${imagePath}/categories/Services.svg`;
 export const BoatsIcon = `${imagePath}/categories/Boats.svg`;
 export const CaravansIcon = `${imagePath}/categories/Caravans.svg`;
@@ -343,7 +342,6 @@ function CreateStore() {
     { value: "riads", label: t("Riads"), icon: RiadsIcon },
     { value: "villas", label: t("Villas"), icon: VillasIcon },
     { value: "services", label: t("Services"), icon: ServicesIcon },
-    { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
     { value: "surf", label: t("Surf"), icon: SurfsIcon },
     { value: "activities", label: t("Activities"), icon: ActivitiesIcon },
     { value: "tours", label: t("Tours"), icon: ToursIcon },

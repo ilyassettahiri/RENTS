@@ -5,293 +5,128 @@ namespace App\Http\Controllers\Api\V2\Front\ActivitieC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
-use LaravelJsonApi\Core\Document\Error;
-use LaravelJsonApi\Core\Responses\ErrorResponse;
-use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
-use Illuminate\Support\Facades\Storage;
-use App\Enums\ItemStatus;
-
-
-
-use LaravelJsonApi\Contracts\Store\Store;
-use LaravelJsonApi\Contracts\Routing\Route as JsonApiRoute;
-
-use App\Models\Onlinestore;
-
-
 use App\Models\Listing;
-
 use App\Models\Favorite;
-
-
-use App\Models\User;
-
-
-
-
-
-
-
-
-
-use App\Models\Surf  ;
-
-
-
-
-
-
-
-
-
-use App\Models\Tour  ;
-
-use App\Models\Excursion  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Apartment  ;
-
-
-
-use App\Models\Riad  ;
-
-use App\Models\Villa  ;
-
-
-use App\Models\Activity  ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-use App\Models\Boat  ;
-
-use App\Models\Caravan  ;
-use App\Models\Car  ;
-
-use App\Models\Moto  ;
-use App\Models\Scooter  ;
-use App\Models\Taxiaeroport  ;
-use App\Models\Transportation  ;
-use App\Models\Velo  ;
-
-
-
-
-
-
-
 
 class SearchActivitieController extends JsonApiController
 {
+    public function getSearchActivitieListings(Request $request)
+    {
+        $searchKeyword = $request->query('searchKeyword');
+        $page = (int)$request->query('page', 1);
+        $perPage = 16;
 
+        $authuser = Auth::user();
+        $favoriteIds = $authuser ? Favorite::where('user_id', $authuser->id)->pluck('listing_id')->toArray() : [];
 
+        $totalCount = 0;
+        $listingsData = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
 
+        return response()->json([
+            'data'       => $listingsData,
+            'pagination' => [
+                'total'       => $totalCount,
+                'perPage'     => $perPage,
+                'currentPage' => $page,
+                'lastPage'    => (int)ceil($totalCount / $perPage),
+            ],
+        ]);
+    }
 
+    public function getSearchActivitieCity(Request $request, $city)
+    {
+        $searchKeyword = $request->query('searchKeyword');
+        $page = (int)$request->query('page', 1);
+        $perPage = 16;
 
-        public function getSearchActivitieListings(Request $request)
-        {
-            $searchKeyword = $request->query('searchKeyword');
-            $page = $request->query('page', 1);
-            $perPage = 16;
+        $authuser = Auth::user();
+        $favoriteIds = $authuser ? Favorite::where('user_id', $authuser->id)->pluck('listing_id')->toArray() : [];
 
-            $authuser = Auth::user();
+        $totalCount = 0;
+        $listingsData = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, $favoriteIds, $totalCount);
 
-            if ($authuser) {
-                $favoriteIds = Favorite::where('user_id', $authuser->id)
-                    ->pluck('listing_id')
-                    ->toArray();
+        return response()->json([
+            'data'       => $listingsData,
+            'pagination' => [
+                'total'       => $totalCount,
+                'perPage'     => $perPage,
+                'currentPage' => $page,
+                'lastPage'    => (int)ceil($totalCount / $perPage),
+            ],
+        ]);
+    }
 
-                $listingsData = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
-            } else {
-                $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $cacheKey = "search_activities_guest_kw_{$safeKeyword}_page_{$page}";
+    /**
+     * Isolated logic driver for the activity listings domain
+     */
+    protected function executeActivitySearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 16, array $favoriteIds = [], &$totalCount = 0)
+    {
+        $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+            ->where('category', 'activities');
 
-                $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
-                    $totalCount = 0;
-                    $data = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, [], $totalCount);
-
-                    return [
-                        'data'  => $data,
-                        'total' => $totalCount,
-                    ];
-                });
-
-                $listingsData = $cachedResult['data'];
-                $totalCount = $cachedResult['total'];
-            }
-
-            return response()->json([
-                'data'       => $listingsData,
-                'pagination' => [
-                    'total'       => $totalCount,
-                    'perPage'     => $perPage,
-                    'currentPage' => (int)$page,
-                    'lastPage'    => (int)ceil($totalCount / $perPage),
-                ],
-            ]);
+        if (!empty($city) && strtolower($city) !== 'morocco') {
+            $query->where('city', $city);
         }
 
-        public function getSearchActivitieCity(Request $request, $city)
-        {
-            $searchKeyword = $request->query('searchKeyword');
-            $page = $request->query('page', 1);
-            $perPage = 16;
-
-            $authuser = Auth::user();
-
-            if ($authuser) {
-                $favoriteIds = Favorite::where('user_id', $authuser->id)
-                    ->pluck('listing_id')
-                    ->toArray();
-
-                $listingsData = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, $favoriteIds, $totalCount);
-            } else {
-                $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $safeCity = strtolower($city);
-                $cacheKey = "search_activities_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
-
-                $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
-                    $totalCount = 0;
-                    $data = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, [], $totalCount);
-
-                    return [
-                        'data'  => $data,
-                        'total' => $totalCount,
-                    ];
-                });
-
-                $listingsData = $cachedResult['data'];
-                $totalCount = $cachedResult['total'];
-            }
-
-            return response()->json([
-                'data'       => $listingsData,
-                'pagination' => [
-                    'total'       => $totalCount,
-                    'perPage'     => $perPage,
-                    'currentPage' => (int)$page,
-                    'lastPage'    => (int)ceil($totalCount / $perPage),
-                ],
-            ]);
+        if (!empty($searchKeyword)) {
+            $query->where(function ($q) use ($searchKeyword) {
+                $q->where('title', 'like', '%' . $searchKeyword . '%')
+                  ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+            });
         }
 
-        /**
-         * Isolated logic driver for the activity listings domain
-         */
-        protected function executeActivitySearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 16, array $favoriteIds = [], &$totalCount = 0)
-        {
-            $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
-                ->where('category', 'activities');
+        $query->orderBy('created_at', 'desc');
 
-            if (!empty($city) && strtolower($city) !== 'morocco') {
-                $query->where('city', $city);
-            }
+        $totalCount = $query->count();
 
-            if (!empty($searchKeyword)) {
-                $query->where(function ($q) use ($searchKeyword) {
-                    $q->where('title', 'like', '%' . $searchKeyword . '%')
-                    ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                });
-            }
+        $listings = $query->skip(($page - 1) * $perPage)
+                        ->take($perPage)
+                        ->get();
 
-            $query->orderBy('created_at', 'desc');
+        return $listings->map(function ($listing) use ($favoriteIds) {
+            $user = $listing->user;
+            $userStore = $user ? $user->onlinestore : null;
 
-            $totalCount = $query->count();
+            $totalReviews = $listing->review->count();
+            $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5;
 
-            $listings = $query->skip(($page - 1) * $perPage)
-                            ->take($perPage)
-                            ->get();
+            return [
+                'type' => 'listings',
+                'id'   => $listing->id,
+                'attributes' => [
+                    'title'            => $listing->title,
+                    'price'            => $listing->price,
+                    'currency'         => $listing->currency ?? 'MAD',
+                    'description'      => $listing->description,
+                    'per'              => $listing->per ?? 'day',
+                    'city'             => $listing->city,
+                    'id'               => $listing->id,
+                    'phone'            => $listing->phone,
+                    'averageRating'    => round($averageRating, 1),
+                    'type'             => $listing->type,
+                    'category'         => 'activities',
+                    'url'              => $listing->url,
+                    'created_at'       => $listing->created_at,
+                    'picture'          => $listing->picture,
+                    'meta_description' => $listing->meta_description,
+                    'is_favorited'     => in_array($listing->id, $favoriteIds),
 
-            return $listings->map(function ($listing) use ($favoriteIds) {
-                $user = $listing->user;
-                $userStore = $user ? $user->onlinestore : null;
+                    'images' => $listing->listingsimg->map(function ($image) {
+                        return [
+                            'picturesmall' => $image->picturesmall,
+                            'alttext'      => $image->alttext,
+                        ];
+                    }),
 
-                $totalReviews = $listing->review->count();
-                $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5;
-
-                return [
-                    'type' => 'listings',
-                    'id'   => $listing->id,
-                    'attributes' => [
-                        'title'         => $listing->title,
-                        'price'         => $listing->price,
-                        'currency'      => $listing->currency ?? 'MAD',
-                        'description'   => $listing->description,
-                        'per'           => $listing->per ?? 'day',
-                        'city'          => $listing->city,
-                        'id'            => $listing->id,
-                        'phone'         => $listing->phone,
-                        'averageRating' => round($averageRating, 1),
-                        'type'          => $listing->type,
-                        'category'      => 'activities',
-                        'url'           => $listing->url,
-                        'created_at'    => $listing->created_at,
-                        'picture'       => $listing->picture,
-                        'meta_description'    => $listing->meta_description,
-
-
-                        'is_favorited'  => in_array($listing->id, $favoriteIds),
-
-                        'images' => $listing->listingsimg->map(function ($image) {
-                            return [
-                                'picturesmall' => $image->picturesmall,
-                                'alttext'      => $image->alttext,
-                            ];
-                        }),
-
-                        'seller' => [
-                            'id'            => $user->id ?? null,
-                            'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
-                            'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
-                            'created_at'    => $user ? $user->created_at->toIso8601String() : null,
-                        ],
+                    'seller' => [
+                        'id'            => $user->id ?? null,
+                        'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
+                        'created_at'    => $user ? $user->created_at->toIso8601String() : null,
                     ],
-                ];
-            })->toArray();
-        }
-
-
-
-
-
-
+                ],
+            ];
+        })->toArray();
+    }
 }

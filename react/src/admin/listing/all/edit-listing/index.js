@@ -67,7 +67,6 @@ import Villas from 'admin/listing/all/create-listing/components/ListingDetail/Vi
 import Activities from 'admin/listing/all/create-listing/components/ListingDetail/Activities';
 
 
-import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 
 import Services from 'admin/listing/all/create-listing/components/ListingDetail/Services';
 
@@ -95,7 +94,6 @@ const RiadsIcon = `${imagePath}/categories/Riads.svg`;
 
 const VillasIcon = `${imagePath}/categories/Villas.svg`;
 const ActivitiesIcon = `${imagePath}/categories/Activities.svg`;
-const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
 const ServicesIcon = `${imagePath}/categories/Services.svg`;
 
 const BoatsIcon = `${imagePath}/categories/Boats.svg`;
@@ -124,7 +122,6 @@ export {
   ActivitiesIcon,
  
   
-  ExcursionsIcon,
   
  
   ServicesIcon,
@@ -481,24 +478,6 @@ function EditListing() {
 
 
 
-        const [excursionsData, setExcursionsData] = useState({
-          type: '',
-          duration: '',
-          pickup: '',
-          equipment: '',
-          insurance: '',
-          age_requirement: '',
-          accessibility: '',
-          language: '',
-          cancellation: '',
-          max_persons: '',
-          includes: '',
-          not_included: '',
-          
-          more_details: '',
-
-        });
-  
     
             
 
@@ -1486,45 +1465,7 @@ function EditListing() {
           }
           
           
-          
-          case 'excursions': {
-            
-
-            setExcursionsData({
-              type: fetchedData.excursions.type || '',
-              duration: fetchedData.excursions.duration || '',
-              pickup: fetchedData.excursions.pickup || '',
-              equipment: fetchedData.excursions.equipment || '',
-              insurance: fetchedData.excursions.insurance || '',
-              age_requirement: fetchedData.excursions.age_requirement || '',
-              accessibility: fetchedData.excursions.accessibility || '',
-              language: fetchedData.excursions.language || '',
-              
-              cancellation: fetchedData.excursions.cancellation || '',
-              max_persons: fetchedData.excursions.max_persons || '',
-              includes: fetchedData.excursions.includes || '',
-              not_included: fetchedData.excursions.not_included || '',
-              
-              more_details: fetchedData.excursions.more_details || '',
-            });
-
-
-             setHighlight({
-              detaila:   { value: fetchedData.excursions.detaila,   error: false, textError: "" },
-              answerdetaila:  { value: fetchedData.excursions.answerdetaila,  error: false, textError: "" },
-
-              detailb:   { value: fetchedData.excursions.detailb,   error: false, textError: "" },
-              answerdetailb:  { value: fetchedData.excursions.answerdetailb,  error: false, textError: "" },
-
-              detailc:   { value: fetchedData.excursions.detailc,   error: false, textError: "" },
-              answerdetailc:  { value: fetchedData.excursions.answerdetailc,  error: false, textError: "" },
-
-            
-            });
-
-            break;
-          }
-          
+      
          
          
           case 'services': {
@@ -1846,14 +1787,7 @@ function EditListing() {
  
  
   
-  
-  
-  const updateExcursionsData = (field, value) => {
-    setExcursionsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
+ 
   
 
   
@@ -1947,8 +1881,6 @@ function EditListing() {
         return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={true}/>;
       case 'activities':
         return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={true}/>;
-      case 'excursions':
-        return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={true}/>;
       case 'services':
         return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={true}/>;
 
@@ -2450,7 +2382,6 @@ function EditListing() {
             
             ...(selectedCategory.value === 'villas' && { villas: villasData }),
             ...(selectedCategory.value === 'activities' && { activities: activitiesData }),
-            ...(selectedCategory.value === 'excursions' && { excursions: excursionsData }),
             ...(selectedCategory.value === 'services' && { services: servicesData }),
            
 
@@ -2626,7 +2557,6 @@ function EditListing() {
                                       
                                                 { value: "services", label: t("Services"), icon: ServicesIcon },
                                                                   
-                                                { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
                                                                   
                                                 { value: "surf", label: t("Surf"), icon: SurfsIcon },
                                       

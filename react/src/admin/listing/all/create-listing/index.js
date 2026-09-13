@@ -43,7 +43,6 @@ import Surfs from 'admin/listing/all/create-listing/components/ListingDetail/Sur
 
 
 import Tours from 'admin/listing/all/create-listing/components/ListingDetail/Tours';
-import Excursions from 'admin/listing/all/create-listing/components/ListingDetail/Excursions';
 
 
 
@@ -77,7 +76,7 @@ const SurfsIcon = `${imagePath}/categories/Surfs.svg`;
 
 
 const ToursIcon = `${imagePath}/categories/Tours.svg`;
-const ExcursionsIcon = `${imagePath}/categories/Excursions.svg`;
+
 
 const ApartmentsIcon = `${imagePath}/categories/Apartments.svg`;
 
@@ -105,7 +104,7 @@ export {
   
   
   ToursIcon,
-  ExcursionsIcon,
+ 
   ApartmentsIcon,
   
   
@@ -437,26 +436,6 @@ function CreateListing() {
 
 
 
-
-        const [excursionsData, setExcursionsData] = useState({
-          type: '',
-          duration: '',
-          pickup: '',
-          equipment: '',
-          insurance: '',
-          age_requirement: '',
-          accessibility: '',
-          language: '',
-          cancellation: '',
-          max_persons: '',
-          includes: '',
-          not_included: '',
-          
-          more_details: '',
-
-        });
-  
-    
     
 
 
@@ -1059,13 +1038,7 @@ function CreateListing() {
     }));
   };
 
-   const updateExcursionsData = (field, value) => {
-    setExcursionsData(prevData => ({
-      ...prevData,
-      [field]: value
-    }));
-  };
-  
+
  
   
  
@@ -1209,8 +1182,6 @@ function CreateListing() {
             return <Villas onDataChange={updateVillasData} initialState={villasData} isOpen={false}/>;
           case 'activities':
             return <Activities onDataChange={updateActivitiesData} initialState={activitiesData} isOpen={false}/>;
-          case 'excursions':
-            return <Excursions onDataChange={updateExcursionsData} initialState={excursionsData} isOpen={false}/>;
           case 'services':
             return <Services onDataChange={updateServicesData} initialState={servicesData} isOpen={false}/>;
     
@@ -1729,11 +1700,7 @@ function CreateListing() {
       
       
       
-      case 'excursions':
-        Object.keys(excursionsData).forEach(key => {
-          formData.append(`data[attributes][excursions][${key}]`, excursionsData[key]);
-        });
-        break;
+   
       
       
      
@@ -1870,7 +1837,7 @@ function CreateListing() {
 
                             { value: "services", label: t("Services"), icon: ServicesIcon },
                             
-                            { value: "excursions", label: t("Excursions"), icon: ExcursionsIcon },
+                           
                             
                             { value: "surf", label: t("Surf"), icon: SurfsIcon },
 

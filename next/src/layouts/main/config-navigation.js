@@ -100,7 +100,7 @@ export const navConfig = (lang = 'en') => {
 
     { title: 'Activities', path: langPaths.activities.list },
 
-    { title: 'Excursions', path: langPaths.excursions.list },
+
     { title: 'Tours', path: langPaths.tours.list },
 
 
