@@ -267,20 +267,6 @@ class CrudService {
 
 
 
-  getSearchExcursionCity = async (city, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchexcursion/${city}`;
-
-    let queryParams = `?page=${currentPage}`;
-
-    if (searchKeyword) {
-      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
-    }
-
-    const url = `${searchjobcityEndpoint}${queryParams}`;
-
-    return HttpService.get(url);
-  };
-
 
 
   getSearchActivitieType = async (city, type, searchKeyword = '', currentPage) => {
@@ -319,20 +305,6 @@ class CrudService {
 
 
 
-  getSearchExcursionType = async (city, type, searchKeyword = '', currentPage) => {
-    const searchjobcityEndpoint = `searchexcursion/${city}`;
-
-
-    let queryParams = `?page=${currentPage}`;
-
-    if (searchKeyword) {
-      queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
-    }
-
-    const url = `${searchjobcityEndpoint}${queryParams}`;
-
-    return HttpService.get(url);
-  };
 
 
   getSearchServiceCity = async (city, searchKeyword = '', currentPage) => {
@@ -439,21 +411,6 @@ class CrudService {
 
 
 
-    getSearchExcursionListings = async (searchKeyword = '', currentPage) => {
-      const searchservicelistingsEndpoint = "excursion/search";
-
-
-      let queryParams = `?page=${currentPage}`;
-
-      if (searchKeyword) {
-        queryParams += `&searchKeyword=${encodeURIComponent(searchKeyword)}`;
-      }
-
-      const url = `${searchservicelistingsEndpoint}${queryParams}`;
-
-      return HttpService.get(url);
-    };
-
 
 
 
@@ -505,10 +462,7 @@ class CrudService {
           return HttpService.get(serviceEndpoint);
         };
 
-        getExcursion = async () => {
-          const serviceEndpoint = "excursion";
-          return HttpService.get(serviceEndpoint);
-        };
+
 
         getActivitie = async () => {
           const serviceEndpoint = "activitie";

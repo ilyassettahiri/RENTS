@@ -109,10 +109,6 @@ export const navConfig = (lang = 'en') => {
     { title: 'Services', path: langPaths.services.list },
     // { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Stores', path: langPaths.stores.list },
-    {
-      title: 'All',
-      path: `/${lang}${paths.pages}`,
-      children: localizedPageLinks, // Use the localized page links with prefixed paths
-    },
+
   ];
 };

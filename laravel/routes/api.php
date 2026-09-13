@@ -158,13 +158,6 @@ use App\Http\Controllers\Api\V2\Front\TourPageC\DetailTourPageController;
 use App\Http\Controllers\Api\V2\Front\TourPageC\TourPageController;
 
 
-use App\Http\Controllers\Api\V2\Front\ExcursionC\DetailExcursionController;
-use App\Http\Controllers\Api\V2\Front\ExcursionC\SearchExcursionController;
-use App\Http\Controllers\Api\V2\Front\ExcursionC\ExcursionController;
-use App\Http\Controllers\Api\V2\Front\ExcursionPageC\DetailExcursionPageController;
-use App\Http\Controllers\Api\V2\Front\ExcursionPageC\ExcursionPageController;
-
-
 
 use App\Http\Controllers\Api\V2\Front\StoreC\DetailStoreController;
 use App\Http\Controllers\Api\V2\Front\StoreC\StoreController;
@@ -374,7 +367,7 @@ Route::prefix('v2')->group(function () {
         Route::get('service', [ServiceController::class, 'index']);
         Route::get('activitie', [ActivitieController::class, 'index']);
         Route::get('tour', [TourController::class, 'index']);
-        Route::get('excursion', [ExcursionController::class, 'index']);
+
         Route::get('business', [BusinessController::class, 'index']);
     });
 
@@ -383,7 +376,6 @@ Route::prefix('v2')->group(function () {
     Route::get('service/search', [SearchServiceController::class, 'getSearchServiceListings']);
     Route::get('activitie/search', [SearchActivitieController::class, 'getSearchActivitieListings']);
     Route::get('tour/search', [SearchTourController::class, 'getSearchTourListings']);
-    Route::get('excursion/search', [SearchExcursionController::class, 'getSearchExcursionListings']);
     Route::get('business/search', [SearchBusinessController::class, 'getSearchBusinessListings']);
 
     // Localized geo-searches
@@ -397,8 +389,6 @@ Route::prefix('v2')->group(function () {
     Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
     Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
 
-    Route::get('searchexcursion/{city}', [SearchExcursionController::class, 'getSearchExcursionCity']);
-    Route::get('searchexcursion/{city}/{type}', [SearchExcursionController::class, 'getSearchExcursionType']);
 
     Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
     Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
@@ -425,8 +415,7 @@ Route::prefix('v2')->group(function () {
     Route::get('tours/{url}', [TourPageController::class, 'getTour']);
     Route::get('tourpic/{url}', [TourPageController::class, 'getTourpic']);
 
-    Route::get('excursions/{url}', [ExcursionPageController::class, 'getExcursion']);
-    Route::get('excursionpic/{url}', [ExcursionPageController::class, 'getExcursionpic']);
+
 
     Route::get('thank-you/{checkout_id}', [ThankYouController::class, 'getThankYou']);
 });

@@ -45,7 +45,6 @@ use App\Models\Surf  ;
 
 use App\Models\Tour  ;
 
-use App\Models\Excursion  ;
 
 
 
@@ -763,112 +762,6 @@ class EditListingController extends Controller
 
 
 
-
-
-
-
-            case 'excursions':
-
-
-
-
-                                return response()->json([
-                                    'data' => [
-                                        'type' => $this->category,
-                                        'id' => $this->listing->id,
-                                        'attributes' => [
-                                            'title' => $this->listing->title,
-                                            'seo' => $this->listing->meta_description,
-                                            'price' => $this->listing->price,
-                                            'picture' => $this->listing->picture,
-                                            'description' => $this->listing->description,
-                                            'startdate' => $this->listing->startdate,
-                                            'enddate' => $this->listing->enddate,
-                                            'address' => $this->listing->address,
-                                            'city' => $this->listing->city,
-                                            'phone' => $this->listing->phone,
-                                            'currency' => $this->listing->currency,
-                                            'per' => $this->listing->per,
-
-
-                                                            // QA fields
-                                            'questiona' => $this->listing->questiona,
-                                            'answera'   => $this->listing->answera,
-
-                                            'questionb' => $this->listing->questionb,
-                                            'answerb'   => $this->listing->answerb,
-
-                                            'questionc' => $this->listing->questionc,
-                                            'answerc'   => $this->listing->answerc,
-
-                                            // Policy fields
-                                            'policiea'  => $this->listing->policiea,
-                                            'policieb'  => $this->listing->policieb,
-                                            'policiec'  => $this->listing->policiec,
-                                            'policied'  => $this->listing->policied,
-
-
-
-
-                                            'status' => $this->listing->status,
-                                            'country' => $this->listing->country,
-                                            'id' => $this->listing->id,
-                                            'url' => $this->listing->url,
-                                            'created_at' => $this->listing->created_at,
-
-
-                                            'excursions' => [
-                                                'type' => $this->listingcategory->type,
-                                                'duration' => $this->listingcategory->duration,
-                                                'pickup' => $this->listingcategory->pickup,
-                                                'equipment' => $this->listingcategory->equipment,
-                                                'insurance' => $this->listingcategory->insurance,
-                                                'age_requirement' => $this->listingcategory->age_requirement,
-                                                'accessibility' => $this->listingcategory->accessibility,
-                                                'language' => $this->listingcategory->language,
-
-
-                                                'cancellation' => $this->listingcategory->cancellation,
-                                                'max_persons' => $this->listingcategory->max_persons,
-                                                'includes' => $this->listingcategory->includes,
-                                                'not_included' => $this->listingcategory->not_included,
-                                                'more_details' => $this->listingcategory->more_details,
-
-
-                                                'detaila'       => $this->listingcategory->detaila,
-                                                'answerdetaila' => $this->listingcategory->answerdetaila,
-
-                                                'detailb'       => $this->listingcategory->detailb,
-                                                'answerdetailb' => $this->listingcategory->answerdetailb,
-
-                                                'detailc'       => $this->listingcategory->detailc,
-                                                'answerdetailc' => $this->listingcategory->answerdetailc,
-
-
-
-                                            ],
-
-
-
-                                            'zip' => $this->listing->zip,
-                                            'category' => $this->category,
-
-
-
-
-                                            'images' => $this->listing->listingsimg->map(function ($image) {
-                                                return $image->picture;
-                                            }),
-
-
-                                        ],
-                                    ],
-                                ]);
-
-
-
-
-                break;
 
 
 

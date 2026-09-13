@@ -87,7 +87,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
-      url: `https://rents.ma/fr/activities/${city}/${type}/${url}`,
+      url: `https://rents.ma/fr/activities/${city}/${url}`,
       title: `${listingTitle}`,
       description: listingDescription,
       images: [{ url: listingPicture, width: 1200, height: 630, alt: `${listingTitle}` }],
@@ -99,11 +99,11 @@ export async function generateMetadata({ params }) {
       image: listingPicture,
     },
     alternates: {
-      canonical: `https://rents.ma/fr/activities/${city}/${type}/${url}`,
+      canonical: `https://rents.ma/fr/activities/${city}/${url}`,
       languages: {
-        en: `https://rents.ma/en/activities/${city}/${type}/${url}`,
+        en: `https://rents.ma/en/activities/${city}/${url}`,
 
-        fr: `https://rents.ma/fr/activities/${city}/${type}/${url}`,
+        fr: `https://rents.ma/fr/activities/${city}/${url}`,
       },
     },
   };
@@ -147,7 +147,7 @@ export default async function ActivitiePage({ params }) {
     },
     "offers": {
       "@type": "Offer",
-      "url": `https://rents.ma/fr/activities/${city}/${type}/${url}`,
+      "url": `https://rents.ma/fr/activities/${city}/${url}`,
       "price": attributes.price || "0",
       "priceCurrency": "MAD",
       "availability": "https://schema.org/InStock",
@@ -167,8 +167,8 @@ export default async function ActivitiePage({ params }) {
       { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rents.ma/fr" },
       { "@type": "ListItem", "position": 2, "name": "Activités", "item": "https://rents.ma/fr/activities" },
       { "@type": "ListItem", "position": 3, "name": displayCity, "item": `https://rents.ma/fr/activities/${city}` },
-      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/activities/${city}/${type}` },
-      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/activities/${city}/${type}/${url}` },
+      { "@type": "ListItem", "position": 4, "name": type, "item": `https://rents.ma/fr/activities/${city}` },
+      { "@type": "ListItem", "position": 5, "name": listingTitle, "item": `https://rents.ma/fr/activities/${city}/${url}` },
     ],
   };
 
@@ -183,7 +183,7 @@ export default async function ActivitiePage({ params }) {
       "postalCode": attributes.zip || "Code postal non fourni",
       "addressCountry": "MA",
     },
-    "url": `https://rents.ma/fr/activities/${city}/${type}/${url}`,
+    "url": `https://rents.ma/fr/activities/${city}/${url}`,
     "telephone": attributes.phone ? `+212${attributes.phone}` : "",
   };
   // --- End of SEO & Schema Variable Generation ---

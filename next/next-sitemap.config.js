@@ -82,8 +82,7 @@ const config = {
       { loc: '/fr/activities', changefreq: 'weekly', priority: 0.6 },
       { loc: '/en/tours', changefreq: 'weekly', priority: 0.6 },
       { loc: '/fr/tours', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en/excursions', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr/excursions', changefreq: 'weekly', priority: 0.6 },
+
       { loc: '/', changefreq: 'weekly', priority: 0.6 },
     ];
 
@@ -102,7 +101,7 @@ const config = {
         { loc: `/${lang}/services/${city.value}` },
         { loc: `/${lang}/activities/${city.value}` },
         { loc: `/${lang}/tours/${city.value}` },
-        { loc: `/${lang}/excursions/${city.value}` },
+
       ])
     );
 
@@ -134,7 +133,7 @@ const config = {
 
             if (!url || !city) return [];
 
-            const specialCategories = ['services', 'activities', 'tours', 'excursions'];
+            const specialCategories = ['services', 'activities', 'tours'];
 
             if (specialCategories.includes(category)) {
               return [
