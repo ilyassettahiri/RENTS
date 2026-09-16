@@ -1,3 +1,6 @@
+import MainLayout from 'src/layouts/main';
+
+
 import Script from 'next/script';
 import TermconditionView from 'src/sections/termcondition/termcondition-view';
 
@@ -41,6 +44,11 @@ export async function generateMetadata() {
 export default async function TermconditionPage() {
 
 
-    return <TermconditionView termData={null} />;
+    return <MainLayout>
+
+
+            <TermconditionView termData={null} />;
+
+         </MainLayout>
 
 }

@@ -1,3 +1,4 @@
+import MainLayout from 'src/layouts/main';
 import MaintenanceView from 'src/sections/status/maintenance-view';
 import Script from 'next/script';
 
@@ -33,7 +34,7 @@ export async function generateMetadata() {
 
 export default function MaintenancePage() {
   return (
-    <>
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -50,6 +51,6 @@ export default function MaintenancePage() {
       />
       {/* Render Maintenance Content */}
       <MaintenanceView />
-    </>
+    </MainLayout>
   );
 }

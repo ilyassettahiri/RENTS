@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import View500 from 'src/sections/error/500-view';
 import Script from 'next/script';
 
@@ -35,7 +37,7 @@ export async function generateMetadata() {
 
 export default function Page500() {
   return (
-    <>
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -52,6 +54,6 @@ export default function Page500() {
       />
       {/* Render 500 Error Page Content */}
       <View500 />
-    </>
+    </MainLayout>
   );
 }

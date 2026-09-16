@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import ComingSoonView from 'src/sections/status/coming-soon-view';
 import Script from 'next/script';
 
@@ -38,7 +40,7 @@ export default function ComingSoonPage() {
 
 
   return (
-    <>
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -66,7 +68,7 @@ export default function ComingSoonPage() {
       />
       {/* Render Coming Soon Content */}
       <ComingSoonView />
-    </>
+    </MainLayout>
   );
 
 

@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import Script from 'next/script';
 import PrivacyView from 'src/sections/privacy/privacy-view';
 
@@ -40,6 +42,12 @@ export async function generateMetadata() {
 
 export default async function PrivacyPage() {
 
-    return <PrivacyView termData={null} />;
+    return
+
+
+    <MainLayout>
+      <PrivacyView termData={null} />;
+
+    </MainLayout>
 
 }

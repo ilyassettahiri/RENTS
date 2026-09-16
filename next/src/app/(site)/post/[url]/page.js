@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import Script from 'next/script';
 import ArticleView from 'src/sections/blog/article-view';
 import PropTypes from 'prop-types';
@@ -124,7 +126,7 @@ export default async function ArticlePage({ params }) {
     };
 
     return (
-      <>
+      <MainLayout>
         <Script
           id="article-json-ld"
           type="application/ld+json"
@@ -133,7 +135,7 @@ export default async function ArticlePage({ params }) {
           }}
         />
         <ArticleView params={params} articleData={articleData} />
-      </>
+      </MainLayout>
     );
 
   } catch (error) {

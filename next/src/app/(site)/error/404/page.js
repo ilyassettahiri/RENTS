@@ -1,3 +1,5 @@
+import MainLayout from 'src/layouts/main';
+
 import NotFoundView from 'src/sections/error/not-found-view';
 import Script from 'next/script';
 
@@ -35,7 +37,7 @@ export async function generateMetadata() {
 
 export default function NotFoundPage() {
   return (
-    <>
+    <MainLayout>
       {/* Page-Specific Structured Data */}
       <Script
         type="application/ld+json"
@@ -52,6 +54,6 @@ export default function NotFoundPage() {
       />
       {/* Render 404 Page Content */}
       <NotFoundView />
-    </>
+    </MainLayout>
   );
 }
