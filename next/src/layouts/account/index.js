@@ -131,7 +131,7 @@ export default function AccountLayout({ children }) {
     try {
       await AuthService.logout();
       authContext.logout();
-      router.push(paths.auth.login);
+      router.push(paths.login);
     } catch (err) {
       console.error(err);
     }

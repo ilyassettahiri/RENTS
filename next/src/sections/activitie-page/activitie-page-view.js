@@ -86,7 +86,6 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
- console.log("serviceData:", serviceData);
 
 
 

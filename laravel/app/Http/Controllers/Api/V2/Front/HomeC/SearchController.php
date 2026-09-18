@@ -135,7 +135,7 @@ class SearchController extends JsonApiController
 
         public function getSearchListings(Request $request)
         {
-            $authuser = Auth::user();
+            $authuser = Auth::guard('sanctum')->user();
             $perPage = 16;
             $favoriteCategories = [];
             $favoriteIds = [];
@@ -207,7 +207,7 @@ class SearchController extends JsonApiController
             $page = $request->query('page', 1);
             $perPage = 16;
 
-            $authuser = Auth::user();
+            $authuser = Auth::guard('sanctum')->user();
             $favoriteCategories = [];
             $favoriteIds = [];
 
@@ -304,7 +304,7 @@ class SearchController extends JsonApiController
             });
 
             // 2. Dynamically map 'is_favorited' boolean onto listings based on user auth state
-            $authuser = Auth::user();
+            $authuser = Auth::guard('sanctum')->user();
             $favoriteIds = [];
 
             if ($authuser) {

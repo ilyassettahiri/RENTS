@@ -49,7 +49,7 @@ class ActivitieController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
-        $authuser = Auth::user();
+        $authuser = Auth::guard('sanctum')->user();
 
         // 1. Process authenticated users dynamically to ensure personalized is_favorited booleans
         if ($authuser) {
