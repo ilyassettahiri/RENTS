@@ -86,7 +86,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-
+ console.log("serviceData:", serviceData);
 
 
 
@@ -100,6 +100,7 @@ export default function ActivitiePageView({ params, serviceData}) {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
       recentListings: attributes.recentlistings || [],
+      expect: attributes.expect || {},
 
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
@@ -198,7 +199,7 @@ export default function ActivitiePageView({ params, serviceData}) {
 
                       <Itenirary
 
-                        iteniraries={serviceData.data}
+                        iteniraries= {memoizedserviceData.expect}
                         titleb="What to expect"
                       />
 

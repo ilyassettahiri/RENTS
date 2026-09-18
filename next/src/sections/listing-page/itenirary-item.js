@@ -1,78 +1,77 @@
 import PropTypes from 'prop-types';
 
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
-import Accordion, { accordionClasses } from '@mui/material/Accordion';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
+
 import Markdown from 'src/components/markdown';
 import Iconify from 'src/components/iconify';
 
-
 // ----------------------------------------------------------------------
 
-export default function IteniraryItem({
-  itenirary,
-  expanded,
-  selected,
-  onSelected,
-  onExpanded,
-}) {
-  const playIcon = selected ? 'carbon:pause-outline' : 'carbon:play';
-
+export default function IteniraryItem({ itenirary, expanded, onExpanded }) {
   return (
     <Accordion
       expanded={expanded}
       onChange={onExpanded}
-      disabled={!itenirary.unLocked}
+      disableGutters
+      elevation={0}
       sx={{
-
-
-                  borderRadius: 2,
-                  overflow: 'hidden',
-
+        borderRadius: '16px !important',
+        border: (theme) => `1px solid ${theme.palette.divider}`,
+        bgcolor: expanded ? 'action.hover' : 'background.paper',
+        transition: 'all 0.2s ease-in-out',
+        '&:before': { display: 'none' },
+        '&:hover': {
+          borderColor: 'text.primary',
+        },
       }}
     >
       <AccordionSummary
+        expandIcon={
+          <Iconify
+            icon="carbon:chevron-down"
+            width={20}
+            sx={{
+              transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.2s ease',
+              color: expanded ? 'primary.main' : 'text.secondary',
+            }}
+          />
+        }
         sx={{
-          px: 1,
-
+          px: 2.5,
+          py: 1,
           minHeight: 64,
           [`& .${accordionSummaryClasses.content}`]: {
-            p: 0,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 2,
             m: 0,
-          },
-          [`&.${accordionSummaryClasses.expanded}`]: {
-            bgcolor: 'action.selected',
-
-
-
           },
         }}
       >
-        <Iconify
-          width={24}
-          icon={!itenirary.unLocked ? 'carbon:locked' : playIcon}
-          onClick={onSelected}
-        />
 
         <Typography
           variant="subtitle1"
           sx={{
-            pl: 2,
-            flexGrow: 1,
+            fontWeight: expanded ? 700 : 600,
+            color: expanded ? 'text.primary' : 'text.secondary',
+            transition: 'color 0.2s ease',
           }}
         >
           {itenirary.title}
         </Typography>
-
-
       </AccordionSummary>
 
       <AccordionDetails
         sx={{
-          p: 2,
-          typography: 'body',
-          color: 'text.secondary',
+          px: 2.5,
+          pb: 3,
+          pt: 0,
+          pl: { xs: 2.5, sm: 8.5 }, // Indents description under step title on larger screens
         }}
       >
         <Markdown content={itenirary.description || ''} />
@@ -83,13 +82,11 @@ export default function IteniraryItem({
 
 IteniraryItem.propTypes = {
   expanded: PropTypes.bool,
-  selected: PropTypes.bool,
   onExpanded: PropTypes.func,
-  onSelected: PropTypes.func,
   itenirary: PropTypes.shape({
     id: PropTypes.string.isRequired,
+    stepNumber: PropTypes.string,
     title: PropTypes.string,
     description: PropTypes.string,
-    unLocked: PropTypes.bool,
   }),
 };

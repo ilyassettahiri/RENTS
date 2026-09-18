@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
 import IteniraryItem from 'src/sections/listing-page/itenirary-item';
@@ -8,71 +9,61 @@ import IteniraryItem from 'src/sections/listing-page/itenirary-item';
 // ----------------------------------------------------------------------
 
 export default function Itenirary({ iteniraries, titleb }) {
-  const attributes = iteniraries?.attributes || {};
+  // Safely extract from direct object or nested attributes object
+  const dataObj = iteniraries?.attributes || iteniraries || {};
 
-  // ✅ automatically build highlight items
-  const items = Object.keys(attributes)
-    .filter((key) => key.startsWith('detail')) // only fields like detaila, detailb...
-    .map((key) => {
-      const id = key; // e.g. "detaila"
-      const title = attributes[key];
-      const answerKey = `answer${key}`; // e.g. detaila -> answerdetaila
-      const description = attributes[answerKey];
+  // Dynamically map detaila -> answerdetaila
+  const items = Object.keys(dataObj)
+    .filter((key) => key.startsWith('detail')) // filter detaila, detailb...
+    .sort() // Ensure chronological order detaila, detailb, detailc...
+    .map((key, index) => {
+      const title = dataObj[key];
+      const description = dataObj[`answer${key}`]; // answerdetaila
 
       return {
-        id,
+        id: key,
+        stepNumber: String(index + 1).padStart(2, '0'),
         title,
         description,
-        unLocked: true,
       };
     })
-    .filter((item) => item.title || item.description); // remove empty ones
+    .filter((item) => item.title || item.description);
 
-  const [expanded, setExpanded] = useState(false);
-  const [selecteditenirary, setSelecteditenirary] = useState(null);
+  // Default first item to expanded
+  const [expanded, setExpanded] = useState(items[0]?.id || false);
 
-  const handleSelecteditenirary = useCallback((itenirary) => {
-    if (itenirary.unLocked) {
-      setSelecteditenirary(itenirary);
-    }
-  }, []);
-
-  const handleExpandeditenirary = useCallback(
+  const handleAccordionChange = useCallback(
     (panel) => (event, isExpanded) => {
       setExpanded(isExpanded ? panel : false);
     },
     []
   );
 
-  return (
-    <>
-      {items.length > 0 && (
-        <div>
-          {titleb && (
-            <Typography variant="h4" sx={{ mb: 3 }}>
-              {titleb}
-            </Typography>
-          )}
+  if (!items.length) return null;
 
-          {items.map((itenirary) => (
-            <IteniraryItem
-              key={itenirary.id}
-              itenirary={itenirary}
-              expanded={expanded === itenirary.id}
-              onExpanded={handleExpandeditenirary(itenirary.id)}
-              selected={selecteditenirary?.id === itenirary.id}
-              onSelected={() => handleSelecteditenirary(itenirary)}
-            />
-          ))}
-        </div>
+  return (
+    <Box sx={{ my: 5 }}>
+      {titleb && (
+        <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+          {titleb}
+        </Typography>
       )}
-    </>
+
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        {items.map((itenirary) => (
+          <IteniraryItem
+            key={itenirary.id}
+            itenirary={itenirary}
+            expanded={expanded === itenirary.id}
+            onExpanded={handleAccordionChange(itenirary.id)}
+          />
+        ))}
+      </Box>
+    </Box>
   );
 }
 
 Itenirary.propTypes = {
-  iteniraries: PropTypes.shape({
-    attributes: PropTypes.object, // attributes with detail/answerdetail fields
-  }),
-  titleb: PropTypes.string, // section title
+  iteniraries: PropTypes.object,
+  titleb: PropTypes.string,
 };

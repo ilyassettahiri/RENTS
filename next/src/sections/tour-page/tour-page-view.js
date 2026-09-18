@@ -93,6 +93,7 @@ export default function TourPageView({ params, serviceData}) {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
       recentListings: attributes.recentlistings || [],
+      expect: attributes.expect || {},
 
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
@@ -193,7 +194,7 @@ export default function TourPageView({ params, serviceData}) {
 
                       <Itenirary
 
-                        iteniraries={serviceData.data}
+                        iteniraries= {memoizedserviceData.expect}
                         titleb="Itinerary"
                       />
 

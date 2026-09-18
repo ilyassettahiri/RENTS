@@ -1,6 +1,4 @@
 import MainLayout from 'src/layouts/main';
-
-import Script from 'next/script';
 import PrivacyView from 'src/sections/privacy/privacy-view';
 
 // ----------------------------------------------------------------------
@@ -33,7 +31,7 @@ export async function generateMetadata() {
       title: 'Privacy Policy - Rents.ma | Your Data, Our Responsibility',
       description:
         'Discover how Rents.ma handles your personal information with care and transparency.',
-      image: '/android-chrome-512x512.png',
+      images: ['/android-chrome-512x512.png'],
     },
   };
 }
@@ -41,13 +39,9 @@ export async function generateMetadata() {
 // ----------------------------------------------------------------------
 
 export default async function PrivacyPage() {
-
-    return
-
-
+  return (
     <MainLayout>
-      <PrivacyView termData={null} />;
-
+      <PrivacyView termData={null} />
     </MainLayout>
-
+  );
 }

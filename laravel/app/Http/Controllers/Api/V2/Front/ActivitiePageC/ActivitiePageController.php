@@ -118,12 +118,7 @@ class ActivitiePageController extends JsonApiController
                 'policied'    => $listing->policied,
 
                 // Highlight fields
-                'detaila'        => $listing->detaila,
-                'answerdetaila'  => $listing->answerdetaila,
-                'detailb'        => $listing->detailb,
-                'answerdetailb'  => $listing->answerdetailb,
-                'detailc'        => $listing->detailc,
-                'answerdetailc'  => $listing->answerdetailc,
+
 
                 'category' => "activities",
                 'type' => $listing->type,
@@ -152,6 +147,19 @@ class ActivitiePageController extends JsonApiController
 
 
                     'more_details' => $listing->listable?->more_details,
+
+
+                ],
+
+                'expect' => [
+
+
+                    'detaila'        => $listing->listable?->detaila,
+                    'answerdetaila'  => $listing->listable?->answerdetaila,
+                    'detailb'        => $listing->listable?->detailb,
+                    'answerdetailb'  => $listing->listable?->answerdetailb,
+                    'detailc'        => $listing->listable?->detailc,
+                    'answerdetailc'  => $listing->listable?->answerdetailc,
 
 
                 ],

@@ -127,27 +127,6 @@ class TourPageController extends JsonApiController
                         'created_at' => $listing->created_at,
 
 
-                        // Itinerary fields
-                        'detaila'       => $listing->detaila,
-                        'answerdetaila' => $listing->answerdetaila,
-
-                        'detailb'       => $listing->detailb,
-                        'answerdetailb' => $listing->answerdetailb,
-
-                        'detailc'       => $listing->detailc,
-                        'answerdetailc' => $listing->answerdetailc,
-
-                        'detaild'       => $listing->detaild,
-                        'answerdetaild' => $listing->answerdetaild,
-
-                        'detaile'       => $listing->detaile,
-                        'answerdetaile' => $listing->answerdetaile,
-
-                        'detailf'       => $listing->detailf,
-                        'answerdetailf' => $listing->answerdetailf,
-
-                        'detailg'       => $listing->detailg,
-                        'answerdetailg' => $listing->answerdetailg,
 
 
 
@@ -172,6 +151,35 @@ class TourPageController extends JsonApiController
                                         'insurance' => $listing->listable?->insurance,
 
                                         'more_details' => $listing->listable?->more_details,
+
+                    ],
+
+                    'expect' => [
+
+
+                         // Itinerary fields
+                        'detaila'       => $listing->listable?->detaila,
+                        'answerdetaila' => $listing->listable?->answerdetaila,
+
+                        'detailb'       => $listing->listable?->detailb,
+                        'answerdetailb' => $listing->listable?->answerdetailb,
+
+                        'detailc'       => $listing->listable?->detailc,
+                        'answerdetailc' => $listing->listable?->answerdetailc,
+
+                        'detaild'       => $listing->listable?->detaild,
+                        'answerdetaild' => $listing->listable?->answerdetaild,
+
+                        'detaile'       => $listing->listable?->detaile,
+                        'answerdetaile' => $listing->listable?->answerdetaile,
+
+                        'detailf'       => $listing->listable?->detailf,
+                        'answerdetailf' => $listing->listable?->answerdetailf,
+
+                        'detailg'       => $listing->listable?->detailg,
+                        'answerdetailg' => $listing->listable?->answerdetailg,
+
+
 
                     ],
 
