@@ -188,6 +188,13 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
+                      <Box sx={{ display: { xs: 'block', md: 'none' }, my: 10 }}>
+                        <ListingForm tour={serviceData.data} />
+                      </Box>
+
+
+
+
                       <ListingSummary
                         specifications={memoizedserviceData.specifications}
                         description={memoizedserviceData.description}
@@ -217,11 +224,13 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-                  <Grid xs={12} md={5} lg={4} >
 
+
+
+                    {/* RIGHT SIDEBAR COLUMN (Form shown ONLY on Desktop) */}
+                    <Grid item xs={12} md={5} lg={4} sx={{ display: { xs: 'none', md: 'block' } }}>
                       <ListingForm tour={serviceData.data} />
-
-                  </Grid>
+                    </Grid>
 
 
 
@@ -235,12 +244,6 @@ export default function ActivitiePageView({ params, serviceData}) {
 
 
 
-
-              <Box sx={{ my: 10, display: { xs: 'block', md: 'none' }, }}>
-
-                  <ListingForm tour={serviceData.data} />
-
-              </Box>
 
 
 

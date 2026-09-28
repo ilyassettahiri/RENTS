@@ -53,7 +53,7 @@ const config = {
       { value: 'rabat', label: 'Rabat' },
       { value: 'taghazout', label: 'Taghazout' },
       { value: 'tamraght', label: 'Tamraght' },
-      { value: 'tetouan', label: 'Tetouan' },
+
       { value: 'essaouira', label: 'Essaouira' },
       { value: 'chefchaouen', label: 'Chefchaouen' },
       { value: 'merzouga', label: 'Merzouga' },

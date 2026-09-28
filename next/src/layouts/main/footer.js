@@ -228,8 +228,8 @@ export default function Footer() {
         {/* Bottom Sub-Footer */}
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          alignItems={{ xs: 'center', sm: 'center' }}
-          justifyContent="space-between"
+          alignItems="center"
+          justifyContent="center"
           spacing={1.5}
         >
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>

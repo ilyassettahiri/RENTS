@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V2\Front\ActivitieC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use App\Models\Listing;
 use App\Models\Favorite;
@@ -14,21 +15,41 @@ class SearchActivitieController extends JsonApiController
     public function getSearchActivitieListings(Request $request)
     {
         $searchKeyword = $request->query('searchKeyword');
-        $page = (int)$request->query('page', 1);
+        $page = $request->query('page', 1);
         $perPage = 16;
 
-        $authuser = Auth::user();
-        $favoriteIds = $authuser ? Favorite::where('user_id', $authuser->id)->pluck('listing_id')->toArray() : [];
+        $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
 
-        $totalCount = 0;
-        $listingsData = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
+        if ($authuser) {
+            $favoriteIds = Favorite::where('user_id', $authuser->id)
+                ->pluck('listing_id')
+                ->toArray();
+
+            $listingsData = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
+        } else {
+            $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
+            $cacheKey = "search_activities_guest_kw_{$safeKeyword}_page_{$page}";
+
+            $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
+                $totalCount = 0;
+                $data = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, [], $totalCount);
+
+                return [
+                    'data'  => $data,
+                    'total' => $totalCount,
+                ];
+            });
+
+            $listingsData = $cachedResult['data'];
+            $totalCount = $cachedResult['total'];
+        }
 
         return response()->json([
             'data'       => $listingsData,
             'pagination' => [
                 'total'       => $totalCount,
                 'perPage'     => $perPage,
-                'currentPage' => $page,
+                'currentPage' => (int)$page,
                 'lastPage'    => (int)ceil($totalCount / $perPage),
             ],
         ]);
@@ -37,21 +58,42 @@ class SearchActivitieController extends JsonApiController
     public function getSearchActivitieCity(Request $request, $city)
     {
         $searchKeyword = $request->query('searchKeyword');
-        $page = (int)$request->query('page', 1);
+        $page = $request->query('page', 1);
         $perPage = 16;
 
-        $authuser = Auth::user();
-        $favoriteIds = $authuser ? Favorite::where('user_id', $authuser->id)->pluck('listing_id')->toArray() : [];
+        $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
 
-        $totalCount = 0;
-        $listingsData = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, $favoriteIds, $totalCount);
+        if ($authuser) {
+            $favoriteIds = Favorite::where('user_id', $authuser->id)
+                ->pluck('listing_id')
+                ->toArray();
+
+            $listingsData = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, $favoriteIds, $totalCount);
+        } else {
+            $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
+            $safeCity = strtolower($city);
+            $cacheKey = "search_activities_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+
+            $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
+                $totalCount = 0;
+                $data = $this->executeActivitySearchQuery($searchKeyword, $city, $page, $perPage, [], $totalCount);
+
+                return [
+                    'data'  => $data,
+                    'total' => $totalCount,
+                ];
+            });
+
+            $listingsData = $cachedResult['data'];
+            $totalCount = $cachedResult['total'];
+        }
 
         return response()->json([
             'data'       => $listingsData,
             'pagination' => [
                 'total'       => $totalCount,
                 'perPage'     => $perPage,
-                'currentPage' => $page,
+                'currentPage' => (int)$page,
                 'lastPage'    => (int)ceil($totalCount / $perPage),
             ],
         ]);

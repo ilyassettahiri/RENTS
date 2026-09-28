@@ -3,7 +3,6 @@
 import axios, { endpoints } from 'src/utils/axios';
 
 import { setSession } from './utils';
-import { STORAGE_KEY } from './constant';
 
 /** **************************************
  * Sign in
@@ -14,28 +13,27 @@ export const signInWithPassword = async ({ email, password }) => {
 
     const res = await axios.post(endpoints.auth.signIn, params);
 
-
-
-
-    const accessToken = res.data.access_token;
+    // Support flat JSON and JSON:API / nested responses
+    const accessToken =
+      res.data?.access_token ||
+      res.data?.token ||
+      res.data?.data?.access_token ||
+      res.data?.data?.token;
 
     if (!accessToken) {
       throw new Error('Access token not found in response');
     }
 
+    const roles = res.data?.roles || res.data?.user?.roles || res.data?.data?.roles || [];
+    const isSuperAdmin = Array.isArray(roles)
+      ? roles.includes('super-admin') || roles.includes('super admin')
+      : roles === 'super-admin' || roles === 'super admin';
 
-
-
-    if (res.data.roles[0] === "super-admin") {
-      // If role is seller, proceed as usual
-      setSession(accessToken);
+    if (isSuperAdmin) {
+      await setSession(accessToken);
     } else {
-      // Redirect to external site if role is not seller
       window.location.href = 'https://rents.ma/';
     }
-
-
-
   } catch (error) {
     console.error('Error during sign in:', error);
     throw error;
@@ -46,23 +44,16 @@ export const signInWithPassword = async ({ email, password }) => {
  * Sign up
  *************************************** */
 export const signUp = async ({ email, password, firstName, lastName }) => {
-  const params = {
-    email,
-    password,
-    firstName,
-    lastName,
-  };
+  const params = { email, password, firstName, lastName };
 
   try {
     const res = await axios.post(endpoints.auth.signUp, params);
 
-    const { accessToken } = res.data;
+    const accessToken = res.data?.access_token || res.data?.token;
 
-    if (!accessToken) {
-      throw new Error('Access token not found in response');
+    if (accessToken) {
+      await setSession(accessToken);
     }
-
-    sessionStorage.setItem(STORAGE_KEY, accessToken);
   } catch (error) {
     console.error('Error during sign up:', error);
     throw error;

@@ -1,14 +1,14 @@
 'use client';
 
+import PropTypes from 'prop-types';
 import { useMemo, useEffect, useCallback } from 'react';
 
 import { useSetState } from 'src/hooks/use-set-state';
 
 import axios, { endpoints } from 'src/utils/axios';
 
-import { STORAGE_KEY } from './constant';
 import { AuthContext } from '../auth-context';
-import { setSession, isValidToken } from './utils';
+import { getSession, setSession, isValidToken } from './utils';
 
 // ----------------------------------------------------------------------
 
@@ -20,21 +20,22 @@ export function AuthProvider({ children }) {
 
   const checkUserSession = useCallback(async () => {
     try {
-      const accessToken = sessionStorage.getItem(STORAGE_KEY);
+      const accessToken = getSession();
 
       if (accessToken && isValidToken(accessToken)) {
-        setSession(accessToken);
+        await setSession(accessToken);
 
         const res = await axios.get(endpoints.auth.me);
+        const userData = res.data?.user || res.data;
 
-        const { user } = res.data;
-
-        setState({ user: { ...user, accessToken }, loading: false });
+        setState({ user: { ...userData, accessToken }, loading: false });
       } else {
+        await setSession(null);
         setState({ user: null, loading: false });
       }
     } catch (error) {
-      console.error(error);
+      console.error('Session check failed:', error);
+      await setSession(null);
       setState({ user: null, loading: false });
     }
   }, [setState]);
@@ -47,7 +48,6 @@ export function AuthProvider({ children }) {
   // ----------------------------------------------------------------------
 
   const checkAuthenticated = state.user ? 'authenticated' : 'unauthenticated';
-
   const status = state.loading ? 'loading' : checkAuthenticated;
 
   const memoizedValue = useMemo(
@@ -68,3 +68,7 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={memoizedValue}>{children}</AuthContext.Provider>;
 }
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
