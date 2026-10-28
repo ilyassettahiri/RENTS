@@ -41,17 +41,14 @@ export default function PostItem({ post }) {
       </Link>
 
       <Stack spacing={1}>
-        <PostTimeBlock createdAt={fDate(attributes.created_at)} duration="8 minutes read" />
+        <PostTimeBlock createdAt={fDate(attributes.created_at)}  />
         <Link component={RouterLink} href={`${paths.travel.post}/${attributes.url}`} color="inherit">
           <TextMaxLine variant="h5" persistent>
             {attributes.title}
           </TextMaxLine>
         </Link>
       </Stack>
-      <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-        <Avatar src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/authorimg/${attributes.author.picture}`} sx={{ mr: 1 }} />
-        {attributes.author.name}
-      </Stack>
+
     </Stack>
   );
 }

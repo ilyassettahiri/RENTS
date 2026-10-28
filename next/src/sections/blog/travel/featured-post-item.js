@@ -58,7 +58,7 @@ export default function FeaturedPostItem({ post, largePost }) {
       >
         <PostTimeBlock
           createdAt={fDate(attributes.created_at)}
-          duration="8 minutes read"
+
           sx={{ color: 'inherit', opacity: 0.72 }}
         />
         <Link
@@ -87,21 +87,7 @@ export default function FeaturedPostItem({ post, largePost }) {
 
 
           </TextMaxLine>}
-        <Stack direction="row" alignItems="center" sx={{ typography: 'body2', pt: 1.5 }}>
-          <Avatar
-            src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/authorimg/${attributes.author.picture}`}
-            sx={{
-              mr: 1,
-              width: 32,
-              height: 32,
-              ...(largePost && {
-                width: { xs: 32, md: 40 },
-                height: { xs: 32, md: 40 },
-              }),
-            }}
-          />
-          {attributes.author.name}
-        </Stack>
+
       </Stack>
     </Box>
   );

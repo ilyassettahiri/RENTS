@@ -41,20 +41,7 @@ export default function PostHero({ post }) {
             >
 
 
-              <Stack spacing={1} direction="row" sx={{ typography: 'body2', justifyContent: 'center', alignItems: 'center' }}>
 
-                                      <Avatar
-                                        src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/authorimg/${post.attributes.author.picture}`}
-                                        sx={{
-
-                                          width: 32,
-                                          height: 32,
-
-                                        }}
-                                      />
-                                      {post.attributes.author.name}
-
-              </Stack>
 
               <Typography variant="articleH1" component="h1">
                 {post.attributes.title}

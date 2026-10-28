@@ -401,7 +401,7 @@ Route::prefix('v2')->group(function () {
     // CMS & Dynamic SEO content hubs
     Route::get('article/{url}', [ArticleController::class, 'getArticle']);
     Route::get('blogfetsh', [BlogController::class, 'getBlogFetsh']);
-    Route::get('blogsdata', [DetailBlogController::class, 'index']);
+    Route::get('blogsdata', [DetailBlogController::class, 'getblogsdata']);
 
     Route::get('checkoutdetails/{category}/{url}', [ReservationFrontController::class, 'getCheckoutDetails']);
     Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);

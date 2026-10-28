@@ -64,9 +64,9 @@ class DetailBlogController extends JsonApiController
     }
 
 
-    public function index(JsonApiRoute $route, Store $store)
-    {
 
+    public function getblogsdata(Request $request)
+    {
 
 
         $authors = Author::all();
@@ -78,11 +78,9 @@ class DetailBlogController extends JsonApiController
                 'authors' => $authors->map(function ($author) {
                     return [
                         'type' => 'authors',
-                        'id' => $author->id,
+                        'id' => (string) $author->id,
                         'attributes' => [
-
                             'id' => $author->id,
-
                             'name' => $author->name,
                             'picture' => $author->picture,
                             'bio' => $author->bio,
@@ -93,10 +91,9 @@ class DetailBlogController extends JsonApiController
                 'tags' => $tags->map(function ($tag) {
                     return [
                         'type' => 'tags',
-                        'id' => $tag->id,
+                        'id' => (string) $tag->id,
                         'attributes' => [
                             'id' => $tag->id,
-
                             'name' => $tag->name,
                             'created_at' => $tag->created_at,
                         ],
@@ -105,10 +102,9 @@ class DetailBlogController extends JsonApiController
                 'blogCategories' => $blogCategories->map(function ($category) {
                     return [
                         'type' => 'blogCategories',
-                        'id' => $category->id,
+                        'id' => (string) $category->id,
                         'attributes' => [
                             'id' => $category->id,
-
                             'name' => $category->name,
                             'thumb' => $category->thumb,
                             'created_at' => $category->created_at,
@@ -117,10 +113,7 @@ class DetailBlogController extends JsonApiController
                 }),
             ],
         ]);
-
-
     }
-
 
 
     public function createBlogCategory(Request $request)

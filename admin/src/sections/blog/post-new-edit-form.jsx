@@ -157,7 +157,7 @@ export function PostNewEditForm({ currentPost }) {
 
         <Stack spacing={1.5}>
           <Typography variant="subtitle2">Cover</Typography>
-          <Field.Upload name="thumb" maxSize={3145728} onDelete={handleRemoveFile} />
+          <Field.Upload name="thumb" maxSize={333145728} onDelete={handleRemoveFile} />
         </Stack>
       </Stack>
     </Card>

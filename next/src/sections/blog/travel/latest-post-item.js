@@ -37,7 +37,7 @@ export default function LatestPostItem({ post }) {
       <Image src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${attributes.thumb}`} alt={attributes.title} ratio={{ xs: '1/1', md: '1/1' }} sx={{ borderRadius: 2 }} />
 
       <Stack spacing={1}>
-        <PostTimeBlock createdAt={fDate(attributes.created_at)} duration="8 minutes read" />
+        <PostTimeBlock createdAt={fDate(attributes.created_at)}  />
 
         <Link component={RouterLink} href={`${paths.travel.post}/${attributes.url}`} color="inherit">
           <TextMaxLine variant="h6" persistent>
@@ -46,10 +46,7 @@ export default function LatestPostItem({ post }) {
         </Link>
       </Stack>
 
-      <Stack spacing={1} direction="row" alignItems="center">
-        <Avatar src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${author.picture}`} sx={{ width: 32, height: 32 }} />
-        <Typography variant="body2">{author.name}</Typography>
-      </Stack>
+
     </Stack>
   );
 }

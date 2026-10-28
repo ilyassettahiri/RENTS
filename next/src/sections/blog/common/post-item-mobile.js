@@ -48,7 +48,7 @@ export default function PostItemMobile({ post, onSiderbar }) {
             {attributes.title}
           </TextMaxLine>
         </Link>
-        <PostTimeBlock createdAt={fDate(attributes.created_at)} duration="8 minutes read" />
+        <PostTimeBlock createdAt={fDate(attributes.created_at)}  />
       </Stack>
     </Stack>
   );
