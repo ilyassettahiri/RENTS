@@ -71,7 +71,7 @@ export default function ArticleView({ params, articleData }) {
                 <PostTags tags={article.attributes.tag} />
                 <PostSocialsShare />
                 <Divider sx={{ mt: 8 }} />
-                <PostAuthor author={article.attributes.author}/>
+
               </Grid>
 
 
@@ -82,15 +82,9 @@ export default function ArticleView({ params, articleData }) {
 
               <Grid xs={12} md={12}>
                 <PostSidebar
-                  popularTags={article.attributes.tag}
-                  author={{
-                    name: article.attributes.author.name,
-                    avatarUrl: `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${article.attributes.author.picture}`,
-                  }}
-                  categories={blogCategories.map((category) => ({
-                    label: category.attributes.name.trim(),
-                    path: `/category/${category.attributes.name.trim().toLowerCase()}`,
-                  }))}
+
+
+
                   recentPosts={{ list: recentArticles }}
                 />
               </Grid>
