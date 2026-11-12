@@ -1,51 +1,57 @@
-import MainLayout from 'src/layouts/main';
-import Script from 'next/script';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import MainLayout from 'src/layouts/main';
+
 import HomeView from 'src/sections/home/home-view';
 
 const SITE_URL = 'https://rents.ma';
+const PAGE_URL = `${SITE_URL}/en`;
+const LISTING_IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || 'https://cdn.rents.ma/storage/listingsmall/';
+
+const TITLE = 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma';
+const DESCRIPTION =
+  'Rent scooters with surf racks, cars and surf gear in Taghazout, Tamraght & Agadir from verified local partners. Delivery to your stay, pay on delivery.';
+
+// Real wide image (1403x800). The old /og-image.png does not exist and returned 404.
+const SHARE_IMAGE = {
+  url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',
+  width: 1403,
+  height: 800,
+  alt: 'Scooter with surf rack for rent in Tamraght and Taghazout - RENTS.ma',
+};
 
 export const metadata = {
-  title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
-  description:
-    'Morocco’s rental marketplace. Rent scooters with surf racks in Taghazout & Tamraght, cars in Agadir, apartments, and gear across Morocco.',
-  keywords: [
-    'Rentals in Morocco',
-    'Scooter rental Taghazout',
-    'Rent a scooter Tamraght',
-    'Car rental Agadir airport',
-    'Surfboard rental Taghazout',
-    'Long term rental Morocco',
-    'Motorcycle hire Morocco',
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
+  // Google ignores meta keywords; null stops the layout's generic list from showing here.
+  keywords: null,
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'en_US',
-    url: `${SITE_URL}/en`,
-    title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
-    description:
-      'Book verified rentals directly in Morocco. Vehicles, surfboards, housing, and local equipment made simple.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'RENTS.ma - Morocco Rental Marketplace',
-      },
-    ],
+    alternateLocale: ['fr_FR'],
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
-    description: 'Find trusted rental options across Taghazout, Agadir, Marrakech, and all of Morocco.',
-    images: ['/og-image.png'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
   alternates: {
-    canonical: `${SITE_URL}/en`,
+    canonical: PAGE_URL,
     languages: {
-      en: `${SITE_URL}/en`,
+      en: PAGE_URL,
       fr: `${SITE_URL}/fr`,
-      'x-default': `${SITE_URL}/en`,
+      'x-default': PAGE_URL,
     },
   },
   other: {
@@ -54,69 +60,191 @@ export const metadata = {
   },
 };
 
-export default async function HomePage() {
+// Links to the main city and category pages, so Google can find them from the homepage.
+const POPULAR_LINKS = [
+  { label: 'Scooter rental in Tamraght', href: '/en/tamraght/motorcycle-rentals' },
+  { label: 'Scooter rental in Taghazout', href: '/en/taghazout/motorcycle-rentals' },
+  { label: 'Car rental in Agadir', href: '/en/agadir/car-rentals' },
+  { label: 'Car rental in Tamraght', href: '/en/tamraght/car-rentals' },
+  { label: 'Surfboard rentals', href: '/en/morocco/surf-rentals' },
+  { label: 'Scooter & motorcycle rentals in Morocco', href: '/en/morocco/motorcycle-rentals' },
+  { label: 'Car rentals in Morocco', href: '/en/morocco/car-rentals' },
+  { label: 'Luggage & surf storage and services', href: '/en/services' },
+  { label: 'Activities', href: '/en/activities' },
+  { label: 'Tours', href: '/en/tours' },
+];
+
+// Same URL rules as listing cards (listing-item.js).
+function getListingUrl({ category, city, url }) {
+  if (['services', 'tours', 'activities'].includes(category)) {
+    return `/en/${category}/${city}/${url}`;
+  }
+  return `/en/${city}/${category}/${url}`;
+}
+
+function formatCity(city = '') {
+  return city.charAt(0).toUpperCase() + city.slice(1);
+}
+
+function formatPrice({ price, currency, per }) {
+  const amount = Number(price);
+  if (!amount) return '';
+  return `${amount} ${currency || 'MAD'}${per ? ` / ${String(per).toLowerCase()}` : ''}`;
+}
+
+// Escape "<" so listing titles can never close the JSON-LD <script> tag.
+function toJsonLd(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+async function getHomeData() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const homeEndpoint = `${API_URL}/home`;
   const authToken = cookies().get('authToken')?.value;
 
   const fetchOptions = {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      Accept: 'application/json',
       ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    // 10-minute SSR revalidation for public visitors
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  // Page-specific schema referencing the layout's global WebSite
-  const pageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${SITE_URL}/en/#webpage`,
-    url: `${SITE_URL}/en`,
-    name: 'Rent Scooters, Cars, Surf Gear & Stays in Morocco | RENTS.ma',
-    description: 'Browse Morocco’s top rental options. Rent scooters, cars, homes, and surf gear directly.',
-    isPartOf: {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/en/#website`,
-    },
-    inLanguage: 'en-US',
+    // Logged-in users get fresh data (favorites); public visitors get a 10-minute cache.
+    ...(authToken ? { cache: 'no-store' } : { next: { revalidate: 600 } }),
   };
 
   try {
-    const response = await fetch(homeEndpoint, fetchOptions);
-
+    const response = await fetch(`${API_URL}/home`, fetchOptions);
     if (!response.ok) {
       throw new Error(`Failed to fetch home data: ${response.status}`);
     }
-
-    const homeData = await response.json();
-
-    return (
-      <MainLayout headerOnDark>
-        <Script
-          type="application/ld+json"
-          id="homepage-page-ld"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(pageSchema),
-          }}
-        />
-        <HomeView homeData={homeData} />
-      </MainLayout>
-    );
+    return await response.json();
   } catch (error) {
     console.error('SSR Data Retrieval Failed:', error);
-    return (
-      <MainLayout headerOnDark>
-        <HomeView homeData={null} />
-      </MainLayout>
-    );
+    return null;
   }
+}
+
+export default async function HomePage() {
+  const homeData = await getHomeData();
+  const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@type': 'WebSite', '@id': `${PAGE_URL}/#website`, name: 'RENTS.ma', url: PAGE_URL },
+        primaryImageOfPage: { '@type': 'ImageObject', url: SHARE_IMAGE.url },
+        ...(listings.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#featured-rentals` } }),
+      },
+      ...(listings.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#featured-rentals`,
+              name: 'Featured rentals in Morocco',
+              numberOfItems: listings.length,
+              itemListElement: listings.map((listing, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                url: `${SITE_URL}${getListingUrl(listing)}`,
+                name: listing.title,
+                ...(listing.picture && { image: `${LISTING_IMAGE_URL}${listing.picture}` }),
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <MainLayout headerOnDark>
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
+        type="application/ld+json"
+        id="homepage-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(pageSchema) }}
+      />
+
+      <HomeView homeData={homeData} />
+
+      {/* Server-rendered intro and links for visitors and search engines */}
+      <Container
+        component="section"
+        maxWidth={false}
+        sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}
+      >
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Scooter, Car &amp; Surf Rentals in Taghazout, Tamraght &amp; Agadir
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
+          RENTS.ma is a Moroccan rental marketplace based in Tamraght. Book scooters with surf racks,
+          cars, surfboards and luggage storage from verified local partners, with delivery to your stay
+          and payment on delivery.
+        </Typography>
+
+        <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+          Popular rentals
+        </Typography>
+        <Box
+          component="ul"
+          sx={{
+            m: 0,
+            mb: 5,
+            p: 0,
+            listStyle: 'none',
+            display: 'grid',
+            gap: 1.5,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+            '& a:hover': { textDecoration: 'underline' },
+          }}
+        >
+          {POPULAR_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href}>{link.label}</Link>
+            </li>
+          ))}
+        </Box>
+
+        {listings.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Featured rentals
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none' },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {listings.map((listing) => (
+                <li key={listing.id ?? listing.url}>
+                  <Link href={getListingUrl(listing)}>{listing.title}</Link>
+                  <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
+                    {' '}
+                    · {formatCity(listing.city)}
+                    {formatPrice(listing) && ` · ${formatPrice(listing)}`}
+                  </Typography>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
+    </MainLayout>
+  );
 }

@@ -159,41 +159,6 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
-
-
-
-
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17619525428"
-          strategy="afterInteractive"
-        />
-
-        <Script
-          id="google-ad-conversion"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-17619525428');
-            `,
-          }}
-        />
-
-        { /*
-
-        Google Adsense
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9668916780037634"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-
-        */ }
-
         <Script
           type="application/ld+json"
           id="structured-data"
