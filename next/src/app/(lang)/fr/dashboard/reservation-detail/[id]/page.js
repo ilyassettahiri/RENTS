@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Reservation Detail',
+  title: 'Détail de la réservation',
 };
 
 const DashboardReservationPage = ({ params }) => <DashboardReservationView params={params} />;

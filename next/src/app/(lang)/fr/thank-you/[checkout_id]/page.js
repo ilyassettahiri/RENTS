@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Thank You',
+  title: 'Merci pour votre réservation',
 };
 
 const ThankYouPage = ({ params }) => <ThankYouView params={params} />;

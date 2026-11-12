@@ -3,7 +3,7 @@ import DashboardChatView from 'src/sections/dashboard/dashboard-chat-view';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Chat',
+  title: 'Messages',
 };
 
 export default function DashboardChatPage() {

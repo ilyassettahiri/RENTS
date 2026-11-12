@@ -1,20 +1,11 @@
-# *
+# robots.txt for rents.ma
+#
+# Private pages (/auth, /checkout, /dashboard, /thank-you in /en and /fr)
+# are NOT blocked here on purpose: they send <meta name="robots" content="noindex, nofollow">.
+# Google must be allowed to open them to see that tag and keep them out of search.
+# Blocking them here would hide the noindex tag from Google.
+
 User-agent: *
 Allow: /
 
-# Disallowed Paths
-Disallow: /en/dashboard/
-Disallow: /fr/dashboard/
-
-Disallow: /en/auth/
-Disallow: /fr/auth/
-
-Disallow: /en/checkout/
-Disallow: /fr/checkout/
-
-Disallow: /en/thank-you/
-Disallow: /fr/thank-you/
-
-
-# Sitemap
-Sitemap: https://www.rents.ma/sitemap.xml
+Sitemap: https://rents.ma/sitemap.xml

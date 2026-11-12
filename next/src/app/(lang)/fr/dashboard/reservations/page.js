@@ -3,7 +3,7 @@ import DashboardReservationsView from 'src/sections/dashboard/dashboard-reservat
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Reservations',
+  title: 'Mes réservations',
 };
 
 export default function DashboardReservationsPage() {

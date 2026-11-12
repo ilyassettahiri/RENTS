@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Checkout',
+  title: 'Paiement',
 };
 
 const CheckoutPage = ({ params }) => <CheckoutView params={params} />;

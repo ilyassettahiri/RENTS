@@ -3,7 +3,7 @@ import DashboardWishlistView from 'src/sections/dashboard/dashboard-wishlist-vie
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Wishlist',
+  title: 'Mes favoris',
 };
 
 export default function DashboardWishlistPage() {
