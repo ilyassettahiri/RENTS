@@ -1,326 +1,194 @@
-import MainLayout from 'src/layouts/main';
-import { cookies } from 'next/headers';
-import HomeViewCategory from 'src/sections/home/home-view-category';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound, permanentRedirect } from 'next/navigation';
 
-// --- Helper Functions and Constants ---
-function formatCityName(city) {
-  if (!city) return 'Tout le Maroc';
-  if (city.toLowerCase() === 'morocco' || city.toLowerCase() === 'maroc') return 'Tout le Maroc';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import {
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  inCityFr,
+  CATEGORIES,
+  isKnownCity,
+  listingPath,
+  categoryPath,
+  formatLabelFr,
+  listingImageUrl,
+  categoryCoverUrl,
+  EMPTY_PAGE_ROBOTS,
+  PLURAL_TO_SINGULAR,
+} from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
+import HomeViewCategory from 'src/sections/home/home-view-category';
+
+// ----------------------------------------------------------------------
+
+// "car-rentals" -> { singular: "car", config: { plural: "cars", fr: "voitures" } }
+function parseCategory(rawCategory = '') {
+  const singular = rawCategory.replace(/-rentals$/, '');
+  return { singular, config: CATEGORIES[singular] || null };
 }
 
-const categoryTranslationsFr = {
-  activities: 'Activités',
-  apartments: 'Appartements',
-  cars: 'Voitures',
-  motorcycles: 'Motos',
-  surf: 'Matériel de Surf',
-  transportation: 'Transports',
-  bicycles: 'Vélos',
-  villas: 'Villas',
-  boats: 'Bateaux',
-  'airport-taxis': 'Taxis Aéroport',
-  riads: 'Riads',
-  scooters: 'Scooters',
-  caravans: 'Camping-cars & Caravanes',
-  tours: 'Tours & Excursions',
-};
-
-const pluralCategoryMap = {
-  car: 'cars',
-  villa: 'villas',
-  apartment: 'apartments',
-  motorcycle: 'motorcycles',
-  surf: 'surf',
-  transportation: 'transportation',
-  bicycle: 'bicycles',
-  boat: 'boats',
-  'airport-taxi': 'airport-taxis',
-  riad: 'riads',
-  scooter: 'scooters',
-  caravan: 'caravans',
-  tour: 'tours',
-};
-
-function getCategoryInfo(rawCategory) {
-  const singular = (rawCategory || '').replace(/-rentals$/, '');
-  const categoryKey = pluralCategoryMap[singular] || singular;
-  const translatedCategory =
-    categoryTranslationsFr[categoryKey] ||
-    categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1);
-
-  return { singular, categoryKey, translatedCategory };
+async function getCategoryData(city, plural) {
+  const authToken = cookies().get('authToken')?.value;
+  return fetchApi(`/search/${city}/${plural}?page=1`, authToken);
 }
 
-function cleanText(html, maxLength = 150) {
-  if (!html) return '';
-  const plain = html.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
-  if (plain.length <= maxLength) return plain;
-  return `${plain.substring(0, maxLength).trim()}...`;
+function getTotal(data) {
+  return data?.pagination?.total ?? data?.data?.length ?? 0;
 }
 
-function generateItemListStructuredData(listingData, city, categoryKey) {
-  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
-    return null;
-  }
-
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-
-  const itemList = listingData.data.map((listing, index) => {
-    const attributes = listing?.attributes || listing || {};
-    const {
-      title = 'Annonce de location',
-      url = '',
-      picture = null,
-      price = '0',
-      description = '',
-      currency = 'MAD',
-    } = attributes;
-
-    const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
-
-    const absoluteImage = rawPicture.startsWith('http')
-      ? rawPicture
-      : `${imageBaseUrl}${rawPicture}`;
-
-    const itemUrl = `https://rents.ma/fr/${city}/${categoryKey}/${categoryKey}-for-rent/${url}`;
-
-    return {
-      '@type': 'ListItem',
-      'position': index + 1,
-      'item': {
-        '@type': 'Product',
-        'name': title,
-        'description': cleanText(description, 160),
-        'image': absoluteImage,
-        'url': itemUrl,
-        'offers': {
-          '@type': 'Offer',
-          'priceCurrency': currency || 'MAD',
-          'price': String(price),
-          'availability': 'https://schema.org/InStock',
-          'url': itemUrl,
-        },
-      },
-    };
-  });
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': `Listings for ${categoryKey} in ${city}`,
-    'numberOfItems': itemList.length,
-    'itemListElement': itemList,
-  };
-}
-
-// --- Server-Side Metadata Generation ---
 export async function generateMetadata({ params }) {
-  const { city, category: rawCategory } = params;
-  const { singular, categoryKey, translatedCategory } = getCategoryInfo(rawCategory);
-  const displayCity = formatCityName(city);
+  const { city } = params;
+  const { singular, config } = parseCategory(params.category);
+  if (!config) return {};
 
-  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL || 'https://rents.ma'}/categoriescover/${categoryKey}.jpg`;
-  const pageUrl = `https://rents.ma/fr/${city}/${singular}-rentals`;
+  const { ok, data } = await getCategoryData(city, config.plural);
+  const total = getTotal(data);
 
-  const metaTitle = `Location ${translatedCategory} à ${displayCity} | Offres & Prix - Rents.ma`;
-  const metaDescription = `Trouvez et louez des ${translatedCategory.toLowerCase()} à ${displayCity} sur Rents.ma. Des annonces vérifiées, de meilleurs prix et des loueurs de confiance.`;
+  const title = `Location de ${config.fr} ${inCityFr(city)} | RENTS.ma`;
+  const description = `Location de ${config.fr} ${inCityFr(city)} auprès de partenaires locaux vérifiés. Comparez les prix en MAD, vérifiez les disponibilités et réservez en ligne sur RENTS.ma.`;
+  const pageUrl = `${SITE_URL}${categoryPath(city, singular, 'fr')}`;
+  const image = categoryCoverUrl(config.plural);
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: `Location ${translatedCategory} ${displayCity}, ${translatedCategory} à louer ${displayCity}, louer ${translatedCategory} ${displayCity}, Rents.ma`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
+    // Empty category pages stay out of Google (only when the API answered, not on API errors).
+    ...(ok && total === 0 && { robots: EMPTY_PAGE_ROBOTS }),
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'fr_FR',
       url: pageUrl,
-      siteName: 'Rents.ma',
-      title: metaTitle,
-      description: metaDescription,
-      images: [
-        {
-          url: categoryImage,
-          width: 1200,
-          height: 630,
-          alt: `Location ${translatedCategory} à ${displayCity} – Rents.ma`,
-        },
-      ],
+      title,
+      description,
+      images: [{ url: image, alt: `Location de ${config.fr} ${inCityFr(city)}` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
-      description: metaDescription,
-      images: [categoryImage],
+      title,
+      description,
+      images: [image],
     },
     alternates: {
       canonical: pageUrl,
       languages: {
-        en: `https://rents.ma/en/${city}/${singular}-rentals`,
+        en: `${SITE_URL}${categoryPath(city, singular, 'en')}`,
         fr: pageUrl,
-        'x-default': `https://rents.ma/en/${city}/${singular}-rentals`,
+        'x-default': `${SITE_URL}${categoryPath(city, singular, 'en')}`,
       },
+    },
+    other: {
+      'geo.region': 'MA',
+      'geo.placename': `${formatLabelFr(city)}, Maroc`,
     },
   };
 }
 
-// --- Page Component ---
 export default async function HomeCategoryPage({ params }) {
-  const { city, category: rawCategory } = params;
-  const { singular, categoryKey, translatedCategory } = getCategoryInfo(rawCategory);
-  const displayCity = formatCityName(city);
+  const { city } = params;
+  const { singular, config } = parseCategory(params.category);
 
-  const pageUrl = `https://rents.ma/fr/${city}/${singular}-rentals`;
+  // Old plural addresses (/fr/tamraght/cars-rentals) move to the real page (/fr/tamraght/car-rentals).
+  if (!config && PLURAL_TO_SINGULAR[singular]) {
+    permanentRedirect(categoryPath(city, PLURAL_TO_SINGULAR[singular], 'fr'));
+  }
+  // Unknown categories (/fr/tamraght/xyz-rentals) get a 404.
+  if (!config) {
+    notFound();
+  }
 
-  const breadcrumbSchema = {
+  const { ok, data } = await getCategoryData(city, config.plural);
+  const total = getTotal(data);
+
+  // Unknown cities with nothing listed get a 404 instead of an empty indexable page.
+  if (!isKnownCity(city) && (!ok || total === 0)) {
+    notFound();
+  }
+
+  const cityName = formatLabelFr(city);
+  const pageUrl = `${SITE_URL}${categoryPath(city, singular, 'fr')}`;
+  const listings = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://rents.ma/fr' },
-      { '@type': 'ListItem', 'position': 2, 'name': displayCity, 'item': `https://rents.ma/fr/${city}` },
-      { '@type': 'ListItem', 'position': 3, 'name': translatedCategory, 'item': pageUrl },
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `Location de ${config.fr} ${inCityFr(city)} | RENTS.ma`,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        ...(listings.length > 0 && { mainEntity: { '@id': `${pageUrl}/#listings` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: cityName, item: `${SITE_URL}/fr/${city}` },
+          { '@type': 'ListItem', position: 3, name: `Location de ${config.fr}`, item: pageUrl },
+        ],
+      },
+      ...(listings.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}/#listings`,
+              name: `Location de ${config.fr} ${inCityFr(city)}`,
+              numberOfItems: listings.length,
+              itemListElement: listings.map((listing, index) => {
+                const image = listingImageUrl(listing.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath(listing, 'fr')}`,
+                  name: listing.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
-      {
-        '@type': 'Question',
-        'name': `Comment réserver pour ${translatedCategory.toLowerCase()} à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Parcourez les offres de ${translatedCategory.toLowerCase()} à ${displayCity}, sélectionnez vos dates et contactez directement le loueur vérifié sur Rents.ma.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        'name': `Quels sont les documents requis pour louer à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Pour les véhicules, un permis de conduire valide et une pièce d'identité sont demandés. Pour les logements ou équipements, une pièce d'identité suffit.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        'name': `Une caution est-elle nécessaire pour la location de ${translatedCategory.toLowerCase()} à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Selon le loueur, une caution restituable peut être demandée au moment de la prise en charge du bien et vous sera remboursée à la fin de la location.`,
-        },
-      },
-    ],
-  };
+  return (
+    <MainLayout headerOnDark headerColor="white">
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
+        type="application/ld+json"
+        id="category-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+      />
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/search/${city}/${categoryKey}?page=1`;
-  const authToken = cookies().get('authToken')?.value;
+      <HomeViewCategory listingData={data} params={params} category={config.plural} />
 
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 3600 };
-  }
-
-  try {
-    const response = await fetch(listingEndpoint, fetchOptions);
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch dataset: ${response.status}`);
-    }
-
-    const listingData = await response.json();
-    const itemListStructuredData = generateItemListStructuredData(listingData, city, categoryKey);
-
-    const webPageSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${pageUrl}/#webpage`,
-      'name': `Location ${translatedCategory} à ${displayCity} | Rents.ma`,
-      'url': pageUrl,
-      'description': `Location de ${translatedCategory.toLowerCase()} à ${displayCity} sur Rents.ma. Comparez les annonces de loueurs vérifiés.`,
-      'mainEntity': itemListStructuredData || {
-        '@type': 'ItemList',
-        'name': `${translatedCategory} à ${displayCity}`,
-        'itemListElement': [],
-      },
-    };
-
-    return (
-      <MainLayout headerOnDark headerColor="white">
-        {/* JSON-LD Schemas */}
-        <Script
-          type="application/ld+json"
-          id="category-page-webpage-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="faq-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-
-        {itemListStructuredData && (
-          <Script
-            type="application/ld+json"
-            id="itemlist-structured-data"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }}
-          />
-        )}
-
-        {/* Visually Hidden Heading for Search Engine Outline Parity */}
-        <h1 style={{ display: 'none' }}>
-          {`Location de ${translatedCategory} à ${displayCity}`}
-        </h1>
-
-        <HomeViewCategory listingData={listingData} params={params} category={categoryKey} />
-      </MainLayout>
-    );
-  } catch (error) {
-    console.error('Error fetching Listing data:', error);
-    return (
-      <MainLayout headerOnDark headerColor="white">
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        />
-        <h1 style={{ display: 'none' }}>
-          {`Location de ${translatedCategory} à ${displayCity}`}
-        </h1>
-        <HomeViewCategory params={params} listingData={null} category={categoryKey} />
-      </MainLayout>
-    );
-  }
+      {/* Server-rendered heading and intro for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Location de {config.fr} {inCityFr(city)}
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
+          {total > 0
+            ? `${total} location${total === 1 ? '' : 's'} de ${config.fr} disponible${total === 1 ? '' : 's'} ${inCityFr(city)} auprès de partenaires locaux vérifiés. Comparez les prix en MAD, réservez en ligne et payez à la livraison.`
+            : `Aucune location de ${config.fr} n'est encore disponible ${inCityFr(city)}.`}
+        </Typography>
+        <Typography variant="body2" sx={{ '& a': { color: 'text.primary', fontWeight: 600 } }}>
+          <Link href={`/fr/${city}`}>Voir toutes les locations {inCityFr(city)}</Link>
+        </Typography>
+      </Container>
+    </MainLayout>
+  );
 }
 
 HomeCategoryPage.propTypes = {

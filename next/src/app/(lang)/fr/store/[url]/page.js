@@ -1,229 +1,261 @@
-import MainLayout from 'src/layouts/main';
-import { notFound } from 'next/navigation';
-import { cookies } from 'next/headers';
-import StoreView from 'src/sections/store/store-view';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
-const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
-// --- Helper Functions ---
-function cleanText(text, maxLength = 160) {
-  if (!text) return '';
-  const plain = text.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
-  if (plain.length <= maxLength) return plain;
-  return `${plain.substring(0, maxLength).trim()}...`;
-}
+import {
+  perFr,
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  inCityFr,
+  stripHtml,
+  formatLabel,
+  listingPath,
+  formatLabelFr,
+  hasDetailPage,
+  storeImageUrl,
+  listingImageUrl,
+} from 'src/utils/listing-seo';
 
-function buildImageUrl(picturePath) {
-  if (!picturePath) return DEFAULT_IMAGE;
-  if (picturePath.startsWith('http')) return picturePath;
-  const baseUrl = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
-  return `${baseUrl}${picturePath}`;
-}
+import MainLayout from 'src/layouts/main';
 
-function formatPhone(phone) {
-  if (!phone) return undefined;
-  const cleaned = phone.replace(/\s+/g, '');
-  if (cleaned.startsWith('+')) return cleaned;
-  if (cleaned.startsWith('0')) return `+212${cleaned.substring(1)}`;
-  return `+212${cleaned}`;
-}
+import StoreView from 'src/sections/store/store-view';
 
-// --- Dynamic Data Fetching Function with Conditional Caching ---
+// ----------------------------------------------------------------------
+
+const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
 async function getStoreData(url) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/stores/${url}`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 3600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Failed to fetch store data:', error);
-    return null;
-  }
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi(`/stores/${url}`, authToken);
+  return data?.data ? data : null;
 }
 
-// --- Server-Side Metadata Generation ---
+function getAttributes(storeData) {
+  return storeData.data.attributes || storeData.data;
+}
+
+function getStoreName(attributes, url) {
+  return attributes.name?.trim() || formatLabel(url);
+}
+
+function getDescription(attributes, fallback) {
+  const meta = attributes.meta_description?.trim();
+  if (meta) return meta;
+  const plain = stripHtml(attributes.description).substring(0, 160).trim();
+  return plain || fallback;
+}
+
 export async function generateMetadata({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
+  if (!storeData) return {};
 
-  let listingPicture = DEFAULT_IMAGE;
-  let listingTitle = `Boutique ${url} | Agence & Magasin de Location | Rents.ma`;
-  let listingDescription = `Explorez la boutique ${url} sur Rents.ma. Retrouvez des véhicules, équipements et annonces de location vérifiées au Maroc.`;
-
-  if (storeData?.data?.attributes) {
-    const attributes = storeData.data.attributes;
-    const storeName = attributes.name || url;
-    listingTitle = `${storeName} - Agence de Location & Boutique | Rents.ma`;
-
-    if (attributes.description) {
-      listingDescription = cleanText(attributes.description, 160);
-    }
-
-    if (attributes.picture) {
-      listingPicture = buildImageUrl(attributes.picture);
-    }
-  }
+  const attributes = getAttributes(storeData);
+  const storeName = getStoreName(attributes, url);
+  const where = attributes.city ? inCityFr(attributes.city) : 'au Maroc';
+  const title = `${storeName} – Locations ${where} | RENTS.ma`;
+  const description = getDescription(
+    attributes,
+    `${storeName} est un partenaire local vérifié sur RENTS.ma ${where}. Voir toutes ses locations, ses prix en MAD et ses avis.`
+  );
+  const image = storeImageUrl(attributes.picture || attributes.profile) || FALLBACK_IMAGE;
+  const pageUrl = `${SITE_URL}/fr/store/${url}`;
+  const enUrl = `${SITE_URL}/en/store/${url}`;
 
   return {
-    title: listingTitle,
-    description: listingDescription,
-    keywords: `Magasin ${url}, boutique ${url}, agence de location ${url}, louer chez ${url}, partenaire Rents.ma, location Maroc`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'fr_FR',
-      url: `${SITE_URL}/fr/store/${url}`,
-      siteName: 'Rents.ma',
-      title: listingTitle,
-      description: listingDescription,
-      images: [
-        {
-          url: listingPicture,
-          width: 1200,
-          height: 630,
-          alt: listingTitle,
-        },
-      ],
+      url: pageUrl,
+      title,
+      description,
+      images: [{ url: image, alt: storeName }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: listingTitle,
-      description: listingDescription,
-      images: [listingPicture],
+      title,
+      description,
+      images: [image],
     },
     alternates: {
-      canonical: `${SITE_URL}/fr/store/${url}`,
+      canonical: pageUrl,
       languages: {
-        en: `${SITE_URL}/en/store/${url}`,
-        fr: `${SITE_URL}/fr/store/${url}`,
-        'x-default': `${SITE_URL}/en/store/${url}`,
+        en: enUrl,
+        fr: pageUrl,
+        'x-default': enUrl,
       },
     },
   };
 }
 
-// --- Page Component ---
 export default async function StorePage({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
 
-  if (!storeData || !storeData.data) {
+  if (!storeData) {
     notFound();
   }
 
-  const attributes = storeData.data.attributes || {};
+  const attributes = getAttributes(storeData);
+  const storeName = getStoreName(attributes, url);
+  const cityName = attributes.city ? formatLabelFr(attributes.city) : null;
+  const pageUrl = `${SITE_URL}/fr/store/${url}`;
+  const fullDescription = stripHtml(attributes.description);
+  const description = getDescription(attributes, `${storeName}, partenaire local vérifié sur RENTS.ma.`);
+  // Only listings that have a page (excursions have no detail route yet).
+  const listings = (attributes.listings || []).map((item) => item.attributes || item).filter(hasDetailPage);
 
-  const storeName = attributes.name || `Magasin ${url}`;
-  const rawDescription = attributes.description || `Découvrez toutes les offres et annonces de location de ${storeName} sur Rents.ma.`;
-  const cleanDescription = cleanText(rawDescription, 250);
-  const storePicture = buildImageUrl(attributes.picture);
+  const images = [attributes.picture, attributes.profile].map(storeImageUrl).filter(Boolean);
+  const ratingValue = Number(attributes.average_rating);
+  const reviewCount = Number(attributes.total_reviews);
 
-  const seoH2 = `Toutes les annonces de location et services de ${storeName}`;
-
-  const storeSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Store',
-    '@id': `${SITE_URL}/fr/store/${url}/#store`,
-    'name': storeName,
-    'description': cleanDescription,
-    'image': storePicture,
-    'url': `${SITE_URL}/fr/store/${url}`,
-    'telephone': formatPhone(attributes.phone),
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': attributes.address || 'Maroc',
-      'addressLocality': attributes.city || 'Maroc',
-      'postalCode': attributes.zip || '30000',
-      'addressCountry': 'MA',
-    },
-    'priceRange': 'MAD',
-    'areaServed': {
-      '@type': 'Country',
-      'name': 'Morocco',
-    },
+  // The partner as a local business, with only real data.
+  const business = {
+    '@type': 'LocalBusiness',
+    '@id': `${pageUrl}/#business`,
+    name: storeName,
+    description,
+    url: pageUrl,
+    image: images.length ? images : [FALLBACK_IMAGE],
+    ...(attributes.phone && { telephone: attributes.phone }),
+    ...((attributes.address || attributes.city) && {
+      address: {
+        '@type': 'PostalAddress',
+        ...(attributes.address && { streetAddress: attributes.address }),
+        ...(cityName && { addressLocality: cityName }),
+        ...(attributes.zip && { postalCode: String(attributes.zip) }),
+        addressCountry: 'MA',
+      },
+    }),
+    ...(reviewCount > 0 &&
+      ratingValue > 0 && {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: ratingValue.toFixed(1),
+          reviewCount,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      }),
+    ...(listings.length > 0 && { hasOfferCatalog: { '@id': `${pageUrl}/#listings` } }),
   };
 
-  const breadcrumbSchema = {
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Boutiques', 'item': `${SITE_URL}/fr/stores` },
-      { '@type': 'ListItem', 'position': 3, 'name': storeName, 'item': `${SITE_URL}/fr/store/${url}` },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `${storeName} | RENTS.ma`,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        mainEntity: { '@id': `${pageUrl}/#business` },
+      },
+      business,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: 'Boutiques', item: `${SITE_URL}/fr/stores` },
+          { '@type': 'ListItem', position: 3, name: storeName, item: pageUrl },
+        ],
+      },
+      ...(listings.length > 0
+        ? [
+            {
+              '@type': 'OfferCatalog',
+              '@id': `${pageUrl}/#listings`,
+              name: `Locations de ${storeName}`,
+              numberOfItems: listings.length,
+              itemListElement: listings.map((listing, index) => {
+                const image = listingImageUrl(listing.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath(listing, 'fr')}`,
+                  name: listing.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
-  };
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${SITE_URL}/fr/store/${url}/#webpage`,
-    'name': `${storeName} | Rents.ma`,
-    'url': `${SITE_URL}/fr/store/${url}`,
-    'description': cleanDescription,
   };
 
   return (
     <MainLayout>
-      {/* JSON-LD Schemas */}
-      <Script
-        id="webpage-store-schema"
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        id="store-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <Script
-        id="store-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }}
-      />
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-
-      {/* Visually Hidden Semantic HTML Content for Search Engine Crawlers */}
-      <article style={{ display: 'none' }}>
-        <h1>{storeName}</h1>
-        <h2>{seoH2}</h2>
-        <p>{cleanDescription}</p>
-      </article>
 
       <StoreView params={params} storeData={storeData} />
+
+      {/* Server-rendered heading, description and rental links (the view above loads in the browser) */}
+      <Container component="section" sx={{ pb: { xs: 8, md: 10 } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          {storeName}
+          {attributes.city ? ` – Locations ${inCityFr(attributes.city)}` : ''}
+        </Typography>
+        {fullDescription && (
+          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 4 }}>
+            {fullDescription}
+          </Typography>
+        )}
+
+        {listings.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Locations de {storeName}
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none' },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {listings.map((listing) => (
+                <li key={listing.id ?? listing.url}>
+                  <Link href={listingPath(listing, 'fr')}>{listing.title}</Link>
+                  {Number(listing.price) > 0 && (
+                    <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
+                      {' '}
+                      · {Number(listing.price)} {listing.currency || 'MAD'} / {perFr(listing.per)}
+                    </Typography>
+                  )}
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+
+        <Typography variant="body2" sx={{ mt: 4, '& a': { color: 'text.primary', fontWeight: 600 } }}>
+          <Link href="/fr/stores">Voir tous les partenaires de location</Link>
+        </Typography>
+      </Container>
     </MainLayout>
   );
 }

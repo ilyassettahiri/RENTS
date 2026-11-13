@@ -31,7 +31,7 @@ export default function AboutHero({ title }) {
           Morocco&apos;s Premier Rental Marketplace
         </Typography>
 
-        <Typography variant="h2" sx={{ fontWeight: 800 }}>
+        <Typography component="h1" variant="h2" sx={{ fontWeight: 800 }}>
           {title || 'Connecting You to Quality Rentals Across Morocco'}
         </Typography>
 

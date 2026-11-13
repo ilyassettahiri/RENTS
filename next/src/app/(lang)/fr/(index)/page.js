@@ -1,190 +1,210 @@
-import MainLayout from 'src/layouts/main';
-import Script from 'next/script';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
 import HomeView from 'src/sections/home/home-view';
 
-// --- Server-Side Metadata Definition ---
+// ----------------------------------------------------------------------
+
+const PAGE_URL = `${SITE_URL}/fr`;
+
+const TITLE = 'Location de scooters, voitures et matériel de surf au Maroc | RENTS.ma';
+const DESCRIPTION =
+  'Louez des scooters avec porte-planche, des voitures et du matériel de surf à Taghazout, Tamraght et Agadir auprès de partenaires locaux vérifiés. Livraison et paiement à la livraison.';
+
+const SHARE_IMAGE = {
+  url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',
+  width: 1403,
+  height: 800,
+  alt: 'Scooter avec porte-planche à louer à Tamraght et Taghazout - RENTS.ma',
+};
+
 export const metadata = {
-  title: 'Rents.ma - Le Premier Marché de Location au Maroc',
-  description:
-    'Le premier marché de location au Maroc. Louez facilement des voitures, scooters, appartements, équipements et services à Marrakech, Agadir, Casablanca et partout au Maroc.',
-  keywords:
-    'Location Maroc, location voiture Maroc, location scooter Marrakech, location appartement Agadir, marché de location Maroc, location matériel surf, Rents.ma',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'fr_FR',
-    url: 'https://rents.ma/fr',
-    siteName: 'Rents.ma',
-    title: 'Rents.ma - Le Premier Marché de Location au Maroc',
-    description:
-      'Trouvez et louez rapidement des voitures, motos, hébergements, équipements et services de qualité partout au Maroc.',
-    images: [
-      {
-        url: 'https://rents.ma/android-chrome-512x512.png',
-        width: 512,
-        height: 512,
-        alt: 'Rents.ma - Le premier marché de location au Maroc',
-      },
-    ],
+    alternateLocale: ['en_US'],
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rents.ma - Le Premier Marché de Location au Maroc',
-    description:
-      'Découvrez Rents.ma, la plateforme idéale pour louer véhicules, logements et équipements auprès de professionnels et propriétaires vérifiés au Maroc.',
-    images: ['https://rents.ma/android-chrome-512x512.png'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
   alternates: {
-    canonical: 'https://rents.ma/fr',
+    canonical: PAGE_URL,
     languages: {
-      en: 'https://rents.ma/en',
-      fr: 'https://rents.ma/fr',
-      'x-default': 'https://rents.ma/en',
+      en: `${SITE_URL}/en`,
+      fr: PAGE_URL,
+      'x-default': `${SITE_URL}/en`,
     },
+  },
+  other: {
+    'geo.region': 'MA',
+    'geo.placename': 'Taghazout, Tamraght, Agadir, Maroc',
   },
 };
 
-export default async function HomePage() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const homeEndpoint = `${API_URL}/home`;
+// Links to the main city and category pages, so Google can find them from the homepage.
+const POPULAR_LINKS = [
+  { label: 'Location de scooters à Tamraght', href: '/fr/tamraght/motorcycle-rentals' },
+  { label: 'Location de scooters à Taghazout', href: '/fr/taghazout/motorcycle-rentals' },
+  { label: 'Location de voitures à Agadir', href: '/fr/agadir/car-rentals' },
+  { label: 'Location de voitures à Tamraght', href: '/fr/tamraght/car-rentals' },
+  { label: 'Location de planches de surf', href: '/fr/morocco/surf-rentals' },
+  { label: 'Location de scooters et motos au Maroc', href: '/fr/morocco/motorcycle-rentals' },
+  { label: 'Location de voitures au Maroc', href: '/fr/morocco/car-rentals' },
+  { label: 'Consigne à bagages et planches, services', href: '/fr/services' },
+  { label: 'Activités', href: '/fr/activities' },
+  { label: 'Excursions', href: '/fr/tours' },
+];
+
+function formatPrice({ price, currency, per }) {
+  const amount = Number(price);
+  if (!amount) return '';
+  return `${amount} ${currency || 'MAD'} / ${perFr(per)}`;
+}
+
+async function getHomeData() {
   const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/home', authToken, 600);
+  return data;
+}
 
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-  };
+export default async function HomePage() {
+  const homeData = await getHomeData();
+  const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
-  // SSR Caching logic based on session identity
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  // --- Schemas Generation (French Locale) ---
-  const websiteSchema = {
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': 'https://rents.ma/fr/#website',
-    'url': 'https://rents.ma/fr',
-    'name': 'Rents.ma',
-    'description': 'Le premier marché de location au Maroc',
-    'inLanguage': 'fr-FR',
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': 'https://rents.ma/fr/search?q={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
-  };
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': 'https://rents.ma/#organization',
-    'name': 'Rents.ma',
-    'url': 'https://rents.ma',
-    'logo': 'https://rents.ma/android-chrome-512x512.png',
-    'description': 'La plus grande plateforme de location au Maroc',
-    'address': {
-      '@type': 'PostalAddress',
-      'addressCountry': 'MA',
-    },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': 'Comment louer un véhicule ou un équipement sur Rents.ma ?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': 'Parcourez nos annonces de location au Maroc, comparez les offres et contactez directement les annonceurs vérifiés pour réserver votre véhicule, logement ou matériel.',
-        },
+        '@type': 'WebPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: SHARE_IMAGE.url },
+        ...(listings.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#featured-rentals` } }),
       },
-      {
-        '@type': 'Question',
-        'name': 'Quelles sont les villes couvertes par Rents.ma au Maroc ?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': 'Rents.ma couvre les principales villes du Maroc, notamment Marrakech, Agadir, Casablanca, Tanger, Rabat, Essaouira, Taghazout, Fès et bien d’autres.',
-        },
-      },
+      ...(listings.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#featured-rentals`,
+              name: 'Locations à la une au Maroc',
+              numberOfItems: listings.length,
+              itemListElement: listings.map((listing, index) => {
+                const image = listingImageUrl(listing.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath(listing, 'fr')}`,
+                  name: listing.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
   };
 
-  try {
-    const response = await fetch(homeEndpoint, fetchOptions);
+  return (
+    <MainLayout headerOnDark>
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
+        type="application/ld+json"
+        id="homepage-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+      />
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch home data: ${response.status}`);
-    }
+      <HomeView homeData={homeData} />
 
-    const homeData = await response.json();
+      {/* Server-rendered intro and links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
+          RENTS.ma est une plateforme marocaine de location basée à Tamraght. Réservez des scooters avec porte-planche,
+          des voitures, des planches de surf et une consigne à bagages auprès de partenaires locaux vérifiés, avec
+          livraison à votre logement et paiement à la livraison.
+        </Typography>
 
-    return (
-      <MainLayout headerOnDark>
-        {/* JSON-LD Schemas */}
-        <Script
-          type="application/ld+json"
-          id="homepage-website-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="homepage-org-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="homepage-faq-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+          Locations populaires
+        </Typography>
+        <Box
+          component="ul"
+          sx={{
+            m: 0,
+            mb: 5,
+            p: 0,
+            listStyle: 'none',
+            display: 'grid',
+            gap: 1.5,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+            '& a:hover': { textDecoration: 'underline' },
+          }}
+        >
+          {POPULAR_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href}>{link.label}</Link>
+            </li>
+          ))}
+        </Box>
 
-        {/* Visually Hidden Semantic Heading for Crawler Document Hierarchy */}
-        <h1 style={{ display: 'none' }}>
-          Rents.ma - Le Premier Marché de Location au Maroc
-        </h1>
-
-        <HomeView homeData={homeData} />
-      </MainLayout>
-    );
-  } catch (error) {
-    console.error('SSR French Data Retrieval Failed:', error);
-    return (
-      <MainLayout headerOnDark>
-        <Script
-          type="application/ld+json"
-          id="homepage-website-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="homepage-org-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-
-        <h1 style={{ display: 'none' }}>
-          Rents.ma - Le Premier Marché de Location au Maroc
-        </h1>
-
-        <HomeView homeData={null} />
-      </MainLayout>
-    );
-  }
+        {listings.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Locations à la une
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none' },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {listings.map((listing) => (
+                <li key={listing.id ?? listing.url}>
+                  <Link href={listingPath(listing, 'fr')}>{listing.title}</Link>
+                  <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
+                    {' '}
+                    · {formatLabel(listing.city)}
+                    {formatPrice(listing) && ` · ${formatPrice(listing)}`}
+                  </Typography>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
+    </MainLayout>
+  );
 }

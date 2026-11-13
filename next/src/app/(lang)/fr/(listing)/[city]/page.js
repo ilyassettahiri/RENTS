@@ -1,229 +1,222 @@
-import MainLayout from 'src/layouts/main';
-import { cookies } from 'next/headers';
-import HomeViewCity from 'src/sections/home/home-view-city';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
-// --- Helper Functions and Constants ---
-function formatCityName(city) {
-  if (!city) return 'Maroc';
-  if (city.toLowerCase() === 'morocco' || city.toLowerCase() === 'maroc') return 'Maroc';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import {
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  inCityFr,
+  CATEGORIES,
+  isKnownCity,
+  categoryPath,
+  formatLabelFr,
+  categoryCoverUrl,
+  EMPTY_PAGE_ROBOTS,
+  PLURAL_TO_SINGULAR,
+} from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
+import HomeViewCity from 'src/sections/home/home-view-city';
+
+// ----------------------------------------------------------------------
+
+const SECTION_LABELS = {
+  services: 'Services',
+  activities: 'Activités',
+  tours: 'Excursions',
+};
+
+async function getCityData(city) {
+  const authToken = cookies().get('authToken')?.value;
+  return fetchApi(`/search/${city}?page=1`, authToken);
 }
 
-const categories = [
-  { value: 'apartment', label: 'Appartements' },
-  { value: 'car', label: 'Voitures' },
-  { value: 'scooter', label: 'Scooters' },
-  { value: 'motorcycle', label: 'Motos' },
-  { value: 'surf', label: 'Matériel de Surf' },
-  { value: 'transportation', label: 'Transports & Transferts' },
-  { value: 'bicycle', label: 'Vélos' },
-  { value: 'villa', label: 'Villas' },
-  { value: 'boat', label: 'Bateaux' },
-  { value: 'airport-taxi', label: 'Taxis Aéroport' },
-  { value: 'riad', label: 'Riads' },
-  { value: 'caravan', label: 'Camping-cars & Caravanes' },
-];
+function getTotal(data) {
+  return data?.pagination?.total ?? data?.data?.length ?? 0;
+}
 
-const generateListItems = (categoriesList, city, displayCity) =>
-  categoriesList.map((category, index) => ({
-    '@type': 'ListItem',
-    'position': index + 1,
-    'name': `Location de ${category.label} à ${displayCity}`,
-    'url': `https://rents.ma/fr/${city}/${category.value}-rentals`,
-  }));
+// Links to the category / section pages that really have listings in this city.
+function getCityLinks(data, city) {
+  const seen = new Set();
+  const links = [];
+  (data?.data || []).forEach(({ attributes = {} }) => {
+    const { category } = attributes;
+    if (!category || seen.has(category)) return;
+    seen.add(category);
 
-// --- Server-Side Metadata Generation ---
+    const singular = PLURAL_TO_SINGULAR[category];
+    if (singular) {
+      links.push({
+        label: `Location de ${CATEGORIES[singular].fr} ${inCityFr(city)}`,
+        href: categoryPath(city, singular, 'fr'),
+      });
+    } else if (SECTION_LABELS[category]) {
+      links.push({
+        label: `${SECTION_LABELS[category]} ${inCityFr(city)}`,
+        href: `/fr/${category}/${city}`,
+      });
+    }
+  });
+  return links;
+}
+
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
-  const pageUrl = `https://rents.ma/fr/${city}`;
+  const { ok, data } = await getCityData(city);
+  const total = getTotal(data);
 
-  const metaTitle = `Location à ${displayCity} | Voitures, Scooters, Logements & Plus - Rents.ma`;
-  const metaDescription = `Trouvez et louez facilement des voitures, scooters, appartements, villas et équipements à ${displayCity} sur Rents.ma. Comparez les offres de prestataires vérifiés au Maroc.`;
+  const title = `Location de scooters, voitures et matériel de surf ${inCityFr(city)} | RENTS.ma`;
+  const description = `Trouvez votre location ${inCityFr(city)} : scooters avec porte-planche, voitures, matériel de surf et plus, auprès de partenaires locaux vérifiés. Prix en MAD, réservation en ligne.`;
+  const pageUrl = `${SITE_URL}/fr/${city}`;
+  const image = categoryCoverUrl('motorcycles');
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: `Location ${displayCity}, location voiture ${displayCity}, location scooter ${displayCity}, location appartement ${displayCity}, riad ${displayCity}, Rents.ma`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
+    // Empty city pages stay out of Google (only when the API answered, not on API errors).
+    ...(ok && total === 0 && { robots: EMPTY_PAGE_ROBOTS }),
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'fr_FR',
       url: pageUrl,
-      siteName: 'Rents.ma',
-      title: metaTitle,
-      description: metaDescription,
-      images: [
-        {
-          url: 'https://rents.ma/android-chrome-512x512.png',
-          width: 1200,
-          height: 630,
-          alt: `Explorez les meilleures locations à ${displayCity} sur Rents.ma`,
-        },
-      ],
+      title,
+      description,
+      images: [{ url: image, alt: `Locations ${inCityFr(city)} - RENTS.ma` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
-      description: metaDescription,
-      images: ['https://rents.ma/android-chrome-512x512.png'],
+      title,
+      description,
+      images: [image],
     },
     alternates: {
       canonical: pageUrl,
       languages: {
-        en: `https://rents.ma/en/${city}`,
+        en: `${SITE_URL}/en/${city}`,
         fr: pageUrl,
-        'x-default': `https://rents.ma/en/${city}`,
+        'x-default': `${SITE_URL}/en/${city}`,
       },
+    },
+    other: {
+      'geo.region': 'MA',
+      'geo.placename': `${formatLabelFr(city)}, Maroc`,
     },
   };
 }
 
-// --- Page Component ---
 export default async function HomeCityPage({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
-  const pageUrl = `https://rents.ma/fr/${city}`;
+  const cityName = formatLabelFr(city);
+  const { ok, data } = await getCityData(city);
+  const total = getTotal(data);
 
-  const breadcrumbSchema = {
+  // Made-up slugs (/fr/xyz, /fr/search…) get a 404 instead of an empty indexable page.
+  if (!isKnownCity(city) && (!ok || total === 0)) {
+    notFound();
+  }
+
+  const pageUrl = `${SITE_URL}/fr/${city}`;
+  const cityLinks = getCityLinks(data, city);
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://rents.ma/fr' },
-      { '@type': 'ListItem', 'position': 2, 'name': displayCity, 'item': pageUrl },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `Locations ${inCityFr(city)} | RENTS.ma`,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        ...(cityLinks.length > 0 && { mainEntity: { '@id': `${pageUrl}/#categories` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: cityName, item: pageUrl },
+        ],
+      },
+      ...(cityLinks.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}/#categories`,
+              name: `Locations ${inCityFr(city)}`,
+              itemListElement: cityLinks.map((link, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: link.label,
+                url: `${SITE_URL}${link.href}`,
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
-      {
-        '@type': 'Question',
-        'name': `Combien coûtent les locations à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Les tarifs à ${displayCity} varient selon la catégorie : voitures dès 200 MAD/jour, scooters dès 100 MAD/jour, et appartements dès 300 MAD/nuit.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        'name': `Quels documents sont nécessaires pour louer à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Une pièce d’identité valide (passeport ou CINE) et un permis de conduire pour les véhicules. Une caution peut être demandée selon le loueur.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        'name': `Comment récupérer ma location à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Le retrait s'effectue directement auprès du prestataire : en centre-ville, à l'aéroport ou via une livraison directe à votre hébergement à ${displayCity}.`,
-        },
-      },
-    ],
-  };
+  return (
+    <MainLayout headerOnDark headerColor="white">
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
+        type="application/ld+json"
+        id="city-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+      />
 
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}/#webpage`,
-    'name': `Locations à ${displayCity} | Rents.ma`,
-    'url': pageUrl,
-    'description': `Trouvez des voitures, scooters, appartements et matériel à louer à ${displayCity} auprès de loueurs vérifiés sur Rents.ma.`,
-    'mainEntity': {
-      '@type': 'ItemList',
-      'name': `Catégories de location populaires à ${displayCity}`,
-      'itemListElement': generateListItems(categories, city, displayCity),
-    },
-  };
+      <HomeViewCity listingData={data} params={params} />
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/search/${city}?page=1`;
-  const authToken = cookies().get('authToken')?.value;
+      {/* Server-rendered heading, intro and links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Location {inCityFr(city)} : scooters, voitures et matériel de surf
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cityLinks.length ? 4 : 0 }}>
+          {total > 0
+            ? `${total} location${total === 1 ? '' : 's'} disponible${total === 1 ? '' : 's'} ${inCityFr(city)} auprès de partenaires locaux vérifiés sur RENTS.ma. Comparez les prix en MAD, réservez en ligne et payez à la livraison.`
+            : `Aucune location n'est encore disponible ${inCityFr(city)}. Découvrez les locations à Taghazout, Tamraght et Agadir sur RENTS.ma.`}
+        </Typography>
 
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 3600 };
-  }
-
-  try {
-    const response = await fetch(listingEndpoint, fetchOptions);
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch city resource: ${response.status}`);
-    }
-
-    const listingData = await response.json();
-
-    return (
-      <MainLayout headerOnDark headerColor="white">
-        {/* JSON-LD Schemas */}
-        <Script
-          type="application/ld+json"
-          id="city-page-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        />
-        <Script
-          type="application/ld+json"
-          id="faq-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-
-        {/* Visually Hidden Heading for Search Engine Outline Parity */}
-        <h1 style={{ display: 'none' }}>
-          {`Locations à ${displayCity} | Voitures, Appartements, Scooters & Plus`}
-        </h1>
-
-        <HomeViewCity listingData={listingData} params={params} />
-      </MainLayout>
-    );
-  } catch (error) {
-    console.error('Error fetching Listing data:', error);
-    return (
-      <MainLayout headerOnDark headerColor="white">
-        <Script
-          type="application/ld+json"
-          id="breadcrumb-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        />
-        <h1 style={{ display: 'none' }}>
-          {`Locations à ${displayCity} | Rents.ma`}
-        </h1>
-        <HomeViewCity params={params} listingData={null} />
-      </MainLayout>
-    );
-  }
+        {cityLinks.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Parcourir les locations {inCityFr(city)}
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {cityLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
+    </MainLayout>
+  );
 }
 
 HomeCityPage.propTypes = {

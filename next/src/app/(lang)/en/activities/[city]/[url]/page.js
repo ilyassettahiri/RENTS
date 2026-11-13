@@ -1,259 +1,214 @@
-import MainLayout from 'src/layouts/main';
-import { notFound } from 'next/navigation';
-import Script from 'next/script';
-import { cookies } from 'next/headers';
-import ActivitiePageView from 'src/sections/activitie-page/activitie-page-view';
 import PropTypes from 'prop-types';
+import { cookies } from 'next/headers';
+import { notFound, permanentRedirect } from 'next/navigation';
 
-// --- Helper Functions and Constants ---
-function stripHtmlTags(html) {
-  if (!html) return '';
-  return html
-    .replace(/<\/?[^>]+(>|$)/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+import { SITE_URL, toJsonLd, fetchApi, stripHtml, formatLabel, listingImageUrl } from 'src/utils/listing-seo';
 
-function formatCityName(city) {
-  if (!city) return 'Morocco';
-  if (city.toLowerCase() === 'morocco') return 'Morocco';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
+import MainLayout from 'src/layouts/main';
 
-// --- Dynamic Data Fetching Function with Conditional Caching ---
+import ActivitiePageView from 'src/sections/activitie-page/activitie-page-view';
+
+// ----------------------------------------------------------------------
+
+const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
 async function getActivityData(url) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/activities/${url}`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 3600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error('Failed to fetch activity data:', error);
-    return null;
-  }
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi(`/activities/${url}`, authToken);
+  return data?.data ? data : null;
 }
 
-// --- Server-Side Metadata Generation ---
+function getAttributes(activityData) {
+  return activityData.data.attributes || activityData.data;
+}
+
+function getDescription(attributes, fallback) {
+  const meta = attributes.meta_description?.trim();
+  if (meta) return meta;
+  const plain = stripHtml(attributes.description).substring(0, 160).trim();
+  return plain || fallback;
+}
+
 export async function generateMetadata({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
   const activityData = await getActivityData(url);
-  const displayCity = formatCityName(city);
+  if (!activityData) return {};
 
-  const attributes = activityData?.data?.attributes || activityData?.data;
-  const activityType = attributes?.type || type || 'Experience';
-
-  let listingPicture = 'https://rents.ma/android-chrome-512x512.png';
-  let listingTitle = `Best ${activityType} Activity in ${displayCity} | Rents.ma`;
-  let listingDescription = `Explore top-rated ${activityType} activities in ${displayCity}. Book unique tours, excursions, and adventures with trusted listings on Rents.ma.`;
-
-  if (attributes) {
-    listingTitle = attributes.title ? `${attributes.title} | Rents.ma` : listingTitle;
-    const plainDescription = stripHtmlTags(attributes.description || '');
-    listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
-
-    if (attributes.picture) {
-      const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-      listingPicture = attributes.picture.startsWith('http')
-        ? attributes.picture
-        : `${imageBase}${attributes.picture}`;
-    }
-  }
-
-  const pageUrl = `https://rents.ma/en/activities/${city}/${url}`;
+  const attributes = getAttributes(activityData);
+  const cityName = formatLabel(city);
+  const activityTitle = attributes.title?.trim() || `Activity in ${cityName}`;
+  const title = `${activityTitle} | RENTS.ma`;
+  const description = getDescription(
+    attributes,
+    `Book this activity in ${cityName}, Morocco with a verified local partner on RENTS.ma.`
+  );
+  const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
+  const pageUrl = `${SITE_URL}/en/activities/${city}/${url}`;
 
   return {
-    title: listingTitle,
-    description: listingDescription,
-    keywords: `Best ${activityType} in ${displayCity}, Book ${activityType} ${displayCity}, Tours in ${displayCity}, Things to do in ${displayCity}, Rents.ma`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
     openGraph: {
-      type: 'article',
+      type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'en_US',
       url: pageUrl,
-      siteName: 'Rents.ma',
-      title: listingTitle,
-      description: listingDescription,
-      images: [
-        {
-          url: listingPicture,
-          width: 1200,
-          height: 630,
-          alt: listingTitle,
-        },
-      ],
+      title,
+      description,
+      images: [{ url: image, alt: activityTitle }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: listingTitle,
-      description: listingDescription,
-      images: [listingPicture],
+      title,
+      description,
+      images: [image],
     },
     alternates: {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `https://rents.ma/fr/activities/${city}/${url}`,
+        fr: `${SITE_URL}/fr/activities/${city}/${url}`,
+        'x-default': pageUrl,
       },
     },
   };
 }
 
-// --- Page Component ---
 export default async function ActivitiePage({ params }) {
-  const { city, type, url } = params;
+  const { city, url } = params;
   const activityData = await getActivityData(url);
 
-  if (!activityData || !activityData.data) {
+  if (!activityData) {
     notFound();
   }
 
-  const attributes = activityData.data.attributes || activityData.data;
-  const displayCity = formatCityName(city);
-  const activityType = attributes.type || type || 'Experience';
+  const attributes = getAttributes(activityData);
 
-  const enhancedParams = {
-    ...params,
-    type: activityType,
-    category: params.category || 'activities',
-  };
+  // The same activity under another city (/en/activities/xyz/<url>) would be a duplicate page:
+  // send it to the real city.
+  const realCity = attributes.city?.toLowerCase();
+  if (realCity && realCity !== city) {
+    permanentRedirect(`/en/activities/${realCity}/${url}`);
+  }
 
-  const listingTitle = attributes.title || `Best ${activityType} Activity in ${displayCity}`;
-  const listingDescription = stripHtmlTags(attributes.description) || `Discover unique ${activityType} activities in ${displayCity}.`;
+  const cityName = formatLabel(city);
+  const pageUrl = `${SITE_URL}/en/activities/${city}/${url}`;
+  const activityTitle = attributes.title?.trim() || `Activity in ${cityName}`;
+  const description = getDescription(attributes, `Activity in ${cityName}, Morocco.`);
 
-  const imageBase = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-  const rawPicture = attributes.picture || 'https://rents.ma/android-chrome-512x512.png';
+  const images = [attributes.picture, ...(attributes.images || []).map((img) => img?.picture)]
+    .map(listingImageUrl)
+    .filter(Boolean);
 
-  const listingPicture = rawPicture.startsWith('http')
-    ? rawPicture
-    : `${imageBase}${rawPicture}`;
+  const seller = attributes.seller?.name
+    ? {
+        '@type': 'Organization',
+        name: attributes.seller.name,
+        ...(attributes.seller.url && { url: `${SITE_URL}/en/store/${attributes.seller.url}` }),
+      }
+    : undefined;
 
-  const pageUrl = `https://rents.ma/en/activities/${city}/${url}`;
-  const seoH2 = `Unforgettable ${activityType} Experiences in ${displayCity}`;
+  // Ratings only when there are real reviews.
+  const reviews = (attributes.reviewslistings || []).filter((review) => review?.rating);
+  const ratingValue = Number(attributes.average_rating);
+  const reviewCount = Number(attributes.total_reviews) || reviews.length;
+  const price = Number(attributes.price);
 
-  const activitySchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    'name': listingTitle,
-    'description': listingDescription.substring(0, 250),
-    'image': listingPicture,
-    'startDate': new Date().toISOString(),
-    'endDate': '2026-12-31T23:59:59Z',
-    'location': {
-      '@type': 'Place',
-      'name': displayCity,
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': attributes.address || 'Morocco',
-        'addressLocality': attributes.city || displayCity,
-        'addressCountry': 'MA',
+  // Activities are bookable experiences, not dated events, so they use Product + Offer
+  // (the old "Event" schema had a fake start date and an end date of 31/12/2026).
+  const product = {
+    '@type': 'Product',
+    '@id': `${pageUrl}/#product`,
+    name: activityTitle,
+    description,
+    url: pageUrl,
+    sku: String(activityData.data.id ?? attributes.id),
+    category: 'Activity',
+    image: images.length ? images : [FALLBACK_IMAGE],
+    ...(price > 0 && {
+      offers: {
+        '@type': 'Offer',
+        url: pageUrl,
+        price: price.toFixed(2),
+        priceCurrency: attributes.currency || 'MAD',
+        availability: 'https://schema.org/InStock',
+        ...(seller && { seller }),
       },
-    },
-    'offers': {
-      '@type': 'Offer',
-      'price': String(attributes.price || '0'),
-      'priceCurrency': attributes.currency || 'MAD',
-      'availability': 'https://schema.org/InStock',
-      'url': pageUrl,
-      'validFrom': new Date().toISOString(),
-    },
-    'organizer': {
-      '@type': 'Organization',
-      'name': attributes.seller?.name || 'Rents.ma Activity Provider',
-      'url': 'https://rents.ma',
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Activities', 'item': 'https://rents.ma/en/activities' },
-      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `https://rents.ma/en/activities/${city}` },
-      { '@type': 'ListItem', 'position': 4, 'name': listingTitle, 'item': pageUrl },
-    ],
-  };
-
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    'name': attributes.seller?.name || 'Rents.ma Activity Provider',
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': attributes.address || 'Morocco',
-      'addressLocality': attributes.city || displayCity,
-      'postalCode': attributes.zip || '',
-      'addressCountry': 'MA',
-    },
-    'url': pageUrl,
-    ...(attributes.phone && {
-      'telephone': `+212${attributes.phone.replace(/^\+?212/, '')}`,
+    }),
+    ...(reviewCount > 0 &&
+      ratingValue > 0 && {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: ratingValue.toFixed(1),
+          reviewCount,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      }),
+    ...(reviews.length > 0 && {
+      review: reviews.slice(0, 10).map((review) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: review.name || 'Guest' },
+        ...(review.created_at && { datePublished: review.created_at }),
+        ...(review.message && { reviewBody: stripHtml(review.message) }),
+        reviewRating: { '@type': 'Rating', ratingValue: Number(review.rating), bestRating: 5, worstRating: 1 },
+      })),
     }),
   };
 
+  // FAQ only from the owner's own Q&A, which is shown on the page.
+  const faqs = ['a', 'b', 'c']
+    .map((key) => ({ question: attributes[`question${key}`], answer: attributes[`answer${key}`] }))
+    .filter((faq) => faq.question?.trim() && faq.answer?.trim())
+    .map((faq) => ({
+      '@type': 'Question',
+      name: stripHtml(faq.question),
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(faq.answer) },
+    }));
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `${activityTitle} | RENTS.ma`,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        mainEntity: { '@id': `${pageUrl}/#product` },
+      },
+      product,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Activities', item: `${SITE_URL}/en/activities` },
+          { '@type': 'ListItem', position: 3, name: cityName, item: `${SITE_URL}/en/activities/${city}` },
+          { '@type': 'ListItem', position: 4, name: activityTitle, item: pageUrl },
+        ],
+      },
+      ...(faqs.length > 0 ? [{ '@type': 'FAQPage', '@id': `${pageUrl}/#faq`, mainEntity: faqs }] : []),
+    ],
+  };
+
+  // The photo gallery (ListingImage) needs params.category; the route has no [category] segment.
+  const viewParams = { ...params, category: 'activities' };
+
   return (
     <MainLayout headerOnDark headerColor="black" headerColorMobile="white">
-      {/* JSON-LD Schemas */}
-      <Script
-        id="activity-schema"
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(activitySchema) }}
-      />
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        id="local-business-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        id="activity-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {/* Visually Hidden Semantic HTML for Search Engine Crawlers */}
-      <article style={{ display: 'none' }}>
-        <h1>{listingTitle}</h1>
-        <h2>{seoH2}</h2>
-        <p>{listingDescription}</p>
-      </article>
-
-      <ActivitiePageView params={enhancedParams} serviceData={activityData} />
+      {/* The visible title (H1) is rendered by the view (ListingHeader) */}
+      <ActivitiePageView params={viewParams} serviceData={activityData} />
     </MainLayout>
   );
 }
@@ -261,8 +216,6 @@ export default async function ActivitiePage({ params }) {
 ActivitiePage.propTypes = {
   params: PropTypes.shape({
     city: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
-    category: PropTypes.string,
   }).isRequired,
 };

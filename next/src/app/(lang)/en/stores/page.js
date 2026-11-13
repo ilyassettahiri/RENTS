@@ -1,98 +1,165 @@
+import Link from 'next/link';
+import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { SITE_URL, toJsonLd, fetchApi, formatLabel, storeImageUrl } from 'src/utils/listing-seo';
+
 import MainLayout from 'src/layouts/main';
 
-
-
 import BusinessListView from 'src/sections/business-list/business-list-view';
-import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
-export async function generateMetadata() {
+const PAGE_URL = `${SITE_URL}/en/stores`;
+const TITLE = 'Rental Partners in Morocco: Verified Local Stores | RENTS.ma';
+const DESCRIPTION =
+  'Browse the verified local partners on RENTS.ma: scooter and car rental shops, surf stores and tour operators in Tamraght, Taghazout, Agadir and beyond.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'RENTS.ma',
+    locale: 'en_US',
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Rental partners in Morocco - RENTS.ma' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      en: PAGE_URL,
+      fr: `${SITE_URL}/fr/stores`,
+      'x-default': PAGE_URL,
+    },
+  },
+};
 
-  return {
-    title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
-    description: 'Explore the top stores and businesses on Rents.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
-    keywords: 'Stores in Morocco, Rents.ma stores, Rental businesses, Trusted providers, Rental services in Morocco',
-    openGraph: {
-      type: 'website',
-      locale: 'en_US',
-      url: 'https://rents.ma/en/stores',
-      title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
-      description: 'Discover trusted businesses on Rents.ma. Explore stores offering rentals for cars, properties, equipment, and more.',
-      images: [
-        {
-          url: categoryImage, // Replace with a store-specific or generic image
-          width: 1200,
-          height: 630,
-          alt: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Stores - Rents.ma | Discover Trusted Businesses in Morocco',
-      description: 'Explore the top stores and businesses on Rents.ma. Find trusted providers offering cars, properties, equipment, and more for rent in Morocco.',
-      image: categoryImage, // Replace with a store-specific or generic image
-    },
-    alternates: {
-      canonical: 'https://rents.ma/en/stores',
-      languages: {
-        en: 'https://rents.ma/en/stores',
-
-        fr: 'https://rents.ma/fr/stores',
-      },
-    },
-  };
+// Same endpoint the store list view uses in the browser (CrudService.getSearchBusinessListings).
+async function getStoresData() {
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/business/search?page=1', authToken, 600);
+  return data;
 }
 
-export default function BusinessListPage() {
+export default async function BusinessListPage() {
+  const storesData = await getStoresData();
+  const stores = (storesData?.data || []).map((item) => item.attributes || item).filter((store) => store?.url);
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        ...(stores.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#stores` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Stores', item: PAGE_URL },
+        ],
+      },
+      // Real store pages (the old list pointed to /en/stores/cars, /properties and /equipment,
+      // which are not store pages).
+      ...(stores.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#stores`,
+              name: 'Rental partners on RENTS.ma',
+              numberOfItems: stores.length,
+              itemListElement: stores.map((store, index) => {
+                const image = storeImageUrl(store.profile || store.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}/en/store/${store.url}`,
+                  name: store.name,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Page-Specific Structured Data */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="stores-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: 'Stores - Rents.ma',
-            url: 'https://rents.ma/en/stores',
-            description: 'Explore trusted businesses offering rental services on Rents.ma. Discover cars, properties, equipment, and more.',
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Car Rentals Store',
-                  url: 'https://rents.ma/en/stores/cars',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Property Rentals Store',
-                  url: 'https://rents.ma/en/stores/properties',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Equipment Rentals Store',
-                  url: 'https://rents.ma/en/stores/equipment',
-                },
-              ],
-            },
-          }),
-        }}
+        id="stores-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      {/* Render Stores Content */}
+
       <BusinessListView />
+
+      {/* Server-rendered heading, intro and store links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Rental Partners in Morocco
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
+          Every store on RENTS.ma is a verified local partner: scooter and car rental shops, surf stores, tour
+          operators and service providers. Open a store to see all its rentals, prices in MAD and reviews.
+        </Typography>
+
+        {stores.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              All stores
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {stores.map((store) => (
+                <li key={store.url}>
+                  <Link href={`/en/store/${store.url}`}>{store.name}</Link>
+                  {store.city && (
+                    <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
+                      {' '}
+                      · {formatLabel(store.city)}
+                    </Typography>
+                  )}
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
     </MainLayout>
   );
-
-
 }

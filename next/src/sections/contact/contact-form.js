@@ -97,7 +97,7 @@ export default function ContactForm() {
       <Grid container spacing={4} justifyContent="center">
         <Grid xs={12} md={10} lg={8}>
           <Stack spacing={1.5} sx={{ mb: 4, textAlign: 'center' }}>
-            <Typography variant="h3" sx={{ fontWeight: 800 }}>
+            <Typography component="h1" variant="h3" sx={{ fontWeight: 800 }}>
               Get in Touch with Us
             </Typography>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>

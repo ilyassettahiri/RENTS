@@ -1,209 +1,161 @@
-import MainLayout from 'src/layouts/main';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
 import ActivitiesView from 'src/sections/activities-list/activities-list-view';
-import Script from 'next/script';
 
-// --- Helper Functions and Constants ---
-const topCitiesInMorocco = [
-  { name: 'Taghazout', url: 'taghazout' },
-  { name: 'Tamraght', url: 'tamraght' },
-  { name: 'Agadir', url: 'agadir' },
-  { name: 'Marrakech', url: 'marrakech' },
-  { name: 'Imsouane', url: 'imsouane' },
-  { name: 'Dakhla', url: 'dakhla' },
-  { name: 'Essaouira', url: 'essaouira' },
-  { name: 'Merzouga', url: 'merzouga' },
-  { name: 'Casablanca', url: 'casablanca' },
-  { name: 'Tangier', url: 'tangier' },
-  { name: 'Fes', url: 'fes' },
-  { name: 'Rabat', url: 'rabat' },
-  { name: 'Ouarzazate', url: 'ouarzazate' },
-  { name: 'Chefchaouen', url: 'chefchaouen' },
-];
+// ----------------------------------------------------------------------
 
-const generateCityActivitiesListItems = (cities) =>
-  cities.map((city, index) => ({
-    '@type': 'ListItem',
-    'position': index + 1,
-    'name': `Activities in ${city.name}`,
-    'url': `https://rents.ma/en/activities/${city.url}`,
-  }));
+const PAGE_URL = `${SITE_URL}/en/activities`;
+const TITLE = 'Things to Do in Morocco: Activities & Experiences | RENTS.ma';
+const DESCRIPTION =
+  'Book activities in Morocco with verified local partners: surf lessons, quad biking, sandboarding, day trips and more in Taghazout, Tamraght, Agadir and beyond.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-// --- Server-Side Metadata Config ---
 export const metadata = {
-  title: 'Best Activities & Experiences in Morocco | Rents.ma',
-  description:
-    'Discover and book top activities in Morocco on Rents.ma. From surf lessons and quad biking to desert excursions and cultural tours, explore trusted listings nationwide.',
-  keywords:
-    'Best activities in Morocco, Moroccan experiences, Surf lessons Taghazout, Quad biking Agadir, Cultural tours Morocco, Desert excursions, Rents.ma activities',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'en_US',
-    url: 'https://rents.ma/en/activities',
-    siteName: 'Rents.ma',
-    title: 'Best Activities & Experiences in Morocco | Rents.ma',
-    description:
-      'Explore the finest activities and outdoor adventures in Morocco. Book directly with trusted local providers for surf sessions, desert trips, and guided tours.',
-    images: [
-      {
-        url: 'https://rents.ma/android-chrome-512x512.png',
-        width: 1200,
-        height: 630,
-        alt: 'Best Activities in Morocco - Rents.ma',
-      },
-    ],
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Activities in Morocco - RENTS.ma' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Activities & Experiences in Morocco | Rents.ma',
-    description:
-      'Discover top-rated activities across Morocco. Find local favorites, surf lessons, and unique outdoor adventures.',
-    images: ['https://rents.ma/android-chrome-512x512.png'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   alternates: {
-    canonical: 'https://rents.ma/en/activities',
+    canonical: PAGE_URL,
     languages: {
-      en: 'https://rents.ma/en/activities',
-      fr: 'https://rents.ma/fr/activities',
+      en: PAGE_URL,
+      fr: `${SITE_URL}/fr/activities`,
+      'x-default': PAGE_URL,
     },
   },
 };
 
-// --- Dynamic Data Fetching Function ---
-async function getGeneralActivitiesData() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/activitie/search?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching general activities listing data:', error);
-    return null;
-  }
+async function getActivitiesData() {
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/activitie/search?page=1', authToken, 600);
+  return data;
 }
 
-// --- Page Component ---
 export default async function ActivitiesPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Activities', 'item': 'https://rents.ma/en/activities' },
-    ],
-  };
+  const listingData = await getActivitiesData();
+  const activities = (listingData?.data || [])
+    .map((item) => item.attributes)
+    .filter((item) => item?.url && item?.city);
 
-  const faqSchema = {
+  // City pages that really have activities.
+  const cities = [...new Set(activities.map((activity) => activity.city.toLowerCase()))];
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': 'How do I book activities in Morocco on Rents.ma?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text':
-            'Browse through listed activity categories, filter by your preferred city or surf spot, and contact verified experience providers directly on Rents.ma.',
-        },
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        ...(activities.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#activities` } }),
       },
       {
-        '@type': 'Question',
-        'name': 'What types of activities can I find on Rents.ma?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text':
-            'You can find surf lessons, quad biking, sandboarding, water sports, guided day trips, and cultural experiences across major Moroccan destinations like Taghazout, Agadir, and Marrakech.',
-        },
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Activities', item: PAGE_URL },
+        ],
       },
+      ...(activities.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#activities`,
+              name: 'Activities in Morocco',
+              numberOfItems: activities.length,
+              itemListElement: activities.map((activity, index) => {
+                const image = listingImageUrl(activity.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ ...activity, category: 'activities' })}`,
+                  name: activity.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
-  };
-
-  const listingData = await getGeneralActivitiesData();
-  const fetchedItems = listingData?.data || [];
-
-  // Build dynamic ItemList or fall back to top city hubs
-  const dynamicListItems = fetchedItems.length > 0
-    ? fetchedItems.map((item, index) => {
-        const attributes = item.attributes || item;
-        const citySlug = attributes.city?.toLowerCase() || 'morocco';
-        const itemUrl = attributes.url || attributes.slug || item.id;
-        return {
-          '@type': 'ListItem',
-          'position': index + 1,
-          'name': attributes.title || 'Activity Listing',
-          'url': `https://rents.ma/en/activities/${citySlug}/${itemUrl}`,
-        };
-      })
-    : generateCityActivitiesListItems(topCitiesInMorocco);
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': 'Best Activities & Experiences in Morocco | Rents.ma',
-    'url': 'https://rents.ma/en/activities',
-    'description':
-      'Explore top activities and outdoor experiences in Morocco. Connect with trusted local operators for surf lessons, desert trips, and quad excursions.',
-    'mainEntity': {
-      '@type': 'ItemList',
-      'itemListElement': dynamicListItems,
-    },
   };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="activities-page-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        id="activities-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="activities-faq-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      {/* Hidden semantic heading for visual/accessibility parity */}
-      <h1 style={{ display: 'none' }}>Best Activities & Experiences in Morocco</h1>
 
       <ActivitiesView listingData={listingData} />
+
+      {/* Server-rendered heading, intro and links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Things to Do in Morocco: Activities &amp; Experiences
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
+          Surf lessons, quad biking, sandboarding, day trips and more, run by verified local partners. Compare prices in
+          MAD and book online on RENTS.ma.
+        </Typography>
+
+        {cities.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Activities by city
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {cities.map((city) => (
+                <li key={city}>
+                  <Link href={`/en/activities/${city}`}>Activities in {formatLabel(city)}</Link>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
     </MainLayout>
   );
 }

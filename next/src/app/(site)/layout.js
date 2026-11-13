@@ -1,62 +1,54 @@
-
 import PropTypes from 'prop-types';
-
-import Script from 'next/script';
 import { cookies } from 'next/headers';
 
+import ClientLayout from 'src/app/client-layout';
 import ClientAnalytics from 'src/app/client-analytics';
 
-import ClientLayout from 'src/app/client-layout';
+// ----------------------------------------------------------------------
 
+// Layout for the English pages at the site root: /, /about, /blog, /post/*, /faqs,
+// /contact-us, /privacy-policy, /terms-of-service and utility pages.
 
+const SITE_URL = 'https://rents.ma';
+
+const DEFAULT_TITLE = 'Scooter, Car & Surf Rentals in Morocco | RENTS.ma';
+const DEFAULT_DESCRIPTION =
+  'Rent scooters with surf racks, cars and surf gear in Taghazout, Tamraght & Agadir from verified local partners. Delivery to your stay, pay on delivery.';
+
+// Real wide image (1403x800). The old default was the 50x50 favicon.
+const SHARE_IMAGE = {
+  url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',
+  width: 1403,
+  height: 800,
+  alt: 'Scooter with surf rack for rent in Tamraght and Taghazout - RENTS.ma',
+};
+
+// Site-wide defaults only. Each page sets its own canonical, so the layout must not
+// (the old default made every page without its own canonical claim to be the homepage).
 export const metadata = {
-
-  metadataBase: new URL('https://rents.ma'),
-  title: 'RENTS.ma – Rent Anything in Morocco: Cars, Bikes & More',
-  description: 'Browse Morocco’s top rental options on RENTS.ma. Rent cars, homes, bikes, and more from a reliable platform that makes renting easy',
-
-  keywords: 'Rentals in Morocco, Car rentals, Property rentals, Marrakech rentals, Casablanca rentals, Bike rentals',
-
-
-
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
-
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'en_US',
-    url: 'https://rents.ma/',
-    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
-    description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
-    images: [
-      {
-        url: '/favicon.png', // Provide a high-quality image for Open Graph
-        width: 512,
-        height: 512,
-        alt: 'RENTS.ma - Discover Morocco’s Leading Marketplace for Rentals',
-      },
-    ],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RENTS.ma - Morocco’s Biggest Rental Marketplace',
-    description: 'Find trusted rental options for cars, bikes, properties, and more in Morocco.',
-    image: '/favicon.png', // A Twitter-specific image
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
-
-  alternates: {
-    canonical: 'https://rents.ma',
-    languages: {
-      en: 'https://rents.ma/en',
-
-      fr: 'https://rents.ma/fr',
-    },
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -68,83 +60,93 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-
 };
 
 export const viewport = {
-
   width: 'device-width',
-
   themeColor: '#17c1e8',
   initialScale: 1.0,
+};
 
+// Same Organization + English WebSite as app/(lang)/en/layout.js, so all English pages
+// point to one organization and one website.
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'RENTS.ma',
+      legalName: 'RENTS S.A.R.L',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/android-chrome-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: SHARE_IMAGE.url,
+      description:
+        'Moroccan rental marketplace based in Tamraght: scooters with surf racks, cars, surf gear and luggage storage from verified local partners.',
+      email: 'contact@rents.ma',
+      telephone: '+212-673-044836',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Tamraght, Agadir',
+        postalCode: '80023',
+        addressCountry: 'MA',
+      },
+      areaServed: 'MA',
+      sameAs: [
+        'https://facebook.com/profile.php?id=61556972157814',
+        'https://instagram.com/rents.ma',
+        'https://x.com/rents0ma',
+        'https://pinterest.com/rents025',
+        'https://www.youtube.com/@RENTS-ma',
+        'https://www.linkedin.com/company/105228094',
+      ],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+212-673-044836',
+          email: 'contact@rents.ma',
+          contactType: 'customer service',
+          areaServed: 'MA',
+          availableLanguage: ['English', 'French'],
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/en/#website`,
+      name: 'RENTS.ma',
+      url: `${SITE_URL}/en`,
+      inLanguage: 'en-US',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
-
-
-  const authToken = cookies().get("authToken")?.value;
-  const initialAuthState = !!authToken; // Convert to boolean
-
-
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "RENTS.ma",
-    url: "https://rents.ma",
-    logo: "https://rents.ma/favicon.png",
-    description: "Morocco's Biggest marketplace for rentals including cars, properties, and more.",
-    sameAs: [
-      "https://facebook.com/profile.php?id=61556972157814",
-      "https://instagram.com/rents.ma",
-      "https://x.com/rents0ma",
-      "https://pinterest.com/rents025",
-      "https://www.youtube.com/@RENTS-ma",
-      "https://www.linkedin.com/company/105228094",
-    ],
-  };
-
-
+  const authToken = cookies().get('authToken')?.value;
+  const initialAuthState = !!authToken;
 
   return (
-    <html lang="en">
-
-
-      <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        <link
-          rel="preload"
-          href="/_next/static/media/29a4aea02fdee119-s.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-
-      </head>
-
+    <html lang="en" dir="ltr">
       <body>
-        <Script
+        {/* Plain script tag so the schema is in the server HTML that Google reads */}
+        <script
           type="application/ld+json"
-          id="structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          id="site-ld"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, '\\u003c') }}
         />
-
 
         <ClientAnalytics />
 
-
-
-
-
-                <ClientLayout lang="en" initialAuthState={initialAuthState} >
-                  {children}
-                </ClientLayout>
-
-
-
-
+        <ClientLayout lang="en" initialAuthState={initialAuthState}>
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

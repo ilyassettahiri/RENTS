@@ -1,0 +1,166 @@
+// Shared SEO helpers for the city, category and listing pages.
+// Used by /en (and later /fr) so URLs, labels and rules stay the same everywhere.
+
+export const SITE_URL = 'https://rents.ma';
+
+const LISTING_IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || 'https://cdn.rents.ma/storage/listingsmall/';
+const STATIC_IMAGE_URL = process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL || 'https://cdn.rents.ma/front';
+
+// Cities that always have a page (same list as next-sitemap.config.js).
+// Other city slugs only get a page if they have listings; otherwise 404.
+export const KNOWN_CITIES = [
+  'marrakech',
+  'agadir',
+  'casablanca',
+  'fes',
+  'tangier',
+  'rabat',
+  'taghazout',
+  'tamraght',
+  'essaouira',
+  'chefchaouen',
+  'merzouga',
+  'ouarzazate',
+  'errachidia',
+  'dakhla',
+  'imsouane',
+  'morocco',
+];
+
+// Category pages use the singular slug in the URL (/en/tamraght/car-rentals),
+// listing pages and the API use the plural (/en/tamraght/cars/<listing>).
+// label = English (singular, "Car Rentals"), fr = French (plural, "Location de voitures").
+export const CATEGORIES = {
+  motorcycle: { plural: 'motorcycles', label: 'Motorcycle & Scooter', fr: 'scooters et motos' },
+  scooter: { plural: 'scooters', label: 'Scooter', fr: 'scooters' },
+  car: { plural: 'cars', label: 'Car', fr: 'voitures' },
+  surf: { plural: 'surf', label: 'Surf Gear', fr: 'matériel de surf' },
+  bicycle: { plural: 'bicycles', label: 'Bicycle', fr: 'vélos' },
+  'airport-taxi': { plural: 'airport-taxis', label: 'Airport Taxi', fr: 'taxis aéroport' },
+  transportation: { plural: 'transportation', label: 'Transportation', fr: 'transport' },
+  boat: { plural: 'boats', label: 'Boat', fr: 'bateaux' },
+  villa: { plural: 'villas', label: 'Villa', fr: 'villas' },
+  apartment: { plural: 'apartments', label: 'Apartment', fr: 'appartements' },
+  riad: { plural: 'riads', label: 'Riad', fr: 'riads' },
+  caravan: { plural: 'caravans', label: 'Caravan', fr: 'camping-cars' },
+};
+
+// "cars" -> "car"
+export const PLURAL_TO_SINGULAR = Object.fromEntries(
+  Object.entries(CATEGORIES).map(([singular, { plural }]) => [plural, singular])
+);
+
+// Categories that live under their own section instead of /<city>/<category>/.
+const SECTION_CATEGORIES = ['services', 'tours', 'activities'];
+
+// "tamraght" -> "Tamraght", "airport-taxi" -> "Airport Taxi"
+export function formatLabel(slug = '') {
+  if (slug === 'morocco') return 'Morocco';
+  return String(slug)
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
+// City name for French pages: "morocco" -> "Maroc", others like formatLabel.
+export function formatLabelFr(slug = '') {
+  if (slug === 'morocco') return 'Maroc';
+  return formatLabel(slug);
+}
+
+// "à Tamraght" but "au Maroc".
+export function inCityFr(slug = '') {
+  return slug === 'morocco' ? 'au Maroc' : `à ${formatLabelFr(slug)}`;
+}
+
+// Rental unit in French: "Day" -> "jour", "Week" -> "semaine"…
+export function perFr(per = 'day') {
+  const units = { day: 'jour', night: 'nuit', week: 'semaine', month: 'mois', hour: 'heure', person: 'personne' };
+  return units[String(per).toLowerCase()] || 'jour';
+}
+
+export function isKnownCity(city) {
+  return KNOWN_CITIES.includes(city);
+}
+
+// Path of a category page: /en/tamraght/car-rentals
+export function categoryPath(city, singular, lang = 'en') {
+  return `/${lang}/${city}/${singular}-rentals`;
+}
+
+// Categories that have no detail page on the site yet (no route), so they can't be linked.
+const CATEGORIES_WITHOUT_PAGE = ['excursions'];
+
+export function hasDetailPage(listing) {
+  return Boolean(listing?.url && listing?.city) && !CATEGORIES_WITHOUT_PAGE.includes(listing?.category);
+}
+
+// Path of a listing page, same rules as the listing cards (listing-item.js).
+export function listingPath({ category, city, url }, lang = 'en') {
+  if (SECTION_CATEGORIES.includes(category)) {
+    return `/${lang}/${category}/${city}/${url}`;
+  }
+  return `/${lang}/${city}/${category}/${url}`;
+}
+
+// Full image URL for a listing picture ("motorcycles/x.webp" or "/images/x.jpg").
+export function listingImageUrl(picture) {
+  if (!picture) return null;
+  if (/^https?:\/\//.test(picture)) return picture;
+  return `${LISTING_IMAGE_URL.replace(/\/$/, '')}/${String(picture).replace(/^\//, '')}`;
+}
+
+// Full image URL for a store picture or profile ("/images/x.jpg"), same base as store-hero.js.
+export function storeImageUrl(picture) {
+  if (!picture) return null;
+  if (/^https?:\/\//.test(picture)) return picture;
+  const base = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || 'https://cdn.rents.ma/storage';
+  return `${base.replace(/\/$/, '')}/${String(picture).replace(/^\//, '')}`;
+}
+
+// Wide cover image for a category ("motorcycles" -> .../categoriescover/motorcycles.jpg).
+export function categoryCoverUrl(plural = 'motorcycles') {
+  return `${STATIC_IMAGE_URL.replace(/\/$/, '')}/categoriescover/${plural}.jpg`;
+}
+
+// Plain text from HTML descriptions.
+export function stripHtml(htmlText = '') {
+  return String(htmlText)
+    .replace(/<\/?[^>]+(>|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// JSON for <script type="application/ld+json">. "<" is escaped so text from
+// listings can never close the script tag.
+export function toJsonLd(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+// GET from the Laravel API with the same caching rules used across the site:
+// logged-in users get fresh data, public visitors get a cached copy.
+// Returns { ok, data }; ok=false means the API failed (not "no results").
+export async function fetchApi(path, authToken, revalidate = 3600) {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      },
+      ...(authToken ? { cache: 'no-store' } : { next: { revalidate } }),
+    });
+    if (!response.ok) {
+      return { ok: response.status === 404, data: null };
+    }
+    return { ok: true, data: await response.json() };
+  } catch (error) {
+    console.error(`API request failed: ${path}`, error);
+    return { ok: false, data: null };
+  }
+}
+
+// Robots value for pages with no listings: kept out of Google, links still followed.
+export const EMPTY_PAGE_ROBOTS = { index: false, follow: true };

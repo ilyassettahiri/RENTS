@@ -1,255 +1,159 @@
-import MainLayout from 'src/layouts/main';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
 import ToursView from 'src/sections/tours-list/tours-list-view';
-import Script from 'next/script';
 
+// ----------------------------------------------------------------------
 
+const PAGE_URL = `${SITE_URL}/en/tours`;
+const TITLE = 'Tours & Day Trips in Morocco | RENTS.ma';
+const DESCRIPTION =
+  'Book guided tours and day trips in Morocco with verified local partners: Paradise Valley, desert trips, coastal excursions and more from Taghazout, Agadir and beyond.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-const topCitiesInMorocco = [
-  { name: 'Marrakech', url: 'marrakech' },
-  { name: 'Agadir', url: 'agadir' },
-  { name: 'Casablanca', url: 'casablanca' },
-  { name: 'Fes', url: 'fes' },
-  { name: 'Tangier', url: 'tangier' },
-  { name: 'Rabat', url: 'rabat' },
-  { name: 'Taghazout', url: 'taghazout' },
-  { name: 'Tamraght', url: 'tamraght' },
-  { name: 'Tetouan', url: 'tetouan' },
-  { name: 'Essaouira', url: 'essaouira' },
-  { name: 'Chefchaouen', url: 'chefchaouen' },
-  { name: 'Merzouga', url: 'merzouga' },
-  { name: 'Ouarzazate', url: 'ouarzazate' },
-  { name: 'Errachidia', url: 'errachidia' },
-  { name: 'Dakhla', url: 'dakhla' },
-  { name: 'Hoceima', url: 'hoceima' },
-  { name: 'Imsouane', url: 'imsouane' },
-];
-
-function generateItemListStructuredData(listingData) {
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
-
-  if (listingData?.data && Array.isArray(listingData.data) && listingData.data.length > 0) {
-    const itemList = listingData.data.map((listing, index) => {
-      const attributes = listing?.attributes || listing || {};
-      const { title, url, picture, price, currency, city } = attributes;
-
-      const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
-
-      const absoluteImage = rawPicture.startsWith('http')
-        ? rawPicture
-        : `${imageBaseUrl}${rawPicture}`;
-
-
-      const tourCitySlug = city?.toLowerCase() || 'morocco';
-      const tourUrl = `https://rents.ma/en/tours/${tourCitySlug}/${url || ''}`;
-
-      return {
-        '@type': 'ListItem',
-        'position': index + 1,
-        'item': {
-          '@type': 'TouristTrip',
-          'name': title || 'Moroccan Guided Tour',
-          'image': absoluteImage,
-          'url': tourUrl,
-          'touristType': ['Adventure Tourist', 'Cultural Tourist'],
-          'offers': {
-            '@type': 'Offer',
-            'priceCurrency': currency || 'MAD',
-            'price': String(price || '0'),
-            'availability': 'https://schema.org/InStock',
-            'url': tourUrl,
-          },
-        },
-      };
-    });
-
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      'name': 'Top Guided Tours & Excursions in Morocco',
-      'numberOfItems': itemList.length,
-      'itemListElement': itemList,
-    };
-  }
-
-  // Fallback to top city destinations
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': 'Popular Tour Destinations in Morocco',
-    'numberOfItems': topCitiesInMorocco.length,
-    'itemListElement': topCitiesInMorocco.map((city, index) => ({
-      '@type': 'ListItem',
-      'position': index + 1,
-      'name': `Tours in ${city.name}`,
-      'url': `https://rents.ma/en/tours/${city.url}`,
-    })),
-  };
-}
-
-// --- Dynamic Data Fetching Function with Conditional Caching ---
-async function getAllToursData() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/tour/search?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching root tours list data:', error);
-    return null;
-  }
-}
-
-// --- Server-Side Metadata Definition ---
 export const metadata = {
-  title: 'Best Tours in Morocco | Desert Excursions & Guided Trips on Rents.ma',
-  description:
-    'Discover top-rated guided tours and trips across Morocco on Rents.ma. Explore Sahara desert safaris, city cultural walks, and coastal excursions with verified local organizers.',
-  keywords:
-    'Best tours in Morocco, Sahara desert tours, Marrakech day trips, Morocco guided excursions, Cultural tours Morocco, Rents.ma tours',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'en_US',
-    url: 'https://rents.ma/en/tours',
-    siteName: 'Rents.ma',
-    title: 'Best Tours in Morocco | Desert Excursions & Guided Trips on Rents.ma',
-    description:
-      'Explore trusted tours across Morocco. Find desert adventures, mountain treks, and city excursions booked directly with top local providers.',
-    images: [
-      {
-        url: 'https://rents.ma/android-chrome-512x512.png',
-        width: 1200,
-        height: 630,
-        alt: 'Best Tours & Travel Excursions in Morocco - Rents.ma',
-      },
-    ],
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Tours in Morocco - RENTS.ma' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Tours in Morocco | Desert Excursions & Guided Trips on Rents.ma',
-    description:
-      'Book authentic Moroccan travel experiences. Compare Sahara excursions, day trips, and local guided tours across all top cities.',
-    images: ['https://rents.ma/android-chrome-512x512.png'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   alternates: {
-    canonical: 'https://rents.ma/en/tours',
+    canonical: PAGE_URL,
     languages: {
-      en: 'https://rents.ma/en/tours',
-      fr: 'https://rents.ma/fr/tours',
+      en: PAGE_URL,
+      fr: `${SITE_URL}/fr/tours`,
+      'x-default': PAGE_URL,
     },
   },
 };
 
-// --- Page Component ---
+async function getToursData() {
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/tour/search?page=1', authToken, 600);
+  return data;
+}
+
 export default async function ToursPage() {
-  const pageUrl = 'https://rents.ma/en/tours';
+  const listingData = await getToursData();
+  const tours = (listingData?.data || []).map((item) => item.attributes).filter((item) => item?.url && item?.city);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Tours', 'item': pageUrl },
-    ],
-  };
+  // City pages that really have tours.
+  const cities = [...new Set(tours.map((tour) => tour.city.toLowerCase()))];
 
-  const faqSchema = {
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': 'What are the most popular tour experiences in Morocco?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': 'The most popular tour experiences in Morocco include Sahara desert camp safaris in Merzouga and Zagora, Imperial city cultural tours in Marrakech and Fes, Atlas Mountain hiking trips, and coastal water sports in Agadir and Essaouira.',
-        },
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        ...(tours.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#tours` } }),
       },
       {
-        '@type': 'Question',
-        'name': 'How do I book a guided tour on Rents.ma?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': 'You can browse verified tour listings across all major Moroccan cities on Rents.ma, compare itineraries and prices, and contact tour organizers directly to secure your booking.',
-        },
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Tours', item: PAGE_URL },
+        ],
       },
+      ...(tours.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#tours`,
+              name: 'Tours in Morocco',
+              numberOfItems: tours.length,
+              itemListElement: tours.map((tour, index) => {
+                const image = listingImageUrl(tour.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ ...tour, category: 'tours' })}`,
+                  name: tour.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
-  };
-
-  const listingData = await getAllToursData();
-  const itemListSchema = generateItemListStructuredData(listingData);
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': 'Best Tours in Morocco | Desert Excursions & Guided Trips on Rents.ma',
-    'url': pageUrl,
-    'description':
-      'Explore top-rated guided tours and travel experiences in Morocco. Book desert camps, city walks, and outdoor trips with trusted local organizers.',
-    'mainEntity': itemListSchema,
   };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Structured Data Scripts */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="tours-webpage-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        id="tours-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="tours-faq-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="tours-itemlist-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
-
-      {/* Visually hidden heading for document outline parity */}
-      <h1 style={{ display: 'none' }}>Best Tours and Guided Excursions in Morocco</h1>
 
       <ToursView listingData={listingData} />
+
+      {/* Server-rendered heading, intro and links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Tours &amp; Day Trips in Morocco
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
+          Guided tours and day trips with verified local partners. Compare itineraries and prices in MAD, and book
+          online on RENTS.ma.
+        </Typography>
+
+        {cities.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Tours by city
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {cities.map((city) => (
+                <li key={city}>
+                  <Link href={`/en/tours/${city}`}>Tours from {formatLabel(city)}</Link>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
     </MainLayout>
   );
 }

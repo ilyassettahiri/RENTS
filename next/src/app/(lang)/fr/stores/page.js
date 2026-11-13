@@ -1,93 +1,165 @@
+import Link from 'next/link';
+import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { SITE_URL, toJsonLd, fetchApi, formatLabelFr, storeImageUrl } from 'src/utils/listing-seo';
+
 import MainLayout from 'src/layouts/main';
 
-
 import BusinessListView from 'src/sections/business-list/business-list-view';
-import Script from 'next/script';
 
 // ----------------------------------------------------------------------
 
-export async function generateMetadata() {
+const PAGE_URL = `${SITE_URL}/fr/stores`;
+const TITLE = 'Partenaires de location au Maroc : boutiques locales vérifiées | RENTS.ma';
+const DESCRIPTION =
+  'Découvrez les partenaires locaux vérifiés de RENTS.ma : loueurs de scooters et de voitures, surf shops et organisateurs d’excursions à Tamraght, Taghazout, Agadir et ailleurs.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-  const categoryImage = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/shops.svg`;
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'RENTS.ma',
+    locale: 'fr_FR',
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Partenaires de location au Maroc - RENTS.ma' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      en: `${SITE_URL}/en/stores`,
+      fr: PAGE_URL,
+      'x-default': `${SITE_URL}/en/stores`,
+    },
+  },
+};
 
-  return {
-    title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
-    description: 'Explorez les meilleurs magasins et entreprises sur Rents.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
-    keywords: 'Magasins au Maroc, Magasins Rents.ma, Entreprises de location, Fournisseurs de confiance, Services de location au Maroc',
-    openGraph: {
-      type: 'website',
-      locale: 'fr_FR',
-      url: 'https://rents.ma/fr/stores',
-      title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
-      description: 'Découvrez des entreprises fiables sur Rents.ma. Explorez des magasins proposant des locations de voitures, propriétés, équipements et plus encore.',
-      images: [
-        {
-          url: categoryImage, // Remplacez par une image spécifique ou générique
-          width: 1200,
-          height: 630,
-          alt: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Magasins - Rents.ma | Découvrez des Entreprises de Confiance au Maroc',
-      description: 'Explorez les meilleurs magasins et entreprises sur Rents.ma. Trouvez des fournisseurs de confiance proposant des voitures, propriétés, équipements et plus encore à louer au Maroc.',
-      image: categoryImage, // Remplacez par une image spécifique ou générique
-    },
-    alternates: {
-      canonical: 'https://rents.ma/fr/stores',
-      languages: {
-        en: 'https://rents.ma/en/stores',
-
-        fr: 'https://rents.ma/fr/stores',
-      },
-    },
-  };
+// Same endpoint the store list view uses in the browser (CrudService.getSearchBusinessListings).
+async function getStoresData() {
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/business/search?page=1', authToken, 600);
+  return data;
 }
 
-export default function BusinessListPage() {
+export default async function BusinessListPage() {
+  const storesData = await getStoresData();
+  const stores = (storesData?.data || []).map((item) => item.attributes || item).filter((store) => store?.url);
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        ...(stores.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#stores` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: 'Boutiques', item: PAGE_URL },
+        ],
+      },
+      // Real store pages (the old list pointed to /fr/stores/cars, /properties and /equipment).
+      ...(stores.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#stores`,
+              name: 'Partenaires de location sur RENTS.ma',
+              numberOfItems: stores.length,
+              itemListElement: stores.map((store, index) => {
+                const image = storeImageUrl(store.profile || store.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}/fr/store/${store.url}`,
+                  name: store.name,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Page-Specific Structured Data */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="stores-structured-data"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: 'Magasins - Rents.ma',
-            url: 'https://rents.ma/fr/stores',
-            description: 'Explorez des entreprises fiables proposant des services de location sur Rents.ma. Découvrez des voitures, propriétés, équipements et plus encore.',
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: 'Magasin de Location de Voitures',
-                  url: 'https://rents.ma/fr/stores/cars',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: 'Magasin de Location de Propriétés',
-                  url: 'https://rents.ma/fr/stores/properties',
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: 'Magasin de Location d’Équipements',
-                  url: 'https://rents.ma/fr/stores/equipment',
-                },
-              ],
-            },
-          }),
-        }}
+        id="stores-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      {/* Render Stores Content */}
+
       <BusinessListView />
+
+      {/* Server-rendered heading, intro and store links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Partenaires de location au Maroc
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
+          Chaque boutique sur RENTS.ma est un partenaire local vérifié : loueurs de scooters et de voitures, surf
+          shops, organisateurs d&apos;excursions et prestataires de services. Ouvrez une boutique pour voir toutes ses
+          locations, ses prix en MAD et ses avis.
+        </Typography>
+
+        {stores.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Toutes les boutiques
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {stores.map((store) => (
+                <li key={store.url}>
+                  <Link href={`/fr/store/${store.url}`}>{store.name}</Link>
+                  {store.city && (
+                    <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
+                      {' '}
+                      · {formatLabelFr(store.city)}
+                    </Typography>
+                  )}
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
     </MainLayout>
   );
 }

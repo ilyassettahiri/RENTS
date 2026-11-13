@@ -8,6 +8,11 @@ import PostItem from './featured-post-item';
 export default function FeaturedPosts({ posts, Loading }) {
   const featuredPost = posts[0];
 
+  // No articles (empty blog or API error): show nothing instead of crashing on posts[0].
+  if (!Loading && !featuredPost) {
+    return null;
+  }
+
   return (
     <Container
       maxWidth={false}

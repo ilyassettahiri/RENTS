@@ -157,7 +157,7 @@ export default function PrivacyView() {
               fontWeight: 700,
             }}
           />
-          <Typography variant="h2" sx={{ fontWeight: 800, mb: 2 }}>
+          <Typography component="h1" variant="h2" sx={{ fontWeight: 800, mb: 2 }}>
             Privacy Policy
           </Typography>
           <Typography variant="body1" sx={{ color: 'grey.400', maxWidth: 640, mx: 'auto', lineHeight: 1.7 }}>

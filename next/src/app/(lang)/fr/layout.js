@@ -1,59 +1,52 @@
-
 import PropTypes from 'prop-types';
-
-import Script from 'next/script';
 import { cookies } from 'next/headers';
-import ClientAnalytics from 'src/app/client-analytics';
 
 import ClientLayout from 'src/app/client-layout';
+import ClientAnalytics from 'src/app/client-analytics';
 
+// ----------------------------------------------------------------------
 
+const SITE_URL = 'https://rents.ma';
+
+const DEFAULT_TITLE = 'Location de scooters, voitures et matériel de surf au Maroc | RENTS.ma';
+const DEFAULT_DESCRIPTION =
+  'Louez des scooters avec porte-planche, des voitures et du matériel de surf à Taghazout, Tamraght et Agadir auprès de partenaires locaux vérifiés. Livraison et paiement à la livraison.';
+
+// Real wide image (1403x800). The old default was the 50x50 favicon.
+const SHARE_IMAGE = {
+  url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',
+  width: 1403,
+  height: 800,
+  alt: 'Scooter avec porte-planche à louer à Tamraght et Taghazout - RENTS.ma',
+};
+
+// Site-wide defaults only. Each page sets its own canonical, hreflang and og:url,
+// so the layout must not set them (otherwise pages without their own would claim
+// to be the French homepage).
 export const metadata = {
-
-  metadataBase: new URL('https://rents.ma'),
-  title: 'Le principal marché de location au Maroc',
-  description: 'Le principal marché de location au Maroc. Trouvez et louez rapidement voitures, maisons, vélos et équipements grâce à un service sécurisé et fiable.',
-  keywords: 'Locations au Maroc, Location de voitures, Location de motos, Location de propriétés, Casablanca, Marrakech',
-
-
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon-32x32.png',
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
-
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'fr_FR',
-    url: 'https://rents.ma/fr',
-    title: 'Le plus grand marché de location au Maroc',
-    description: 'Trouvez des options de location fiables pour voitures, motos, propriétés et plus au Maroc.',
-    images: [
-      {
-        url: '/favicon.png', // Provide a high-quality image for Open Graph
-        width: 512,
-        height: 512,
-        alt: 'Découvrez le plus grand marché de location au Maroc',
-      },
-    ],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Le plus grand marché de location au Maroc',
-    description: 'Trouvez des locations fiables pour voitures, motos, propriétés et plus au Maroc.',
-    image: '/favicon.png', // A Twitter-specific image
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
-
-  alternates: {
-    canonical: 'https://rents.ma/fr',
-    languages: {
-      en: 'https://rents.ma/en',
-
-      fr: 'https://rents.ma/fr',
-    },
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -65,145 +58,93 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-
 };
 
 export const viewport = {
-
   width: 'device-width',
-
   themeColor: '#17c1e8',
   initialScale: 1.0,
+};
 
+// Organization + WebSite schema, shared by every French page.
+// Same Organization "@id" as the English layout; French pages link to `${SITE_URL}/fr/#website`.
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'RENTS.ma',
+      legalName: 'RENTS S.A.R.L',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/android-chrome-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: SHARE_IMAGE.url,
+      description:
+        'Plateforme marocaine de location basée à Tamraght : scooters avec porte-planche, voitures, matériel de surf et consigne à bagages auprès de partenaires locaux vérifiés.',
+      email: 'contact@rents.ma',
+      telephone: '+212-673-044836',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Tamraght, Agadir',
+        postalCode: '80023',
+        addressCountry: 'MA',
+      },
+      areaServed: 'MA',
+      sameAs: [
+        'https://facebook.com/profile.php?id=61556972157814',
+        'https://instagram.com/rents.ma',
+        'https://x.com/rents0ma',
+        'https://pinterest.com/rents025',
+        'https://www.youtube.com/@RENTS-ma',
+        'https://www.linkedin.com/company/105228094',
+      ],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+212-673-044836',
+          email: 'contact@rents.ma',
+          contactType: 'customer service',
+          areaServed: 'MA',
+          availableLanguage: ['English', 'French'],
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/fr/#website`,
+      name: 'RENTS.ma',
+      url: `${SITE_URL}/fr`,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
-
-
-  const authToken = cookies().get("authToken")?.value;
-  const initialAuthState = !!authToken; // Convert to boolean
-
-
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "RENTS.ma",
-    url: "https://rents.ma/fr",
-    logo: "https://rents.ma/favicon.png",
-    description: 'Le plus grand marché de location au Maroc : voitures, motos, propriétés, et plus.',
-    sameAs: [
-      "https://facebook.com/profile.php?id=61556972157814",
-      "https://instagram.com/rents.ma",
-      "https://x.com/rents0ma",
-      "https://pinterest.com/rents025",
-      "https://www.youtube.com/@RENTS-ma",
-      "https://www.linkedin.com/company/105228094",
-    ],
-
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        telephone: '+212-673-044836',
-        contactType: 'customer service',
-        areaServed: 'MA',
-        availableLanguage: ['English', 'French', 'Arabic'],
-      },
-    ],
-  };
-
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'RENTS.ma',
-    url: 'https://rents.ma/fr',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://rents.ma/fr/search?query={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Acceuil',
-        item: 'https://rents.ma/fr',
-      },
-    ],
-  };
-
+  const authToken = cookies().get('authToken')?.value;
+  const initialAuthState = !!authToken;
 
   return (
     <html lang="fr" dir="ltr">
-
-
-
-
-      <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        <link
-          rel="preload"
-          href="/_next/static/media/29a4aea02fdee119-s.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-
-      </head>
-
       <body>
-        <Script
+        {/* Plain script tag so the schema is in the server HTML that Google reads */}
+        <script
           type="application/ld+json"
-          id="structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          id="site-ld"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, '\\u003c') }}
         />
-
-
-
-
-
-
-
-
-
 
         <ClientAnalytics />
 
-
-
-
-
-
-                {/* Website + Sitelinks SearchBox JSON-LD */}
-                <Script
-                  type="application/ld+json"
-                  id="website-ld"
-                  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-                />
-
-                {/* BreadcrumbList JSON-LD */}
-                <Script
-                  type="application/ld+json"
-                  id="breadcrumb-ld"
-                  dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-                />
-
-
-
-                <ClientLayout lang="fr" initialAuthState={initialAuthState} >
-                  {children}
-                </ClientLayout>
-
-
-
-
+        <ClientLayout lang="fr" initialAuthState={initialAuthState}>
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

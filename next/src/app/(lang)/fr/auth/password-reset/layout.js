@@ -2,12 +2,12 @@
 
 import PropTypes from 'prop-types';
 
-import MainLayout from 'src/layouts/main';
+import AuthLayout from 'src/layouts/auth/background';
 
 // ----------------------------------------------------------------------
 
 export default function Layout({ children }) {
-  return <MainLayout>{children}</MainLayout>;
+  return <AuthLayout>{children}</AuthLayout>;
 }
 
 Layout.propTypes = {

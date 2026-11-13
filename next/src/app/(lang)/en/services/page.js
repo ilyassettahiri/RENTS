@@ -1,212 +1,159 @@
-import MainLayout from 'src/layouts/main';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
 import ServicesView from 'src/sections/services-list/services-list-view';
-import Script from 'next/script';
 
-// --- Helper Functions and Constants ---
-const topCitiesInMorocco = [
-  { name: 'Marrakech', url: 'marrakech' },
-  { name: 'Agadir', url: 'agadir' },
-  { name: 'Casablanca', url: 'casablanca' },
-  { name: 'Fes', url: 'fes' },
-  { name: 'Tangier', url: 'tangier' },
-  { name: 'Rabat', url: 'rabat' },
-  { name: 'Taghazout', url: 'taghazout' },
-  { name: 'Tamraght', url: 'tamraght' },
-  { name: 'Tetouan', url: 'tetouan' },
-  { name: 'Essaouira', url: 'essaouira' },
-  { name: 'Chefchaouen', url: 'chefchaouen' },
-  { name: 'Merzouga', url: 'merzouga' },
-  { name: 'Ouarzazate', url: 'ouarzazate' },
-  { name: 'Errachidia', url: 'errachidia' },
-  { name: 'Dakhla', url: 'dakhla' },
-  { name: 'Hoceima', url: 'hoceima' },
-  { name: 'Imsouane', url: 'imsouane' },
-];
+// ----------------------------------------------------------------------
 
-const generateCityServicesListItems = (cities) =>
-  cities.map((city, index) => ({
-    '@type': 'ListItem',
-    'position': index + 1,
-    'name': `Services in ${city.name}`,
-    'url': `https://rents.ma/en/services/${city.url}`,
-  }));
+const PAGE_URL = `${SITE_URL}/en/services`;
+const TITLE = 'Traveller Services in Morocco: Luggage & Surf Storage and More | RENTS.ma';
+const DESCRIPTION =
+  'Book local services for your trip in Morocco: luggage and surfboard storage and more from verified partners in Tamraght, Taghazout, Agadir and beyond. Prices in MAD.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-// --- Server-Side Metadata Config ---
 export const metadata = {
-  title: 'Professional Services in Morocco | Rents.ma',
-  description:
-    'Discover a wide range of professional services across Morocco on Rents.ma. From home maintenance to personal care, connect directly with reliable local providers nationwide.',
-  keywords:
-    'Professional services in Morocco, Home maintenance services, Personal care services, Local service providers Morocco, Handyman Morocco, Rents.ma services',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
     type: 'website',
+    siteName: 'RENTS.ma',
     locale: 'en_US',
-    url: 'https://rents.ma/en/services',
-    siteName: 'Rents.ma',
-    title: 'Professional Services in Morocco | Rents.ma',
-    description:
-      'Explore reliable professional services in Morocco. Connect directly with trusted providers for home maintenance, personal care, and specialized local tasks.',
-    images: [
-      {
-        url: 'https://rents.ma/android-chrome-512x512.png',
-        width: 1200,
-        height: 630,
-        alt: 'Professional Services in Morocco - Rents.ma',
-      },
-    ],
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Services in Morocco - RENTS.ma' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Professional Services in Morocco | Rents.ma',
-    description:
-      'Discover professional services across Morocco. Connect with reliable providers for home maintenance, local assistance, and professional needs.',
-    images: ['https://rents.ma/android-chrome-512x512.png'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   alternates: {
-    canonical: 'https://rents.ma/en/services',
+    canonical: PAGE_URL,
     languages: {
-      en: 'https://rents.ma/en/services',
-      fr: 'https://rents.ma/fr/services',
+      en: PAGE_URL,
+      fr: `${SITE_URL}/fr/services`,
+      'x-default': PAGE_URL,
     },
   },
 };
 
-// --- Dynamic Data Fetching Function ---
-async function getGeneralServicesData() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/service/search?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching general listing data:', error);
-    return null;
-  }
+async function getServicesData() {
+  const authToken = cookies().get('authToken')?.value;
+  const { data } = await fetchApi('/service/search?page=1', authToken, 600);
+  return data;
 }
 
-// --- Page Component ---
 export default async function ServicesPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': 'https://rents.ma/en/services' },
-    ],
-  };
+  const listingData = await getServicesData();
+  const services = (listingData?.data || []).map((item) => item.attributes).filter((item) => item?.url && item?.city);
 
-  const faqSchema = {
+  // City pages that really have services.
+  const cities = [...new Set(services.map((service) => service.city.toLowerCase()))];
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': 'How do I contact service providers in Morocco on Rents.ma?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text':
-            'Browse through listed service categories, filter by your city, and contact local professionals directly through their listed phone or contact options on Rents.ma.',
-        },
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        ...(services.length > 0 && { mainEntity: { '@id': `${PAGE_URL}/#services` } }),
       },
       {
-        '@type': 'Question',
-        'name': 'What types of services can I find on Rents.ma?',
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text':
-            'You can find home maintenance, personal care, events and equipment assistance, transport services, and specialized professional services across major Moroccan cities.',
-        },
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: PAGE_URL },
+        ],
       },
+      ...(services.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${PAGE_URL}/#services`,
+              name: 'Services in Morocco',
+              numberOfItems: services.length,
+              itemListElement: services.map((service, index) => {
+                const image = listingImageUrl(service.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ ...service, category: 'services' })}`,
+                  name: service.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
-  };
-
-  const listingData = await getGeneralServicesData();
-  const fetchedItems = listingData?.data || [];
-
-  // Build dynamic ItemList or fall back to top city hubs
-  const dynamicListItems = fetchedItems.length > 0
-    ? fetchedItems.map((item, index) => {
-        const attributes = item.attributes || item;
-        const citySlug = attributes.city?.toLowerCase() || 'morocco';
-        const itemUrl = attributes.url || attributes.slug || item.id;
-        return {
-          '@type': 'ListItem',
-          'position': index + 1,
-          'name': attributes.title || 'Service Listing',
-          'url': `https://rents.ma/en/services/${citySlug}/${itemUrl}`,
-        };
-      })
-    : generateCityServicesListItems(topCitiesInMorocco);
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': 'Professional Services in Morocco | Rents.ma',
-    'url': 'https://rents.ma/en/services',
-    'description':
-      'Explore trusted professional services in Morocco. Connect with providers for home maintenance, personal care, and specialized local tasks.',
-    'mainEntity': {
-      '@type': 'ItemList',
-      'itemListElement': dynamicListItems,
-    },
   };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="services-page-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        id="services-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="services-faq-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      {/* Hidden semantic heading for visual/accessibility parity */}
-      <h1 style={{ display: 'none' }}>Professional Services in Morocco</h1>
 
       <ServicesView listingData={listingData} />
+
+      {/* Server-rendered heading, intro and links for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Traveller Services in Morocco: Luggage &amp; Surf Storage and More
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
+          Store your luggage and surfboards, and book other local services for your trip from verified partners.
+          Compare prices in MAD and book online on RENTS.ma.
+        </Typography>
+
+        {cities.length > 0 && (
+          <>
+            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+              Services by city
+            </Typography>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gap: 1.5,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                '& a': { color: 'text.primary', textDecoration: 'none', fontWeight: 600 },
+                '& a:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {cities.map((city) => (
+                <li key={city}>
+                  <Link href={`/en/services/${city}`}>Services in {formatLabel(city)}</Link>
+                </li>
+              ))}
+            </Box>
+          </>
+        )}
+      </Container>
     </MainLayout>
   );
 }

@@ -31,7 +31,7 @@ export default function SupportHero({ searchQuery, onSearchChange }) {
           Help Center & FAQs
         </Typography>
 
-        <Typography variant="h2" sx={{ fontWeight: 800 }}>
+        <Typography component="h1" variant="h2" sx={{ fontWeight: 800 }}>
           How Can We Help You?
         </Typography>
 

@@ -9,7 +9,6 @@ import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
-import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 
 import { useRouter, useSearchParams} from 'src/routes/hooks';
@@ -270,14 +269,7 @@ export default function ActivitiesListView({ listingData }) {
 
                         <Stack sx={{ py: 4,   }}/>
 
-
-                        <Typography variant="h1" component="h1" sx={{ display: 'none' }}>
-                            Discover Trusted Services Across Morocco
-                            From cleaning and maintenance to event planning and personal care, find reliable services near you on RENTS.ma. Explore, compare, and connect with professionals for all your needs.
-
-
-
-                        </Typography>
+                        {/* The page H1 is rendered by app/(lang)/en|fr/activities/page.js */}
 
 
 

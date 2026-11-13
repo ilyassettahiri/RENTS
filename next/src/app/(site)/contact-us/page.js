@@ -1,127 +1,79 @@
+import { SITE_URL, toJsonLd } from 'src/utils/listing-seo';
+
 import MainLayout from 'src/layouts/main';
-import Script from 'next/script';
+
 import ContactView from 'src/sections/contact/contact-view';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
-const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+// ----------------------------------------------------------------------
 
-// --- Server-Side Metadata Generation ---
-export async function generateMetadata() {
-  const title = 'Contact Us - RENTS.ma | Customer Support & Inquiries';
-  const description =
-    'Have questions or need assistance? Contact RENTS.ma today for inquiries about car rentals, scooter rentals, property listings, or support across Morocco.';
+const PAGE_URL = `${SITE_URL}/contact-us`;
+const TITLE = 'Contact RENTS.ma – Rentals Support in Tamraght, Morocco';
+const DESCRIPTION =
+  'Contact RENTS.ma for help with scooter, car and surf gear rentals, bookings or becoming a partner. Based in Tamraght, Agadir. Phone, WhatsApp and email.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-  return {
-    title,
-    description,
-    keywords:
-      'Contact Rents.ma, Customer support Morocco, Rental inquiries, Get in touch with Rents.ma, Scooter rental support, Help and support',
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'RENTS.ma',
+    locale: 'en_US',
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'Contact RENTS.ma' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  // English only: the old hreflang pointed to /en/contact-us and /fr/contact-us, which don't exist.
+  alternates: {
+    canonical: PAGE_URL,
+  },
+};
+
+// Contact details come from the shared Organization in the layout (one source of truth).
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': `${PAGE_URL}/#webpage`,
+      url: PAGE_URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${SITE_URL}/en/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
     },
-    openGraph: {
-      type: 'website',
-      locale: 'en_US',
-      url: `${SITE_URL}/contact-us`,
-      siteName: 'RENTS.ma',
-      title,
-      description:
-        'Reach out to RENTS.ma for any rental-related questions, listing assistance, or support inquiries in Morocco.',
-      images: [
-        {
-          url: DEFAULT_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: 'Contact Us - RENTS.ma Customer Support',
-        },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${PAGE_URL}/#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: PAGE_URL },
       ],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description:
-        'Connect with RENTS.ma for any inquiries or support. We are here to help!',
-      images: [DEFAULT_IMAGE],
-    },
-    alternates: {
-      canonical: `${SITE_URL}/contact-us`,
-      languages: {
-        en: `${SITE_URL}/en/contact-us`,
-        fr: `${SITE_URL}/fr/contact-us`,
-        'x-default': `${SITE_URL}/contact-us`,
-      },
-    },
-  };
-}
+  ],
+};
 
-// --- Page Component ---
 export default function ContactPage() {
-  const contactPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    '@id': `${SITE_URL}/contact-us/#webpage`,
-    'name': 'Contact Us - RENTS.ma',
-    'url': `${SITE_URL}/contact-us`,
-    'description':
-      'Have questions or need assistance? Contact RENTS.ma for inquiries about rentals, listings, or customer support in Morocco.',
-    'mainEntity': {
-      '@type': 'Organization',
-      'name': 'RENTS.ma',
-      'url': SITE_URL,
-      'contactPoint': {
-        '@type': 'ContactPoint',
-        'contactType': 'Customer Service',
-        'areaServed': 'MA',
-        'availableLanguage': ['English', 'French', 'Arabic'],
-      },
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': `${SITE_URL}/`,
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Contact Us',
-        'item': `${SITE_URL}/contact-us`,
-      },
-    ],
-  };
-
   return (
     <MainLayout>
-      {/* Structured Data Scripts */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="contact-page-schema-ld"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="contact-breadcrumb-ld"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        id="contact-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {/* Visually hidden semantic heading for search crawlers */}
-      <h1 style={{ display: 'none' }}>
-        Contact RENTS.ma - Morocco Rental Support & Inquiries
-      </h1>
-
+      {/* The visible H1 is the form title in ContactView (contact-form.js) */}
       <ContactView />
     </MainLayout>
   );

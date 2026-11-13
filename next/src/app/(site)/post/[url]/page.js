@@ -1,147 +1,128 @@
+import PropTypes from 'prop-types';
+import { notFound } from 'next/navigation';
+
+import { SITE_URL, toJsonLd, fetchApi, stripHtml, storeImageUrl } from 'src/utils/listing-seo';
+
 import MainLayout from 'src/layouts/main';
 
-import Script from 'next/script';
 import ArticleView from 'src/sections/blog/article-view';
-import PropTypes from 'prop-types';
 
-function stripHtmlTags(html) {
-  if (!html) return '';
-  return html.replace(/<\/?[^>]+(>|$)/g, ''); // Removes HTML tags
+// ----------------------------------------------------------------------
+
+const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+
+// Cached for 1 month (articles rarely change).
+async function getArticleData(url) {
+  const { data } = await fetchApi(`/article/${url}`, null, 2592000);
+  return data?.data?.article ? data : null;
 }
 
-// --- Dynamic Metadata Generation ---
+function getDescription(attributes) {
+  const meta = attributes.meta_description?.trim();
+  if (meta) return meta;
+  return stripHtml(attributes.content).substring(0, 160).trim();
+}
+
 export async function generateMetadata({ params }) {
   const { url } = params;
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/article/${url}`;
+  const articleData = await getArticleData(url);
+  if (!articleData) return {};
 
-  let listingPicture = '/android-chrome-512x512.png';
-  let listingTitle = `${url} - Blog Post | Rents.ma`;
-  let listingDescription = `Read the blog post "${url}" on Rents.ma. Explore insights, tips, and information related to rentals in Morocco.`;
-
-  try {
-    // Next.js de-duplicates native fetch calls automatically
-    const response = await fetch(listingEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 2592000 }, // Cache metadata for 1 month
-    });
-
-    if (response.ok) {
-      const listingData = await response.json();
-      listingTitle = listingData?.data?.article?.attributes?.title || listingTitle;
-      const rawDescription = listingData?.data?.article?.attributes?.content || '';
-      const plainDescription = stripHtmlTags(rawDescription);
-      listingDescription = plainDescription.substring(0, 160).trim() || listingDescription;
-      listingPicture = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${listingData?.data?.article?.attributes?.thumb || '/android-chrome-512x512.png'}`;
-    }
-  } catch (error) {
-    console.error('Error fetching listing data for metadata:', error);
-  }
+  const attributes = articleData.data.article.attributes || {};
+  const headline = attributes.title?.trim() || 'RENTS.ma Blog';
+  const title = `${headline} | RENTS.ma Blog`;
+  const description = getDescription(attributes) || 'Guides and tips for your trip to Morocco on the RENTS.ma blog.';
+  // Article images use the same storage base as store images (NEXT_PUBLIC_IMAGE_BASE_URL).
+  const image = storeImageUrl(attributes.thumb) || FALLBACK_IMAGE;
+  const pageUrl = `${SITE_URL}/post/${url}`;
 
   return {
-    title: `${listingTitle} | Rents.ma`,
-    description: listingDescription,
+    title,
+    description,
     openGraph: {
       type: 'article',
+      siteName: 'RENTS.ma',
       locale: 'en_US',
-      url: `https://rents.ma/post/${url}`,
-      title: `${listingTitle} | Rents.ma`,
-      description: listingDescription,
-      images: [
-        {
-          url: listingPicture,
-          width: 1200,
-          height: 630,
-          alt: `${listingTitle} - Blog Post | Rents.ma`,
-        },
-      ],
+      url: pageUrl,
+      title,
+      description,
+      images: [{ url: image, alt: headline }],
+      ...(attributes.created_at && { publishedTime: attributes.created_at }),
+      ...(attributes.updated_at && { modifiedTime: attributes.updated_at }),
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${listingTitle} | Rents.ma`,
-      description: listingDescription,
-      image: listingPicture,
+      title,
+      description,
+      images: [image],
     },
+    // English only: the old hreflang pointed to /en/post/* and /fr/post/*, which don't exist.
     alternates: {
-      canonical: `https://rents.ma/post/${url}`,
-      languages: {
-        en: `https://rents.ma/en/post/${url}`,
-        fr: `https://rents.ma/fr/post/${url}`,
-      },
+      canonical: pageUrl,
     },
   };
 }
 
-// --- Main Article Page Component ---
 export default async function ArticlePage({ params }) {
   const { url } = params;
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const articleEndpoint = `${API_URL}/article/${url}`;
+  const articleData = await getArticleData(url);
 
-  try {
-    // Use native fetch to leverage Next.js core ISR caching
-    const response = await fetch(articleEndpoint, {
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      next: { revalidate: 2592000 }, // ✅ Cache article views for 1 month
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch article data: ${response.statusText}`);
-    }
-
-    const articleData = await response.json();
-
-    // Generate JSON-LD schema safely
-    const article = articleData?.data?.article;
-    const attributes = article?.attributes || {};
-    const headline = attributes.title || '';
-    const image = `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${
-      attributes.thumb || '/android-chrome-512x512.png'
-    }`;
-    const datePublished = attributes.created_at;
-    const dateModified = attributes.updated_at;
-    const author = attributes.author || {};
-
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "url": `https://rents.ma/post/${url}`,
-      "headline": headline,
-      "image": [image],
-      "datePublished": datePublished,
-      "dateModified": dateModified,
-      "author": [
-        {
-          "@type": "Person",
-          "name": author.name || 'Rents.ma Editor',
-          "url": author.profileUrl || ''
-        }
-      ]
-    };
-
-    return (
-      <MainLayout>
-        <Script
-          id="article-json-ld"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(articleSchema),
-          }}
-        />
-        <ArticleView params={params} articleData={articleData} />
-      </MainLayout>
-    );
-
-  } catch (error) {
-    console.error('Error fetching article data:', error);
-    return <ArticleView params={params} articleData={null} />;
+  // A missing article used to crash the page (500): ArticleView can't render without data.
+  if (!articleData) {
+    notFound();
   }
+
+  const attributes = articleData.data.article.attributes || {};
+  const pageUrl = `${SITE_URL}/post/${url}`;
+  const headline = attributes.title?.trim() || 'RENTS.ma Blog';
+  const image = storeImageUrl(attributes.thumb) || FALLBACK_IMAGE;
+  const authorName = attributes.author?.name?.trim();
+
+  // A blog post, not a news article.
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}/#article`,
+        url: pageUrl,
+        mainEntityOfPage: pageUrl,
+        headline,
+        description: getDescription(attributes) || undefined,
+        image: [image],
+        inLanguage: 'en-US',
+        ...(attributes.created_at && { datePublished: attributes.created_at }),
+        ...(attributes.updated_at && { dateModified: attributes.updated_at }),
+        author: authorName ? { '@type': 'Person', name: authorName } : { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/blog/#blog` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: headline, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <MainLayout>
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
+        type="application/ld+json"
+        id="article-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+      />
+
+      {/* The visible H1 is the article title in PostHero */}
+      <ArticleView params={params} articleData={articleData} />
+    </MainLayout>
+  );
 }
 
 ArticlePage.propTypes = {

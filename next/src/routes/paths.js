@@ -45,6 +45,13 @@ export const paths = (lang = 'en') => ({
     list: `/${lang}/activities`,
   },
 
+  // Listing cards, store items and listing headers build excursion links with paths.excursions.
+  // It was missing, so any page showing an excursion crashed. There is no excursions page yet,
+  // so these links show "not found" until /[lang]/excursions/[city]/[url] is created.
+  excursions: {
+    list: `/${lang}/excursions`,
+  },
+
 
   stores: {
     page: `/${lang}/store`,

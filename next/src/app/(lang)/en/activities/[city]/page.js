@@ -1,242 +1,169 @@
-import MainLayout from 'src/layouts/main';
-import { cookies } from 'next/headers';
-import ActivitiesListViewCity from 'src/sections/activities-list/activities-list-view-city';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
-// --- Helper Functions and Constants ---
-function formatCityName(city) {
-  if (!city) return 'Morocco';
-  if (city.toLowerCase() === 'morocco') return 'Morocco';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
-function generateItemListStructuredData(listingData, city) {
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+import {
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  formatLabel,
+  isKnownCity,
+  listingPath,
+  listingImageUrl,
+  EMPTY_PAGE_ROBOTS,
+} from 'src/utils/listing-seo';
 
-  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
-    return null;
-  }
+import MainLayout from 'src/layouts/main';
 
-  const itemList = listingData.data.map((listing, index) => {
-    const attributes = listing?.attributes || listing || {};
-    const { title, url, picture, price, currency } = attributes;
+import ActivitiesListViewCity from 'src/sections/activities-list/activities-list-view-city';
 
-    const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
+// ----------------------------------------------------------------------
 
-    const absoluteImage = rawPicture.startsWith('http')
-      ? rawPicture
-      : `${imageBaseUrl}${rawPicture}`;
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-    const activityUrl = `https://rents.ma/en/activities/${city}/${url || ''}`;
-
-    return {
-      '@type': 'ListItem',
-      'position': index + 1,
-      'item': {
-        '@type': 'Product',
-        'name': title || 'Activity Experience',
-        'image': absoluteImage,
-        'url': activityUrl,
-        'offers': {
-          '@type': 'Offer',
-          'priceCurrency': currency || 'MAD',
-          'price': String(price || '0'),
-          'availability': 'https://schema.org/InStock',
-          'url': activityUrl,
-        },
-      },
-    };
-  });
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': `Best Activities in ${formatCityName(city)}`,
-    'numberOfItems': itemList.length,
-    'itemListElement': itemList,
-  };
-}
-
-// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getActivitiesData(city) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/searchactivitie/${city}?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching listing data:', error);
-    return null;
-  }
+  const authToken = cookies().get('authToken')?.value;
+  return fetchApi(`/searchactivitie/${city}?page=1`, authToken, 600);
 }
 
-// --- Server-Side Metadata Generation ---
+function getTotal(data) {
+  return data?.pagination?.total ?? data?.data?.length ?? 0;
+}
+
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
-  const pageUrl = `https://rents.ma/en/activities/${city}`;
+  const cityName = formatLabel(city);
+  const { ok, data } = await getActivitiesData(city);
+  const total = getTotal(data);
 
-  const metaTitle = `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`;
-  const metaDescription = `Discover the best activities in ${displayCity} on Rents.ma. From cultural tours to adventure excursions, explore top experiences and book your next adventure with trusted listings.`;
+  const title = `Things to Do in ${cityName}: Activities & Experiences | RENTS.ma`;
+  const description = `Book activities in ${cityName}, Morocco with verified local partners: surf lessons, tours, adventures and more. Compare prices in MAD on RENTS.ma.`;
+  const pageUrl = `${SITE_URL}/en/activities/${city}`;
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: `Best activities in ${displayCity}, Cultural tours in ${displayCity}, Adventure activities in ${displayCity}, Trusted experiences in ${displayCity} Rents.ma`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
+    // Empty pages stay out of Google (only when the API answered, not on API errors).
+    ...(ok && total === 0 && { robots: EMPTY_PAGE_ROBOTS }),
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'en_US',
       url: pageUrl,
-      siteName: 'Rents.ma',
-      title: metaTitle,
-      description: metaDescription,
-      images: [
-        {
-          url: 'https://rents.ma/android-chrome-512x512.png',
-          width: 1200,
-          height: 630,
-          alt: `Best Activities in ${displayCity} - Trusted Experiences on Rents.ma`,
-        },
-      ],
+      title,
+      description,
+      images: [{ url: SHARE_IMAGE, alt: `Activities in ${cityName} - RENTS.ma` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
-      description: metaDescription,
-      images: ['https://rents.ma/android-chrome-512x512.png'],
+      title,
+      description,
+      images: [SHARE_IMAGE],
     },
     alternates: {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `https://rents.ma/fr/activities/${city}`,
+        fr: `${SITE_URL}/fr/activities/${city}`,
+        'x-default': pageUrl,
       },
     },
   };
 }
 
-// --- Page Component ---
 export default async function ActivitiesPageCity({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
+  const { ok, data } = await getActivitiesData(city);
+  const total = getTotal(data);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Activities', 'item': 'https://rents.ma/en/activities' },
-      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `https://rents.ma/en/activities/${city}` },
-    ],
-  };
+  // Made-up city slugs get a 404 instead of an empty indexable page.
+  if (!isKnownCity(city) && (!ok || total === 0)) {
+    notFound();
+  }
 
-  const faqSchema = {
+  const cityName = formatLabel(city);
+  const pageUrl = `${SITE_URL}/en/activities/${city}`;
+  const activities = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': `What are the best activities to do in ${displayCity}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Popular activities in ${displayCity} include cultural tours, outdoor excursions, surf lessons, and guided adventures hosted by verified local providers on Rents.ma.`,
-        },
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `Things to Do in ${cityName} | RENTS.ma`,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        ...(activities.length > 0 && { mainEntity: { '@id': `${pageUrl}/#activities` } }),
       },
       {
-        '@type': 'Question',
-        'name': `How can I book activities in ${displayCity} on Rents.ma?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Explore verified activity listings in ${displayCity}, review prices and details, and contact organizers directly to arrange your booking.`,
-        },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Activities', item: `${SITE_URL}/en/activities` },
+          { '@type': 'ListItem', position: 3, name: cityName, item: pageUrl },
+        ],
       },
+      ...(activities.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}/#activities`,
+              name: `Activities in ${cityName}`,
+              numberOfItems: activities.length,
+              itemListElement: activities.map((activity, index) => {
+                const image = listingImageUrl(activity.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ category: 'activities', city: activity.city || city, url: activity.url })}`,
+                  name: activity.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
-  };
-
-  const listingData = await getActivitiesData(city);
-  const itemListStructuredData = generateItemListStructuredData(listingData, city);
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': `Best Activities in ${displayCity} | Rents.ma`,
-    'url': `https://rents.ma/en/activities/${city}`,
-    'description': `Discover the best activities in ${displayCity}. Explore top-rated experiences and book your next adventure with trusted listings on Rents.ma.`,
-    'mainEntity': itemListStructuredData || {
-      '@type': 'ItemList',
-      'name': `Activities in ${displayCity}`,
-      'itemListElement': [],
-    },
   };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Structured Data */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="activities-city-webpage-schema"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="activities-city-faq-schema"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        id="activities-city-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {itemListStructuredData && (
-        <Script
-          type="application/ld+json"
-          id="itemlist-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }}
-        />
-      )}
+      <ActivitiesListViewCity listingData={data} params={params} />
 
-      {/* Hidden semantic heading for crawler outline parity */}
-      <h1 style={{ display: 'none' }}>{`Best Activities in ${displayCity}`}</h1>
-
-      <ActivitiesListViewCity listingData={listingData} params={params} />
+      {/* Server-rendered heading and intro for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Things to Do in {cityName}: Activities &amp; Experiences
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
+          {total > 0
+            ? `${total} activit${total === 1 ? 'y' : 'ies'} available in ${cityName} from verified local partners. Compare prices in MAD and book online on RENTS.ma.`
+            : `There are no activities listed in ${cityName} yet.`}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', '& a': { color: 'text.primary', fontWeight: 600 } }}
+        >
+          <Link href="/en/activities">All activities in Morocco</Link>
+          {isKnownCity(city) && <Link href={`/en/${city}`}>Rentals in {cityName}</Link>}
+        </Typography>
+      </Container>
     </MainLayout>
   );
 }

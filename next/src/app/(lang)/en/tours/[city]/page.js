@@ -1,252 +1,169 @@
-import MainLayout from 'src/layouts/main';
-import { cookies } from 'next/headers';
-import ToursListViewCity from 'src/sections/tours-list/tours-list-view-city';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
-// --- Helper Functions and Constants ---
-function formatCityName(city) {
-  if (!city) return 'Morocco';
-  if (city.toLowerCase() === 'morocco') return 'Morocco';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
-function generateItemListStructuredData(listingData, city) {
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+import {
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  formatLabel,
+  isKnownCity,
+  listingPath,
+  listingImageUrl,
+  EMPTY_PAGE_ROBOTS,
+} from 'src/utils/listing-seo';
 
-  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
-    return null;
-  }
+import MainLayout from 'src/layouts/main';
 
-  const itemList = listingData.data.map((listing, index) => {
-    const attributes = listing?.attributes || listing || {};
-    const { title, url, picture, price, currency } = attributes;
+import ToursListViewCity from 'src/sections/tours-list/tours-list-view-city';
 
+// ----------------------------------------------------------------------
 
-    const rawPicture = picture || 'https://rents.ma/android-chrome-512x512.png';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-    const absoluteImage = rawPicture.startsWith('http')
-      ? rawPicture
-      : `${imageBaseUrl}${rawPicture}`;
-
-    const tourUrl = `https://rents.ma/en/tours/${city}/${url || ''}`;
-
-    return {
-      '@type': 'ListItem',
-      'position': index + 1,
-      'item': {
-        '@type': 'TouristTrip',
-        'name': title || `Guided Tour in ${formatCityName(city)}`,
-        'image': absoluteImage,
-        'url': tourUrl,
-        'offers': {
-          '@type': 'Offer',
-          'priceCurrency': currency || 'MAD',
-          'price': String(price || '0'),
-          'availability': 'https://schema.org/InStock',
-          'url': tourUrl,
-        },
-      },
-    };
-  });
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': `Best Tours and Excursions in ${formatCityName(city)}`,
-    'numberOfItems': itemList.length,
-    'itemListElement': itemList,
-  };
-}
-
-// --- Dynamic Data Fetching Function with Conditional Caching ---
 async function getCityToursData(city) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/searchtour/${city}?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching city tours listing data:', error);
-    return null;
-  }
+  const authToken = cookies().get('authToken')?.value;
+  return fetchApi(`/searchtour/${city}?page=1`, authToken, 600);
 }
 
-// --- Server-Side Metadata Generation ---
+function getTotal(data) {
+  return data?.pagination?.total ?? data?.data?.length ?? 0;
+}
+
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
-  const pageUrl = `https://rents.ma/en/tours/${city}`;
+  const cityName = formatLabel(city);
+  const { ok, data } = await getCityToursData(city);
+  const total = getTotal(data);
 
-  const metaTitle = `Best Tours in ${displayCity} | Guided Trips & Excursions on Rents.ma`;
-  const metaDescription = `Discover and book top-rated guided tours in ${displayCity} on Rents.ma. Explore local sightseeing, cultural walks, desert trips, and outdoor adventures with verified operators.`;
+  const title = `Tours & Day Trips from ${cityName} | RENTS.ma`;
+  const description = `Book guided tours and day trips from ${cityName}, Morocco with verified local partners. Compare itineraries and prices in MAD on RENTS.ma.`;
+  const pageUrl = `${SITE_URL}/en/tours/${city}`;
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: `Best tours in ${displayCity}, Day trips ${displayCity}, Excursions in ${displayCity}, ${displayCity} guided tours, Travel experiences ${displayCity} Rents.ma`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    title,
+    description,
+    // Empty pages stay out of Google (only when the API answered, not on API errors).
+    ...(ok && total === 0 && { robots: EMPTY_PAGE_ROBOTS }),
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'en_US',
       url: pageUrl,
-      siteName: 'Rents.ma',
-      title: metaTitle,
-      description: metaDescription,
-      images: [
-        {
-          url: 'https://rents.ma/android-chrome-512x512.png',
-          width: 1200,
-          height: 630,
-          alt: `Best Tours in ${displayCity} - Rents.ma`,
-        },
-      ],
+      title,
+      description,
+      images: [{ url: SHARE_IMAGE, alt: `Tours from ${cityName} - RENTS.ma` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
-      description: metaDescription,
-      images: ['https://rents.ma/android-chrome-512x512.png'],
+      title,
+      description,
+      images: [SHARE_IMAGE],
     },
     alternates: {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `https://rents.ma/fr/tours/${city}`,
+        fr: `${SITE_URL}/fr/tours/${city}`,
+        'x-default': pageUrl,
       },
     },
   };
 }
 
-// --- Page Component ---
 export default async function ToursPageCity({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
-  const pageUrl = `https://rents.ma/en/tours/${city}`;
+  const { ok, data } = await getCityToursData(city);
+  const total = getTotal(data);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://rents.ma/en' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Tours', 'item': 'https://rents.ma/en/tours' },
-      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': pageUrl },
-    ],
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
-      {
-        '@type': 'Question',
-        'name': `What are the top guided tours available in ${displayCity}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Popular tours in ${displayCity} include historical city walking tours, local food and culture excursions, desert or mountain day trips, and outdoor adventure activities.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        'name': `How do I reserve a tour in ${displayCity} on Rents.ma?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Select your preferred tour in ${displayCity} from the active listings, review itinerary details and pricing, and contact the tour provider directly to book.`,
-        },
-      },
-    ],
-  };
-
-  const listingData = await getCityToursData(city);
-  const itemListStructuredData = generateItemListStructuredData(listingData, city);
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': `Best Tours in ${displayCity} | Rents.ma`,
-    'url': pageUrl,
-    'description': `Discover the top tours and travel excursions in ${displayCity}. Book local guides, desert trips, and cultural experiences on Rents.ma.`,
-    'mainEntity': itemListStructuredData || {
-      '@type': 'ItemList',
-      'name': `Tours in ${displayCity}`,
-      'itemListElement': [],
-    },
-  };
-
-  if (!listingData) {
-    return (
-      <MainLayout headerOnDark headerColor="white">
-        <ToursListViewCity params={params} listingData={null} />
-      </MainLayout>
-    );
+  // Made-up city slugs get a 404 instead of an empty indexable page.
+  if (!isKnownCity(city) && (!ok || total === 0)) {
+    notFound();
   }
+
+  const cityName = formatLabel(city);
+  const pageUrl = `${SITE_URL}/en/tours/${city}`;
+  const tours = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `Tours & Day Trips from ${cityName} | RENTS.ma`,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/en/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        ...(tours.length > 0 && { mainEntity: { '@id': `${pageUrl}/#tours` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 2, name: 'Tours', item: `${SITE_URL}/en/tours` },
+          { '@type': 'ListItem', position: 3, name: cityName, item: pageUrl },
+        ],
+      },
+      ...(tours.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}/#tours`,
+              name: `Tours from ${cityName}`,
+              numberOfItems: tours.length,
+              itemListElement: tours.map((tour, index) => {
+                const image = listingImageUrl(tour.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ category: 'tours', city: tour.city || city, url: tour.url })}`,
+                  name: tour.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Structured Data Scripts */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="tours-city-webpage-schema"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="tours-city-faq-schema"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        id="tours-city-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {itemListStructuredData && (
-        <Script
-          type="application/ld+json"
-          id="itemlist-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }}
-        />
-      )}
+      <ToursListViewCity listingData={data} params={params} />
 
-      {/* Visually hidden heading for search engine outline parity */}
-      <h1 style={{ display: 'none' }}>{`Best Tours and Day Trips in ${displayCity}`}</h1>
-
-      <ToursListViewCity listingData={listingData} params={params} />
+      {/* Server-rendered heading and intro for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Tours &amp; Day Trips from {cityName}
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
+          {total > 0
+            ? `${total} tour${total === 1 ? '' : 's'} available from ${cityName} with verified local partners. Compare itineraries and prices in MAD and book online on RENTS.ma.`
+            : `There are no tours listed from ${cityName} yet.`}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', '& a': { color: 'text.primary', fontWeight: 600 } }}
+        >
+          <Link href="/en/tours">All tours in Morocco</Link>
+          {isKnownCity(city) && <Link href={`/en/${city}`}>Rentals in {cityName}</Link>}
+        </Typography>
+      </Container>
     </MainLayout>
   );
 }

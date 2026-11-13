@@ -1,252 +1,170 @@
-import MainLayout from 'src/layouts/main';
-import { cookies } from 'next/headers';
-import ServicesListViewCity from 'src/sections/services-list/services-list-view-city';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rents.ma';
-const DEFAULT_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
-// --- Helper Functions ---
-function formatCityName(city) {
-  if (!city) return 'Maroc';
-  const lower = city.toLowerCase();
-  if (lower === 'morocco' || lower === 'maroc') return 'Tout le Maroc';
-  return city
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(' ');
-}
+import {
+  SITE_URL,
+  toJsonLd,
+  fetchApi,
+  inCityFr,
+  isKnownCity,
+  listingPath,
+  formatLabelFr,
+  listingImageUrl,
+  EMPTY_PAGE_ROBOTS,
+} from 'src/utils/listing-seo';
 
-function cleanText(text, maxLength = 160) {
-  if (!text) return '';
-  const plain = text.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
-  if (plain.length <= maxLength) return plain;
-  return `${plain.substring(0, maxLength).trim()}...`;
-}
+import MainLayout from 'src/layouts/main';
 
-function generateItemListStructuredData(listingData, city, displayCity) {
-  const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
+import ServicesListViewCity from 'src/sections/services-list/services-list-view-city';
 
-  if (!listingData?.data || !Array.isArray(listingData.data) || listingData.data.length === 0) {
-    return null;
-  }
+// ----------------------------------------------------------------------
 
-  const itemList = listingData.data.map((listing, index) => {
-    const attr = listing?.attributes || listing || {};
-    const title = attr.title || `Service professionnel à ${displayCity}`;
-    const urlSlug = attr.url || '';
-    const price = attr.price ? String(attr.price) : '0';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-    const rawPicture = attr.picture || DEFAULT_IMAGE;
-
-    const picture = rawPicture.startsWith('http')
-      ? rawPicture
-      : `${imageBaseUrl}${rawPicture}`;
-
-
-    return {
-      '@type': 'ListItem',
-      'position': index + 1,
-      'item': {
-        '@type': 'Product',
-        'name': title,
-        'description': cleanText(attr.description || `Service professionnel à ${displayCity} disponible sur Rents.ma`),
-        'image': picture,
-        'offers': {
-          '@type': 'Offer',
-          'priceCurrency': 'MAD',
-          'price': price,
-          'availability': 'https://schema.org/InStock',
-          'url': `${SITE_URL}/fr/services/${city}/${urlSlug}`,
-        },
-        'url': `${SITE_URL}/fr/services/${city}/${urlSlug}`,
-      },
-    };
-  });
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': `Services professionnels et prestataires à ${displayCity}`,
-    'itemListElement': itemList,
-  };
-}
-
-// --- Dynamic Data Fetching Function ---
 async function getServicesData(city) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const listingEndpoint = `${API_URL}/searchservice/${city}?page=1`;
-
-  const cookieStore = cookies();
-  const authToken = cookieStore.get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-  };
-
-  if (authToken) {
-    fetchOptions.cache = 'no-store';
-  } else {
-    fetchOptions.next = { revalidate: 600 };
-  }
-
-  try {
-    const res = await fetch(listingEndpoint, fetchOptions);
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching listing data:', error);
-    return null;
-  }
+  const authToken = cookies().get('authToken')?.value;
+  return fetchApi(`/searchservice/${city}?page=1`, authToken, 600);
 }
 
-// --- Server-Side Metadata Generation ---
+function getTotal(data) {
+  return data?.pagination?.total ?? data?.data?.length ?? 0;
+}
+
 export async function generateMetadata({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
+  const { ok, data } = await getServicesData(city);
+  const total = getTotal(data);
 
-  const title = `Services Professionnels & Prestataires à ${displayCity} | Rents.ma`;
-  const description = `Trouvez et contactez des professionnels qualifiés à ${displayCity} sur Rents.ma. Artisans, entretien, bricolage, événements et services à domicile certifiés.`;
+  const title = `Services ${inCityFr(city)} : consigne bagages et planches | RENTS.ma`;
+  const description = `Réservez des services ${inCityFr(city)} : consigne à bagages et planches de surf et plus, auprès de partenaires vérifiés. Prix en MAD sur RENTS.ma.`;
+  const pageUrl = `${SITE_URL}/fr/services/${city}`;
+  const enUrl = `${SITE_URL}/en/services/${city}`;
 
   return {
     title,
     description,
-    keywords: `Services professionnels à ${displayCity}, artisans ${displayCity}, prestataires de services ${displayCity}, dépannage ${displayCity}, Rents.ma services ${displayCity}`,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    // Empty pages stay out of Google (only when the API answered, not on API errors).
+    ...(ok && total === 0 && { robots: EMPTY_PAGE_ROBOTS }),
     openGraph: {
       type: 'website',
+      siteName: 'RENTS.ma',
       locale: 'fr_FR',
-      url: `${SITE_URL}/fr/services/${city}`,
-      siteName: 'Rents.ma',
+      url: pageUrl,
       title,
       description,
-      images: [
-        {
-          url: DEFAULT_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: `Services Professionnels à ${displayCity} - Rents.ma`,
-        },
-      ],
+      images: [{ url: SHARE_IMAGE, alt: `Services ${inCityFr(city)} - RENTS.ma` }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [DEFAULT_IMAGE],
+      images: [SHARE_IMAGE],
     },
     alternates: {
-      canonical: `${SITE_URL}/fr/services/${city}`,
+      canonical: pageUrl,
       languages: {
-        en: `${SITE_URL}/en/services/${city}`,
-        fr: `${SITE_URL}/fr/services/${city}`,
-        'x-default': `${SITE_URL}/en/services/${city}`,
+        en: enUrl,
+        fr: pageUrl,
+        'x-default': enUrl,
       },
     },
   };
 }
 
-// --- Page Component ---
 export default async function ServicesPageCity({ params }) {
   const { city } = params;
-  const displayCity = formatCityName(city);
+  const { ok, data } = await getServicesData(city);
+  const total = getTotal(data);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${SITE_URL}/fr` },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': `${SITE_URL}/fr/services` },
-      { '@type': 'ListItem', 'position': 3, 'name': displayCity, 'item': `${SITE_URL}/fr/services/${city}` },
-    ],
-  };
+  // Made-up city slugs get a 404 instead of an empty indexable page.
+  if (!isKnownCity(city) && (!ok || total === 0)) {
+    notFound();
+  }
 
-  const faqSchema = {
+  const cityName = formatLabelFr(city);
+  const pageUrl = `${SITE_URL}/fr/services/${city}`;
+  const services = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+    '@graph': [
       {
-        '@type': 'Question',
-        'name': `Quels types de services sont disponibles à ${displayCity} ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `À ${displayCity}, vous trouverez des prestataires qualifiés pour l'entretien ménager, le bricolage, la réparation automobile, l'organisation d'événements, le traiteur et d'autres services à domicile.`,
-        },
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `Services ${inCityFr(city)} | RENTS.ma`,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
+        ...(services.length > 0 && { mainEntity: { '@id': `${pageUrl}/#services` } }),
       },
       {
-        '@type': 'Question',
-        'name': `Comment contacter un prestataire de services à ${displayCity} sur Rents.ma ?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Consultez les offres de services à ${displayCity}, puis entrez directement en contact avec l'artisan ou l'entreprise partenaire sur Rents.ma.`,
-        },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/fr/services` },
+          { '@type': 'ListItem', position: 3, name: cityName, item: pageUrl },
+        ],
       },
+      ...(services.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}/#services`,
+              name: `Services ${inCityFr(city)}`,
+              numberOfItems: services.length,
+              itemListElement: services.map((service, index) => {
+                const image = listingImageUrl(service.picture);
+                return {
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}${listingPath({ category: 'services', city: service.city || city, url: service.url }, 'fr')}`,
+                  name: service.title,
+                  ...(image && { image }),
+                };
+              }),
+            },
+          ]
+        : []),
     ],
   };
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${SITE_URL}/fr/services/${city}/#webpage`,
-    'name': `Services Professionnels à ${displayCity} | Rents.ma`,
-    'url': `${SITE_URL}/fr/services/${city}`,
-    'description': `Découvrez des prestataires de services fiables et qualifiés à ${displayCity}. Contactez directement les artisans et professionnels locaux.`,
-  };
-
-  const listingData = await getServicesData(city);
-  const itemListStructuredData = generateItemListStructuredData(listingData, city, displayCity);
 
   return (
     <MainLayout headerOnDark headerColor="white">
-      {/* Structured Data Scripts */}
-      <Script
+      {/* Plain script tag so the schema is in the server HTML that Google reads */}
+      <script
         type="application/ld+json"
-        id="services-city-webpage-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="breadcrumb-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        type="application/ld+json"
-        id="faq-city-structured-data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        id="services-city-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {itemListStructuredData && (
-        <Script
-          type="application/ld+json"
-          id="itemlist-structured-data"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListStructuredData) }}
-        />
-      )}
+      <ServicesListViewCity listingData={data} params={params} />
 
-      {/* Visually hidden semantic heading for search crawlers */}
-      <h1 style={{ display: 'none' }}>
-        {`Prestataires et Services Professionnels à ${displayCity}`}
-      </h1>
-
-      <ServicesListViewCity listingData={listingData} params={params} />
+      {/* Server-rendered heading and intro for visitors and search engines */}
+      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+          Services {inCityFr(city)} : consigne bagages et planches de surf
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
+          {total > 0
+            ? `${total} service${total === 1 ? '' : 's'} disponible${total === 1 ? '' : 's'} ${inCityFr(city)} auprès de partenaires locaux vérifiés. Comparez les prix en MAD et réservez en ligne sur RENTS.ma.`
+            : `Services locaux ${inCityFr(city)} auprès de partenaires vérifiés sur RENTS.ma.`}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', '& a': { color: 'text.primary', fontWeight: 600 } }}
+        >
+          <Link href="/fr/services">Tous les services au Maroc</Link>
+          {isKnownCity(city) && <Link href={`/fr/${city}`}>Locations {inCityFr(city)}</Link>}
+        </Typography>
+      </Container>
     </MainLayout>
   );
 }

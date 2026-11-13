@@ -170,12 +170,66 @@ public function getSearchServiceListings(Request $request)
 }
 
 /**
- * Isolated query builder helper to prevent repeating formatting logic between auth & guest blocks
+ * Services in one city (route: searchservice/{city}).
+ * Restored: this method was removed in commit 9889d3b0 while the route still used it,
+ * so every city services page got a server error. Same logic as getSearchActivitieCity.
  */
-protected function executeSearchQuery($searchKeyword, $page, $perPage, array $favoriteIds, &$totalCount)
+public function getSearchServiceCity(Request $request, $city)
+{
+    $searchKeyword = $request->query('searchKeyword');
+    $page = $request->query('page', 1);
+    $perPage = 16;
+
+    $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
+
+    if ($authuser) {
+        $favoriteIds = Favorite::where('user_id', $authuser->id)
+            ->pluck('listing_id')
+            ->toArray();
+
+        $listingsData = $this->executeSearchQuery($searchKeyword, $page, $perPage, $favoriteIds, $totalCount, $city);
+    } else {
+        $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
+        $safeCity = strtolower($city);
+        $cacheKey = "search_services_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+
+        $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
+            $totalCount = 0;
+            $data = $this->executeSearchQuery($searchKeyword, $page, $perPage, [], $totalCount, $city);
+
+            return [
+                'data' => $data,
+                'total' => $totalCount,
+            ];
+        });
+
+        $listingsData = $cachedResult['data'];
+        $totalCount = $cachedResult['total'];
+    }
+
+    return response()->json([
+        'data'       => $listingsData,
+        'pagination' => [
+            'total'       => $totalCount,
+            'perPage'     => $perPage,
+            'currentPage' => (int)$page,
+            'lastPage'    => (int)ceil($totalCount / $perPage),
+        ],
+    ]);
+}
+
+/**
+ * Isolated query builder helper to prevent repeating formatting logic between auth & guest blocks.
+ * $city is optional: null or "morocco" means all cities.
+ */
+protected function executeSearchQuery($searchKeyword, $page, $perPage, array $favoriteIds, &$totalCount, $city = null)
 {
     $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
         ->where('category', 'services');
+
+    if (!empty($city) && strtolower($city) !== 'morocco') {
+        $query->where('city', $city);
+    }
 
     if (!empty($searchKeyword)) {
         $query->where(function ($q) use ($searchKeyword) {
