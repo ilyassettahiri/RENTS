@@ -137,9 +137,20 @@ export function toJsonLd(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+// Server-only secret sent to Laravel so requests from this Next.js server get a higher
+// rate limit (all server-side rendering comes from one IP). Set API_SERVER_KEY in the
+// Next.js server env and the same value in Laravel's .env. Never prefix it with NEXT_PUBLIC_.
+function serverKeyHeader() {
+  const key = process.env.API_SERVER_KEY;
+  return key ? { 'X-Rents-Server-Key': key } : {};
+}
+
 // GET from the Laravel API with the same caching rules used across the site:
 // logged-in users get fresh data, public visitors get a cached copy.
-// Returns { ok, data }; ok=false means the API failed (not "no results").
+// Returns { ok, status, data }:
+//   ok=true  -> the API answered (200 with data, or 404 = "not found / no results")
+//   ok=false -> temporary problem (rate limit 429, server error 5xx, network): data is unknown
+// Next.js only caches 200 answers, so a temporary error is never stored.
 export async function fetchApi(path, authToken, revalidate = 3600) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   try {
@@ -148,18 +159,34 @@ export async function fetchApi(path, authToken, revalidate = 3600) {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...serverKeyHeader(),
         ...(authToken && { Authorization: `Bearer ${authToken}` }),
       },
       ...(authToken ? { cache: 'no-store' } : { next: { revalidate } }),
     });
     if (!response.ok) {
-      return { ok: response.status === 404, data: null };
+      if (response.status !== 404) {
+        console.error(`API request failed: ${path} (${response.status})`);
+      }
+      return { ok: response.status === 404, status: response.status, data: null };
     }
-    return { ok: true, data: await response.json() };
+    return { ok: true, status: response.status, data: await response.json() };
   } catch (error) {
     console.error(`API request failed: ${path}`, error);
-    return { ok: false, data: null };
+    return { ok: false, status: 0, data: null };
   }
+}
+
+// Same as fetchApi, but a temporary problem (rate limit, server error, network) throws,
+// so Next.js answers with a 500 error page. Google retries a 500 later; a 404 would make it
+// drop the page. Use this for pages whose content comes from the API (listings, stores, posts,
+// city and category pages). Call notFound() only when the API really says "not found".
+export async function fetchApiOrThrow(path, authToken, revalidate = 3600) {
+  const result = await fetchApi(path, authToken, revalidate);
+  if (!result.ok) {
+    throw new Error(`Temporary API error (${result.status || 'network'}) for ${path}`);
+  }
+  return result;
 }
 
 // Robots value for pages with no listings: kept out of Google, links still followed.

@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Shared secret sent by the Next.js server (header X-Rents-Server-Key) so its server-side
+    // rendering gets a higher API rate limit. Same value as API_SERVER_KEY in the Next.js env.
+    'rents_server' => [
+        'key' => env('API_SERVER_KEY'),
+    ],
+
 ];

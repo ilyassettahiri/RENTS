@@ -9,12 +9,12 @@ import Typography from '@mui/material/Typography';
 import {
   SITE_URL,
   toJsonLd,
-  fetchApi,
   CATEGORIES,
   formatLabel,
   isKnownCity,
   listingPath,
   categoryPath,
+  fetchApiOrThrow,
   listingImageUrl,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
@@ -35,7 +35,7 @@ function parseCategory(rawCategory = '') {
 
 async function getCategoryData(city, plural) {
   const authToken = cookies().get('authToken')?.value;
-  return fetchApi(`/search/${city}/${plural}?page=1`, authToken);
+  return fetchApiOrThrow(`/search/${city}/${plural}?page=1`, authToken);
 }
 
 function getTotal(data) {

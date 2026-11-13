@@ -10,11 +10,11 @@ import Typography from '@mui/material/Typography';
 import {
   SITE_URL,
   toJsonLd,
-  fetchApi,
   CATEGORIES,
   formatLabel,
   isKnownCity,
   categoryPath,
+  fetchApiOrThrow,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
   PLURAL_TO_SINGULAR,
@@ -34,7 +34,7 @@ const SECTION_LABELS = {
 
 async function getCityData(city) {
   const authToken = cookies().get('authToken')?.value;
-  return fetchApi(`/search/${city}?page=1`, authToken);
+  return fetchApiOrThrow(`/search/${city}?page=1`, authToken);
 }
 
 function getTotal(data) {

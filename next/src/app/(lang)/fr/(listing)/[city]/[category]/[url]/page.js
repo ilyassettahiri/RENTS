@@ -5,13 +5,13 @@ import { notFound } from 'next/navigation';
 import {
   SITE_URL,
   toJsonLd,
-  fetchApi,
   inCityFr,
   stripHtml,
   CATEGORIES,
   formatLabel,
   categoryPath,
   formatLabelFr,
+  fetchApiOrThrow,
   listingImageUrl,
   PLURAL_TO_SINGULAR,
 } from 'src/utils/listing-seo';
@@ -26,7 +26,7 @@ const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getListingData(category, url) {
   const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApi(`/listings/${category}/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/listings/${category}/${url}`, authToken);
   return data?.data ? data : null;
 }
 

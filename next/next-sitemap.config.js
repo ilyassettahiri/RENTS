@@ -1,177 +1,212 @@
 const axios = require('axios');
 
+// ----------------------------------------------------------------------
+// Sitemap for rents.ma (generated after `next build` by the "postbuild" script).
+//
+// Only pages that Google can index are listed:
+//   - main pages, hubs, and every listing / store / blog post page
+//   - city, category and section pages ONLY when they have listings
+//     (empty ones are "noindex" on the site, so listing them would waste Google's crawl)
+//
+// The rules below mirror the pages and src/utils/listing-seo.js. Keep them in sync.
+// ----------------------------------------------------------------------
+
+const SITE_URL = 'https://rents.ma';
+const LANGS = ['en', 'fr'];
+
+// API category (plural, used in listing URLs) -> category page slug (singular, "car-rentals").
+const CATEGORY_PAGES = {
+  motorcycles: 'motorcycle',
+  scooters: 'scooter',
+  cars: 'car',
+  surf: 'surf',
+  bicycles: 'bicycle',
+  'airport-taxis': 'airport-taxi',
+  transportation: 'transportation',
+  boats: 'boat',
+  villas: 'villa',
+  apartments: 'apartment',
+  riads: 'riad',
+  caravans: 'caravan',
+};
+
+// Categories with their own section: /[lang]/services/[city]/[url], /[lang]/services/[city], /[lang]/services.
+const SECTIONS = ['services', 'activities', 'tours'];
+
+// Categories that have no detail page yet (no route), so they must not be listed.
+const WITHOUT_PAGE = ['excursions'];
+
+// Sitemaps must use encoded URLs: "location-de-scooter-à-agadir" -> "location-de-scooter-%C3%A0-agadir",
+// the same form the pages use in their canonical link. Already-encoded parts are left as they are.
+function encodePath(path) {
+  try {
+    return encodeURI(decodeURI(path));
+  } catch (error) {
+    return encodeURI(path);
+  }
+}
+
+// Pages that exist in both languages get hreflang links to each other.
+function withLanguages(rawPath, extra = {}) {
+  const path = encodePath(rawPath);
+  return LANGS.map((lang) => ({
+    loc: `/${lang}${path}`,
+    alternateRefs: [
+      ...LANGS.map((alt) => ({ href: `${SITE_URL}/${alt}${path}`, hreflang: alt, hrefIsAbsolute: true })),
+      { href: `${SITE_URL}/en${path}`, hreflang: 'x-default', hrefIsAbsolute: true },
+    ],
+    ...extra,
+  }));
+}
+
+function lastmod(date) {
+  const parsed = date ? new Date(date) : null;
+  return parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString() : undefined;
+}
+
+// Newest date in a list (used as lastmod for city / category pages).
+function newest(dates) {
+  return dates.filter(Boolean).sort().pop();
+}
+
 /** @type {import('next-sitemap').IConfig} */
 const config = {
-  siteUrl: 'https://rents.ma',
-  generateRobotsTxt: false,
+  siteUrl: SITE_URL,
+  generateRobotsTxt: false, // public/robots.txt is maintained by hand
   sitemapSize: 7000,
 
-  alternateRefs: [
-    { hrefLang: 'en', href: 'https://rents.ma/en' },
-    { hrefLang: 'fr', href: 'https://rents.ma/fr' },
+  // Every route is dynamic, so pages come from additionalPaths below. This only keeps
+  // private / utility routes out if Next.js ever reports them as static.
+  exclude: [
+    '/',
+    '/*/auth/*',
+    '/*/dashboard*',
+    '/*/checkout*',
+    '/*/thank-you*',
+    '/coming-soon',
+    '/maintenance',
+    '/error/*',
+    '/callback',
+    '/verification',
   ],
 
-  additionalPaths: async (config) => {
-    const languages = ['en', 'fr'];
-
-    const categories = [
-      { value: 'motorcycles', label: 'Motorcycles' },
-      { value: 'surf', label: 'Surf' },
-      { value: 'cars', label: 'Cars' },
-      { value: 'villas', label: 'Villas' },
-      { value: 'apartments', label: 'Apartments' },
-      { value: 'transportation', label: 'Transportation' },
-      { value: 'bicycles', label: 'Bicycles' },
-      { value: 'boats', label: 'Boats' },
-      { value: 'airport-taxis', label: 'Airport Taxis' },
-      { value: 'riads', label: 'Riads' },
-      { value: 'scooters', label: 'Scooters' },
-      { value: 'caravans', label: 'Caravans' },
+  additionalPaths: async () => {
+    // Main pages. "/" is not listed: it points to /en as its canonical.
+    const paths = [
+      ...withLanguages('', { changefreq: 'daily', priority: 1.0 }),
+      ...withLanguages('/stores', { changefreq: 'weekly', priority: 0.6 }),
+      // English-only pages at the site root.
+      ...['/about', '/blog', '/contact-us', '/faqs', '/privacy-policy', '/terms-of-service'].map((loc) => ({
+        loc,
+        changefreq: loc === '/blog' ? 'weekly' : 'monthly',
+        priority: loc === '/blog' ? 0.6 : 0.3,
+      })),
     ];
 
-    const seoCategoryMap = {
-      motorcycles: 'motorcycle',
-      surf: 'surf',
-      cars: 'car',
-      villas: 'villa',
-      apartments: 'apartment',
-      transportation: 'transportation',
-      bicycles: 'bicycle',
-      boats: 'boat',
-      'airport-taxis': 'airport-taxi',
-      riads: 'riad',
-      scooters: 'scooter',
-      caravans: 'caravan',
-    };
-
-    const cities = [
-      { value: 'marrakech', label: 'Marrakech' },
-      { value: 'agadir', label: 'Agadir' },
-      { value: 'casablanca', label: 'Casablanca' },
-      { value: 'fes', label: 'Fes' },
-      { value: 'tangier', label: 'Tangier' },
-      { value: 'rabat', label: 'Rabat' },
-      { value: 'taghazout', label: 'Taghazout' },
-      { value: 'tamraght', label: 'Tamraght' },
-
-      { value: 'essaouira', label: 'Essaouira' },
-      { value: 'chefchaouen', label: 'Chefchaouen' },
-      { value: 'merzouga', label: 'Merzouga' },
-      { value: 'ouarzazate', label: 'Ouarzazate' },
-      { value: 'errachidia', label: 'Errachidia' },
-      { value: 'dakhla', label: 'Dakhla' },
-      { value: 'imsouane', label: 'Imsouane' },
-      { value: 'morocco', label: 'morocco' },
-    ];
-
-    // Static & Category paths defined outside API logic so they never fail
-    const staticPaths = [
-      { loc: '/about', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/blog', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/contact-us', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/faqs', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/privacy-policy', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en/stores', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/terms-of-service', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr/stores', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en/services', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr/services', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en/activities', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr/activities', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/en/tours', changefreq: 'weekly', priority: 0.6 },
-      { loc: '/fr/tours', changefreq: 'weekly', priority: 0.6 },
-
-      { loc: '/', changefreq: 'weekly', priority: 0.6 },
-    ];
-
-    const categoryPaths = languages.flatMap((lang) =>
-      cities.flatMap((city) =>
-        categories.flatMap((category) => [
-          {
-            loc: `/${lang}/${city.value}/${seoCategoryMap[category.value]}-rentals`,
-          },
-        ])
-      )
-    );
-
-    const servicePaths = languages.flatMap((lang) =>
-      cities.flatMap((city) => [
-        { loc: `/${lang}/services/${city.value}` },
-        { loc: `/${lang}/activities/${city.value}` },
-        { loc: `/${lang}/tours/${city.value}` },
-
-      ])
-    );
-
-    let dynamicPaths = [];
-
+    let data;
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL;
       if (!API_URL) throw new Error('NEXT_PUBLIC_API_URL is undefined');
 
-      const listingEndpoint = `${API_URL}/cancelleds`; // Double check if endpoint name is correct
-
-      const response = await axios.get(listingEndpoint, {
+      // Lists every published listing, store and article (url, city, category, updated_at).
+      const response = await axios.get(`${API_URL}/cancelleds`, {
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
+          // Same server key as src/utils/listing-seo.js (higher API rate limit for this server).
+          ...(process.env.API_SERVER_KEY && { 'X-Rents-Server-Key': process.env.API_SERVER_KEY }),
         },
       });
-
-      const listings = response.data?.listings || [];
-      const stores = response.data?.stores || [];
-      const articles = response.data?.articles || [];
-
-      dynamicPaths = [
-        ...listings.flatMap((listing) =>
-          languages.flatMap((lang) => {
-            const category = listing?.attributes?.category;
-            const city = listing?.attributes?.city;
-            const url = listing?.attributes?.url;
-
-            if (!url || !city) return [];
-
-            const specialCategories = ['services', 'activities', 'tours'];
-
-            if (specialCategories.includes(category)) {
-              return [
-                {
-                  loc: `/${lang}/${category}/${city}/${url}`,
-                  changefreq: 'daily',
-                  priority: 1,
-                },
-              ];
-            }
-
-            return [
-              {
-                loc: `/${lang}/${city}/${category}/${url}`,
-                changefreq: 'daily',
-                priority: 1,
-              },
-            ];
-          })
-        ),
-        ...stores.flatMap((store) =>
-          languages.map((lang) => ({
-            loc: `/${lang}/store/${store?.attributes?.url}`,
-            changefreq: 'daily',
-            priority: 1,
-          }))
-        ),
-        ...articles.map((article) => ({
-          loc: `/post/${article?.attributes?.url}`,
-          changefreq: 'daily',
-          priority: 1,
-        })),
-      ];
+      data = response.data || {};
     } catch (error) {
-      console.error('Error fetching dynamic sitemap paths:', error?.message || error);
+      // Without data we can't know which city / category pages have listings, so only the
+      // main pages are listed (better than listing hundreds of possibly empty pages).
+      console.error('Sitemap: could not load listings, only main pages are listed.', error?.message || error);
+      return paths;
     }
 
-    return [...staticPaths, ...categoryPaths, ...servicePaths, ...dynamicPaths];
+    const listings = (data.listings || [])
+      .map((item) => item?.attributes || item)
+      .filter((l) => l?.url && l?.city && l?.category)
+      .map((l) => ({ ...l, city: String(l.city).toLowerCase() }));
+
+    // Groups used to find which pages are non-empty: "city", "city|category", "category".
+    const byKey = new Map();
+    const add = (key, date) => byKey.set(key, [...(byKey.get(key) || []), date]);
+
+    listings.forEach((l) => {
+      const date = lastmod(l.updated_at);
+
+      // Listing detail pages.
+      if (!WITHOUT_PAGE.includes(l.category)) {
+        const path = SECTIONS.includes(l.category)
+          ? `/${l.category}/${l.city}/${l.url}`
+          : `/${l.city}/${l.category}/${l.url}`;
+        paths.push(...withLanguages(path, { changefreq: 'weekly', priority: 0.8, lastmod: date }));
+      }
+
+      // City page counts every listing except services (same as the /search/{city} API).
+      if (l.category !== 'services') {
+        add(`city:${l.city}`, date);
+        add('city:morocco', date);
+      }
+      if (CATEGORY_PAGES[l.category]) {
+        add(`cat:${l.city}|${l.category}`, date);
+        add(`cat:morocco|${l.category}`, date);
+      }
+      if (SECTIONS.includes(l.category)) {
+        add(`section:${l.category}|${l.city}`, date);
+        add(`section:${l.category}`, date);
+      }
+    });
+
+    byKey.forEach((dates, key) => {
+      const date = newest(dates);
+      const [type, rest] = key.split(/:(.*)/s);
+
+      if (type === 'city') {
+        paths.push(...withLanguages(`/${rest}`, { changefreq: 'daily', priority: 0.8, lastmod: date }));
+      } else if (type === 'cat') {
+        const [city, category] = rest.split('|');
+        paths.push(
+          ...withLanguages(`/${city}/${CATEGORY_PAGES[category]}-rentals`, {
+            changefreq: 'daily',
+            priority: 0.9,
+            lastmod: date,
+          })
+        );
+      } else if (type === 'section') {
+        const [section, city] = rest.split('|');
+        // Section hub (/en/services) or section city page (/en/services/tamraght).
+        paths.push(
+          ...withLanguages(city ? `/${section}/${city}` : `/${section}`, {
+            changefreq: 'daily',
+            priority: city ? 0.7 : 0.8,
+            lastmod: date,
+          })
+        );
+      }
+    });
+
+    // Store pages.
+    (data.stores || [])
+      .map((item) => item?.attributes || item)
+      .filter((s) => s?.url)
+      .forEach((s) => {
+        paths.push(...withLanguages(`/store/${s.url}`, { changefreq: 'weekly', priority: 0.6, lastmod: lastmod(s.updated_at) }));
+      });
+
+    // Blog posts (English only, at the site root).
+    (data.articles || [])
+      .map((item) => item?.attributes || item)
+      .filter((a) => a?.url)
+      .forEach((a) => {
+        paths.push({ loc: encodePath(`/post/${a.url}`), changefreq: 'monthly', priority: 0.6, lastmod: lastmod(a.updated_at) });
+      });
+
+    // No duplicates.
+    const seen = new Set();
+    return paths.filter((p) => (seen.has(p.loc) ? false : seen.add(p.loc)));
   },
 };
 

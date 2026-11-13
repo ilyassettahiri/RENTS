@@ -46,6 +46,16 @@ class RouteServiceProvider extends ServiceProvider
     protected function configureRateLimiting()
     {
         RateLimiter::for('api', function (Request $request) {
+            // The Next.js server renders every page from one IP, so all visitors and Googlebot
+            // would share 60 requests/minute and get errors (pages turned into 404s).
+            // Requests carrying the server key get their own, much higher limit.
+            $serverKey = config('services.rents_server.key');
+            $sentKey = (string) $request->header('X-Rents-Server-Key', '');
+
+            if ($serverKey && $sentKey !== '' && hash_equals($serverKey, $sentKey)) {
+                return Limit::perMinute(3000)->by('rents-next-server');
+            }
+
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
     }

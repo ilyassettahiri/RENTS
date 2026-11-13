@@ -9,10 +9,10 @@ import Typography from '@mui/material/Typography';
 import {
   SITE_URL,
   toJsonLd,
-  fetchApi,
   formatLabel,
   isKnownCity,
   listingPath,
+  fetchApiOrThrow,
   listingImageUrl,
   EMPTY_PAGE_ROBOTS,
 } from 'src/utils/listing-seo';
@@ -27,7 +27,7 @@ const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg'
 
 async function getServicesData(city) {
   const authToken = cookies().get('authToken')?.value;
-  return fetchApi(`/searchservice/${city}?page=1`, authToken, 600);
+  return fetchApiOrThrow(`/searchservice/${city}?page=1`, authToken, 600);
 }
 
 function getTotal(data) {

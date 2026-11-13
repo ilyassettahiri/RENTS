@@ -64,6 +64,12 @@ class StoreController extends JsonApiController
 
 
             $store = Onlinestore::where('url', $url)->first();
+
+            // Unknown store: answer 404 (it used to crash with a 500 on $store->reservation()).
+            if (!$store) {
+                return response()->json(['error' => 'Store not found'], 404);
+            }
+
             $reservations = $store->reservation()->get();
             $listings = $store->listing()->get();
 

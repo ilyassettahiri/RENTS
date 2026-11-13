@@ -9,11 +9,11 @@ import Typography from '@mui/material/Typography';
 import {
   SITE_URL,
   toJsonLd,
-  fetchApi,
   inCityFr,
   isKnownCity,
   listingPath,
   formatLabelFr,
+  fetchApiOrThrow,
   listingImageUrl,
   EMPTY_PAGE_ROBOTS,
 } from 'src/utils/listing-seo';
@@ -28,7 +28,7 @@ const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg'
 
 async function getActivitiesData(city) {
   const authToken = cookies().get('authToken')?.value;
-  return fetchApi(`/searchactivitie/${city}?page=1`, authToken, 600);
+  return fetchApiOrThrow(`/searchactivitie/${city}?page=1`, authToken, 600);
 }
 
 function getTotal(data) {

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { cookies } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, fetchApi, stripHtml, formatLabelFr, listingImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -14,7 +14,7 @@ const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getTourData(url) {
   const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApi(`/tours/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/tours/${url}`, authToken);
   return data?.data ? data : null;
 }
 

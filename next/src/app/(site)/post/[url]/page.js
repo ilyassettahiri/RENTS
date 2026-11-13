@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, fetchApi, stripHtml, storeImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, storeImageUrl, fetchApiOrThrow } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -13,7 +13,7 @@ const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 // Cached for 1 month (articles rarely change).
 async function getArticleData(url) {
-  const { data } = await fetchApi(`/article/${url}`, null, 2592000);
+  const { data } = await fetchApiOrThrow(`/article/${url}`, null, 2592000);
   return data?.data?.article ? data : null;
 }
 

@@ -11,7 +11,6 @@ import {
   perFr,
   SITE_URL,
   toJsonLd,
-  fetchApi,
   inCityFr,
   stripHtml,
   formatLabel,
@@ -19,6 +18,7 @@ import {
   formatLabelFr,
   hasDetailPage,
   storeImageUrl,
+  fetchApiOrThrow,
   listingImageUrl,
 } from 'src/utils/listing-seo';
 
@@ -32,7 +32,7 @@ const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getStoreData(url) {
   const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApi(`/stores/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/stores/${url}`, authToken);
   return data?.data ? data : null;
 }
 
