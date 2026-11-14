@@ -241,7 +241,7 @@ class SearchTourController extends JsonApiController
                 $userStore = $user ? $user->onlinestore : null;
 
                 $totalReviews = $listing->review->count();
-                $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 5;
+                $averageRating = $totalReviews > 0 ? $listing->review->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
 
                 return [
                     'type' => 'listings',
@@ -256,6 +256,7 @@ class SearchTourController extends JsonApiController
                         'id'            => $listing->id,
                         'phone'         => $listing->phone,
                         'averageRating' => round($averageRating, 1),
+                        'totalReviews' => $totalReviews,
                         'type'          => $listing->type,
                         'category'      => 'tours',
                         'url'           => $listing->url,

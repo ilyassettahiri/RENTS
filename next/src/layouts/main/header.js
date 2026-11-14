@@ -174,8 +174,9 @@ export default function Header({
 
   return (
     <>
-      {/* Floating Verification Banner */}
-      <Collapse in={showVerificationAlert}>
+      {/* Floating Verification Banner. unmountOnExit: when hidden it is not in the HTML at all
+          (before, "Your email is not verified" was in every page's HTML for guests and Google). */}
+      <Collapse in={showVerificationAlert} unmountOnExit>
         <Alert
           severity="warning"
           variant="filled"

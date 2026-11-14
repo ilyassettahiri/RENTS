@@ -84,11 +84,16 @@ export default function ListingsItem({ tour }) {
     is_favorited,
     price,
     averageRating,
+    totalReviews,
     category,
     url,
     id,
     images,
   } = attributes;
+
+  // Older API responses have no totalReviews: then trust averageRating > 0.
+  const hasRating =
+    Number(averageRating) > 0 && (totalReviews === undefined || Number(totalReviews) > 0);
 
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
@@ -235,12 +240,19 @@ export default function ListingsItem({ tour }) {
             </TextMaxLine>
           </Link>
 
-          <Stack direction="row" alignItems="center" spacing={0.5} sx={{ flexShrink: 0 }}>
-            <Iconify icon="solar:star-bold" width={16} sx={{ color: 'warning.main' }} />
-            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              {averageRating ? `${parseFloat(averageRating).toFixed(1)}` : '5.0'}
+          {/* Real rating only when there are reviews; otherwise "New" (it used to show a fake 5.0) */}
+          {hasRating ? (
+            <Stack direction="row" alignItems="center" spacing={0.5} sx={{ flexShrink: 0 }}>
+              <Iconify icon="solar:star-bold" width={16} sx={{ color: 'warning.main' }} />
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                {parseFloat(averageRating).toFixed(1)}
+              </Typography>
+            </Stack>
+          ) : (
+            <Typography variant="caption" sx={{ flexShrink: 0, fontWeight: 700, color: 'text.secondary' }}>
+              {currentLang.value === 'fr' ? 'Nouveau' : 'New'}
             </Typography>
-          </Stack>
+          )}
         </Stack>
 
         <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
@@ -337,6 +349,7 @@ ListingsItem.propTypes = {
       price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
       phone: PropTypes.string.isRequired,
       averageRating: PropTypes.number.isRequired,
+      totalReviews: PropTypes.number,
       per: PropTypes.string.isRequired,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       created_at: PropTypes.string,

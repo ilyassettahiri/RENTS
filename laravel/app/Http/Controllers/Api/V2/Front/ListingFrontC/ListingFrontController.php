@@ -149,7 +149,7 @@ class ListingFrontController extends JsonApiController
 
             return $listings->map(function ($recentlisting) use ($category) {
                     $totalReviews = $recentlisting->review->count();
-                    $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 5;
+                    $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
 
                     return [
                         'attributes' => [
@@ -838,12 +838,13 @@ class ListingFrontController extends JsonApiController
                         $recentStore = $recentUser ? $recentUser->onlinestore : null;
 
                         $totalRecentReviews = $recentlisting->review->count();
-                        $recentAvgRating = $totalRecentReviews > 0 ? $recentlisting->review->avg('rating') : 5;
+                        $recentAvgRating = $totalRecentReviews > 0 ? $recentlisting->review->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
 
                         return [
                             'attributes' => [
                                 'phone'         => $recentlisting->phone,
                                 'averageRating' => round($recentAvgRating, 1),
+                                'totalReviews' => $totalRecentReviews,
                                 'seller' => [
                                     'name'          => $recentStore ? $recentStore->name : ($recentUser->name ?? 'Partner Rents'),
                                     'id'            => $recentUser->id ?? null,

@@ -182,7 +182,7 @@ class StoreController extends JsonApiController
 
                                 $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
                                 $totalReviews = $reviews->count();
-                                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 5; // Set default to 5 if no reviews
+                                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
 
 
 
