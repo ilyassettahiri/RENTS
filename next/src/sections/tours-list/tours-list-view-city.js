@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLabel, inCityFr } from 'src/utils/listing-seo';
 import { useState, useEffect, useCallback, useMemo  } from 'react';
 
 import PropTypes from 'prop-types';
@@ -274,7 +275,7 @@ export default function ToursListViewCity({listingData, params }) {
 
 
 
-                <ServicesHero categoryy="tours" htitle={`Tours in ${city}`}
+                <ServicesHero categoryy="tours" htitle={currentLang.value === 'fr' ? `Excursions ${inCityFr(city)}` : `Tours in ${formatLabel(city)}`}
 
                 resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}

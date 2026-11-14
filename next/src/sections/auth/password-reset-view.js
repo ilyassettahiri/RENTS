@@ -127,7 +127,7 @@ export default function PasswordResetView({ searchParams }) {
         </Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-          This password reset link is missing vital details or has already been used. Please try requesting a new one.
+          {t('This password reset link is missing vital details or has already been used. Please try requesting a new one.')}
         </Typography>
 
         <Button
@@ -145,7 +145,7 @@ export default function PasswordResetView({ searchParams }) {
             boxShadow: theme.customShadows?.primary || 'none',
           }}
         >
-          Request New Link
+          {t('Request New Link')}
         </Button>
       </Paper>
     );
@@ -160,11 +160,11 @@ export default function PasswordResetView({ searchParams }) {
       />
 
       <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
-        Reset Your Password
+        {t('Reset Your Password')}
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        Please enter your new password below to update your account access.
+        {t('Please enter your new password below to update your account access.')}
       </Typography>
     </Box>
   );
@@ -183,13 +183,13 @@ export default function PasswordResetView({ searchParams }) {
 
           {isSuccess && (
             <Alert severity="success" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
-              Password reset successful! Redirecting you to sign in...
+              {t('Password reset successful! Redirecting you to sign in...')}
             </Alert>
           )}
 
           <RHFTextField
             name="newPassword"
-            label="New Password"
+            label={t('New Password')}
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -197,7 +197,7 @@ export default function PasswordResetView({ searchParams }) {
                   <IconButton
                     edge="end"
                     onClick={passwordShow.onToggle}
-                    aria-label="Toggle password visibility"
+                    aria-label={t('Toggle password visibility')}
                   >
                     <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
@@ -208,7 +208,7 @@ export default function PasswordResetView({ searchParams }) {
 
           <RHFTextField
             name="confirmNewPassword"
-            label="Confirm New Password"
+            label={t('Confirm New Password')}
             type={confirmPasswordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -216,7 +216,7 @@ export default function PasswordResetView({ searchParams }) {
                   <IconButton
                     edge="end"
                     onClick={confirmPasswordShow.onToggle}
-                    aria-label="Toggle password visibility"
+                    aria-label={t('Toggle password visibility')}
                   >
                     <Iconify icon={confirmPasswordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
@@ -240,7 +240,7 @@ export default function PasswordResetView({ searchParams }) {
               boxShadow: theme.customShadows?.primary || 'none',
             }}
           >
-            Reset Password
+            {t('Reset Password')}
           </LoadingButton>
         </Stack>
       </FormProvider>
@@ -258,7 +258,7 @@ export default function PasswordResetView({ searchParams }) {
               '&:hover': { color: 'primary.dark' },
             }}
           >
-            Sign in
+            {t('Sign in')}
           </Link>
         </Typography>
       </Box>

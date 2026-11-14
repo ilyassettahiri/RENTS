@@ -95,7 +95,7 @@ export default function ToursListView({ listingData }) {
   const getsearchKeyword = searchParams.get('searchKeyword');
 
 
-    const { currentLang } = useTranslate();
+    const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
   const [currentPage, setCurrentPage] = useState(1);
@@ -185,7 +185,7 @@ export default function ToursListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="tours" htitle="Tours in morocco"
+                <ServicesHero categoryy="tours" htitle={t('Tours in morocco')}
                 resultsCount={initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
 

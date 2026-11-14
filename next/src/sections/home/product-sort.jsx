@@ -10,10 +10,13 @@ import { alpha } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export function ProductSort({ sort, onSort, sortOptions }) {
+  const { t } = useTranslate();
+
   const popover = usePopover();
 
   const currentOption = sortOptions.find((option) => option.value === sort);
@@ -30,7 +33,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
           display: { xs: 'none', sm: 'inline-block' },
         }}
       >
-        Sort by:
+        {t('Sort by:')}
       </Typography>
 
       <Button

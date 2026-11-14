@@ -9,10 +9,13 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { alpha } from '@mui/material/styles';
 
 import ReviewItem from './review-item';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function ReviewList({ reviews, category, url }) {
+  const { t } = useTranslate();
+
   const [currentPage, setCurrentPage] = useState(1);
   const [reviewList, setReviewList] = useState(reviews);
   const reviewsPerPage = 5;
@@ -59,10 +62,10 @@ export default function ReviewList({ reviews, category, url }) {
         }}
       >
         <Typography variant="h6" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-          No reviews yet
+          {t('No reviews yet')}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.disabled', mt: 0.5 }}>
-          Be the first verified customer to leave feedback for this listing!
+          {t('Be the first verified customer to leave feedback for this listing!')}
         </Typography>
       </Box>
     );

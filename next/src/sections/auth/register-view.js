@@ -39,7 +39,7 @@ export default function RegisterView() {
   const theme = useTheme();
   const router = useRouter();
 
-  const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
   const [serverError, setServerError] = useState('');
@@ -144,7 +144,7 @@ export default function RegisterView() {
   const renderHead = (
     <Box sx={{ mb: 4, textAlign: 'center' }}>
       <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
-        Get Started
+        {t('Get Started')}
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -156,7 +156,7 @@ export default function RegisterView() {
           color="primary"
           sx={{ fontWeight: 700 }}
         >
-          Sign in
+          {t('Sign in')}
         </Link>
       </Typography>
     </Box>
@@ -221,36 +221,36 @@ export default function RegisterView() {
 
         {/* Name Breakdown */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="firstName" label="First Name" />
+          <RHFTextField name="firstName" label={t('First Name')} />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="lastName" label="Last Name" />
+          <RHFTextField name="lastName" label={t('Last Name')} />
         </Grid>
 
         {/* Contact Specifications */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="email" label="Email address" />
+          <RHFTextField name="email" label={t('Email address')} />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="phoneNumber" label="Phone Number" />
+          <RHFTextField name="phoneNumber" label={t('Phone Number')} />
         </Grid>
 
         {/* Identity & Demographics */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="nationality" label="Nationality" />
+          <RHFTextField name="nationality" label={t('Nationality')} />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="age" label="Age" type="number" />
+          <RHFTextField name="age" label={t('Age')} type="number" />
         </Grid>
 
         {/* Passwords */}
         <Grid item xs={12} sm={6}>
           <RHFTextField
             name="password"
-            label="Password"
+            label={t('Password')}
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -267,7 +267,7 @@ export default function RegisterView() {
         <Grid item xs={12} sm={6}>
           <RHFTextField
             name="confirmPassword"
-            label="Confirm Password"
+            label={t('Confirm Password')}
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -297,19 +297,35 @@ export default function RegisterView() {
               boxShadow: theme.customShadows?.primary || 'none',
             }}
           >
-            Create Account
+            {t('Create Account')}
           </LoadingButton>
         </Grid>
 
         <Grid item xs={12} sx={{ textAlign: 'center' }}>
           <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-            By registering, I agree to the{' '}
-            <Link color="text.primary" href="#" underline="always" sx={{ fontWeight: 600 }}>
-              Terms of Service
+            {t('By registering, I agree to the')}{' '}
+            <Link
+              component={RouterLink}
+              href={paths.travel.termcondition}
+              target="_blank"
+              rel="noopener"
+              color="text.primary"
+              underline="always"
+              sx={{ fontWeight: 600 }}
+            >
+              {t('Terms of Service')}
             </Link>{' '}
-            and{' '}
-            <Link color="text.primary" href="#" underline="always" sx={{ fontWeight: 600 }}>
-              Privacy Policy
+            {t('and')}{' '}
+            <Link
+              component={RouterLink}
+              href={paths.travel.privacy}
+              target="_blank"
+              rel="noopener"
+              color="text.primary"
+              underline="always"
+              sx={{ fontWeight: 600 }}
+            >
+              {t('Privacy Policy')}
             </Link>
             .
           </Typography>
@@ -338,7 +354,7 @@ export default function RegisterView() {
 
       <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
         <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
-          OR CONTINUE WITH
+          {t('OR CONTINUE WITH')}
         </Typography>
       </Divider>
 

@@ -43,8 +43,14 @@ export function fNumber(inputValue, options) {
 
 // ----------------------------------------------------------------------
 
-export function fCurrency(inputValue, options) {
-  const locale = formatNumberLocale() || DEFAULT_LOCALE;
+// options.localeCode / options.currency: pass the page's own values (e.g. from useTranslate's
+// currentLang). Without them the shared i18next language is used, which is always English on
+// the server, so French prices rendered as "$" on the server and "€" in the browser
+// (hydration error).
+export function fCurrency(inputValue, options = {}) {
+  const { localeCode, currency, ...formatOptions } = options;
+  const base = formatNumberLocale() || DEFAULT_LOCALE;
+  const locale = { code: localeCode || base.code, currency: currency || base.currency };
 
   const number = processInput(inputValue);
   if (number === null) return '';
@@ -54,7 +60,7 @@ export function fCurrency(inputValue, options) {
     currency: locale.currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-    ...options,
+    ...formatOptions,
   }).format(number);
 
   return fm;

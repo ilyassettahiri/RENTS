@@ -1,5 +1,6 @@
 'use client';
 
+import { CATEGORIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr } from 'src/utils/listing-seo';
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
 
@@ -181,7 +182,7 @@ export default function HomeViewCategory({listingData, params,category}) {
   const router = useRouter();
 
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const {city } = params;
 
@@ -373,7 +374,9 @@ export default function HomeViewCategory({listingData, params,category}) {
 
                 <ServicesHero categoryy={category}
 
-                      htitle={`${category.charAt(0).toUpperCase()}${category.slice(1)} in ${city}`}
+                      htitle={i18n.language === 'fr'
+                        ? `${(CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category).replace(/^./, (c) => c.toUpperCase())} ${inCityFr(city)}`
+                        : `${category.charAt(0).toUpperCase()}${category.slice(1)} in ${formatLabel(city)}`}
 
                       resultsCount={canReset ? dataFiltered.length : homeData?.pagination?.total ?? 0}
                       totalCount={homeData?.pagination?.total ?? 0}

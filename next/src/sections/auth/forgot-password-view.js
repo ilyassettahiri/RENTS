@@ -27,7 +27,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 export default function ForgotPasswordView() {
   const theme = useTheme();
-  const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
   const [serverError, setServerError] = useState('');
@@ -86,11 +86,11 @@ export default function ForgotPasswordView() {
       />
 
       <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
-        Forgot Your Password?
+        {t('Forgot Your Password?')}
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary', px: { xs: 0, sm: 1 } }}>
-        Enter the email address associated with your account and we’ll send you a link to reset your password.
+        {t('Enter the email address associated with your account and we’ll send you a link to reset your password.')}
       </Typography>
     </Box>
   );
@@ -122,11 +122,11 @@ export default function ForgotPasswordView() {
 
           {isSuccess && (
             <Alert severity="success" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
-              A reset link has been sent to your email. Please check your inbox (and spam folder).
+              {t('A reset link has been sent to your email. Please check your inbox (and spam folder).')}
             </Alert>
           )}
 
-          <RHFTextField name="email" label="Email address" />
+          <RHFTextField name="email" label={t('Email address')} />
 
           <LoadingButton
             fullWidth
@@ -143,7 +143,7 @@ export default function ForgotPasswordView() {
               boxShadow: theme.customShadows?.primary || 'none',
             }}
           >
-            Send Reset Link
+            {t('Send Reset Link')}
           </LoadingButton>
         </Stack>
       </FormProvider>
@@ -166,7 +166,7 @@ export default function ForgotPasswordView() {
           }}
         >
           <Iconify icon="solar:alt-arrow-left-bold" width={18} sx={{ mr: 0.75 }} />
-          Return to sign in
+          {t('Return to sign in')}
         </Link>
       </Box>
     </Paper>

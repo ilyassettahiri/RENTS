@@ -48,7 +48,7 @@ export default function ProductPrice({ price,per, priceSale = 0, fromCurrency = 
 
   return (
     <Stack direction="row" sx={{ typography: 'caption', ...sx }} {...other}>
-      {`${fCurrency(convertedPrice)} / ${t(per || 'Day')}`}
+      {`${fCurrency(convertedPrice, { localeCode: currentLang.numberFormat?.code, currency: toCurrency })} / ${t(per || 'Day')}`}
 
       <Box
         component="span"

@@ -267,7 +267,7 @@ export default function ServicePageView({ params, serviceData}) {
 
 
 
-            <Typography  sx={{ typography: 'bodyh5', mt:9, mb: 6 }}> Similar Services  </Typography>
+            <Typography  sx={{ typography: 'bodyh5', mt:9, mb: 6 }}> {t('Similar Services')}  </Typography>
 
 
 

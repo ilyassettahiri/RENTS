@@ -12,6 +12,7 @@ import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormCon
 
 import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -138,24 +139,26 @@ OptionItem.propTypes = {
 // ----------------------------------------------------------------------
 
 function NewCardForm() {
+  const { t } = useTranslate();
+
   return (
     <Stack spacing={2.5} sx={{ px: 3, pb: 3 }}>
       <RHFTextField
         name="paymentMethods.card.cardNumber"
-        label="Card Number"
+        label={t('Card Number')}
         placeholder="XXXX XXXX XXXX XXXX"
       />
 
       <RHFTextField
         name="paymentMethods.card.cardHolder"
-        label="Card Holder"
+        label={t('Card Holder')}
         placeholder="JOHN DOE"
       />
 
       <Stack spacing={2} direction="row">
         <RHFTextField
           name="paymentMethods.card.expirationDate"
-          label="Expiration Date"
+          label={t('Expiration Date')}
           placeholder="MM/YY"
         />
         <RHFTextField name="paymentMethods.card.ccv" label="CVV/CVC" placeholder="***" />
@@ -167,7 +170,7 @@ function NewCardForm() {
         sx={{ typography: 'caption', color: 'text.disabled' }}
       >
         <Iconify icon="carbon:locked" sx={{ mr: 0.5 }} />
-        Your transaction is secured with SSL encryption
+        {t('Your transaction is secured with SSL encryption')}
       </Stack>
     </Stack>
   );

@@ -4,10 +4,13 @@ import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function PostSocialsShare() {
+  const { t } = useTranslate();
+
   const socials = [
     { label: 'Facebook', icon: 'mdi:facebook', color: '#3b5998' },
     { label: 'Instagram', icon: 'mdi:instagram', color: '#e4405f' },
@@ -19,7 +22,7 @@ export default function PostSocialsShare() {
   return (
     <Stack direction="row" sx={{ mt: 5 }}>
       <Typography variant="bodyh6" sx={{ mt: 0.75, mr: 1.5 }}>
-        Share:
+        {t('Share:')}
       </Typography>
 
       <Stack direction="row" alignItems="center" flexWrap="wrap">

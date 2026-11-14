@@ -34,7 +34,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function LoginDialog({ open, onClose }) {
   const authContext = useContext(AuthContext);
   const theme = useTheme();
-  const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
   const passwordShow = useBoolean();
 
@@ -102,7 +102,7 @@ export default function LoginDialog({ open, onClose }) {
   const renderHead = (
     <Box sx={{ mb: 3, textAlign: 'center' }}>
       <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5 }}>
-        Welcome back
+        {t('Welcome back')}
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -115,7 +115,7 @@ export default function LoginDialog({ open, onClose }) {
           onClick={onClose}
           sx={{ fontWeight: 700 }}
         >
-          Get started
+          {t('Get started')}
         </Link>
       </Typography>
     </Box>
@@ -176,17 +176,17 @@ export default function LoginDialog({ open, onClose }) {
           </Alert>
         )}
 
-        <RHFTextField name="email" label="Email address" />
+        <RHFTextField name="email" label={t('Email address')} />
 
         <Stack spacing={1}>
           <RHFTextField
             name="password"
-            label="Password"
+            label={t('Password')}
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Toggle password visibility')}>
                     <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
                 </InputAdornment>
@@ -207,7 +207,7 @@ export default function LoginDialog({ open, onClose }) {
                 '&:hover': { color: 'primary.main' },
               }}
             >
-              Forgot password?
+              {t('Forgot password?')}
             </Link>
           </Box>
         </Stack>
@@ -227,7 +227,7 @@ export default function LoginDialog({ open, onClose }) {
             boxShadow: theme.customShadows?.primary || 'none',
           }}
         >
-          Sign In
+          {t('Sign In')}
         </LoadingButton>
       </Stack>
     </FormProvider>
@@ -270,7 +270,7 @@ export default function LoginDialog({ open, onClose }) {
 
       <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
         <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
-          OR CONTINUE WITH
+          {t('OR CONTINUE WITH')}
         </Typography>
       </Divider>
 

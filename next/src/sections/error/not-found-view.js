@@ -9,8 +9,11 @@ import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
 import MainLayout from 'src/layouts/main';
+import { useTranslate } from 'src/locales/use-locales';
 
 export default function NotFoundView() {
+  const { t } = useTranslate();
+
   return (
     <MainLayout>
       <Box
@@ -31,7 +34,7 @@ export default function NotFoundView() {
           >
 
             <Typography variant="h2" component="h1">
-              Oops! Page Not Found
+              {t('Oops! Page Not Found')}
             </Typography>
             <Typography variant="body1" color="text.secondary">
               Sorry, we couldn’t find the page you’re looking for. It may have
@@ -43,7 +46,7 @@ export default function NotFoundView() {
               variant="contained"
               size="large"
             >
-              Go Back Home
+              {t('Go Back Home')}
             </Button>
           </Stack>
         </Container>

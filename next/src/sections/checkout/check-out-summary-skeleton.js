@@ -10,10 +10,13 @@ import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function CheckOutSummarySkeleton({category}) {
+  const { t } = useTranslate();
+
 
   let content;
 
@@ -70,7 +73,7 @@ export default function CheckOutSummarySkeleton({category}) {
               variant="body2"
               sx={{ flexGrow: 1, color: 'text.secondary' }}
             >
-              Sub total
+              {t('Sub total')}
             </Typography>
             <Skeleton variant="text" width={80} />
           </Box>
@@ -81,7 +84,7 @@ export default function CheckOutSummarySkeleton({category}) {
               variant="body2"
               sx={{ flexGrow: 1, color: 'text.secondary' }}
             >
-              Discount
+              {t('Discount')}
             </Typography>
             <Skeleton variant="text" width={80} />
           </Box>
@@ -90,7 +93,7 @@ export default function CheckOutSummarySkeleton({category}) {
 
           <Box display="flex">
             <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-              Total
+              {t('Total')}
             </Typography>
 
             <Box sx={{ textAlign: 'right' }}>
@@ -103,12 +106,12 @@ export default function CheckOutSummarySkeleton({category}) {
 
           <TextField
             fullWidth
-            placeholder="Discount codes / Gifts"
+            placeholder={t('Discount codes / Gifts')}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
                   <Button color="primary" sx={{ mr: -0.5 }}>
-                    Apply
+                    {t('Apply')}
                   </Button>
                 </InputAdornment>
               ),
@@ -161,7 +164,7 @@ export default function CheckOutSummarySkeleton({category}) {
               variant="body2"
               sx={{ flexGrow: 1, color: 'text.secondary' }}
             >
-              Sub total
+              {t('Sub total')}
             </Typography>
             <Skeleton variant="text" width={80} />
           </Box>
@@ -172,7 +175,7 @@ export default function CheckOutSummarySkeleton({category}) {
               variant="body2"
               sx={{ flexGrow: 1, color: 'text.secondary' }}
             >
-              Discount
+              {t('Discount')}
             </Typography>
             <Skeleton variant="text" width={80} />
           </Box>
@@ -181,7 +184,7 @@ export default function CheckOutSummarySkeleton({category}) {
 
           <Box display="flex">
             <Typography component="span" variant="subtitle1" sx={{ flexGrow: 1 }}>
-              Total
+              {t('Total')}
             </Typography>
 
             <Box sx={{ textAlign: 'right' }}>
@@ -194,12 +197,12 @@ export default function CheckOutSummarySkeleton({category}) {
 
           <TextField
             fullWidth
-            placeholder="Discount codes / Gifts"
+            placeholder={t('Discount codes / Gifts')}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
                   <Button color="primary" sx={{ mr: -0.5 }}>
-                    Apply
+                    {t('Apply')}
                   </Button>
                 </InputAdornment>
               ),
@@ -264,7 +267,7 @@ export default function CheckOutSummarySkeleton({category}) {
           color="inherit"
           loading
         >
-          Complete Booking
+          {t('Complete Booking')}
         </LoadingButton>
       </Stack>
     </Card>

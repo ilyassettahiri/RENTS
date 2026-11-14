@@ -219,7 +219,7 @@ export default function StoreHero({ StoreData }) {
                   justifyContent: { xs: 'space-between', md: 'flex-end' },
                 }}
               >
-                <Tooltip title="Call Seller">
+                <Tooltip title={t('Call Seller')}>
                   <IconButton
                     onClick={handleOpenCall}
                     sx={{
@@ -256,7 +256,7 @@ export default function StoreHero({ StoreData }) {
                   </IconButton>
                 </Tooltip>
 
-                <Tooltip title="Location Info">
+                <Tooltip title={t('Location Info')}>
                   <IconButton
                     onClick={handleOpenMap}
                     sx={{
@@ -271,7 +271,7 @@ export default function StoreHero({ StoreData }) {
                   </IconButton>
                 </Tooltip>
 
-                <Tooltip title="Share Store">
+                <Tooltip title={t('Share Store')}>
                   <IconButton
                     onClick={handleOpenShare}
                     sx={{
@@ -336,7 +336,7 @@ export default function StoreHero({ StoreData }) {
           </Box>
           <Box>
             <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-              Phone Number
+              {t('Phone Number')}
             </Typography>
             <Typography
               component="a"
@@ -368,7 +368,7 @@ export default function StoreHero({ StoreData }) {
         }}
       >
         <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5 }}>
-          Store Location
+          {t('Store Location')}
         </Typography>
         <Stack spacing={1} sx={{ typography: 'body2', color: 'text.secondary' }}>
           <Stack direction="row" spacing={1} alignItems="flex-start">

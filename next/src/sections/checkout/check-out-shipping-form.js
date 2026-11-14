@@ -49,7 +49,7 @@ export default function TravelCheckOutShippingForm() {
             <RHFTextField
               name="billingAddress.phoneNumber"
               label={t('PhoneNumber')}
-              placeholder="Eg: +49 1512 3456789"
+              placeholder={t('e.g. +212 612 345 678')}
               helperText={t('Include country code starting with +')}
             />
 
@@ -58,7 +58,7 @@ export default function TravelCheckOutShippingForm() {
 
 
 
-            <RHFTextField name="billingAddress.email" label="Email" />
+            <RHFTextField name="billingAddress.email" label={t('Email')} />
 
 
 

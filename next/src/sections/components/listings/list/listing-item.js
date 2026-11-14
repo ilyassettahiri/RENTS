@@ -95,7 +95,7 @@ export default function ListingsItem({ tour }) {
   const hasRating =
     Number(averageRating) > 0 && (totalReviews === undefined || Number(totalReviews) > 0);
 
-  const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
   dayjs.locale(currentLang.value);
 
@@ -277,7 +277,7 @@ export default function ListingsItem({ tour }) {
 
           <Stack direction="row" alignItems="center" spacing={1} flexShrink={0}>
             {/* Phone Action */}
-            <StyledIconButton aria-label="Call seller" onClick={handleOpenCall}>
+            <StyledIconButton aria-label={t('Call seller')} onClick={handleOpenCall}>
               <Iconify
                 icon="solar:phone-calling-bold-duotone"
                 width={20}
@@ -287,7 +287,7 @@ export default function ListingsItem({ tour }) {
 
             {/* WhatsApp Action */}
             <StyledIconButton
-              aria-label="WhatsApp seller"
+              aria-label={t('WhatsApp seller')}
               onClick={() => {
                 const formattedPhone = phone.startsWith('+')
                   ? phone

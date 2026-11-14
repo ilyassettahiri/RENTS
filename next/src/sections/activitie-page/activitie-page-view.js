@@ -264,7 +264,7 @@ export default function ActivitiePageView({ params, serviceData}) {
             <Divider sx={{  my: 9 }} />
 
 
-            <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> Similar Activities  </Typography>
+            <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> {t('Similar Activities')}  </Typography>
 
 
 

@@ -31,6 +31,7 @@ import { EmptyContent } from 'src/components/empty-content';
 import StoreList from 'src/sections/store/product/list/store-list';
 import StoreHeroSkeleton from 'src/sections/store/landing/store-hero-skeleton';
 import StoreHero from './landing/store-hero';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -47,6 +48,8 @@ const PRODUCT_SORT_OPTIONS = [
 ];
 
 export default function StoreView({ params }) {
+  const { t } = useTranslate();
+
   const mobileOpen = useBoolean();
   const { url } = params;
   const [viewMode, setViewMode] = useState('grid');
@@ -156,7 +159,7 @@ export default function StoreView({ params }) {
                     fontWeight: 600,
                   }}
                 >
-                  Filters
+                  {t('Filters')}
                 </Button>
 
                 <ToggleButtonGroup
@@ -210,7 +213,7 @@ export default function StoreView({ params }) {
             {!memoizedStoreData.storeLoading && (notFound || memoizedStoreData.storeEmpty) && (
               <EmptyContent
                 filled
-                title="No listings found"
+                title={t('No listings found')}
                 description="Try resetting your filters or adjusting your search criteria."
                 sx={{ py: 10, my: 3 }}
               />

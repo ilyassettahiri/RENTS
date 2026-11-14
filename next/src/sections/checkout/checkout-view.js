@@ -299,7 +299,7 @@ export default function CheckoutView({ params }) {
                   boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
                 }}
               >
-                <StepLabel title="Personal & Delivery Information" step="1" />
+                <StepLabel title={t('Personal & Delivery Information')} step="1" />
                 {isLoading ? (
                   <ShippingFormSkeleton />
                 ) : (
@@ -320,7 +320,7 @@ export default function CheckoutView({ params }) {
                   boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
                 }}
               >
-                <StepLabel title="Payment Method" step="2" />
+                <StepLabel title={t('Payment Method')} step="2" />
                 <CheckOutPaymentForm />
               </Paper>
             </Stack>

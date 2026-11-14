@@ -360,7 +360,7 @@ export default function ListingHeader({ tour, seller }) {
             }}
           >
             <WhatsappIcon width={22} color="#FFFFFF" />
-            <Typography variant="button">Live Chat</Typography>
+            <Typography variant="button">{t('Live Chat')}</Typography>
           </StyledActionButton>
         </Stack>
       </Stack>

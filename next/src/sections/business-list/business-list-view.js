@@ -36,6 +36,7 @@ import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 import { EmptyContent } from 'src/components/empty-content';
 
 import BusinessList from '../components/business/list/business-list';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -128,6 +129,8 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 export default function BusinessListView() {
+  const { t } = useTranslate();
+
   const mobileOpen = useBoolean();
 
 
@@ -291,7 +294,7 @@ export default function BusinessListView() {
 
 
 
-                        <ServicesHero categoryy="stores" htitle="Stores in morocco"
+                        <ServicesHero categoryy="stores" htitle={t('Stores in morocco')}
 
                         resultsCount={initialData?.pagination?.total ?? 0}
                         totalCount={initialData?.pagination?.total ?? 0}
@@ -396,7 +399,7 @@ export default function BusinessListView() {
                             onClick={mobileOpen.onTrue}
                             sx={{ display: { xs: 'flex', md: 'none' } }}
                           >
-                            Filters
+                            {t('Filters')}
                           </Button>
                           <Typography
 
@@ -404,7 +407,7 @@ export default function BusinessListView() {
                               display: { xs: 'none', sm: 'block' }
                             }}
                           >
-                            Filter by:
+                            {t('Filter by:')}
                           </Typography>
 
                         </Stack>

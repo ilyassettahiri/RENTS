@@ -26,7 +26,7 @@ export function ProductSearch({ query, results, onSearch, loading }) {
 
 
 
-    const { currentLang } = useTranslate();
+    const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -61,7 +61,7 @@ export function ProductSearch({ query, results, onSearch, loading }) {
       renderInput={(params) => (
         <TextField
           {...params}
-          placeholder="Search..."
+          placeholder={t('Search...')}
           onKeyUp={handleKeyUp}
           InputProps={{
             ...params.InputProps,

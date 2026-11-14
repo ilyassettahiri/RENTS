@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useResponsive } from 'src/hooks/use-responsive';
 import PostItemMobile from './post-item-mobile';
+import { useTranslate } from 'src/locales/use-locales';
 
 export default function PostSidebar({
   author,
@@ -15,6 +16,8 @@ export default function PostSidebar({
   sx,
   ...other
 }) {
+  const { t } = useTranslate();
+
   const mdUp = useResponsive('up', 'md');
 
 
@@ -22,7 +25,7 @@ export default function PostSidebar({
   const renderCategories = categories && (
     <Stack spacing={1}>
       <Typography variant="bodyh5" gutterBottom>
-        Categories
+        {t('Categories')}
       </Typography>
       {categories.map((category) => (
         <Stack key={category.label} direction="row" alignItems="center">
@@ -45,7 +48,7 @@ export default function PostSidebar({
 
   const renderRecentPosts = recentPosts && (
     <Stack spacing={3}>
-      <Typography variant="bodyh5">Recent Posts</Typography>
+      <Typography variant="bodyh5">{t('Recent Posts')}</Typography>
       {recentPosts.list.map((post) => (
         <PostItemMobile key={post.id} post={post} onSiderbar />
       ))}

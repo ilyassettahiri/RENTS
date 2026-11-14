@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { alpha } from '@mui/material/styles';
 
 import { FiltersBlock, FiltersResult } from 'src/components/filters-result';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -27,6 +28,8 @@ const chipStyle = {
 };
 
 export function ProductFiltersResult({ filters, totalResults, sx }) {
+  const { t } = useTranslate();
+
   const handleRemoveCategory = () => {
     filters.setState({ category: 'all' });
   };
@@ -56,7 +59,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
   return (
     <FiltersResult totalResults={totalResults} onReset={filters.onResetState} sx={sx}>
       <FiltersBlock
-        label="Price:"
+        label={t('Price:')}
         isShow={filters.state.priceRange.start !== 0 || filters.state.priceRange.end !== 0}
       >
         <Chip
@@ -66,7 +69,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
         />
       </FiltersBlock>
 
-      <FiltersBlock label="Rating:" isShow={!!filters.state.rating}>
+      <FiltersBlock label={t('Rating:')} isShow={!!filters.state.rating}>
         <Chip
           sx={chipStyle}
           label={`${filters.state.rating} Stars & Up`}

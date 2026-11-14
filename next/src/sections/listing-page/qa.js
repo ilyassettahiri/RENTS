@@ -10,10 +10,13 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
 
 import Iconify from 'src/components/iconify';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function Qa({ qas }) {
+  const { t } = useTranslate();
+
   const [expanded, setExpanded] = useState(false);
 
   const handleChangeExpanded = useCallback(
@@ -46,7 +49,7 @@ export default function Qa({ qas }) {
       {qaPairs.length > 0 && (
         <Stack spacing={2.5} sx={{ mt: 10 }}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
-            Frequently Asked Questions
+            {t('Frequently Asked Questions')}
           </Typography>
 
           <Stack spacing={1.5}>
@@ -143,7 +146,7 @@ export default function Qa({ qas }) {
       {policies.length > 0 && (
         <Stack spacing={2.5} >
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
-            Rental Policies
+            {t('Rental Policies')}
           </Typography>
 
           <Box

@@ -47,7 +47,7 @@ export default function ProductPriceSample({ price, priceSale = 0, fromCurrency 
 
   return (
     <Stack  sx={{ typography: 'subtitle2', ...sx }} {...other}>
-      {`${fCurrency(convertedPrice)}`}
+      {`${fCurrency(convertedPrice, { localeCode: currentLang.numberFormat?.code, currency: toCurrency })}`}
 
 
     </Stack>

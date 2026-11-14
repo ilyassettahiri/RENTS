@@ -256,7 +256,7 @@ export default function TourPageView({ params, serviceData}) {
             <Divider sx={{  my: 9 }} />
 
 
-            <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> Similar Tours  </Typography>
+            <Typography  sx={{typography: 'bodyh5', mt:9, mb: 6  }}> {t('Similar Tours')}  </Typography>
 
 
 

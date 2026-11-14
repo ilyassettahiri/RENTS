@@ -11,11 +11,13 @@ import Typography from '@mui/material/Typography';
 import ContactMap from 'src/components/map';
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function CareerJobDetailsSummary({ job }) {
   const { skills, benefits, locationMap, content } = job;
+  const { t } = useTranslate();
 
   return (
     <Stack spacing={5}>
@@ -68,7 +70,7 @@ export default function CareerJobDetailsSummary({ job }) {
       </Stack>
 
       <Stack spacing={3}>
-        <Typography variant="h5">Location</Typography>
+        <Typography variant="h5">{t('Location')}</Typography>
 
         <ContactMap offices={locationMap} sx={{ borderRadius: 2 }} />
       </Stack>

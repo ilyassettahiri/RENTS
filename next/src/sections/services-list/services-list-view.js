@@ -123,7 +123,7 @@ export default function ServicesListView({ listingData }) {
 
   const getsearchKeyword = searchParams.get('searchKeyword');
 
-    const { currentLang } = useTranslate();
+    const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
   const [currentPage, setCurrentPage] = useState(1);
@@ -215,7 +215,7 @@ export default function ServicesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="services" htitle="Services in morocco"
+                <ServicesHero categoryy="services" htitle={t('Services in morocco')}
 
                 resultsCount={initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}

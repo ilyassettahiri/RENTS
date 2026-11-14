@@ -83,12 +83,12 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
 
 
 
-        <IconButton onClick={onClose} aria-label="Close">
+        <IconButton onClick={onClose} aria-label={t('Close')}>
           <Iconify icon="mingcute:close-line" />
         </IconButton>
 
-        <Tooltip title="Reset">
-          <IconButton onClick={filters.onResetState} aria-label="Reset">
+        <Tooltip title={t('Reset')}>
+          <IconButton onClick={filters.onResetState} aria-label={t('Reset')}>
             <Badge color="error" variant="dot" invisible={!canReset}>
               <Iconify icon="solar:restart-bold" />
             </Badge>
@@ -103,7 +103,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
 
 
   const renderPrice = (
-    <Block title="Price">
+    <Block title={t('Price')}>
       <Box display="flex" flexDirection="column">
         <FilterPrice
           filterPrice={{ start: filters.state.priceRange[0], end: filters.state.priceRange[1] }}
@@ -116,7 +116,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
   );
 
   const renderRating = (
-    <Block title="Rating">
+    <Block title={t('Rating')}>
       <Box display="flex" flexDirection="column">
         {options.ratings.map((item, index) => (
           <Box
@@ -160,21 +160,21 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
 
   const renderers = {
     modelSearch: (
-      <Block title="Model">
+      <Block title={t('Model')}>
         <Autocomplete
           freeSolo
           options={options.models || []}
           inputValue={filters.state.model}
           onInputChange={(_, v) => filters.setState({ model: v })}
           renderInput={params => (
-            <TextField {...params} placeholder="Search model…" size="small" fullWidth />
+            <TextField {...params} placeholder={t('Search model…')} size="small" fullWidth />
           )}
         />
       </Block>
     ),
 
     transmission: (
-      <Block title="Transmission">
+      <Block title={t('Transmission')}>
         <Box display="flex" flexDirection="column">
           {(options.transmissions || []).map(tn => {
             const checked = filters.state.transmission === tn;
@@ -196,7 +196,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     ),
 
     fuelType: (
-      <Block title="Fuel Type">
+      <Block title={t('Fuel Type')}>
         <Box display="flex" flexDirection="column">
           {(options.fuelTypes || []).map(ft => {
             const checked = filters.state.fuelType === ft;
@@ -218,7 +218,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     ),
 
     doors: (
-      <Block title="Number Of Doors">
+      <Block title={t('Number Of Doors')}>
         <Box display="flex" flexDirection="column">
           {(options.doorCounts || []).map(dc => {
 
@@ -241,7 +241,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     ),
 
     seats: (
-      <Block title="Seats">
+      <Block title={t('Seats')}>
         <Box display="flex" flexDirection="column">
           {(options.seatCounts || []).map(sc => {
             const checked = filters.state.seats === sc;

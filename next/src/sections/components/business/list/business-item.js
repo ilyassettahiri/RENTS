@@ -258,7 +258,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
             {/* Direct Contact Buttons */}
             <Stack direction="row" alignItems="center" spacing={1} flexShrink={0}>
-              <StyledIconButton aria-label="Call store" onClick={handleOpenCall}>
+              <StyledIconButton aria-label={t('Call store')} onClick={handleOpenCall}>
                 <Iconify
                   icon="solar:phone-calling-bold-duotone"
                   width={20}
@@ -267,7 +267,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
               </StyledIconButton>
 
               <StyledIconButton
-                aria-label="WhatsApp store"
+                aria-label={t('WhatsApp store')}
                 onClick={() => {
                   const formattedPhone = phone.startsWith('+')
                     ? phone

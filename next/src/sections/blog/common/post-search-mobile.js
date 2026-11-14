@@ -5,10 +5,13 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import Iconify from 'src/components/iconify';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function PostSearchMobile() {
+  const { t } = useTranslate();
+
   const mdDown = useResponsive('down', 'md');
 
   return (
@@ -18,7 +21,7 @@ export default function PostSearchMobile() {
           <TextField
             fullWidth
             hiddenLabel
-            placeholder="Search..."
+            placeholder={t('Search...')}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">

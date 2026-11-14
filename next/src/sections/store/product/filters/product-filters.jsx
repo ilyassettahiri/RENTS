@@ -22,10 +22,13 @@ import Iconify from 'src/components/iconify';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 export default function ProductFilters({ open, onClose, canReset, filters, options }) {
+  const { t } = useTranslate();
+
   const mdUp = useResponsive('up', 'md');
 
   const handleCategory = useCallback((value) => filters.setState({ category: value }), [filters]);
@@ -49,7 +52,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
 
   const renderers = {
     category: (
-      <Block title="Category" icon="solar:folder-open-bold-duotone">
+      <Block title={t('Category')} icon="solar:folder-open-bold-duotone">
         <FormControl fullWidth size="small" sx={{ mt: 1.5 }}>
           <Select
             value={filters.state.category}
@@ -69,7 +72,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
             }}
           >
             <MenuItem value="all" sx={{ typography: 'body2' }}>
-              All Categories
+              {t('All Categories')}
             </MenuItem>
             {options.categories.map(({ value, label }) => (
               <MenuItem key={value} value={value} sx={{ typography: 'body2' }}>
@@ -82,7 +85,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
     ),
 
     price: (
-      <Block title="Price Range" icon="solar:tag-price-bold-duotone">
+      <Block title={t('Price Range')} icon="solar:tag-price-bold-duotone">
         <FilterPrice
           filterPrice={filters.state.priceRange}
           onChangeStartPrice={handleStart}
@@ -93,7 +96,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
     ),
 
     ratings: (
-      <Block title="Customer Ratings" icon="solar:star-bold-duotone">
+      <Block title={t('Customer Ratings')} icon="solar:star-bold-duotone">
         <Stack spacing={0.75} sx={{ mt: 1.5 }}>
           {options.ratings.map((r, i) => {
             const cutoff = 4 - i;
@@ -183,7 +186,7 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
             fontSize: '0.8125rem',
           }}
         >
-          Reset All Filters
+          {t('Reset All Filters')}
         </Button>
       )}
     </Stack>
@@ -210,11 +213,11 @@ export default function ProductFilters({ open, onClose, canReset, filters, optio
         sx={{ py: 2, px: 2.5 }}
       >
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          Filters
+          {t('Filters')}
         </Typography>
 
         <Stack direction="row" alignItems="center" spacing={1}>
-          <Tooltip title="Reset filters">
+          <Tooltip title={t('Reset filters')}>
             <IconButton
               onClick={filters.onResetState}
               size="small"

@@ -95,7 +95,7 @@ export default function ActivitiesListView({ listingData }) {
   const getsearchKeyword = searchParams.get('searchKeyword');
 
 
-    const { currentLang } = useTranslate();
+    const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
   const [currentPage, setCurrentPage] = useState(1);
@@ -187,7 +187,7 @@ export default function ActivitiesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="activities" htitle="Activities in morocco"
+                <ServicesHero categoryy="activities" htitle={t('Activities in morocco')}
 
                 resultsCount={initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}

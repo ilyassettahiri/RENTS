@@ -20,8 +20,11 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
+import { useTranslate } from 'src/locales/use-locales';
 
 export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting }) {
+  const { t } = useTranslate();
+
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category } = attributes || {};
 
@@ -62,7 +65,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
     return (
       <Box sx={{ p: 3, textAlign: 'center' }}>
         <Typography variant="subtitle2" color="text.secondary">
-          Loading order summary details...
+          {t('Loading order summary details...')}
         </Typography>
       </Box>
     );
@@ -87,14 +90,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
     <Stack spacing={2} sx={{ pt: 2 }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Subtotal
+          {t('Subtotal')}
         </Typography>
         <ProductPriceSample price={subtotal} sx={{ typography: 'subtitle2' }} />
       </Stack>
 
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Discount
+          {t('Discount')}
         </Typography>
         <Typography variant="subtitle2" sx={{ color: discountValue ? 'success.main' : 'text.primary' }}>
           {discountValue ? `-${discountValue}%` : '-'}
@@ -105,7 +108,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
 
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
-          Total
+          {t('Total')}
         </Typography>
         <ProductPriceSample price={discountedPrice} sx={{ typography: 'h6', color: 'primary.main' }} />
       </Stack>
@@ -114,14 +117,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         <TextField
           fullWidth
           size="small"
-          placeholder="Discount code / Coupon"
+          placeholder={t('Discount code / Coupon')}
           value={discountCode}
           onChange={(e) => setDiscountCode(e.target.value)}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
                 <Button color="primary" onClick={applyDiscount} sx={{ fontWeight: 700, px: 2 }}>
-                  Apply
+                  {t('Apply')}
                 </Button>
               </InputAdornment>
             ),
@@ -151,7 +154,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
       }}
     >
       <Typography variant="h6" sx={{ fontWeight: 800, mb: 2.5 }}>
-        Booking Summary
+        {t('Booking Summary')}
       </Typography>
 
       <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
@@ -186,7 +189,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
                 variant="caption"
                 sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
               >
-                Rental Dates
+                {t('Rental Dates')}
               </Typography>
               <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
                 {formattedStartDate} — {formattedEndDate}
@@ -200,7 +203,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
                   variant="caption"
                   sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
                 >
-                  Persons
+                  {t('Persons')}
                 </Typography>
                 <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
                   {guests} {guests === 1 ? 'Person' : 'Persons'}
@@ -229,7 +232,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           boxShadow: (theme) => `0 8px 20px ${alpha(theme.palette.primary.main, 0.3)}`,
         }}
       >
-        Complete Booking
+        {t('Complete Booking')}
       </LoadingButton>
     </Card>
   );
