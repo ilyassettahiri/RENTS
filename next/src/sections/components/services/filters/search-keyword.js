@@ -11,6 +11,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 import SearchIcon from 'src/assets/icons/SearchIcon';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -20,6 +21,7 @@ export default function SearchKeyword({
   sx,
   keywordCategoryMap,
   onSearch,
+  onSubmit,
   placeholder,
   mobileOpen,
 
@@ -28,6 +30,8 @@ export default function SearchKeyword({
   const [inputValue, setInputValue] = useState('');
   const autocompleteRef = useRef(null);
   const [open, setOpen] = useState(false);
+
+  const { t } = useTranslate();
 
   const handleInputChange = (event, newInputValue) => {
     setInputValue(newInputValue);
@@ -51,8 +55,25 @@ export default function SearchKeyword({
     }
   };
 
+  // Enter runs the same search as the blue button. Before, Enter only picked a highlighted
+  // suggestion, and most pages have none, so pressing Enter did nothing.
+  const handleKeyDown = (event) => {
+    if (event.key !== 'Enter' || event.nativeEvent?.isComposing || !onSubmit) return;
+
+    const typed = inputValue.trim().toLowerCase();
+    const hasMatchingSuggestion =
+      open && typed && Object.keys(keywordCategoryMap).some((k) => k.toLowerCase().includes(typed));
+    if (hasMatchingSuggestion) return; // let the Autocomplete select it (searches with its category)
+
+    event.preventDefault();
+    event.defaultMuiPrevented = true;
+    setOpen(false);
+    onSubmit();
+  };
+
   return (
     <Autocomplete
+      onKeyDown={handleKeyDown}
       ref={autocompleteRef}
       options={Object.keys(keywordCategoryMap)}
       getOptionLabel={(option) => option}
@@ -65,7 +86,7 @@ export default function SearchKeyword({
       onClose={() => setOpen(false)}
       autoHighlight
       popupIcon={null}
-      noOptionsText="No matches found"
+      noOptionsText={t('No matches found')}
       slotProps={{
         popper: { placement: 'bottom-start', sx: { minWidth: 300 } },
         paper: {
@@ -154,6 +175,7 @@ SearchKeyword.propTypes = {
   sx: PropTypes.object,
   keywordCategoryMap: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func,
   mobileOpen: PropTypes.object,
   placeholder: PropTypes.string,
 

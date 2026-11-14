@@ -109,6 +109,7 @@ export default function ServiceSearch({
           mobileOpen={mobileOpen}
           placeholder={t('searchPlaceholder')}
           onSearch={onSearch}
+          onSubmit={onSubmit}
         />
       </Box>
 
@@ -203,7 +204,7 @@ export default function ServiceSearch({
             mobileOpen={mobileOpen}
             placeholder={t('searchPlaceholder') || 'Search rentals, activities...'}
             onSearch={onSearch}
-
+            onSubmit={onSubmit}
           />
         </Box>
       </Stack>

@@ -274,15 +274,27 @@ class SearchController extends JsonApiController
             $page = $request->query('page', 1);
             $perPage = 16;
 
-            $cacheKey = "search_category_{$city}_{$category}_page_{$page}";
+            // The keyword was ignored here: searching "honda" on a category page returned every
+            // listing. Same matching as getSearchCity and the activities/tours/services searches.
+            $searchKeyword = trim((string) $request->query('searchKeyword', ''));
+            $safeKeyword = $searchKeyword !== '' ? md5($searchKeyword) : 'all';
+
+            $cacheKey = "search_category_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
 
             // 1. Fetch base results out of cache
-            $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page) {
+            $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page, $searchKeyword) {
                 $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
                     ->where('category', $category);
 
                 if (strtolower($city) !== 'morocco') {
                     $query->where('city', 'like', '%' . $city . '%');
+                }
+
+                if ($searchKeyword !== '') {
+                    $query->where(function ($q) use ($searchKeyword) {
+                        $q->where('title', 'like', '%' . $searchKeyword . '%')
+                          ->orWhere('description', 'like', '%' . $searchKeyword . '%');
+                    });
                 }
 
                 $query->orderBy('created_at', 'desc');
