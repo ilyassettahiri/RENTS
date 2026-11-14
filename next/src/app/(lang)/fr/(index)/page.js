@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cookies } from 'next/headers';
+import { unstable_noStore as noStore } from 'next/cache';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -79,9 +79,19 @@ function formatPrice({ price, currency, per }) {
   return `${amount} ${currency || 'MAD'} / ${perFr(per)}`;
 }
 
+// Cached page: the HTML is built once and reused for every visitor for 10 minutes, then rebuilt
+// in the background. Public data only (no login cookie), so the cached page is the same for
+// everyone. Logged-in users' favourites are loaded in the browser by HomeView.
+export const revalidate = 600;
+
 async function getHomeData() {
-  const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApi('/home', authToken, 600);
+  const { ok, data } = await fetchApi('/home', undefined, 600);
+  if (!ok) {
+    // Temporary API problem: don't cache a homepage without listings. This visit is rendered
+    // fresh, and a cached page that already exists keeps being served.
+    noStore();
+    return null;
+  }
   return data;
 }
 

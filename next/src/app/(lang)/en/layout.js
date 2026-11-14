@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
 
 import ClientLayout from 'src/app/client-layout';
 import ClientAnalytics from 'src/app/client-analytics';
@@ -126,8 +125,10 @@ const siteSchema = {
 };
 
 export default function RootLayout({ children }) {
-  const authToken = cookies().get('authToken')?.value;
-  const initialAuthState = !!authToken;
+  // The login cookie is no longer read here. Reading it made every /en and /fr page render
+  // fresh for each visit, so nothing could be cached. The browser reads the cookie instead
+  // (AuthContextProvider): logged-in users see their account state a moment after load.
+  // Login redirects for private pages are done by middleware.js.
 
   return (
     <html lang="en" dir="ltr">
@@ -142,7 +143,7 @@ export default function RootLayout({ children }) {
 
         <ClientAnalytics />
 
-        <ClientLayout lang="en" initialAuthState={initialAuthState}>
+        <ClientLayout lang="en" initialAuthState={false}>
           {children}
         </ClientLayout>
       </body>

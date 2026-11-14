@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cookies } from 'next/headers';
+import { unstable_noStore as noStore } from 'next/cache';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import MainLayout from 'src/layouts/main';
 
 import HomeView from 'src/sections/home/home-view';
-import { slimListingsForCards } from 'src/utils/listing-seo';
+import { fetchApi, slimListingsForCards } from 'src/utils/listing-seo';
 
 const SITE_URL = 'https://rents.ma';
 const PAGE_URL = `${SITE_URL}/en`;
@@ -98,31 +98,20 @@ function toJsonLd(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+// Cached page: the HTML is built once and reused for every visitor for 10 minutes, then rebuilt
+// in the background. Public data only (no login cookie), so the cached page is the same for
+// everyone. Logged-in users' favourites are loaded in the browser by HomeView.
+export const revalidate = 600;
+
 async function getHomeData() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const authToken = cookies().get('authToken')?.value;
-
-  const fetchOptions = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
-    },
-    // Logged-in users get fresh data (favorites); public visitors get a 10-minute cache.
-    ...(authToken ? { cache: 'no-store' } : { next: { revalidate: 600 } }),
-  };
-
-  try {
-    const response = await fetch(`${API_URL}/home`, fetchOptions);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch home data: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error('SSR Data Retrieval Failed:', error);
+  const { ok, data } = await fetchApi('/home', undefined, 600);
+  if (!ok) {
+    // Temporary API problem: don't cache a homepage without listings. This visit is rendered
+    // fresh, and a cached page that already exists keeps being served.
+    noStore();
     return null;
   }
+  return data;
 }
 
 export default async function HomePage() {

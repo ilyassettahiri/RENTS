@@ -18,6 +18,8 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 
 
+import { useQuery } from '@tanstack/react-query';
+import CrudService from 'src/services/cruds-service';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
 
@@ -161,7 +163,16 @@ export default function HomeView({ homeData }) {
 
 
 
-  const { handleCategoryClick } = useContext(AuthContext);
+  const { handleCategoryClick, isAuthenticated } = useContext(AuthContext);
+
+  // The homepage HTML is cached and shared by all visitors, so its listings never show a user's
+  // favourites. For logged-in users, load the listings again with their login to get the hearts.
+  const { data: userHomeData } = useQuery({
+    queryKey: ['home-with-favorites'],
+    queryFn: () => CrudService.getHome(),
+    enabled: !!isAuthenticated,
+    staleTime: 60 * 1000,
+  });
 
 
 
@@ -181,6 +192,7 @@ export default function HomeView({ homeData }) {
 
 
   const memoizedHomeData = useMemo(() => {
+    if (isAuthenticated && userHomeData?.data) return { velos: userHomeData.data };
     if (!homeData) return {};
 
     const attributes = homeData.data || [];
@@ -198,7 +210,7 @@ export default function HomeView({ homeData }) {
 
 
     };
-  }, [homeData]);
+  }, [homeData, isAuthenticated, userHomeData]);
 
   const {
 
