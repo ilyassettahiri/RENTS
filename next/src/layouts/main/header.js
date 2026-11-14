@@ -21,7 +21,7 @@ import { AuthContext } from 'src/context/AuthContextProvider';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
-import LoginDialog from 'src/sections/auth/login-dialog';
+
 import UserIcon from 'src/assets/icons/UserIcon';
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
@@ -30,6 +30,10 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 import { HEADER } from '../config-layout';
 import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
+
+// The login form (yup + react-hook-form) is downloaded only when someone opens the dialog.
+// A normal import put it in the JavaScript of every page, once in the header and once per card.
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 // Dynamic imports with sleek skeletons
 const NavMobile = dynamic(() => import('./nav/mobile'), {
@@ -290,7 +294,7 @@ export default function Header({
         {offset && <HeaderShadow />}
       </AppBar>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </>
   );
 }

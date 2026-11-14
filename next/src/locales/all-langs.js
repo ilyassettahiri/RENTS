@@ -1,18 +1,7 @@
 'use client';
 
-// core (MUI)
-import {
-  frFR as frFRCore,
-
-
-} from '@mui/material/locale';
-// date pickers (MUI)
-import {
-  enUS as enUSDate,
-  frFR as frFRDate,
-
-} from '@mui/x-date-pickers/locales';
-// data grid (MUI)
+// MUI and date-picker translations were imported here for a `systemValue` setting that nothing
+// reads. The date-picker import put every language's picker texts in the JavaScript of every page.
 
 // ----------------------------------------------------------------------
 
@@ -23,9 +12,6 @@ export const allLangs = [
     countryCode: 'GB',
     adapterLocale: 'en',
     numberFormat: { code: 'en-US', currency: 'USD' },
-    systemValue: {
-      components: { ...enUSDate.components, },
-    },
   },
   {
     value: 'fr',
@@ -33,9 +19,6 @@ export const allLangs = [
     countryCode: 'FR',
     adapterLocale: 'fr',
     numberFormat: { code: 'fr-Fr', currency: 'EUR' },
-    systemValue: {
-      components: { ...frFRCore.components, ...frFRDate.components,  },
-    },
   },
 
 

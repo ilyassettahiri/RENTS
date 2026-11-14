@@ -108,7 +108,7 @@ export default function LoginView() {
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        Don’t have an account?{' '}
+        {t('Don’t have an account?')}{' '}
         <Link
           component={RouterLink}
           href={paths.register}

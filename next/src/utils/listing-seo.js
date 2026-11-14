@@ -191,3 +191,23 @@ export async function fetchApiOrThrow(path, authToken, revalidate = 3600) {
 
 // Robots value for pages with no listings: kept out of Google, links still followed.
 export const EMPTY_PAGE_ROBOTS = { index: false, follow: true };
+
+// Keep only the fields a listing card (listing-item.js) shows. Server pages pass their data to
+// the browser inside the page, so the full API response made the homepage heavier: every photo
+// carried a long repeated alt text, plus fields no card uses. Use only where the page shows cards
+// and nothing else: category pages filter and sort on more fields (fuel, seats, date…).
+const CARD_FIELDS = [
+  'title', 'price', 'currency', 'per', 'city', 'id', 'phone', 'category', 'url',
+  'averageRating', 'totalReviews', 'is_favorited',
+];
+
+export function slimListingsForCards(items = []) {
+  return items.map(({ type, id, attributes = {} }) => ({
+    type,
+    id,
+    attributes: {
+      ...Object.fromEntries(CARD_FIELDS.filter((k) => k in attributes).map((k) => [k, attributes[k]])),
+      images: (attributes.images || []).map(({ picturesmall }) => ({ picturesmall })),
+    },
+  }));
+}

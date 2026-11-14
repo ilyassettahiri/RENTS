@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import MainLayout from 'src/layouts/main';
 
 import HomeView from 'src/sections/home/home-view';
+import { slimListingsForCards } from 'src/utils/listing-seo';
 
 const SITE_URL = 'https://rents.ma';
 const PAGE_URL = `${SITE_URL}/en`;
@@ -172,7 +173,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(pageSchema) }}
       />
 
-      <HomeView homeData={homeData} />
+      <HomeView homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container

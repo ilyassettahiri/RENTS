@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, slimListingsForCards } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -136,7 +136,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeView homeData={homeData} />
+      <HomeView homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>

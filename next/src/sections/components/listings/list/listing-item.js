@@ -1,6 +1,7 @@
 'use client';
 
 import dayjs from 'dayjs';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
@@ -30,12 +31,16 @@ import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
 import ProductPrice from 'src/sections/store/common/product-price';
-import LoginDialog from 'src/sections/auth/login-dialog';
+
 import {
   Carousel,
   useCarousel,
   CarouselArrowNumberButtons,
 } from 'src/components/carousell';
+
+// The login form (yup + react-hook-form) is downloaded only when someone opens the dialog.
+// A normal import put it in the JavaScript of every page, once in the header and once per card.
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 dayjs.extend(relativeTime);
 
@@ -336,7 +341,7 @@ export default function ListingsItem({ tour }) {
         </Popover>
       </Card>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </>
   );
 }
