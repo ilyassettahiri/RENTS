@@ -1,7 +1,7 @@
 'use client';
 
 import { formatLabel, inCityFr } from 'src/utils/listing-seo';
-import { useState, useEffect, useCallback, useMemo  } from 'react';
+import { useContext, useState, useEffect, useCallback, useMemo  } from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -17,7 +17,9 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
-import { useRouter, usePathname, useSearchParams} from 'src/routes/hooks';
+import { useRouter, usePathname } from 'src/routes/hooks';
+import { useSearchKeyword } from 'src/hooks/use-search-keyword';
+import { AuthContext } from 'src/context/AuthContextProvider';
 
 import Typography from '@mui/material/Typography';
 
@@ -121,7 +123,9 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-  const searchParams = useSearchParams();
+  const [getsearchKeyword, searchKeywordReader] = useSearchKeyword();
+  // Cached pages carry no favourites: logged-in users reload the listings with their login.
+  const { isAuthenticated: isLoggedIn } = useContext(AuthContext);
   const router = useRouter();
 
 
@@ -132,7 +136,6 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
   const { city } = params;
 
-  const getsearchKeyword = searchParams.get('searchKeyword');
 
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -153,9 +156,11 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['activities', city, getsearchKeyword, currentPage],
+    queryKey: ['activities', city, getsearchKeyword, currentPage, isLoggedIn],
     queryFn: () => CrudService.getSearchActivitieCity(city, getsearchKeyword, currentPage),
-    initialData: currentPage === 1 ? listingData : undefined,
+    initialData: currentPage === 1 && !isLoggedIn && !getsearchKeyword ? listingData : undefined,
+    // Keep showing the server's cards while the logged-in reload runs (no skeleton flash).
+    placeholderData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {
       console.error('Failed to fetch Home:', error);
@@ -273,6 +278,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
     <>
+      {searchKeywordReader}
 
 
 

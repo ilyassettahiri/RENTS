@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 
 import Container from '@mui/material/Container';
@@ -21,13 +20,23 @@ import MainLayout from 'src/layouts/main';
 
 import ToursListViewCity from 'src/sections/tours-list/tours-list-view-city';
 
+// Cached page: built on the first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie); logged-in users' favourites are loaded
+// in the browser by the view.
+export const revalidate = 600;
+
+// No pages are built in advance: each city/category page is built on its first visit and then
+// cached like above. Without this function Next.js 14 renders these pages fresh every time.
+export async function generateStaticParams() {
+  return [];
+}
+
 // ----------------------------------------------------------------------
 
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 async function getCityToursData(city) {
-  const authToken = cookies().get('authToken')?.value;
-  return fetchApiOrThrow(`/searchtour/${city}?page=1`, authToken, 600);
+  return fetchApiOrThrow(`/searchtour/${city}?page=1`, undefined, 600);
 }
 
 function getTotal(data) {

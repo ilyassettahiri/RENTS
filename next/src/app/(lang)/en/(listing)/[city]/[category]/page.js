@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import Container from '@mui/material/Container';
@@ -25,6 +24,17 @@ import MainLayout from 'src/layouts/main';
 
 import HomeViewCategory from 'src/sections/home/home-view-category';
 
+// Cached page: built on the first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie); logged-in users' favourites are loaded
+// in the browser by the view.
+export const revalidate = 600;
+
+// No pages are built in advance: each city/category page is built on its first visit and then
+// cached like above. Without this function Next.js 14 renders these pages fresh every time.
+export async function generateStaticParams() {
+  return [];
+}
+
 // ----------------------------------------------------------------------
 
 // "car-rentals" -> { singular: "car", config: { plural: "cars", label: "Car" } }
@@ -34,8 +44,7 @@ function parseCategory(rawCategory = '') {
 }
 
 async function getCategoryData(city, plural) {
-  const authToken = cookies().get('authToken')?.value;
-  return fetchApiOrThrow(`/search/${city}/${plural}?page=1`, authToken);
+  return fetchApiOrThrow(`/search/${city}/${plural}?page=1`, undefined, 600);
 }
 
 function getTotal(data) {

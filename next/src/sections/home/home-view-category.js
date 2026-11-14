@@ -13,7 +13,8 @@ import { useTranslation } from 'react-i18next';
 
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { orderBy } from 'src/utils/helper';
-import { useRouter, useSearchParams} from 'src/routes/hooks';
+import { useRouter } from 'src/routes/hooks';
+import { useSearchKeyword } from 'src/hooks/use-search-keyword';
 import { useQuery } from '@tanstack/react-query';
 
 import Box from '@mui/material/Box';
@@ -178,7 +179,9 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
 
-  const searchParams = useSearchParams();
+  const [getsearchKeyword, searchKeywordReader] = useSearchKeyword();
+  // Cached pages carry no favourites: logged-in users reload the listings with their login.
+  const { isAuthenticated: isLoggedIn } = useContext(AuthContext);
   const router = useRouter();
 
 
@@ -188,7 +191,6 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
 
-  const getsearchKeyword = searchParams.get('searchKeyword');
 
 
 
@@ -213,9 +215,11 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
     const { data: homeData, isLoading: isHomeLoading, error: homeError } = useQuery({
-      queryKey: ['searchhome', city, category, getsearchKeyword, currentPage],
+      queryKey: ['searchhome', city, category, getsearchKeyword, currentPage, isLoggedIn],
       queryFn: () => CrudService.getSearchCategory(city, category, getsearchKeyword, currentPage),
-      initialData: currentPage === 1 ? listingData : undefined,
+      initialData: currentPage === 1 && !isLoggedIn && !getsearchKeyword ? listingData : undefined,
+      // Keep showing the server's cards while the logged-in reload runs (no skeleton flash).
+      placeholderData: currentPage === 1 ? listingData : undefined,
       onError: (error) => {
         console.error('Failed to fetch Home:', error);
       },
@@ -363,6 +367,7 @@ export default function HomeViewCategory({listingData, params,category}) {
 
   return (
     <>
+      {searchKeywordReader}
 
       <Box sx={{ position: 'relative' }}>
 

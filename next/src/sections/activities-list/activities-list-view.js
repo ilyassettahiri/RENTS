@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo  } from 'react';
+import { useContext, useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
 
@@ -11,7 +11,9 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 
-import { useRouter, useSearchParams} from 'src/routes/hooks';
+import { useRouter } from 'src/routes/hooks';
+import { useSearchKeyword } from 'src/hooks/use-search-keyword';
+import { AuthContext } from 'src/context/AuthContextProvider';
 
 import CrudService from 'src/services/cruds-service';
 
@@ -89,10 +91,11 @@ export default function ActivitiesListView({ listingData }) {
 
   const router = useRouter();
 
-  const searchParams = useSearchParams();
+  const [getsearchKeyword, searchKeywordReader] = useSearchKeyword();
+  // Cached pages carry no favourites: logged-in users reload the listings with their login.
+  const { isAuthenticated: isLoggedIn } = useContext(AuthContext);
 
 
-  const getsearchKeyword = searchParams.get('searchKeyword');
 
 
     const { t, currentLang } = useTranslate();
@@ -105,9 +108,11 @@ export default function ActivitiesListView({ listingData }) {
 
   // Query for initial services
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
-    queryKey: ['activities' ,getsearchKeyword, currentPage],
+    queryKey: ['activities' ,getsearchKeyword, currentPage, isLoggedIn],
     queryFn: () => CrudService.getSearchActivitieListings(getsearchKeyword, currentPage),
-    initialData: currentPage === 1 ? listingData : undefined,
+    initialData: currentPage === 1 && !isLoggedIn && !getsearchKeyword ? listingData : undefined,
+    // Keep showing the server's cards while the logged-in reload runs (no skeleton flash).
+    placeholderData: currentPage === 1 ? listingData : undefined,
 
     onError: (error) => {
       console.error('Failed to fetch initial Activities:', error);
@@ -176,6 +181,7 @@ export default function ActivitiesListView({ listingData }) {
 
 
     <>
+      {searchKeywordReader}
 
 
 

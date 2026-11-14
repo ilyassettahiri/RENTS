@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { cookies } from 'next/headers';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -10,6 +9,11 @@ import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl
 import MainLayout from 'src/layouts/main';
 
 import ActivitiesView from 'src/sections/activities-list/activities-list-view';
+
+// Cached page: built on the first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie); logged-in users' favourites are loaded
+// in the browser by the view.
+export const revalidate = 600;
 
 // ----------------------------------------------------------------------
 
@@ -48,8 +52,7 @@ export const metadata = {
 };
 
 async function getActivitiesData() {
-  const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApi('/activitie/search?page=1', authToken, 600);
+  const { data } = await fetchApi('/activitie/search?page=1', undefined, 600);
   return data;
 }
 
