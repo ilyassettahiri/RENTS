@@ -368,8 +368,19 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({ axis: 'x' });
   const listingHref = getListingHref(category, city, url, paths);
 
+  // Only the first photo is in the page at first. The others are added when the visitor shows
+  // interest in this card (hover, touch or swipe). Before, every photo of every card was sent,
+  // e.g. 114 photo tags on the homepage for 16 cards.
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const revealPhotos = useCallback(() => setShowAllPhotos(true), []);
+  const selectedIndex = carousel.dots.selectedIndex;
+
+  useEffect(() => {
+    if (selectedIndex > 0) setShowAllPhotos(true);
+  }, [selectedIndex]);
+
   return (
-    <>
+    <Box onPointerEnter={revealPhotos} onTouchStart={revealPhotos} onFocus={revealPhotos}>
       <Carousel carousel={carousel}>
         {data.map((item, index) => (
           <Link
@@ -377,11 +388,15 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
             href={listingHref}
             component={RouterLink}
           >
-            <Image
-              alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
-              src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-              ratio={{ xs: '4/3', md: '4/3' }}
-            />
+            {index === 0 || showAllPhotos ? (
+              <Image
+                alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
+                ratio={{ xs: '4/3', md: '4/3' }}
+              />
+            ) : (
+              <Box sx={{ pt: '75%', bgcolor: 'grey.200' }} />
+            )}
           </Link>
         ))}
       </Carousel>
@@ -397,7 +412,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
           right: 12,
         }}
       />
-    </>
+    </Box>
   );
 }
 

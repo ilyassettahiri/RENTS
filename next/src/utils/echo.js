@@ -2,7 +2,8 @@ import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 import Cookies from 'js-cookie';
 
-Pusher.logToConsole = true;
+// Was true: printed every Pusher message in visitors' browser consoles in production.
+Pusher.logToConsole = process.env.NODE_ENV === 'development';
 
 let echoInstance = null; // Hold the Echo instance
 

@@ -17,7 +17,6 @@ import Collapse from '@mui/material/Collapse';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
-import { initializeEcho } from 'src/utils/echo';
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
@@ -72,25 +71,37 @@ export default function Header({
       return undefined;
     }
 
-    const echo = initializeEcho();
-    if (!echo) {
-      return undefined;
-    }
+    // Pusher + Echo (~90 KB) are downloaded only here, for logged-in users. A normal import
+    // put them in the JavaScript of every page for every visitor.
+    let cancelled = false;
+    let cleanup = () => {};
 
-    const channelName = `notifications.${userId}`;
-    const channel = echo.private(channelName);
+    import('src/utils/echo').then(({ initializeEcho }) => {
+      if (cancelled) return;
 
-    channel.listen('.notification.sent', () => {
-      setUnreadCount((prev) => prev + 1);
-    });
+      const echo = initializeEcho();
+      if (!echo) return;
 
-    channel.error((err) => {
-      console.error('Pusher Channel Error:', err);
+      const channelName = `notifications.${userId}`;
+      const channel = echo.private(channelName);
+
+      channel.listen('.notification.sent', () => {
+        setUnreadCount((prev) => prev + 1);
+      });
+
+      channel.error((err) => {
+        console.error('Pusher Channel Error:', err);
+      });
+
+      cleanup = () => {
+        channel.stopListening('.notification.sent');
+        echo.leaveChannel(channelName);
+      };
     });
 
     return () => {
-      channel.stopListening('.notification.sent');
-      echo.leaveChannel(channelName);
+      cancelled = true;
+      cleanup();
     };
   }, [userId, isAuthenticated]);
 
