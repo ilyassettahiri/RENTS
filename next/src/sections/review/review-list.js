@@ -7,9 +7,9 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { alpha } from '@mui/material/styles';
+import { useTranslate } from 'src/locales/use-locales';
 
 import ReviewItem from './review-item';
-import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 

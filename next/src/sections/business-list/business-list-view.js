@@ -34,9 +34,9 @@ import  ProductFilters  from 'src/sections/store/product/filters/product-filters
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
 import { EmptyContent } from 'src/components/empty-content';
+import { useTranslate } from 'src/locales/use-locales';
 
 import BusinessList from '../components/business/list/business-list';
-import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 

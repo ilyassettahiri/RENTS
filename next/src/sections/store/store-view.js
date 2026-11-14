@@ -30,8 +30,9 @@ import { EmptyContent } from 'src/components/empty-content';
 
 import StoreList from 'src/sections/store/product/list/store-list';
 import StoreHeroSkeleton from 'src/sections/store/landing/store-hero-skeleton';
-import StoreHero from './landing/store-hero';
 import { useTranslate } from 'src/locales/use-locales';
+
+import StoreHero from './landing/store-hero';
 
 // ----------------------------------------------------------------------
 

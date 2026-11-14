@@ -5,8 +5,9 @@ import Stack from '@mui/material/Stack';
 
 import Typography from '@mui/material/Typography';
 import { useResponsive } from 'src/hooks/use-responsive';
-import PostItemMobile from './post-item-mobile';
 import { useTranslate } from 'src/locales/use-locales';
+
+import PostItemMobile from './post-item-mobile';
 
 export default function PostSidebar({
   author,
