@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -25,14 +25,25 @@ import { NAV } from '../../../config-layout';
 
 // ----------------------------------------------------------------------
 
-export default function NavMobile({ data }) {
+// open / onClose: when given, the header controls the drawer and shows its own plain menu
+// button (the drawer code is then only downloaded on the first tap).
+export default function NavMobile({ data, open, onClose }) {
   const pathname = usePathname();
 
   const { t } = useTranslation();
 
-  const mobileOpen = useBoolean();
+  const ownState = useBoolean();
+  const controlled = typeof open === 'boolean';
+  const mobileOpen = controlled
+    ? { value: open, onTrue: () => {}, onFalse: onClose || (() => {}) }
+    : ownState;
 
+  // Close the drawer when the page changes (not on mount: the header mounts this drawer
+  // already open on the first tap, and closing it then made the first tap do nothing).
+  const lastPathname = useRef(pathname);
   useEffect(() => {
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
     if (mobileOpen.value) {
       mobileOpen.onFalse();
     }
@@ -41,9 +52,11 @@ export default function NavMobile({ data }) {
 
   return (
     <>
-      <IconButton onClick={mobileOpen.onTrue} sx={{  color: 'inherit' }} aria-label="Open menu icon">
-        <MenuIcon width={24} height={24}/>
-      </IconButton>
+      {!controlled && (
+        <IconButton onClick={mobileOpen.onTrue} sx={{  color: 'inherit' }} aria-label="Open menu icon">
+          <MenuIcon width={24} height={24}/>
+        </IconButton>
+      )}
 
       <Drawer
         open={mobileOpen.value}
@@ -129,4 +142,6 @@ export default function NavMobile({ data }) {
 
 NavMobile.propTypes = {
   data: PropTypes.array,
+  open: PropTypes.bool,
+  onClose: PropTypes.func,
 };

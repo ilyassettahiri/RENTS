@@ -1,0 +1,76 @@
+/* Header menu. Plain CSS (no MUI) with the same look as the previous MUI menu items. */
+
+.nav {
+  display: none;
+  height: 100%;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 36.8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Blue dot left of the item: faint on hover, full on the current section */
+.item::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1e90ff;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.item:hover::before {
+  opacity: 0.64;
+}
+
+.active {
+  font-weight: 600;
+}
+
+.active::before {
+  opacity: 1;
+}
+
+/* Phone menu button (the drawer itself loads on first tap) */
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: rgba(69, 79, 91, 0.08);
+}
+
+@media (min-width: 900px) {
+  .menuButton {
+    display: none;
+  }
+}

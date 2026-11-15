@@ -17,12 +17,14 @@ import Collapse from '@mui/material/Collapse';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
+import { usePathname } from 'src/routes/hooks';
 import { AuthContext } from 'src/context/AuthContextProvider';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
 
 import UserIcon from 'src/assets/icons/UserIcon';
+import MenuIcon from 'src/assets/icons/MenuIcon';
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 import useAuthDialog from 'src/hooks/use-authdialog';
@@ -30,21 +32,16 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 import { HEADER } from '../config-layout';
 import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
+import navStyles from './header-nav.module.css';
 
 // The login form (yup + react-hook-form) is downloaded only when someone opens the dialog.
 // A normal import put it in the JavaScript of every page, once in the header and once per card.
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 // Dynamic imports with sleek skeletons
-const NavMobile = dynamic(() => import('./nav/mobile'), {
-  ssr: false,
-  loading: () => <Box sx={{ width: 40, height: 40 }} />,
-});
+// Phone menu drawer: downloaded the first time someone taps the menu button.
+const NavMobile = dynamic(() => import('./nav/mobile'), { ssr: false });
 
-const NavDesktop = dynamic(() => import('./nav/desktop'), {
-  ssr: false,
-  loading: () => <Box sx={{ width: 280, height: 40 }} />,
-});
 
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),
@@ -68,6 +65,8 @@ export default function Header({
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const { emailVerified, userId, isAuthenticated, isLoading } = useContext(AuthContext);
   const [unreadCount, setUnreadCount] = useState(0);
+  const pathname = usePathname();
+  const [mobileMenu, setMobileMenu] = useState({ loaded: false, open: false });
 
   // Laravel Echo real-time listener
   useEffect(() => {
@@ -122,27 +121,46 @@ export default function Header({
 
       }}
     >
-      {/* Mobile Drawer Trigger */}
-      <Box sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }}>
-        <NavMobile data={navigationData} />
-      </Box>
+      {/* Phone menu: plain button; the drawer is downloaded on the first tap */}
+      <button
+        type="button"
+        className={navStyles.menuButton}
+        aria-label={t('Open menu') || 'Open menu'}
+        onClick={() => setMobileMenu({ loaded: true, open: true })}
+      >
+        <MenuIcon width={24} height={24} />
+      </button>
+      {mobileMenu.loaded && (
+        <NavMobile
+          data={navigationData}
+          open={mobileMenu.open}
+          onClose={() => setMobileMenu({ loaded: true, open: false })}
+        />
+      )}
 
       {/* Brand Logo */}
       <Box sx={{ lineHeight: 0, position: 'relative' }}>
         <Logo />
       </Box>
 
-      {/* Desktop Navigation Links */}
-      <Stack
-        flexGrow={1}
-        alignItems="center"
-        justifyContent="center"
-        sx={{
-          height: 1,
-          display: { xs: 'none', md: 'flex' },
-        }}
-      >
-        <NavDesktop data={navigationData} />
+      {/* Desktop menu: plain links rendered on the server (they were browser-only, so the
+          header links to Activités, Visites, Services and Boutiques were not in the HTML). */}
+      <Stack flexGrow={1} alignItems="center" justifyContent="center" sx={{ height: 1 }}>
+        <nav className={navStyles.nav}>
+          {navigationData.map((item) => {
+            const active = pathname === item.path || pathname?.startsWith(`${item.path}/`);
+            return (
+              <RouterLink
+                key={item.title}
+                href={item.path}
+                className={`${navStyles.item} ${active ? navStyles.active : ''}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                {t(item.title)}
+              </RouterLink>
+            );
+          })}
+        </nav>
       </Stack>
 
       {/* Action Toolbar */}
