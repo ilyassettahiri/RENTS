@@ -42,6 +42,7 @@ import ProductRating from '../../common/product-rating';
 dayjs.extend(relativeTime);
 
 export default function StoreViewGridItem({ product, sx, ...other }) {
+  const { t: translate } = useTranslate();
   const theme = useTheme();
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
@@ -126,7 +127,7 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
         </Box>
 
         {/* Top-Right Glassmorphic Favorite Button */}
-        <Tooltip title={favorite ? 'Remove Favorite' : 'Save Favorite'}>
+        <Tooltip title={favorite ? translate('Remove Favorite') : translate('Add Favorite')}>
           <Box
             sx={{
               position: 'absolute',
@@ -149,7 +150,7 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
               onChange={handleChangeFavorite}
               icon={<FavoriteIcon color="#FFFFFF" />}
               checkedIcon={<FavoriteFilledIcon color="#EF4444" />}
-              inputProps={{ 'aria-label': 'Mark as favorite' }}
+              inputProps={{ 'aria-label': translate('Mark as favorite') }}
               sx={{ p: 0.75 }}
             />
           </Box>
@@ -198,7 +199,7 @@ export default function StoreViewGridItem({ product, sx, ...other }) {
 
           <ProductRating
             ratingNumber={product.attributes.averageRating}
-            label={`${product.attributes.totalReviews} reviews`}
+            label={`${product.attributes.totalReviews} ${translate('reviews')}`}
           />
         </Stack>
       </Card>

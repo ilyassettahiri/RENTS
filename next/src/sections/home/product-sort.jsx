@@ -64,7 +64,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
         }}
       >
         <Box component="span" sx={{ color: 'text.primary' }}>
-          {currentOption?.label || 'Select'}
+          {currentOption?.label ? t(currentOption.label) : t('Select')}
         </Box>
       </Button>
 
@@ -108,7 +108,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
                   '&:last-of-type': { mb: 0 },
                 }}
               >
-                {option.label}
+                {t(option.label)}
                 {isSelected && (
                   <Iconify icon="solar:check-read-bold" width={16} sx={{ color: 'primary.main' }} />
                 )}

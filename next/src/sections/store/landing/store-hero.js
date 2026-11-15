@@ -288,7 +288,7 @@ export default function StoreHero({ StoreData }) {
 
                 <Divider orientation="vertical" flexItem sx={{ mx: 0.5, height: 24, my: 'auto' }} />
 
-                <Tooltip title={isFavorited ? 'Remove Favorite' : 'Add Favorite'}>
+                <Tooltip title={isFavorited ? t('Remove Favorite') : t('Add Favorite')}>
                   <Checkbox
                     color="error"
                     checked={isFavorited}

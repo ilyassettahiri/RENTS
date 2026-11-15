@@ -34,6 +34,9 @@ export default function SearchCategories({
 
   return (
     <Autocomplete
+      clearText={t('Clear')}
+      openText={t('Open')}
+      closeText={t('Close')}
       sx={{ width: 1, ...sx }}
       options={categories.map((cat) => cat.label)}
       getOptionLabel={(option) => option}

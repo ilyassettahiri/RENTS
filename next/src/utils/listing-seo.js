@@ -211,3 +211,15 @@ export function slimListingsForCards(items = []) {
     },
   }));
 }
+
+// The API writes photo alt texts in English: "<title> - <category> for rent in <city> - RENTS.ma".
+// On French pages, rewrite that pattern in French; anything else is returned unchanged.
+export function localizeAltText(alt = '', lang = 'en') {
+  if (lang !== 'fr' || !alt) return alt;
+  const match = alt.match(/^(.*) - ([a-z-]+) for rent in (.+) - RENTS\.ma$/);
+  if (!match) return alt;
+  const [, title, category, city] = match;
+  const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
+  const citySlug = city.trim().toLowerCase().replace(/\s+/g, '-');
+  return `${title} - location de ${categoryFr} ${inCityFr(citySlug)} - RENTS.ma`;
+}

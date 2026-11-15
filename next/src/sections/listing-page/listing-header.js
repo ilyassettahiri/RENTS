@@ -226,7 +226,7 @@ export default function ListingHeader({ tour, seller }) {
             onChange={handleChangeFavorite}
             icon={<FavoriteIcon color="black" width={20} />}
             checkedIcon={<FavoriteFilledIcon color="#FF5630" width={20} />}
-            inputProps={{ 'aria-label': 'favorite icon' }}
+            inputProps={{ 'aria-label': t('Mark as favorite') }}
             sx={{ p: 0.5 }}
           />
         </Box>

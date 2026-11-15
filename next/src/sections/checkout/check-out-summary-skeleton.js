@@ -99,7 +99,7 @@ export default function CheckOutSummarySkeleton({category}) {
             <Box sx={{ textAlign: 'right' }}>
               <Skeleton variant="text" width={100} />
               <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                (VAT included if applicable)
+                {t('(VAT included if applicable)')}
               </Typography>
             </Box>
           </Box>
@@ -190,7 +190,7 @@ export default function CheckOutSummarySkeleton({category}) {
             <Box sx={{ textAlign: 'right' }}>
               <Skeleton variant="text" width={100} />
               <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                (VAT included if applicable)
+                {t('(VAT included if applicable)')}
               </Typography>
             </Box>
           </Box>

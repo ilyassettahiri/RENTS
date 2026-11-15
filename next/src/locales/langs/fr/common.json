@@ -411,5 +411,22 @@
   "Don’t have an account?": "Vous n'avez pas de compte ?",
   "No matches found": "Aucun résultat",
   "These dates are no longer available for this listing. Please choose other dates.": "Ces dates ne sont plus disponibles pour cette annonce. Veuillez choisir d'autres dates.",
-  "Your booking could not be completed. Please check your details and try again.": "Votre réservation n'a pas pu être finalisée. Vérifiez vos informations et réessayez."
+  "Your booking could not be completed. Please check your details and try again.": "Votre réservation n'a pas pu être finalisée. Vérifiez vos informations et réessayez.",
+  "Stores": "Boutiques",
+  "Newest": "Plus récents",
+  "Featured": "En vedette",
+  "Price: High - Low": "Prix : décroissant",
+  "Price: Low - High": "Prix : croissant",
+  "reviews": "avis",
+  "of": "sur",
+  "results found": "résultats trouvés",
+  "(VAT included if applicable)": "(TVA incluse le cas échéant)",
+  "Add Favorite": "Ajouter aux favoris",
+  "Remove Favorite": "Retirer des favoris",
+  "Previous": "Précédent",
+  "Next": "Suivant",
+  "Try resetting your filters or adjusting your search criteria.": "Essayez de réinitialiser les filtres ou de modifier votre recherche.",
+  "Open": "Ouvrir",
+  "Mark as favorite": "Ajouter aux favoris",
+  "Select": "Choisir"
 }

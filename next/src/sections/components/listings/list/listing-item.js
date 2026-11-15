@@ -27,6 +27,7 @@ import { useTranslate } from 'src/locales/use-locales';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
 import Image from 'src/components/image';
+import { CATEGORIES, PLURAL_TO_SINGULAR, inCityFr } from 'src/utils/listing-seo';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import CrudService from 'src/services/cruds-service';
@@ -213,7 +214,7 @@ export default function ListingsItem({ tour }) {
                 onChange={handleChangeFavorite}
                 icon={<Iconify icon="solar:heart-linear" width={20} sx={{ color: 'common.white' }} />}
                 checkedIcon={<Iconify icon="solar:heart-bold" width={20} sx={{ color: 'error.main' }} />}
-                inputProps={{ 'aria-label': 'Mark as favorite' }}
+                inputProps={{ 'aria-label': t('Mark as favorite') }}
                 sx={{ p: 0 }}
               />
             </Box>
@@ -373,6 +374,12 @@ ListingsItem.propTypes = {
 function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({ axis: 'x' });
   const listingHref = getListingHref(category, city, url, paths);
+  // Photo alt text in the page language (was always English, also on French pages).
+  const isFr = paths.home?.startsWith('/fr');
+  const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
+  const photoAlt = isFr
+    ? `${title} - location de ${categoryFr} ${inCityFr(city)} - RENTS.ma`
+    : `${title} - ${category} for rent in ${city} - RENTS.ma`;
 
   // Only the first photo is in the page at first. The others are added when the visitor shows
   // interest in this card (hover, touch or swipe). Before, every photo of every card was sent,
@@ -396,7 +403,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
           >
             {index === 0 || showAllPhotos ? (
               <Image
-                alt={`${title} - ${category} for rent in ${city} - RENTS.ma`}
+                alt={photoAlt}
                 src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
                 ratio={{ xs: '4/3', md: '4/3' }}
               />

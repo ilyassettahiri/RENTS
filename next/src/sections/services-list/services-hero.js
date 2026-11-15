@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import { bgGradient } from 'src/theme/css';
 import Image from 'src/components/image';
+import { useTranslate } from 'src/locales/use-locales';
 
 
 
@@ -16,6 +17,7 @@ import Image from 'src/components/image';
 
 
 export default function ServicesHero({categoryy, htitle, resultsCount, totalCount  }) {
+  const { t } = useTranslate();
 
 
 
@@ -41,7 +43,7 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
             height: '100%',
           }}
         >
-                 <CarouselItem categoryy={categoryy}/>
+                 <CarouselItem categoryy={categoryy} alt={htitle} />
 
         </Box>
 
@@ -87,14 +89,14 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
                         <>
 
 
-                          {resultsCount} of {totalCount} results found
+                          {resultsCount} {t('of')} {totalCount} {t('results found')}
 
                         </>
                       ) : (
                         <>
 
 
-                          {totalCount} results found
+                          {totalCount} {t('results found')}
 
                         </>
                       )}
@@ -125,7 +127,7 @@ ServicesHero.propTypes = {
 
 
 
-function CarouselItem({ categoryy }) {
+function CarouselItem({ categoryy, alt }) {
   const theme = useTheme();
 
   const renderOverlay = (
@@ -177,7 +179,7 @@ function CarouselItem({ categoryy }) {
       >
         {renderOverlay}
         <Image
-          alt={`Hero image for ${categoryy} category`}
+          alt={alt || ''}
           priority
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
           sx={{
@@ -191,6 +193,7 @@ function CarouselItem({ categoryy }) {
 }
 
 CarouselItem.propTypes = {
+  alt: PropTypes.string,
   categoryy: PropTypes.string.isRequired,
 
 };

@@ -73,6 +73,9 @@ export default function SearchKeyword({
 
   return (
     <Autocomplete
+      clearText={t('Clear')}
+      openText={t('Open')}
+      closeText={t('Close')}
       onKeyDown={handleKeyDown}
       ref={autocompleteRef}
       options={Object.keys(keywordCategoryMap)}

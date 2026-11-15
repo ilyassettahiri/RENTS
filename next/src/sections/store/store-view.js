@@ -219,7 +219,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
               <EmptyContent
                 filled
                 title={t('No listings found')}
-                description="Try resetting your filters or adjusting your search criteria."
+                description={t('Try resetting your filters or adjusting your search criteria.')}
                 sx={{ py: 10, my: 3 }}
               />
             )}

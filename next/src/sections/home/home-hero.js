@@ -224,7 +224,7 @@ function ThumbnailItem({ tour, selected, onClick }) {
 
 
         <Image
-          alt={`${tour.label} icon`}
+          alt="" // decorative: the translated category name is shown right next to it
 
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoryiconcover/${tour.value}.svg`}
           sx={{
@@ -324,7 +324,8 @@ function CarouselItem({ categoryy }) {
           {/* Fallback */}
           <img
             src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
-            alt={`${categoryy} category`}
+            // Decorative cover photo (the page H1 describes it); was the English "motorcycles category".
+            alt=""
             style={{ width: '100%', height: '65vh', objectFit: 'cover' }}
             loading="eager"
 

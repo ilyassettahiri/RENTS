@@ -6,6 +6,7 @@ import ButtonBase, { buttonBaseClasses } from '@mui/material/ButtonBase';
 import PropTypes from 'prop-types';
 
 import { stylesMode } from 'src/theme/styles';
+import { useTranslate } from 'src/locales/use-locales';
 import { carouselClasses } from '../classes';
 
 // ----------------------------------------------------------------------
@@ -248,6 +249,7 @@ CarouselArrowFloatButtons.propTypes = {
 // ----------------------------------------------------------------------
 
 export function ArrowButton({ sx, svgIcon, svgSize, options, variant, ...other }) {
+  const { t } = useTranslate();
   const arrowPrev = variant === 'prev';
   const arrowNext = variant === 'next';
 
@@ -272,7 +274,7 @@ export function ArrowButton({ sx, svgIcon, svgSize, options, variant, ...other }
   return (
     <ButtonBase
       className={arrowPrev ? carouselClasses.arrowPrev : carouselClasses.arrowPrev}
-      aria-label={arrowPrev ? 'Prev button' : 'Next button'}
+      aria-label={arrowPrev ? t('Previous') : t('Next')}
       sx={{
         p: 1,
         borderRadius: '50%',

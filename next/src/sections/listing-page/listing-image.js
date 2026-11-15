@@ -8,6 +8,7 @@ import Container from '@mui/material/Container';
 import { paths as getPaths } from 'src/routes/paths';
 import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
+import { localizeAltText } from 'src/utils/listing-seo';
 
 import Image from 'src/components/image';
 import Lightbox, { useLightbox } from 'src/components/lightbox';
@@ -39,7 +40,8 @@ export default function ListingImage({ images, params }) {
   const [slides, setSlides] = useState(
     images.map((slide) => ({
       src: `${process.env.NEXT_PUBLIC_IMAGE_LISTING_LARGE}${slide.picture}`,
-      alttext: slide.alttext || 'Image description not available', // Fallback if alttext is null
+      // API alt texts are English; localizeAltText rewrites them on French pages.
+      alttext: localizeAltText(slide.alttext, currentLang.value) || '',
 
     }))
   );

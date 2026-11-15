@@ -140,7 +140,7 @@ export default function ServiceSearch({
       <IconButton
         color="primary"
         onClick={onSubmit}
-        aria-label="Search"
+        aria-label={t('Search')}
         sx={{
           ml: 1,
           width: 48,
