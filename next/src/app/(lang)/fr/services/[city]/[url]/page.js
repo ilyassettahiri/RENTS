@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl } from 'src/utils/listing-seo';
@@ -8,13 +7,22 @@ import MainLayout from 'src/layouts/main';
 
 import ServicePageView from 'src/sections/service-page/service-page-view';
 
+// Cached page: built on its first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie). Booked dates and favourites are
+// reloaded in the browser by the view, so the calendar is always current.
+export const revalidate = 600;
+
+// No pages are built in advance; without this function Next.js 14 renders them fresh every time.
+export async function generateStaticParams() {
+  return [];
+}
+
 // ----------------------------------------------------------------------
 
 const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getServiceData(url) {
-  const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApiOrThrow(`/services/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/services/${url}`, undefined, 600);
   return data?.data ? data : null;
 }
 

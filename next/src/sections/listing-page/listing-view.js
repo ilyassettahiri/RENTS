@@ -25,6 +25,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 
 
+import { useFreshDetail } from 'src/hooks/use-fresh-detail';
 import ListingHeader from './listing-header';
 
 
@@ -68,7 +69,10 @@ const StorePopularProducts = dynamic(
 );
 
 
-export default function ListingView({ params, listingData}) {
+export default function ListingView({ params, listingData: serverData}) {
+  // Cached page: reload the data in the browser so booked dates and favourites are current.
+  const listingData = useFreshDetail(serverData, `listings/${params?.category}/${params?.url}`);
+
 
   const { category, url } = params;
 

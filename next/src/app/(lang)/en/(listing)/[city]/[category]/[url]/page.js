@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 
 import {
   SITE_URL,
@@ -18,13 +17,22 @@ import MainLayout from 'src/layouts/main';
 
 import ListingView from 'src/sections/listing-page/listing-view';
 
+// Cached page: built on its first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie). Booked dates and favourites are
+// reloaded in the browser by the view, so the calendar is always current.
+export const revalidate = 600;
+
+// No pages are built in advance; without this function Next.js 14 renders them fresh every time.
+export async function generateStaticParams() {
+  return [];
+}
+
 // ----------------------------------------------------------------------
 
 const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getListingData(category, url) {
-  const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApiOrThrow(`/listings/${category}/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/listings/${category}/${url}`, undefined, 600);
   return data?.data ? data : null;
 }
 
@@ -59,7 +67,9 @@ export async function generateMetadata({ params }) {
     `${label} for rent in ${cityName}, Morocco from a verified local partner on RENTS.ma.`
   );
   const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/en/${city}/${category}/${url}`;
+  // Canonical always uses the listing's real city (wrong-city URLs redirect there).
+  const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
+  const pageUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${url}`;
 
   return {
     title,
@@ -83,7 +93,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/${city}/${category}/${url}`,
+        fr: `${SITE_URL}/fr/${canonicalCity}/${category}/${url}`,
         'x-default': pageUrl,
       },
     },
@@ -99,6 +109,14 @@ export default async function ListingPage({ params }) {
   }
 
   const attributes = listingData.data.attributes || {};
+
+  // The same listing under another city (/en/xyz/<category>/<url>) was a duplicate page with
+  // its own canonical: send it to the listing's real city, like activities, tours and services.
+  const realCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-');
+  if (realCity && realCity !== city) {
+    permanentRedirect(`/en/${realCity}/${category}/${url}`);
+  }
+
   const cityName = formatLabel(city);
   const { label, path: categoryPagePath } = getCategoryInfo(category, city);
   const pageUrl = `${SITE_URL}/en/${city}/${category}/${url}`;

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 
 import Box from '@mui/material/Box';
@@ -23,13 +22,22 @@ import MainLayout from 'src/layouts/main';
 
 import StoreView from 'src/sections/store/store-view';
 
+// Cached page: built on its first visit, reused for everyone for 10 minutes, then rebuilt in
+// the background. Public data only (no login cookie). Booked dates and favourites are
+// reloaded in the browser by the view, so the calendar is always current.
+export const revalidate = 600;
+
+// No pages are built in advance; without this function Next.js 14 renders them fresh every time.
+export async function generateStaticParams() {
+  return [];
+}
+
 // ----------------------------------------------------------------------
 
 const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 async function getStoreData(url) {
-  const authToken = cookies().get('authToken')?.value;
-  const { data } = await fetchApiOrThrow(`/stores/${url}`, authToken);
+  const { data } = await fetchApiOrThrow(`/stores/${url}`, undefined, 600);
   return data?.data ? data : null;
 }
 

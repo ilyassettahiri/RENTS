@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo  } from 'react';
+import { useEffect, useState, useCallback, useMemo  } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,7 @@ import ListingHeader from 'src/sections/listing-page/listing-header';
 
 
 import ServicesItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton'; // Assuming you have a skeleton for service items
+import { useFreshDetail } from 'src/hooks/use-fresh-detail';
 
 const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
   ssr: false,
@@ -74,12 +75,20 @@ const Review = dynamic(() => import('src/sections/review/review'), {
 
 
 
-export default function ActivitiePageView({ params, serviceData}) {
+export default function ActivitiePageView({ params, serviceData: serverData}) {
+  // Cached page: reload the data in the browser so booked dates and favourites are current.
+  const serviceData = useFreshDetail(serverData, `activities/${params?.url}`);
+
 
   const { t } = useTranslation();
 
 
   const [favorites, setFavorites] = useState(serviceData?.favorites || []);
+
+  // useState only reads its first value: follow the fresh (logged-in) data when it arrives.
+  useEffect(() => {
+    if (serviceData?.favorites) setFavorites(serviceData.favorites);
+  }, [serviceData]);
 
 
   const { url } = params;
