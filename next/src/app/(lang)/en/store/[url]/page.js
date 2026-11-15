@@ -101,6 +101,30 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// The store view gets the store data inside the page. Each listing photo carried a long alt
+// text (big stores: ~240 KB). Keep every field the filters and sorting use; photos keep only
+// their file name, which is all the cards read.
+function slimStoreListingImages(storeData) {
+  const attributes = storeData?.data?.attributes;
+  if (!attributes?.listings) return storeData;
+  return {
+    ...storeData,
+    data: {
+      ...storeData.data,
+      attributes: {
+        ...attributes,
+        listings: attributes.listings.map((listing) => ({
+          ...listing,
+          attributes: {
+            ...listing.attributes,
+            images: (listing.attributes?.images || []).map(({ picturesmall }) => ({ picturesmall })),
+          },
+        })),
+      },
+    },
+  };
+}
+
 export default async function StorePage({ params }) {
   const { url } = params;
   const storeData = await getStoreData(url);
@@ -209,7 +233,7 @@ export default async function StorePage({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <StoreView params={params} storeData={storeData} />
+      <StoreView params={params} storeData={slimStoreListingImages(storeData)} />
 
       {/* Server-rendered heading, description and rental links (the view above loads in the browser) */}
       <Container component="section" sx={{ pb: { xs: 8, md: 10 } }}>

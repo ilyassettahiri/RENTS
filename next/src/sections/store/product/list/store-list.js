@@ -14,7 +14,7 @@ import StoreViewGridItemSkeleton from '../item/store-view-grid-item-skeleton';
 
 export default function StoreList({ loading, viewMode, products }) {
   const [page, setPage] = useState(1);
-  const itemsPerPage = 30;
+  const itemsPerPage = 24; // was 30; lighter first page on phones
 
   const handleChangePage = (event, value) => {
     setPage(value);

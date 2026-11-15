@@ -255,6 +255,16 @@ StoreViewListItem.propTypes = {
 function CarouselBasic1({ data, category, title, url, city, paths }) {
   const carousel = useCarousel({ autoplay: false });
 
+  // Only the first photo is in the page at first; the others are added when the visitor shows
+  // interest in this card (hover, touch or swipe). Big stores rendered every photo of every card.
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const revealPhotos = useCallback(() => setShowAllPhotos(true), []);
+  const selectedIndex = carousel.dots.selectedIndex;
+
+  useEffect(() => {
+    if (selectedIndex > 0) setShowAllPhotos(true);
+  }, [selectedIndex]);
+
   const getHref = () => {
     if (category === 'services') return `${paths.services.list}/${city}/${url}`;
     if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
@@ -264,16 +274,19 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
   };
 
   return (
-    <>
+    <Box onPointerEnter={revealPhotos} onTouchStart={revealPhotos} onFocus={revealPhotos}>
       <Carousel carousel={carousel}>
         {data.map((item, index) => (
           <Link key={index} href={getHref()} component={RouterLink}>
-            <Image
-              alt={title}
-              src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-              ratio="1/1"
-
-            />
+            {index === 0 || showAllPhotos ? (
+              <Image
+                alt={title}
+                src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
+                ratio="1/1"
+              />
+            ) : (
+              <Box sx={{ pt: '75%', bgcolor: 'grey.200' }} />
+            )}
           </Link>
         ))}
       </Carousel>
@@ -290,7 +303,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
           scale: '0.85',
         }}
       />
-    </>
+    </Box>
   );
 }
 
