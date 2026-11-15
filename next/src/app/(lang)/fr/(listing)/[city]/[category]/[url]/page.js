@@ -12,6 +12,7 @@ import {
   formatLabelFr,
   fetchApiOrThrow,
   listingImageUrl,
+  listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
 } from 'src/utils/listing-seo';
 
@@ -125,9 +126,11 @@ export default async function ListingPage({ params }) {
   const listingTitle = attributes.title?.trim() || `Location de ${label} ${inCityFr(city)}`;
   const description = getDescription(attributes, `Location de ${label} ${inCityFr(city)}.`);
 
-  const images = [attributes.picture, ...(attributes.images || []).map((img) => img?.picture)]
-    .map(listingImageUrl)
-    .filter(Boolean);
+  // First: the small cover photo (attributes.picture). Then the full-size gallery photos.
+  const images = [
+    listingImageUrl(attributes.picture),
+    ...(attributes.images || []).map((img) => listingLargeImageUrl(img?.picture)),
+  ].filter(Boolean);
 
   const seller = attributes.seller?.name
     ? {

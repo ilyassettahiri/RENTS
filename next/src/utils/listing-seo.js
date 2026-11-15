@@ -104,6 +104,17 @@ export function listingPath({ category, city, url }, lang = 'en') {
 }
 
 // Full image URL for a listing picture ("motorcycles/x.webp" or "/images/x.jpg").
+// Full-size listing photos live in listinglarge/ (the gallery uses them). The detail pages put
+// them under the listingsmall/ address, which returned 404 for every photo after the first.
+const LISTING_LARGE_IMAGE_URL =
+  process.env.NEXT_PUBLIC_IMAGE_LISTING_LARGE || 'https://cdn.rents.ma/storage/listinglarge/';
+
+export function listingLargeImageUrl(picture) {
+  if (!picture) return null;
+  if (/^https?:\/\//.test(picture)) return picture;
+  return `${LISTING_LARGE_IMAGE_URL.replace(/\/$/, '')}/${String(picture).replace(/^\//, '')}`;
+}
+
 export function listingImageUrl(picture) {
   if (!picture) return null;
   if (/^https?:\/\//.test(picture)) return picture;

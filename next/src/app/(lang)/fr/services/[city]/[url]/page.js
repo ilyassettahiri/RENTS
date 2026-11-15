@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -103,9 +103,11 @@ export default async function ServicePage({ params }) {
   const serviceTitle = attributes.title?.trim() || `Service ${inCityFr(city)}`;
   const description = getDescription(attributes, `Service ${inCityFr(city)}, Maroc.`);
 
-  const images = [attributes.picture, ...(attributes.images || []).map((img) => img?.picture)]
-    .map(listingImageUrl)
-    .filter(Boolean);
+  // First: the small cover photo (attributes.picture). Then the full-size gallery photos.
+  const images = [
+    listingImageUrl(attributes.picture),
+    ...(attributes.images || []).map((img) => listingLargeImageUrl(img?.picture)),
+  ].filter(Boolean);
 
   const provider = attributes.seller?.name
     ? {
