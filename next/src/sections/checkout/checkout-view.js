@@ -197,7 +197,12 @@ export default function CheckoutView({ params }) {
   };
 
 
+  // Shown above the summary when the booking is refused (dates taken, invalid data, server error).
+  // Before, errors were only logged to the console and the customer saw nothing happen.
+  const [submitError, setSubmitError] = useState('');
+
   const onSubmit = handleSubmit(async (formData) => {
+    setSubmitError('');
     try {
       const payload = new FormData();
 
@@ -230,6 +235,12 @@ export default function CheckoutView({ params }) {
       router.push(`${paths.travel.orderCompleted}/${checkout_id}`);
     } catch (error) {
       console.error('Checkout submission processing failure:', error);
+      setSubmitError(
+        error?.code === 'dates_unavailable'
+          ? t('These dates are no longer available for this listing. Please choose other dates.')
+          : t('Your booking could not be completed. Please check your details and try again.')
+      );
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
 
@@ -329,6 +340,11 @@ export default function CheckoutView({ params }) {
           {/* Sidebar Summary */}
           <Grid xs={12} md={5}>
             <Box sx={{ position: { md: 'sticky' }, }}>
+              {submitError && (
+                <Alert severity="error" sx={{ mb: 3 }}>
+                  {submitError}
+                </Alert>
+              )}
               {isLoading ? (
                 <CheckOutSummarySkeleton category={category} />
               ) : (

@@ -207,8 +207,10 @@ class ListingFrontController extends JsonApiController
 
         $reviewslistings = $listingcategory->review()->orderBy('created_at')->get();
 
+        // Same statuses the checkout's double-booking check treats as taken
+        // (ReservationFrontController::BLOCKING_STATUSES), so the calendar and checkout agree.
         $reservations = $listingcategory->reservation()
-        ->whereIn('status', ['active', 'upcoming'])
+        ->whereIn('status', ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'])
         ->orderBy('reservationstart')
         ->get();
 

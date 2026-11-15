@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V2\Front\ReservationFrontC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
@@ -251,6 +252,16 @@ class ReservationFrontController extends Controller
             return response()->json(['message' => 'Listing not found'], 404);
         }
 
+        // 🚫 Double-booking guard (quick check): refuse before creating any guest user, customer
+        // record or email. The same check runs again under a lock right before the insert.
+        if ($this->hasOverlappingReservation(
+            $listing->id,
+            Carbon::parse($validatedData['reservationstart']),
+            Carbon::parse($validatedData['reservationsend'])
+        )) {
+            return $this->datesUnavailableResponse();
+        }
+
         $sellerId = $listing->user_id; // Vendor/Merchant ID
         $fullName = trim($validatedData['firstName'] . ' ' . $validatedData['lastName']);
 
@@ -311,7 +322,7 @@ class ReservationFrontController extends Controller
         );
 
         // 📝 6. Establish reservation record
-        $reservation = Reservation::create([
+        $reservationData = [
             'seller_id'        => $sellerId,           // Vendor ID
             'customer_id'      => $customer->id,       // Vendor CRM profile
             'user_id'          => $user->id,           // Bound user ID (Guaranteed non-null)
@@ -342,7 +353,24 @@ class ReservationFrontController extends Controller
 
             'reservationstart' => $start->format('Y-m-d H:i:s'),
             'reservationsend'   => $end->format('Y-m-d H:i:s'),
-        ]);
+        ];
+
+        // 🔒 Double-booking guard (locked check): the listing row is locked for this transaction,
+        // so two customers booking the same listing at the same moment are handled one after the
+        // other, and the second one sees the first one's reservation.
+        $reservation = DB::transaction(function () use ($listing, $start, $end, $reservationData) {
+            Listing::whereKey($listing->id)->lockForUpdate()->first();
+
+            if ($this->hasOverlappingReservation($listing->id, $start, $end)) {
+                return null;
+            }
+
+            return Reservation::create($reservationData);
+        });
+
+        if (!$reservation) {
+            return $this->datesUnavailableResponse();
+        }
 
         // 🛰️ Dispatch transaction updates asynchronously
         BroadcastReservationJob::dispatch($reservation);
@@ -411,5 +439,31 @@ class ReservationFrontController extends Controller
             'discount_id'    => $discount->id,
             'discount_value' => (float) $discount->discountvalue,
         ]);
+    }
+
+    /**
+     * Statuses that keep the dates taken. Completed, canceled and rejected reservations free them.
+     */
+    private const BLOCKING_STATUSES = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
+
+    /**
+     * True when another reservation of this listing overlaps [start, end).
+     * Back-to-back bookings are allowed: one ending at 10:00 and the next starting at 10:00.
+     */
+    private function hasOverlappingReservation($listingId, Carbon $start, Carbon $end): bool
+    {
+        return Reservation::where('listing_id', $listingId)
+            ->whereIn('status', self::BLOCKING_STATUSES)
+            ->where('reservationstart', '<', $end->format('Y-m-d H:i:s'))
+            ->where('reservationsend', '>', $start->format('Y-m-d H:i:s'))
+            ->exists();
+    }
+
+    private function datesUnavailableResponse()
+    {
+        return response()->json([
+            'message' => 'These dates are no longer available for this listing. Please choose other dates.',
+            'code'    => 'dates_unavailable',
+        ], 409);
     }
 }
