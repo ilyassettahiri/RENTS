@@ -19,6 +19,7 @@ import TextMaxLine from 'src/components/text-max-line';
 
 
 import { useCarousel } from 'src/components/carousell'; // regular import ✅
+import { useResponsive } from 'src/hooks/use-responsive';
 
 const Carousel = dynamic(() =>
   import('src/components/carousell').then(mod => mod.Carousel),
@@ -44,6 +45,11 @@ export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);
+
+  // The desktop category slider is hidden on phones with CSS, but it was still downloaded,
+  // mounted and initialised there. Mount it only on desktop screens (phones use the simple
+  // scrolling row below). False during the server render and first paint, so no mismatch.
+  const mdUp = useResponsive('up', 'md');
 
 
   const reorderedTours = reorderTours(tours, categoryy);
@@ -126,7 +132,7 @@ export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
 
 
 
-                        {!!reorderedTours.length && (
+                        {mdUp && !!reorderedTours.length && (
                           <Carousel carousel={carouselThumb}>
                             {reorderedTours.map((tour, index) => (
                               <ThumbnailItem
@@ -140,7 +146,9 @@ export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
                         )}
 
 
-                      <CarouselArrowFloatButtons {...carouselThumb.arrows} options={carouselThumb.options} />
+                      {mdUp && (
+                        <CarouselArrowFloatButtons {...carouselThumb.arrows} options={carouselThumb.options} />
+                      )}
 
 
 

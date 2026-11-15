@@ -9,7 +9,6 @@ import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import { paths as getPaths } from 'src/routes/paths';
 import { useQuery } from '@tanstack/react-query';
-import dynamic from 'next/dynamic';
 
 import { useRouter } from 'src/routes/hooks';
 import { useSearchKeyword } from 'src/hooks/use-search-keyword';
@@ -26,30 +25,11 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
-import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
 
 
-const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
-  ssr: false,
-  loading: () => (
-    <Box
-      sx={{
-        columnGap: { xs: 3, md: 3 },
-        display: 'grid',
-        rowGap: { xs: 8, md: 8 },
-        gridTemplateColumns: {
-          xs: 'repeat(1, 1fr)',
-          sm: 'repeat(2, 1fr)',
-          md: 'repeat(4, 1fr)',
-        },
-      }}
-    >
-      {[...Array(8)].map((_, index) => (
-        <ListingsItemSkeleton key={index} />
-      ))}
-    </Box>
-  ),
-});
+// Cards render on the server so visitors and Google see the listings in the first HTML
+// (before, ssr:false sent only 8 grey placeholder boxes). Same as the homepage and category pages.
+import ListingList from 'src/sections/components/listings/list/listings-list';
 
 
 

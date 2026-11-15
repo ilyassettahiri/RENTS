@@ -37,7 +37,7 @@ import StoreHero from './landing/store-hero';
 // ----------------------------------------------------------------------
 
 const VIEW_OPTIONS = [
-  { value: 'grid', icon: <Iconify icon="solar:chip-a-bold-duotone" width={20} /> },
+  { value: 'grid', icon: <Iconify icon="solar:widget-4-bold-duotone" width={20} /> },
   { value: 'list', icon: <Iconify icon="solar:list-bold-duotone" width={20} /> },
 ];
 
@@ -193,7 +193,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
                   }}
                 >
                   {VIEW_OPTIONS.map((option) => (
-                    <ToggleButton key={option.value} value={option.value}>
+                    <ToggleButton key={option.value} value={option.value} aria-label={t(option.value === 'grid' ? 'Grid view' : 'List view')}>
                       {option.icon}
                     </ToggleButton>
                   ))}

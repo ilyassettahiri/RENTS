@@ -428,5 +428,7 @@
   "Try resetting your filters or adjusting your search criteria.": "Essayez de réinitialiser les filtres ou de modifier votre recherche.",
   "Open": "Ouvrir",
   "Mark as favorite": "Ajouter aux favoris",
-  "Select": "Choisir"
+  "Select": "Choisir",
+  "Grid view": "Vue en grille",
+  "List view": "Vue en liste"
 }

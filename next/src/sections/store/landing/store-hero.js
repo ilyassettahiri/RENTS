@@ -288,13 +288,14 @@ export default function StoreHero({ StoreData }) {
 
                 <Divider orientation="vertical" flexItem sx={{ mx: 0.5, height: 24, my: 'auto' }} />
 
-                <Tooltip title={isFavorited ? t('Remove Favorite') : t('Add Favorite')}>
+                <Tooltip title={isFavorited ? t('Remove Favorite') : t('Add Favorite')} describeChild>
                   <Checkbox
                     color="error"
                     checked={isFavorited}
                     onChange={handleChangeFavorite}
                     icon={<FavoriteIcon color="black" />}
                     checkedIcon={<FavoriteFilledIcon color="#EF4444" />}
+                    inputProps={{ 'aria-label': isFavorited ? t('Remove Favorite') : t('Add Favorite') }}
                     sx={{ p: 1 }}
                   />
                 </Tooltip>

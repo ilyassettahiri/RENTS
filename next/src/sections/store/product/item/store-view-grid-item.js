@@ -256,7 +256,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
     <Box onPointerEnter={revealPhotos} onTouchStart={revealPhotos} onFocus={revealPhotos}>
       <Carousel carousel={carousel}>
         {data.map((item, index) => (
-          <Link key={index} href={getHref()} component={RouterLink}>
+          <Link key={index} href={getHref()} component={RouterLink} aria-label={title}>
             {index === 0 || showAllPhotos ? (
               <Image
                 alt={title}
