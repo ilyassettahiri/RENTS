@@ -48,7 +48,7 @@ const PRODUCT_SORT_OPTIONS = [
   { value: 'priceAsc', label: 'Price: Low - High' },
 ];
 
-export default function StoreView({ params }) {
+export default function StoreView({ params, storeData: serverStoreData }) {
   const { t } = useTranslate();
 
   const mobileOpen = useBoolean();
@@ -63,6 +63,10 @@ export default function StoreView({ params }) {
   const { data: storeData, isLoading: isStoreLoading, error: storeError } = useQuery({
     queryKey: ['store', url],
     queryFn: () => CrudService.getStore(url),
+    // The page already fetched the store on the server. Show it right away, so the hero and the
+    // listings are in the server HTML (before, Google saw only loading skeletons). The browser
+    // still reloads fresh data on mount, with the visitor's login for favourites.
+    placeholderData: serverStoreData,
     onError: (error) => {
       console.error('Failed to fetch store data:', error);
     },
@@ -234,6 +238,7 @@ export default function StoreView({ params }) {
 }
 
 StoreView.propTypes = {
+  storeData: PropTypes.object,
   params: PropTypes.shape({
     url: PropTypes.string.isRequired,
   }).isRequired,

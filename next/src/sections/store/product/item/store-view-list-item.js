@@ -64,7 +64,8 @@ export default function StoreViewListItem({ product, ...other }) {
       return `${paths.tours.list}/${city}/${url}`;
     }
     if (category === 'excursions') {
-      return `${paths.excursions.list}/${city}/${url}`;
+      // Excursions have no detail page (and no API): link to the city's tours page instead of a 404.
+      return `${paths.tours.list}/${city}`;
     }
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
@@ -258,7 +259,7 @@ function CarouselBasic1({ data, category, title, url, city, paths }) {
     if (category === 'services') return `${paths.services.list}/${city}/${url}`;
     if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
     if (category === 'tours') return `${paths.tours.list}/${city}/${url}`;
-    if (category === 'excursions') return `${paths.excursions.list}/${city}/${url}`;
+    if (category === 'excursions') return `${paths.tours.list}/${city}`;
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 

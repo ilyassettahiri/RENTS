@@ -53,7 +53,8 @@ const getListingHref = (category, city, url, paths) => {
     return `${paths.tours.list}/${city}/${url}`;
   }
   if (category === 'excursions') {
-    return `${paths.excursions.list}/${city}/${url}`;
+    // Excursions have no detail page (and no API): link to the city's tours page instead of a 404.
+    return `${paths.tours.list}/${city}`;
   }
   if (category === 'activities') {
     return `${paths.activities.list}/${city}/${url}`;
