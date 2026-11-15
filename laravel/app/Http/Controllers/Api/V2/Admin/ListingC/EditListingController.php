@@ -138,6 +138,13 @@ class EditListingController extends Controller
             return response()->json(['error' => 'Listing not found'], 404);
         }
 
+        // Security: only the owner (or a super-admin) may read this listing's edit data. Before, any logged-in
+        // account, including a newly registered customer, could do this for any ID.
+        $authUser = $request->user();
+        if (!$authUser || ((int) $this->listing->user_id !== (int) $authUser->id && !$authUser->hasRole('super-admin'))) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
 
         $this->category = $this->listing->category;
 

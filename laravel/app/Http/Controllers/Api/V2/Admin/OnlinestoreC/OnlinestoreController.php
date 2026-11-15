@@ -498,6 +498,13 @@ class OnlinestoreController extends JsonApiController
             return response()->json(['message' => 'Store not found'], 404);
         }
 
+        // Security: only the owner (or a super-admin) may delete this store. Before, any logged-in
+        // account, including a newly registered customer, could do this for any ID.
+        $authUser = $request->user();
+        if (!$authUser || ((int) $store->user_id !== (int) $authUser->id && !$authUser->hasRole('super-admin'))) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
         try {
             DB::transaction(function () use ($store) {
                 // Unlink associated listings to prevent foreign key errors

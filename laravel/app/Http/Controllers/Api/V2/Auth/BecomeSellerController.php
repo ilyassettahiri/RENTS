@@ -24,6 +24,16 @@ class BecomeSellerController extends Controller
     public function updateSeller(Request $request, $id = null): JsonResponse
     {
         // 1. Resolve user by provided ID or current authenticated bearer token session
+        // Security: a user may only update their own account (super-admins may update any).
+        // Before, any logged-in account could change another user's email, phone and address.
+        $authUser = $request->user();
+        if (!$authUser) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+        if ($id !== null && (int) $id !== (int) $authUser->id && !$authUser->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
         $targetId = $id ?? Auth::id();
         $user = User::find($targetId);
 

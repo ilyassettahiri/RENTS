@@ -255,7 +255,7 @@ class ListingController extends JsonApiController
             $category = $request->input('data.attributes.category');
             $city = strtolower($request->input('data.attributes.city'));
 
-            /*$manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver());
 
             if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
@@ -347,14 +347,14 @@ class ListingController extends JsonApiController
                         Log::error('Image upload and processing failed.', ['error' => $e->getMessage()]);
                     }
                 }
-            }*/
+            }
 
 
 
 
 
 
-            if ($request->hasFile('data.attributes.images')) {
+            /*if ($request->hasFile('data.attributes.images')) {
                 $files = $request->file('data.attributes.images');
 
                 foreach ($files as $index => $file) {
@@ -368,7 +368,7 @@ class ListingController extends JsonApiController
                         $thumb = $relativePath;
                     }
                 }
-            }
+            }*/
 
 
 
@@ -3199,6 +3199,13 @@ class ListingController extends JsonApiController
 
         if (!$listing) {
             return response()->json(['message' => 'Listing not found'], 404);
+        }
+
+        // Security: only the owner (or a super-admin) may delete this listing. Before, any logged-in
+        // account, including a newly registered customer, could do this for any ID.
+        $authUser = $request->user();
+        if (!$authUser || ((int) $listing->user_id !== (int) $authUser->id && !$authUser->hasRole('super-admin'))) {
+            return response()->json(['message' => 'Forbidden'], 403);
         }
 
         // 2. Loop through and delete physical files from DigitalOcean Spaces using the new relation name

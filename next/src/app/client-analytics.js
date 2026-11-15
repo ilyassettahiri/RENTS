@@ -1,6 +1,7 @@
 'use client';
 
 import Script from 'next/script';
+import { useState, useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -9,13 +10,48 @@ const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 // Only an ID shaped like "G-XXXXXXX" goes into the inline script.
 const isValidGaId = (id) => typeof id === 'string' && /^G-[A-Z0-9]+$/.test(id);
 
+// How long to wait after the page has fully loaded before starting Google Analytics.
+const DELAY_AFTER_LOAD_MS = 3000;
+
 // Loads Google Analytics 4 (gtag.js) once for the whole site.
+//
+// It starts a few seconds after the page has loaded (or at the visitor's first click / key
+// press, if sooner) instead of during page start-up: gtag.js cost phones ~0.5s of CPU right
+// when the page was becoming usable. The first page view is still sent, just a little later;
+// a visitor who leaves within the first ~3 seconds may not be counted.
+// (strategy="lazyOnload" was tried first: in this Next.js version it never loaded the script.)
 //
 // Page views on client-side navigation are tracked by GA4 itself
 // ("Enhanced measurement" → "Page changes based on browser history events",
 // on by default). Keep that setting on in Google Analytics.
 export default function ClientAnalytics() {
-  if (!isValidGaId(GA_ID)) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!isValidGaId(GA_ID)) return undefined;
+
+    let timer;
+    const start = () => setReady(true);
+    const startAfterDelay = () => {
+      timer = window.setTimeout(start, DELAY_AFTER_LOAD_MS);
+    };
+
+    if (document.readyState === 'complete') startAfterDelay();
+    else window.addEventListener('load', startAfterDelay, { once: true });
+
+    // An engaged visitor: start right away.
+    window.addEventListener('pointerdown', start, { once: true, passive: true });
+    window.addEventListener('keydown', start, { once: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', startAfterDelay);
+      window.removeEventListener('pointerdown', start);
+      window.removeEventListener('keydown', start);
+    };
+  }, []);
+
+  if (!ready || !isValidGaId(GA_ID)) {
     return null;
   }
 
