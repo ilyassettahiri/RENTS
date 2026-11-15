@@ -430,5 +430,7 @@
   "Mark as favorite": "Ajouter aux favoris",
   "Select": "Choisir",
   "Grid view": "Vue en grille",
-  "List view": "Vue en liste"
+  "List view": "Vue en liste",
+  "Trip": "sortie",
+  "Tour": "visite"
 }

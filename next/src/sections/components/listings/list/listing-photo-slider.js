@@ -13,7 +13,15 @@ import { Carousel, useCarousel, CarouselArrowNumberButtons } from 'src/component
 // The card's swipeable photo slider (Embla + MUI). It is loaded only when a visitor shows
 // interest in a card (hover, touch, focus or a click on the arrows): before that the card shows
 // a plain <img>. Mounting a slider on every card at page load cost phones a lot of CPU time.
-export default function ListingPhotoSlider({ images, href, title, photoAlt, startAt = 0 }) {
+export default function ListingPhotoSlider({
+  images,
+  href,
+  title,
+  photoAlt,
+  startAt = 0,
+  ratio = { xs: '4/3', md: '4/3' },
+  counterSx = { position: 'absolute', bottom: 15, right: 12 },
+}) {
   const carousel = useCarousel({ axis: 'x' });
   const { dotCount, selectedIndex } = carousel.dots;
   const { onClickNext } = carousel.arrows;
@@ -41,7 +49,7 @@ export default function ListingPhotoSlider({ images, href, title, photoAlt, star
             <Image
               alt={photoAlt}
               src={`${process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL}${item.picturesmall}`}
-              ratio={{ xs: '4/3', md: '4/3' }}
+              ratio={ratio}
             />
           </Link>
         ))}
@@ -52,7 +60,7 @@ export default function ListingPhotoSlider({ images, href, title, photoAlt, star
         options={carousel.options}
         totalSlides={dotCount}
         selectedIndex={selectedIndex + 1}
-        sx={{ position: 'absolute', bottom: 15, right: 12 }}
+        sx={counterSx}
       />
     </>
   );
@@ -64,4 +72,7 @@ ListingPhotoSlider.propTypes = {
   title: PropTypes.string.isRequired,
   photoAlt: PropTypes.string.isRequired,
   startAt: PropTypes.number,
+  // Store cards use their own photo shape and a smaller counter.
+  ratio: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  counterSx: PropTypes.object,
 };

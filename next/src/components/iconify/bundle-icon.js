@@ -16,9 +16,62 @@ iconsBundle.forEach(({ prefix, icons, width = 16, height = 16 }) => {
   });
 });
 
-export default function BundleIcon({ icon, size = 20, className, style }) {
+const spriteId = (icon) => `bi-${icon.replace(/[^a-z0-9]+/gi, '-')}`;
+
+// Icons repeated on every listing card. MainLayout draws them once per page in <IconSprite>,
+// and the cards reference them (<use>), instead of repeating ~6 KB of drawing data per card.
+export const CARD_ICONS = [
+  'solar:heart-linear',
+  'solar:heart-bold',
+  'solar:star-bold',
+  'solar:map-point-wave-bold-duotone',
+  'solar:phone-calling-bold-duotone',
+  'logos:whatsapp-icon',
+];
+
+export function IconSprite({ icons = CARD_ICONS }) {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      {icons
+        .filter((icon) => ICONS[icon])
+        .map((icon) => (
+          <symbol
+            key={icon}
+            id={spriteId(icon)}
+            viewBox={`0 0 ${ICONS[icon].width} ${ICONS[icon].height}`}
+            // Icon markup comes from our own bundled icon file, not from user input.
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{ __html: ICONS[icon].body }}
+          />
+        ))}
+    </svg>
+  );
+}
+
+IconSprite.propTypes = {
+  icons: PropTypes.arrayOf(PropTypes.string),
+};
+
+// sprite: reference the copy drawn by <IconSprite> (the icon must be in CARD_ICONS).
+export default function BundleIcon({ icon, size = 20, className, style, sprite = false }) {
   const data = ICONS[icon];
   if (!data) return null;
+
+  if (sprite) {
+    return (
+      <svg
+        viewBox={`0 0 ${data.width} ${data.height}`}
+        width={size}
+        height={size}
+        className={className}
+        style={style}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <use href={`#${spriteId(icon)}`} />
+      </svg>
+    );
+  }
 
   return (
     <svg
@@ -42,4 +95,5 @@ BundleIcon.propTypes = {
   size: PropTypes.number,
   className: PropTypes.string,
   style: PropTypes.object,
+  sprite: PropTypes.bool,
 };

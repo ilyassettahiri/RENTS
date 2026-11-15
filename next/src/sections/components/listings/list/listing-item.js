@@ -219,7 +219,7 @@ export default function ListingsItem({ tour }) {
               aria-pressed={favorite}
               aria-label={t('Mark as favorite')}
             >
-              <BundleIcon icon={favorite ? 'solar:heart-bold' : 'solar:heart-linear'} size={20} />
+              <BundleIcon sprite icon={favorite ? 'solar:heart-bold' : 'solar:heart-linear'} size={20} />
             </button>
           </div>
         </div>
@@ -233,7 +233,7 @@ export default function ListingsItem({ tour }) {
           {/* Real rating only when there are reviews; otherwise "New" (it used to show a fake 5.0) */}
           {hasRating ? (
             <span className={styles.rating}>
-              <BundleIcon icon="solar:star-bold" size={16} className={styles.star} />
+              <BundleIcon sprite icon="solar:star-bold" size={16} className={styles.star} />
               {parseFloat(averageRating).toFixed(1)}
             </span>
           ) : (
@@ -246,7 +246,7 @@ export default function ListingsItem({ tour }) {
         {/* Location & contact */}
         <div className={styles.footerRow}>
           <div className={styles.city}>
-            <BundleIcon icon="solar:map-point-wave-bold-duotone" size={20} className={styles.cityIcon} />
+            <BundleIcon sprite icon="solar:map-point-wave-bold-duotone" size={20} className={styles.cityIcon} />
             <span className={styles.cityName}>{capitalizeFirstLetter(city)}</span>
           </div>
 
@@ -258,7 +258,7 @@ export default function ListingsItem({ tour }) {
               aria-expanded={callOpen}
               onClick={() => setCallOpen((open) => !open)}
             >
-              <BundleIcon icon="solar:phone-calling-bold-duotone" size={20} />
+              <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={20} />
             </button>
 
             <button
@@ -267,12 +267,12 @@ export default function ListingsItem({ tour }) {
               aria-label={t('WhatsApp seller')}
               onClick={handleWhatsApp}
             >
-              <BundleIcon icon="logos:whatsapp-icon" size={18} />
+              <BundleIcon sprite icon="logos:whatsapp-icon" size={18} />
             </button>
 
             {callOpen && (
               <div className={styles.callBox} role="dialog" aria-label={t('Call seller')}>
-                <BundleIcon icon="solar:phone-calling-bold-duotone" size={22} className={styles.callIcon} />
+                <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={22} className={styles.callIcon} />
                 <a href={`tel:${phone}`} className={styles.callNumber}>
                   {phone}
                 </a>

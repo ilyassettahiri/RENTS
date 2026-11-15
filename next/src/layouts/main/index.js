@@ -10,6 +10,8 @@ import Box from '@mui/material/Box';
 import { useBoolean } from 'src/hooks/use-boolean';
 import Nav from 'src/layouts/account/nav';
 
+import { IconSprite } from 'src/components/iconify/bundle-icon';
+
 import { HEADER } from '../config-layout';
 import Header from './header';
 import Footer from './footer';
@@ -38,6 +40,9 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
       }}
       {...other}
     >
+      {/* Card icons drawn once per page; listing cards reference them (see bundle-icon.js) */}
+      <IconSprite />
+
       <Header headerOnDark={headerOnDark} onOpenNav={handleOpenNav} headerColor={headerColor} />
 
       {/* Synchronized account menu drawer */}

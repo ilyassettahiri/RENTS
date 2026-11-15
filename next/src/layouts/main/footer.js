@@ -1,26 +1,26 @@
 'use client';
 
-import PropTypes from 'prop-types';
-import { useContext } from 'react';
-import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
-import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import { alpha } from '@mui/material/styles';
-
 import { useTranslate } from 'src/locales/use-locales';
-import { AuthContext } from 'src/context/AuthContextProvider';
-import Image from 'src/components/image';
-import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
 import EmailIcon from 'src/assets/icons/EmailIcon';
+import LocationIcon from 'src/assets/icons/LocationIcon';
 
-// ----------------------------------------------------------------------
+import styles from './footer.module.css';
+
+// Site footer, rebuilt as plain HTML + CSS (same look as the previous MUI footer).
+// It is on every page: with MUI it ran ~40 styled components on every visit for static links.
+
+const STATIC_URL = process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL;
+
+const SOCIAL_LINKS = [
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61556972157814', icon: 'facebook' },
+  { name: 'Instagram', href: 'https://www.instagram.com/rents.ma', icon: 'instagram' },
+  { name: 'Pinterest', href: 'https://www.pinterest.com/rents025', icon: 'pinterest' },
+  { name: 'Twitter', href: 'https://x.com/rents0ma', icon: 'twitter' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/rents-ma', icon: 'linkedin' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@RENTS-ma', icon: 'youtube' },
+];
 
 export default function Footer() {
   const { t } = useTranslate();
@@ -36,251 +36,96 @@ export default function Footer() {
   ];
 
   return (
-    <Box
-      component="footer"
-      sx={{
-        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.05),
-        borderTop: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
-        borderTopLeftRadius: { xs: 20, md: 32 },
-        borderTopRightRadius: { xs: 20, md: 32 },
-        pt: { xs: 5, md: 8 },
-        pb: { xs: 10, md: 5 }, // Extra bottom clearance for mobile navigation bars
-        mt: 8,
-        overflow: 'hidden', // Prevents horizontal scroll leaks
-      }}
-    >
-      <Container maxWidth="false" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
-        <Grid container spacing={{ xs: 4, sm: 4, md: 6 }} justifyContent="space-between">
-          {/* Column 1: Social & Payment Methods */}
-          <Grid item xs={12} sm={6} md={4}>
-            <Stack spacing={2}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
-                {t('Connect with us') || 'Connect With Us'}
-              </Typography>
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.columns}>
+          {/* Social & payment methods */}
+          <div className={styles.column}>
+            <h6 className={styles.heading}>{t('Connect with us') || 'Connect With Us'}</h6>
 
-              <SocialMediaIcons />
+            <div className={styles.social}>
+              {SOCIAL_LINKS.map((social) => (
+                <a key={social.icon} href={social.href} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={`${STATIC_URL}/socialicon/${social.icon}.webp`}
+                    alt={social.name}
+                    width={35}
+                    height={35}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ))}
+            </div>
 
-              <Box sx={{ pt: 1 }}>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    color: 'text.secondary',
-                    letterSpacing: 0.5,
-                    display: 'block',
-                    mb: 1,
-                  }}
-                >
-                  {t('Accepted Payment Methods') || 'Accepted Payment Methods'}
-                </Typography>
-                <Image
-                  alt="Payment Methods"
-                  src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/payment.png`}
-                  sx={{
-                    width: '100%',
-                    maxWidth: 200,
-                    height: 'auto',
-                    opacity: 0.9,
-                  }}
-                />
-              </Box>
-            </Stack>
-          </Grid>
+            <div className={styles.payment}>
+              <span className={styles.caption}>
+                {t('Accepted Payment Methods') || 'Accepted Payment Methods'}
+              </span>
+              <img
+                className={styles.paymentImg}
+                src={`${STATIC_URL}/payment.png`}
+                alt="Payment Methods"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
 
-          {/* Column 2: Quick Links */}
-          <Grid item xs={12} sm={6} md={3}>
-            <Stack spacing={2}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
-                {t('Important links') || 'Important Links'}
-              </Typography>
+          {/* Quick links */}
+          <div className={`${styles.column} ${styles.columnNarrow}`}>
+            <h6 className={styles.heading}>{t('Important links') || 'Important Links'}</h6>
+            <nav className={styles.links}>
+              {links.map((link) => (
+                <a key={link.href} href={link.href} className={styles.link}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
-              <Stack spacing={1.25}>
-                {links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    underline="none"
-                    sx={{
-                      typography: 'body2',
-                      fontWeight: 500,
-                      color: 'text.secondary',
-                      transition: 'all 0.2s ease-in-out',
-                      '&:hover': {
-                        color: 'primary.main',
-                        transform: 'translateX(4px)',
-                      },
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </Stack>
-            </Stack>
-          </Grid>
+          {/* Contact information */}
+          <div className={`${styles.column} ${styles.columnWide}`}>
+            <h6 className={styles.heading}>{t('Contact Information') || 'Contact Information'}</h6>
 
-          {/* Column 3: Contact Info */}
-          <Grid item xs={12} sm={12} md={4}>
-            <Stack spacing={2}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: { xs: '1rem', md: '1.125rem' } }}>
-                {t('Contact Information') || 'Contact Information'}
-              </Typography>
+            <div className={styles.contact}>
+              <h6 className={styles.company}>RENTS S.A.R.L</h6>
 
-              <Stack spacing={1.5}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
-                  RENTS S.A.R.L
-                </Typography>
+              <div className={`${styles.contactRow} ${styles.contactRowTop}`}>
+                <span className={styles.iconBox}>
+                  <LocationIcon width={15} height={15} />
+                </span>
+                <p className={styles.address}>Tamraght, Agadir 80023, Morocco</p>
+              </div>
 
-                {/* Address */}
-                <Stack direction="row" spacing={1.25} alignItems="flex-start">
-                  <Box
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      borderRadius: '50%',
-                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-                      color: 'primary.main',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      mt: 0.1,
-                    }}
-                  >
-                    <LocationIcon width={15} height={15} />
-                  </Box>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, wordBreak: 'break-word' }}>
-                    Tamraght, Agadir 80023, Morocco
-                  </Typography>
-                </Stack>
+              <div className={styles.contactRow}>
+                <span className={styles.iconBox}>
+                  <PhoneIcon width={14} height={14} />
+                </span>
+                <a href="tel:+212673044836" className={styles.contactLink}>
+                  +212 673-044836
+                </a>
+              </div>
 
-                {/* Phone */}
-                <Stack direction="row" spacing={1.25} alignItems="center">
-                  <Box
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      borderRadius: '50%',
-                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-                      color: 'primary.main',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <PhoneIcon width={14} height={14} />
-                  </Box>
-                  <Typography
-                    component="a"
-                    href="tel:+212673044836"
-                    variant="body2"
-                    sx={{
-                      color: 'text.secondary',
-                      textDecoration: 'none',
-                      fontWeight: 600,
-                      '&:hover': { color: 'primary.main' },
-                    }}
-                  >
-                    +212 673-044836
-                  </Typography>
-                </Stack>
+              <div className={styles.contactRow}>
+                <span className={styles.iconBox}>
+                  <EmailIcon width={14} height={14} />
+                </span>
+                {/* Was href="tel:…" (tapping the email started a phone call) */}
+                <a href="mailto:contact@rents.ma" className={styles.contactLink}>
+                  contact@rents.ma
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                {/* Phone */}
-                <Stack direction="row" spacing={1.25} alignItems="center">
-                  <Box
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      borderRadius: '50%',
-                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-                      color: 'primary.main',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <EmailIcon width={14} height={14} />
-                  </Box>
-                  <Typography
-                    component="a"
-                    href="tel:+212673044836"
-                    variant="body2"
-                    sx={{
-                      color: 'text.secondary',
-                      textDecoration: 'none',
-                      fontWeight: 600,
-                      '&:hover': { color: 'primary.main' },
-                    }}
-                  >
-                    contact@rents.ma
-                  </Typography>
-                </Stack>
+        <hr className={styles.divider} />
 
-              </Stack>
-            </Stack>
-          </Grid>
-        </Grid>
-
-        <Divider sx={{ borderStyle: 'dashed', my: { xs: 3.5, md: 5 } }} />
-
-        {/* Bottom Sub-Footer */}
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          alignItems="center"
-          justifyContent="center"
-          spacing={1.5}
-        >
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-            © {currentYear} RENTS S.A.R.L. {t('allRightsReserved') || 'All rights reserved.'}
-          </Typography>
-
-
-        </Stack>
-      </Container>
-    </Box>
+        <p className={styles.copyright}>
+          © {currentYear} RENTS S.A.R.L. {t('allRightsReserved') || 'All rights reserved.'}
+        </p>
+      </div>
+    </footer>
   );
 }
-
-// ----------------------------------------------------------------------
-
-export function ListDesktop({ list }) {
-  const { handleCategoryClick } = useContext(AuthContext);
-  const { t } = useTranslate();
-
-  const handleClick = (category) => {
-    if (handleCategoryClick) {
-      handleCategoryClick(category);
-    }
-  };
-
-  return (
-    <Stack spacing={1} alignItems="flex-start">
-      {list.items?.map((link) => (
-        <Typography
-          key={link.title}
-          variant="body2"
-          onClick={() => handleClick(link.value)}
-          sx={{
-            color: 'text.secondary',
-            cursor: 'pointer',
-            transition: 'color 0.2s',
-            '&:hover': {
-              color: 'primary.main',
-            },
-          }}
-        >
-          {t(link.title)}
-        </Typography>
-      ))}
-    </Stack>
-  );
-}
-
-ListDesktop.propTypes = {
-  list: PropTypes.shape({
-    items: PropTypes.array,
-    subheader: PropTypes.string,
-  }),
-};

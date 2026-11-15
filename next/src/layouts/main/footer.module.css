@@ -1,0 +1,220 @@
+/* Site footer. Plain CSS (no MUI/emotion) with the same look as the previous MUI footer:
+   values measured from the rendered MUI version (phone sizes first, desktop from 900px). */
+
+.footer {
+  margin-top: 64px;
+  padding: 40px 0 80px; /* extra bottom space for the mobile call / WhatsApp bar */
+  overflow: hidden;
+  background: rgba(69, 79, 91, 0.05);
+  border-top: 1px solid rgba(69, 79, 91, 0.12);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.container {
+  padding: 0 20px;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.column {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 2.3;
+  color: #212b36;
+}
+
+/* Social icons */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social img {
+  display: block;
+  width: 35px;
+  height: 35px;
+}
+
+.payment {
+  padding-top: 8px;
+}
+
+.caption {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #454f5b;
+}
+
+.paymentImg {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  opacity: 0.9;
+}
+
+/* Links */
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.link {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #454f5b;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.link:hover {
+  color: #1e90ff;
+  transform: translateX(4px);
+}
+
+/* Contact */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.company {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 32.2px;
+  color: #212b36;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contactRowTop {
+  align-items: flex-start;
+}
+
+.iconBox {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e90ff;
+  background: rgba(30, 144, 255, 0.03);
+}
+
+.address {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #454f5b;
+  word-break: break-word;
+}
+
+.contactLink {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  color: #454f5b;
+  text-decoration: none;
+}
+
+.contactLink:hover {
+  color: #1e90ff;
+}
+
+.divider {
+  margin: 28px 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(69, 79, 91, 0.2);
+}
+
+.copyright {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #454f5b;
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .column {
+    flex-basis: calc(50% - 16px);
+  }
+
+  .columnWide {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .footer {
+    padding: 64px 0 40px;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+  }
+
+  .container {
+    padding: 0 32px;
+  }
+
+  .columns {
+    gap: 48px;
+  }
+
+  /* 4 / 3 / 4 columns, like the MUI grid */
+  .column {
+    flex: 0 1 calc(33.333% - 32px);
+  }
+
+  .columnNarrow {
+    flex-basis: calc(25% - 32px);
+  }
+
+  .columnWide {
+    flex-basis: calc(33.333% - 32px);
+  }
+
+  .heading {
+    font-size: 18px;
+  }
+
+  .divider {
+    margin: 40px 0;
+  }
+}

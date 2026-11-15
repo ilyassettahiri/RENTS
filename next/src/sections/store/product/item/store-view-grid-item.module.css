@@ -1,0 +1,187 @@
+/* Store grid card. Plain CSS (no MUI/emotion) with the same look as the previous MUI card:
+   values measured from the rendered MUI version. */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(69, 79, 91, 0.12);
+  box-shadow: 0 0 2px 0 rgba(69, 79, 91, 0.2), 0 12px 24px -4px rgba(69, 79, 91, 0.12);
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(30, 144, 255, 0.24);
+  box-shadow: 0 16px 32px -4px rgba(0, 0, 0, 0.1);
+}
+
+.price {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 9;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 9;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease;
+}
+
+.heart:hover {
+  transform: scale(1.1);
+}
+
+.heart:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid #1e90ff;
+  outline-offset: 2px;
+}
+
+/* ---- Photo ---- */
+
+.media {
+  position: relative;
+  overflow: hidden;
+}
+
+.photoLink {
+  display: block;
+}
+
+/* The MUI card showed a square photo */
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f4f6f8;
+}
+
+.counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  scale: 0.85;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  background: rgba(16, 16, 16, 0.7);
+  border-radius: 6.4px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.counterLabel {
+  margin: 0 1.6px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.6px;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+/* ---- Body ---- */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #454f5b;
+}
+
+.titleLink {
+  color: #212b36;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.titleLink:hover {
+  color: #1e90ff;
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 32.2px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+}
+
+.stars {
+  display: flex;
+}
+
+.starOn {
+  color: #faaf00;
+}
+
+.starOff {
+  color: rgba(69, 79, 91, 0.48);
+}
+
+.ratingLabel {
+  font-size: 12px;
+  line-height: 18px;
+  color: #454f5b;
+}

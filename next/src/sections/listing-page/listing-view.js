@@ -16,7 +16,6 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
 
 
 
@@ -26,6 +25,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 
 import { useFreshDetail } from 'src/hooks/use-fresh-detail';
+import LazyWhenVisible from 'src/components/lazy-when-visible';
 import ListingHeader from './listing-header';
 
 
@@ -34,17 +34,13 @@ import ListingImage from './listing-image';
 
 
 import ListingForm from './listing-form';
+// Description, specifications and FAQ render on the server: they were browser-only (ssr:false),
+// so the listing's description, the most unique text on the page, was missing from the HTML.
+import ListingSummary from './listing-summary';
+import Qa from './qa';
 
 
-const ListingSummary = dynamic(() => import('src/sections/listing-page/listing-summary'), {
-  ssr: false,
-  loading: () => <div style={{ height: 250 }} />, // Or a custom skeleton loader
-});
 
-const Qa = dynamic(() => import('src/sections/listing-page/qa'), {
-  ssr: false,
-  loading: () => <div style={{ height: 200 }} />,
-});
 
 const ListingsCarousel = dynamic(() => import('src/sections/home/listings-carousel'), {
   ssr: false,
@@ -135,23 +131,38 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
-                  <Grid container columnSpacing={8} rowSpacing={5} sx={{ mt: { xs: 1, md: 3 } }}>
-
-                    {/* MAIN LEFT COLUMN (Desktop Layout Preserved Intact) */}
-                    <Grid item xs={12} md={7} lg={8}>
+                  {/* One booking form, placed by CSS grid: under the header on phones, in the right
+                      column on desktop. There used to be two forms (one hidden by CSS), and both
+                      were mounted and run on every visit. */}
+                  <Box
+                    sx={{
+                      mt: { xs: 1, md: 3 },
+                      display: 'grid',
+                      columnGap: 8,
+                      gridTemplateColumns: {
+                        xs: 'minmax(0, 1fr)',
+                        md: 'minmax(0, 7fr) minmax(0, 5fr)',
+                        lg: 'minmax(0, 8fr) minmax(0, 4fr)',
+                      },
+                      gridTemplateAreas: {
+                        xs: '"header" "form" "content"',
+                        md: '"header form" "content form"',
+                      },
+                    }}
+                  >
+                    <Box sx={{ gridArea: 'header', minWidth: 0 }}>
                       <ListingHeader
                         tour={listingData.data}
                         seller={memoizedListingData.seller}
                       />
-
-
-
                       <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+                    </Box>
 
-                      <Box sx={{ display: { xs: 'block', md: 'none' }, my: 10 }}>
-                        <ListingForm tour={listingData.data} />
-                      </Box>
+                    <Box sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 } }}>
+                      <ListingForm tour={listingData.data} />
+                    </Box>
 
+                    <Box sx={{ gridArea: 'content', minWidth: 0 }}>
                       <ListingSummary
                         specifications={memoizedListingData.specifications}
                         description={memoizedListingData.description}
@@ -159,14 +170,8 @@ export default function ListingView({ params, listingData: serverData}) {
                       />
 
                       <Qa qas={listingData.data} />
-                    </Grid>
-
-                    {/* RIGHT SIDEBAR COLUMN (Form shown ONLY on Desktop) */}
-                    <Grid item xs={12} md={5} lg={4} sx={{ display: { xs: 'none', md: 'block' } }}>
-                      <ListingForm tour={listingData.data} />
-                    </Grid>
-
-                  </Grid>
+                    </Box>
+                  </Box>
 
 
 
@@ -178,17 +183,21 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
-                  <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 15 }} />
+                  {/* Google Map, reviews and recommendations load when the visitor scrolls near them */}
+                  <LazyWhenVisible minHeight={300}>
+                    <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 15 }} />
+                  </LazyWhenVisible>
 
 
 
-                  <Review
-                    category={category}
-                    url={url}
-                    reviews={memoizedListingData.reviewsListings}
-                    seller={memoizedListingData.seller}
-
-                  />
+                  <LazyWhenVisible minHeight={200}>
+                    <Review
+                      category={category}
+                      url={url}
+                      reviews={memoizedListingData.reviewsListings}
+                      seller={memoizedListingData.seller}
+                    />
+                  </LazyWhenVisible>
 
 
 
@@ -204,7 +213,9 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
-                  <ListingsCarousel tours={memoizedListingData.recentListings} title={t('Recommendedforyou')} />
+                  <LazyWhenVisible minHeight={200}>
+                    <ListingsCarousel tours={memoizedListingData.recentListings} title={t('Recommendedforyou')} />
+                  </LazyWhenVisible>
 
 
 
@@ -213,18 +224,20 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
-                <StorePopularProducts
-                  recentListingsMarrakech={listingData?.data?.attributes?.recentlistingsmarrakech}
-                  recentListingsAgadir={listingData?.data?.attributes?.recentlistingsagadir}
-                  recentListingsCasablanca={listingData?.data?.attributes?.recentlistingscasablanca}
-                  recentListingsTanger={listingData?.data?.attributes?.recentlistingstanger}
-                  recentListingsRabat={listingData?.data?.attributes?.recentlistingsrabat}
-                  recentListingsTaghazout={listingData?.data?.attributes?.recentlistingstaghazout}
-                  recentListingsTamraght={listingData?.data?.attributes?.recentlistingstamraght}
-                  recentListingsEssaouira={listingData?.data?.attributes?.recentlistingsessaouira}
-                  recentListingsOuarzazate={listingData?.data?.attributes?.recentlistingsouarzazate}
-                  recentListingsImsouane={listingData?.data?.attributes?.recentlistingsimsouane}
-                />
+                <LazyWhenVisible minHeight={50}>
+                  <StorePopularProducts
+                    recentListingsMarrakech={listingData?.data?.attributes?.recentlistingsmarrakech}
+                    recentListingsAgadir={listingData?.data?.attributes?.recentlistingsagadir}
+                    recentListingsCasablanca={listingData?.data?.attributes?.recentlistingscasablanca}
+                    recentListingsTanger={listingData?.data?.attributes?.recentlistingstanger}
+                    recentListingsRabat={listingData?.data?.attributes?.recentlistingsrabat}
+                    recentListingsTaghazout={listingData?.data?.attributes?.recentlistingstaghazout}
+                    recentListingsTamraght={listingData?.data?.attributes?.recentlistingstamraght}
+                    recentListingsEssaouira={listingData?.data?.attributes?.recentlistingsessaouira}
+                    recentListingsOuarzazate={listingData?.data?.attributes?.recentlistingsouarzazate}
+                    recentListingsImsouane={listingData?.data?.attributes?.recentlistingsimsouane}
+                  />
+                </LazyWhenVisible>
 
         </Container>
 
