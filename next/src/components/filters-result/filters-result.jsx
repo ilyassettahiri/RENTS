@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import PropTypes from 'prop-types';
 import Iconify from 'src/components/iconify';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -11,6 +12,7 @@ export const chipProps = {
 };
 
 export function FiltersResult({ totalResults, onReset, sx, children }) {
+  const { t } = useTranslate();
   return (
     <Box sx={sx}>
 
@@ -23,7 +25,7 @@ export function FiltersResult({ totalResults, onReset, sx, children }) {
           onClick={onReset}
           startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
         >
-          Clear
+          {t('Clear')}
         </Button>
       </Box>
     </Box>

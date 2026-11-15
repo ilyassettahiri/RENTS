@@ -28,7 +28,11 @@ const chipStyle = {
 };
 
 export function ProductFiltersResult({ filters, totalResults, sx }) {
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
+  // Price filter values are in the currency shown on the page.
+  const cur = currentLang?.value === 'fr' ? '€' : '$';
+  const ratingCutoff =
+    { up4Star: 4, up3Star: 3, up2Star: 2, up1Star: 1 }[filters.state.rating] || filters.state.rating;
 
   const handleRemoveCategory = () => {
     filters.setState({ category: 'all' });
@@ -45,13 +49,13 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
   const priceLabel = (() => {
     const { start, end } = filters.state.priceRange;
     if (start !== 0 && end !== 0) {
-      return `$${start} - $${end}`;
+      return `${start} ${cur} - ${end} ${cur}`;
     }
     if (start !== 0) {
-      return `> $${start}`;
+      return `> ${start} ${cur}`;
     }
     if (end !== 0) {
-      return `< $${end}`;
+      return `< ${end} ${cur}`;
     }
     return '';
   })();
@@ -72,7 +76,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
       <FiltersBlock label={t('Rating:')} isShow={!!filters.state.rating}>
         <Chip
           sx={chipStyle}
-          label={`${filters.state.rating} Stars & Up`}
+          label={`${ratingCutoff} ${t('& Up')}`}
           onDelete={handleRemoveRating}
         />
       </FiltersBlock>

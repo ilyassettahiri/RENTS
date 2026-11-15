@@ -37,8 +37,7 @@ export default function NotFoundView() {
               {t('Oops! Page Not Found')}
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              Sorry, we couldn’t find the page you’re looking for. It may have
-              been moved or deleted.
+              {t('Sorry, we couldn’t find the page you’re looking for. It may have been moved or deleted.')}
             </Typography>
             <Button
               component={RouterLink}

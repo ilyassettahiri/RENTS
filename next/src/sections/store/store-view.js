@@ -49,7 +49,7 @@ const PRODUCT_SORT_OPTIONS = [
 ];
 
 export default function StoreView({ params, storeData: serverStoreData }) {
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
 
   const mobileOpen = useBoolean();
   const { url } = params;
@@ -93,7 +93,16 @@ export default function StoreView({ params, storeData: serverStoreData }) {
     }
   }, []);
 
-  const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy });
+  // Categories present in this store, so the filter only offers those.
+  const availableCategories = useMemo(
+    () => [...new Set(extractedListings.map((item) => item.attributes?.category).filter(Boolean))],
+    [extractedListings]
+  );
+
+  // Prices are shown in USD (en) / EUR (fr) at 1 MAD = 0.1; the price filter uses the same unit.
+  const priceRate = currentLang.value === 'en' || currentLang.value === 'fr' ? 0.1 : 1;
+
+  const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy, priceRate });
 
   const canReset =
     filters.state.rating !== '' ||
@@ -132,6 +141,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
               open={mobileOpen.value}
               onClose={mobileOpen.onFalse}
               options={opts}
+              availableCategories={availableCategories}
             />
           </Box>
 
@@ -244,7 +254,7 @@ StoreView.propTypes = {
   }).isRequired,
 };
 
-function applyFilter({ inputData, filters, sortBy }) {
+function applyFilter({ inputData, filters, sortBy, priceRate = 1 }) {
   const { category, priceRange = { start: 0, end: 0 }, rating = '' } = filters.state;
 
   const min = priceRange.start;
@@ -267,14 +277,16 @@ function applyFilter({ inputData, filters, sortBy }) {
   }
 
   // Category Filter
+  // (read product.category, which does not exist: choosing a category hid every listing)
   if (category !== 'all') {
-    filtered = filtered.filter((product) => product.category === category);
+    filtered = filtered.filter((product) => product.attributes?.category === category);
   }
 
   // Price Filter
   if (min !== 0 || max !== 0) {
     filtered = filtered.filter((product) => {
-      const price = Number(product.attributes.price);
+      // Compare in the currency shown on the page (the raw price is in MAD).
+      const price = Number(product.attributes.price) * priceRate;
       return (min === 0 || price >= min) && (max === 0 || price <= max);
     });
   }
@@ -288,7 +300,8 @@ function applyFilter({ inputData, filters, sortBy }) {
         if (value === 'up2Star') return 2;
         return 1;
       };
-      return product.totalRatings > convertRating(rating);
+      // (read product.totalRatings, which does not exist: choosing a rating hid every listing)
+      return Number(product.attributes?.averageRating || 0) >= convertRating(rating);
     });
   }
 

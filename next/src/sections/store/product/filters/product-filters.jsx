@@ -1,244 +1,188 @@
 'use client';
 
-import React, { useCallback, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import Box from '@mui/material/Box';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
-import Stack from '@mui/material/Stack';
-import Drawer from '@mui/material/Drawer';
-import Collapse from '@mui/material/Collapse';
-import Typography from '@mui/material/Typography';
-import Badge from '@mui/material/Badge';
-import IconButton from '@mui/material/IconButton';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
-import { alpha } from '@mui/material/styles';
+import { useState, useEffect, Fragment } from 'react';
+import { createPortal } from 'react-dom';
 
-import FilterPrice from 'src/sections/store/product/filters/filter-price';
-import Scrollbar from 'src/components/scrollbar';
-import Iconify from 'src/components/iconify';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { useTranslate } from 'src/locales/use-locales';
 
-// ----------------------------------------------------------------------
+import BundleIcon from 'src/components/iconify/bundle-icon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 
-export default function ProductFilters({ open, onClose, canReset, filters, options }) {
-  const { t } = useTranslate();
+import styles from './product-filters.module.css';
 
-  const mdUp = useResponsive('up', 'md');
+// Store filters, rebuilt as plain HTML + CSS (same look as the previous MUI sidebar).
+// - Desktop: the sidebar is in the server HTML (it used to appear only after the page's
+//   JavaScript had checked the screen size, which moved the page around).
+// - Phones: the same panel slides in from the right when "Filtres" is tapped.
+// - Only categories that exist in this store are offered (the list had 15, and "All" twice).
+// - Prices are typed in the currency shown on the page (€ on French pages, $ on English).
 
-  const handleCategory = useCallback((value) => filters.setState({ category: value }), [filters]);
-  const handleRating = useCallback((value) => filters.setState({ rating: value }), [filters]);
+const RATING_CUTOFF = { up4Star: 4, up3Star: 3, up2Star: 2, up1Star: 1 };
 
-  const handleStart = useCallback(
-    (e) => {
-      const start = Number(e.target.value);
-      filters.setState({ priceRange: { start, end: filters.state.priceRange.end } });
-    },
-    [filters]
+export default function ProductFilters({
+  open,
+  onClose,
+  canReset,
+  filters,
+  options,
+  availableCategories,
+}) {
+  const { t, currentLang } = useTranslate();
+  const currencySymbol = currentLang.value === 'fr' ? '€' : '$';
+
+  const categories = options.categories.filter(
+    ({ value }) =>
+      value !== 'all' && (!availableCategories || availableCategories.includes(value))
   );
 
-  const handleEnd = useCallback(
-    (e) => {
-      const end = Number(e.target.value);
-      filters.setState({ priceRange: { start: filters.state.priceRange.start, end } });
-    },
-    [filters]
-  );
+  // Close the phone drawer with Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => event.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const setPrice = (key) => (event) => {
+    const value = Number(event.target.value) || 0;
+    filters.setState({ priceRange: { ...filters.state.priceRange, [key]: value } });
+  };
 
   const renderers = {
     category: (
       <Block title={t('Category')} icon="solar:folder-open-bold-duotone">
-        <FormControl fullWidth size="small" sx={{ mt: 1.5 }}>
-          <Select
-            value={filters.state.category}
-            onChange={(e) => handleCategory(e.target.value)}
-            displayEmpty
-            sx={{
-              borderRadius: '10px',
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-              fontSize: '0.875rem',
-              fontWeight: 500,
-              '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
-              },
-              '&:hover .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'text.primary',
-              },
-            }}
-          >
-            <MenuItem value="all" sx={{ typography: 'body2' }}>
-              {t('All Categories')}
-            </MenuItem>
-            {options.categories.map(({ value, label }) => (
-              <MenuItem key={value} value={value} sx={{ typography: 'body2' }}>
-                {label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <select
+          className={styles.select}
+          value={filters.state.category}
+          onChange={(event) => filters.setState({ category: event.target.value })}
+          aria-label={t('Category')}
+        >
+          <option value="all">{t('All Categories')}</option>
+          {categories.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {t(label)}
+            </option>
+          ))}
+        </select>
       </Block>
     ),
 
     price: (
       <Block title={t('Price Range')} icon="solar:tag-price-bold-duotone">
-        <FilterPrice
-          filterPrice={filters.state.priceRange}
-          onChangeStartPrice={handleStart}
-          onChangeEndPrice={handleEnd}
-          sx={{ mt: 1.5 }}
-        />
+        <div className={styles.priceRow}>
+          <input
+            className={styles.priceInput}
+            type="number"
+            min="0"
+            inputMode="decimal"
+            placeholder={`${currencySymbol} Min`}
+            aria-label={`${t('Price Range')} min (${currencySymbol})`}
+            value={filters.state.priceRange.start === 0 ? '' : filters.state.priceRange.start}
+            onChange={setPrice('start')}
+          />
+          <span>-</span>
+          <input
+            className={styles.priceInput}
+            type="number"
+            min="0"
+            inputMode="decimal"
+            placeholder={`${currencySymbol} Max`}
+            aria-label={`${t('Price Range')} max (${currencySymbol})`}
+            value={filters.state.priceRange.end === 0 ? '' : filters.state.priceRange.end}
+            onChange={setPrice('end')}
+          />
+        </div>
       </Block>
     ),
 
     ratings: (
       <Block title={t('Customer Ratings')} icon="solar:star-bold-duotone">
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
-          {options.ratings.map((r, i) => {
-            const cutoff = 4 - i;
-            const isSelected = filters.state.rating === r;
-
+        <div className={styles.ratings}>
+          {options.ratings.map((rating) => {
+            const cutoff = RATING_CUTOFF[rating] || 1;
+            const selected = filters.state.rating === rating;
             return (
-              <Stack
-                key={r}
-                direction="row"
-                alignItems="center"
-                justifyContent="space-between"
-                onClick={() => handleRating(isSelected ? '' : r)}
-                sx={{
-                  py: 0.8,
-                  px: 1.25,
-                  borderRadius: '10px',
-                  cursor: 'pointer',
-                  border: '1px solid',
-                  borderColor: isSelected
-                    ? 'primary.main'
-                    : 'transparent',
-                  bgcolor: isSelected
-                    ? (theme) => alpha(theme.palette.primary.main, 0.08)
-                    : 'transparent',
-                  transition: 'all 0.15s ease-in-out',
-                  '&:hover': {
-                    bgcolor: (theme) =>
-                      isSelected
-                        ? alpha(theme.palette.primary.main, 0.12)
-                        : alpha(theme.palette.grey[500], 0.06),
-                  },
-                }}
+              <button
+                key={rating}
+                type="button"
+                className={`${styles.ratingRow} ${selected ? styles.ratingRowOn : ''}`}
+                aria-pressed={selected}
+                onClick={() => filters.setState({ rating: selected ? '' : rating })}
               >
-                <Stack direction="row" alignItems="center" spacing={0.75}>
-                  <Stack direction="row" spacing={0.3}>
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <StarFilledIcon
-                        key={idx}
-                        width={15}
-                        color={idx < cutoff ? '#FFAB00' : '#E2E8F0'}
-                      />
+                <span className={styles.ratingLeft}>
+                  <span className={styles.stars} aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((idx) => (
+                      <StarFilledIcon key={idx} width={15} color={idx < cutoff ? '#FFAB00' : '#E2E8F0'} />
                     ))}
-                  </Stack>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      fontWeight: isSelected ? 700 : 500,
-                      color: isSelected ? 'primary.main' : 'text.primary',
-                    }}
-                  >
-                    & Up
-                  </Typography>
-                </Stack>
-
-                {isSelected && (
-                  <Iconify
-                    icon="solar:check-circle-bold"
-                    width={16}
-                    sx={{ color: 'primary.main' }}
-                  />
-                )}
-              </Stack>
+                  </span>
+                  <span className={styles.ratingCaption}>
+                    {cutoff} {t('& Up')}
+                  </span>
+                </span>
+                {selected && <BundleIcon icon="solar:check-circle-bold" size={16} className={styles.check} />}
+              </button>
             );
           })}
-        </Stack>
+        </div>
       </Block>
     ),
   };
 
   const panels = (
-    <Stack spacing={2} sx={{ width: { xs: 1, md: 280 } }}>
+    <div className={styles.panels}>
       {options.filters.map((key) => (
         <Fragment key={key}>{renderers[key]}</Fragment>
       ))}
 
       {canReset && (
-        <Button
-          fullWidth
-          color="error"
-          variant="soft"
-          startIcon={<Iconify icon="solar:restart-bold" />}
-          onClick={filters.onResetState}
-          sx={{
-            py: 1,
-            borderRadius: '10px',
-            fontWeight: 600,
-            fontSize: '0.8125rem',
-          }}
-        >
+        <button type="button" className={styles.reset} onClick={filters.onResetState}>
+          <BundleIcon icon="solar:restart-bold" size={20} />
           {t('Reset All Filters')}
-        </Button>
+        </button>
       )}
-    </Stack>
+    </div>
   );
 
-  if (mdUp) return panels;
-
   return (
-    <Drawer
-      anchor="right"
-      open={open}
-      onClose={onClose}
-      PaperProps={{
-        sx: {
-          width: 320,
-          borderRadius: '16px 0 0 16px',
-        },
-      }}
-    >
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ py: 2, px: 2.5 }}
-      >
-        <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          {t('Filters')}
-        </Typography>
+    <>
+      {/* Desktop sidebar (in the server HTML; hidden on phones by CSS) */}
+      <aside className={styles.container} aria-label={t('Filters')}>
+        {panels}
+      </aside>
 
-        <Stack direction="row" alignItems="center" spacing={1}>
-          <Tooltip title={t('Reset filters')}>
-            <IconButton
+      {/* Phone drawer: rendered into <body> only while open */}
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div className={`${styles.backdrop} ${styles.backdropOpen}`} onClick={onClose} aria-hidden="true" />
+            <aside className={`${styles.drawer} ${styles.drawerOpen}`} aria-label={t('Filters')} role="dialog">
+              <div className={styles.drawerHead}>
+          <h6 className={styles.drawerTitle}>{t('Filters')}</h6>
+          <div className={styles.drawerActions}>
+            <button
+              type="button"
+              className={`${styles.iconButton} ${styles.iconButtonSoft}`}
               onClick={filters.onResetState}
-              size="small"
-              sx={{
-                bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
-              }}
+              aria-label={t('Reset filters')}
+              title={t('Reset filters')}
             >
-              <Badge color="error" variant="dot" invisible={!canReset}>
-                <Iconify icon="solar:restart-bold" width={18} />
-              </Badge>
-            </IconButton>
-          </Tooltip>
+              <BundleIcon icon="solar:restart-bold" size={18} />
+              {canReset && <span className={styles.resetDot} />}
+            </button>
+            <button type="button" className={styles.iconButton} onClick={onClose} aria-label={t('Close')}>
+              <BundleIcon icon="solar:close-circle-bold" size={22} />
+            </button>
+          </div>
+        </div>
 
-          <IconButton onClick={onClose} size="small">
-            <Iconify icon="solar:close-circle-bold" width={22} />
-          </IconButton>
-        </Stack>
-      </Stack>
-
-      <Scrollbar sx={{ px: 2.5, pb: 3 }}>{panels}</Scrollbar>
-    </Drawer>
+              <div className={styles.scroll}>{panels}</div>
+            </aside>
+          </>,
+          document.body
+        )}
+    </>
   );
 }
 
@@ -258,52 +202,37 @@ ProductFilters.propTypes = {
   options: PropTypes.shape({
     filters: PropTypes.arrayOf(PropTypes.string).isRequired,
     categories: PropTypes.arrayOf(
-      PropTypes.shape({
-        value: PropTypes.string.isRequired,
-        label: PropTypes.string.isRequired,
-      })
+      PropTypes.shape({ value: PropTypes.string.isRequired, label: PropTypes.string.isRequired })
     ).isRequired,
     ratings: PropTypes.arrayOf(PropTypes.string).isRequired,
   }).isRequired,
+  // Categories present in this store; when given, only those are offered.
+  availableCategories: PropTypes.arrayOf(PropTypes.string),
 };
 
 function Block({ title, icon, children }) {
-  const open = useBoolean(true);
+  const [open, setOpen] = useState(true);
 
   return (
-    <Box
-      sx={{
-        p: 2,
-        borderRadius: '14px',
-        border: '1px solid',
-        borderColor: (theme) => alpha(theme.palette.grey[500], 0.16),
-        bgcolor: 'background.paper',
-        boxShadow: (theme) => `0 2px 8px -2px ${alpha(theme.palette.common.black, 0.04)}`,
-      }}
-    >
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        onClick={open.onToggle}
-        sx={{ cursor: 'pointer', userSelect: 'none' }}
+    <div className={styles.block}>
+      <button
+        type="button"
+        className={styles.blockHead}
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
       >
-        <Stack direction="row" alignItems="center" spacing={1}>
-          {icon && <Iconify icon={icon} width={18} sx={{ color: 'text.secondary' }} />}
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {title}
-          </Typography>
-        </Stack>
-
-        <Iconify
-          icon={open.value ? 'solar:alt-arrow-up-bold' : 'solar:alt-arrow-down-bold'}
-          width={16}
-          sx={{ color: 'text.disabled' }}
+        <span className={styles.blockTitle}>
+          {icon && <BundleIcon icon={icon} size={18} className={styles.blockIcon} />}
+          {title}
+        </span>
+        <BundleIcon
+          icon={open ? 'solar:alt-arrow-up-bold' : 'solar:alt-arrow-down-bold'}
+          size={16}
+          className={styles.chevron}
         />
-      </Stack>
-
-      <Collapse in={open.value}>{children}</Collapse>
-    </Box>
+      </button>
+      {open && <div className={styles.blockBody}>{children}</div>}
+    </div>
   );
 }
 

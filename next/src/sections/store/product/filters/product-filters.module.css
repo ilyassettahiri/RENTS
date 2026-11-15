@@ -1,0 +1,307 @@
+/* Store filters. Plain CSS (no MUI/emotion) with the same look as the previous MUI sidebar:
+   values measured from the rendered MUI version.
+   Desktop (900px+): a 280px sidebar, in the server HTML (before, it only appeared after the
+   page's JavaScript checked the screen size). Phones: the same panel slides in from the right
+   when "Filtres" is tapped. */
+
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.block {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(69, 79, 91, 0.16);
+  background: #fff;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 32.2px;
+  color: #212b36;
+}
+
+.blockIcon {
+  color: #454f5b;
+}
+
+.chevron {
+  color: rgba(69, 79, 91, 0.8);
+}
+
+.blockBody {
+  margin-top: 12px;
+}
+
+/* Category select */
+.select {
+  width: 100%;
+  height: 40px;
+  padding: 0 32px 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(69, 79, 91, 0.2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212b36;
+  background: rgba(30, 144, 255, 0.03)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23637381' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.select:hover {
+  border-color: #212b36;
+}
+
+/* Price inputs */
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.priceInput {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(69, 79, 91, 0.2);
+  font: inherit;
+  font-size: 14px;
+  color: #212b36;
+  background: #fff;
+}
+
+.priceInput::placeholder {
+  color: #454f5b;
+}
+
+.priceInput:hover {
+  border-color: #212b36;
+}
+
+.select:focus-visible,
+.priceInput:focus-visible,
+.ratingRow:focus-visible,
+.blockHead:focus-visible,
+.iconButton:focus-visible {
+  outline: 2px solid #1e90ff;
+  outline-offset: 1px;
+}
+
+/* Rating rows */
+.ratings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6.4px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.ratingRow:hover {
+  background: rgba(69, 79, 91, 0.06);
+}
+
+.ratingRowOn {
+  border-color: #1e90ff;
+  background: rgba(30, 144, 255, 0.08);
+}
+
+.ratingRowOn:hover {
+  background: rgba(30, 144, 255, 0.12);
+}
+
+.ratingLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  display: flex;
+  gap: 2.4px;
+}
+
+.ratingCaption {
+  font-size: 12px;
+  font-weight: 500;
+  color: #212b36;
+}
+
+.ratingRowOn .ratingCaption {
+  font-weight: 700;
+  color: #1e90ff;
+}
+
+.check {
+  color: #1e90ff;
+}
+
+/* Reset button */
+.reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b71d18;
+  background: rgba(255, 86, 48, 0.16);
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: rgba(255, 86, 48, 0.32);
+}
+
+/* ---- Phone drawer ---- */
+
+.drawerHead {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 899.95px) {
+  /* On phones the inline sidebar is hidden; the drawer below is rendered into <body>
+     (a parent on the store page breaks position:fixed for anything inside it). */
+  .container {
+    display: none;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1300;
+    width: 320px;
+    max-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 16px 0 0 16px;
+    box-shadow: -40px 40px 80px -8px rgba(0, 0, 0, 0.24);
+    transform: translateX(105%);
+    transition: transform 225ms cubic-bezier(0, 0, 0.2, 1);
+    visibility: hidden;
+  }
+
+  .drawerOpen {
+    transform: none;
+    visibility: visible;
+  }
+
+  .drawerHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  .drawerTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #212b36;
+  }
+
+  .drawerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .iconButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: 0;
+    border-radius: 50%;
+    color: #454f5b;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .iconButtonSoft {
+    background: rgba(69, 79, 91, 0.08);
+  }
+
+  .resetDot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5630;
+  }
+
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px 24px;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1299;
+    background: rgba(22, 28, 36, 0.48);
+  }
+
+  .backdropOpen {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) {
+  .container {
+    width: 280px;
+  }
+}
