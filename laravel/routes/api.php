@@ -262,6 +262,7 @@ JsonApiRoute::server('v2')
 Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Lifecycle Updaters
     Route::patch('reservations/{id}/status', [ReservationController::class, 'updateStatus']);
+    Route::get('reservation-counts', [ReservationController::class, 'counts']);
     Route::patch('collections/{id}/status', [CollectionController::class, 'updateStatus']);
     Route::patch('listings/{id}/status', [DetailListingController::class, 'updateStatus']);
     Route::patch('discounts/{id}/status', [DiscountController::class, 'updateStatus']);

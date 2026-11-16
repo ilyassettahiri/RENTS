@@ -436,12 +436,29 @@ export function DashboardNavbar({ userDetails }) {
           <SoftBox sx={(theme) => navbarRow(theme, "false")}>
             <SoftBox pr={1} />
             <SoftBox display="flex" alignItems="center" gap={1}>
+              {/* On phones a round "+" button: the full "Create Listing" button made the top bar
+                  ~80px wider than the screen (the page scrolled sideways, bell and avatar off-screen). */}
               {shouldShowButton && (
-                <SoftBox mr={1}>
-                  <SoftButton variant="gradient" onClick={clickAddHandler} color="info" startIcon={<AddIcon />}>
-                     {t("Create Listing")}
-                  </SoftButton>
-                </SoftBox>
+                <>
+                  <SoftBox mr={1} display={{ xs: "none", sm: "block" }}>
+                    <SoftButton variant="gradient" onClick={clickAddHandler} color="info" startIcon={<AddIcon />}>
+                      {t("Create Listing")}
+                    </SoftButton>
+                  </SoftBox>
+                  <SoftBox display={{ xs: "block", sm: "none" }}>
+                    <SoftButton
+                      variant="gradient"
+                      color="info"
+                      iconOnly
+                      circular
+                      onClick={clickAddHandler}
+                      aria-label={t("Create Listing")}
+                      title={t("Create Listing")}
+                    >
+                      <AddIcon />
+                    </SoftButton>
+                  </SoftBox>
+                </>
               )}
 
               <IconButton

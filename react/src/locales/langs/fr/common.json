@@ -473,4 +473,6 @@
   "Actions": "Actions",
   "Search...": "Rechercher...",
   "Show more": "Afficher plus",
-  "Keep reservation": "Garder la réservation"}
+  "Keep reservation": "Garder la réservation",
+  "Hello {{name}}, this is about your booking on RENTS.ma.": "Bonjour {{name}}, je vous contacte au sujet de votre réservation sur RENTS.ma.",
+  "WhatsApp": "WhatsApp"}

@@ -170,6 +170,31 @@ class ReservationController extends JsonApiController
 
 
 
+    /**
+     * GET reservation-counts: the seller's reservations counted by status (sidebar badges).
+     * The dashboard used to download every reservation with all its fields on each load just
+     * to count them (59 KB for 69 reservations, growing with every booking).
+     */
+    public function counts(Request $request)
+    {
+        $byStatus = Reservation::where('seller_id', $request->user()->id)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status')
+            ->map(fn ($n) => (int) $n);
+
+        return response()->json([
+            'data' => [
+                'upcoming' => $byStatus->get('upcoming', 0),
+                'active' => $byStatus->get('active', 0),
+                'ending_today' => $byStatus->get('ending_today', 0),
+                // Same as the sidebar before: completed and canceled together
+                'completed' => $byStatus->get('completed', 0) + $byStatus->get('canceled', 0),
+                'by_status' => $byStatus,
+            ],
+        ]);
+    }
+
     public function updateStatus(Request $request, $id)
     {
         $user = Auth::user();

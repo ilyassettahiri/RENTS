@@ -50,15 +50,15 @@ function DashboardLayout() {
         // Hydrate permissions safely
         await getPermissions(profileData.id);
 
-        // Fetch ONLY reservations (Single API call)
-        const reservationsResponse = await CrudService.getReservations();
-        const reservations = reservationsResponse?.data || [];
+        // Sidebar numbers: counted on the server (this used to download every reservation
+        // with all its fields just to count them).
+        const counts = (await CrudService.getReservationCounts())?.data || {};
 
         setMetrics({
-          reservationUpcoming: reservations.filter(res => res?.attributes?.status === 'upcoming').length,
-          reservationActive: reservations.filter(res => res?.attributes?.status === 'active').length,
-          reservationEndingToday: reservations.filter(res => res?.attributes?.status === 'ending_today').length,
-          reservationCompleted: reservations.filter(res => ['completed', 'canceled'].includes(res?.attributes?.status)).length,
+          reservationUpcoming: counts.upcoming || 0,
+          reservationActive: counts.active || 0,
+          reservationEndingToday: counts.ending_today || 0,
+          reservationCompleted: counts.completed || 0,
         });
 
       } catch (err) {

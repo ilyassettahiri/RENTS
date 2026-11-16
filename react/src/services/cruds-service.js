@@ -259,6 +259,9 @@ class CrudService {
     };
 
 
+    // Sidebar badge numbers only (counted on the server)
+    getReservationCounts = async () => HttpService.get("reservation-counts");
+
     updateReservationStatus = async (payload, id) => {
       const reservationsEndpoint = `reservations/${id}/status`;
       return await HttpService.patch(reservationsEndpoint, payload);
