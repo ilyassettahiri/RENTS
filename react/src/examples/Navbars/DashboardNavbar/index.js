@@ -28,6 +28,7 @@ import NotificationItem from "examples/Items/NotificationItem";
 import Nav from "examples/Navbars/DashboardNavbar/nav";
 
 import { initializeEcho } from "utils/echo";
+import CrudService from "services/cruds-service";
 
 // Custom styles for DashboardNavbar
 import {
@@ -108,10 +109,59 @@ export function DashboardNavbar({ userDetails }) {
       console.error("Error parsing stored notifications:", err);
     }
 
+    // 1b. Bookings from the last 7 days, from the server (GET recent-bookings). The bell used to
+    // show only bookings that arrived while the dashboard was open. Bookings newer than the last
+    // time the bell was opened are unread; on the very first load they all start as read.
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await CrudService.getRecentBookings();
+        if (cancelled) return;
+        const seenKey = `notifications_seen_${userId}`;
+        const clearedAt = Number(localStorage.getItem(`notifications_cleared_${userId}`) || 0);
+        let seenAt = Number(localStorage.getItem(seenKey) || 0);
+        if (!seenAt) {
+          seenAt = Date.now();
+          localStorage.setItem(seenKey, String(seenAt));
+        }
+        const reservationIdOf = (n) => n.reservationId || (String(n.id).match(/^placed-(\d+)/) || [])[1];
+        setNotifications((prev) => {
+          const known = new Set(prev.map(reservationIdOf).filter(Boolean).map(String));
+          const fromServer = (res?.data || [])
+            .filter((b) => !known.has(String(b.id)))
+            .map((b) => {
+              const ts = Date.parse(b.created_at) || Date.now();
+              return {
+                id: `placed-${b.id}`,
+                reservationId: String(b.id),
+                title: t("New Reservation"),
+                message: `${t("Reservation from")} ${b.name || ""}`.trim(),
+                url: `/reservation/detail-reservation/${b.id}`,
+                thumb: b.listing_picture,
+                type: "placed",
+                createdAt: new Date(ts).toLocaleString(),
+                timestamp: ts,
+                read: ts <= seenAt,
+              };
+            })
+            .filter((n) => n.timestamp > clearedAt);
+          if (!fromServer.length) return prev;
+          const merged = [...fromServer, ...prev].sort((x, y) => y.timestamp - x.timestamp).slice(0, 30);
+          saveToStorage(userId, merged);
+          setUnreadCount(merged.filter((n) => !n.read).length);
+          return merged;
+        });
+      } catch (e) {
+        // the bell still works with live notifications
+      }
+    })();
+
     // 2. Initialize Echo WebSockets
     const echo = initializeEcho();
     if (!echo) {
-      return;
+      return () => {
+        cancelled = true;
+      };
     }
 
     // Channel for new bookings (.reservation.placed)
@@ -119,6 +169,7 @@ export function DashboardNavbar({ userDetails }) {
     resChannel.listen(".reservation.placed", (event) => {
       const newNotif = {
         id: `placed-${event.reservation.id}-${Date.now()}`,
+        reservationId: String(event.reservation.id),
         title: t("New Reservation"),
         message: `${t("Reservation from")} ${event.reservation.name}`,
         url: `/reservation/detail-reservation/${event.reservation.id}`,
@@ -171,6 +222,7 @@ export function DashboardNavbar({ userDetails }) {
     });
 
     return () => {
+      cancelled = true;
       echo.leave(`reservations.${userId}`);
       echo.leave(`App.Models.User.${userId}`);
     };
@@ -185,6 +237,13 @@ export function DashboardNavbar({ userDetails }) {
   const handleOpenMenu = (event) => {
     setOpenMenu(event.currentTarget);
 
+    if (userDetails?.userId) {
+      try {
+        localStorage.setItem(`notifications_seen_${userDetails.userId}`, String(Date.now()));
+      } catch (e) {
+        // storage blocked
+      }
+    }
     if (unreadCount > 0 && userDetails?.userId) {
       setUnreadCount(0);
       setNotifications((prev) => {
@@ -204,6 +263,7 @@ export function DashboardNavbar({ userDetails }) {
     setNotifications([]);
     if (userDetails?.userId) {
       localStorage.removeItem(`notifications_${userDetails.userId}`);
+      localStorage.setItem(`notifications_cleared_${userDetails.userId}`, String(Date.now()));
     }
     handleCloseMenu();
   };
@@ -297,13 +357,10 @@ export function DashboardNavbar({ userDetails }) {
               >
                 <NotificationItem
                   image={
+                    // The listing's picture path: NotificationItem shows it from the listing-small
+                    // folder (thumbnails used to be broken).
                     notif.thumb ? (
-                      <Avatar
-                        src={`${process.env.REACT_APP_IMAGE_BASE_URL}${notif.thumb}`}
-                        alt="thumb"
-                        variant="rounded"
-                        sx={{ width: 36, height: 36 }}
-                      />
+                      notif.thumb
                     ) : (
                       <Avatar
                         variant="rounded"

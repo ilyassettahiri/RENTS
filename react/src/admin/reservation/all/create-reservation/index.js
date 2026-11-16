@@ -104,6 +104,10 @@ function CreateReservation() {
       const payload = {
         ...form,
         listing_id: Number(form.listing_id),
+        // Local time typed by the seller -> UTC with zone (the server stores UTC; without the
+        // zone, 10:00 was saved as 10:00 UTC and shown as 11:00 in Morocco)
+        reservationstart: form.reservationstart ? new Date(form.reservationstart).toISOString() : "",
+        reservationsend: form.reservationsend ? new Date(form.reservationsend).toISOString() : "",
         total: form.total === "" ? undefined : Number(form.total),
         total_paid: form.total_paid === "" ? 0 : Number(form.total_paid),
         nationality: form.nationality || undefined,

@@ -195,6 +195,79 @@ class ReservationController extends JsonApiController
         ]);
     }
 
+    /**
+     * GET recent-bookings: the seller's bookings from the last 7 days (newest 15), for the
+     * dashboard's notification bell. The bell used to show only bookings that arrived while
+     * the dashboard was open (live events), so a booking made overnight never appeared there.
+     */
+    public function recentBookings(Request $request)
+    {
+        $rows = Reservation::with('listing:id,title,picture')
+            ->where('seller_id', $request->user()->id)
+            ->where('created_at', '>=', now()->subDays(7))
+            ->orderByDesc('created_at')
+            ->limit(15)
+            ->get(['id', 'name', 'first_name', 'last_name', 'status', 'listing_id', 'created_at']);
+
+        return response()->json([
+            'data' => $rows->map(fn ($r) => [
+                'id' => (string) $r->id,
+                'name' => $r->name ?: trim("{$r->first_name} {$r->last_name}"),
+                'status' => $r->status,
+                'listing_title' => optional($r->listing)->title,
+                'listing_picture' => optional($r->listing)->picture,
+                'created_at' => optional($r->created_at)->toIso8601String(),
+            ]),
+        ]);
+    }
+
+    /**
+     * GET today-schedule: what the seller has to do today, for the dashboard home's "Today"
+     * panel: pickups today, returns today and pickups tomorrow, with the amount still due.
+     * "Today" is Morocco time (dates are stored in UTC).
+     */
+    public function todaySchedule(Request $request)
+    {
+        $tz = 'Africa/Casablanca';
+        $todayStart = Carbon::now($tz)->startOfDay();
+        $range = fn (Carbon $dayStart) => [$dayStart->copy()->utc(), $dayStart->copy()->endOfDay()->utc()];
+
+        $base = fn () => Reservation::with('listing:id,title,picture')
+            ->where('seller_id', $request->user()->id);
+
+        $row = fn ($r) => [
+            'id' => (string) $r->id,
+            'name' => $r->name ?: trim("{$r->first_name} {$r->last_name}"),
+            'phone' => $r->phone,
+            'status' => $r->status,
+            'listing_title' => optional($r->listing)->title,
+            'listing_picture' => optional($r->listing)->picture,
+            'reservationstart' => $r->reservationstart ? Carbon::parse($r->reservationstart, 'UTC')->toIso8601String() : null,
+            'reservationsend' => $r->reservationsend ? Carbon::parse($r->reservationsend, 'UTC')->toIso8601String() : null,
+            'total' => (float) $r->total,
+            'due' => max(0, round((float) $r->total - (float) $r->total_paid, 2)),
+        ];
+
+        [$tFrom, $tTo] = $range($todayStart);
+        [$mFrom, $mTo] = $range($todayStart->copy()->addDay());
+
+        $pickups = $base()->whereIn('status', ['pending', 'upcoming', 'starting_today', 'active'])
+            ->whereBetween('reservationstart', [$tFrom, $tTo])->orderBy('reservationstart')->limit(30)->get()->map($row);
+        $returns = $base()->whereIn('status', ['active', 'ending_today', 'overdue'])
+            ->whereBetween('reservationsend', [$tFrom, $tTo])->orderBy('reservationsend')->limit(30)->get()->map($row);
+        $tomorrow = $base()->whereIn('status', ['pending', 'upcoming', 'starting_today'])
+            ->whereBetween('reservationstart', [$mFrom, $mTo])->orderBy('reservationstart')->limit(30)->get()->map($row);
+
+        return response()->json([
+            'data' => [
+                'date' => $todayStart->toDateString(),
+                'pickups_today' => $pickups,
+                'returns_today' => $returns,
+                'pickups_tomorrow' => $tomorrow,
+            ],
+        ]);
+    }
+
     public function updateStatus(Request $request, $id)
     {
         $user = Auth::user();

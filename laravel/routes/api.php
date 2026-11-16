@@ -263,11 +263,14 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Lifecycle Updaters
     Route::patch('reservations/{id}/status', [ReservationController::class, 'updateStatus']);
     Route::get('reservation-counts', [ReservationController::class, 'counts']);
+    Route::get('recent-bookings', [ReservationController::class, 'recentBookings']);
+    Route::get('today-schedule', [ReservationController::class, 'todaySchedule']);
     // Settings > Sessions: the user's own login tokens
     Route::get('my-sessions', [\App\Http\Controllers\Api\V2\Auth\SessionController::class, 'index']);
     Route::post('my-sessions/sign-out-others', [\App\Http\Controllers\Api\V2\Auth\SessionController::class, 'destroyOthers']);
     Route::delete('my-sessions/{id}', [\App\Http\Controllers\Api\V2\Auth\SessionController::class, 'destroy']);
     Route::post('seller-reservations', [\App\Http\Controllers\Api\V2\Admin\ReservationC\SellerReservationController::class, 'store']);
+    Route::patch('seller-reservations/{id}', [\App\Http\Controllers\Api\V2\Admin\ReservationC\SellerReservationController::class, 'update']);
     Route::get('finance-overview', [\App\Http\Controllers\Api\V2\Admin\FinanceC\FinanceOverviewController::class, 'index']);
     Route::patch('collections/{id}/status', [CollectionController::class, 'updateStatus']);
     Route::patch('listings/{id}/status', [DetailListingController::class, 'updateStatus']);

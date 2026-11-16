@@ -23,6 +23,7 @@ import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 import typography from "assets/theme/base/typography";
 
 import CrudService from "services/cruds-service";
+import TodayPanel from "admin/dashboard/components/TodayPanel";
 
 /**
  * Modern Stat Card Component
@@ -359,6 +360,11 @@ function Dashboard() {
   return (
     <SoftBox py={3}>
       <Grid container spacing={3}>
+        {/* Today: pickups, returns, tomorrow's pickups (with amount due, call / WhatsApp) */}
+        <Grid item xs={12}>
+          <TodayPanel />
+        </Grid>
+
         {/* Operational Status Cards */}
         <Grid item xs={12}>
           <Grid container spacing={3}>

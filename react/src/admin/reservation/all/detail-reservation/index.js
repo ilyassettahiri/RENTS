@@ -21,7 +21,7 @@ import SoftBadge from "components/SoftBadge";
 
 // Components
 import EventCalendar from "examples/Calendar";
-import EditDialog from "admin/components/EditDialog";
+import EditReservationDialog from "admin/components/EditReservationDialog";
 
 // Rental Specific Components
 import ListingCard from "./components/ListingCard";
@@ -265,7 +265,7 @@ function DetailReservation() {
               <SoftTypography variant="h6" fontWeight="bold">
                 {t("Renter Details")}
               </SoftTypography>
-              <Tooltip title={t("Edit Information")} placement="top" onClick={handleOpenDialog}>
+              <Tooltip title={t("Edit reservation")} placement="top" onClick={handleOpenDialog}>
                 <IconButton size="small" color="secondary">
                   <Icon>edit</Icon>
                 </IconButton>
@@ -302,7 +302,13 @@ function DetailReservation() {
 
       </Grid>
 
-      <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
+      {/* Dates, price, amount paid, customer contact (the old dialog was a template that saved nothing) */}
+      <EditReservationDialog
+        open={dialogOpen}
+        onClose={handleCloseDialog}
+        reservationId={remoteData?.id}
+        attributes={attributes}
+      />
     </SoftBox>
   );
 }

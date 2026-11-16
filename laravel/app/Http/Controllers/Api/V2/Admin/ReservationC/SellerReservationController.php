@@ -161,10 +161,106 @@ class SellerReservationController extends Controller
         ], 201);
     }
 
-    private function overlaps(int $listingId, Carbon $start, Carbon $end): bool
+    /**
+     * PATCH seller-reservations/{id}: the seller changes a booking (extension, new dates, price,
+     * amount paid, customer contact). The reservation page's "Edit" used to open a leftover
+     * "Shipping Address" dialog that saved nothing. Only the seller's own reservations; the
+     * double-booking check ignores the reservation itself. No email is sent.
+     */
+    public function update(Request $request, $id)
+    {
+        $seller = $request->user();
+        $reservation = Reservation::where('seller_id', $seller->id)->find($id);
+        if (!$reservation) {
+            return response()->json(['message' => 'Reservation not found in your account.'], 404);
+        }
+        if (in_array($reservation->status, ['completed', 'canceled', 'rejected'], true)
+            && ($request->has('reservationstart') || $request->has('reservationsend'))) {
+            return response()->json(['message' => 'The dates of a finished or canceled reservation can no longer be changed.'], 422);
+        }
+
+        if ($request->filled('phone')) {
+            $phone = preg_replace('/[^\d+]/', '', (string) $request->input('phone'));
+            if (str_starts_with($phone, '00')) {
+                $phone = '+' . substr($phone, 2);
+            } elseif (preg_match('/^0\d{9}$/', $phone)) {
+                $phone = '+212' . substr($phone, 1);
+            }
+            $request->merge(['phone' => $phone]);
+        }
+
+        $data = $request->validate([
+            'reservationstart' => 'sometimes|date',
+            'reservationsend'  => 'sometimes|date',
+            'total'            => 'sometimes|numeric|min:0',
+            'total_paid'       => 'sometimes|numeric|min:0',
+            'first_name'       => 'sometimes|string|max:255',
+            'last_name'        => 'sometimes|string|max:255',
+            'email'            => 'sometimes|email|max:255',
+            'phone'            => ['sometimes', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
+        ], [
+            'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
+        ]);
+
+        $start = Carbon::parse($data['reservationstart'] ?? $reservation->reservationstart);
+        $end = Carbon::parse($data['reservationsend'] ?? $reservation->reservationsend);
+        if ($end->lte($start)) {
+            return response()->json(['message' => 'The end must be after the start.', 'errors' => ['reservationsend' => ['The end must be after the start.']]], 422);
+        }
+
+        $total = (float) ($data['total'] ?? $reservation->total);
+        $paid = min((float) ($data['total_paid'] ?? $reservation->total_paid), $total);
+
+        $changes = [
+            'reservationstart' => $start->format('Y-m-d H:i:s'),
+            'reservationsend'  => $end->format('Y-m-d H:i:s'),
+            'total'            => $total,
+            'total_paid'       => $paid,
+            'payment_status'   => $paid <= 0 ? 'unpaid' : ($paid >= $total ? 'paid' : 'deposit_paid'),
+        ];
+        foreach (['first_name', 'last_name', 'email', 'phone'] as $field) {
+            if (array_key_exists($field, $data)) {
+                $changes[$field] = $data[$field];
+            }
+        }
+        if (isset($changes['first_name']) || isset($changes['last_name'])) {
+            $changes['name'] = trim(($changes['first_name'] ?? $reservation->first_name) . ' ' . ($changes['last_name'] ?? $reservation->last_name));
+        }
+
+        // Locked re-check, ignoring this reservation itself (an extension must not clash with its own dates).
+        $saved = DB::transaction(function () use ($reservation, $start, $end, $changes) {
+            Listing::whereKey($reservation->listing_id)->lockForUpdate()->first();
+            if ($this->overlaps($reservation->listing_id, $start, $end, $reservation->id)) {
+                return false;
+            }
+            $reservation->update($changes);
+            return true;
+        });
+
+        if (!$saved) {
+            return $this->unavailable();
+        }
+
+        return response()->json([
+            'data' => [
+                'type' => 'reservations',
+                'id' => (string) $reservation->id,
+                'attributes' => [
+                    'reservationstart' => $reservation->reservationstart,
+                    'reservationsend' => $reservation->reservationsend,
+                    'total' => (float) $reservation->total,
+                    'total_paid' => (float) $reservation->total_paid,
+                    'payment_status' => $reservation->payment_status,
+                ],
+            ],
+        ]);
+    }
+
+    private function overlaps(int $listingId, Carbon $start, Carbon $end, ?int $ignoreId = null): bool
     {
         return Reservation::where('listing_id', $listingId)
             ->whereIn('status', self::BLOCKING_STATUSES)
+            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
             ->where('reservationstart', '<', $end->format('Y-m-d H:i:s'))
             ->where('reservationsend', '>', $start->format('Y-m-d H:i:s'))
             ->exists();
