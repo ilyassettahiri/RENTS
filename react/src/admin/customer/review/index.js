@@ -26,7 +26,6 @@ import ViewIcon from "@mui/icons-material/Visibility";
 
 import { useSetState } from 'hooks/use-set-state';
 
-import ListActionHeader from "admin/components/ListActionHeader";
 
 import SoftBox from "components/SoftBox";
 
@@ -264,7 +263,7 @@ function ListReview() {
     
     {
       field: 'createdAt',
-      headerName: 'Create at',
+      headerName: 'Created at',
       width: 160,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },
@@ -357,9 +356,6 @@ function ListReview() {
 
   
     
-  const clickAddHandler = () => {
-    navigate("/customer/create-customer");
-  };
 
 
   return (
@@ -373,7 +369,7 @@ function ListReview() {
       )}
       <SoftBox my={3}>
 
-      <ListActionHeader title="New Customer" clickAddHandler={clickAddHandler} />
+      {/* (A "New Customer" button used to sit here: reviews are written by customers.) */}
 
 
           

@@ -248,7 +248,7 @@ function ListDiscount() {
 
     {
       field: 'createdAt',
-      headerName: 'Create at',
+      headerName: 'Created at',
       flex: 2,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },

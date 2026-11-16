@@ -1,284 +1,234 @@
 /* eslint-disable react/prop-types */
-
-
-import { useState, useEffect, useMemo } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-
-
-import CrudService from "services/cruds-service";
-import { AbilityContext } from "Can";
-import { useAbility } from "@casl/react";
-import { format } from 'date-fns';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import Tooltip from "@mui/material/Tooltip";
-import Icon from "@mui/material/Icon";
 import Card from "@mui/material/Card";
-import ProductCell from "admin/components/ProductCell";
+import Icon from "@mui/material/Icon";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
-import SoftBadgeDot from "components/SoftBadgeDot";
-import SoftButton from "components/SoftButton";
 import SoftTypography from "components/SoftTypography";
+import VerticalBarChart from "examples/Charts/BarCharts/VerticalBarChart";
 
-// Soft UI Dashboard PRO React example components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-import Footer from "examples/Footer";
-import DefaultStatisticsCard from "examples/Cards/StatisticsCards/DefaultStatisticsCard";
-import DefaultLineChart from "examples/Charts/LineCharts/DefaultLineChart";
-import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
-import SalesTable from "examples/Tables/SalesTable";
-import DataTable from "examples/Tables/DataTable/StatsTable";
+import CrudService from "services/cruds-service";
 
+// Finance overview with the seller's real figures (GET finance-overview).
+// It used to show template content: "Sales $0", a "Facebook Ads / Google Ads" chart,
+// "Reservation by city: Casablanca, Rabat... 0%", and the first 5 listings as "top selling".
+// Revenue is counted like the dashboard home page: amount paid, or the booking total, for
+// bookings that aren't canceled, by booking date.
 
-// Overview page components
-import ChannelsChart from "admin/finance/overview/components/ChannelsChart";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// Data
-import defaultLineChartData from "admin/finance/overview/data/defaultLineChartData";
-import horizontalBarChartData from "admin/finance/overview/data/horizontalBarChartData";
-import salesTableData from "admin/finance/overview/data/salesTableData";
+// "6,500 MAD" in English, "6 500 MAD" in French (same as the rest of the dashboard)
+let numberLocale = "en-US";
+function money(value, currency = "MAD") {
+  const n = Number(value) || 0;
+  return `${n.toLocaleString(numberLocale, { maximumFractionDigits: 0 })} ${currency}`;
+}
+
+// "+12%" vs a previous value; null when there is nothing to compare with.
+function change(current, previous) {
+  if (!previous) return null;
+  return Math.round(((current - previous) / previous) * 100);
+}
+
+function StatCard({ title, value, icon, compare, compareLabel }) {
+  const { t } = useTranslation();
+  return (
+    <Card sx={{ height: "100%" }}>
+      <SoftBox p={2} display="flex" justifyContent="space-between" alignItems="flex-start" gap={1}>
+        <SoftBox minWidth={0}>
+          <SoftTypography variant="button" color="text" fontWeight="medium" display="block">
+            {t(title)}
+          </SoftTypography>
+          <SoftTypography variant="h5" fontWeight="bold" mt={0.5}>
+            {value}
+          </SoftTypography>
+          {compare !== null && compare !== undefined && (
+            <SoftTypography variant="caption" fontWeight="bold" color={compare >= 0 ? "success" : "error"}>
+              {compare >= 0 ? "+" : ""}
+              {compare}%{" "}
+              <SoftTypography component="span" variant="caption" color="text" fontWeight="regular">
+                {t(compareLabel)}
+              </SoftTypography>
+            </SoftTypography>
+          )}
+        </SoftBox>
+        <SoftBox
+          variant="gradient"
+          bgColor="info"
+          color="white"
+          width="2.75rem"
+          height="2.75rem"
+          borderRadius="md"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexShrink={0}
+        >
+          <Icon>{icon}</Icon>
+        </SoftBox>
+      </SoftBox>
+    </Card>
+  );
+}
+
+function bookingsLabel(t, n) {
+  return n === 1 ? t("1 booking") : t("{{count}} bookings", { count: n });
+}
 
 function Overview() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  numberLocale = i18n.language === "fr" ? "fr-FR" : "en-US";
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["financeOverview"],
+    queryFn: () => CrudService.getFinanceOverview(),
+  });
+  const f = data?.data;
+  const cur = f?.currency || "MAD";
 
+  if (isLoading) {
+    return (
+      <SoftBox display="flex" justifyContent="center" py={10}>
+        <CircularProgress size={32} />
+      </SoftBox>
+    );
+  }
+  if (isError || !f) {
+    return (
+      <SoftBox py={6} textAlign="center">
+        <SoftTypography variant="button" color="text">
+          {t("The figures could not be loaded. Please try again later.")}
+        </SoftTypography>
+      </SoftBox>
+    );
+  }
 
-
-
-
-
-
-  let { state } = useLocation();
-  const ability = useAbility(AbilityContext);
-  const navigate = useNavigate();
-
-
-    // Use React Query to fetch data
-    const { data: financesData, isLoading, error } = useQuery({
-      queryKey: ['finances'],
-      queryFn: () => CrudService.getFinances(),
-      onError: (error) => {
-        console.error('Failed to fetch finances:', error);
-      },
-    });
-  
-    // Memoize the table data for better performance
-    const tableData = useMemo(() => {
-      if (!financesData) return [];
-  
-      return financesData.data.map((row) => ({
-        product: { image: `${process.env.REACT_APP_IMAGE_LISTING_SMALL}${row.attributes.picture}`, name: row.attributes.title, checked: false, id: row.id },
-        price: row.attributes.price,
-        created_at: format(new Date(row.attributes.created_at), 'd MMM, h:mm a'),
-        id: row.id,
-      }));
-    }, [financesData]);
-  
-    const handleRowClick = (row) => {
-      navigate(`/listing/detail-listing/${row.original.id}`);
-    };
-  
-    const dataTableData = {
-      columns: [
-        {
-          Header: "Product",
-          accessor: "product",
-          width: "40%",
-          Cell: ({ cell: { value } }) => (
-            <ProductCell
-              image={value.image}
-              name={value.name}
-              checked={value.checked}
-              id={value.id}
-              linkPath={`/listing/detail-listing/${value.id}`}
-            />
-          ),
-        },
-        { Header: "Price", accessor: "price", Cell: ({ row, value }) => (
-          <div onClick={() => handleRowClick(row)} style={{ cursor: "pointer" }}>
-            {value}
-          </div>
-        )},
-        { Header: "Created at", accessor: "created_at", Cell: ({ row, value }) => (
-          <div onClick={() => handleRowClick(row)} style={{ cursor: "pointer" }}>
-            {value}
-          </div>
-        )},
-      ],
-      rows: tableData,
-    };
-
-
-  // DefaultStatisticsCard state for the dropdown value
-  const [salesDropdownValue, setSalesDropdownValue] = useState("Today");
-  const [customersDropdownValue, setCustomersDropdownValue] = useState("Today");
-  const [revenueDropdownValue, setRevenueDropdownValue] = useState("Today");
-
-  // DefaultStatisticsCard state for the dropdown action
-  const [salesDropdown, setSalesDropdown] = useState(null);
-  const [customersDropdown, setCustomersDropdown] = useState(null);
-  const [revenueDropdown, setRevenueDropdown] = useState(null);
-
-  // DefaultStatisticsCard handler for the dropdown action
-  const openSalesDropdown = ({ currentTarget }) => setSalesDropdown(currentTarget);
-  const closeSalesDropdown = ({ currentTarget }) => {
-    setSalesDropdown(null);
-    setSalesDropdownValue(currentTarget.innerText || salesDropdownValue);
+  const chart = {
+    labels: MONTHS.map((m) => t(m)),
+    datasets: [{ label: t("Revenue"), color: "info", data: f.monthly.map((m) => m.revenue) }],
   };
-  const openCustomersDropdown = ({ currentTarget }) => setCustomersDropdown(currentTarget);
-  const closeCustomersDropdown = ({ currentTarget }) => {
-    setCustomersDropdown(null);
-    setCustomersDropdownValue(currentTarget.innerText || salesDropdownValue);
-  };
-  const openRevenueDropdown = ({ currentTarget }) => setRevenueDropdown(currentTarget);
-  const closeRevenueDropdown = ({ currentTarget }) => {
-    setRevenueDropdown(null);
-    setRevenueDropdownValue(currentTarget.innerText || salesDropdownValue);
-  };
-
-  // Dropdown menu template for the DefaultStatisticsCard
-  const renderMenu = (state, close) => (
-    <Menu
-      anchorEl={state}
-      transformOrigin={{ vertical: "top", horizontal: "center" }}
-      open={Boolean(state)}
-      onClose={close}
-      keepMounted
-      disableAutoFocusItem
-    >
-      <MenuItem onClick={close}>Last 7 days</MenuItem>
-      <MenuItem onClick={close}>Last week</MenuItem>
-      <MenuItem onClick={close}>Last 30 days</MenuItem>
-    </Menu>
-  );
+  const maxCity = Math.max(1, ...f.by_city.map((c) => c.revenue));
 
   return (
-    <>
-      
-      <SoftBox py={3}>
-        <SoftBox mb={3}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} sm={4}>
-              <DefaultStatisticsCard
-                title="sales"
-                count="$0"
-                percentage={{
-                  color: "success",
-                  value: "+0%",
-                  label: "since last month",
-                }}
-                dropdown={{
-                  action: openSalesDropdown,
-                  menu: renderMenu(salesDropdown, closeSalesDropdown),
-                  value: salesDropdownValue,
-                }}
-              />
-            </Grid>
-            <Grid item xs={12} sm={4}>
-              <DefaultStatisticsCard
-                title="customers"
-                count="0"
-                percentage={{
-                  color: "success",
-                  value: "+0%",
-                  label: "since last month",
-                }}
-                dropdown={{
-                  action: openCustomersDropdown,
-                  menu: renderMenu(customersDropdown, closeCustomersDropdown),
-                  value: customersDropdownValue,
-                }}
-              />
-            </Grid>
-            <Grid item xs={12} sm={4}>
-              <DefaultStatisticsCard
-                title="avg. revenue"
-                count="$0"
-                percentage={{
-                  color: "secondary",
-                  value: "+$0",
-                  label: "since last month",
-                }}
-                dropdown={{
-                  action: openRevenueDropdown,
-                  menu: renderMenu(revenueDropdown, closeRevenueDropdown),
-                  value: revenueDropdownValue,
-                }}
-              />
-            </Grid>
-          </Grid>
-        </SoftBox>
-        <SoftBox mb={3}>
-          <Grid container spacing={3}>
-            
-            <Grid item xs={12} sm={12} lg={12}>
-              <DefaultLineChart
-                title="Revenue"
-                description={
-                  <SoftBox display="flex" justifyContent="space-between">
-                    <SoftBox display="flex" ml={-1}>
-                      <SoftBadgeDot color="info" size="sm" badgeContent="Facebook Ads" />
-                      <SoftBadgeDot color="dark" size="sm" badgeContent="Google Ads" />
-                    </SoftBox>
-                    <SoftBox mt={-5.25} mr={-1}>
-                      <Tooltip title="See which ads perform better" placement="left" arrow>
-                        <SoftButton
-                          variant="outlined"
-                          color="secondary"
-                          size="small"
-                          circular
-                          iconOnly
-                        >
-                          <Icon>priority_high</Icon>
-                        </SoftButton>
-                      </Tooltip>
-                    </SoftBox>
-                  </SoftBox>
-                }
-                chart={defaultLineChartData}
-              />
-            </Grid>
-          </Grid>
-        </SoftBox>
-        <SoftBox mb={3}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} lg={8}>
-              <HorizontalBarChart title="Reservation by age" chart={horizontalBarChartData} />
-            </Grid>
-            <Grid item xs={12} lg={4}>
-              <SalesTable title="Reservation by city" rows={salesTableData} />
-            </Grid>
-          </Grid>
-        </SoftBox>
-        <Grid container spacing={3}>
-          <Grid item xs={12}>
-            <Card>
-              <SoftBox pt={3} px={3}>
-                <SoftTypography variant="h6" fontWeight="medium">
-                  Top Selling Listings
-                </SoftTypography>
-              </SoftBox>
-              <SoftBox py={1}>
-                <DataTable
-                  table={dataTableData}
-                  entriesPerPage={false}
-                  showTotalEntries={false}
-                  isSorted={false}
-                  noEndBorder
-                />
-              </SoftBox>
-            </Card>
-          </Grid>
+    <SoftBox py={3}>
+      <Grid container spacing={3}>
+        <Grid item xs={12} sm={6} lg={3}>
+          <StatCard
+            title="Today"
+            icon="today"
+            value={money(f.today, cur)}
+            compare={change(f.today, f.yesterday)}
+            compareLabel="vs yesterday"
+          />
         </Grid>
-      </SoftBox>
-      
-    </>
+        <Grid item xs={12} sm={6} lg={3}>
+          <StatCard
+            title="This month"
+            icon="calendar_month"
+            value={money(f.this_month, cur)}
+            compare={change(f.this_month, f.last_month)}
+            compareLabel="vs last month"
+          />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={3}>
+          <StatCard title="This year" icon="trending_up" value={money(f.this_year, cur)} />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={3}>
+          <StatCard title="Average per booking" icon="receipt_long" value={money(f.average_booking, cur)} />
+        </Grid>
+
+        <Grid item xs={12}>
+          <VerticalBarChart
+            title={t("Revenue by month")}
+            description={`${new Date().getFullYear()} · ${bookingsLabel(t, f.bookings_this_month)} ${t("this month")}`}
+            chart={chart}
+            height="16rem"
+          />
+        </Grid>
+
+        <Grid item xs={12} lg={5}>
+          <Card sx={{ height: "100%" }}>
+            <SoftBox p={2}>
+              <SoftTypography variant="h6">{t("Revenue by city")}</SoftTypography>
+              {f.by_city.length === 0 && (
+                <SoftTypography variant="button" color="text" display="block" mt={2}>
+                  {t("No bookings yet")}
+                </SoftTypography>
+              )}
+              {f.by_city.map((c) => (
+                <SoftBox key={c.city} mt={2}>
+                  <SoftBox display="flex" justifyContent="space-between" gap={1}>
+                    <SoftTypography variant="button" fontWeight="medium">
+                      {c.city}
+                    </SoftTypography>
+                    <SoftTypography variant="button" fontWeight="bold">
+                      {money(c.revenue, cur)}
+                    </SoftTypography>
+                  </SoftBox>
+                  <SoftBox mt={0.5} height="6px" borderRadius="lg" sx={{ bgcolor: "#e9ecef", overflow: "hidden" }}>
+                    <SoftBox height="100%" width={`${(c.revenue / maxCity) * 100}%`} variant="gradient" bgColor="info" />
+                  </SoftBox>
+                  <SoftTypography variant="caption" color="text">
+                    {bookingsLabel(t, c.bookings)}
+                  </SoftTypography>
+                </SoftBox>
+              ))}
+            </SoftBox>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={7}>
+          <Card sx={{ height: "100%" }}>
+            <SoftBox p={2}>
+              <SoftTypography variant="h6">{t("Top earning listings this year")}</SoftTypography>
+              {f.top_listings.length === 0 && (
+                <SoftTypography variant="button" color="text" display="block" mt={2}>
+                  {t("No bookings yet")}
+                </SoftTypography>
+              )}
+              {f.top_listings.map((l, i) => (
+                <SoftBox key={l.id} display="flex" alignItems="center" gap={1.5} mt={2}>
+                  <SoftTypography variant="button" color="text" fontWeight="bold" width="1.5rem" flexShrink={0}>
+                    #{i + 1}
+                  </SoftTypography>
+                  <SoftBox
+                    component="img"
+                    src={`${process.env.REACT_APP_IMAGE_LISTING_SMALL}${l.picture}`}
+                    alt=""
+                    width="48px"
+                    height="48px"
+                    borderRadius="md"
+                    flexShrink={0}
+                    sx={{ objectFit: "cover", bgcolor: "#f0f2f5" }}
+                  />
+                  <SoftBox flex={1} minWidth={0}>
+                    <SoftTypography variant="button" fontWeight="medium" display="block" noWrap title={l.title}>
+                      {l.title}
+                    </SoftTypography>
+                    <SoftTypography variant="caption" color="text">
+                      {bookingsLabel(t, l.bookings)}
+                      {l.city ? ` · ${l.city.charAt(0).toUpperCase()}${l.city.slice(1)}` : ""}
+                    </SoftTypography>
+                  </SoftBox>
+                  <SoftTypography variant="button" fontWeight="bold" flexShrink={0}>
+                    {money(l.revenue, cur)}
+                  </SoftTypography>
+                </SoftBox>
+              ))}
+            </SoftBox>
+          </Card>
+        </Grid>
+      </Grid>
+
+      <SoftTypography variant="caption" color="text" display="block" mt={2}>
+        {t("Revenue = amount paid, or the booking total if nothing was paid online, for bookings that are not canceled, by booking date.")}
+      </SoftTypography>
+    </SoftBox>
   );
 }
 

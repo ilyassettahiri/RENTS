@@ -266,7 +266,7 @@ function ListReservation() {
     
     {
       field: 'createdAt',
-      headerName: 'Create at',
+      headerName: 'Created at',
       width: 100,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },

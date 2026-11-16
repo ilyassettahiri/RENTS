@@ -259,6 +259,9 @@ class CrudService {
     };
 
 
+    // Finance page figures (counted on the server)
+    getFinanceOverview = async () => HttpService.get("finance-overview");
+
     // Sidebar badge numbers only (counted on the server)
     getReservationCounts = async () => HttpService.get("reservation-counts");
 

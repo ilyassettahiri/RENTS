@@ -3,7 +3,6 @@ import { Outlet } from 'react-router-dom';
 import routes from "routes";
 
 import CrudService from "services/cruds-service";
-import { getPermissions } from "config/Permissions";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -47,8 +46,8 @@ function DashboardLayout() {
       try {
         if (!authContext.isAuthenticated || !profileData?.id) return;
 
-        // Hydrate permissions safely
-        await getPermissions(profileData.id);
+        // (A getPermissions() call used to run here first: a second, heavier users/{id} request
+        // whose result was never used. The app's CASL ability is never filled from it.)
 
         // Sidebar numbers: counted on the server (this used to download every reservation
         // with all its fields just to count them).

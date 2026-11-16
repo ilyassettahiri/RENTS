@@ -28,15 +28,23 @@ class AnalyticsController extends JsonApiController
         // 1. Revenue & Reservation Metrics
         $reservationsQuery = Reservation::where('seller_id', $sellerId);
 
+        // "Earned" = rentals that have started or finished. The amount is counted like the
+        // dashboard home page: what was paid, or the booking total when nothing was paid online.
+        // (It used to add up total_paid only, the online advance, which is usually 0, so it
+        // showed e.g. 400 MAD while the home page showed 8,280 DH for one month.)
+        $earnedStatuses = ['active', 'ending_today', 'overdue', 'completed', 'paid'];
+        $amount = 'COALESCE(NULLIF(total_paid, 0), total, 0)';
         $totalEarned = (float) (clone $reservationsQuery)
-            ->whereIn('status', ['completed', 'paid', 'active'])
-            ->sum('total_paid');
+            ->whereIn('status', $earnedStatuses)
+            ->sum(DB::raw($amount));
 
         $totalReservations = (clone $reservationsQuery)->count();
         $activeReservations = (clone $reservationsQuery)->where('status', 'active')->count();
         $completedReservations = (clone $reservationsQuery)->where('status', 'completed')->count();
         $pendingReservations = (clone $reservationsQuery)->where('status', 'pending')->count();
-        $cancelledReservations = (clone $reservationsQuery)->where('status', 'cancelled')->count();
+        // Reservations are saved as "canceled" (see ReservationController::updateStatus); this
+        // only counted "cancelled", so it always showed 0.
+        $cancelledReservations = (clone $reservationsQuery)->whereIn('status', ['canceled', 'cancelled'])->count();
 
         // 2. Listing Inventory Metrics
         $listingsQuery = Listing::where('user_id', $sellerId);
@@ -50,28 +58,30 @@ class AnalyticsController extends JsonApiController
         $approvedReviews = (clone $reviewsQuery)->where('status', 'approved')->count();
 
         // 4. Renter Demographics (Nationality Distribution)
+        // Country names and nationalities typed differently ("Morocco" / "Moroccan" / "morocco")
+        // are merged into one line.
         $nationalityStats = Customer::where('seller_id', $sellerId)
             ->whereNotNull('nationality')
             ->where('nationality', '!=', '')
             ->select('nationality', DB::raw('count(*) as count'))
             ->groupBy('nationality')
-            ->orderBy('count', 'desc')
-            ->limit(5)
             ->get()
-            ->map(function ($item) {
-                return [
-                    'nationality' => $item->nationality,
-                    'count' => (int) $item->count,
-                ];
-            });
+            ->groupBy(fn ($item) => self::normalizeNationality($item->nationality))
+            ->map(fn ($items, $nationality) => [
+                'nationality' => $nationality,
+                'count' => (int) $items->sum('count'),
+            ])
+            ->sortByDesc('count')
+            ->take(5)
+            ->values();
 
         // 5. Monthly Revenue Chart Data (Current Year)
         $monthlyRevenue = Reservation::where('seller_id', $sellerId)
-            ->whereIn('status', ['completed', 'paid', 'active'])
+            ->whereIn('status', $earnedStatuses)
             ->whereYear('created_at', date('Y'))
             ->select(
                 DB::raw('MONTH(created_at) as month'),
-                DB::raw('SUM(total_paid) as total')
+                DB::raw("SUM($amount) as total")
             )
             ->groupBy('month')
             ->pluck('total', 'month')
@@ -125,5 +135,39 @@ class AnalyticsController extends JsonApiController
                 ],
             ],
         ]);
+    }
+
+    /** "morocco" / "Morocco" / "Moroccan" -> "Moroccan"; unknown values are kept, capitalised. */
+    private static function normalizeNationality(?string $value): string
+    {
+        $v = strtolower(trim((string) $value));
+        $map = [
+            'morocco' => 'Moroccan', 'moroccan' => 'Moroccan', 'maroc' => 'Moroccan', 'marocain' => 'Moroccan', 'marocaine' => 'Moroccan',
+            'france' => 'French', 'french' => 'French', 'française' => 'French', 'francais' => 'French', 'français' => 'French',
+            'germany' => 'German', 'german' => 'German', 'deutschland' => 'German', 'allemagne' => 'German',
+            'united kingdom' => 'British', 'uk' => 'British', 'england' => 'British', 'british' => 'British', 'great britain' => 'British', 'english' => 'British',
+            'spain' => 'Spanish', 'spanish' => 'Spanish', 'espagne' => 'Spanish',
+            'italy' => 'Italian', 'italian' => 'Italian', 'italie' => 'Italian',
+            'netherlands' => 'Dutch', 'holland' => 'Dutch', 'dutch' => 'Dutch', 'pays-bas' => 'Dutch',
+            'belgium' => 'Belgian', 'belgian' => 'Belgian', 'belgique' => 'Belgian',
+            'portugal' => 'Portuguese', 'portuguese' => 'Portuguese',
+            'united states' => 'American', 'usa' => 'American', 'us' => 'American', 'american' => 'American',
+            'canada' => 'Canadian', 'canadian' => 'Canadian',
+            'switzerland' => 'Swiss', 'swiss' => 'Swiss', 'suisse' => 'Swiss',
+            'ireland' => 'Irish', 'irish' => 'Irish',
+            'sweden' => 'Swedish', 'swedish' => 'Swedish',
+            'norway' => 'Norwegian', 'norwegian' => 'Norwegian',
+            'denmark' => 'Danish', 'danish' => 'Danish',
+            'poland' => 'Polish', 'polish' => 'Polish',
+            'australia' => 'Australian', 'australian' => 'Australian',
+            'algeria' => 'Algerian', 'algerian' => 'Algerian',
+            'tunisia' => 'Tunisian', 'tunisian' => 'Tunisian',
+            // two-letter country codes
+            'ma' => 'Moroccan', 'fr' => 'French', 'de' => 'German', 'gb' => 'British', 'es' => 'Spanish',
+            'it' => 'Italian', 'nl' => 'Dutch', 'be' => 'Belgian', 'pt' => 'Portuguese', 'ca' => 'Canadian',
+            'ch' => 'Swiss', 'ie' => 'Irish', 'se' => 'Swedish', 'no' => 'Norwegian', 'dk' => 'Danish',
+            'pl' => 'Polish', 'au' => 'Australian', 'dz' => 'Algerian', 'tn' => 'Tunisian',
+        ];
+        return $map[$v] ?? ucwords($v);
     }
 }

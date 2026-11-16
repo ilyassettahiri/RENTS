@@ -1,7 +1,9 @@
 /* eslint-disable react/prop-types */
 
 import { forwardRef } from 'react';
-import { Icon, disableCache } from '@iconify/react';
+import { Icon, disableCache, addCollection } from '@iconify/react';
+
+import { ICON_SETS } from './icon-sets';
 
 import Box from '@mui/material/Box';
 import NoSsr from '@mui/material/NoSsr';
@@ -41,3 +43,6 @@ export const Iconify = forwardRef(({ className, width = 20, sx, ...other }, ref)
 
 // https://iconify.design/docs/iconify-icon/disable-cache.html
 disableCache('local');
+
+// Bundled icon data: no requests to api.iconify.design for the icons the dashboard uses.
+ICON_SETS.forEach((set) => addCollection(set));

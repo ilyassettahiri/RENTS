@@ -92,6 +92,11 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
             >
               {percentage.text}
             </SoftTypography>
+            {percentage.label && (
+              <SoftTypography variant="caption" color="text" ml={0.75}>
+                {percentage.label}
+              </SoftTypography>
+            )}
           </SoftBox>
         )}
       </SoftBox>
@@ -216,7 +221,7 @@ function ModernTopListings({ listings, title, t }) {
                     <SoftBox display="flex" flexDirection="column" gap={0.5}>
                       <SoftBox display="flex" justifyContent="space-between" alignItems="center">
                         <SoftTypography variant="caption" fontWeight="medium" color="text">
-                          {bookingCount} {t("bookings")}
+                          {bookingCount} {bookingCount === 1 ? t("booking") : t("bookings")}
                         </SoftTypography>
                         <SoftTypography variant="caption" fontWeight="medium" color="text">
                           {percentageOfMax}% {t("of top demand")}
@@ -295,6 +300,13 @@ function Dashboard() {
   
   const growth = Number(attributes?.revenueGrowthPercentage || 0);
   const isPositiveGrowth = growth >= 0;
+
+  // Reservation Overview badge: bookings this month vs last month (it used to show the
+  // revenue growth, e.g. "23.2% more" for 13 bookings vs 11, which is +18.2%).
+  const bookingGrowth = lastMonthTotalBookings
+    ? Math.round(((currentMonthTotalBookings - lastMonthTotalBookings) / lastMonthTotalBookings) * 1000) / 10
+    : 0;
+  const isPositiveBookingGrowth = bookingGrowth >= 0;
 
   // Process Chart Data
   const chartData = useMemo(() => {
@@ -385,6 +397,7 @@ function Dashboard() {
                 percentage={{
                   color: isPositiveDailyGrowth ? "success" : "error",
                   text: `${dailyGrowth > 0 ? "+" : ""}${dailyGrowth}%`,
+                  label: t("vs yesterday"),
                 }}
                 icon={{ color: "dark", component: "paid" }}
                 isPrice={true}
@@ -399,6 +412,7 @@ function Dashboard() {
                 percentage={{
                   color: isPositiveGrowth ? "success" : "error",
                   text: `${growth > 0 ? "+" : ""}${growth}%`,
+                  label: t("vs last month"),
                 }}
                 icon={{ color: "dark", component: "trending_up" }}
                 isPrice={true}
@@ -410,7 +424,7 @@ function Dashboard() {
         {/* Modern Top Booked Listings Card Section */}
         <Grid item xs={12}>
           <ModernTopListings
-            title={t("Top 5 Booked Listings")}
+            title={t("Top 5 booked listings this month")}
             listings={attributes.topListingsThisMonths || []}
             t={t}
           />
@@ -444,8 +458,8 @@ function Dashboard() {
                     alignItems="center"
                     gap={0.5}
                     sx={{
-                      bgcolor: isPositiveGrowth ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
-                      color: isPositiveGrowth ? "#2dce89" : "#f5365c",
+                      bgcolor: isPositiveBookingGrowth ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
+                      color: isPositiveBookingGrowth ? "#2dce89" : "#f5365c",
                       px: 1.2,
                       py: 0.4,
                       borderRadius: "0.5rem",
@@ -454,9 +468,9 @@ function Dashboard() {
                     }}
                   >
                     <Icon sx={{ fontSize: "14px !important", fontWeight: "bold" }}>
-                      {isPositiveGrowth ? "arrow_upward" : "arrow_downward"}
+                      {isPositiveBookingGrowth ? "arrow_upward" : "arrow_downward"}
                     </Icon>
-                    {Math.abs(growth)}% {isPositiveGrowth ? t("more") : t("less")}
+                    {Math.abs(bookingGrowth)}% {isPositiveBookingGrowth ? t("more") : t("less")}
                   </SoftBox>
                 </SoftBox>
                 <SoftTypography variant="caption" color="text" fontWeight="regular">

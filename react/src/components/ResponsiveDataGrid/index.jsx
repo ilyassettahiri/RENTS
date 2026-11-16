@@ -31,10 +31,18 @@ const PAGE_SIZE = 20;
 
 export default function ResponsiveDataGrid(props) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const isSmall = useMediaQuery(theme.breakpoints.down("lg"), { noSsr: true });
 
+  // Column titles are written in English in each page; translate them here (French pages
+  // used to show English table headers).
+  const columns = useMemo(
+    () => (props.columns || []).map((c) => (c.headerName ? { ...c, headerName: t(c.headerName) } : c)),
+    [props.columns, t]
+  );
+
   if (!isSmall) {
-    return <DataGrid {...props} />;
+    return <DataGrid {...props} columns={columns} />;
   }
   return <CardList {...props} />;
 }
