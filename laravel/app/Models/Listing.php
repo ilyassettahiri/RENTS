@@ -17,6 +17,18 @@ use App\Models\Reservation;
 
 class Listing extends Model
 {
+    /**
+     * Statuses shown on the public site and open for booking. Any other status (the
+     * dashboard's "Pause" sets "inactive") hides the listing from public lists and refuses
+     * bookings; its own page still opens and says it's unavailable (HidePausedListings).
+     */
+    public const PUBLIC_STATUSES = ['active', 'rented'];
+
+    public function isPubliclyVisible(): bool
+    {
+        return in_array($this->status, self::PUBLIC_STATUSES, true);
+    }
+
 
 
    protected $guarded = ['id', 'created_at', 'updated_at'];

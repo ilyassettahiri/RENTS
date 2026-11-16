@@ -18,8 +18,10 @@ class DetailListingController extends Controller
         $listing = Listing::where('user_id', Auth::id())->findOrFail($id);
         $status = $request->input('status');
 
-        // Support all system life-cycle options mapped in the UI toolbar
-        if (in_array($status, ['pending', 'active', 'completed', 'cancelled'])) {
+        // Values of the listings.status column. Only 'active' and 'rented' are public
+        // (Listing::PUBLIC_STATUSES); 'inactive' is the dashboard's "Pause". The old list had
+        // 'completed' / 'cancelled' (not valid column values) and ignored 'draft' and 'inactive'.
+        if (in_array($status, ['active', 'inactive', 'maintenance', 'draft', 'pending', 'rented', 'archived'], true)) {
             $listing->status = $status;
             $listing->save();
         }

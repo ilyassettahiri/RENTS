@@ -11,7 +11,7 @@ import { AbilityContext } from "Can";
 import { useAbility } from "@casl/react";
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 
 import { Card, Box, Button, Tooltip, IconButton, Stack } from "@mui/material";
@@ -178,6 +178,26 @@ function ListListing() {
 
   const handleViewRow = useCallback((id) => navigate(`/listing/detail-listing/${id}`), [navigate]);
 
+  // Pause / Activate (reversible, so no confirm). Public lists update within ~15 minutes
+  // (server and page caches); bookings are refused straight away.
+  const queryClient = useQueryClient();
+  const setListingStatus = useCallback(
+    async (id, status) => {
+      try {
+        await CrudService.updateListingStatus({ status }, id);
+        toast.success(
+          status === 'inactive'
+            ? t('Listing paused: hidden from rents.ma and closed to bookings')
+            : t('Listing active again: visible on rents.ma within a few minutes')
+        );
+      } catch (e) {
+        toast.error(t('Could not change the listing status'));
+      }
+      queryClient.invalidateQueries({ queryKey: ['listings'] });
+    },
+    [queryClient, t]
+  );
+
 
   const CustomToolbarCallback = useCallback(
     () => (
@@ -279,9 +299,29 @@ function ListListing() {
           label="Edit"
           onClick={() => handleEditRow(params.row.listingId)}
         />,
+        // Pause hides the listing from rents.ma and stops bookings (its page says
+        // "Currently unavailable"); Activate shows it again.
+        params.row.status === 'active' || params.row.status === 'rented' ? (
+          <GridActionsCellItem
+            key={`${params.row.id}-pause`}
+            showInMenu
+            icon={<Iconify icon="solar:close-circle-bold" />}
+            label="Pause listing"
+            onClick={() => setListingStatus(params.row.listingId, 'inactive')}
+          />
+        ) : (
+          <GridActionsCellItem
+            key={`${params.row.id}-activate`}
+            showInMenu
+            icon={<Iconify icon="solar:check-circle-bold" />}
+            label="Activate listing"
+            onClick={() => setListingStatus(params.row.listingId, 'active')}
+            sx={{ color: 'success.main' }}
+          />
+        ),
         <GridActionsCellItem
 
-          key={`${params.row.id}-delete`} 
+          key={`${params.row.id}-delete`}
 
           showInMenu
           icon={<Iconify icon="solar:trash-bin-trash-bold" />}

@@ -99,6 +99,28 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
 
   const totalPrice = useMemo(() => totalDays * price, [totalDays, price]);
 
+  // The seller paused this listing (API "bookable": false): say so instead of the booking form.
+  // The page itself stays reachable for old links and search engines.
+  if (tour?.attributes?.bookable === false) {
+    return (
+      <Card
+        sx={{
+          borderRadius: 3,
+          p: 4,
+          textAlign: 'center',
+          border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.12)}`,
+        }}
+      >
+        <Typography variant="h5" sx={{ mb: 1 }}>
+          {t('Currently unavailable')}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('This rental is not taking bookings at the moment. Please choose another one nearby.')}
+        </Typography>
+      </Card>
+    );
+  }
+
   return (
     <Card
       sx={{
@@ -254,6 +276,8 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
 ListingForm.propTypes = {
   tour: PropTypes.shape({
     attributes: PropTypes.shape({
+      // false when the seller paused the listing
+      bookable: PropTypes.bool,
       price: PropTypes.number.isRequired,
       phone: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,

@@ -53,7 +53,7 @@ class TourPageController extends JsonApiController
         }
 
         // 🌍 Fetch the main activity listing using eager loading optimization
-        $listing = Listing::with([
+        $listing = \App\Models\Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)->with([
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
@@ -88,6 +88,8 @@ class TourPageController extends JsonApiController
 
 
                         'title' => $listing->title,
+                        // false when the seller paused the listing: the page says it's unavailable, no booking form
+                        'bookable' => $listing->isPubliclyVisible(),
                         'description' => $listing->description,
                         'address' => $listing->address,
                         'city' => $listing->city,
@@ -300,7 +302,7 @@ class TourPageController extends JsonApiController
 
 
         // 🌍 Pointed directly to your centralized schema
-        $listingCategory = Listing::with('listingsimg')
+        $listingCategory = \App\Models\Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)->with('listingsimg')
             ->where('category', 'tours')
             ->where('url', $url)
             ->first();

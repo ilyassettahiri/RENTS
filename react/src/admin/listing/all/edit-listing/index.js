@@ -2841,9 +2841,11 @@ function EditListing() {
 
                                         options={[
                                         
-                                          { value: "active", label: "Active" },
-                                          { value: "draft", label: "Draft" },
-                                          { value: "pending", label: "Pending" },
+                                          // Only "Active" is shown on rents.ma and bookable; the others hide it.
+                                          { value: "active", label: t("Active (visible, bookable)") },
+                                          { value: "inactive", label: t("Paused (hidden from rents.ma)") },
+                                          { value: "maintenance", label: t("Maintenance (hidden)") },
+                                          { value: "draft", label: t("Draft (hidden)") },
 
                                         ]}
                                         onChange={handleStatusChange}

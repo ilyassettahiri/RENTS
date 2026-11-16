@@ -341,6 +341,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
 */
 JsonApiRoute::server('v2')
     ->prefix('v2')
+    ->middleware('public.listings')
     ->resources(function (ResourceRegistrar $server) {
         $server->resource('categories', JsonApiController::class);
         $server->resource('items', JsonApiController::class);
@@ -366,8 +367,9 @@ JsonApiRoute::server('v2')
 |--------------------------------------------------------------------------
 | 5. CUSTOM PUBLIC LARAVEL ROUTES (No Authentication Required)
 |--------------------------------------------------------------------------
+| public.listings: paused listings are hidden here (see HidePausedListings).
 */
-Route::prefix('v2')->group(function () {
+Route::prefix('v2')->middleware('public.listings')->group(function () {
 
     // HIGH-TRAFFIC STATIC FEEDS: Safe for public HTTP browser caching
     Route::middleware('cache.headers:public;max_age=600;etag')->group(function () {

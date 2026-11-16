@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import Chip from "@mui/material/Chip";
+import { useTranslation } from "react-i18next";
 
 const STATUS_CONFIG = {
   pending: {
@@ -56,15 +57,47 @@ const STATUS_CONFIG = {
     bgColor: "#ffe4e6",
     muiColor: "error",
   },
+  // Listing statuses (only "active" and "rented" are shown on rents.ma)
+  inactive: {
+    label: "Paused",
+    color: "#475569",
+    bgColor: "#e2e8f0",
+    muiColor: "default",
+  },
+  maintenance: {
+    label: "Maintenance",
+    color: "#a16207",
+    bgColor: "#fef9c3",
+    muiColor: "warning",
+  },
+  draft: {
+    label: "Draft",
+    color: "#475569",
+    bgColor: "#f1f5f9",
+    muiColor: "default",
+  },
+  rented: {
+    label: "Rented",
+    color: "#0369a1",
+    bgColor: "#e0f2fe",
+    muiColor: "info",
+  },
+  archived: {
+    label: "Archived",
+    color: "#64748b",
+    bgColor: "#f1f5f9",
+    muiColor: "default",
+  },
 };
 
 function SoftBadge({ color, variant, badgeContent, children, label, status, sx, ...rest }) {
+  const { t } = useTranslation();
   const config = status ? STATUS_CONFIG[status] : null;
 
   // Auto-format status text or fall back to standard label/children
   const badgeLabel =
     label ||
-    (config ? config.label : null) ||
+    (config ? t(config.label) : null) ||
     (status ? status.replace(/_/g, " ") : null) ||
     badgeContent ||
     children;
@@ -122,6 +155,11 @@ SoftBadge.propTypes = {
     "completed",
     "canceled",
     "rejected",
+    "inactive",
+    "maintenance",
+    "draft",
+    "rented",
+    "archived",
   ]),
   sx: PropTypes.object,
 };

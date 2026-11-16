@@ -183,12 +183,22 @@ class ReservationFrontController extends Controller
      */
     public function getCheckoutDetails(Request $request, $category, $url)
     {
-        $listing = Listing::where('category', $category)
+        // Found even when paused, so the customer gets a clear "unavailable" answer.
+        $listing = Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)
+            ->where('category', $category)
             ->where('url', $url)
             ->first();
 
         if (!$listing) {
             return response()->json(['message' => 'Listing not found'], 404);
+        }
+
+        // The seller paused this listing: no booking.
+        if (!$listing->isPubliclyVisible()) {
+            return response()->json([
+                'message' => 'This listing is currently unavailable.',
+                'code'    => 'listing_unavailable',
+            ], 409);
         }
 
         return response()->json([
@@ -244,12 +254,22 @@ class ReservationFrontController extends Controller
             'reservationsend'  => 'required|date|after:reservationstart',
         ]);
 
-        $listing = Listing::where('category', $category)
+        // Found even when paused, so the customer gets a clear "unavailable" answer.
+        $listing = Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)
+            ->where('category', $category)
             ->where('url', $url)
             ->first();
 
         if (!$listing) {
             return response()->json(['message' => 'Listing not found'], 404);
+        }
+
+        // The seller paused this listing: no booking.
+        if (!$listing->isPubliclyVisible()) {
+            return response()->json([
+                'message' => 'This listing is currently unavailable.',
+                'code'    => 'listing_unavailable',
+            ], 409);
         }
 
         // 🚫 Double-booking guard (quick check): refuse before creating any guest user, customer

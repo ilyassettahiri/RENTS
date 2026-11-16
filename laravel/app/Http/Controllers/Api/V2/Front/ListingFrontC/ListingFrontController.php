@@ -194,7 +194,7 @@ class ListingFrontController extends JsonApiController
 
 
         // 🌍 Querying your centralized table filtered dynamically by category and url parameters
-        $listingcategory = Listing::with([
+        $listingcategory = \App\Models\Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)->with([
             'user.onlinestore',
             'reservation',
             'review.reviewreply',
@@ -739,6 +739,8 @@ class ListingFrontController extends JsonApiController
             'id' => $listingcategory->id,
             'attributes' => [
                 'title'       => $listingcategory->title,
+                // false when the seller paused the listing: the page says it's unavailable, no booking form
+                'bookable'    => $listingcategory->isPubliclyVisible(),
                 'price'       => $listingcategory->price,
                 'description' => $listingcategory->description,
                 'startdate'   => $listingcategory->startdate,

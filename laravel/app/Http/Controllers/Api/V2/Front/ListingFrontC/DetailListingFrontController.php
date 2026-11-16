@@ -157,7 +157,7 @@ class DetailListingFrontController extends JsonApiController
      */
     public function getListingpic(Request $request, $category, $url)
     {
-        $listing = Listing::with('listingsimg')
+        $listing = \App\Models\Listing::withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)->with('listingsimg')
             ->where('category', $category)
             ->where('url', $url)
             ->firstOrFail();
