@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -18,8 +18,10 @@ function PageLayout() {
           display="flex"
           justifyContent="center"
           alignItems="center"
-          component={NavLink} 
-          to="/home"
+          // Logo on the login / register pages: opens the public site (it linked to "/home",
+          // which isn't a page, so it just bounced back to the login)
+          component="a"
+          href="https://rents.ma"
         >
           <Box component="img" src={brand} alt="Rents logo" width="7rem" />
         </Box>

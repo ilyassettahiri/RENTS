@@ -414,7 +414,7 @@ const DetailCollection = () => {
 
         {collectionData ? (
           <CustomerDetailsToolbar
-            backLink="/reservation/list"
+            backLink="/listing/collection"
             customerNumber={id}
             createdAt={collectionData?.data?.attributes?.created_at || ''}
             status={collectionData?.data?.attributes?.status || ''}

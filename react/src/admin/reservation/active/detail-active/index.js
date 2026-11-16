@@ -129,7 +129,7 @@ function DetailActive() {
 
 
           {data && (<OrderDetailsToolbar
-              backLink="/reservation/list"
+              backLink="/reservation/all"
               orderNumber={data?.id}
               createdAt={data?.attributes.created_at}
               status={data?.attributes.status}

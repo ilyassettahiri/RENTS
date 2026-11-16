@@ -29,17 +29,14 @@ const ListEndingToday = lazyPage(() => import("admin/reservation/ending-today"))
 const ListCompleted = lazyPage(() => import("admin/reservation/completed"));
 
 
-const DetailEndingToday = lazyPage(() => import("admin/reservation/ending-today/detail-ending-today"));
 
 
 const ListActive = lazyPage(() => import("admin/reservation/active"));
-const DetailActive = lazyPage(() => import("admin/reservation/active/detail-active"));
 
 
 
 
 const ListUpcoming = lazyPage(() => import("admin/reservation/upcoming"));
-const DetailUpcoming = lazyPage(() => import("admin/reservation/upcoming/detail-upcoming"));
 
 
 
@@ -73,8 +70,6 @@ const DetailListing = lazyPage(() => import("admin/listing/all/detail-listing"))
 
 
 const ListBoosted = lazyPage(() => import("admin/listing/boosted"));
-const EditBoosted = lazyPage(() => import("admin/listing/boosted/edit-boosted"));
-const DetailBoosted = lazyPage(() => import("admin/listing/boosted/detail-boosted"));
 
 
 
@@ -85,7 +80,6 @@ const Verification = lazyPage(() => import("admin/verification"));
 const DetailCollection = lazyPage(() => import("admin/listing/collection/detail-collection"));
 
 
-const EditCompleted = lazyPage(() => import("admin/listing/completed/edit-completed"));
 
 
 
@@ -329,19 +323,19 @@ const routes = [
         name: "Edit Boosted",
         key: "edit-boosted",
         route: "/listing/edit-boosted/:id",
-        component: <EditBoosted />,
+        component: <EditListing />, // (was a template page with demo menus; old links now open the real editor)
       },
       {
         name: "Detail Boosted",
         key: "detail-boosted",
         route: "/listing/detail-boosted/:id",
-        component: <DetailBoosted />,
+        component: <DetailListing />, // (was a template page; old links open the real listing page)
       },
       {
         name: "Edit Completed",
         key: "edit-completed",
         route: "/listing/edit-completed/:id",
-        component: <EditCompleted />,
+        component: <EditListing />, // (was a template page; old links open the real editor)
       },
       
 
@@ -432,7 +426,7 @@ const routes = [
         name: "Detail Checking Out",
         key: "detail-ending-today",
         route: "/reservation/detail-ending-today/:id",
-        component: <DetailEndingToday />,
+        component: <DetailReservation />, // (old page with a fake renter; old links open the real reservation page)
       },
 
     
@@ -440,7 +434,7 @@ const routes = [
         name: "Detail Currently Hosting",
         key: "detail-currently-hosting",
         route: "/reservation/detail-active/:id",
-        component: <DetailActive />,
+        component: <DetailReservation />, // (old page with a fake renter)
       },
 
 
@@ -449,7 +443,7 @@ const routes = [
         name: "Detail Upcoming",
         key: "detail-upcoming",
         route: "/reservation/detail-upcoming/:id",
-        component: <DetailUpcoming />,
+        component: <DetailReservation />, // (old page with a fake renter)
       },
 
 

@@ -126,13 +126,13 @@ export default function DetailReview() {
       {data && (
         <SoftBox mb={3}>
           <CustomerDetailsToolbar
-            backLink="/review/list"
+            backLink="/customers/reviews"
             customerNumber={id}
             createdAt={attrs.created_at}
             status={attrs.status}
             title={t("Customer Review")}
             idname="Review"
-            clickAddHandler={() => navigate("/review/list")}
+            clickAddHandler={() => navigate("/customers/reviews")}
             statusOptions={[
               { value: "approved", label: t("Approved") },
               { value: "pending", label: t("Pending") },
@@ -234,7 +234,7 @@ export default function DetailReview() {
                             <IconButton
                               size="small"
                               color="info"
-                              onClick={() => navigate(`/listing/detail/${attrs.listing_id}`)}
+                              onClick={() => navigate(`/listing/detail-listing/${attrs.listing_id}`)}
                             >
                               <Icon>open_in_new</Icon>
                             </IconButton>

@@ -1,173 +1,118 @@
-/**
-=========================================================
-* Material Dashboard 2 PRO React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-dashboard-pro-react
-* Copyright 2022 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
+/* eslint-disable react/prop-types */
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 
-// @mui material components
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 
-// Material Dashboard 2 PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
 import SoftButton from "components/SoftButton";
 import SoftTypography from "components/SoftTypography";
-import SoftEditor from "components/MDEditor";
-
-// Material Dashboard 2 PRO React examples
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-
 import FormField from "admin/components/FormField";
-import { useNavigate } from "react-router-dom";
 
-import CrudService from "services/cruds-service";
+import { toast } from "components/snackbar";
+import HttpService from "services/http.service";
 
-const CreateCustomer = () => {
+// "New Customer": add a customer to the seller's list (POST seller-customers).
+// The old form sent a name and a description to a route that always answered 400, and on
+// success went to "/customer", which is not a page.
+
+function CreateCustomer() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const [name, setName] = useState({
-    text: "",
-    error: false,
-    textError: "",
-  });
+  const queryClient = useQueryClient();
 
-  const [description, setDescription] = useState("");
-  const [descError, setDescError] = useState(false);
+  const [form, setForm] = useState({ first_name: "", last_name: "", phone: "", email: "", nationality: "", city: "" });
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState(null);
+  const [saving, setSaving] = useState(false);
 
-  const changeNameHandler = (e) => {
-    setName({ ...name, text: e.target.value });
+  const set = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    setErrors((x) => ({ ...x, [key]: undefined }));
   };
 
-  const submitHandler = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-
-    if (name.text.trim().length < 1) {
-      setName({ ...name, error: true, textError: "The Customer name is required" });
-      return;
-    }
-
-    let descNoTags = description.replace(/(<([^>]+)>)/gi, "");
-    if (descNoTags < 1) {
-      setDescError(true);
-      return;
-    }
-
-    const customer = {
-      data: {
-        type: "customers",
-        attributes: {
-          name: name.text,
-          description,
-        },
-      },
-    };
-
+    setSaving(true);
+    setMessage(null);
     try {
-      await CrudService.createCustomer(customer);
-      navigate("/customer", {
-        state: { value: true, text: "The customer was sucesfully created" },
-      });
+      const payload = Object.fromEntries(Object.entries(form).filter(([, v]) => v !== ""));
+      const res = await HttpService.post("seller-customers", payload);
+      toast.success(res?.data?.attributes?.existed ? t("This customer was already in your list: details updated") : t("Customer added"));
+      queryClient.invalidateQueries({ queryKey: ["customers"] });
+      navigate(`/customer/detail-customer/${res?.data?.id}`);
     } catch (err) {
-      if (err.hasOwnProperty("errors")) {
-        setName({ ...name, error: true, textError: err.errors[0].detail });
+      if (err?.errors) {
+        setErrors(Object.fromEntries(Object.entries(err.errors).map(([k, v]) => [k, [].concat(v)[0]])));
       }
-      console.error(err);
+      setMessage(err?.message ? t(err.message) : t("The customer could not be added. Please try again."));
+    } finally {
+      setSaving(false);
     }
   };
+
+  const err = (key) =>
+    errors[key] ? (
+      <SoftTypography variant="caption" color="error" display="block" mt={0.5}>
+        {t(errors[key])}
+      </SoftTypography>
+    ) : null;
 
   return (
-    <>
-      
-      <SoftBox mt={5} mb={9}>
-        <Grid container justifyContent="center">
-          <Grid item xs={12} lg={8}>
-            <SoftBox mt={6} mb={8} textAlign="center">
-              <SoftBox mb={1}>
-                <SoftTypography variant="h3" fontWeight="bold">
-                  Add New customer
-                </SoftTypography>
-              </SoftBox>
-              <SoftTypography variant="h5" fontWeight="regular" color="secondary">
-                This information will describe more about the customer.
-              </SoftTypography>
-            </SoftBox>
-            <Card>
-              <SoftBox component="form" method="POST" onSubmit={submitHandler}>
-                <SoftBox display="flex" flexDirection="column" px={3} my={2}>
-                  <SoftBox p={1}>
-                    <FormField
-                      type="text"
-                      label="Name"
-                      name="name"
-                      value={name.text}
-                      onChange={changeNameHandler}
-                      error={name.error}
-                    />
-                    {name.error && (
-                      <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {name.textError}
-                      </SoftTypography>
-                    )}
-                  </SoftBox>
-                  <SoftBox mt={2}>
-                    <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
-                      <SoftTypography
-                        component="label"
-                        variant="button"
-                        fontWeight="regular"
-                        color="text"
-                      >
-                        Description&nbsp;&nbsp;
-                      </SoftTypography>
-                    </SoftBox>
-                    <SoftEditor value={description} onChange={setDescription} />
-                    {descError && (
-                      <SoftTypography variant="caption" color="error" fontWeight="light">
-                        The customer description is required
-                      </SoftTypography>
-                    )}
-                  </SoftBox>
-                  <SoftBox ml="auto" mt={4} mb={2} display="flex" justifyContent="flex-end">
-                    <SoftBox mx={2}>
-                      <SoftButton
-                        variant="gradient"
-                        color="dark"
-                        size="small"
-                        px={2}
-                        mx={2}
-                        onClick={() =>
-                          navigate("/customer", {
-                            state: { value: false, text: "" },
-                          })
-                        }
-                      >
-                        Back
-                      </SoftButton>
-                    </SoftBox>
-                    <SoftButton variant="gradient" color="info" size="small" type="submit">
-                      Save
-                    </SoftButton>
-                  </SoftBox>
-                </SoftBox>
-              </SoftBox>
-            </Card>
+    <SoftBox py={3} component="form" onSubmit={submit} noValidate>
+      <Card>
+        <SoftBox p={3}>
+          <SoftTypography variant="h5">{t("New customer")}</SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {t("Add a customer to your list, for example someone you rent to regularly.")}
+          </SoftTypography>
+
+          {message && (
+            <SoftTypography variant="button" color="error" display="block" mt={2}>
+              {message}
+            </SoftTypography>
+          )}
+
+          <Grid container spacing={2} mt={1}>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("First Name")} value={form.first_name} onChange={set("first_name")} />
+              {err("first_name")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Last Name")} value={form.last_name} onChange={set("last_name")} />
+              {err("last_name")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Email")} type="email" value={form.email} onChange={set("email")} />
+              {err("email")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Phone Number")} required={false} type="tel" placeholder="+212 6 12 34 56 78" value={form.phone} onChange={set("phone")} />
+              {err("phone")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Nationality")} required={false} value={form.nationality} onChange={set("nationality")} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("City")} required={false} value={form.city} onChange={set("city")} />
+            </Grid>
           </Grid>
-        </Grid>
-      </SoftBox>
-     
-    </>
+
+          <SoftBox display="flex" justifyContent="flex-end" gap={1.5} mt={3}>
+            <SoftButton variant="outlined" color="dark" onClick={() => navigate(-1)} disabled={saving}>
+              {t("Back")}
+            </SoftButton>
+            <SoftButton variant="gradient" color="info" type="submit" disabled={saving}>
+              {saving ? t("Please wait...") : t("Add customer")}
+            </SoftButton>
+          </SoftBox>
+        </SoftBox>
+      </Card>
+    </SoftBox>
   );
-};
+}
 
 export default CreateCustomer;

@@ -213,7 +213,7 @@ function ReservationListCard({ reservations = [] }) {
                       <Tooltip title={t("View Details")}>
                         <IconButton
                           size="small"
-                          onClick={() => navigate(`/reservation/detail/${res.id}`)}
+                          onClick={() => navigate(`/reservation/detail-reservation/${res.id}`)}
                           sx={{
                             color: "#64748b",
                             "&:hover": { color: "#0284c7", bgcolor: "rgba(2, 132, 199, 0.08)" },

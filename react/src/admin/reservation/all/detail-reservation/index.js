@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState, useMemo, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { format, differenceInDays } from 'date-fns';
@@ -29,12 +29,14 @@ import RenterInfoCard from "./components/RenterInfoCard";
 import BookingSummary from "./components/BookingSummary";
 import { OrderDetailsToolbar } from "admin/components/ReservationDetailsToolbar/OrderDetailsToolbar";
 
+import { ConfirmDialog } from "components/custom-dialog";
+import { toast } from "components/snackbar";
+import SoftButton from "components/SoftButton";
 import CrudService from "services/cruds-service";
 
 function DetailReservation() {
   const { t } = useTranslation();
   const { id } = useParams();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const [localStatus, setLocalStatus] = useState(null);
@@ -92,18 +94,58 @@ function DetailReservation() {
     return format(new Date(), "yyyy-MM-dd");
   }, [attributes]);
 
-  const handleStatusChange = async (newStatus) => {
+  // Status buttons (Accept / Reject / Complete / Cancel). Before: Cancel and Reject acted on the
+  // first click although they email the customer; Accept always set "active", even for a booking
+  // starting next week; the page jumped to another list; errors only went to the console.
+  const [pendingStatus, setPendingStatus] = useState(null);
+  const [savingStatus, setSavingStatus] = useState(false);
+
+  const applyStatus = async (requested) => {
+    // Accepting a booking that hasn't started yet makes it "upcoming"; the hourly job
+    // switches it to "active" on its start date.
+    const startsLater = attributes.reservationstart && new Date(attributes.reservationstart) > new Date();
+    const newStatus = requested === "active" && startsLater ? "upcoming" : requested;
+    setSavingStatus(true);
     try {
       await CrudService.updateReservationStatus({ status: newStatus }, remoteData.id);
       setLocalStatus(newStatus);
-      queryClient.invalidateQueries(['reservation', id]);
-
-      if (newStatus === "active") navigate("/reservation/upcoming");
-      else if (newStatus === "pending") navigate("/reservation/active");
+      queryClient.invalidateQueries();
+      toast.success(t("Reservation status updated"));
     } catch (err) {
-      console.error(`Error updating reservation status:`, err);
+      toast.error(err?.message ? t(err.message) : t("The status could not be changed. Please try again."));
+    } finally {
+      setSavingStatus(false);
+      setPendingStatus(null);
     }
   };
+
+  // Ask first when the change emails the customer (cancel / reject) or ends the booking (complete)
+  const handleStatusChange = (newStatus) => {
+    if (["canceled", "rejected", "completed"].includes(newStatus)) setPendingStatus(newStatus);
+    else applyStatus(newStatus);
+  };
+
+  const CONFIRM_TEXT = {
+    canceled: {
+      title: "Cancel this reservation?",
+      content: "The customer will be emailed that their booking was canceled. The dates become free again.",
+      button: "Cancel reservation",
+      keep: "Keep reservation",
+    },
+    rejected: {
+      title: "Reject this booking request?",
+      content: "The customer will be emailed that their booking was rejected.",
+      button: "Reject",
+      keep: "Keep reservation",
+    },
+    completed: {
+      title: "Mark this reservation as completed?",
+      content: "Use this when the vehicle has been returned. The dates become free again.",
+      button: "Mark as completed",
+      keep: "Not yet",
+    },
+  };
+  const confirm = pendingStatus ? CONFIRM_TEXT[pendingStatus] : null;
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -137,7 +179,7 @@ function DetailReservation() {
       {/* 🛠️ Action Toolbar */}
       <SoftBox mb={3}>
         <OrderDetailsToolbar
-          backLink="/reservation/list"
+          backLink="/reservation/all"
           orderNumber={`RES-${remoteData.id}`}
           createdAt={attributes.created_at}
           status={localStatus || attributes.status}
@@ -301,6 +343,25 @@ function DetailReservation() {
 
 
       </Grid>
+
+      <ConfirmDialog
+        open={Boolean(confirm)}
+        onClose={() => !savingStatus && setPendingStatus(null)}
+        title={confirm ? t(confirm.title) : ""}
+        content={confirm ? t(confirm.content) : ""}
+        cancelLabel={confirm ? t(confirm.keep) : ""}
+        action={
+          <SoftButton
+            variant="gradient"
+            color={pendingStatus === "completed" ? "info" : "error"}
+            size="small"
+            disabled={savingStatus}
+            onClick={() => applyStatus(pendingStatus)}
+          >
+            {savingStatus ? t("Please wait...") : confirm ? t(confirm.button) : ""}
+          </SoftButton>
+        }
+      />
 
       {/* Dates, price, amount paid, customer contact (the old dialog was a template that saved nothing) */}
       <EditReservationDialog

@@ -23,7 +23,7 @@ import SoftBadge from "components/SoftBadge";
 import SoftSelect from "components/SoftSelect";
 
 // Example / Shared components
-import EditDialog from "admin/components/EditDialog";
+import EditCustomerDialog from "admin/components/EditCustomerDialog";
 import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/CustomerDetailsToolbar";
 
 import CrudService from "services/cruds-service";
@@ -64,15 +64,17 @@ export default function DetailCustomer() {
         const allRes = await CrudService.getReservations();
         const rawList = allRes?.data || [];
         const customerEmail = customerData?.attributes?.email?.toLowerCase();
-        const customerPhone = customerData?.attributes?.phone;
 
+        // Match on the booking's customer link (sent as a relationship, not an attribute).
+        // Only bookings without a link fall back to the same email. Matching on phone as
+        // well counted other customers' bookings (people sharing a number) in this total.
+        const linkedCustomerId = (item) =>
+          item.relationships?.customer?.data?.id ?? item.attributes?.customer_id ?? null;
         const filtered = rawList.filter((item) => {
           const attrs = item.attributes || {};
-          return (
-            String(attrs.customer_id) === String(id) ||
-            (customerEmail && attrs.email?.toLowerCase() === customerEmail) ||
-            (customerPhone && attrs.phone === customerPhone)
-          );
+          const linked = linkedCustomerId(item);
+          if (linked !== null && linked !== undefined) return String(linked) === String(id);
+          return Boolean(customerEmail && attrs.email?.toLowerCase() === customerEmail);
         });
         setReservations(filtered);
       }
@@ -102,7 +104,8 @@ export default function DetailCustomer() {
         const paid = parseFloat(attrs.total_paid || attrs.total || 0);
 
         acc.totalBookings += 1;
-        acc.totalSpent += paid;
+        // Same rule as the rest of the dashboard: canceled / rejected bookings bring no revenue
+        if (!["canceled", "cancelled", "rejected"].includes(status)) acc.totalSpent += paid;
 
         if (status === "active") acc.activeRentals += 1;
         if (status === "completed") acc.completedRentals += 1;
@@ -157,13 +160,13 @@ export default function DetailCustomer() {
       {customer && (
         <SoftBox mb={3}>
           <CustomerDetailsToolbar
-            backLink="/customer/list"
+            backLink="/customers/all-customers"
             customerNumber={id}
             createdAt={attrs.created_at}
             status={attrs.status}
             title={customerName}
             idname="Customer"
-            clickAddHandler={() => navigate("/reservation/create")}
+            clickAddHandler={() => navigate("/reservation/create-reservation", { state: { customer: customer?.attributes } })}
             statusOptions={[
               { value: 'active', label: t('Active') },
               { value: 'pending', label: t('Pending') },
@@ -233,7 +236,7 @@ export default function DetailCustomer() {
                 variant="gradient"
                 color="info"
                 size="small"
-                onClick={() => navigate("/reservation/create")}
+                onClick={() => navigate("/reservation/create-reservation", { state: { customer: customer?.attributes } })}
                 startIcon={<AddIcon />}
               >
                  {t("New Booking")}
@@ -362,7 +365,7 @@ export default function DetailCustomer() {
                             <IconButton
                               size="small"
                               color="info"
-                              onClick={() => navigate(`/reservation/detail/${res.id}`)}
+                              onClick={() => navigate(`/reservation/detail-reservation/${res.id}`)}
                             >
                               <Icon>arrow_forward</Icon>
                             </IconButton>
@@ -391,7 +394,7 @@ export default function DetailCustomer() {
                 <SoftTypography variant="h6" fontWeight="bold">
                   {t("Renter Profile")}
                 </SoftTypography>
-                <Tooltip title={t("Edit Information")} placement="top" onClick={handleOpenDialog}>
+                <Tooltip title={t("Edit customer")} placement="top" onClick={handleOpenDialog}>
                   <IconButton size="small" color="secondary">
                     <Icon>edit</Icon>
                   </IconButton>
@@ -519,7 +522,14 @@ export default function DetailCustomer() {
         </Grid>
       </Grid>
 
-      <EditDialog onClose={handleCloseDialog} open={dialogOpen} />
+      {/* Real edit (the old dialog was a "Shipping Address" template that saved nothing) */}
+      <EditCustomerDialog
+        open={dialogOpen}
+        onClose={handleCloseDialog}
+        customerId={id}
+        attributes={customer?.attributes}
+        onSaved={fetchCustomerData}
+      />
     </SoftBox>
   );
 }

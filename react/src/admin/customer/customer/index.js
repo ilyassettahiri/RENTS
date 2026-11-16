@@ -62,7 +62,6 @@ import { ProductTableToolbar } from 'admin/listing/all/product-table-toolbar';
 import { ProductTableFiltersResult } from 'admin/listing/all/product-table-filters-result';
 import {
   RenderCellStock,
-  RenderCellPrice,
   RenderCellPublish,
   RenderCellProduct,
   RenderCellCustomer,
@@ -157,6 +156,10 @@ function ListCustomer() {
 
 
           picture: row.attributes.picture,
+          // from the server: bookings and revenue per customer (Revenue used to be empty)
+          bookings: row.attributes.bookings ?? 0,
+          revenue: row.attributes.revenue ?? 0,
+          lastBooking: row.attributes.last_booking,
         }));
     
         setTableData(transformedData);
@@ -177,7 +180,7 @@ function ListCustomer() {
   const handleDeleteRow = remove.ask;
 
 
-  const handleEditRow = useCallback((id) => navigate(`/customer/edit-customer/${id}`), [navigate]);
+  const handleEditRow = useCallback((id) => navigate(`/customer/detail-customer/${id}`), [navigate]);
 
 
   const handleViewRow = useCallback((id) => navigate(`/customer/detail-customer/${id}`), [navigate]);
@@ -206,10 +209,12 @@ function ListCustomer() {
 
 
     {
-      field: 'id',
-      headerName: 'ID',
-      width: 40,
-
+      field: 'bookings',
+      headerName: 'Bookings',
+      width: 100,
+      type: 'number',
+      align: 'left',
+      headerAlign: 'left',
     },
 
 
@@ -238,11 +243,13 @@ function ListCustomer() {
 
 
     {
-      field: 'price',
+      field: 'revenue',
       headerName: 'Revenue',
       width: 140,
-      editable: true,
-      renderCell: (params) => <RenderCellPrice params={params} />,
+      type: 'number',
+      align: 'left',
+      headerAlign: 'left',
+      renderCell: (params) => `${Math.round(Number(params.value) || 0).toLocaleString()} MAD`,
     },
 
 

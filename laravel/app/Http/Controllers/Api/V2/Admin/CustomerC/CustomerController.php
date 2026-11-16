@@ -24,14 +24,31 @@ class CustomerController extends JsonApiController
             ->orderBy('created_at', 'desc')
             ->get();
 
+        // Bookings and revenue per customer, in one query. The list's "Revenue" column was
+        // always empty (nothing was sent). Revenue is counted like the dashboard home page:
+        // amount paid, or the booking total, for bookings that aren't canceled or rejected.
+        $stats = \App\Models\Reservation::where('seller_id', $user->id)
+            ->whereNotNull('customer_id')
+            ->selectRaw("customer_id,
+                SUM(CASE WHEN status NOT IN ('canceled', 'rejected') THEN 1 ELSE 0 END) AS bookings,
+                SUM(CASE WHEN status NOT IN ('canceled', 'rejected') THEN COALESCE(NULLIF(total_paid, 0), total, 0) ELSE 0 END) AS revenue,
+                MAX(reservationstart) AS last_booking")
+            ->groupBy('customer_id')
+            ->get()
+            ->keyBy('customer_id');
+
         return response()->json([
-            'data' => $customers->map(function ($customer) use ($user) {
+            'data' => $customers->map(function ($customer) use ($user, $stats) {
                 return [
                     'type' => 'customers',
                     'id' => (string) $customer->id,
                     'attributes' => [
                         'id' => $customer->id,
                         'name' => $customer->name ?? trim("{$customer->first_name} {$customer->last_name}"),
+                        'bookings' => (int) optional($stats->get($customer->id))->bookings,
+                        'revenue' => round((float) optional($stats->get($customer->id))->revenue, 2),
+                        'last_booking' => optional($stats->get($customer->id))->last_booking
+                            ? \Carbon\Carbon::parse($stats->get($customer->id)->last_booking, 'UTC')->toIso8601String() : null,
                         'first_name' => $customer->first_name,
                         'last_name' => $customer->last_name,
                         'email' => $customer->email,

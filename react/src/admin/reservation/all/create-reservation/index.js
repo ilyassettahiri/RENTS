@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -68,15 +68,17 @@ function CreateReservation() {
     [listingsData]
   );
 
+  // "New Booking" from a customer's page passes that customer: fill in their details
+  const prefill = useLocation().state?.customer || {};
   const [form, setForm] = useState({
     listing_id: "",
     reservationstart: "",
     reservationsend: "",
-    first_name: "",
-    last_name: "",
-    phone: "",
-    email: "",
-    nationality: "",
+    first_name: prefill.first_name || "",
+    last_name: prefill.last_name || "",
+    phone: prefill.phone || "",
+    email: prefill.email || "",
+    nationality: prefill.nationality || "",
     total: "",
     total_paid: "",
     payment_method: "ondelivery",

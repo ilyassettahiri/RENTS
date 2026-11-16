@@ -265,6 +265,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::get('reservation-counts', [ReservationController::class, 'counts']);
     Route::get('recent-bookings', [ReservationController::class, 'recentBookings']);
     Route::get('today-schedule', [ReservationController::class, 'todaySchedule']);
+    Route::post('seller-customers', [\App\Http\Controllers\Api\V2\Admin\CustomerC\SellerCustomerController::class, 'store']);
+    Route::patch('seller-customers/{id}', [\App\Http\Controllers\Api\V2\Admin\CustomerC\SellerCustomerController::class, 'update']);
     // Settings > Sessions: the user's own login tokens
     Route::get('my-sessions', [\App\Http\Controllers\Api\V2\Auth\SessionController::class, 'index']);
     Route::post('my-sessions/sign-out-others', [\App\Http\Controllers\Api\V2\Auth\SessionController::class, 'destroyOthers']);

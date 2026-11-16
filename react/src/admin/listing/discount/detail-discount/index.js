@@ -578,7 +578,7 @@ const DetailDiscount = () => {
 
           {data ? (
           <CustomerDetailsToolbar
-            backLink="/reservation/list"
+            backLink="/listing/discount"
             customerNumber={id}
             createdAt={data.created_at || ''}
             status={data.status || ''}
