@@ -1,35 +1,45 @@
+import lazyPage from "lazy-page";
+import Shop from "examples/Icons/Shop";
+import Office from "examples/Icons/Office";
+import SettingsIcon from "examples/Icons/Settings";
+import Basket from "examples/Icons/Basket";
+import Document from "examples/Icons/Document";
+import SpaceShip from "examples/Icons/SpaceShip";
+import CustomerSupport from "examples/Icons/CustomerSupport";
+import CreditCard from "examples/Icons/CreditCard";
+
 
  // Admin
 
 
- import Dashboard from "admin/dashboard";
+const Dashboard = lazyPage(() => import("admin/dashboard"));
 
- import BecomeSeller from "auth/become-seller";
+const BecomeSeller = lazyPage(() => import("auth/become-seller"));
 
 
  // reservation
 
-import ListReservation from "admin/reservation/all";
-import CreateReservation from "admin/reservation/all/create-reservation";
-import DetailReservation from "admin/reservation/all/detail-reservation";
+const ListReservation = lazyPage(() => import("admin/reservation/all"));
+const CreateReservation = lazyPage(() => import("admin/reservation/all/create-reservation"));
+const DetailReservation = lazyPage(() => import("admin/reservation/all/detail-reservation"));
 
 
-import ListEndingToday from "admin/reservation/ending-today";
+const ListEndingToday = lazyPage(() => import("admin/reservation/ending-today"));
 
-import ListCompleted from "admin/reservation/completed";
-
-
-import DetailEndingToday from "admin/reservation/ending-today/detail-ending-today";
+const ListCompleted = lazyPage(() => import("admin/reservation/completed"));
 
 
-import ListActive from "admin/reservation/active";
-import DetailActive from "admin/reservation/active/detail-active";
+const DetailEndingToday = lazyPage(() => import("admin/reservation/ending-today/detail-ending-today"));
+
+
+const ListActive = lazyPage(() => import("admin/reservation/active"));
+const DetailActive = lazyPage(() => import("admin/reservation/active/detail-active"));
 
 
 
 
-import ListUpcoming from "admin/reservation/upcoming";
-import DetailUpcoming from "admin/reservation/upcoming/detail-upcoming";
+const ListUpcoming = lazyPage(() => import("admin/reservation/upcoming"));
+const DetailUpcoming = lazyPage(() => import("admin/reservation/upcoming/detail-upcoming"));
 
 
 
@@ -45,7 +55,7 @@ import DetailUpcoming from "admin/reservation/upcoming/detail-upcoming";
 
   // message
 
-import Message from "admin/message";
+const Message = lazyPage(() => import("admin/message"));
 
 
 
@@ -56,37 +66,37 @@ import Message from "admin/message";
 
 
   // listing
-import ListListing from "admin/listing/all";
-import CreateListing from "admin/listing/all/create-listing";
-import EditListing from "admin/listing/all/edit-listing";
-import DetailListing from "admin/listing/all/detail-listing";
+const ListListing = lazyPage(() => import("admin/listing/all"));
+const CreateListing = lazyPage(() => import("admin/listing/all/create-listing"));
+const EditListing = lazyPage(() => import("admin/listing/all/edit-listing"));
+const DetailListing = lazyPage(() => import("admin/listing/all/detail-listing"));
 
 
-import ListBoosted from "admin/listing/boosted";
-import EditBoosted from "admin/listing/boosted/edit-boosted";
-import DetailBoosted from "admin/listing/boosted/detail-boosted";
-
-
-
-import ListCollection from "admin/listing/collection";
-import CreateCollection from "admin/listing/collection/create-collection";
-import Verification from "admin/verification";
-
-import DetailCollection from "admin/listing/collection/detail-collection";
-
-
-import EditCompleted from "admin/listing/completed/edit-completed";
+const ListBoosted = lazyPage(() => import("admin/listing/boosted"));
+const EditBoosted = lazyPage(() => import("admin/listing/boosted/edit-boosted"));
+const DetailBoosted = lazyPage(() => import("admin/listing/boosted/detail-boosted"));
 
 
 
-import ListDiscount from "admin/listing/discount";
+const ListCollection = lazyPage(() => import("admin/listing/collection"));
+const CreateCollection = lazyPage(() => import("admin/listing/collection/create-collection"));
+const Verification = lazyPage(() => import("admin/verification"));
 
-import CreateDiscount from "admin/listing/discount/create-discount";
-import DetailDiscount from "admin/listing/discount/detail-discount";
+const DetailCollection = lazyPage(() => import("admin/listing/collection/detail-collection"));
+
+
+const EditCompleted = lazyPage(() => import("admin/listing/completed/edit-completed"));
 
 
 
-import ListDraft from "admin/listing/draft";
+const ListDiscount = lazyPage(() => import("admin/listing/discount"));
+
+const CreateDiscount = lazyPage(() => import("admin/listing/discount/create-discount"));
+const DetailDiscount = lazyPage(() => import("admin/listing/discount/detail-discount"));
+
+
+
+const ListDraft = lazyPage(() => import("admin/listing/draft"));
 
 
 
@@ -101,34 +111,34 @@ import ListDraft from "admin/listing/draft";
 
 
   // Customers
-import ListCustomer from "admin/customer/customer";
-import CreateCustomer from "admin/customer/customer/create-customer";
-import DetailCustomer from "admin/customer/customer/detail-customer";
+const ListCustomer = lazyPage(() => import("admin/customer/customer"));
+const CreateCustomer = lazyPage(() => import("admin/customer/customer/create-customer"));
+const DetailCustomer = lazyPage(() => import("admin/customer/customer/detail-customer"));
 
 
 
-import ListReview from "admin/customer/review";
-import DetailReview from "admin/customer/review/detail-review";
+const ListReview = lazyPage(() => import("admin/customer/review"));
+const DetailReview = lazyPage(() => import("admin/customer/review/detail-review"));
 
 
 
 
   // Analytics
 
-import Analytics from "admin/analytics";
+const Analytics = lazyPage(() => import("admin/analytics"));
 
 
   // finance
-import ListInvoice from "admin/finance/invoice";
-import Overview from "admin/finance/overview";
-import Paymentsettings from "admin/finance/payment-settings";
+const ListInvoice = lazyPage(() => import("admin/finance/invoice"));
+const Overview = lazyPage(() => import("admin/finance/overview"));
+const Paymentsettings = lazyPage(() => import("admin/finance/payment-settings"));
 
 
 
   // Onlinestore
-import CreateStore from "admin/store/create-store";
-import DetailStore from "admin/store/detail-store";
-import Plan from "admin/store/plan";
+const CreateStore = lazyPage(() => import("admin/store/create-store"));
+const DetailStore = lazyPage(() => import("admin/store/detail-store"));
+const Plan = lazyPage(() => import("admin/store/plan"));
 
 
 
@@ -137,18 +147,18 @@ import Plan from "admin/store/plan";
 
 
   // settings
-import Account from "admin/settings/account";
+const Account = lazyPage(() => import("admin/settings/account"));
 
 
 
-import ListTeam from "admin/settings/team";
-import DetailTeam from "admin/settings/team/detail-team";
+const ListTeam = lazyPage(() => import("admin/settings/team"));
+const DetailTeam = lazyPage(() => import("admin/settings/team/detail-team"));
 
-import CreateTeam from "admin/settings/team/create-team";
+const CreateTeam = lazyPage(() => import("admin/settings/team/create-team"));
 
 
 
-import Security from "admin/settings/security";
+const Security = lazyPage(() => import("admin/settings/security"));
 
 
 
@@ -158,14 +168,6 @@ import Security from "admin/settings/security";
 
 
 // Soft UI Dashboard PRO React icons
-import Shop from "examples/Icons/Shop";
-import Office from "examples/Icons/Office";
-import SettingsIcon from "examples/Icons/Settings";
-import Basket from "examples/Icons/Basket";
-import Document from "examples/Icons/Document";
-import SpaceShip from "examples/Icons/SpaceShip";
-import CustomerSupport from "examples/Icons/CustomerSupport";
-import CreditCard from "examples/Icons/CreditCard";
 
 const routes = [
   {

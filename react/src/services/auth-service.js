@@ -32,6 +32,12 @@ class AuthService {
     return await httpService.get(getProfile);
   };
 
+  // Sends a new email verification link to the logged-in user.
+  resendVerification = async () => {
+    const resendVerification = "email/verification-notification";
+    return await httpService.post(resendVerification);
+  };
+
   updateProfile = async (newInfo) => {
     const updateProfile = "me";
     return await httpService.patch(updateProfile, newInfo);

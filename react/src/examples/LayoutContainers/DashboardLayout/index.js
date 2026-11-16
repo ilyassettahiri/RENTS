@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useMemo } from "react";
 import { Outlet } from 'react-router-dom';
 import routes from "routes";
 
@@ -30,13 +30,17 @@ function DashboardLayout() {
 
   // Derive user details directly from Context (Zero API Calls)
   const profileData = authContext.user;
-  const userDetails = {
-    name: profileData?.attributes?.name || "",
-    email: profileData?.attributes?.email || "",
-    emailVerified: profileData?.attributes?.email_verified_at,
-    userId: profileData?.id || null,
-    image: profileData?.attributes?.profile_image || "",
-  };
+  // Same object until the profile changes (it was rebuilt on every render).
+  const userDetails = useMemo(
+    () => ({
+      name: profileData?.attributes?.name || "",
+      email: profileData?.attributes?.email || "",
+      emailVerified: profileData?.attributes?.email_verified_at,
+      userId: profileData?.id || null,
+      image: profileData?.attributes?.profile_image || "",
+    }),
+    [profileData]
+  );
 
   useEffect(() => {
     const fetchDashboardCoreData = async () => {

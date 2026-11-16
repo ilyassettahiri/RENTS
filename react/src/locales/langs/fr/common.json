@@ -435,4 +435,21 @@
 
 
 
-}
+,
+  "Verify your email": "Vérifiez votre e-mail",
+  "Your email is verified": "Votre e-mail est vérifié",
+  "We sent a verification link to": "Nous avons envoyé un lien de vérification à",
+  "Open the email and click the link to verify your account. Check your spam folder if you can't find it.": "Ouvrez l'e-mail et cliquez sur le lien pour vérifier votre compte. Vérifiez vos spams si vous ne le trouvez pas.",
+  "Resend the email": "Renvoyer l'e-mail",
+  "Resend in {{seconds}}s": "Renvoyer dans {{seconds}} s",
+  "Sending...": "Envoi...",
+  "A new verification link has been sent.": "Un nouveau lien de vérification a été envoyé.",
+  "Too many attempts. Please wait a minute and try again.": "Trop de tentatives. Patientez une minute puis réessayez.",
+  "The email could not be sent. Please try again later.": "L'e-mail n'a pas pu être envoyé. Réessayez plus tard.",
+  "I have verified it": "J'ai vérifié",
+  "Checking...": "Vérification...",
+  "Not verified yet. Click the link in the email first.": "Pas encore vérifié. Cliquez d'abord sur le lien dans l'e-mail.",
+  "Thanks, your account is fully set up.": "Merci, votre compte est entièrement configuré.",
+  "Go to dashboard": "Aller au tableau de bord",
+  "Your email is not verified. Please check your inbox.": "Votre e-mail n'est pas vérifié. Consultez votre boîte de réception.",
+  "Verify now": "Vérifier maintenant"}

@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { useLocation, useNavigate } from "react-router-dom";
 import Cookies from 'js-cookie';
@@ -28,6 +28,9 @@ export const AuthContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Result of the last profile + role check, for the same login token (see the effect below).
+  const settledRef = useRef(null);
+
   // Unified single fetcher for Profile + Roles
   const fetchUserData = async () => {
     try {
@@ -49,6 +52,12 @@ export const AuthContextProvider = ({ children }) => {
       if (dbRoleName === 'super-admin') mappedRole = 'super admin';
       if (dbRoleName === 'seller')      mappedRole = 'seller';
 
+      settledRef.current = {
+        token: Cookies.get("authToken"),
+        role: mappedRole,
+        // Nothing left to pick up by re-checking: a seller (or admin) who already has a store.
+        complete: mappedRole !== 'customer' && Boolean(profileData?.attributes?.has_store),
+      };
       return { role: mappedRole, profileData };
     } catch (err) {
       console.error("Error retrieving user data:", err);
@@ -62,7 +71,15 @@ export const AuthContextProvider = ({ children }) => {
       if (token) {
         setIsAuthenticated(true);
 
-        const { role } = await fetchUserData();
+        // This runs on every page change. It used to download the profile (/me) and the role
+        // (users/{id}) every time. Now it only does so while something can still change: a
+        // customer becoming a seller (become-seller page) or a seller creating their store
+        // (the sidebar needs has_store). Once the user is a seller with a store, the result
+        // is reused for this login.
+        const settled = settledRef.current;
+        const { role } = settled?.complete && settled.token === token
+          ? settled
+          : await fetchUserData();
 
         if (role === 'customer') {
           if (!location.pathname.startsWith('/auth/become-seller')) {
@@ -102,6 +119,7 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const logout = () => {
+    settledRef.current = null;
     Cookies.remove("authToken", { domain: '' });
     setIsAuthenticated(false);
     setUser(null);

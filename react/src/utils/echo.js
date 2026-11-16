@@ -2,14 +2,18 @@ import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 import Cookies from 'js-cookie';
 
-Pusher.logToConsole = true;
+// Pusher's debug messages only while developing (they filled every seller's browser console).
+Pusher.logToConsole = process.env.NODE_ENV === 'development';
 
 let echoInstance = null; // Singleton instance of Echo
 
-// Hardcoded Configuration (Replace with your actual credentials)
-const API_URL = 'https://rents.ma/api/v2'; 
+// Same API address as the rest of the dashboard (services/http.service.js), so a local
+// dashboard talks to the local Laravel instead of always to production.
+const API_URL = process.env.REACT_APP_API_URL || 'https://rents.ma/api/v2';
+// Kept as is on purpose: REACT_APP_PUSHER_KEY in react/.env is a different (older?) key,
+// while this one is what production uses today. The Pusher key is public anyway.
 const PUSHER_KEY = 'db02769603d9afcfb16a';
-const PUSHER_CLUSTER = 'eu'; // e.g., 'eu', 'us2', 'ap1', 'mt1'
+const PUSHER_CLUSTER = 'eu';
 
 /**
  * Initialize Laravel Echo with Pusher.

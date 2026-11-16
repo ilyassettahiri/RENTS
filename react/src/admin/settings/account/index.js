@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useContext } from "react";
+import { AuthContext } from "context";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
@@ -107,6 +108,15 @@ function Account() {
     };
   }, [fetchProfileData]);
 
+  // After a save: reload this page's form, and the shared profile too, so the navbar's
+  // name and picture update (they used to refresh only because every page change
+  // re-downloaded the profile).
+  const authContext = useContext(AuthContext);
+  const handleProfileUpdate = useCallback(async () => {
+    await fetchProfileData();
+    authContext.fetchUserData();
+  }, [fetchProfileData, authContext]);
+
   // Handler to update local user/seller state
   const handleUserChange = (updatedFields) => {
     setUser((prev) => ({
@@ -128,7 +138,7 @@ function Account() {
                 <Header 
                   user={user} 
                   setUser={setUser} 
-                  onProfileUpdate={fetchProfileData} 
+                  onProfileUpdate={handleProfileUpdate} 
                   loading={loading}
                 />
               </Grid>
@@ -137,7 +147,7 @@ function Account() {
                 <BasicInfo 
                   user={user} 
                   onUserChange={handleUserChange} 
-                  onProfileUpdate={fetchProfileData}
+                  onProfileUpdate={handleProfileUpdate}
                 />
               </Grid>
               

@@ -3,7 +3,7 @@
 
  
 
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 
 // @mui material components
 import Card from "@mui/material/Card";
@@ -24,34 +24,23 @@ import  Image  from 'components/image';
 // Services and Context
 import AuthService from "services/auth-service";
 import CrudService from "services/cruds-service";
-import { AuthContext } from "context";
 
 function Header({ user, isDemo }) {
-  const authContext = useContext(AuthContext);
   const [image, setImage] = useState(user.profile_image || "");
   const [fileState, setFileState] = useState(null);
   const [imageUrl, setImageUrl] = useState(null);
   const [notification, setNotification] = useState({ value: false, color: "info", message: "" });
   const [error, setError] = useState(null);
-  const [role, setRole] = useState("");
   const [isImageSelected, setIsImageSelected] = useState(false);
   const { t } = useTranslation();
 
   useEffect(() => {
+    // (It also called authContext.getRole(), which does not exist and whose result was never
+    // shown: it only put "getRole is not a function" in the console.)
     if (user) {
-      const profileImageUrl = user.profile_image;
-      setImage(profileImageUrl);
-      console.log("User profile image:", profileImageUrl); // Log the profile image URL
-      (async () => {
-        try {
-          const response = await authContext.getRole();
-          setRole(response);
-        } catch (err) {
-          console.error(err);
-        }
-      })();
+      setImage(user.profile_image);
     }
-  }, [user, authContext]);
+  }, [user]);
 
   useEffect(() => {
     if (notification.value === true) {

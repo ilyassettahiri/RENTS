@@ -45,6 +45,11 @@ class EmailVerificationController extends Controller
      */
     public function resend(Request $request)
     {
+        // Already verified: don't send another email (the dashboard page then refreshes the status).
+        if ($request->user()->hasVerifiedEmail()) {
+            return response()->json(['message' => 'Email already verified.', 'verified' => true]);
+        }
+
         $request->user()->sendEmailVerificationNotification();
 
         return response()->json(['message' => 'Verification link sent!']);

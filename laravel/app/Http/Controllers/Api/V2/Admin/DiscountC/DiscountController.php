@@ -265,9 +265,15 @@ class DiscountController extends JsonApiController
     /**
      * Fetch seller's collections and listings for frontend creation modal forms.
      */
-    public function getDiscountData(JsonApiRoute $route, Store $store)
+    // Listings and collections the seller can attach a discount to (Create Discount page).
+    // This is a plain route, not a JSON:API one: it used to ask for JsonApiRoute and Store,
+    // which only JSON:API routes can provide, so every call failed with a 500 error.
+    public function getDiscountData(Request $request)
     {
-        $user = Auth::user();
+        $user = $request->user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
 
         $collections = Collection::where('user_id', $user->id)->get()->map(function ($collection) {
             return [

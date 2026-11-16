@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import PropTypes from "prop-types";
 
 // @mui components
@@ -78,12 +78,16 @@ export function DashboardNavbar({ userDetails }) {
   };
 
   // Real-time WebSockets & Persistent Storage Sync
+  // Depends on the user id only: the layout passes a new userDetails object on every render,
+  // which used to make the dashboard leave and rejoin both live channels on every page change
+  // (2-4 extra broadcasting/auth calls per click, and alerts could be missed in between).
+  const userId = userDetails?.userId;
   useEffect(() => {
-    if (!userDetails?.userId) {
+    if (!userId) {
       return;
     }
 
-    const storageKey = `notifications_${userDetails.userId}`;
+    const storageKey = `notifications_${userId}`;
 
     // 1. Restore local storage and clear items older than 7 days
     try {
@@ -98,7 +102,7 @@ export function DashboardNavbar({ userDetails }) {
 
         setNotifications(validNotifs);
         setUnreadCount(validNotifs.filter((n) => !n.read).length);
-        saveToStorage(userDetails.userId, validNotifs);
+        saveToStorage(userId, validNotifs);
       }
     } catch (err) {
       console.error("Error parsing stored notifications:", err);
@@ -111,7 +115,7 @@ export function DashboardNavbar({ userDetails }) {
     }
 
     // Channel for new bookings (.reservation.placed)
-    const resChannel = echo.private(`reservations.${userDetails.userId}`);
+    const resChannel = echo.private(`reservations.${userId}`);
     resChannel.listen(".reservation.placed", (event) => {
       const newNotif = {
         id: `placed-${event.reservation.id}-${Date.now()}`,
@@ -127,14 +131,14 @@ export function DashboardNavbar({ userDetails }) {
 
       setNotifications((prev) => {
         const updated = [newNotif, ...prev];
-        saveToStorage(userDetails.userId, updated);
+        saveToStorage(userId, updated);
         return updated;
       });
       setUnreadCount((prev) => prev + 1);
     });
 
     // Channel for status updates (Active, Ending Today, Completed)
-    const userChannel = echo.private(`App.Models.User.${userDetails.userId}`);
+    const userChannel = echo.private(`App.Models.User.${userId}`);
     userChannel.notification((notification) => {
       let notifTitle = t("Reservation Update");
       if (notification.type === "active") {
@@ -160,17 +164,17 @@ export function DashboardNavbar({ userDetails }) {
 
       setNotifications((prev) => {
         const updated = [newNotif, ...prev];
-        saveToStorage(userDetails.userId, updated);
+        saveToStorage(userId, updated);
         return updated;
       });
       setUnreadCount((prev) => prev + 1);
     });
 
     return () => {
-      echo.leave(`reservations.${userDetails.userId}`);
-      echo.leave(`App.Models.User.${userDetails.userId}`);
+      echo.leave(`reservations.${userId}`);
+      echo.leave(`App.Models.User.${userId}`);
     };
-  }, [userDetails, t]);
+  }, [userId, t]);
 
   const clickAddHandler = () => {
     navigate("/listing/create-listing");
@@ -406,15 +410,15 @@ export function DashboardNavbar({ userDetails }) {
 
   return (
     <>
-      {userDetails?.emailVerified === null && (
+      {/* Opens the dashboard's own verification page (it used to open rents.ma/verification,
+          where the seller usually isn't logged in, so "resend" failed there). */}
+      {userDetails?.emailVerified === null && location.pathname !== "/verification" && (
         <Alert severity="warning">
           <SoftTypography variant="button" color="dark" fontWeight="regular">
             {t("Your email is not verified. Please check your inbox.")}
           </SoftTypography>
-          <a
-            href="https://rents.ma/verification"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/verification"
             style={{
               marginLeft: "16px",
               color: "#1976d2",
@@ -422,7 +426,7 @@ export function DashboardNavbar({ userDetails }) {
             }}
           >
             {t("Verify now")}
-          </a>
+          </Link>
         </Alert>
       )}
 

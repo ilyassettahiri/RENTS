@@ -21,7 +21,7 @@ i18n
       
     },
     fallbackLng: 'en', // Fallback language
-    debug: true, // Enable debug mode in development
+    debug: process.env.NODE_ENV === 'development', // logs only while developing (not for sellers)
     interpolation: {
       escapeValue: false, // React already does escaping
     },

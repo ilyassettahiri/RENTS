@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useContext } from "react";
+import { useEffect, useContext, Suspense, Component } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
 import { setupAxiosInterceptors } from "services/interceptor";
@@ -7,9 +7,13 @@ import { setupAxiosInterceptors } from "services/interceptor";
 // @mui material components
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
+import Typography from "@mui/material/Typography";
 
 // Soft UI Dashboard PRO React themes
 import theme from "assets/theme";
+import SoftButton from "components/SoftButton";
 
 import listroutes from "routes";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -35,6 +39,40 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+// Shown inside the dashboard frame (sidebar and top bar stay) while a page's code loads.
+function PageLoading() {
+  return (
+    <Box display="flex" justifyContent="center" alignItems="center" minHeight="50vh">
+      <CircularProgress size={32} />
+    </Box>
+  );
+}
+
+// If a page's code still cannot be downloaded (for example the connection dropped), show a
+// short message with a Reload button instead of a blank screen.
+class PageLoadError extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" minHeight="50vh" gap={2}>
+        <Typography variant="h6">This page could not be loaded.</Typography>
+        <SoftButton variant="gradient" color="info" size="small" onClick={() => window.location.reload()}>
+          Reload
+        </SoftButton>
+      </Box>
+    );
+  }
+}
 
 export default function App() {
   const navigate = useNavigate();
@@ -65,7 +103,10 @@ export default function App() {
             path={route.route}
             element={
               <ProtectedRoute>
-                {route.component}
+                {/* key: a fresh error state for each page, so one page's error doesn't stay on the next */}
+                <PageLoadError key={route.key}>
+                  <Suspense fallback={<PageLoading />}>{route.component}</Suspense>
+                </PageLoadError>
               </ProtectedRoute>
             }
             key={route.key}
