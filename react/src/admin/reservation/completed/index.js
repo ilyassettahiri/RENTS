@@ -103,7 +103,7 @@ function ListCompleted() {
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
 
 
-  const handleEditRow = useCallback((id) => navigate(`/reservation/edit-reservation/${id}`), [navigate]);
+  const handleEditRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
   const handleViewRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
 
   const CustomToolbarCallback = useCallback(

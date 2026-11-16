@@ -1,64 +1,258 @@
-
-
-import { useState } from "react";
+/* eslint-disable react/prop-types */
+import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 // @mui material components
 import Card from "@mui/material/Card";
-import Icon from "@mui/material/Icon";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import Divider from "@mui/material/Divider";
+import Grid from "@mui/material/Grid";
+import Checkbox from "@mui/material/Checkbox";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
-import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
+import SoftTypography from "components/SoftTypography";
+import SoftAlert from "components/SoftAlert";
+import FormField from "admin/components/FormField";
 
-// Soft UI Dashboard PRO React example components
-import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
-import Footer from "examples/Footer";
-import DataTable from "examples/Tables/DataTable";
-import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
+import { toast } from "components/snackbar";
+import CrudService from "services/cruds-service";
 
+// "New Reservation": the seller records a booking themselves (walk-in, phone, WhatsApp).
+// This page used to be empty. It posts to seller-reservations, which applies the same
+// double-booking check as the public site and only emails the customer if asked to.
 
-// Data
+const selectStyle = {
+  width: "100%",
+  height: "40px",
+  padding: "0 12px",
+  border: "1px solid #d2d6da",
+  borderRadius: "0.5rem",
+  fontSize: "0.875rem",
+  color: "#495057",
+  background: "#fff",
+};
+
+function Label({ children, required = true }) {
+  return (
+    <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+      <SoftTypography component="label" variant="caption" fontWeight="bold">
+        {children}
+        {required && <span style={{ color: "red" }}> * </span>}
+      </SoftTypography>
+    </SoftBox>
+  );
+}
+
+function days(start, end) {
+  if (!start || !end) return 0;
+  const hours = (new Date(end) - new Date(start)) / 36e5;
+  return hours > 0 ? Math.max(1, Math.ceil(hours / 24)) : 0;
+}
 
 function CreateReservation() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  const [menu, setMenu] = useState(null);
-
-  const openMenu = (event) => setMenu(event.currentTarget);
-  const closeMenu = () => setMenu(null);
-
-  const renderMenu = (
-    <Menu
-      anchorEl={menu}
-      anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-      transformOrigin={{ vertical: "top", horizontal: "left" }}
-      open={Boolean(menu)}
-      onClose={closeMenu}
-      keepMounted
-    >
-      <MenuItem onClick={closeMenu}>Status: Paid</MenuItem>
-      <MenuItem onClick={closeMenu}>Status: Refunded</MenuItem>
-      <MenuItem onClick={closeMenu}>Status: Canceled</MenuItem>
-      <Divider sx={{ margin: "0.5rem 0" }} />
-      <MenuItem onClick={closeMenu}>
-        <SoftTypography variant="button" color="error" fontWeight="regular">
-          Remove Filter
-        </SoftTypography>
-      </MenuItem>
-    </Menu>
+  const { data: listingsData, isLoading: listingsLoading } = useQuery({
+    queryKey: ["listings"],
+    queryFn: () => CrudService.getListings(),
+  });
+  const listings = useMemo(
+    () =>
+      (listingsData?.data || [])
+        .map((l) => ({ id: l.id, title: l.attributes?.title, price: Number(l.attributes?.price) || 0, status: l.attributes?.status }))
+        .filter((l) => l.status !== "inactive"),
+    [listingsData]
   );
 
+  const [form, setForm] = useState({
+    listing_id: "",
+    reservationstart: "",
+    reservationsend: "",
+    first_name: "",
+    last_name: "",
+    phone: "",
+    email: "",
+    nationality: "",
+    total: "",
+    total_paid: "",
+    payment_method: "ondelivery",
+    notify_customer: true,
+  });
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  const set = (key) => (e) => {
+    const value = e?.target?.type === "checkbox" ? e.target.checked : e.target.value;
+    setForm((f) => ({ ...f, [key]: value }));
+    setErrors((errs) => ({ ...errs, [key]: undefined }));
+  };
+
+  const listing = listings.find((l) => String(l.id) === String(form.listing_id));
+  const nbDays = days(form.reservationstart, form.reservationsend);
+  const suggestedTotal = listing && nbDays ? listing.price * nbDays : 0;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setMessage(null);
+    setSaving(true);
+    try {
+      const payload = {
+        ...form,
+        listing_id: Number(form.listing_id),
+        total: form.total === "" ? undefined : Number(form.total),
+        total_paid: form.total_paid === "" ? 0 : Number(form.total_paid),
+        nationality: form.nationality || undefined,
+      };
+      const res = await CrudService.createSellerReservation(payload);
+      toast.success(t("Reservation created"));
+      queryClient.invalidateQueries();
+      navigate(`/reservation/detail-reservation/${res?.data?.id}`);
+    } catch (err) {
+      // The HTTP helper throws the response body: { message, errors?, code? }
+      if (err?.errors) {
+        setErrors(Object.fromEntries(Object.entries(err.errors).map(([k, v]) => [k, [].concat(v)[0]])));
+      }
+      setMessage(err?.message ? t(err.message) : t("The reservation could not be created. Please try again."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const fieldError = (key) =>
+    errors[key] ? (
+      <SoftTypography variant="caption" color="error" display="block" mt={0.5}>
+        {t(errors[key])}
+      </SoftTypography>
+    ) : null;
+
   return (
-    <>
-      
-    
-      
-    </>
+    <SoftBox py={3} component="form" onSubmit={submit} noValidate>
+      <Card>
+        <SoftBox p={3}>
+          <SoftTypography variant="h5">{t("New reservation")}</SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {t("Record a booking taken in person, by phone or on WhatsApp. The dates are blocked on your listing.")}
+          </SoftTypography>
+
+          {message && (
+            <SoftAlert color="error" mt={2} mb={0}>
+              <SoftTypography variant="body2" color="white">
+                {message}
+              </SoftTypography>
+            </SoftAlert>
+          )}
+
+          {/* Listing and dates */}
+          <SoftTypography variant="h6" mt={3}>
+            {t("Listing and dates")}
+          </SoftTypography>
+          <Grid container spacing={2} mt={0}>
+            <Grid item xs={12}>
+              <Label>{t("Listing")}</Label>
+              <select style={selectStyle} value={form.listing_id} onChange={set("listing_id")} aria-label={t("Listing")}>
+                <option value="">{listingsLoading ? t("Loading...") : t("Choose a listing")}</option>
+                {listings.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.title} · {l.price} MAD / {t("day")}
+                  </option>
+                ))}
+              </select>
+              {fieldError("listing_id")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Start")} type="datetime-local" value={form.reservationstart} onChange={set("reservationstart")} />
+              {fieldError("reservationstart")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("End")} type="datetime-local" value={form.reservationsend} onChange={set("reservationsend")} />
+              {fieldError("reservationsend")}
+            </Grid>
+          </Grid>
+
+          {/* Customer */}
+          <SoftTypography variant="h6" mt={3}>
+            {t("Customer")}
+          </SoftTypography>
+          <Grid container spacing={2} mt={0}>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("First Name")} value={form.first_name} onChange={set("first_name")} />
+              {fieldError("first_name")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Last Name")} value={form.last_name} onChange={set("last_name")} />
+              {fieldError("last_name")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Phone Number")} type="tel" placeholder="+212 6 12 34 56 78" value={form.phone} onChange={set("phone")} />
+              {fieldError("phone")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Email")} type="email" value={form.email} onChange={set("email")} />
+              {fieldError("email")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("Nationality")} required={false} value={form.nationality} onChange={set("nationality")} />
+            </Grid>
+          </Grid>
+
+          {/* Payment */}
+          <SoftTypography variant="h6" mt={3}>
+            {t("Payment")}
+          </SoftTypography>
+          <Grid container spacing={2} mt={0}>
+            <Grid item xs={12} sm={4}>
+              <FormField
+                label={t("Total (MAD)")}
+                required={false}
+                type="number"
+                inputProps={{ min: 0 }}
+                placeholder={suggestedTotal ? String(suggestedTotal) : ""}
+                value={form.total}
+                onChange={set("total")}
+              />
+              <SoftTypography variant="caption" color="text">
+                {suggestedTotal
+                  ? t("Leave empty for {{days}} days × {{price}} MAD = {{total}} MAD", { days: nbDays, price: listing.price, total: suggestedTotal })
+                  : t("Leave empty to use the listing's daily price")}
+              </SoftTypography>
+              {fieldError("total")}
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <FormField label={t("Already paid (MAD)")} required={false} type="number" inputProps={{ min: 0 }} placeholder="0" value={form.total_paid} onChange={set("total_paid")} />
+              {fieldError("total_paid")}
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <Label required={false}>{t("Payment method")}</Label>
+              <select style={selectStyle} value={form.payment_method} onChange={set("payment_method")} aria-label={t("Payment method")}>
+                <option value="ondelivery">{t("Cash at pickup")}</option>
+                <option value="bank_transfer">{t("Bank transfer")}</option>
+              </select>
+            </Grid>
+          </Grid>
+
+          <SoftBox display="flex" alignItems="center" mt={2} ml={-1}>
+            <Checkbox checked={form.notify_customer} onChange={set("notify_customer")} id="notify-customer" />
+            <SoftTypography component="label" htmlFor="notify-customer" variant="button" fontWeight="regular" sx={{ cursor: "pointer" }}>
+              {t("Email the customer a booking confirmation")}
+            </SoftTypography>
+          </SoftBox>
+
+          <SoftBox display="flex" justifyContent="flex-end" gap={1.5} mt={3}>
+            <SoftButton variant="outlined" color="dark" onClick={() => navigate(-1)} disabled={saving}>
+              {t("Back")}
+            </SoftButton>
+            <SoftButton variant="gradient" color="info" type="submit" disabled={saving}>
+              {saving ? t("Please wait...") : t("Create reservation")}
+            </SoftButton>
+          </SoftBox>
+        </SoftBox>
+      </Card>
+    </SoftBox>
   );
 }
 

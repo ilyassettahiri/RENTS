@@ -1,15 +1,20 @@
 // @mui material components
 import Card from "@mui/material/Card";
-import Switch from "@mui/material/Switch";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 
+// Account deletion is done on request (listings, reservations and payment records are
+// involved). The "Deactivate" and "Delete Account" buttons that used to be here did nothing.
+const SUPPORT_EMAIL = "contact@rents.ma";
+
 function DeleteAccount() {
   const { t } = useTranslation();
+  const subject = encodeURIComponent(t("Account deletion request"));
+  const body = encodeURIComponent(t("Hello, please delete my RENTS.ma account and my store. My account email is:"));
 
   return (
     <Card id="delete-account">
@@ -18,38 +23,21 @@ function DeleteAccount() {
           <SoftTypography variant="h5">{t("Delete Account")}</SoftTypography>
         </SoftBox>
         <SoftTypography variant="button" color="text" fontWeight="regular">
-          {t("Once you delete your account, there is no going back. Please be certain.")}
+          {t("To delete your account and your store, send us a request from your account email. We'll confirm before anything is deleted. This cannot be undone.")}
         </SoftTypography>
       </SoftBox>
-      <SoftBox
-        pb={3}
-        px={3}
-        display="flex"
-        justifyContent="space-between"
-        alignItems={{ xs: "flex-start", sm: "center" }}
-        flexDirection={{ xs: "column", sm: "row" }}
-      >
-        <SoftBox display="flex" alignItems="center" mb={{ xs: 3, sm: 0 }}>
-          <Switch />
-          <SoftBox ml={2} lineHeight={0}>
-            <SoftTypography display="block" variant="button" fontWeight="medium">
-              {t("Confirm")}
-            </SoftTypography>
-            <SoftTypography variant="caption" color="text">
-              {t("I want to delete my account.")}
-            </SoftTypography>
-          </SoftBox>
-        </SoftBox>
-        <SoftBox display="flex" flexDirection={{ xs: "column", sm: "row" }}>
-          <SoftButton variant="outlined" color="secondary">
-            {t("Deactivate")}
-          </SoftButton>
-          <SoftBox ml={{ xs: 0, sm: 1 }} mt={{ xs: 1, sm: 0 }}>
-            <SoftButton variant="gradient" color="error" sx={{ height: "100%" }}>
-              {t("Delete Account")}
-            </SoftButton>
-          </SoftBox>
-        </SoftBox>
+      <SoftBox pb={3} px={3}>
+        <SoftButton
+          component="a"
+          href={`mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`}
+          variant="outlined"
+          color="error"
+        >
+          {t("Request account deletion")}
+        </SoftButton>
+        <SoftTypography variant="caption" color="text" display="block" mt={1}>
+          {SUPPORT_EMAIL}
+        </SoftTypography>
       </SoftBox>
     </Card>
   );

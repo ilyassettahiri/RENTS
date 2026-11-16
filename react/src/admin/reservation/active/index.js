@@ -113,7 +113,7 @@ function ListActive() {
 
   const handleDeleteRow = cancelReservation.ask;
 
-  const handleEditRow = useCallback((id) => navigate(`/reservation/edit-reservation/${id}`), [navigate]);
+  const handleEditRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
   const handleViewRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
 
   const CustomToolbarCallback = useCallback(

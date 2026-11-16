@@ -26,6 +26,7 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import Address from "components/Address";
 
 // Services
+import { useConfirmDelete } from "hooks/use-confirm-delete";
 import CrudService from "services/cruds-service";
 
 
@@ -753,25 +754,20 @@ function DetailStore() {
 
 
 
-  const clickDeleteHandler = async () => {
-    const isConfirmed = window.confirm("Are you sure you want to delete this listing?");
-  
-    if (!isConfirmed) {
-      // If the user cancels, stop the function execution
-      return;
-    }
-  
-    try {
-      // Send delete request
-      await CrudService.deleteOnlinestore(storeId);
-      
-      // Navigate after successful deletion
-      navigate("/listing/create-listing");
-    } catch (error) {
-      console.error('Failed to delete listing:', error);
-      // You can show an error message here if needed
-    }
-  };
+  // Delete the whole store, after a clear warning (the browser prompt used to say
+  // "Are you sure you want to delete this listing?").
+  const removeStore = useConfirmDelete({
+    run: (id) => CrudService.deleteOnlinestore(id),
+    queryKey: ['onlinestores'],
+    title: 'Delete your store?',
+    content: 'Your store page will disappear from rents.ma. Your listings are kept but no longer linked to a store. This cannot be undone.',
+    confirmLabel: 'Delete store',
+    successText: 'Store deleted',
+    errorText: 'Could not delete the store',
+    cancelLabel: 'Keep my store',
+    onDone: () => navigate("/listing/create-listing"),
+  });
+  const clickDeleteHandler = () => removeStore.ask(storeId);
 
 
 
@@ -817,6 +813,7 @@ function DetailStore() {
 
 
           <ListActionHeader title="Delete Store" clickAddHandler={clickDeleteHandler} />
+          {removeStore.dialog}
 
           <Grid container spacing={3}>
 

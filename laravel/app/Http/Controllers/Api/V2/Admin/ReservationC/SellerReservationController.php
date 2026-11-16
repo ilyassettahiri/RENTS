@@ -1,0 +1,180 @@
+<?php
+
+namespace App\Http\Controllers\Api\V2\Admin\ReservationC;
+
+use App\Http\Controllers\Controller;
+use App\Mail\ReservationConfirmationMail;
+use App\Models\Customer;
+use App\Models\Listing;
+use App\Models\Reservation;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+
+/**
+ * POST seller-reservations: a seller records a booking themselves (walk-in, phone, WhatsApp).
+ *
+ * The dashboard's "New Reservation" page used to be empty. This follows the public booking
+ * (ReservationFrontController::createReservation): same double-booking check under a lock,
+ * same customer record and guest user by email. Differences: the listing must be the seller's
+ * own, the seller may set the price and the amount already paid, and the customer is emailed
+ * a confirmation only if the seller asks for it (no "new booking" email to the seller).
+ */
+class SellerReservationController extends Controller
+{
+    // Same as ReservationFrontController::BLOCKING_STATUSES
+    private const BLOCKING_STATUSES = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
+
+    public function store(Request $request)
+    {
+        $seller = $request->user();
+
+        // Phone: keep "+" and digits; a Moroccan local number "06..." becomes "+2126..."
+        if ($request->filled('phone')) {
+            $phone = preg_replace('/[^\d+]/', '', (string) $request->input('phone'));
+            if (str_starts_with($phone, '00')) {
+                $phone = '+' . substr($phone, 2);
+            } elseif (preg_match('/^0\d{9}$/', $phone)) {
+                $phone = '+212' . substr($phone, 1);
+            }
+            $request->merge(['phone' => $phone]);
+        }
+
+        $data = $request->validate([
+            'listing_id'       => 'required|integer',
+            'first_name'       => 'required|string|max:255',
+            'last_name'        => 'required|string|max:255',
+            'email'            => 'required|email|max:255',
+            'phone'            => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
+            'nationality'      => 'nullable|string|max:100',
+            'reservationstart' => 'required|date',
+            'reservationsend'  => 'required|date|after:reservationstart',
+            'total'            => 'nullable|numeric|min:0',
+            'total_paid'       => 'nullable|numeric|min:0',
+            'payment_method'   => 'nullable|string|in:ondelivery,bank_transfer',
+            'notify_customer'  => 'nullable|boolean',
+        ], [
+            'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
+        ]);
+
+        $listing = Listing::whereKey($data['listing_id'])->where('user_id', $seller->id)->first();
+        if (!$listing) {
+            return response()->json(['message' => 'Listing not found in your account.'], 404);
+        }
+
+        $start = Carbon::parse($data['reservationstart']);
+        $end = Carbon::parse($data['reservationsend']);
+
+        if ($this->overlaps($listing->id, $start, $end)) {
+            return $this->unavailable();
+        }
+
+        $days = max(1, (int) ceil(max(1, $start->diffInHours($end)) / 24));
+        $total = isset($data['total']) ? (float) $data['total'] : $days * (float) $listing->price;
+        $paid = min((float) ($data['total_paid'] ?? 0), $total);
+        $paymentStatus = $paid <= 0 ? 'unpaid' : ($paid >= $total ? 'paid' : 'deposit_paid');
+        $status = $start->isToday() || $start->isPast() ? 'active' : 'upcoming';
+        $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
+
+        // Same as the public booking: the customer's user account is found or created by email.
+        $user = User::firstOrCreate(
+            ['email' => $data['email']],
+            [
+                'name'       => $fullName,
+                'first_name' => $data['first_name'],
+                'last_name'  => $data['last_name'],
+                'phone'      => $data['phone'],
+                'password'   => bcrypt(Str::random(16)),
+            ]
+        );
+
+        $customer = Customer::updateOrCreate(
+            ['seller_id' => $seller->id, 'email' => $data['email']],
+            array_filter([
+                'user_id'     => $user->id,
+                'listing_id'  => $listing->id,
+                'first_name'  => $data['first_name'],
+                'last_name'   => $data['last_name'],
+                'name'        => $fullName,
+                'phone'       => $data['phone'],
+                'nationality' => $data['nationality'] ?? null,
+                'status'      => 'active',
+            ], fn ($v) => $v !== null)
+        );
+
+        $reservationData = [
+            'seller_id'        => $seller->id,
+            'customer_id'      => $customer->id,
+            'user_id'          => $user->id,
+            'listing_id'       => $listing->id,
+            'onlinestore_id'   => $listing->onlinestore_id ?? $seller->id,
+            'checkout_id'      => Str::random(30),
+            'first_name'       => $data['first_name'],
+            'last_name'        => $data['last_name'],
+            'name'             => $fullName,
+            'email'            => $data['email'],
+            'phone'            => $data['phone'],
+            'nationality'      => $data['nationality'] ?? null,
+            'persons'          => 1,
+            'payment_method'   => $data['payment_method'] ?? 'ondelivery',
+            'payment_status'   => $paymentStatus,
+            'status'           => $status,
+            'admin_status'     => 'approved',
+            'total'            => $total,
+            'total_paid'       => $paid,
+            'reservationstart' => $start->format('Y-m-d H:i:s'),
+            'reservationsend'  => $end->format('Y-m-d H:i:s'),
+        ];
+
+        // Locked re-check, like the public booking, so two bookings at the same moment can't overlap.
+        $reservation = DB::transaction(function () use ($listing, $start, $end, $reservationData) {
+            Listing::whereKey($listing->id)->lockForUpdate()->first();
+            if ($this->overlaps($listing->id, $start, $end)) {
+                return null;
+            }
+            return Reservation::create($reservationData);
+        });
+
+        if (!$reservation) {
+            return $this->unavailable();
+        }
+
+        if (!empty($data['notify_customer'])) {
+            Mail::to($reservation->email)->queue(new ReservationConfirmationMail($reservation, $listing));
+        }
+
+        return response()->json([
+            'data' => [
+                'type' => 'reservations',
+                'id' => (string) $reservation->id,
+                'attributes' => [
+                    'status' => $reservation->status,
+                    'payment_status' => $reservation->payment_status,
+                    'total' => (float) $reservation->total,
+                    'total_paid' => (float) $reservation->total_paid,
+                    'days' => $days,
+                ],
+            ],
+        ], 201);
+    }
+
+    private function overlaps(int $listingId, Carbon $start, Carbon $end): bool
+    {
+        return Reservation::where('listing_id', $listingId)
+            ->whereIn('status', self::BLOCKING_STATUSES)
+            ->where('reservationstart', '<', $end->format('Y-m-d H:i:s'))
+            ->where('reservationsend', '>', $start->format('Y-m-d H:i:s'))
+            ->exists();
+    }
+
+    private function unavailable()
+    {
+        return response()->json([
+            'message' => 'This listing is already booked for some of these dates. Choose other dates.',
+            'code' => 'dates_unavailable',
+        ], 409);
+    }
+}

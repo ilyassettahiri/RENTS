@@ -30,7 +30,7 @@ class LoginController extends Controller
         }
 
         // 3. Issue Sanctum plain text token
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken(\App\Support\DeviceName::fromUserAgent($request->userAgent()))->plainTextToken; // device name shown in Settings > Sessions
 
         // 4. Retrieve roles array for your frontend permission check logic
         $roles = $user->roles()->pluck('name')->toArray();

@@ -27,6 +27,7 @@ export function useConfirmDelete({
   successText,
   errorText,
   cancelLabel = "Cancel",
+  onDone,
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -54,6 +55,7 @@ export function useConfirmDelete({
     await queryClient.invalidateQueries({ queryKey });
     setBusy(false);
     setIds(null);
+    if (done && onDone) onDone(done);
   };
 
   const count = ids?.length || 0;

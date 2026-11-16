@@ -214,6 +214,14 @@ const routes = [
     collapse: [
 
       
+      // Every reservation whatever its status (pending, overdue, canceled... were in no list)
+      {
+        name: "All",
+        key: "all-reservations",
+        route: "/reservation/all",
+        component: <ListReservation />,
+      },
+
       {
         name: "Active",
         key: "active",

@@ -36,7 +36,7 @@ class LoginSellerController extends Controller
         }
 
 
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken(\App\Support\DeviceName::fromUserAgent($request->userAgent()))->plainTextToken; // device name shown in Settings > Sessions
 
         // 4. Retrieve roles assigned to the user matching Spatie's method layout
         $roles = $user->getRoleNames();

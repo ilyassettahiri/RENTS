@@ -259,6 +259,9 @@ class CrudService {
     };
 
 
+    // Seller records a booking themselves (New Reservation page)
+    createSellerReservation = async (payload) => HttpService.post("seller-reservations", payload);
+
     // Finance page figures (counted on the server)
     getFinanceOverview = async () => HttpService.get("finance-overview");
 
