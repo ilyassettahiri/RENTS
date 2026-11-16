@@ -355,6 +355,13 @@ class OnlinestoreController extends JsonApiController
 
         $onlinestore = Onlinestore::findOrFail($id);
 
+        // Security: only the owner (or a super-admin) may edit this store. Before, any seller
+        // could edit any store by ID.
+        $authUser = Auth::user();
+        if (!$authUser || ((int) $onlinestore->user_id !== (int) $authUser->id && !$authUser->hasRole('super-admin'))) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
 
 
 

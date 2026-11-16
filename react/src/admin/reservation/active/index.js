@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 import CrudService from "services/cruds-service";
+import { useConfirmDelete } from 'hooks/use-confirm-delete';
 import { format, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -15,7 +16,6 @@ import SoftBadge from "components/SoftBadge";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
-import { useBoolean } from 'hooks/use-boolean';
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
@@ -25,7 +25,6 @@ import { Iconify } from 'components/iconify';
 import { EmptyContent } from 'components/empty-content';
 
 import {
-  DataGrid,
   gridClasses,
   GridToolbarExport,
   GridActionsCellItem,
@@ -34,6 +33,7 @@ import {
   GridToolbarFilterButton,
   GridToolbarColumnsButton,
 } from '@mui/x-data-grid';
+import ResponsiveDataGrid from 'components/ResponsiveDataGrid';
 
 import {
   RenderCellProduct,
@@ -48,7 +48,19 @@ function ListActive() {
   let { state } = useLocation();
   const navigate = useNavigate();
 
-  const confirmRows = useBoolean();
+  // "Cancel reservation" (instead of a fake delete): sets the status to canceled on the
+  // server, which emails the customer. One at a time, after a confirm.
+  const cancelReservation = useConfirmDelete({
+    run: (id) => CrudService.updateReservationStatus({ status: 'canceled' }, id),
+    queryKey: ['currentlyHostings'],
+    title: 'Cancel this reservation?',
+    content: 'The customer will be emailed that their booking was canceled.',
+    confirmLabel: 'Cancel reservation',
+    successText: 'Reservation canceled',
+    errorText: 'Could not cancel the reservation',
+    cancelLabel: 'Keep reservation',
+  });
+
   const filters = useSetState({ publish: [], stock: [] });
 
   const [tableData, setTableData] = useState([]);
@@ -99,14 +111,7 @@ function ListActive() {
   const canReset = filters.state.publish.length > 0 || filters.state.stock.length > 0;
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData.filter((row) => row.id !== id);
-      toast.success('Delete success!');
-      setTableData(deleteRow);
-    },
-    [tableData]
-  );
+  const handleDeleteRow = cancelReservation.ask;
 
   const handleEditRow = useCallback((id) => navigate(`/reservation/edit-reservation/${id}`), [navigate]);
   const handleViewRow = useCallback((id) => navigate(`/reservation/detail-reservation/${id}`), [navigate]);
@@ -119,10 +124,10 @@ function ListActive() {
         selectedRowIds={selectedRowIds}
         setFilterButtonEl={setFilterButtonEl}
         filteredResults={dataFiltered.length}
-        onOpenConfirmDeleteRows={confirmRows.onTrue}
+        onOpenConfirmDeleteRows={null}
       />
     ),
-    [filters.state, selectedRowIds, canReset, dataFiltered.length, confirmRows.onTrue]
+    [filters.state, selectedRowIds, canReset, dataFiltered.length]
   );
 
   // Table Columns Definition
@@ -208,8 +213,8 @@ function ListActive() {
         <GridActionsCellItem
           key={`${params.row.id}-delete`}
           showInMenu
-          icon={<Iconify icon="solar:trash-bin-trash-bold" />}
-          label="Delete"
+          icon={<Iconify icon="solar:close-circle-bold" />}
+          label="Cancel reservation"
           onClick={() => handleDeleteRow(params.row.reservationId)}
           sx={{ color: 'error.main' }}
         />,
@@ -259,7 +264,8 @@ function ListActive() {
         <ListActionHeader title="New reservation" clickAddHandler={clickAddHandler} />
 
         <Card>
-          <DataGrid
+          {cancelReservation.dialog}
+          <ResponsiveDataGrid
             checkboxSelection
             disableRowSelectionOnClick
             rows={dataFiltered}
@@ -322,7 +328,7 @@ function CustomToolbar({
           alignItems="center"
           justifyContent="flex-end"
         >
-          {!!selectedRowIds.length && (
+          {!!selectedRowIds.length && onOpenConfirmDeleteRows && (
             <Button
               size="small"
               color="error"

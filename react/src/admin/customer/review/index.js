@@ -24,7 +24,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ViewIcon from "@mui/icons-material/Visibility";
 
-import { useBoolean } from 'hooks/use-boolean';
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
@@ -46,7 +45,6 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 import {
-  DataGrid,
   gridClasses,
   GridToolbarExport,
   GridActionsCellItem,
@@ -55,6 +53,7 @@ import {
   GridToolbarFilterButton,
   GridToolbarColumnsButton,
 } from '@mui/x-data-grid';
+import ResponsiveDataGrid from 'components/ResponsiveDataGrid';
 
 
 
@@ -97,7 +96,6 @@ function ListReview() {
   const navigate = useNavigate();
 
 
-  const confirmRows = useBoolean();
 
 
   const filters = useSetState({ publish: [], stock: [] });
@@ -163,24 +161,7 @@ function ListReview() {
 
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData.filter((row) => row.id !== id);
 
-      toast.success('Delete success!');
-
-      setTableData(deleteRow);
-    },
-    [tableData]
-  );
-
-  const handleDeleteRows = useCallback(() => {
-    const deleteRows = tableData.filter((row) => !selectedRowIds.includes(row.id));
-
-    toast.success('Delete success!');
-
-    setTableData(deleteRows);
-  }, [selectedRowIds, tableData]);
 
   const handleEditRow = useCallback((id) => navigate(`/review/edit-review/${id}`), [navigate]);
 
@@ -196,7 +177,7 @@ function ListReview() {
         selectedRowIds={selectedRowIds}
         setFilterButtonEl={setFilterButtonEl}
         filteredResults={dataFiltered.length}
-        onOpenConfirmDeleteRows={confirmRows.onTrue}
+        onOpenConfirmDeleteRows={null}
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -317,18 +298,6 @@ function ListReview() {
           label="Edit"
           onClick={() => handleEditRow(params.row.listingId)}
         />,
-        <GridActionsCellItem
-
-          key={`${params.row.id}-delete`} 
-
-          showInMenu
-          icon={<Iconify icon="solar:trash-bin-trash-bold" />}
-          label="Delete"
-          onClick={() => {
-            handleDeleteRow(params.row.listingId);
-          }}
-          sx={{ color: 'error.main' }}
-        />,
       ],
     },
   ];
@@ -410,7 +379,7 @@ function ListReview() {
           
             <Card>
 
-              <DataGrid
+              <ResponsiveDataGrid
                 checkboxSelection
                 disableRowSelectionOnClick
                 rows={dataFiltered}
@@ -492,7 +461,7 @@ function CustomToolbar({
                   alignItems="center"
                   justifyContent="flex-end"
                 >
-                  {!!selectedRowIds.length && (
+                  {!!selectedRowIds.length && onOpenConfirmDeleteRows && (
                     <Button
                       size="small"
                       color="error"

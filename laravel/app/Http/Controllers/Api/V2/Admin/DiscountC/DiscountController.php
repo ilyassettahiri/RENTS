@@ -317,10 +317,11 @@ class DiscountController extends JsonApiController
     /**
      * Remove the specified discount and detach foreign keys.
      */
-    public function delete(JsonApiRoute $route, Store $store)
+    // DELETE deletediscounts/{id} (dashboard "Delete" on the Discounts list). It used to
+    // take JsonApiRoute/Store and had no route, so nothing called it.
+    public function delete(Request $request, $id)
     {
-        $user = Auth::user();
-        $id = $route->resourceId();
+        $user = $request->user();
 
         $discount = Discount::where('seller_id', $user->id)->find($id);
 

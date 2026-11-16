@@ -1,0 +1,231 @@
+/* eslint-disable react/prop-types */
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { DataGrid } from "@mui/x-data-grid";
+import Card from "@mui/material/Card";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import IconButton from "@mui/material/IconButton";
+import InputBase from "@mui/material/InputBase";
+import CircularProgress from "@mui/material/CircularProgress";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { useTheme } from "@mui/material/styles";
+
+import SoftBox from "components/SoftBox";
+import SoftButton from "components/SoftButton";
+import SoftTypography from "components/SoftTypography";
+import { Iconify } from "components/iconify";
+
+// A DataGrid that turns into a list of cards on phones and small tablets (under 992px).
+//
+// The table needs ~1000px, so on a phone only 2 columns fitted and sellers had to scroll
+// sideways to reach dates and actions. On small screens each row is shown as a card built
+// from the page's own column definitions (no per-page phone code):
+//  - columns that stretch (`flex`, e.g. Customer, Listing) are shown full width at the top;
+//  - fixed-width columns (Status, dates, price...) as label / value pairs;
+//  - the "actions" column (View / Edit / Delete) behind a ⋮ button, same actions as the table.
+// On larger screens it renders exactly the same DataGrid as before.
+
+const PAGE_SIZE = 20;
+
+export default function ResponsiveDataGrid(props) {
+  const theme = useTheme();
+  const isSmall = useMediaQuery(theme.breakpoints.down("lg"), { noSsr: true });
+
+  if (!isSmall) {
+    return <DataGrid {...props} />;
+  }
+  return <CardList {...props} />;
+}
+
+function cellParams(row, column) {
+  const value = column.valueGetter ? column.valueGetter(row[column.field], row) : row[column.field];
+  return { id: row.id, row, field: column.field, value, colDef: column };
+}
+
+function renderValue(row, column) {
+  const params = cellParams(row, column);
+  if (column.renderCell) return column.renderCell(params);
+  if (column.valueFormatter) return column.valueFormatter(params.value, row);
+  return params.value ?? "—";
+}
+
+// Text a row can be searched by: all its plain values.
+function rowText(row) {
+  return Object.values(row)
+    .filter((v) => typeof v === "string" || typeof v === "number")
+    .join(" ")
+    .toLowerCase();
+}
+
+function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibilityModel = {} }) {
+  const { t } = useTranslation();
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(PAGE_SIZE);
+
+  const visible = columns.filter(
+    (c) => c.field !== "__check__" && columnVisibilityModel[c.field] !== false
+  );
+  const actionsColumn = visible.find((c) => c.type === "actions");
+  const blockColumns = visible.filter((c) => c !== actionsColumn && c.flex);
+  const pairColumns = visible.filter((c) => c !== actionsColumn && !c.flex);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? rows.filter((row) => rowText(row).includes(q)) : rows;
+  }, [rows, query]);
+
+  const NoRows = slots.noRowsOverlay;
+  const NoResults = slots.noResultsOverlay;
+
+  return (
+    <SoftBox p={1.5}>
+      {/* Search */}
+      <SoftBox
+        display="flex"
+        alignItems="center"
+        gap={1}
+        px={1.5}
+        mb={1.5}
+        sx={{ border: "1px solid #d2d6da", borderRadius: "0.5rem", height: 44, bgcolor: "#fff" }}
+      >
+        <Iconify icon="eva:search-fill" width={20} style={{ color: "#8392ab" }} />
+        <InputBase
+          fullWidth
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setShown(PAGE_SIZE);
+          }}
+          placeholder={t("Search...")}
+          inputProps={{ "aria-label": t("Search...") }}
+          // the theme gives every input its own border: keep only the outer one
+          sx={{
+            fontSize: 14,
+            border: "none !important",
+            boxShadow: "none !important",
+            bgcolor: "transparent !important",
+            p: "0 !important",
+            "& input": { border: 0, p: 0 },
+          }}
+        />
+      </SoftBox>
+
+      {loading && (
+        <SoftBox display="flex" justifyContent="center" py={6}>
+          <CircularProgress size={28} />
+        </SoftBox>
+      )}
+
+      {!loading && rows.length === 0 && NoRows && <NoRows />}
+      {!loading && rows.length > 0 && filtered.length === 0 && NoResults && <NoResults />}
+
+      {!loading && (
+        // one card per row on phones, two on tablets
+        <SoftBox
+          display="grid"
+          gridTemplateColumns={{ xs: "1fr", md: "1fr 1fr" }}
+          alignItems="start"
+          gap={1.5}
+        >
+          {filtered.slice(0, shown).map((row) => (
+            <RowCard
+              key={row.id}
+              row={row}
+              blockColumns={blockColumns}
+              pairColumns={pairColumns}
+              actionsColumn={actionsColumn}
+            />
+          ))}
+        </SoftBox>
+      )}
+
+      {!loading && filtered.length > shown && (
+        <SoftBox display="flex" justifyContent="center" mt={2}>
+          <SoftButton variant="outlined" color="dark" size="small" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+            {t("Show more")} ({filtered.length - shown})
+          </SoftButton>
+        </SoftBox>
+      )}
+    </SoftBox>
+  );
+}
+
+function RowCard({ row, blockColumns, pairColumns, actionsColumn }) {
+  const { t } = useTranslation();
+  const [menuEl, setMenuEl] = useState(null);
+
+  // The table's own action items (GridActionsCellItem elements): reuse their label/icon/onClick.
+  const actions = actionsColumn?.getActions ? actionsColumn.getActions(cellParams(row, actionsColumn)) : [];
+
+  return (
+    <Card sx={{ p: 1.5, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid #eef0f3" }}>
+      <SoftBox position="relative" pr={actions.length ? 4 : 0}>
+        {blockColumns.map((column) => (
+          <SoftBox key={column.field} sx={{ "& > *": { py: "4px !important" } }}>
+            {renderValue(row, column)}
+          </SoftBox>
+        ))}
+
+        {actions.length > 0 && (
+          <IconButton
+            size="small"
+            aria-label={t("Actions")}
+            onClick={(e) => setMenuEl(e.currentTarget)}
+            sx={{ position: "absolute", top: 0, right: -4 }}
+          >
+            <Iconify icon="eva:more-vertical-fill" width={22} />
+          </IconButton>
+        )}
+      </SoftBox>
+
+      {pairColumns.length > 0 && (
+        <SoftBox
+          mt={1}
+          pt={1}
+          display="grid"
+          gridTemplateColumns="1fr 1fr"
+          columnGap={2}
+          rowGap={1}
+          sx={{ borderTop: "1px dashed #e9ecef" }}
+        >
+          {pairColumns.map((column) => (
+            <SoftBox key={column.field} minWidth={0}>
+              <SoftTypography variant="caption" color="secondary" display="block" lineHeight={1.4}>
+                {t(column.headerName || column.field)}
+              </SoftTypography>
+              <SoftBox sx={{ fontSize: 13, "& .MuiTypography-root": { fontSize: 13 } }}>
+                {renderValue(row, column)}
+              </SoftBox>
+            </SoftBox>
+          ))}
+        </SoftBox>
+      )}
+
+      {actions.length > 0 && (
+        <Menu
+          anchorEl={menuEl}
+          open={Boolean(menuEl)}
+          onClose={() => setMenuEl(null)}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+          transformOrigin={{ vertical: "top", horizontal: "right" }}
+        >
+          {actions.map((item) => (
+            <MenuItem
+              key={item.key || item.props.label}
+              onClick={(e) => {
+                setMenuEl(null);
+                item.props.onClick?.(e);
+              }}
+              sx={{ gap: 1.5, minWidth: 140, ...(item.props.sx || {}) }}
+            >
+              {item.props.icon}
+              {t(item.props.label)}
+            </MenuItem>
+          ))}
+        </Menu>
+      )}
+    </Card>
+  );
+}

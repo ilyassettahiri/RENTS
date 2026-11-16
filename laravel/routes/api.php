@@ -265,6 +265,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('collections/{id}/status', [CollectionController::class, 'updateStatus']);
     Route::patch('listings/{id}/status', [DetailListingController::class, 'updateStatus']);
     Route::patch('discounts/{id}/status', [DiscountController::class, 'updateStatus']);
+    Route::delete('deletediscounts/{id}', [DiscountController::class, 'delete']);
     Route::patch('customers/{id}/status', [CustomerController::class, 'updateStatus']);
     Route::patch('reviews/{id}/status', [ReviewController::class, 'updateStatus']);
     Route::patch('stores/{id}/status', [OnlinestoreController::class, 'updateStatus']);

@@ -14,6 +14,7 @@ import Typography from "@mui/material/Typography";
 // Soft UI Dashboard PRO React themes
 import theme from "assets/theme";
 import SoftButton from "components/SoftButton";
+import { Toaster } from "sonner";
 
 import listroutes from "routes";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -162,6 +163,10 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        {/* Toast messages (toast.success / toast.error from components/snackbar, which re-exports
+            sonner). No toaster was mounted, so none ever showed. sonner's own styling is used:
+            the template's styled toaster expects a different theme and crashed here. */}
+        <Toaster position="top-right" richColors closeButton />
         {renderAppRoutes()}
       </ThemeProvider>
     </QueryClientProvider>

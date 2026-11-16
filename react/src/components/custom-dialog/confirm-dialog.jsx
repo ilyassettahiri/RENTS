@@ -10,7 +10,7 @@ import DialogContent from '@mui/material/DialogContent';
 
 // ----------------------------------------------------------------------
 
-export function ConfirmDialog({ title, content, action, open, onClose, ...other }) {
+export function ConfirmDialog({ title, content, action, open, onClose, cancelLabel = 'Cancel', ...other }) {
   return (
     <Dialog fullWidth maxWidth="xs" open={open} onClose={onClose} {...other}>
       <DialogTitle sx={{ pb: 2 }}>{title}</DialogTitle>
@@ -21,7 +21,7 @@ export function ConfirmDialog({ title, content, action, open, onClose, ...other 
         {action}
 
         <Button variant="outlined" color="inherit" onClick={onClose}>
-          Cancel
+          {cancelLabel}
         </Button>
       </DialogActions>
     </Dialog>

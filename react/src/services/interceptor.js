@@ -9,8 +9,10 @@ export const setupAxiosInterceptors = (onUnauthenticated) => {
     // Gracefully parse either the response object layout or structural direct error keys
     const status = error?.response?.status || error?.status;
 
-    // Automatically clear token and redirect if Laravel sessions expire or become invalid
-    if (status === 403 || status === 401) {
+    // Clear the token and go to login only when the login itself is no longer valid (401).
+    // A 403 means "logged in, but not allowed to do this" (for example deleting someone
+    // else's item): the page shows its error and the seller stays logged in.
+    if (status === 401) {
       Cookies.remove('authToken');
       onUnauthenticated();
     }

@@ -5,10 +5,12 @@ namespace App\Policies;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Auth\Access\Response;
+use App\Policies\Concerns\ChecksOwnership;
 
 class TagPolicy
 {
     use HandlesAuthorization;
+    use ChecksOwnership;
 
     public function viewAny(User $user): Response|bool
     {
@@ -27,11 +29,13 @@ class TagPolicy
 
     public function update(User $user): Response|bool
     {
-        return $user->can('edit tags');
+        // Shared by all sellers: only super-admins may change it (see ChecksOwnership).
+        return $this->isSuperAdmin($user);
     }
 
     public function delete(User $user): Response|bool
     {
-        return $user->can('delete tags');
+        // Shared by all sellers: only super-admins may delete it (see ChecksOwnership).
+        return $this->isSuperAdmin($user);
     }
 }

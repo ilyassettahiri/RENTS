@@ -2,13 +2,16 @@
 
 namespace App\Policies;
 
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Auth\Access\Response;
+use App\Policies\Concerns\ChecksOwnership;
 
 class ReservationPolicy
 {
     use HandlesAuthorization;
+    use ChecksOwnership;
 
     public function viewAny(User $user): Response|bool
     {
@@ -25,13 +28,15 @@ class ReservationPolicy
         return $user->can('create reservations');
     }
 
-    public function update(User $user): Response|bool
+    public function update(User $user, ?Reservation $reservation = null): Response|bool
     {
-        return $user->can('edit reservations');
+        // Owner (or super-admin) only: see ChecksOwnership.
+        return $this->ownerOrAdmin($user, $reservation, 'edit reservations', ['seller_id']);
     }
 
-    public function delete(User $user): Response|bool
+    public function delete(User $user, ?Reservation $reservation = null): Response|bool
     {
-        return $user->can('delete reservations');
+        // Owner (or super-admin) only: see ChecksOwnership.
+        return $this->ownerOrAdmin($user, $reservation, 'delete reservations', ['seller_id']);
     }
 }

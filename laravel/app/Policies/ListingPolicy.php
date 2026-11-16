@@ -2,13 +2,16 @@
 
 namespace App\Policies;
 
+use App\Models\Listing;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Auth\Access\Response;
+use App\Policies\Concerns\ChecksOwnership;
 
 class ListingPolicy
 {
     use HandlesAuthorization;
+    use ChecksOwnership;
 
     public function viewAny(User $user): Response|bool
     {
@@ -25,13 +28,15 @@ class ListingPolicy
         return $user->can('create listings');
     }
 
-    public function update(User $user): Response|bool
+    public function update(User $user, ?Listing $listing = null): Response|bool
     {
-        return $user->can('edit listings');
+        // Owner (or super-admin) only: see ChecksOwnership.
+        return $this->ownerOrAdmin($user, $listing, 'edit listings', ['user_id']);
     }
 
-    public function delete(User $user): Response|bool
+    public function delete(User $user, ?Listing $listing = null): Response|bool
     {
-        return $user->can('delete listings');
+        // Owner (or super-admin) only: see ChecksOwnership.
+        return $this->ownerOrAdmin($user, $listing, 'delete listings', ['user_id']);
     }
 }

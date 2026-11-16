@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 
 import CrudService from "services/cruds-service";
+import { useConfirmDelete } from 'hooks/use-confirm-delete';
 import { AbilityContext } from "Can";
 import { useAbility } from "@casl/react";
 import { format } from 'date-fns';
@@ -24,7 +25,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ViewIcon from "@mui/icons-material/Visibility";
 
-import { useBoolean } from 'hooks/use-boolean';
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
@@ -46,7 +46,6 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 import {
-  DataGrid,
   gridClasses,
   GridToolbarExport,
   GridActionsCellItem,
@@ -55,6 +54,7 @@ import {
   GridToolbarFilterButton,
   GridToolbarColumnsButton,
 } from '@mui/x-data-grid';
+import ResponsiveDataGrid from 'components/ResponsiveDataGrid';
 
 
 
@@ -95,8 +95,18 @@ function ListCollection() {
   const navigate = useNavigate();
 
 
-  const confirmRows = useBoolean();
 
+
+  // Delete on the server (it used to only hide the row): see hooks/use-confirm-delete.
+  const remove = useConfirmDelete({
+    run: (id) => CrudService.deleteCollection(id),
+    queryKey: ['collections'],
+    title: 'Delete collections?',
+    content: 'Selected: {{count}}. The listings in them are kept. This cannot be undone.',
+    confirmLabel: 'Delete',
+    successText: 'Deleted: {{count}}',
+    errorText: 'Could not delete: {{count}}',
+  });
 
   const filters = useSetState({ publish: [], stock: [] });
 
@@ -158,24 +168,8 @@ function ListCollection() {
 
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData.filter((row) => row.id !== id);
+  const handleDeleteRow = remove.ask;
 
-      toast.success('Delete success!');
-
-      setTableData(deleteRow);
-    },
-    [tableData]
-  );
-
-  const handleDeleteRows = useCallback(() => {
-    const deleteRows = tableData.filter((row) => !selectedRowIds.includes(row.id));
-
-    toast.success('Delete success!');
-
-    setTableData(deleteRows);
-  }, [selectedRowIds, tableData]);
 
   const handleEditRow = useCallback((id) => navigate(`/collection/detail-collection/${id}`), [navigate]);
 
@@ -191,11 +185,14 @@ function ListCollection() {
         selectedRowIds={selectedRowIds}
         setFilterButtonEl={setFilterButtonEl}
         filteredResults={dataFiltered.length}
-        onOpenConfirmDeleteRows={confirmRows.onTrue}
+        onOpenConfirmDeleteRows={() =>
+          // Row ids here are display numbers (index + 1); the server needs the real ids.
+          remove.ask(tableData.filter((row) => selectedRowIds.includes(row.id)).map((row) => row.listingId))
+        }
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filters.state, selectedRowIds]
+    [filters.state, selectedRowIds, tableData]
   );
 
   const columns = [
@@ -347,7 +344,8 @@ function ListCollection() {
           
             <Card>
 
-              <DataGrid
+              {remove.dialog}
+              <ResponsiveDataGrid
                 checkboxSelection
                 disableRowSelectionOnClick
                 rows={dataFiltered}

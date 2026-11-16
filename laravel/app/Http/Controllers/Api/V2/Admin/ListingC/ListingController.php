@@ -2307,6 +2307,13 @@ class ListingController extends JsonApiController
             // Find the existing listing
         $listing = Listing::findOrFail($id);
 
+        // Security: only the owner (or a super-admin) may edit this listing. Before, any seller
+        // could edit any listing by ID, and the edit also moved it into their own account
+        // (user_id / onlinestore_id were overwritten below).
+        if ((int) $listing->user_id !== (int) $user->id && !$user->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
 
         // 🚀 2. INTRODUCE MORPH RELATION: Instantly grab the specific category model record
         $listable = $listing->listable;
@@ -2390,8 +2397,9 @@ class ListingController extends JsonApiController
             $listing->zip              = $zip;
             $listing->description      = $description;
             $listing->picture          = $imagePathssmall[0] ?? null;
-            $listing->user_id          = $user->id;
-            $listing->onlinestore_id   = $onlinestore_id;
+            // Keep the listing in its owner's account (a super-admin edit must not take it over).
+            $listing->user_id          = $listing->user_id ?: $user->id;
+            $listing->onlinestore_id   = $listing->onlinestore_id ?: $onlinestore_id;
             $listing->meta_description = $seo;
             $listing->address          = $address;
             $listing->startdate        = $startdate;

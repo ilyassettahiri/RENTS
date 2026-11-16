@@ -382,7 +382,8 @@ class CrudService {
 
 
   deleteDiscount = async (id) => {
-    const endpoint = `discounts/${id}`;
+    // Plain route: owner check, and listings/collections using it are detached.
+    const endpoint = `deletediscounts/${id}`;
     return await HttpService.delete(endpoint);
   };
 
