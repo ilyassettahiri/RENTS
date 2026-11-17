@@ -198,6 +198,28 @@ function ListListing() {
     [queryClient, t]
   );
 
+  // Bulk Pause / Activate for the ticked rows (row ids are display numbers; the server needs
+  // the real listing ids).
+  const setSelectedStatus = useCallback(
+    async (status) => {
+      const ids = tableData.filter((row) => selectedRowIds.includes(row.id)).map((row) => row.listingId);
+      if (!ids.length) return;
+      const results = await Promise.allSettled(ids.map((id) => CrudService.updateListingStatus({ status }, id)));
+      const done = results.filter((r) => r.status === 'fulfilled').length;
+      const failed = results.length - done;
+      if (done) {
+        toast.success(
+          status === 'inactive'
+            ? t('Paused: {{count}} (hidden from rents.ma, closed to bookings)', { count: done })
+            : t('Activated: {{count}} (visible on rents.ma within a few minutes)', { count: done })
+        );
+      }
+      if (failed) toast.error(t('Could not change: {{count}}', { count: failed }));
+      queryClient.invalidateQueries({ queryKey: ['listings'] });
+    },
+    [tableData, selectedRowIds, queryClient, t]
+  );
+
 
   const CustomToolbarCallback = useCallback(
     () => (
@@ -211,10 +233,11 @@ function ListListing() {
           // Row ids here are display numbers (index + 1); the server needs the real ids.
           remove.ask(tableData.filter((row) => selectedRowIds.includes(row.id)).map((row) => row.listingId))
         }
+        onBulkStatus={setSelectedStatus}
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filters.state, selectedRowIds, tableData]
+    [filters.state, selectedRowIds, tableData, setSelectedStatus]
   );
 
   const columns = [
@@ -478,7 +501,9 @@ function CustomToolbar({
   filteredResults,
   setFilterButtonEl,
   onOpenConfirmDeleteRows,
+  onBulkStatus,
 }) {
+  const { t } = useTranslation();
   return (
     <SoftBox py={2} px={2}>
 
@@ -495,6 +520,26 @@ function CustomToolbar({
                   alignItems="center"
                   justifyContent="flex-end"
                 >
+                  {!!selectedRowIds.length && onBulkStatus && (
+                    <>
+                      <Button
+                        size="small"
+                        color="inherit"
+                        startIcon={<Iconify icon="solar:close-circle-bold" />}
+                        onClick={() => onBulkStatus('inactive')}
+                      >
+                        {t('Pause')} ({selectedRowIds.length})
+                      </Button>
+                      <Button
+                        size="small"
+                        color="success"
+                        startIcon={<Iconify icon="solar:check-circle-bold" />}
+                        onClick={() => onBulkStatus('active')}
+                      >
+                        {t('Activate')} ({selectedRowIds.length})
+                      </Button>
+                    </>
+                  )}
                   {!!selectedRowIds.length && (
                     <Button
                       size="small"
@@ -502,7 +547,7 @@ function CustomToolbar({
                       startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
                       onClick={onOpenConfirmDeleteRows}
                     >
-                      Delete ({selectedRowIds.length})
+                      {t('Delete')} ({selectedRowIds.length})
                     </Button>
                   )}
 

@@ -1,9 +1,7 @@
-import Echo from 'laravel-echo';
-import Pusher from 'pusher-js';
 import Cookies from 'js-cookie';
 
-// Pusher's debug messages only while developing (they filled every seller's browser console).
-Pusher.logToConsole = process.env.NODE_ENV === 'development';
+// laravel-echo and pusher-js (~170 KB before minifying) are loaded only when live
+// notifications start, after the page has rendered, instead of in the first download.
 
 let echoInstance = null; // Singleton instance of Echo
 
@@ -21,8 +19,12 @@ const PUSHER_CLUSTER = 'eu';
  *
  * @returns {Echo|null} Echo instance or null if initialization fails
  */
-export const initializeEcho = () => {
-  if (!echoInstance) {
+let loading = null;
+
+export const initializeEcho = async () => {
+  if (echoInstance) return echoInstance;
+  if (loading) return loading;
+  loading = (async () => {
     const authToken = Cookies.get('authToken'); // Retrieve token from cookies
 
     if (!authToken) {
@@ -35,8 +37,16 @@ export const initializeEcho = () => {
       return null;
     }
 
+    const [{ default: Echo }, { default: Pusher }] = await Promise.all([
+      import('laravel-echo'),
+      import('pusher-js'),
+    ]);
+    // Pusher's debug messages only while developing (they filled every seller's browser console).
+    Pusher.logToConsole = process.env.NODE_ENV === 'development';
+
     echoInstance = new Echo({
       broadcaster: 'pusher',
+      Pusher, // passed directly (no global window.Pusher needed)
       key: PUSHER_KEY,
       cluster: PUSHER_CLUSTER,
       forceTLS: true,
@@ -47,7 +57,11 @@ export const initializeEcho = () => {
         },
       },
     });
+    return echoInstance;
+  })();
+  try {
+    return await loading;
+  } finally {
+    loading = null;
   }
-
-  return echoInstance;
 };

@@ -157,74 +157,78 @@ export function DashboardNavbar({ userDetails }) {
     })();
 
     // 2. Initialize Echo WebSockets
-    const echo = initializeEcho();
-    if (!echo) {
-      return () => {
-        cancelled = true;
-      };
-    }
+    // Live channels: Echo / Pusher load on demand (not in the first download)
+    let echo = null;
+    (async () => {
+      const instance = await initializeEcho();
+      if (!instance || cancelled) return;
+      echo = instance;
 
-    // Channel for new bookings (.reservation.placed)
-    const resChannel = echo.private(`reservations.${userId}`);
-    resChannel.listen(".reservation.placed", (event) => {
-      const newNotif = {
-        id: `placed-${event.reservation.id}-${Date.now()}`,
-        reservationId: String(event.reservation.id),
-        title: t("New Reservation"),
-        message: `${t("Reservation from")} ${event.reservation.name}`,
-        url: `/reservation/detail-reservation/${event.reservation.id}`,
-        thumb: event.reservation.listings_thumb,
-        type: "placed",
-        createdAt: event.reservation.created_at || "Just now",
-        timestamp: Date.now(),
-        read: false,
-      };
 
-      setNotifications((prev) => {
-        const updated = [newNotif, ...prev];
-        saveToStorage(userId, updated);
-        return updated;
+      // Channel for new bookings (.reservation.placed)
+      const resChannel = echo.private(`reservations.${userId}`);
+      resChannel.listen(".reservation.placed", (event) => {
+        const newNotif = {
+          id: `placed-${event.reservation.id}-${Date.now()}`,
+          reservationId: String(event.reservation.id),
+          title: t("New Reservation"),
+          message: `${t("Reservation from")} ${event.reservation.name}`,
+          url: `/reservation/detail-reservation/${event.reservation.id}`,
+          thumb: event.reservation.listings_thumb,
+          type: "placed",
+          createdAt: event.reservation.created_at || "Just now",
+          timestamp: Date.now(),
+          read: false,
+        };
+
+        setNotifications((prev) => {
+          const updated = [newNotif, ...prev];
+          saveToStorage(userId, updated);
+          return updated;
+        });
+        setUnreadCount((prev) => prev + 1);
       });
-      setUnreadCount((prev) => prev + 1);
-    });
 
-    // Channel for status updates (Active, Ending Today, Completed)
-    const userChannel = echo.private(`App.Models.User.${userId}`);
-    userChannel.notification((notification) => {
-      let notifTitle = t("Reservation Update");
-      if (notification.type === "active") {
-        notifTitle = t("Rental Active");
-      } else if (notification.type === "ending_today") {
-        notifTitle = t("Checkout Today");
-      }
+      // Channel for status updates (Active, Ending Today, Completed)
+      const userChannel = echo.private(`App.Models.User.${userId}`);
+      userChannel.notification((notification) => {
+        let notifTitle = t("Reservation Update");
+        if (notification.type === "active") {
+          notifTitle = t("Rental Active");
+        } else if (notification.type === "ending_today") {
+          notifTitle = t("Checkout Today");
+        }
 
-      const newNotif = {
-        id: notification.id || `notif-${Date.now()}`,
-        title: notifTitle,
-        message: notification.message || t("Reservation status updated"),
-        url:
-          notification.url ||
-          (notification.reservation_id
-            ? `/reservation/detail-reservation/${notification.reservation_id}`
-            : null),
-        type: notification.type || "info",
-        createdAt: "Just now",
-        timestamp: Date.now(),
-        read: false,
-      };
+        const newNotif = {
+          id: notification.id || `notif-${Date.now()}`,
+          title: notifTitle,
+          message: notification.message || t("Reservation status updated"),
+          url:
+            notification.url ||
+            (notification.reservation_id
+              ? `/reservation/detail-reservation/${notification.reservation_id}`
+              : null),
+          type: notification.type || "info",
+          createdAt: "Just now",
+          timestamp: Date.now(),
+          read: false,
+        };
 
-      setNotifications((prev) => {
-        const updated = [newNotif, ...prev];
-        saveToStorage(userId, updated);
-        return updated;
+        setNotifications((prev) => {
+          const updated = [newNotif, ...prev];
+          saveToStorage(userId, updated);
+          return updated;
+        });
+        setUnreadCount((prev) => prev + 1);
       });
-      setUnreadCount((prev) => prev + 1);
-    });
+    })();
 
     return () => {
       cancelled = true;
-      echo.leave(`reservations.${userId}`);
-      echo.leave(`App.Models.User.${userId}`);
+      if (echo) {
+        echo.leave(`reservations.${userId}`);
+        echo.leave(`App.Models.User.${userId}`);
+      }
     };
   }, [userId, t]);
 

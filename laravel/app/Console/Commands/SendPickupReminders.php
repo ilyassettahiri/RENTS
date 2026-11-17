@@ -29,25 +29,29 @@ class SendPickupReminders extends Command
      */
     public function handle()
     {
-        $tomorrow = Carbon::tomorrow()->toDateString();
+                // Bookings that start tomorrow, Morocco time (dates are stored in UTC). This used to
+        // filter on a "start_date" column that doesn't exist, so the job crashed every morning
+        // and no customer ever got a pickup reminder.
+        $tz = 'Africa/Casablanca';
+        $tomorrow = Carbon::now($tz)->addDay()->startOfDay();
+        $from = $tomorrow->copy()->utc();
+        $to = $tomorrow->copy()->endOfDay()->utc();
 
-        // Find all active/upcoming reservations starting tomorrow
         $reservations = Reservation::with(['user', 'listing'])
-            ->whereDate('start_date', $tomorrow)
-            ->whereIn('status', ['confirmed', 'upcoming', 'pending'])
+            ->whereBetween('reservationstart', [$from, $to])
+            ->whereIn('status', ['pending', 'upcoming', 'starting_today'])
             ->get();
 
         $count = 0;
-
         foreach ($reservations as $reservation) {
-            if ($reservation->user && $reservation->user->email) {
-                // Dispatch queued email to customer
-                Mail::to($reservation->user->email)->send(
-                    new PickupReminderMail($reservation)
-                );
+            // The booking's own email first (what the customer typed), else their account's
+            $email = $reservation->email ?: optional($reservation->user)->email;
+            if ($email) {
+                Mail::to($email)->send(new PickupReminderMail($reservation));
                 $count++;
             }
         }
+        $tomorrow = $tomorrow->toDateString();
 
         $this->info("Successfully queued {$count} pickup reminder emails for {$tomorrow}.");
     }

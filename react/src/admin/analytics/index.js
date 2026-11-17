@@ -94,8 +94,9 @@ export default function Analytics() {
           <Grid item xs={12} sm={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Average Rating"), fontWeight: "medium" }}
-              count={`${reviews.average_rating} / 5.0`}
-              percentage={{ color: "success", text: `${reviews.total} ${t("Reviews")}` }}
+              // With no reviews it said "0 / 5.0", which reads like a terrible score
+              count={reviews.total > 0 ? `${reviews.average_rating} / 5.0` : t("No reviews yet")}
+              percentage={reviews.total > 0 ? { color: "success", text: `${reviews.total} ${t("Reviews")}` } : undefined}
               icon={{ color: "error", component: "star" }}
             />
           </Grid>
@@ -200,12 +201,18 @@ export default function Analytics() {
                 <SoftTypography variant="button" fontWeight="medium">
                   {t("Overall Rating Score")}:
                 </SoftTypography>
-                <SoftBox display="flex" alignItems="center" gap={1}>
-                  <Rating value={reviews.average_rating} precision={0.1} readOnly size="small" />
-                  <SoftTypography variant="button" fontWeight="bold">
-                    ({reviews.average_rating})
+                {reviews.total > 0 ? (
+                  <SoftBox display="flex" alignItems="center" gap={1}>
+                    <Rating value={reviews.average_rating} precision={0.1} readOnly size="small" />
+                    <SoftTypography variant="button" fontWeight="bold">
+                      ({reviews.average_rating})
+                    </SoftTypography>
+                  </SoftBox>
+                ) : (
+                  <SoftTypography variant="button" color="text">
+                    {t("No reviews yet")}
                   </SoftTypography>
-                </SoftBox>
+                )}
               </SoftBox>
             </SoftBox>
           </Card>

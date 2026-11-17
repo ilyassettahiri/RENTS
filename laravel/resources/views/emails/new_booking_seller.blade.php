@@ -121,16 +121,16 @@
                 </div>
                 <div class="details-row">
                     <span class="label">Start Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart ?? $reservation->start_date)->format('M d, Y') }}</span>
+                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">End Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend ?? $reservation->end_date)->format('M d, Y') }}</span>
+                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
                 </div>
-                @if(isset($reservation->total_price))
+                @if(isset($reservation->total))
                 <div class="details-row">
                     <span class="label">Total Amount:</span>
-                    <span class="value">{{ number_format($reservation->total_price, 2) }} MAD</span>
+                    <span class="value">{{ number_format($reservation->total, 2) }} MAD</span>
                 </div>
                 @endif
             </div>

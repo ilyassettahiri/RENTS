@@ -22,7 +22,9 @@ class Kernel extends ConsoleKernel
         $scheduledInterval = $hour !== '' ? (($min !== '' && $min != 0) ?  $min . ' */' . $hour . ' * * *' : '0 */' . $hour . ' * * *') : '*/' . $min . ' * * * *';
 
 
-        $schedule->command('reservations:process-statuses')->hourly();
+        // Schedules live in routes/console.php. reservations:process-statuses used to be scheduled
+        // here too, so it ran twice at the top of every hour, at the same time (the
+        // routes/console.php one has withoutOverlapping): sellers could get status emails twice.
 
 
     }

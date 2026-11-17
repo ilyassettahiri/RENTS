@@ -620,4 +620,10 @@
   "Use this when the vehicle has been returned. The dates become free again.": "À utiliser quand le véhicule a été rendu. Les dates redeviennent disponibles.",
   "Mark as completed": "Marquer comme terminée",
   "Not yet": "Pas encore",
-  "Reject": "Refuser"}
+  "Reject": "Refuser",
+  "Pause": "Mettre en pause",
+  "Activate": "Réactiver",
+  "Paused: {{count}} (hidden from rents.ma, closed to bookings)": "En pause : {{count}} (masquées sur rents.ma, fermées aux réservations)",
+  "Activated: {{count}} (visible on rents.ma within a few minutes)": "Réactivées : {{count}} (visibles sur rents.ma dans quelques minutes)",
+  "Could not change: {{count}}": "Échec du changement : {{count}}",
+  "No reviews yet": "Pas encore d'avis"}

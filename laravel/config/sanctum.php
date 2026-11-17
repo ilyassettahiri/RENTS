@@ -46,7 +46,10 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Login tokens expire 30 days after sign-in (in minutes; SANCTUM_EXPIRATION in .env changes
+    // it). They used to never expire: every login stayed valid forever, even after the
+    // dashboard's 1-day cookie was gone. Expired tokens are deleted nightly (app/Console/Kernel.php).
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 60 * 24 * 30),
 
     /*
     |--------------------------------------------------------------------------

@@ -28,3 +28,7 @@ Schedule::command('reservations:process-statuses')
 
 
 Schedule::command('reservations:send-pickup-reminders')->dailyAt('08:00');
+
+// Delete login tokens that expired more than a day ago (logins expire after 30 days, see
+// 'expiration' in config/sanctum.php; before, every login stayed valid forever).
+Schedule::command('sanctum:prune-expired --hours=24')->dailyAt('03:30');

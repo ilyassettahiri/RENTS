@@ -400,11 +400,17 @@ function Dashboard() {
               <ModernStatCard
                 title={t("Today Revenue")}
                 count={attributes.totalRevenueToday}
-                percentage={{
-                  color: isPositiveDailyGrowth ? "success" : "error",
-                  text: `${dailyGrowth > 0 ? "+" : ""}${dailyGrowth}%`,
-                  label: t("vs yesterday"),
-                }}
+                // No comparison until today has revenue: it showed a red "-100% vs yesterday"
+                // every morning until the first booking of the day.
+                percentage={
+                  Number(attributes.totalRevenueToday) > 0
+                    ? {
+                        color: isPositiveDailyGrowth ? "success" : "error",
+                        text: `${dailyGrowth > 0 ? "+" : ""}${dailyGrowth}%`,
+                        label: t("vs yesterday"),
+                      }
+                    : null
+                }
                 icon={{ color: "dark", component: "paid" }}
                 isPrice={true}
               />

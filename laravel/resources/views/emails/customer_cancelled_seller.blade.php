@@ -122,11 +122,11 @@
                 </div>
                 <div class="details-row">
                     <span class="label">Original Start Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart ?? $reservation->start_date)->format('M d, Y') }}</span>
+                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">Original End Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend ?? $reservation->end_date)->format('M d, Y') }}</span>
+                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
                 </div>
                 @if(!empty($cancelReason))
                 <div class="details-row">

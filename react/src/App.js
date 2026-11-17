@@ -24,11 +24,15 @@ import { AuthContext } from "context";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; 
 import ProtectedRoute from "examples/ProtectedRoute";
 
-import Login from "auth/login";
-import Register from "auth/register";
-import ForgotPassword from "auth/forgot-password";
-import ResetPassword from "auth/reset-password";
-import BecomeSeller from "auth/become-seller";
+import lazyPage from "lazy-page";
+
+// Login / sign-up pages load only when opened (logged-in sellers never need them in the
+// first download).
+const Login = lazyPage(() => import("auth/login"));
+const Register = lazyPage(() => import("auth/register"));
+const ForgotPassword = lazyPage(() => import("auth/forgot-password"));
+const ResetPassword = lazyPage(() => import("auth/reset-password"));
+const BecomeSeller = lazyPage(() => import("auth/become-seller"));
 
 // Declared outside the component lifecycle to guarantee absolute 
 // cache state stability and prevent memory flushing across SPA renders.
@@ -122,17 +126,19 @@ export default function App() {
       {/* Authentication Subdomain Routes */}
       <Route path="/auth" element={<PageLayout width={4} />}>
         <Route index element={<Navigate to="login" replace />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
-        <Route path="forgot-password" element={<ForgotPassword />} />
-        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="login" element={<Suspense fallback={<PageLoading />}><Login /></Suspense>} />
+        <Route path="register" element={<Suspense fallback={<PageLoading />}><Register /></Suspense>} />
+        <Route path="forgot-password" element={<Suspense fallback={<PageLoading />}><ForgotPassword /></Suspense>} />
+        <Route path="reset-password" element={<Suspense fallback={<PageLoading />}><ResetPassword /></Suspense>} />
         
         {/* Protected Vendor Onboarding Route */}
         <Route 
           path="become-seller" 
           element={
             <ProtectedRoute>
-              <BecomeSeller />
+              <Suspense fallback={<PageLoading />}>
+                <BecomeSeller />
+              </Suspense>
             </ProtectedRoute>
           } 
         />
