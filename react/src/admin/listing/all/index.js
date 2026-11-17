@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 
 import CrudService from "services/cruds-service";
+import HttpService from "services/http.service";
 import { useConfirmDelete } from 'hooks/use-confirm-delete';
 import { AbilityContext } from "Can";
 import { useAbility } from "@casl/react";
@@ -198,6 +199,22 @@ function ListListing() {
     [queryClient, t]
   );
 
+  // Duplicate: copies details, category fields and photos into a paused listing, then opens it
+  const duplicateListing = useCallback(
+    async (id) => {
+      const pending = toast.loading(t('Duplicating...'));
+      try {
+        const res = await HttpService.post(`seller-listings/${id}/duplicate`);
+        toast.success(t('Copy created (paused). Edit it, then activate it.'), { id: pending });
+        queryClient.invalidateQueries({ queryKey: ['listings'] });
+        navigate(`/listing/edit-listing/${res?.data?.id}`);
+      } catch (e) {
+        toast.error(e?.message ? t(e.message) : t('The listing could not be duplicated.'), { id: pending });
+      }
+    },
+    [queryClient, t, navigate]
+  );
+
   // Bulk Pause / Activate for the ticked rows (row ids are display numbers; the server needs
   // the real listing ids).
   const setSelectedStatus = useCallback(
@@ -321,6 +338,14 @@ function ListListing() {
           icon={<Iconify icon="solar:pen-bold" />}
           label="Edit"
           onClick={() => handleEditRow(params.row.listingId)}
+        />,
+        // Copy this listing (details + photos), paused, then open the copy in the editor
+        <GridActionsCellItem
+          key={`${params.row.id}-duplicate`}
+          showInMenu
+          icon={<Iconify icon="solar:import-bold" />}
+          label="Duplicate"
+          onClick={() => duplicateListing(params.row.listingId)}
         />,
         // Pause hides the listing from rents.ma and stops bookings (its page says
         // "Currently unavailable"); Activate shows it again.

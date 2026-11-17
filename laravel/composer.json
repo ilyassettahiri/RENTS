@@ -10,6 +10,7 @@
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.2",
+        "intervention/image": "^3",
         "laravel-json-api/laravel": "^4.0",
         "laravel/framework": "^11.0",
         "laravel/sanctum": "^4.0",

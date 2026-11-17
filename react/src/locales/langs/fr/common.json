@@ -654,4 +654,8 @@
   "Name, phone, email or booking number": "Nom, téléphone, e-mail ou numéro de réservation",
   "Type at least 2 letters, a phone number or a booking number (e.g. 17).": "Tapez au moins 2 lettres, un numéro de téléphone ou un numéro de réservation (ex. 17).",
   "Nothing found": "Aucun résultat",
-  "Hello {{name}}!": "Bonjour {{name}} !"}
+  "Hello {{name}}!": "Bonjour {{name}} !",
+  "Duplicate": "Dupliquer",
+  "Duplicating...": "Duplication...",
+  "Copy created (paused). Edit it, then activate it.": "Copie créée (en pause). Modifiez-la, puis réactivez-la.",
+  "The listing could not be duplicated.": "L'annonce n'a pas pu être dupliquée."}
