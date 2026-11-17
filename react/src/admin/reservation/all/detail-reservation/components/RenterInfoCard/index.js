@@ -117,7 +117,7 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
                 </button>
               ))}
             </ListSubheader>
-            {TEMPLATE_KEYS.map((k) => (
+            {(booking.status === "overdue" ? ["late", ...TEMPLATE_KEYS] : TEMPLATE_KEYS).map((k) => (
               <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang }))}>
                 {t(TEMPLATE_LABELS[k])}
               </MenuItem>

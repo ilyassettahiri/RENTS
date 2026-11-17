@@ -33,6 +33,7 @@ export const TEMPLATE_LABELS = {
   return: "Return reminder",
   payment: "Payment reminder",
   thanks: "Thank you",
+  late: "Late return",
 };
 
 export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = "en" }) {
@@ -68,6 +69,9 @@ export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = 
     payment: fr
       ? `${hello}\nPour votre réservation ${ref} (${vehicle}) :\nTotal : ${money(total, lang)}\nDéjà payé : ${money(paid, lang)}\nReste à payer : ${money(due, lang)}\n\nMerci !${sign}`
       : `${hello}\nFor your booking ${ref} (${vehicle}):\nTotal: ${money(total, lang)}\nAlready paid: ${money(paid, lang)}\nStill to pay: ${money(due, lang)}\n\nThank you!${sign}`,
+    late: fr
+      ? `${hello}\nVotre location de ${vehicle} devait se terminer le ${end}.\nMerci de nous rapporter le véhicule au plus vite, ou répondez à ce message pour prolonger la location.${whereLine}${sign}`
+      : `${hello}\nYour rental of ${vehicle} was due back on ${end}.\nPlease return the vehicle as soon as possible, or reply to this message to extend your rental.${whereLine}${sign}`,
     thanks: fr
       ? `${hello}\nMerci d'avoir loué ${vehicle} avec nous ! Nous espérons que tout s'est bien passé.\nPour votre prochaine location : ${storeLink}${sign}`
       : `${hello}\nThank you for renting ${vehicle} with us! We hope you enjoyed it.\nFor your next rental: ${storeLink}${sign}`,

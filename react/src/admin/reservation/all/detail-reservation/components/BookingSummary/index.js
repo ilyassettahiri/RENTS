@@ -1,11 +1,16 @@
 import PropTypes from 'prop-types';
+import { useState } from 'react';
 import SoftBox from "components/SoftBox";
+import SoftButton from "components/SoftButton";
+import { useMarkPaid } from 'hooks/use-mark-paid';
 import SoftTypography from "components/SoftTypography";
 import Divider from "@mui/material/Divider";
 import { useTranslation } from 'react-i18next';
 
-function BookingSummary({ summary, rentalDays }) {
+function BookingSummary({ summary, rentalDays, reservationId = null }) {
   const { t } = useTranslation();
+  const markPaid = useMarkPaid();
+  const [saving, setSaving] = useState(false);
 
   const currency = summary.currency || 'MAD';
   const pricePerDay = summary.price ? parseFloat(summary.price) : 0;
@@ -69,6 +74,25 @@ function BookingSummary({ summary, rentalDays }) {
           {remainingBalance.toFixed(2)} {currency}
         </SoftTypography>
       </SoftBox>
+
+      {/* The rest was collected (cash at pickup, transfer received...): one tap, Undo in the toast */}
+      {reservationId && remainingBalance > 0 && !['canceled', 'cancelled', 'rejected'].includes(summary.status) && (
+        <SoftButton
+          fullWidth
+          size="small"
+          variant="gradient"
+          color="success"
+          disabled={saving}
+          sx={{ mt: 1.5 }}
+          onClick={async () => {
+            setSaving(true);
+            await markPaid({ id: reservationId, total: totalAmount, paid: totalPaid });
+            setSaving(false);
+          }}
+        >
+          {t('Mark as paid')} ({remainingBalance.toFixed(2)} {currency})
+        </SoftButton>
+      )}
     </SoftBox>
   );
 }
@@ -76,6 +100,7 @@ function BookingSummary({ summary, rentalDays }) {
 BookingSummary.propTypes = {
   summary: PropTypes.object.isRequired,
   rentalDays: PropTypes.number.isRequired,
+  reservationId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
 export default BookingSummary;

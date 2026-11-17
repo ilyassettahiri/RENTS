@@ -255,6 +255,9 @@ class ReservationController extends JsonApiController
             ->whereBetween('reservationstart', [$tFrom, $tTo])->orderBy('reservationstart')->limit(30)->get()->map($row);
         $returns = $base()->whereIn('status', ['active', 'ending_today', 'overdue'])
             ->whereBetween('reservationsend', [$tFrom, $tTo])->orderBy('reservationsend')->limit(30)->get()->map($row);
+        // Not returned: the return date has passed and the seller has not tapped "Complete" yet
+        $overdue = $base()->where('status', 'overdue')
+            ->where('reservationsend', '<', $tFrom)->orderBy('reservationsend')->limit(30)->get()->map($row);
         $tomorrow = $base()->whereIn('status', ['pending', 'upcoming', 'starting_today'])
             ->whereBetween('reservationstart', [$mFrom, $mTo])->orderBy('reservationstart')->limit(30)->get()->map($row);
 
@@ -264,6 +267,7 @@ class ReservationController extends JsonApiController
                 'pickups_today' => $pickups,
                 'returns_today' => $returns,
                 'pickups_tomorrow' => $tomorrow,
+                'overdue' => $overdue,
             ],
         ]);
     }

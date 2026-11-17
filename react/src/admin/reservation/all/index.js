@@ -5,6 +5,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 import CrudService from "services/cruds-service";
 import { useConfirmDelete } from 'hooks/use-confirm-delete';
+import { useMarkPaid } from 'hooks/use-mark-paid';
 import { format, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -21,6 +22,7 @@ import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
 import { downloadCsv, exportFormat, todayStamp } from "utils/export-csv";
+import { formatMAD } from "admin/listing/all/product-price-sample";
 
 import { toast } from 'components/snackbar';
 import { Iconify } from 'components/iconify';
@@ -37,7 +39,6 @@ import {
 import ResponsiveDataGrid from 'components/ResponsiveDataGrid';
 
 import {
-  RenderCellPrice,
   RenderCellProduct,
   RenderCellCustomer,
 } from 'admin/listing/all/product-table-row';
@@ -66,6 +67,8 @@ function ListReservation() {
     errorText: 'Could not cancel the reservation',
     cancelLabel: 'Keep reservation',
   });
+
+  const markPaid = useMarkPaid();
 
   const filters = useSetState({ publish: [], stock: [] });
 
@@ -109,7 +112,9 @@ function ListReservation() {
           picture: row.attributes?.picture,
           reservationStart: row.attributes?.reservationstart,
           reservationEnd: row.attributes?.reservationsend,
-          total: row.attributes?.total,
+          total: Number(row.attributes?.total) || 0,
+          // still to collect from the customer (total minus what was already paid)
+          due: Math.max(0, (Number(row.attributes?.total) || 0) - (Number(row.attributes?.total_paid) || 0)),
           currency: row.attributes?.currency || 'DH',
         };
       });
@@ -122,8 +127,30 @@ function ListReservation() {
 
   const canReset = filters.state.publish.length > 0 || filters.state.stock.length > 0;
   const [statusFilter, setStatusFilter] = useState('all');
-  const statusCounts = tableData.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status] || 0) + 1 }), {});
-  const byStatus = statusFilter === 'all' ? tableData : tableData.filter((r) => r.status === statusFilter);
+
+  // Period, by pickup date (e.g. "Last month" + Export = the monthly report for the accountant).
+  // The status tabs, "Unpaid" and the export all follow it.
+  const [period, setPeriod] = useState('all');
+  const [customFrom, setCustomFrom] = useState('');
+  const [customTo, setCustomTo] = useState('');
+  const range = periodRange(period, customFrom, customTo);
+  const periodRows = range
+    ? tableData.filter((r) => {
+        const d = r.reservationStart ? new Date(r.reservationStart) : null;
+        return d && d >= range.from && d < range.to;
+      })
+    : tableData;
+  const periodTotal = periodRows
+    .filter((r) => !['canceled', 'cancelled', 'rejected'].includes(r.status))
+    .reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
+  const statusCounts = periodRows.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status] || 0) + 1 }), {});
+  // "Unpaid": money still to collect, on bookings that are not canceled / rejected
+  const isUnpaid = (r) => r.due > 0 && !['canceled', 'cancelled', 'rejected'].includes(r.status);
+  const unpaidRows = periodRows.filter(isUnpaid);
+  const unpaidTotal = unpaidRows.reduce((s, r) => s + r.due, 0);
+  const byStatus =
+    statusFilter === 'all' ? periodRows : statusFilter === 'unpaid' ? unpaidRows : periodRows.filter((r) => r.status === statusFilter);
   const dataFiltered = applyFilter({ inputData: byStatus, filters: filters.state });
 
   // "Export (Excel)": the bookings in the selected status tab, with what accounting needs
@@ -166,7 +193,7 @@ function ListReservation() {
       return;
     }
     downloadCsv(
-      `rents-bookings${statusFilter === 'all' ? '' : `-${statusFilter}`}-${todayStamp()}.csv`,
+      `rents-bookings${range ? `-${range.label}` : ''}${statusFilter === 'all' ? '' : `-${statusFilter}`}-${todayStamp()}.csv`,
       [
         t('Booking'), t('Booked on'), t('Status'), t('Customer'), t('Phone Number'), t('Email'), t('Listing'),
         t('Pickup'), t('Return'), t('Days'), t('Total'), t('Already paid'), t('Still to pay'), t('Currency'),
@@ -220,10 +247,28 @@ function ListReservation() {
     },
 
     {
-      field: 'price',
-      headerName: 'Revenue',
+      // the booking's total (it showed the listing's daily price, converted to $ / €)
+      field: 'total',
+      headerName: t('Total'),
       width: 110,
-      renderCell: (params) => <RenderCellPrice params={params} />,
+      renderCell: (params) => formatMAD(params.row.total, i18n.language),
+    },
+    {
+      field: 'due',
+      headerName: t('To collect'),
+      width: 110,
+      renderCell: (params) =>
+        ['canceled', 'cancelled', 'rejected'].includes(params.row.status) ? (
+          '—'
+        ) : params.row.due > 0 ? (
+          <SoftTypography component="span" variant="button" fontWeight="bold" color="warning">
+            {formatMAD(params.row.due, i18n.language)}
+          </SoftTypography>
+        ) : (
+          <SoftTypography component="span" variant="button" fontWeight="medium" color="success">
+            {t('Paid')}
+          </SoftTypography>
+        ),
     },
     {
       field: 'title',
@@ -280,6 +325,17 @@ function ListReservation() {
           label="Edit"
           onClick={() => handleEditRow(params.row.reservationId)}
         />,
+        // Rest collected (e.g. cash at pickup): one tap, with Undo in the toast
+        ...(params.row.due > 0 && !['canceled', 'cancelled', 'rejected'].includes(params.row.status) ? [
+          <GridActionsCellItem
+            key={`${params.row.id}-paid`}
+            showInMenu
+            icon={<Iconify icon="solar:check-circle-bold" />}
+            label={`${t('Mark as paid')} (${formatMAD(params.row.due, i18n.language)})`}
+            onClick={() => markPaid({ id: params.row.reservationId, total: params.row.total, paid: params.row.total - params.row.due })}
+            sx={{ color: 'success.main' }}
+          />,
+        ] : []),
         ...(CANCELLABLE.includes(params.row.status) ? [
         <GridActionsCellItem
             key={`${params.row.id}-delete`}
@@ -345,9 +401,37 @@ function ListReservation() {
 
         <Card>
           {cancelReservation.dialog}
+          {/* Period (by pickup date) */}
+          <SoftBox display="flex" flexWrap="wrap" alignItems="center" gap={1} px={2} pt={2}>
+            <select
+              value={period}
+              onChange={(e) => setPeriod(e.target.value)}
+              aria-label={t('Period')}
+              style={{ height: 34, padding: '0 10px', border: '1px solid #d2d6da', borderRadius: '0.5rem', fontSize: '0.875rem', color: '#495057', background: '#fff' }}
+            >
+              <option value="all">{t('All dates')}</option>
+              <option value="this_month">{t('This month')}</option>
+              <option value="last_month">{t('Last month')}</option>
+              <option value="next_7">{t('Next 7 days')}</option>
+              <option value="this_year">{t('This year')}</option>
+              <option value="custom">{t('Custom dates')}</option>
+            </select>
+            {period === 'custom' && (
+              <>
+                <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} aria-label={t('From')} style={{ height: 34, padding: '0 8px', border: '1px solid #d2d6da', borderRadius: '0.5rem', fontSize: '0.875rem' }} />
+                <span style={{ fontSize: 13, color: '#8392ab' }}>→</span>
+                <input type="date" value={customTo} min={customFrom || undefined} onChange={(e) => setCustomTo(e.target.value)} aria-label={t('To')} style={{ height: 34, padding: '0 8px', border: '1px solid #d2d6da', borderRadius: '0.5rem', fontSize: '0.875rem' }} />
+              </>
+            )}
+            {range && (
+              <SoftTypography variant="caption" color="text">
+                {t('{{count}} bookings by pickup date · {{amount}} booked', { count: periodRows.length, amount: formatMAD(periodTotal, i18n.language) })}
+              </SoftTypography>
+            )}
+          </SoftBox>
           {/* Status filter: only statuses that have reservations (plus "All") */}
           <SoftBox display="flex" flexWrap="wrap" gap={1} px={2} pt={2}>
-            {STATUS_TABS.filter((st) => st === 'all' || statusCounts[st]).map((st) => (
+            {STATUS_TABS.filter((st) => st === 'all' || statusCounts[st] || st === statusFilter).map((st) => (
               <SoftButton
                 key={st}
                 size="small"
@@ -356,9 +440,20 @@ function ListReservation() {
                 onClick={() => setStatusFilter(st)}
               >
                 {t(st === 'all' ? 'All' : st.replace('_', ' ').replace(/^\w/, (c) => c.toUpperCase()))}
-                &nbsp;({st === 'all' ? tableData.length : statusCounts[st]})
+                &nbsp;({st === 'all' ? periodRows.length : statusCounts[st] || 0})
               </SoftButton>
             ))}
+            {(unpaidRows.length > 0 || statusFilter === 'unpaid') && (
+              <SoftButton
+                size="small"
+                variant={statusFilter === 'unpaid' ? 'gradient' : 'outlined'}
+                color={statusFilter === 'unpaid' ? 'warning' : 'secondary'}
+                onClick={() => setStatusFilter('unpaid')}
+                title={t('Bookings with money still to collect')}
+              >
+                {t('Unpaid')}&nbsp;({unpaidRows.length} · {formatMAD(unpaidTotal, i18n.language)})
+              </SoftButton>
+            )}
           </SoftBox>
           <ResponsiveDataGrid
             checkboxSelection
@@ -454,4 +549,36 @@ function applyFilter({ inputData, filters }) {
   }
 
   return inputData;
+}
+
+// Start (inclusive) and end (exclusive) of a period, in the browser's time; null = all dates
+function periodRange(period, customFrom, customTo) {
+  const now = new Date();
+  const day = (y, m, d) => new Date(y, m, d, 0, 0, 0, 0);
+  const pad = (n) => String(n).padStart(2, '0');
+  const ym = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  switch (period) {
+    case 'this_month': {
+      const from = day(now.getFullYear(), now.getMonth(), 1);
+      return { from, to: day(now.getFullYear(), now.getMonth() + 1, 1), label: ym(from) };
+    }
+    case 'last_month': {
+      const from = day(now.getFullYear(), now.getMonth() - 1, 1);
+      return { from, to: day(now.getFullYear(), now.getMonth(), 1), label: ym(from) };
+    }
+    case 'next_7': {
+      const from = day(now.getFullYear(), now.getMonth(), now.getDate());
+      return { from, to: day(now.getFullYear(), now.getMonth(), now.getDate() + 7), label: 'next-7-days' };
+    }
+    case 'this_year':
+      return { from: day(now.getFullYear(), 0, 1), to: day(now.getFullYear() + 1, 0, 1), label: String(now.getFullYear()) };
+    case 'custom': {
+      if (!customFrom && !customTo) return null;
+      const [fy, fm, fd] = (customFrom || '1970-01-01').split('-').map(Number);
+      const [ty, tm, td] = (customTo || '2999-12-31').split('-').map(Number);
+      return { from: day(fy, fm - 1, fd), to: day(ty, tm - 1, td + 1), label: `${customFrom || 'start'}_${customTo || 'end'}` };
+    }
+    default:
+      return null;
+  }
 }

@@ -10,11 +10,12 @@ use Carbon\Carbon;
 use App\Notifications\ReservationActivatedNotification;
 use App\Notifications\ReservationEndingTodayNotification;
 use App\Notifications\ReservationCompletedNotification;
+use App\Notifications\ReservationOverdueNotification;
 
 class ProcessReservationStatuses extends Command
 {
     protected $signature = 'reservations:process-statuses';
-    protected $description = 'Automate reservation transitions (upcoming -> active -> ending_today -> completed) and alert sellers via email.';
+    protected $description = 'Automate reservation transitions (upcoming -> active -> ending_today -> overdue) and alert sellers via email. Completed is set by the seller when the vehicle is back.';
 
     public function handle()
     {
@@ -69,25 +70,31 @@ class ProcessReservationStatuses extends Command
         $this->info("Updated " . $endingTodayReservations->count() . " reservations to 'ending_today' and emailed sellers.");
 
         // -------------------------------------------------------------
-        // 3. ENDING_TODAY / ACTIVE -> COMPLETED (Notify Seller)
+        // 3. ENDING_TODAY / ACTIVE -> OVERDUE (Notify Seller)
         // -------------------------------------------------------------
-        $completedReservations = Reservation::with(['seller', 'listing', 'user'])
+        // Before, every booking was marked "completed" the day after its return date, even when
+        // the vehicle had not come back, so an unreturned vehicle silently left the active lists.
+        // Now it becomes "overdue" once its return day (Morocco time) is over, and stays so until
+        // the seller taps "Complete" on the booking. Overdue bookings keep blocking their dates.
+        $startOfTodayMorocco = Carbon::now('Africa/Casablanca')->startOfDay()->utc();
+
+        $overdueReservations = Reservation::with(['seller', 'listing', 'user'])
             ->whereIn('status', ['active', 'ending_today'])
-            ->whereDate('reservationsend', '<', $today)
+            ->where('reservationsend', '<', $startOfTodayMorocco->format('Y-m-d H:i:s'))
             ->get();
 
-        foreach ($completedReservations as $reservation) {
-            $reservation->update(['status' => 'completed']);
+        foreach ($overdueReservations as $reservation) {
+            $reservation->update(['status' => 'overdue']);
 
             if ($reservation->seller && $reservation->seller->email) {
-                // Send Queued Email to Seller
                 Mail::to($reservation->seller->email)->send(
-                    new SellerReservationStatusMail($reservation, 'completed')
+                    new SellerReservationStatusMail($reservation, 'overdue')
                 );
+                $reservation->seller->notify(new ReservationOverdueNotification($reservation));
             }
         }
 
-        $this->info("Marked " . $completedReservations->count() . " past reservations as 'completed' and emailed sellers.");
+        $this->info("Marked " . $overdueReservations->count() . " unreturned reservations as 'overdue' and emailed sellers.");
 
         return Command::SUCCESS;
     }

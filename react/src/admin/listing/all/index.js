@@ -30,6 +30,8 @@ import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
 import ListingTips from "admin/listing/all/ListingTips";
+import BulkPriceDialog from "admin/listing/all/BulkPriceDialog";
+import SoftButton from "components/SoftButton";
 
 import SoftBox from "components/SoftBox";
 
@@ -217,6 +219,10 @@ function ListListing() {
     },
     [queryClient, t, navigate]
   );
+
+  // "Change prices" (ticked listings, or all)
+  const [priceDialog, setPriceDialog] = useState(false);
+  const selectedListingIds = tableData.filter((row) => selectedRowIds.includes(row.id)).map((row) => row.listingId);
 
   // Bulk Pause / Activate for the ticked rows (row ids are display numbers; the server needs
   // the real listing ids).
@@ -458,7 +464,23 @@ function ListListing() {
       )}
       <SoftBox my={3}>
 
-      <ListActionHeader title="createListing" clickAddHandler={clickAddHandler} />
+      <ListActionHeader
+        title="createListing"
+        clickAddHandler={clickAddHandler}
+        extra={
+          tableData.length > 0 && (
+            <SoftButton variant="outlined" color="info" onClick={() => setPriceDialog(true)} startIcon={<Iconify icon="solar:pen-bold" />}>
+              {selectedListingIds.length ? t("Change prices ({{count}})", { count: selectedListingIds.length }) : t("Change prices")}
+            </SoftButton>
+          )
+        }
+      />
+      <BulkPriceDialog
+        open={priceDialog}
+        onClose={() => setPriceDialog(false)}
+        listings={tableData}
+        selectedIds={selectedListingIds}
+      />
 
       <ListingTips />
 

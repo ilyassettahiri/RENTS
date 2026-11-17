@@ -198,6 +198,8 @@ export function DashboardNavbar({ userDetails }) {
           notifTitle = t("Rental Active");
         } else if (notification.type === "ending_today") {
           notifTitle = t("Checkout Today");
+        } else if (notification.type === "overdue") {
+          notifTitle = t("Vehicle not returned");
         }
 
         const newNotif = {
@@ -297,6 +299,8 @@ export function DashboardNavbar({ userDetails }) {
         return { name: "check_circle", color: "success" };
       case "ending_today":
         return { name: "alarm", color: "warning" };
+      case "overdue":
+        return { name: "warning", color: "error" };
       case "placed":
         return { name: "shopping_bag", color: "info" };
       default:

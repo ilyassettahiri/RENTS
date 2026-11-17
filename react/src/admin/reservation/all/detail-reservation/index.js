@@ -295,6 +295,7 @@ function DetailReservation() {
                 <BookingSummary 
                   summary={attributes}
                   rentalDays={rentalDays}
+                  reservationId={remoteData?.id ?? attributes.id}
                 />
               </Card>
             </Grid>

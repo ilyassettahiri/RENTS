@@ -228,9 +228,13 @@ class SellerReservationController extends Controller
         }
 
         // Locked re-check, ignoring this reservation itself (an extension must not clash with its own dates).
-        $saved = DB::transaction(function () use ($reservation, $start, $end, $changes) {
+        // Only when the dates change: recording a payment or a new price on a booking that already
+        // overlaps another one (older data) was refused with "already booked".
+        $datesChanged = !$start->equalTo(Carbon::parse($reservation->reservationstart))
+            || !$end->equalTo(Carbon::parse($reservation->reservationsend));
+        $saved = DB::transaction(function () use ($reservation, $start, $end, $changes, $datesChanged) {
             Listing::whereKey($reservation->listing_id)->lockForUpdate()->first();
-            if ($this->overlaps($reservation->listing_id, $start, $end, $reservation->id)) {
+            if ($datesChanged && $this->overlaps($reservation->listing_id, $start, $end, $reservation->id)) {
                 return false;
             }
             $reservation->update($changes);

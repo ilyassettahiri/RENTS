@@ -34,6 +34,7 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
             'ending_today' => '⏳ Rental Return Due Today - Booking #' . $this->reservation->id,
             'completed'    => '🎉 Rental Completed - Booking #' . $this->reservation->id,
             'upcoming'     => '📅 Upcoming Rental Confirmed - Booking #' . $this->reservation->id,
+            'overdue'      => '⚠️ Vehicle Not Returned - Booking #' . $this->reservation->id,
         ];
 
         $subject = ($subjects[$this->status] ?? 'Booking Status Update #' . $this->reservation->id) . ' | Rents.ma';

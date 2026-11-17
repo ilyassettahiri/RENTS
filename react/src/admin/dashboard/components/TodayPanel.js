@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +13,9 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
 import HttpService from "services/http.service";
+import CrudService from "services/cruds-service";
+import SoftButton from "components/SoftButton";
+import { toast } from "components/snackbar";
 import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
 
 // "Today" on the dashboard home: pickups today, returns today and pickups tomorrow
@@ -27,15 +30,15 @@ function time(iso, locale) {
   return new Date(iso).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
-function Row({ item, when, locale }) {
+function Row({ item, when, locale, whenText, whenColor, action = null }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const wa = whatsappNumber(item.phone);
 
   return (
     <SoftBox display="flex" alignItems="center" gap={1.5} py={1} sx={{ borderTop: "1px solid #f0f2f5" }}>
-      <SoftTypography variant="button" fontWeight="bold" color="info" width="3rem" flexShrink={0}>
-        {time(when, locale)}
+      <SoftTypography variant="button" fontWeight="bold" color={whenColor ? undefined : "info"} sx={whenColor ? { color: whenColor } : undefined} width="3rem" flexShrink={0}>
+        {whenText ?? time(when, locale)}
       </SoftTypography>
       <SoftBox
         flex={1}
@@ -83,7 +86,78 @@ function Row({ item, when, locale }) {
           </IconButton>
         </Tooltip>
       )}
+      {action}
     </SoftBox>
+  );
+}
+
+// Not returned: return date passed, seller has not marked it "Complete" yet. Shown first, in red,
+// only when there are some. "Returned" completes the booking (Undo puts it back to overdue).
+function OverdueCard({ items, locale }) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: ["todaySchedule"] });
+    queryClient.invalidateQueries({ queryKey: ["reservations"] });
+  };
+  const setStatus = (id, status) => CrudService.updateReservationStatus({ status }, id);
+  const markReturned = async (item) => {
+    try {
+      await setStatus(item.id, "completed");
+      refresh();
+      toast.success(t("Marked as returned"), {
+        action: {
+          label: t("Undo"),
+          onClick: async () => {
+            try {
+              await setStatus(item.id, "overdue");
+              refresh();
+            } catch (e) {
+              toast.error(t("Could not undo"));
+            }
+          },
+        },
+      });
+    } catch (e) {
+      toast.error(t("Could not update the booking"));
+    }
+  };
+  const lateText = (iso) => {
+    const days = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
+    return t("{{count}}d late", { count: days });
+  };
+
+  return (
+    <Card sx={{ border: "1px solid #fecaca" }}>
+      <SoftBox p={2}>
+        <SoftBox display="flex" alignItems="center" gap={1} mb={0.5}>
+          <Icon sx={{ color: "#dc2626" }}>warning</Icon>
+          <SoftTypography variant="h6" sx={{ color: "#b91c1c" }}>
+            {t("Not returned")}
+          </SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="bold">
+            ({items.length})
+          </SoftTypography>
+        </SoftBox>
+        <SoftTypography variant="caption" color="text" display="block" mb={0.5}>
+          {t("The return date has passed. Contact the customer, then tap Returned when the vehicle is back.")}
+        </SoftTypography>
+        {items.map((item) => (
+          <Row
+            key={item.id}
+            item={item}
+            locale={locale}
+            whenText={lateText(item.reservationsend)}
+            whenColor="#dc2626"
+            action={
+              <SoftButton size="small" variant="outlined" color="success" sx={{ flexShrink: 0, px: 1.5, minWidth: 0 }} onClick={() => markReturned(item)}>
+                {t("Returned")}
+              </SoftButton>
+            }
+          />
+        ))}
+      </SoftBox>
+    </Card>
   );
 }
 
@@ -123,6 +197,11 @@ export default function TodayPanel() {
 
   return (
     <Grid container spacing={3}>
+      {d.overdue?.length > 0 && (
+        <Grid item xs={12}>
+          <OverdueCard items={d.overdue} locale={locale} />
+        </Grid>
+      )}
       <Grid item xs={12} md={4}>
         <Column title={t("Pickups today")} icon="key" items={d.pickups_today} whenKey="reservationstart" empty={t("No pickups today")} locale={locale} />
       </Grid>
