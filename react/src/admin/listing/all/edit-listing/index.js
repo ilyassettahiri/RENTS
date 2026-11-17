@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
+import { toast } from "components/snackbar";
 import { useNavigate, useParams } from "react-router-dom";
 
 // @mui material components
@@ -2430,7 +2431,8 @@ function EditListing() {
       setIsSubmitting(false);
 
       console.error(err);
-      // Handle error
+      // The seller pressed Save and nothing happened: show why
+      toast.error(err?.message ? t(err.message) : t("The listing could not be saved. Please try again."));
     }
 
     setIsSubmitting(false);
@@ -2473,8 +2475,37 @@ function EditListing() {
     }
   };
 
-  const clickAddHandler = () => navigate("/listing/create-listing");
-  const clickEditHandler = (listingId) => navigate(`/listing/edit-listing/${listingId}`);
+  // Unsaved changes: any edit inside the form marks it; the sticky save bar shows it and the
+  // browser asks before closing / reloading the page.
+  const [dirty, setDirty] = useState(false);
+  const formRef = useRef(null);
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  // Save, and when a field is refused, bring it into view (the Save button is at the bottom of a
+  // very long form, so the error message appeared off-screen and nothing seemed to happen).
+  const submitAndShowErrors = async (e) => {
+    const form = e.currentTarget;
+    await submitHandler(e);
+    setTimeout(() => {
+      if (!form.isConnected) return; // saved: we left the page
+      const errorColor = "rgb(234, 6, 6)"; // theme error colour (#ea0606) used by the field error messages
+      const firstError = [...form.querySelectorAll("span, p")].find(
+        (el) => el.childElementCount === 0 && el.textContent.trim() && getComputedStyle(el).color === errorColor
+      );
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        toast.error(t("Please fix the highlighted field."));
+      }
+    }, 60);
+  };
 
 
 
@@ -2495,8 +2526,6 @@ function EditListing() {
                   status={data?.status || "pending"}
                   title={data?.title || t("Untitled Listing")}
                   picture={data?.picture || data?.image}
-                  clickAddHandler={clickAddHandler}
-                  clickEditHandler={() => clickEditHandler(id)}
                   clickOpenHandler={() => clickOpenHandler(data?.category, data?.url)}
                 />
         )}
@@ -2513,7 +2542,17 @@ function EditListing() {
                   
                   
                   
-                  <Grid item xs={12} lg={8} component="form" method="POST" onSubmit={submitHandler}>
+                  <Grid
+                    item
+                    xs={12}
+                    lg={8}
+                    component="form"
+                    method="POST"
+                    ref={formRef}
+                    onSubmit={submitAndShowErrors}
+                    onInput={() => setDirty(true)}
+                    onChange={() => setDirty(true)}
+                  >
 
 
 
@@ -2807,9 +2846,32 @@ function EditListing() {
 
 
 
-                        <SoftBox  mt={4} mb={2} display="flex" justifyContent="center">
-                          <SoftButton sx={{ py: 1.5, px: 10 }}  variant="gradient" color="info" size="small" type="submit">
-                            Save
+                        {/* Always reachable: sticks to the bottom of the screen while scrolling the form */}
+                        <SoftBox
+                          mt={4}
+                          mb={2}
+                          px={2}
+                          py={1.5}
+                          display="flex"
+                          alignItems="center"
+                          justifyContent="space-between"
+                          gap={2}
+                          borderRadius="xl"
+                          sx={{
+                            position: "sticky",
+                            bottom: 16,
+                            zIndex: 5,
+                            bgcolor: "rgba(255,255,255,0.96)",
+                            backdropFilter: "blur(6px)",
+                            border: "1px solid #e9ecef",
+                            boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+                          }}
+                        >
+                          <SoftTypography variant="button" fontWeight="medium" sx={{ color: dirty ? "#c2410c" : "#8392ab" }}>
+                            {dirty ? `● ${t("Unsaved changes")}` : t("No changes yet")}
+                          </SoftTypography>
+                          <SoftButton sx={{ py: 1.25, px: { xs: 3, sm: 6 } }} variant="gradient" color="info" size="small" type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? t("Saving...") : t("Save changes")}
                           </SoftButton>
                         </SoftBox>
                   </Grid>

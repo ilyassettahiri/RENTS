@@ -45,6 +45,9 @@ function Label({ children, required = true }) {
   );
 }
 
+// Statuses that hold the vehicle (same list as the server's double-booking check)
+const BLOCKING = ["pending", "upcoming", "starting_today", "active", "ending_today", "overdue"];
+
 function days(start, end) {
   if (!start || !end) return 0;
   const hours = (new Date(end) - new Date(start)) / 36e5;
@@ -99,6 +102,27 @@ function CreateReservation() {
 
   const listing = listings.find((l) => String(l.id) === String(form.listing_id));
   const nbDays = days(form.reservationstart, form.reservationsend);
+
+  // Live availability: warn before saving if the listing is already booked for these dates,
+  // and offer the listings that are free (the server still checks on save).
+  const { data: bookingsData } = useQuery({ queryKey: ["reservations"], queryFn: () => CrudService.getReservations() });
+  const startDate = form.reservationstart ? new Date(form.reservationstart) : null;
+  const endDate = form.reservationsend ? new Date(form.reservationsend) : null;
+  const datesValid = startDate && endDate && !Number.isNaN(startDate.getTime()) && !Number.isNaN(endDate.getTime()) && endDate > startDate;
+  const availability = useMemo(() => {
+    if (!datesValid || !bookingsData?.data) return null;
+    const active = bookingsData.data
+      .map((r) => r.attributes || {})
+      .filter((a) => BLOCKING.includes(a.status) && a.reservationstart && a.reservationsend)
+      .filter((a) => new Date(a.reservationstart) < endDate && new Date(a.reservationsend) > startDate);
+    const busyIds = new Set(active.map((a) => String(a.listing_id)));
+    return {
+      clashes: form.listing_id ? active.filter((a) => String(a.listing_id) === String(form.listing_id)) : [],
+      free: listings.filter((l) => !busyIds.has(String(l.id)) && String(l.id) !== String(form.listing_id)),
+    };
+  }, [bookingsData, form.listing_id, form.reservationstart, form.reservationsend, listings]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fmtDate = (iso) =>
+    new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const suggestedTotal = listing && nbDays ? listing.price * nbDays : 0;
 
   const submit = async (e) => {
@@ -182,6 +206,60 @@ function CreateReservation() {
               {fieldError("reservationsend")}
             </Grid>
           </Grid>
+
+          {form.reservationstart && form.reservationsend && !datesValid && (
+            <SoftTypography variant="caption" color="error" display="block" mt={1}>
+              {t("The return must be after the pickup.")}
+            </SoftTypography>
+          )}
+          {availability && form.listing_id && availability.clashes.length === 0 && (
+            <SoftTypography variant="caption" fontWeight="bold" display="block" mt={1} sx={{ color: "#16a34a" }}>
+              ✓ {t("Free for these dates")}
+            </SoftTypography>
+          )}
+          {availability && availability.clashes.length > 0 && (
+            <SoftBox mt={1.5} p={1.5} borderRadius="md" sx={{ bgcolor: "#fef2f2", border: "1px solid #fecaca" }}>
+              <SoftTypography variant="button" fontWeight="bold" display="block" sx={{ color: "#b91c1c" }}>
+                {t("Already booked for some of these dates")}
+              </SoftTypography>
+              {availability.clashes.map((a) => (
+                <SoftTypography
+                  key={a.id}
+                  variant="caption"
+                  display="block"
+                  sx={{ cursor: "pointer", textDecoration: "underline dotted" }}
+                  onClick={() => window.open(`/reservation/detail-reservation/${a.id}`, "_blank")}
+                >
+                  #RES-{a.id} · {a.name || "—"} · {fmtDate(a.reservationstart)} → {fmtDate(a.reservationsend)}
+                </SoftTypography>
+              ))}
+              {availability.free.length > 0 ? (
+                <>
+                  <SoftTypography variant="caption" fontWeight="bold" display="block" mt={1}>
+                    {t("Free for these dates:")}
+                  </SoftTypography>
+                  <SoftBox display="flex" flexWrap="wrap" gap={0.75} mt={0.5}>
+                    {availability.free.slice(0, 8).map((l) => (
+                      <SoftButton
+                        key={l.id}
+                        size="small"
+                        variant="outlined"
+                        color="info"
+                        onClick={() => setForm((f) => ({ ...f, listing_id: String(l.id) }))}
+                        sx={{ textTransform: "none" }}
+                      >
+                        {l.title} · {l.price} MAD
+                      </SoftButton>
+                    ))}
+                  </SoftBox>
+                </>
+              ) : (
+                <SoftTypography variant="caption" display="block" mt={1}>
+                  {t("No other listing is free for these dates.")}
+                </SoftTypography>
+              )}
+            </SoftBox>
+          )}
 
           {/* Customer */}
           <SoftTypography variant="h6" mt={3}>

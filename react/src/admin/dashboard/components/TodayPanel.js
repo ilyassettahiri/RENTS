@@ -195,6 +195,30 @@ export default function TodayPanel() {
   const d = data?.data;
   if (!d) return null;
 
+  // Nothing today or tomorrow: one slim line instead of three empty cards
+  const quiet = !d.pickups_today?.length && !d.returns_today?.length && !d.pickups_tomorrow?.length;
+  if (quiet) {
+    return (
+      <Grid container spacing={3}>
+        {d.overdue?.length > 0 && (
+          <Grid item xs={12}>
+            <OverdueCard items={d.overdue} locale={locale} />
+          </Grid>
+        )}
+        <Grid item xs={12}>
+          <Card>
+            <SoftBox px={2} py={1.5} display="flex" alignItems="center" gap={1}>
+              <Icon color="success">event_available</Icon>
+              <SoftTypography variant="button" fontWeight="medium">
+                {t("No pickups or returns today or tomorrow.")}
+              </SoftTypography>
+            </SoftBox>
+          </Card>
+        </Grid>
+      </Grid>
+    );
+  }
+
   return (
     <Grid container spacing={3}>
       {d.overdue?.length > 0 && (

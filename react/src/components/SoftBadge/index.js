@@ -90,7 +90,17 @@ const STATUS_CONFIG = {
   },
 };
 
-function SoftBadge({ color, variant, badgeContent, children, label, status, sx, ...rest }) {
+// MUI Chip only knows these colours. Theme-only names such as "dark" or "light" crashed the
+// whole page (Chip reads palette[color].contrastText, which those don't have): e.g. a listing's
+// page with a canceled booking ("dark") showed "This page could not be loaded".
+const MUI_CHIP_COLORS = ["default", "primary", "secondary", "error", "info", "success", "warning"];
+const EXTRA_COLORS = {
+  dark: { backgroundColor: "#344767", color: "#fff" },
+  light: { backgroundColor: "#e9ecef", color: "#344767" },
+  white: { backgroundColor: "#fff", color: "#344767" },
+};
+
+function SoftBadge({ color, variant, badgeContent, children, label, status, sx, size, ...rest }) {
   const { t } = useTranslation();
   const config = status ? STATUS_CONFIG[status] : null;
 
@@ -102,18 +112,21 @@ function SoftBadge({ color, variant, badgeContent, children, label, status, sx, 
     badgeContent ||
     children;
 
+  const requested = config ? config.muiColor : color;
+  const chipColor = MUI_CHIP_COLORS.includes(requested) ? requested : "default";
   const statusStyle = config
     ? {
         backgroundColor: config.bgColor,
         color: config.color,
       }
-    : {};
+    : EXTRA_COLORS[requested] || {};
 
   return (
     <Chip
       label={badgeLabel}
-      color={config ? config.muiColor : color}
-      variant={variant}
+      color={chipColor}
+      // MUI Chip variants are "filled" / "outlined" ("gradient" / "contained" were passed)
+      variant={variant === "outlined" ? "outlined" : "filled"}
       sx={{
         fontSize: "13px",
         fontWeight: 600,
@@ -141,7 +154,8 @@ SoftBadge.defaultProps = {
 
 SoftBadge.propTypes = {
   color: PropTypes.string,
-  variant: PropTypes.oneOf(["filled", "outlined"]),
+  variant: PropTypes.string,
+  size: PropTypes.string,
   badgeContent: PropTypes.node,
   children: PropTypes.node,
   label: PropTypes.node,

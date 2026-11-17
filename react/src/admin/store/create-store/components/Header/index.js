@@ -9,10 +9,13 @@ import EditIcon from "@mui/icons-material/Edit";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
+import SoftTypography from "components/SoftTypography";
 
 const imagePath = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
-function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgroundImageChange }) {
+// name / publicUrl (optional): the store's name and its rents.ma page, shown next to the logo
+// (that bar was empty).
+function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgroundImageChange, name = "", publicUrl = "", viewLabel = "View on rents.ma" }) {
   const defaultImage = `${imagePath}/curved9.jpg`;
 
   const [profilePreview, setProfilePreview] = useState(defaultImage);
@@ -132,6 +135,29 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
               </IconButton>
             </SoftBox>
           </Grid>
+          {(name || publicUrl) && (
+            <Grid item xs sx={{ minWidth: 0 }}>
+              {name && (
+                <SoftTypography variant="h5" fontWeight="bold" noWrap>
+                  {name}
+                </SoftTypography>
+              )}
+              {publicUrl && (
+                <SoftTypography
+                  component="a"
+                  href={publicUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="button"
+                  color="info"
+                  fontWeight="medium"
+                  sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}
+                >
+                  {viewLabel} ↗
+                </SoftTypography>
+              )}
+            </Grid>
+          )}
         </Grid>
       </Card>
     </SoftBox>
@@ -140,6 +166,9 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
 
 Header.propTypes = {
   profileImage: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
+  name: PropTypes.string,
+  publicUrl: PropTypes.string,
+  viewLabel: PropTypes.string,
   backgroundImage: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
   onProfileImageChange: PropTypes.func.isRequired,
   onBackgroundImageChange: PropTypes.func.isRequired,

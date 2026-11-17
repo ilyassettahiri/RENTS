@@ -24,41 +24,37 @@ import typography from "assets/theme/base/typography";
 
 import CrudService from "services/cruds-service";
 import TodayPanel from "admin/dashboard/components/TodayPanel";
+import { formatMAD } from "admin/listing/all/product-price-sample";
 import AvailabilityCheck from "admin/dashboard/components/AvailabilityCheck";
+import DashboardHeader from "admin/dashboard/components/DashboardHeader";
 
 /**
  * Modern Stat Card Component
  */
 function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
-  const formattedCount = isPrice
-    ? `${parseFloat(count || 0).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })} DH`
-    : (count || 0).toLocaleString();
+  const { i18n } = useTranslation();
+  // MAD like the rest of the dashboard (it said "DH" with decimals here)
+  const formattedCount = isPrice ? formatMAD(Math.round(parseFloat(count || 0)), i18n.language) : (count || 0).toLocaleString();
 
   return (
     <Card
       sx={{
-        p: 2.5,
+        p: 2,
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
         borderRadius: "1rem",
         boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
       }}
     >
-      <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1.5}>
-        <SoftTypography variant="h6" fontWeight="bold" color="dark">
-          {title}
-        </SoftTypography>
-
+      {/* Compact so five fit in one row on large screens: icon + label, then the value */}
+      <SoftBox display="flex" alignItems="center" gap={1} mb={1}>
         <Box
           sx={{
-            width: 44,
-            height: 44,
-            borderRadius: "0.75rem",
+            width: 32,
+            height: 32,
+            flexShrink: 0,
+            borderRadius: "0.6rem",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -69,39 +65,39 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
             color: (theme) => theme.palette[icon.color]?.main || theme.palette.info.main,
           }}
         >
-          <Icon sx={{ fontSize: "22px !important" }}>{icon.component}</Icon>
+          <Icon sx={{ fontSize: "18px !important" }}>{icon.component}</Icon>
         </Box>
-      </SoftBox>
-
-      <SoftBox display="flex" alignItems="baseline" justifyContent="space-between">
-        <SoftTypography variant="h5" fontWeight="bold" color="dark">
-          {formattedCount}
+        <SoftTypography variant="caption" fontWeight="bold" color="text" lineHeight={1.25}>
+          {title}
         </SoftTypography>
-
-        {percentage && (
-          <SoftBox display="flex" alignItems="center" ml={1}>
-            <SoftTypography
-              variant="caption"
-              fontWeight="bold"
-              color={percentage.color}
-              sx={{
-                bgcolor: (theme) =>
-                  percentage.color === "success" ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
-                px: 1,
-                py: 0.3,
-                borderRadius: "0.5rem",
-              }}
-            >
-              {percentage.text}
-            </SoftTypography>
-            {percentage.label && (
-              <SoftTypography variant="caption" color="text" ml={0.75}>
-                {percentage.label}
-              </SoftTypography>
-            )}
-          </SoftBox>
-        )}
       </SoftBox>
+
+      <SoftTypography variant="h4" fontWeight="bold" color="dark" lineHeight={1.2} sx={{ whiteSpace: "nowrap" }}>
+        {formattedCount}
+      </SoftTypography>
+
+      {percentage && (
+        <SoftBox display="flex" alignItems="center" flexWrap="wrap" gap={0.5} mt={0.75}>
+          <SoftTypography
+            variant="caption"
+            fontWeight="bold"
+            color={percentage.color}
+            sx={{
+              bgcolor: percentage.color === "success" ? "rgba(45, 206, 137, 0.12)" : "rgba(245, 54, 92, 0.12)",
+              px: 0.75,
+              py: 0.2,
+              borderRadius: "0.5rem",
+            }}
+          >
+            {percentage.text}
+          </SoftTypography>
+          {percentage.label && (
+            <SoftTypography variant="caption" color="text">
+              {percentage.label}
+            </SoftTypography>
+          )}
+        </SoftBox>
+      )}
     </Card>
   );
 }
@@ -360,49 +356,46 @@ function Dashboard() {
 
   return (
     <SoftBox py={3}>
-      <Grid container spacing={3}>
+      <Grid container spacing={{ xs: 2, md: 3 }}>
+        {/* Greeting, date, today in one line, main actions */}
+        <Grid item xs={12}>
+          <DashboardHeader />
+        </Grid>
+
         {/* Today: pickups, returns, tomorrow's pickups (with amount due, call / WhatsApp) */}
         <Grid item xs={12}>
           <TodayPanel />
         </Grid>
 
-        {/* Which listings are free for given dates, with "Book" */}
-        <Grid item xs={12}>
-          <AvailabilityCheck />
-        </Grid>
 
         {/* Operational Status Cards */}
         <Grid item xs={12}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} sm={4}>
+          <Grid container spacing={{ xs: 1.5, md: 3 }}>
+            <Grid item xs={6} sm={4} lg={2.4}>
               <ModernStatCard
                 title={t("Active Reservations")}
                 count={attributes.activeReservationsCount}
-                icon={{ color: "dark", component: "key" }}
+                icon={{ color: "info", component: "key" }}
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={6} sm={4} lg={2.4}>
               <ModernStatCard
                 title={t("Upcoming")}
                 count={attributes.upcomingReservationsCount}
-                icon={{ color: "dark", component: "calendar_month" }}
+                icon={{ color: "primary", component: "calendar_month" }}
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={6} sm={4} lg={2.4}>
               <ModernStatCard
                 title={t("Ending Today")}
                 count={attributes.endingTodayReservationsCount}
-                icon={{ color: "dark", component: "hourglass_bottom" }}
+                icon={{ color: "warning", component: "hourglass_bottom" }}
               />
             </Grid>
-          </Grid>
-        </Grid>
 
-        {/* 💰 Financial KPI Cards */}
-        <Grid item xs={12}>
-          <Grid container spacing={3}>
+        {/* 💰 Financial KPI Cards (same row as the counts on large screens) */}
             {/* Today Revenue vs. Yesterday */}
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={6} sm={6} lg={2.4}>
               <ModernStatCard
                 title={t("Today Revenue")}
                 count={attributes.totalRevenueToday}
@@ -417,13 +410,13 @@ function Dashboard() {
                       }
                     : null
                 }
-                icon={{ color: "dark", component: "paid" }}
+                icon={{ color: "success", component: "paid" }}
                 isPrice={true}
               />
             </Grid>
 
             {/* This Month Revenue */}
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={6} lg={2.4}>
               <ModernStatCard
                 title={t("This Month Revenue")}
                 count={attributes.totalRevenueThisMonth}
@@ -432,11 +425,16 @@ function Dashboard() {
                   text: `${growth > 0 ? "+" : ""}${growth}%`,
                   label: t("vs last month"),
                 }}
-                icon={{ color: "dark", component: "trending_up" }}
+                icon={{ color: "success", component: "trending_up" }}
                 isPrice={true}
               />
             </Grid>
           </Grid>
+        </Grid>
+
+        {/* Which listings are free for given dates, with "Book" */}
+        <Grid item xs={12}>
+          <AvailabilityCheck />
         </Grid>
 
         {/* Modern Top Booked Listings Card Section */}

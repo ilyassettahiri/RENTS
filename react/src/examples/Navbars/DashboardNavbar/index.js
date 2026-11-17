@@ -14,6 +14,7 @@ import Icon from "@mui/material/Icon";
 import Alert from "@mui/material/Alert";
 import Divider from "@mui/material/Divider";
 import Avatar from "@mui/material/Avatar";
+import InitialsAvatar from "components/InitialsAvatar";
 import Box from "@mui/material/Box";
 import { alpha, useTheme } from "@mui/material/styles";
 import AddIcon from "@mui/icons-material/Add";
@@ -22,7 +23,6 @@ import AddIcon from "@mui/icons-material/Add";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
-import Image from "components/image";
 import { Iconify } from "components/iconify";
 import NotificationItem from "examples/Items/NotificationItem";
 import Nav from "examples/Navbars/DashboardNavbar/nav";
@@ -59,6 +59,7 @@ export function DashboardNavbar({ userDetails }) {
   const { miniSidenav } = controller;
 
   const [openMenu, setOpenMenu] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [openLanguage, setOpenLanguage] = useState(false);
@@ -633,15 +634,20 @@ export function DashboardNavbar({ userDetails }) {
                 sx={navbarIconButton}
                 onClick={handleNavOpen}
               >
-                <Image
-                  src={
-                    userDetails?.image
-                      ? `${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`
-                      : ""
-                  }
-                  ratio="1/1"
-                  sx={{ width: 40, height: 40, borderRadius: "50px" }}
-                />
+                {/* Profile photo, or initials when there is none / it does not load (the default
+                    "admin.jpg" placeholder does not exist, so a broken image showed) */}
+                {userDetails?.image && !/admin\.jpg$/.test(userDetails.image) && !avatarFailed ? (
+                  <img
+                    src={`${process.env.REACT_APP_IMAGE_BASE_URL}${userDetails.image}`}
+                    alt=""
+                    width={36}
+                    height={36}
+                    onError={() => setAvatarFailed(true)}
+                    style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }}
+                  />
+                ) : (
+                  <InitialsAvatar name={userDetails?.name || userDetails?.email || ""} size={36} />
+                )}
               </IconButton>
 
               <Nav open={navOpen} onClose={handleCloseNav} userDetails={userDetails} />

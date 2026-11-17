@@ -57,7 +57,9 @@ function DashboardLayout() {
           reservationUpcoming: counts.upcoming || 0,
           reservationActive: counts.active || 0,
           reservationEndingToday: counts.ending_today || 0,
-          reservationCompleted: counts.completed || 0,
+          // "Completed" now opens the bookings list on its Completed tab (canceled bookings have
+          // their own tab), so count completed only; `completed` also included canceled.
+          reservationCompleted: counts.by_status?.completed ?? counts.completed ?? 0,
         });
 
       } catch (err) {

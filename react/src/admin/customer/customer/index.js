@@ -238,6 +238,19 @@ function ListCustomer() {
 
 
     {
+      field: 'name',
+      headerName: 'Customer',
+      flex: 1,
+      minWidth: 220,
+      hideable: false,
+      renderCell: (params) => (
+        <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
+      ),
+    },
+ 
+
+
+    {
       field: 'bookings',
       headerName: 'Bookings',
       width: 100,
@@ -245,19 +258,6 @@ function ListCustomer() {
       align: 'left',
       headerAlign: 'left',
     },
-
-
-    {
-      field: 'name',
-      headerName: 'Customer',
-      flex: 1,
-      minWidth: 300,
-      hideable: false,
-      renderCell: (params) => (
-        <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
-      ),
-    },
- 
 
 
     {
@@ -415,6 +415,8 @@ function ListCustomer() {
       <ListActionHeader
         title="New Customer"
         clickAddHandler={clickAddHandler}
+        heading={t('Customers')}
+        subheading={tableData.length ? t('{{count}} customers', { count: tableData.length }) : null}
         extra={
           <SoftButton variant="outlined" color="info" onClick={exportCustomers} disabled={isLoading || !tableData.length} startIcon={<Iconify icon="solar:export-bold" />}>
             {t('Export (Excel)')}

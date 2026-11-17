@@ -92,7 +92,7 @@ const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
 
 
 function ListListing() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   let { state } = useLocation();
   
@@ -201,6 +201,29 @@ function ListListing() {
         queryClient.invalidateQueries({ queryKey: ['listing-tips'] });
     },
     [queryClient, t]
+  );
+
+  // Share: the listing's rents.ma link, through the phone's share sheet (WhatsApp, Instagram...)
+  // or copied on a computer. Only for listings visible on rents.ma.
+  const shareListing = useCallback(
+    async (row) => {
+      const link = publicListingUrl({ ...row, lang: i18n.language === 'fr' ? 'fr' : 'en' });
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: row.title, text: row.title, url: link });
+          return;
+        } catch (e) {
+          if (e?.name === 'AbortError') return; // closed the share sheet
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(link);
+        toast.success(t('Link copied'), { description: link });
+      } catch (e) {
+        window.prompt(t('Copy this link'), link);
+      }
+    },
+    [t, i18n.language]
   );
 
   // Duplicate: copies details, category fields and photos into a paused listing, then opens it
@@ -349,6 +372,15 @@ function ListListing() {
           label="Edit"
           onClick={() => handleEditRow(params.row.listingId)}
         />,
+        ...(['active', 'rented'].includes(params.row.status) ? [
+          <GridActionsCellItem
+            key={`${params.row.id}-share`}
+            showInMenu
+            icon={<Iconify icon="solar:export-bold" />}
+            label={t('Share')}
+            onClick={() => shareListing(params.row)}
+          />,
+        ] : []),
         // Copy this listing (details + photos), paused, then open the copy in the editor
         <GridActionsCellItem
           key={`${params.row.id}-duplicate`}
@@ -430,16 +462,7 @@ function ListListing() {
 
 
   const clickOpenHandler = (category, url, city) => {
-   
-   
-    // Build the full URL based on category
-    const baseUrl = category === 'services'
-      ? `en/${city}/${url}`
-      : category === 'jobs'
-      ? `en/${city}/${url}`
-      : `en/${city}/${category}/${url}`; // Default URL for other categories
-    
-      window.open(`https://rents.ma/${baseUrl}`, '_blank'); 
+    window.open(publicListingUrl({ category, url, city }), '_blank');
   };
   
   
@@ -467,6 +490,15 @@ function ListListing() {
       <ListActionHeader
         title="createListing"
         clickAddHandler={clickAddHandler}
+        heading={t('Listings')}
+        subheading={
+          tableData.length
+            ? t('{{count}} listings · {{live}} visible on rents.ma', {
+                count: tableData.length,
+                live: tableData.filter((r) => ['active', 'rented'].includes(r.status)).length,
+              })
+            : null
+        }
         extra={
           tableData.length > 0 && (
             <SoftButton variant="outlined" color="info" onClick={() => setPriceDialog(true)} startIcon={<Iconify icon="solar:pen-bold" />}>
@@ -627,4 +659,10 @@ function applyFilter({ inputData, filters }) {
   }
 
   return inputData;
+}
+
+// Public page of a listing on rents.ma (services / jobs have no category in the path)
+export function publicListingUrl({ category, url, city, lang = 'en' }) {
+  const path = ['services', 'jobs'].includes(category) ? `${lang}/${city}/${url}` : `${lang}/${city}/${category}/${url}`;
+  return `https://rents.ma/${path}`;
 }

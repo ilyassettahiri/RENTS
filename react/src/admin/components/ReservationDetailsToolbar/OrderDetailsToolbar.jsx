@@ -9,6 +9,9 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import EditIcon from '@mui/icons-material/Edit';
+import KeyIcon from '@mui/icons-material/Key';
+import AssignmentReturnIcon from '@mui/icons-material/AssignmentReturn';
 
 // Soft UI Dashboard PRO React components
 import SoftTypography from "components/SoftTypography";
@@ -22,66 +25,63 @@ export function OrderDetailsToolbar({
   orderNumber,
   statusOptions,
   onChangeStatus,
+  onEdit,
 }) {
   const { t } = useTranslation();
 
-  // Modern action buttons based on reservation lifecycle
+  // Actions follow the rental's real steps: accept -> picked up -> returned. "Complete" used to
+  // show on bookings that had not even started; Edit was a small pencil inside the renter card.
+  const editButton = onEdit ? (
+    <SoftButton variant="outlined" color="secondary" onClick={onEdit} sx={{ px: 2 }} startIcon={<EditIcon />}>
+      {t('Edit')}
+    </SoftButton>
+  ) : null;
+  const cancelButton = (
+    <SoftButton variant="outlined" color="error" onClick={() => onChangeStatus('canceled')} sx={{ px: 2 }}>
+      {t('Cancel')}
+    </SoftButton>
+  );
+
   const renderStatusButton = () => {
     if (status === 'pending') {
       return (
-        <Stack direction="row" spacing={1}>
-          <SoftButton
-            variant="contained"
-            color="success"
-            onClick={() => onChangeStatus('active')}
-            sx={{ px: 3, py: 1.2 }}
-          >
-            <SoftTypography color="white" variant="caption" fontWeight="bold">
-              {t('Accept Reservation')}
-            </SoftTypography>
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <SoftButton variant="gradient" color="success" onClick={() => onChangeStatus('active')} sx={{ px: 3 }}>
+            {t('Accept Reservation')}
           </SoftButton>
-          <SoftButton
-            variant="outlined"
-            color="error"
-            onClick={() => onChangeStatus('rejected')}
-            sx={{ px: 2.5, py: 1.2 }}
-          >
-            <SoftTypography color="error" variant="caption" fontWeight="bold">
-              {t('Reject')}
-            </SoftTypography>
+          <SoftButton variant="outlined" color="error" onClick={() => onChangeStatus('rejected')} sx={{ px: 2 }}>
+            {t('Reject')}
           </SoftButton>
+          {editButton}
         </Stack>
       );
     }
 
-    if (['active', 'starting_today', 'ending_today', 'overdue', 'upcoming'].includes(status)) {
+    if (['upcoming', 'starting_today'].includes(status)) {
       return (
-        <Stack direction="row" spacing={1}>
-          <SoftButton
-            variant="contained"
-            color="info"
-            onClick={() => onChangeStatus('completed')}
-            sx={{ px: 3, py: 1.2 }}
-          >
-            
-              {t('Complete')}
-          
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <SoftButton variant="gradient" color="success" onClick={() => onChangeStatus('picked_up')} sx={{ px: 3 }} startIcon={<KeyIcon />}>
+            {t('Picked up')}
           </SoftButton>
-          <SoftButton
-            variant="contained"
-            color="error"
-            onClick={() => onChangeStatus('canceled')}
-            sx={{ px: 2.5, py: 1.2 }}
-          >
-            
-              {t('Cancel')}
-            
-          </SoftButton>
+          {editButton}
+          {cancelButton}
         </Stack>
       );
     }
 
-    return null;
+    if (['active', 'ending_today', 'overdue'].includes(status)) {
+      return (
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <SoftButton variant="gradient" color="info" onClick={() => onChangeStatus('completed')} sx={{ px: 3 }} startIcon={<AssignmentReturnIcon />}>
+            {t('Returned')}
+          </SoftButton>
+          {editButton}
+          {cancelButton}
+        </Stack>
+      );
+    }
+
+    return editButton;
   };
 
   const formattedDate = () => {
@@ -119,7 +119,7 @@ export function OrderDetailsToolbar({
         <Stack spacing={0.5}>
           <Stack spacing={1.5} direction="row" alignItems="center">
             <Typography variant="h4" fontWeight="700">
-              Reservation #{orderNumber}
+              {t('Reservation')} #{orderNumber}
             </Typography>
             <SoftBadge status={status} />
           </Stack>
@@ -138,6 +138,7 @@ export function OrderDetailsToolbar({
 }
 
 OrderDetailsToolbar.propTypes = {
+  onEdit: PropTypes.func,
   status: PropTypes.string.isRequired,
   backLink: PropTypes.string.isRequired,
   createdAt: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]).isRequired,

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import lazyPage from "lazy-page";
 import Shop from "examples/Icons/Shop";
 import Office from "examples/Icons/Office";
@@ -25,19 +26,15 @@ const CreateReservation = lazyPage(() => import("admin/reservation/all/create-re
 const DetailReservation = lazyPage(() => import("admin/reservation/all/detail-reservation"));
 
 
-const ListEndingToday = lazyPage(() => import("admin/reservation/ending-today"));
-
-const ListCompleted = lazyPage(() => import("admin/reservation/completed"));
 
 
 
 
-const ListActive = lazyPage(() => import("admin/reservation/active"));
 
 
 
 
-const ListUpcoming = lazyPage(() => import("admin/reservation/upcoming"));
+
 
 
 
@@ -229,14 +226,16 @@ const routes = [
         name: "Active",
         key: "active",
         route: "/reservation/active",
-        component: <ListActive />,
+        // Opens the full bookings list on this tab (same bookings, more tools)
+        component: <Navigate to="/reservation/all?status=active" replace />,
       },
 
       {
         name: "Upcoming",
         key: "upcoming",
         route: "/reservation/upcoming",
-        component: <ListUpcoming />,
+        // Opens the full bookings list on this tab (same bookings, more tools)
+        component: <Navigate to="/reservation/all?status=upcoming" replace />,
       },
       
       
@@ -244,7 +243,8 @@ const routes = [
         name: "Ending Today",
         key: "ending-today",
         route: "/reservation/ending-today",
-        component: <ListEndingToday />,
+        // Opens the full bookings list on this tab (same bookings, more tools)
+        component: <Navigate to="/reservation/all?status=ending_today" replace />,
       },
 
 
@@ -252,7 +252,8 @@ const routes = [
         name: "Completed",
         key: "completed",
         route: "/reservation/completed",
-        component: <ListCompleted />,
+        // Opens the full bookings list on this tab (same bookings, more tools)
+        component: <Navigate to="/reservation/all?status=completed" replace />,
       },
       
       // {

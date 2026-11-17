@@ -179,25 +179,30 @@ export function ListingDetailsToolbar({
 
         {/* Action Controls */}
         <Stack direction="row" alignItems="center" spacing={1.5} width={{ xs: "100%", md: "auto" }}>
-          <SoftButton
-            variant="gradient"
-            color="dark"
-            onClick={clickEditHandler}
-            startIcon={<EditIcon />}
-            sx={{ flex: { xs: 1, md: "none" } }}
-          >
-            {t("Edit")}
-          </SoftButton>
+          {/* Optional: the edit page passes neither (an "Edit" button on the edit page did nothing) */}
+          {clickEditHandler && (
+            <SoftButton
+              variant="gradient"
+              color="dark"
+              onClick={clickEditHandler}
+              startIcon={<EditIcon />}
+              sx={{ flex: { xs: 1, md: "none" } }}
+            >
+              {t("Edit")}
+            </SoftButton>
+          )}
 
-          <SoftButton
-            variant="gradient"
-            color="info"
-            onClick={clickAddHandler}
-            startIcon={<AddIcon />}
-            sx={{ flex: { xs: 1, md: "none" } }}
-          >
-            {t("Create Listing")}
-          </SoftButton>
+          {clickAddHandler && (
+            <SoftButton
+              variant="gradient"
+              color="info"
+              onClick={clickAddHandler}
+              startIcon={<AddIcon />}
+              sx={{ flex: { xs: 1, md: "none" } }}
+            >
+              {t("Create Listing")}
+            </SoftButton>
+          )}
         </Stack>
       </Stack>
     </Card>
@@ -218,7 +223,7 @@ ListingDetailsToolbar.propTypes = {
   listingNumber: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   title: PropTypes.string,
   picture: PropTypes.string,
-  clickAddHandler: PropTypes.func.isRequired,
+  clickAddHandler: PropTypes.func,
   clickOpenHandler: PropTypes.func.isRequired,
-  clickEditHandler: PropTypes.func.isRequired,
+  clickEditHandler: PropTypes.func,
 };

@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { toast } from "components/snackbar";
 import { useNavigate } from "react-router-dom";
 
 // @mui material components
@@ -1783,7 +1784,8 @@ function CreateListing() {
       setIsSubmitting(false);
 
       console.error(err);
-      // Handle error
+      // The seller pressed Save and nothing happened: show why
+      toast.error(err?.message ? t(err.message) : t("The listing could not be saved. Please try again."));
     }
 
           // Enable the save button after submission
@@ -1791,9 +1793,55 @@ function CreateListing() {
 
   };
 
+  // Same help as the edit page: started typing -> the browser asks before closing the page;
+  // a refused field is brought into view (Save is at the bottom of a long form).
+  const [dirty, setDirty] = useState(false);
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const submitAndShowErrors = async (e) => {
+    const form = e.currentTarget;
+    await submitHandler(e);
+    setTimeout(() => {
+      if (!form.isConnected) return; // created: we left the page
+      const errorColor = "rgb(234, 6, 6)"; // theme error colour (#ea0606) used by the field error messages
+      const firstError = [...form.querySelectorAll("span, p")].find(
+        (el) => el.childElementCount === 0 && el.textContent.trim() && getComputedStyle(el).color === errorColor
+      );
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        toast.error(t("Please fix the highlighted field."));
+      }
+    }, 60);
+  };
+
   return (
     <>
-      <SoftBox mt={1} mb={10} component="form" method="POST" onSubmit={submitHandler}>
+      <SoftBox
+        mt={1}
+        mb={10}
+        component="form"
+        method="POST"
+        onSubmit={submitAndShowErrors}
+        onInput={() => setDirty(true)}
+        onChange={() => setDirty(true)}
+      >
+        {/* Page title (the form started straight with "Category") */}
+        <SoftBox mt={2} mb={1}>
+          <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+            {t("New listing")}
+          </SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {t("Choose a category, then add the details, price and photos. You can change everything later.")}
+          </SoftTypography>
+        </SoftBox>
         <Grid container justifyContent="center">
           <Grid item xs={12} lg={20}>
             <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
@@ -2087,15 +2135,31 @@ function CreateListing() {
 
 
 
-          <SoftBox   display="flex" justifyContent="center" alignItems="center">
-            <SoftButton sx={{ py: 1.5, px: 10 }}  variant="gradient" color="info" size="small" type="submit"
-            
-            disabled={isSubmitting} // Disable the button when submitting
-
-            
-            >
-                  {isSubmitting ? t("Saving...") : t("Save")}
-
+          {/* Always reachable: sticks to the bottom of the screen while scrolling the form */}
+          <SoftBox
+            width="100%"
+            px={2}
+            py={1.5}
+            display="flex"
+            alignItems="center"
+            justifyContent="space-between"
+            gap={2}
+            borderRadius="xl"
+            sx={{
+              position: "sticky",
+              bottom: 16,
+              zIndex: 5,
+              bgcolor: "rgba(255,255,255,0.96)",
+              backdropFilter: "blur(6px)",
+              border: "1px solid #e9ecef",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+            }}
+          >
+            <SoftTypography variant="button" fontWeight="medium" sx={{ color: dirty ? "#c2410c" : "#8392ab" }}>
+              {isSubmitting ? t("Uploading photos and saving...") : dirty ? `● ${t("Not saved yet")}` : t("Fill in the listing, then publish it.")}
+            </SoftTypography>
+            <SoftButton sx={{ py: 1.25, px: { xs: 3, sm: 6 } }} variant="gradient" color="info" size="small" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? t("Saving...") : t("Create listing")}
             </SoftButton>
           </SoftBox>
         </Grid>

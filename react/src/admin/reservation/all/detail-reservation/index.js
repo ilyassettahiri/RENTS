@@ -33,6 +33,8 @@ import { ConfirmDialog } from "components/custom-dialog";
 import { toast } from "components/snackbar";
 import SoftButton from "components/SoftButton";
 import CrudService from "services/cruds-service";
+import { formatMAD } from "admin/listing/all/product-price-sample";
+import HttpService from "services/http.service";
 import printRentalSlip from "utils/print-rental-slip";
 
 function DetailReservation() {
@@ -107,14 +109,22 @@ function DetailReservation() {
   // starting next week; the page jumped to another list; errors only went to the console.
   const [pendingStatus, setPendingStatus] = useState(null);
   const [savingStatus, setSavingStatus] = useState(false);
+  // "Returned" with money still due: the confirm shows the amount and can record the payment too
+  const [alsoPaid, setAlsoPaid] = useState(false);
+  const bookingTotal = Number(attributes.total) || 0;
+  const stillDue = Math.max(0, bookingTotal - (Number(attributes.total_paid) || 0));
 
-  const applyStatus = async (requested) => {
+  const applyStatus = async (requested, exact = false) => {
     // Accepting a booking that hasn't started yet makes it "upcoming"; the hourly job
-    // switches it to "active" on its start date.
+    // switches it to "active" on its start date. ("Picked up" passes exact: the customer took
+    // the vehicle, maybe early.)
     const startsLater = attributes.reservationstart && new Date(attributes.reservationstart) > new Date();
-    const newStatus = requested === "active" && startsLater ? "upcoming" : requested;
+    const newStatus = !exact && requested === "active" && startsLater ? "upcoming" : requested;
     setSavingStatus(true);
     try {
+      if (newStatus === "completed" && alsoPaid && stillDue > 0) {
+        await HttpService.patch(`seller-reservations/${remoteData.id}`, { total_paid: bookingTotal });
+      }
       await CrudService.updateReservationStatus({ status: newStatus }, remoteData.id);
       setLocalStatus(newStatus);
       queryClient.invalidateQueries();
@@ -124,12 +134,14 @@ function DetailReservation() {
     } finally {
       setSavingStatus(false);
       setPendingStatus(null);
+      setAlsoPaid(false);
     }
   };
 
   // Ask first when the change emails the customer (cancel / reject) or ends the booking (complete)
   const handleStatusChange = (newStatus) => {
-    if (["canceled", "rejected", "completed"].includes(newStatus)) setPendingStatus(newStatus);
+    if (newStatus === "picked_up") applyStatus("active", true);
+    else if (["canceled", "rejected", "completed"].includes(newStatus)) setPendingStatus(newStatus);
     else applyStatus(newStatus);
   };
 
@@ -147,9 +159,9 @@ function DetailReservation() {
       keep: "Keep reservation",
     },
     completed: {
-      title: "Mark this reservation as completed?",
-      content: "Use this when the vehicle has been returned. The dates become free again.",
-      button: "Mark as completed",
+      title: "Vehicle returned?",
+      content: "The rental is marked as completed and the vehicle is free for new bookings.",
+      button: "Yes, returned",
       keep: "Not yet",
     },
   };
@@ -192,6 +204,7 @@ function DetailReservation() {
           createdAt={attributes.created_at}
           status={localStatus || attributes.status}
           onChangeStatus={handleStatusChange}
+          onEdit={handleOpenDialog}
           statusOptions={[
             { value: 'pending', label: t('Pending') },
             { value: 'active', label: t('Active') },
@@ -219,29 +232,35 @@ function DetailReservation() {
       {/* 📅 Booking Quick Highlights Banner */}
       <Card sx={{ p: 2.5, mb: 3 }}>
         <Grid container spacing={4} alignItems="center">
-          <Grid item xs={12} sm={3} >
+          <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }} >
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Check-In')}
               </SoftTypography>
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
-                {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'MMM dd, yyyy') : '-'}
+                {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'EEE d MMM yyyy') : '-'}
+              </SoftTypography>
+              <SoftTypography variant="button" fontWeight="medium" color="text" display="block">
+                {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'HH:mm') : ''}
               </SoftTypography>
             </SoftBox>
           </Grid>
 
-          <Grid item xs={12} sm={3}>
+          <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Check-Out')}
               </SoftTypography>
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
-                {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'MMM dd, yyyy') : '-'}
+                {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'EEE d MMM yyyy') : '-'}
+              </SoftTypography>
+              <SoftTypography variant="button" fontWeight="medium" color="text" display="block">
+                {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'HH:mm') : ''}
               </SoftTypography>
             </SoftBox>
           </Grid>
 
-          <Grid item xs={12} sm={3}>
+          <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
                 {t('Duration')}
@@ -252,17 +271,13 @@ function DetailReservation() {
             </SoftBox>
           </Grid>
 
-          <Grid item xs={12} sm={3}>
+          <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" > 
                 {t('Booking Status')}
               </SoftTypography>
               <SoftBox mt={0.5} sx={{ mt:1 }}>
-                <SoftBadge
-                  
-                  status={attributes.status} 
-                  
-                />
+                <SoftBadge status={localStatus || attributes.status} />
               </SoftBox>
             </SoftBox>
           </Grid>
@@ -374,7 +389,24 @@ function DetailReservation() {
         open={Boolean(confirm)}
         onClose={() => !savingStatus && setPendingStatus(null)}
         title={confirm ? t(confirm.title) : ""}
-        content={confirm ? t(confirm.content) : ""}
+        content={
+          confirm ? (
+            <>
+              {t(confirm.content)}
+              {pendingStatus === "completed" && stillDue > 0 && (
+                <SoftBox mt={1.5} p={1.5} borderRadius="md" sx={{ bgcolor: "#fff7ed", border: "1px solid #fed7aa" }}>
+                  <SoftTypography variant="button" fontWeight="bold" display="block" sx={{ color: "#9a3412" }}>
+                    {t("Still to collect: {{amount}}", { amount: formatMAD(stillDue, i18n.language) })}
+                  </SoftTypography>
+                  <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6, cursor: "pointer", fontSize: 14 }}>
+                    <input type="checkbox" checked={alsoPaid} onChange={(e) => setAlsoPaid(e.target.checked)} />
+                    {t("The customer paid it")}
+                  </label>
+                </SoftBox>
+              )}
+            </>
+          ) : ""
+        }
         cancelLabel={confirm ? t(confirm.keep) : ""}
         action={
           <SoftButton

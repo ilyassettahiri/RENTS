@@ -167,6 +167,7 @@ export default function DetailCustomer() {
             status={attrs.status}
             title={customerName}
             idname="Customer"
+            showName
             clickAddHandler={() => navigate("/reservation/create-reservation", { state: { customer: customer?.attributes } })}
             statusOptions={[
               { value: 'active', label: t('Active') },
@@ -179,8 +180,8 @@ export default function DetailCustomer() {
       )}
 
       {/* Renter Key Metrics Banner */}
-      <Grid container spacing={5} mb={5}>
-        <Grid item xs={12} sm={6} md={3}>
+      <Grid container spacing={{ xs: 1.5, md: 3 }} mb={{ xs: 3, md: 4 }}>
+        <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
             <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Reservations")}
@@ -191,7 +192,7 @@ export default function DetailCustomer() {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
             <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Active Rentals")}
@@ -202,7 +203,7 @@ export default function DetailCustomer() {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
             <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Completed Trips")}
@@ -213,7 +214,7 @@ export default function DetailCustomer() {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
             <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Revenue")}
@@ -299,80 +300,71 @@ export default function DetailCustomer() {
                         border: (theme) => `1px solid ${theme.palette.divider}`,
                       }}
                     >
-                      <Grid container spacing={3} alignItems="center">
-                        <Grid item xs={12} sm={6} md={4}>
-                          <SoftBox display="flex" alignItems="center" gap={2}>
-                            <Box
-                              component="img"
-                              src={imageSource}
-                              alt={listingTitle}
-                              loading="lazy"
-                              sx={{
-                                width: "60px",
-                                height: "60px",
-                                objectFit: "cover",
-                                borderRadius: "8px",
-                                flexShrink: 0,
-                                boxShadow: 1,
-                              }}
-                            />
-                            <SoftBox display="flex" flexDirection="column">
-                              <SoftBox display="flex" alignItems="center" gap={1}>
-                                <SoftTypography variant="caption" fontWeight="bold" color="secondary">
-                                  #{res.id}
-                                </SoftTypography>
-                                <SoftBadge status={resAttrs.status || "pending"} />
-                              </SoftBox>
-                              
-                              <SoftTypography
-                                variant="subtitle2"
-                                fontWeight="bold"
-                                color="dark"
-                                mt={0.5}
-                                sx={{
-                                  overflow: "hidden",
-                                  textOverflow: "ellipsis",
-                                  whiteSpace: "nowrap",
-                                  display: "block",
-                                  maxWidth: "180px"
-                                }}
-                              >
-                                {listingTitle}
-                              </SoftTypography>
-                            </SoftBox>
+                      {/* One clean row (the badge used to sit on top of "Rental Dates"): photo, listing,
+                          status and dates, then the money (total and what is still due). Tap to open. */}
+                      <SoftBox
+                        display="flex"
+                        alignItems="center"
+                        gap={2}
+                        sx={{ cursor: "pointer" }}
+                        onClick={() => navigate(`/reservation/detail-reservation/${res.id}`)}
+                      >
+                        <Box
+                          component="img"
+                          src={imageSource}
+                          alt=""
+                          loading="lazy"
+                          sx={{ width: 56, height: 56, objectFit: "cover", borderRadius: "10px", flexShrink: 0 }}
+                        />
+                        <SoftBox flex={1} minWidth={0}>
+                          <SoftBox display="flex" alignItems="center" gap={1} flexWrap="wrap">
+                            <SoftTypography variant="button" fontWeight="bold" color="dark" noWrap sx={{ maxWidth: "100%" }}>
+                              {listingTitle}
+                            </SoftTypography>
+                            <SoftBadge status={resAttrs.status || "pending"} sx={{ fontSize: "11px", padding: "2px 8px" }} />
                           </SoftBox>
-                        </Grid>
-
-                        <Grid item xs={12} sm={6} md={4}>
-                          <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
-                            {t("Rental Dates")}
+                          <SoftTypography variant="caption" color="text" display="block">
+                            #RES-{res.id} · {startDate} → {endDate}
                           </SoftTypography>
-                          <SoftTypography variant="body2" fontWeight="medium" color="dark">
-                            📅 {startDate} ➔ {endDate}
-                          </SoftTypography>
-                        </Grid>
-
-                        <Grid item xs={8} sm={4} md={3}>
-                          <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
-                            {t("Total Paid / Due")}
-                          </SoftTypography>
-                          <SoftTypography variant="subtitle2" fontWeight="bold" color="info">
+                          <SoftBox sx={{ display: { xs: "flex", sm: "none" }, flexWrap: "wrap", "& span": { whiteSpace: "nowrap" } }} columnGap={1} alignItems="baseline" mt={0.25}>
+                            <SoftTypography variant="caption" fontWeight="bold" color="dark">
+                              {totalAmount} {currency}
+                            </SoftTypography>
+                            {!["canceled", "cancelled", "rejected"].includes(resAttrs.status) &&
+                              ((Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0) > 0 ? (
+                                <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#c2410c" }}>
+                                  {t("{{amount}} due", {
+                                    amount: `${((Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0)).toFixed(2)} ${currency}`,
+                                  })}
+                                </SoftTypography>
+                              ) : (
+                                <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#16a34a" }}>
+                                  {t("Paid")}
+                                </SoftTypography>
+                              ))}
+                          </SoftBox>
+                        </SoftBox>
+                        {/* Amounts: on the right on wider screens, under the dates on phones */}
+                        <SoftBox textAlign="right" flexShrink={0} sx={{ display: { xs: "none", sm: "block" } }}>
+                          <SoftTypography variant="button" fontWeight="bold" color="dark" display="block">
                             {totalAmount} {currency}
                           </SoftTypography>
-                        </Grid>
-
-                        <Grid item xs={4} sm={2} md={1} sx={{ textAlign: "right" }}>
-                          <Tooltip title={t("View Details")} placement="top">
-                            <IconButton
-                              size="small"
-                              color="info"
-                              onClick={() => navigate(`/reservation/detail-reservation/${res.id}`)}
-                            >
-                              <Icon>arrow_forward</Icon>
-                            </IconButton>
-                          </Tooltip>
-                        </Grid>
-                      </Grid>
+                          {(() => {
+                            const due = Math.max(0, (Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0));
+                            if (["canceled", "cancelled", "rejected"].includes(resAttrs.status)) return null;
+                            return due > 0 ? (
+                              <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#c2410c" }}>
+                                {t("{{amount}} due", { amount: `${due.toFixed(2)} ${currency}` })}
+                              </SoftTypography>
+                            ) : (
+                              <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#16a34a" }}>
+                                {t("Paid")}
+                              </SoftTypography>
+                            );
+                          })()}
+                        </SoftBox>
+                        <Icon sx={{ color: "#8392ab", flexShrink: 0 }}>chevron_right</Icon>
+                      </SoftBox>
                     </Card>
                   );
                 })}

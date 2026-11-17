@@ -42,7 +42,18 @@ export default function ResponsiveDataGrid(props) {
   );
 
   if (!isSmall) {
-    return <DataGrid {...props} columns={columns} />;
+    // The global form styles stretch every input to 100% width, which broke the
+    // "Rows per page" selector in the table footer. Pages patched it with generated class names
+    // (css-1sltude...) that change between builds; fixed here once with stable MUI classes.
+    const sx = [
+      {
+        "& .MuiTablePagination-root .MuiInputBase-root": { width: "auto !important" },
+        "& .MuiTablePagination-select": { width: "auto !important", minWidth: "2.5rem" },
+        "& .MuiTablePagination-toolbar": { flexWrap: "wrap" },
+      },
+      ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
+    ].filter(Boolean);
+    return <DataGrid {...props} columns={columns} sx={sx} />;
   }
   return <CardList {...props} />;
 }

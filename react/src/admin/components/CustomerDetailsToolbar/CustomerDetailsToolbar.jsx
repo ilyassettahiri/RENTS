@@ -12,6 +12,7 @@ import PrintIcon from '@mui/icons-material/Print';
 
 // Soft UI Components
 import SoftButton from "components/SoftButton";
+import InitialsAvatar from "components/InitialsAvatar";
 import SoftBadge from "components/SoftBadge";
 
 // Dynamic status configuration mapping
@@ -34,6 +35,7 @@ export function CustomerDetailsToolbar({
   idname,
   customerNumber,
   title,
+  showName = false,
   clickAddHandler,
   onPrintHandler,
 }) {
@@ -61,17 +63,21 @@ export function CustomerDetailsToolbar({
           <ArrowBackIcon color="secondary" />
         </IconButton>
 
-        <Stack spacing={0.5}>
-          <Stack spacing={1.5} direction="row" alignItems="center">
-            <Typography variant="h4" fontWeight="bold">
-              {t(idname)} #{customerNumber}
+        {/* showName (customers): the person's initials and name as the title, the number below */}
+        {showName && <InitialsAvatar name={title} size={48} />}
+        <Stack spacing={0.5} sx={{ minWidth: 0 }}>
+          <Stack spacing={1.5} direction="row" alignItems="center" flexWrap="wrap" useFlexGap>
+            <Typography variant="h4" fontWeight="bold" sx={{ textTransform: showName ? 'capitalize' : 'none' }}>
+              {showName && title ? title : `${t(idname)} #${customerNumber}`}
             </Typography>
 
              <SoftBadge status={status} />
           </Stack>
 
           <Typography variant="caption" color="textSecondary" fontWeight="regular">
-            {createdAt ? format(parseISO(createdAt), 'd MMM yyyy, h:mm a') : ''}
+            {showName
+              ? `${t(idname)} #${customerNumber}${createdAt ? ` · ${t('since')} ${format(parseISO(createdAt), 'd MMM yyyy')}` : ''}`
+              : createdAt ? format(parseISO(createdAt), 'd MMM yyyy, h:mm a') : ''}
           </Typography>
         </Stack>
       </Stack>
@@ -99,6 +105,7 @@ CustomerDetailsToolbar.propTypes = {
   createdAt: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   idname: PropTypes.string.isRequired,
+  showName: PropTypes.bool,
   customerNumber: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   clickAddHandler: PropTypes.func.isRequired,
   onPrintHandler: PropTypes.func,

@@ -11,6 +11,7 @@ import Divider from "@mui/material/Divider";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import NotificationItem from "examples/Items/NotificationItem";
+import InitialsAvatar from "components/InitialsAvatar";
 import SoftBadge from "components/SoftBadge";
 
 function NextEvents({ reservations }) {
@@ -78,7 +79,7 @@ function NextEvents({ reservations }) {
                 >
                   <SoftBox flexGrow={1}>
                     <NotificationItem
-                      image="/logo/admin.jpg"
+                      image={<InitialsAvatar name={reservation.name || ""} size={36} />}
                       title={[`${reservation.name || t('Guest')}`, reservation.phone ? ` • ${reservation.phone}` : ""]}
                       date={`${t('Check-in')}: ${formattedPeriod}`}
                     />

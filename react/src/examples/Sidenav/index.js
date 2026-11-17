@@ -49,6 +49,18 @@ function Sidenav({
   const collapseName = pathname.split("/").slice(1)[0];
   const itemName = pathname.split("/").slice(1)[1];
 
+  // Reservations > Active / Upcoming / Ending Today / Completed open the All list on that tab
+  // (/reservation/all?status=...): highlight the item that matches the tab, not "All".
+  const STATUS_MENU = { active: "active", upcoming: "upcoming", "ending-today": "ending_today", completed: "completed" };
+  const statusParam = pathname === "/reservation/all" ? new URLSearchParams(location.search).get("status") : null;
+  const isItemActive = (key, route) => {
+    if (pathname === "/reservation/all") {
+      if (STATUS_MENU[key]) return statusParam === STATUS_MENU[key];
+      if (key === "all-reservations") return !statusParam || !Object.values(STATUS_MENU).includes(statusParam);
+    }
+    return key === itemName || pathname.includes(route);
+  };
+
   // SUCCESS: Automatically expand corresponding menus based on the current URL pathway path
   const [openCollapse, setOpenCollapse] = useState(collapseName);
   const [openNestedCollapse, setOpenNestedCollapse] = useState(itemName);
@@ -158,7 +170,7 @@ function Sidenav({
           </Link>
         ) : (
           <NavLink to={route} key={key} style={{ textDecoration: "none" }}>
-            <SidenavItem name={t(name)} active={key === itemName || pathname.includes(route)} count={getCount(name)} />
+            <SidenavItem name={t(name)} active={isItemActive(key, route)} count={getCount(name)} />
           </NavLink>
         );
       }

@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import { useState, useEffect, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 
 import CrudService from "services/cruds-service";
 import { useConfirmDelete } from 'hooks/use-confirm-delete';
@@ -126,7 +126,22 @@ function ListReservation() {
   }, [listingsData]);
 
   const canReset = filters.state.publish.length > 0 || filters.state.stock.length > 0;
-  const [statusFilter, setStatusFilter] = useState('all');
+  // The status tab lives in the address (?status=active), so the menu's Active / Upcoming /
+  // Ending Today / Completed open this page on that tab (they were separate, older lists without
+  // To collect, Mark as paid, Export or the period filter) and a filtered view can be bookmarked.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlStatus = searchParams.get('status') || 'all';
+  const [statusFilter, setStatusFilterState] = useState(urlStatus);
+  useEffect(() => {
+    setStatusFilterState(urlStatus);
+  }, [urlStatus]);
+  const setStatusFilter = (st) => {
+    setStatusFilterState(st);
+    const next = new URLSearchParams(searchParams);
+    if (st === 'all') next.delete('status');
+    else next.set('status', st);
+    setSearchParams(next, { replace: true });
+  };
 
   // Period, by pickup date (e.g. "Last month" + Export = the monthly report for the accountant).
   // The status tabs, "Unpaid" and the export all follow it.
@@ -261,7 +276,7 @@ function ListReservation() {
         ['canceled', 'cancelled', 'rejected'].includes(params.row.status) ? (
           '—'
         ) : params.row.due > 0 ? (
-          <SoftTypography component="span" variant="button" fontWeight="bold" color="warning">
+          <SoftTypography component="span" variant="button" fontWeight="bold" sx={{ color: '#c2410c' }}>
             {formatMAD(params.row.due, i18n.language)}
           </SoftTypography>
         ) : (
@@ -392,6 +407,14 @@ function ListReservation() {
         <ListActionHeader
           title="New reservation"
           clickAddHandler={clickAddHandler}
+          heading={t('Reservations')}
+          subheading={
+            tableData.length
+              ? unpaidTotal > 0
+                ? t('{{count}} bookings · {{amount}} still to collect', { count: periodRows.length, amount: formatMAD(unpaidTotal, i18n.language) })
+                : t('{{count}} bookings', { count: periodRows.length })
+              : null
+          }
           extra={
             <SoftButton variant="outlined" color="info" onClick={exportBookings} disabled={isLoading || !tableData.length} startIcon={<Iconify icon="solar:export-bold" />}>
               {t('Export (Excel)')}

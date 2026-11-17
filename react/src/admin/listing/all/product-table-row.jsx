@@ -12,6 +12,7 @@ import  Image  from 'components/image';
 import SoftTypography from "components/SoftTypography";
 import { NavLink } from "react-router-dom";
 import ProductPriceSample from "admin/listing/all/product-price-sample";
+import InitialsAvatar from "components/InitialsAvatar";
 
 import { fCurrency } from 'utils/format-number';
 import { fTime, fDate } from 'utils/format-time';
@@ -115,18 +116,11 @@ export function RenderCellProduct({ params, onViewRow }) {
 
 
 export function RenderCellCustomer({ params, onViewRow }) {
-
-  const imageUrl = `${process.env.REACT_APP_IMAGE_BASE_URL}/admin.jpg`;
-
   return (
-    <Stack direction="row" alignItems="center" sx={{ py: 2, width: 1 }}>
-      <Image
-        src={imageUrl}
-        alt={params.row.name}
-        ratio="1/1"
-        sx={{ width: 45, height: 45, mr: 2, borderRadius: '100px' }}
-      />
-      
+    <Stack direction="row" alignItems="center" sx={{ py: 2, width: 1, minWidth: 0 }}>
+      {/* Initials instead of a generic photo that did not exist (broken image on every row) */}
+      <InitialsAvatar name={params.row.name} size={40} sx={{ marginRight: 12 }} />
+
 
       <ListItemText
         disableTypography
@@ -139,8 +133,8 @@ export function RenderCellCustomer({ params, onViewRow }) {
         secondary={
           
 
-          <SoftTypography variant="caption"  >
-          {params.row.email}
+          <SoftTypography variant="caption" color="text" noWrap display="block" title={params.row.email}>
+            {params.row.email}
           </SoftTypography>
         }
         sx={{ display: 'flex', flexDirection: 'column' }}

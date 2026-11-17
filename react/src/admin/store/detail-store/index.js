@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 import SoftSelect from "components/SoftSelect";
-import ListActionHeader from "admin/components/ListActionHeader";
 
 import { useQuery } from '@tanstack/react-query';
 
@@ -87,7 +86,7 @@ export {
 function DetailStore() {
 
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const navigate = useNavigate();
 
@@ -812,7 +811,16 @@ function DetailStore() {
       <SoftBox mt={1} mb={8} component="form" method="POST" onSubmit={submitHandler}>
 
 
-          <ListActionHeader title="Delete Store" clickAddHandler={clickDeleteHandler} />
+          {/* Title (Delete used to be the main button here: blue, with a "+", like an "Add" button.
+              It is now in a "Danger zone" at the bottom.) */}
+          <SoftBox mt={2} mb={2}>
+            <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+              {t("My store")}
+            </SoftTypography>
+            <SoftTypography variant="button" color="text" fontWeight="regular">
+              {t("Your store page on rents.ma, and the details used on your rental slips and WhatsApp messages.")}
+            </SoftTypography>
+          </SoftBox>
           {removeStore.dialog}
 
           <Grid container spacing={3}>
@@ -834,6 +842,9 @@ function DetailStore() {
                                 <Header 
                                 profileImage={profileImage} 
                                 backgroundImage={backgroundImage}
+                                name={storeData?.data?.[0]?.attributes?.name || ""}
+                                publicUrl={storeData?.data?.[0]?.attributes?.url ? `https://rents.ma/${i18n.language === "fr" ? "fr" : "en"}/store/${storeData.data[0].attributes.url}` : ""}
+                                viewLabel={t("View on rents.ma")}
                                 onProfileImageChange={handleProfileImageChange}
                                 onBackgroundImageChange={handleBackgroundImageChange}
                               />
@@ -1144,6 +1155,23 @@ function DetailStore() {
                               {isSubmitting ? t("Saving...") : t("Save")}
                             </SoftButton>
                           </SoftBox>
+
+                          {/* Danger zone: deleting the store, away from everyday actions */}
+                          <Card sx={{ p: 2.5, mb: 5, border: "1px solid #fecaca", boxShadow: "none" }}>
+                            <SoftBox display="flex" flexWrap="wrap" alignItems="center" justifyContent="space-between" gap={2}>
+                              <SoftBox minWidth={0}>
+                                <SoftTypography variant="h6" fontWeight="bold" sx={{ color: "#b91c1c" }}>
+                                  {t("Danger zone")}
+                                </SoftTypography>
+                                <SoftTypography variant="caption" color="text">
+                                  {t("Deleting your store removes your store page from rents.ma. This cannot be undone.")}
+                                </SoftTypography>
+                              </SoftBox>
+                              <SoftButton variant="outlined" color="error" size="small" onClick={clickDeleteHandler}>
+                                {t("Delete store")}
+                              </SoftButton>
+                            </SoftBox>
+                          </Card>
 
                       </Grid>
 

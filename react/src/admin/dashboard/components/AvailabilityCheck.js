@@ -124,38 +124,50 @@ export default function AvailabilityCheck() {
               </SoftTypography>
             </SoftTypography>
 
-            {(showAll ? result.free : result.free.slice(0, LIMIT)).map((l) => (
-              <SoftBox key={l.id} display="flex" alignItems="center" gap={1} py={1} sx={{ borderTop: "1px solid #f0f2f5" }}>
-                <SoftBox width="8px" height="8px" borderRadius="50%" flexShrink={0} sx={{ bgcolor: "#16a34a" }} />
-                <SoftBox flex={1} minWidth={0}>
-                  <SoftTypography variant="button" fontWeight="medium" display="block" noWrap title={l.title}>
-                    {l.title}
-                  </SoftTypography>
-                  {l.price > 0 && (
-                    <SoftTypography variant="caption" color="text">
-                      {(l.price * days).toLocaleString(locale)} MAD ({l.price.toLocaleString(locale)} × {days})
-                    </SoftTypography>
-                  )}
-                </SoftBox>
-                <SoftButton
-                  size="small"
-                  variant="outlined"
-                  color="info"
-                  sx={{ flexShrink: 0 }}
-                  onClick={() =>
-                    navigate("/reservation/create-reservation", {
-                      state: { booking: { listing_id: String(l.id), reservationstart: from, reservationsend: to } },
-                    })
-                  }
+            {/* Free listings as compact tiles (3 per row on large screens) */}
+            <SoftBox display="grid" gridTemplateColumns={{ xs: "1fr", sm: "1fr 1fr", lg: "1fr 1fr 1fr" }} gap={1} mb={1}>
+              {(showAll ? result.free : result.free.slice(0, LIMIT)).map((l) => (
+                <SoftBox
+                  key={l.id}
+                  display="flex"
+                  alignItems="center"
+                  gap={1}
+                  px={1.5}
+                  py={1}
+                  borderRadius="lg"
+                  sx={{ border: "1px solid #e9ecef", bgcolor: "#fcfdfd" }}
                 >
-                  {t("Book")}
-                </SoftButton>
-              </SoftBox>
-            ))}
+                  <SoftBox width="8px" height="8px" borderRadius="50%" flexShrink={0} sx={{ bgcolor: "#16a34a" }} />
+                  <SoftBox flex={1} minWidth={0}>
+                    <SoftTypography variant="button" fontWeight="medium" display="block" noWrap title={l.title}>
+                      {l.title}
+                    </SoftTypography>
+                    {l.price > 0 && (
+                      <SoftTypography variant="caption" color="text" display="block" noWrap>
+                        {(l.price * days).toLocaleString(locale)} MAD · {l.price.toLocaleString(locale)} × {days}
+                      </SoftTypography>
+                    )}
+                  </SoftBox>
+                  <SoftButton
+                    size="small"
+                    variant="outlined"
+                    color="info"
+                    sx={{ flexShrink: 0, px: 1.5, minWidth: 0 }}
+                    onClick={() =>
+                      navigate("/reservation/create-reservation", {
+                        state: { booking: { listing_id: String(l.id), reservationstart: from, reservationsend: to } },
+                      })
+                    }
+                  >
+                    {t("Book")}
+                  </SoftButton>
+                </SoftBox>
+              ))}
+            </SoftBox>
 
             {(showAll ? result.busy : result.busy.slice(0, Math.max(0, LIMIT - result.free.length))).map((l) => (
               <SoftBox key={l.id} display="flex" alignItems="flex-start" gap={1} py={1} sx={{ borderTop: "1px solid #f0f2f5", opacity: 0.75 }}>
-                <SoftBox width="8px" height="8px" borderRadius="50%" flexShrink={0} mt={0.75} sx={{ bgcolor: "#dc2626" }} />
+                <SoftBox width="8px" height="8px" borderRadius="50%" flexShrink={0} mt={0.9} sx={{ bgcolor: "#dc2626" }} />
                 <SoftBox flex={1} minWidth={0}>
                   <SoftTypography variant="button" fontWeight="medium" display="block" noWrap title={l.title}>
                     {l.title}

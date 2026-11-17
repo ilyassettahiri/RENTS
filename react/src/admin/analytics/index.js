@@ -18,6 +18,7 @@ import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCar
 import DefaultLineChart from "examples/Charts/LineCharts/DefaultLineChart";
 
 import CrudService from "services/cruds-service";
+import OccupancyCard from "admin/analytics/components/OccupancyCard";
 
 export default function Analytics() {
   const { t } = useTranslation();
@@ -120,6 +121,11 @@ export default function Analytics() {
             />
           </Grid>
         </Grid>
+      </SoftBox>
+
+      {/* Which vehicles earn and which sit idle */}
+      <SoftBox mb={3}>
+        <OccupancyCard />
       </SoftBox>
 
       {/* 🌐 Breakdown & Demographics Grid */}
