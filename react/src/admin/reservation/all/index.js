@@ -20,6 +20,7 @@ import SoftTypography from "components/SoftTypography";
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
+import { downloadCsv, exportFormat, todayStamp } from "utils/export-csv";
 
 import { toast } from 'components/snackbar';
 import { Iconify } from 'components/iconify';
@@ -27,7 +28,6 @@ import { EmptyContent } from 'components/empty-content';
 
 import {
   gridClasses,
-  GridToolbarExport,
   GridActionsCellItem,
   GridToolbarContainer,
   GridToolbarQuickFilter,
@@ -50,7 +50,7 @@ const STATUS_TABS = ['all', 'pending', 'upcoming', 'active', 'ending_today', 'ov
 const HIDE_COLUMNS_TOGGLABLE = ['actions'];
 
 function ListReservation() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   let { state } = useLocation();
   const navigate = useNavigate();
 
@@ -125,6 +125,57 @@ function ListReservation() {
   const statusCounts = tableData.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status] || 0) + 1 }), {});
   const byStatus = statusFilter === 'all' ? tableData : tableData.filter((r) => r.status === statusFilter);
   const dataFiltered = applyFilter({ inputData: byStatus, filters: filters.state });
+
+  // "Export (Excel)": the bookings in the selected status tab, with what accounting needs
+  // (customer contact, dates in Morocco time, total / paid / still to pay, payment method).
+  // The table's own export only had raw values (UTC dates, no amounts paid) and was hidden on phones.
+  const exportBookings = () => {
+    const f = exportFormat(i18n.language);
+    const byId = new Map((listingsData?.data || []).map((r) => [String(r.attributes?.id || r.id), r.attributes || {}]));
+    const payLabel = { ondelivery: t('Cash at pickup'), bank_transfer: t('Bank transfer'), creditcard: t('Card'), cmi: t('Card') };
+    const statusLabel = (st) => (st ? t(st.replace('_', ' ').replace(/^\w/, (c) => c.toUpperCase())) : '');
+    const rows = byStatus.map((r) => {
+      const a = byId.get(String(r.id)) || {};
+      const total = Number(a.total) || 0;
+      const paid = Math.min(Number(a.total_paid) || 0, total);
+      const days = a.reservationstart && a.reservationsend
+        ? Math.max(1, Math.ceil((new Date(a.reservationsend) - new Date(a.reservationstart)) / 864e5))
+        : '';
+      return [
+        `RES-${r.id}`,
+        f.date(a.created_at),
+        statusLabel(a.status),
+        a.name || `${a.first_name || ''} ${a.last_name || ''}`.trim(),
+        f.phone(a.phone),
+        a.email,
+        a.title,
+        f.date(a.reservationstart),
+        f.date(a.reservationsend),
+        days,
+        f.number(total),
+        f.number(paid),
+        f.number(total - paid),
+        a.currency || 'MAD',
+        payLabel[a.payment_method] || a.payment_method || '',
+        a.city,
+        a.country,
+      ];
+    });
+    if (!rows.length) {
+      toast.info(t('No bookings to export'));
+      return;
+    }
+    downloadCsv(
+      `rents-bookings${statusFilter === 'all' ? '' : `-${statusFilter}`}-${todayStamp()}.csv`,
+      [
+        t('Booking'), t('Booked on'), t('Status'), t('Customer'), t('Phone Number'), t('Email'), t('Listing'),
+        t('Pickup'), t('Return'), t('Days'), t('Total'), t('Already paid'), t('Still to pay'), t('Currency'),
+        t('Payment method'), t('City'), t('Country'),
+      ],
+      rows,
+      f.separator
+    );
+  };
 
   const handleDeleteRow = cancelReservation.ask;
 
@@ -282,7 +333,15 @@ function ListReservation() {
         </SoftAlert>
       )}
       <SoftBox my={3}>
-        <ListActionHeader title="New reservation" clickAddHandler={clickAddHandler} />
+        <ListActionHeader
+          title="New reservation"
+          clickAddHandler={clickAddHandler}
+          extra={
+            <SoftButton variant="outlined" color="info" onClick={exportBookings} disabled={isLoading || !tableData.length} startIcon={<Iconify icon="solar:export-bold" />}>
+              {t('Export (Excel)')}
+            </SoftButton>
+          }
+        />
 
         <Card>
           {cancelReservation.dialog}
@@ -377,7 +436,6 @@ function CustomToolbar({
 
           <GridToolbarColumnsButton />
           <GridToolbarFilterButton ref={setFilterButtonEl} />
-          <GridToolbarExport />
         </Stack>
       </GridToolbarContainer>
     </SoftBox>

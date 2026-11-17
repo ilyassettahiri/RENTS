@@ -353,6 +353,8 @@ function DetailReservation() {
                   zip: attributes.zip,
                   country: attributes.country,
                 }}
+                booking={remoteData ? { ...attributes, id: attributes.id ?? remoteData.id } : null}
+                store={store}
               />
             </SoftBox>
           </Card>

@@ -24,6 +24,7 @@ import typography from "assets/theme/base/typography";
 
 import CrudService from "services/cruds-service";
 import TodayPanel from "admin/dashboard/components/TodayPanel";
+import AvailabilityCheck from "admin/dashboard/components/AvailabilityCheck";
 
 /**
  * Modern Stat Card Component
@@ -363,6 +364,11 @@ function Dashboard() {
         {/* Today: pickups, returns, tomorrow's pickups (with amount due, call / WhatsApp) */}
         <Grid item xs={12}>
           <TodayPanel />
+        </Grid>
+
+        {/* Which listings are free for given dates, with "Book" */}
+        <Grid item xs={12}>
+          <AvailabilityCheck />
         </Grid>
 
         {/* Operational Status Cards */}

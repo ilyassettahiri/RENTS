@@ -28,6 +28,8 @@ import ViewIcon from "@mui/icons-material/Visibility";
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
+import SoftButton from "components/SoftButton";
+import { downloadCsv, exportFormat, todayStamp } from "utils/export-csv";
 
 import SoftBox from "components/SoftBox";
 
@@ -47,7 +49,6 @@ import TableSkeleton from "examples/Tables/DataTable/TableSkeleton";
 
 import {
   gridClasses,
-  GridToolbarExport,
   GridActionsCellItem,
   GridToolbarContainer,
   GridToolbarQuickFilter,
@@ -89,7 +90,7 @@ const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
 
 
 function ListCustomer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   let { state } = useLocation();
   
@@ -176,6 +177,34 @@ function ListCustomer() {
   const canReset = filters.state.publish.length > 0 || filters.state.stock.length > 0;
 
   const dataFiltered = applyFilter({ inputData: tableData, filters: filters.state });
+
+  // "Export (Excel)": the customer list with contact details, bookings and revenue
+  // (e.g. for a mailing list or accounting). The table's own export was hidden on phones.
+  const exportCustomers = () => {
+    const f = exportFormat(i18n.language);
+    const rows = (listingsData?.data || []).map(({ attributes: a = {} }) => [
+      a.name || `${a.first_name || ''} ${a.last_name || ''}`.trim(),
+      f.phone(a.phone),
+      a.email,
+      a.nationality,
+      a.city,
+      a.country,
+      a.bookings ?? 0,
+      f.number(a.revenue ?? 0),
+      f.date(a.last_booking, false),
+      f.date(a.created_at, false),
+    ]);
+    if (!rows.length) {
+      toast.info(t('No customers to export'));
+      return;
+    }
+    downloadCsv(
+      `rents-customers-${todayStamp()}.csv`,
+      [t('Full Name'), t('Phone Number'), t('Email'), t('Nationality'), t('City'), t('Country'), t('Bookings'), t('Revenue (MAD)'), t('Last booking'), t('Customer since')],
+      rows,
+      f.separator
+    );
+  };
 
   const handleDeleteRow = remove.ask;
 
@@ -383,7 +412,15 @@ function ListCustomer() {
       )}
       <SoftBox my={3}>
 
-      <ListActionHeader title="New Customer" clickAddHandler={clickAddHandler} />
+      <ListActionHeader
+        title="New Customer"
+        clickAddHandler={clickAddHandler}
+        extra={
+          <SoftButton variant="outlined" color="info" onClick={exportCustomers} disabled={isLoading || !tableData.length} startIcon={<Iconify icon="solar:export-bold" />}>
+            {t('Export (Excel)')}
+          </SoftButton>
+        }
+      />
 
 
           
@@ -485,7 +522,6 @@ function CustomToolbar({
 
                   <GridToolbarColumnsButton />
                   <GridToolbarFilterButton ref={setFilterButtonEl} />
-                  <GridToolbarExport />
                 </Stack>
           </GridToolbarContainer>
 

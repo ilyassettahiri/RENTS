@@ -29,6 +29,7 @@ import ViewIcon from "@mui/icons-material/Visibility";
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
+import ListingTips from "admin/listing/all/ListingTips";
 
 import SoftBox from "components/SoftBox";
 
@@ -195,6 +196,7 @@ function ListListing() {
         toast.error(t('Could not change the listing status'));
       }
       queryClient.invalidateQueries({ queryKey: ['listings'] });
+        queryClient.invalidateQueries({ queryKey: ['listing-tips'] });
     },
     [queryClient, t]
   );
@@ -207,6 +209,7 @@ function ListListing() {
         const res = await HttpService.post(`seller-listings/${id}/duplicate`);
         toast.success(t('Copy created (paused). Edit it, then activate it.'), { id: pending });
         queryClient.invalidateQueries({ queryKey: ['listings'] });
+        queryClient.invalidateQueries({ queryKey: ['listing-tips'] });
         navigate(`/listing/edit-listing/${res?.data?.id}`);
       } catch (e) {
         toast.error(e?.message ? t(e.message) : t('The listing could not be duplicated.'), { id: pending });
@@ -233,6 +236,7 @@ function ListListing() {
       }
       if (failed) toast.error(t('Could not change: {{count}}', { count: failed }));
       queryClient.invalidateQueries({ queryKey: ['listings'] });
+        queryClient.invalidateQueries({ queryKey: ['listing-tips'] });
     },
     [tableData, selectedRowIds, queryClient, t]
   );
@@ -455,6 +459,8 @@ function ListListing() {
       <SoftBox my={3}>
 
       <ListActionHeader title="createListing" clickAddHandler={clickAddHandler} />
+
+      <ListingTips />
 
 
           

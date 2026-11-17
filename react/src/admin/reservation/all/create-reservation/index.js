@@ -69,11 +69,14 @@ function CreateReservation() {
   );
 
   // "New Booking" from a customer's page passes that customer: fill in their details
-  const prefill = useLocation().state?.customer || {};
+  // "Book" from Check availability passes the listing and dates
+  const { state: navState } = useLocation();
+  const prefill = navState?.customer || {};
+  const prefillBooking = navState?.booking || {};
   const [form, setForm] = useState({
-    listing_id: "",
-    reservationstart: "",
-    reservationsend: "",
+    listing_id: prefillBooking.listing_id || "",
+    reservationstart: prefillBooking.reservationstart || "",
+    reservationsend: prefillBooking.reservationsend || "",
     first_name: prefill.first_name || "",
     last_name: prefill.last_name || "",
     phone: prefill.phone || "",
