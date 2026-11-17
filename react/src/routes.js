@@ -20,6 +20,7 @@ const BecomeSeller = lazyPage(() => import("auth/become-seller"));
  // reservation
 
 const ListReservation = lazyPage(() => import("admin/reservation/all"));
+const ReservationCalendar = lazyPage(() => import("admin/reservation/calendar"));
 const CreateReservation = lazyPage(() => import("admin/reservation/all/create-reservation"));
 const DetailReservation = lazyPage(() => import("admin/reservation/all/detail-reservation"));
 
@@ -214,6 +215,14 @@ const routes = [
         key: "all-reservations",
         route: "/reservation/all",
         component: <ListReservation />,
+      },
+
+      // All bookings on a month calendar, coloured by status, filter per listing
+      {
+        name: "Calendar",
+        key: "reservation-calendar",
+        route: "/reservation/calendar",
+        component: <ReservationCalendar />,
       },
 
       {

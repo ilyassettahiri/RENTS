@@ -19,7 +19,10 @@ class ReservationEndingTodayNotification extends Notification
 
     public function via($notifiable)
     {
-        return ['mail', 'database', 'broadcast'];
+        // No 'mail' here: the status job (ProcessReservationStatuses) already emails the seller
+        // with SellerReservationStatusMail, so sellers got two emails for every status change.
+        // This notification feeds the dashboard bell (broadcast) and the database only.
+        return ['database', 'broadcast'];
     }
 
     public function toMail($notifiable)

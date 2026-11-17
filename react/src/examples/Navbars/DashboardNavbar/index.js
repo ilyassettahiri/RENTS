@@ -29,6 +29,7 @@ import Nav from "examples/Navbars/DashboardNavbar/nav";
 
 import { initializeEcho } from "utils/echo";
 import CrudService from "services/cruds-service";
+import QuickSearch from "examples/Navbars/DashboardNavbar/QuickSearch";
 
 // Custom styles for DashboardNavbar
 import {
@@ -521,6 +522,9 @@ export function DashboardNavbar({ userDetails }) {
                   </SoftBox>
                 </>
               )}
+
+              {/* Find a booking or customer by name, phone, email or booking number ("/" opens it) */}
+              <QuickSearch />
 
               <IconButton
                 size="large"

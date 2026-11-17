@@ -27,6 +27,7 @@ import EditCustomerDialog from "admin/components/EditCustomerDialog";
 import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/CustomerDetailsToolbar";
 
 import CrudService from "services/cruds-service";
+import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
 
 export default function DetailCustomer() {
   const { t } = useTranslation();
@@ -423,6 +424,26 @@ export default function DetailCustomer() {
                       </a>
                     ) : t("N/A")}
                   </SoftTypography>
+                  {/* WhatsApp, like on the reservation page (local 06... numbers become 2126...) */}
+                  {whatsappNumber(attrs.phone) && (
+                    <SoftBox
+                      component="a"
+                      href={`https://wa.me/${whatsappNumber(attrs.phone)}?text=${encodeURIComponent(t("Hello {{name}}!", { name: attrs.first_name || customerName }))}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      display="inline-flex"
+                      alignItems="center"
+                      gap={0.75}
+                      mt={0.75}
+                      px={1.5}
+                      py={0.6}
+                      borderRadius="lg"
+                      sx={{ bgcolor: "#25D366", color: "#fff !important", fontSize: 13, fontWeight: 600, textDecoration: "none" }}
+                    >
+                      <Icon sx={{ fontSize: "16px !important" }}>chat</Icon>
+                      WhatsApp
+                    </SoftBox>
+                  )}
                 </SoftBox>
 
                 <SoftBox>

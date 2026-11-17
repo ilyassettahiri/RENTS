@@ -33,9 +33,10 @@ import { ConfirmDialog } from "components/custom-dialog";
 import { toast } from "components/snackbar";
 import SoftButton from "components/SoftButton";
 import CrudService from "services/cruds-service";
+import printRentalSlip from "utils/print-rental-slip";
 
 function DetailReservation() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const queryClient = useQueryClient();
 
@@ -51,6 +52,13 @@ function DetailReservation() {
     queryFn: () => CrudService.getReservation(id),
     enabled: !!id,
   });
+
+  // The seller's store (name, phone, address, Patente) for the printed rental slip header
+  const { data: storeData } = useQuery({
+    queryKey: ['onlinestores'],
+    queryFn: () => CrudService.getOnlinestores(),
+  });
+  const store = (Array.isArray(storeData?.data) ? storeData.data[0] : storeData?.data)?.attributes || {};
 
   const remoteData = reservationData?.data;
   const attributes = remoteData?.attributes || {};
@@ -191,6 +199,21 @@ function DetailReservation() {
             { value: 'cancelled', label: t('Cancelled') }
           ]}
         />
+        {/* Printable slip for the handover: customer, vehicle, dates, paid / still due, signatures */}
+        <SoftBox display="flex" justifyContent="flex-end" mt={1}>
+          <SoftButton
+            variant="outlined"
+            color="dark"
+            size="small"
+            startIcon={<Icon>print</Icon>}
+            onClick={() => {
+              const ok = printRentalSlip({ id: remoteData.id, attributes, store, t, language: i18n.language });
+              if (!ok) toast.error(t("Allow pop-ups for this site to print the rental slip."));
+            }}
+          >
+            {t("Print rental slip")}
+          </SoftButton>
+        </SoftBox>
       </SoftBox>
 
       {/* 📅 Booking Quick Highlights Banner */}
