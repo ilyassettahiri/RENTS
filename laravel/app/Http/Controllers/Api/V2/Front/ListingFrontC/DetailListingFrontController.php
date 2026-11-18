@@ -72,7 +72,9 @@ class DetailListingFrontController extends JsonApiController
             'email'          => $user->email,
             'rating'         => $validatedData['rating'],
             'description'    => $validatedData['description'],
-            'status'         => 'approved',
+            // reviews.status only allows published / hidden / archived: 'approved' was refused by the
+            // database, so no customer review could ever be saved
+            'status'         => 'published',
             'admin_status'   => 'approved',
         ]);
 
@@ -129,8 +131,10 @@ class DetailListingFrontController extends JsonApiController
             'name'         => $user->name,
             'email'        => $user->email,
             'picture'      => $user->profile_image ?? $user->picture ?? null,
-            'status'       => 'active',
-            'admin_status' => 'accepted',
+            // reviewreplies allows published / approved ('active' / 'accepted' were refused: every
+            // reply failed)
+            'status'       => 'published',
+            'admin_status' => 'approved',
         ]);
 
         return response()->json([

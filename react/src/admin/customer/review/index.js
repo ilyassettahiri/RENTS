@@ -194,7 +194,7 @@ function ListReview() {
       field: 'name',
       headerName: 'Customer',
       flex: 1,
-      minWidth: 300,
+      minWidth: 200,
       hideable: false,
       renderCell: (params) => (
         <RenderCellCustomer params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
@@ -253,7 +253,7 @@ function ListReview() {
       field: 'title',
       headerName: 'Listing',
       flex: 1,
-      minWidth: 300,
+      minWidth: 200,
       hideable: false,
       renderCell: (params) => (
         <RenderCellProduct params={params} onViewRow={() => handleViewRow(params.row.listingId)} />
@@ -368,6 +368,20 @@ function ListReview() {
         </SoftAlert>
       )}
       <SoftBox my={3}>
+        {/* Title and average (the page had none) */}
+        <SoftBox mb={3}>
+          <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+            {t("Reviews")}
+          </SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {tableData.length
+              ? t("{{count}} reviews · average {{avg}} / 5", {
+                  count: tableData.length,
+                  avg: (tableData.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / tableData.length).toFixed(1),
+                })
+              : t("What customers say about their rentals on rents.ma.")}
+          </SoftTypography>
+        </SoftBox>
 
       {/* (A "New Customer" button used to sit here: reviews are written by customers.) */}
 
@@ -390,7 +404,13 @@ function ListReview() {
                 slots={{
                   toolbar: CustomToolbarCallback,
                   
-                  noRowsOverlay: () => <EmptyContent />,
+                  noRowsOverlay: () => (
+                    <EmptyContent
+                      icon="star_outline"
+                      title="No reviews yet"
+                      description="Customers who completed a booking can review your listings on rents.ma. After a rental, send the WhatsApp “Thank you” message from the booking to invite them."
+                    />
+                  ),
                   noResultsOverlay: () => <EmptyContent title="No results found" />,
                 }}
                 slotProps={{

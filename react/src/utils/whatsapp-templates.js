@@ -36,7 +36,7 @@ export const TEMPLATE_LABELS = {
   late: "Late return",
 };
 
-export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = "en" }) {
+export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = "en", listingUrl = "" }) {
   const fr = lang === "fr";
   const name = (a.first_name || a.name || "").trim().split(" ")[0] || "";
   const hello = name ? (fr ? `Bonjour ${name},` : `Hello ${name},`) : fr ? "Bonjour," : "Hello,";
@@ -72,9 +72,14 @@ export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = 
     late: fr
       ? `${hello}\nVotre location de ${vehicle} devait se terminer le ${end}.\nMerci de nous rapporter le véhicule au plus vite, ou répondez à ce message pour prolonger la location.${whereLine}${sign}`
       : `${hello}\nYour rental of ${vehicle} was due back on ${end}.\nPlease return the vehicle as soon as possible, or reply to this message to extend your rental.${whereLine}${sign}`,
-    thanks: fr
-      ? `${hello}\nMerci d'avoir loué ${vehicle} avec nous ! Nous espérons que tout s'est bien passé.\nPour votre prochaine location : ${storeLink}${sign}`
-      : `${hello}\nThank you for renting ${vehicle} with us! We hope you enjoyed it.\nFor your next rental: ${storeLink}${sign}`,
+    // With the listing's page (where reviews are left): ask for a review; otherwise the store page
+    thanks: listingUrl
+      ? fr
+        ? `${hello}\nMerci d'avoir loué ${vehicle} avec nous ! Nous espérons que tout s'est bien passé.\nSi vous avez apprécié, un petit avis sur rents.ma nous aiderait beaucoup : ${listingUrl}${sign}`
+        : `${hello}\nThank you for renting ${vehicle} with us! We hope you enjoyed it.\nIf you did, a short review on rents.ma would help us a lot: ${listingUrl}${sign}`
+      : fr
+        ? `${hello}\nMerci d'avoir loué ${vehicle} avec nous ! Nous espérons que tout s'est bien passé.\nPour votre prochaine location : ${storeLink}${sign}`
+        : `${hello}\nThank you for renting ${vehicle} with us! We hope you enjoyed it.\nFor your next rental: ${storeLink}${sign}`,
   };
   return T[key] || T.confirmation;
 }

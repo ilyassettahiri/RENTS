@@ -74,7 +74,7 @@ class ReviewController extends JsonApiController
         $user = Auth::user();
 
         // Enforce seller isolation boundary
-        $review = Review::with(['listing:id,title,picture'])
+        $review = Review::with(['listing:id,title,picture,category,url', 'reviewreply'])
             ->where('seller_id', $user->id)
             ->findOrFail($route->resourceId());
 
@@ -96,6 +96,16 @@ class ReviewController extends JsonApiController
                     'listing_id' => $review->listing_id,
                     'listing_title' => $review->listing->title ?? null,
                     'listing_picture' => $review->listing->picture ?? null,
+                    // For the dashboard's "public reply" card (replies are shown on the listing page)
+                    'listing_category' => $review->listing->category ?? null,
+                    'listing_url' => $review->listing->url ?? null,
+                    'replies' => $review->reviewreply->sortBy('created_at')->values()->map(fn ($r) => [
+                        'id' => $r->id,
+                        'name' => $r->name,
+                        'message' => $r->message,
+                        'mine' => (int) $r->user_id === (int) $user->id,
+                        'created_at' => $r->created_at ? $r->created_at->toIso8601String() : null,
+                    ]),
 
                     'created_at' => $review->created_at,
                     'updated_at' => $review->updated_at,

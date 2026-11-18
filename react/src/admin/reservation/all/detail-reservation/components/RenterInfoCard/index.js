@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useQuery } from "@tanstack/react-query";
+import CrudService from "services/cruds-service";
+import publicListingUrl from "utils/public-listing-url";
 import PropTypes from 'prop-types';
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -34,6 +37,11 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
   // seller can still edit it before sending.
   const [waMenu, setWaMenu] = useState(null);
   const [waLang, setWaLang] = useState(() => guessCustomerLanguage(renter.nationality));
+  // The rented listing's public page (for the "Thank you" message: that's where reviews are left)
+  const { data: listingsData } = useQuery({ queryKey: ["listings"], queryFn: () => CrudService.getListings(), enabled: Boolean(booking) });
+  const listing = (listingsData?.data || []).find((l) => String(l.id) === String(booking?.listing_id))?.attributes;
+  const listingUrlFor = (lang) =>
+    listing?.url && listing?.city ? publicListingUrl({ category: listing.category, url: listing.url, city: listing.city, lang }) : "";
   const openWhatsapp = (text) => {
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setWaMenu(null);
@@ -118,7 +126,7 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
               ))}
             </ListSubheader>
             {(booking.status === "overdue" ? ["late", ...TEMPLATE_KEYS] : TEMPLATE_KEYS).map((k) => (
-              <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang }))}>
+              <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang, listingUrl: listingUrlFor(waLang) }))}>
                 {t(TEMPLATE_LABELS[k])}
               </MenuItem>
             ))}

@@ -24,6 +24,8 @@ import Image from "components/image";
 
 import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/CustomerDetailsToolbar";
 import CrudService from "services/cruds-service";
+import HttpService from "services/http.service";
+import { toast } from "components/snackbar";
 
 export default function DetailReview() {
   const { t } = useTranslation();
@@ -35,6 +37,27 @@ export default function DetailReview() {
   const [selectedStatus, setSelectedStatus] = useState("");
   const [initialStatus, setInitialStatus] = useState("");
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+
+  // Public reply (shown under the review on the listing page). The endpoint existed but saved
+  // invalid status values, so no reply could be posted from anywhere; the dashboard had no form.
+  const [replyText, setReplyText] = useState("");
+  const [postingReply, setPostingReply] = useState(false);
+  const postReply = async () => {
+    const a = data?.attributes || {};
+    const message = replyText.trim();
+    if (!message) return;
+    setPostingReply(true);
+    try {
+      await HttpService.post(`reviews/${a.listing_category || "listing"}/${a.listing_url || "review"}/reviews/${id}/reply`, { message });
+      toast.success(t("Reply posted. Customers will see it under the review on rents.ma."));
+      setReplyText("");
+      fetchReviewDetail();
+    } catch (e) {
+      toast.error(e?.message ? t(e.message) : t("The reply could not be posted."));
+    } finally {
+      setPostingReply(false);
+    }
+  };
 
   const fetchReviewDetail = useCallback(async () => {
     setIsLoading(true);
@@ -194,6 +217,53 @@ export default function DetailReview() {
                     👍 {t("Recommended")}: <strong>{attrs.like ? t("Yes") : t("No")}</strong>
                   </SoftTypography>
                 )}
+              </SoftBox>
+            </Card>
+
+            {/* Public reply */}
+            <Card sx={{ p: 3 }}>
+              <SoftTypography variant="h6" fontWeight="bold">
+                {t("Your public reply")}
+              </SoftTypography>
+              <SoftTypography variant="caption" color="text" display="block" mb={1.5}>
+                {t("Shown under the review on your listing page. Thank happy customers; answer criticism calmly, it reassures future customers.")}
+              </SoftTypography>
+              {(attrs.replies || []).map((r) => (
+                <SoftBox key={r.id} p={1.5} mb={1} borderRadius="md" sx={{ bgcolor: r.mine ? "#f0f9ff" : "#f8f9fa", border: "1px solid #eef0f3" }}>
+                  <SoftTypography variant="caption" fontWeight="bold" display="block">
+                    {r.mine ? t("You") : r.name}
+                    {r.created_at ? ` · ${new Date(r.created_at).toLocaleDateString()}` : ""}
+                  </SoftTypography>
+                  <SoftTypography variant="button" fontWeight="regular">
+                    {r.message}
+                  </SoftTypography>
+                </SoftBox>
+              ))}
+              <SoftBox
+                component="textarea"
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value.slice(0, 255))}
+                rows={3}
+                placeholder={t("Thank you for your review! We hope to see you again soon.")}
+                aria-label={t("Your public reply")}
+                sx={{
+                  width: "100%",
+                  boxSizing: "border-box",
+                  p: 1.5,
+                  border: "1px solid #d2d6da",
+                  borderRadius: "0.5rem",
+                  fontFamily: "inherit",
+                  fontSize: "0.875rem",
+                  resize: "vertical",
+                }}
+              />
+              <SoftBox display="flex" justifyContent="space-between" alignItems="center" mt={1}>
+                <SoftTypography variant="caption" color="text">
+                  {replyText.length}/255
+                </SoftTypography>
+                <SoftButton variant="gradient" color="info" size="small" onClick={postReply} disabled={postingReply || !replyText.trim()}>
+                  {postingReply ? t("Posting...") : t("Post reply")}
+                </SoftButton>
               </SoftBox>
             </Card>
 
