@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Reservation;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
+use Illuminate\Queue\SerializesModels;
+
+/**
+ * Sent to the customer once, when the seller marks the booking completed: thanks them and links
+ * to the listing's review form. Customers could only leave a review if they found the listing
+ * page themselves (or the seller sent the WhatsApp "Thank you" message).
+ */
+class ReviewRequestMail extends Mailable implements ShouldQueue
+{
+    use Queueable, SerializesModels;
+
+    public Reservation $reservation;
+    public string $lang;
+    public string $reviewUrl;
+
+    public function __construct(Reservation $reservation)
+    {
+        $this->reservation = $reservation;
+        $this->lang = self::languageFor($reservation->nationality);
+        $this->reviewUrl = self::reviewUrl($reservation, $this->lang);
+    }
+
+    // French for Moroccan, French, Belgian... customers; English otherwise (same rule as the
+    // dashboard's WhatsApp messages)
+    public static function languageFor(?string $nationality): string
+    {
+        return preg_match('/^(ma|fr|be|lu|mc|sn|ci|tn|dz|morocc|maroc|france|belg)/i', trim((string) $nationality)) ? 'fr' : 'en';
+    }
+
+    // Public page of the listing: /{lang}/{city}/{category}/{url} (services and jobs have no category)
+    public static function reviewUrl(Reservation $reservation, string $lang): string
+    {
+        $listing = $reservation->listing;
+        if (!$listing || !$listing->url || !$listing->city) {
+            return "https://rents.ma/{$lang}";
+        }
+        $path = in_array($listing->category, ['services', 'jobs'], true)
+            ? "{$lang}/{$listing->city}/{$listing->url}"
+            : "{$lang}/{$listing->city}/{$listing->category}/{$listing->url}";
+
+        return "https://rents.ma/{$path}#write-review";
+    }
+
+    public function build()
+    {
+        $title = $this->reservation->listing->title ?? 'rents.ma';
+        $subject = $this->lang === 'fr'
+            ? "Comment s'est passée votre location ? ({$title})"
+            : "How was your rental? ({$title})";
+
+        return $this->subject($subject)->view('emails.review_request');
+    }
+}

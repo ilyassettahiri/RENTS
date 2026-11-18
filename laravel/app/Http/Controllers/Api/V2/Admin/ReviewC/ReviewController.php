@@ -20,7 +20,7 @@ class ReviewController extends JsonApiController
         $user = Auth::user();
 
         // High-speed multi-tenant isolation using seller_id
-        $reviews = Review::with(['listing:id,title,picture'])
+        $reviews = Review::with(['listing:id,title,picture,category', 'reviewreply:id,review_id,user_id'])
             ->where('seller_id', $user->id)
             ->orderBy('created_at', 'desc')
             ->get();
@@ -43,6 +43,9 @@ class ReviewController extends JsonApiController
                         // Dynamic listing info via foreign key
                         'listing_title' => $review->listing->title ?? null,
                         'listing_picture' => $review->listing->picture ?? null,
+                        'listing_category' => $review->listing->category ?? null,
+                        // the seller already answered it publicly (the list shows "Needs reply" otherwise)
+                        'replied' => $review->reviewreply->contains(fn ($r) => (int) $r->user_id === (int) $user->id),
 
                         'created_at' => $review->created_at,
                         'updated_at' => $review->updated_at,

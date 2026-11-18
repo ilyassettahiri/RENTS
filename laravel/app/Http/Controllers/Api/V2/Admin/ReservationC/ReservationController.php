@@ -296,9 +296,27 @@ class ReservationController extends JsonApiController
         ]);
 
         $status = $request->input('status');
+        $previousStatus = $reservation->status;
 
         $reservation->status = $status;
         $reservation->save();
+
+        // Rental done: thank the customer and ask for a review (once: only when the status changes
+        // to completed and the booking has no review yet). Queued; a mail problem never blocks
+        // the status change.
+        if ($status === 'completed' && $previousStatus !== 'completed' && !$reservation->review()->exists()) {
+            try {
+                $reservation->load(['user', 'listing', 'seller.onlinestore']);
+                $to = optional($reservation->user)->email ?: $reservation->email;
+                // Cache::add only succeeds the first time, so marking the booking completed
+                // again (after setting it back to active by mistake) doesn't send a second email
+                if ($to && \Illuminate\Support\Facades\Cache::add('review_request_sent_' . $reservation->id, 1, now()->addDays(60))) {
+                    Mail::to($to)->queue(new \App\Mail\ReviewRequestMail($reservation));
+                }
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Review request email not queued for reservation ' . $reservation->id . ': ' . $e->getMessage());
+            }
+        }
 
         // Trigger email notification if the booking is canceled or rejected by seller
         if (in_array($status, ['canceled', 'rejected'])) {

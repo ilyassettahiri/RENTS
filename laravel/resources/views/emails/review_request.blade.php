@@ -1,0 +1,63 @@
+@php
+    $fr = $lang === 'fr';
+    $title = $reservation->listing->title ?? ($fr ? 'votre location' : 'your rental');
+    $store = optional(optional($reservation->seller)->onlinestore)->name;
+    $email = optional($reservation->user)->email ?: $reservation->email;
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $fr ? 'fr' : 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $fr ? 'Votre avis' : 'Your review' }}</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333333; }
+        .container { max-width: 600px; margin: 30px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header { background-color: #1e90ff; padding: 25px 30px; text-align: center; }
+        .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; }
+        .content { padding: 35px 30px; }
+        .stars { font-size: 30px; letter-spacing: 4px; color: #f59e0b; text-align: center; margin: 10px 0 20px; }
+        .btn-wrapper { text-align: center; margin: 28px 0 18px; }
+        .btn { background-color: #2563eb; color: #ffffff !important; padding: 13px 30px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block; font-size: 15px; }
+        .note { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #475569; }
+        .footer { background-color: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>RENTS</h1>
+        </div>
+        <div class="content">
+            @if($fr)
+                <h2>Merci d'avoir loué avec nous ! 🙏</h2>
+                <p>Bonjour {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+                <p>Votre location <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée ?</p>
+                <p>Votre avis aide les autres voyageurs à choisir, et aide {{ $store ?: 'le loueur' }} à s'améliorer. Ça prend moins d'une minute.</p>
+            @else
+                <h2>Thanks for renting with us! 🙏</h2>
+                <p>Hello {{ $reservation->first_name ?: ($reservation->name ?: 'there') }},</p>
+                <p>Your rental of <strong>{{ $title }}</strong>@if($store) from <strong>{{ $store }}</strong>@endif is complete. How did it go?</p>
+                <p>Your review helps other travellers choose, and helps {{ $store ?: 'the host' }} get better. It takes less than a minute.</p>
+            @endif
+
+            <div class="stars">★★★★★</div>
+
+            <div class="btn-wrapper">
+                <a href="{{ $reviewUrl }}" class="btn">{{ $fr ? 'Laisser un avis' : 'Leave a review' }}</a>
+            </div>
+
+            <div class="note">
+                @if($fr)
+                    Connectez-vous avec <strong>{{ $email }}</strong> pour publier votre avis. Première connexion ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.
+                @else
+                    Sign in with <strong>{{ $email }}</strong> to post your review. First time signing in? Use “Forgot password?” to set your password.
+                @endif
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; {{ date('Y') }} Rents.ma · {{ $fr ? 'Réservation' : 'Booking' }} #{{ $reservation->id }}</p>
+        </div>
+    </div>
+</body>
+</html>

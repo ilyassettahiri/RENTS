@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useContext, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -9,6 +9,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import { useBoolean } from 'src/hooks/use-boolean';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import LoginDialog from 'src/sections/auth/login-dialog';
+import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ReviewList from './review-list';
 import ReviewToolbar from './review-toolbar';
@@ -21,6 +22,20 @@ export default function Review({ category, url, reviews, seller }) {
   const formOpen = useBoolean();
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
+  const { isAuthenticated } = useContext(AuthContext);
+  const sectionRef = useRef(null);
+  const autoOpened = useRef(false);
+
+  // Link from the "How was your rental?" email: .../listing#write-review scrolls to the reviews
+  // and, once the customer is signed in, opens the review form (once).
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hash !== '#write-review') return;
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (isAuthenticated && !autoOpened.current) {
+      autoOpened.current = true;
+      formOpen.onTrue();
+    }
+  }, [isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleChangeSort = useCallback((event) => {
     setSort(event.target.value);
@@ -33,7 +48,7 @@ export default function Review({ category, url, reviews, seller }) {
   }, [requireAuth, formOpen]);
 
   return (
-    <Box component="section" sx={{ mt: 15 }}>
+    <Box component="section" id="reviews" ref={sectionRef} sx={{ mt: 15, scrollMarginTop: 96 }}>
       <Container maxWidth={false} disableGutters sx={{ overflow: 'hidden' }}>
         <Grid container spacing={{ xs: 3, md: 6 }}>
           <Grid

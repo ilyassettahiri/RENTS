@@ -133,8 +133,12 @@ function ListReview() {
         const transformedData = listingsData.data.map((row, index) => ({
           id: index + 1, // Assign consecutive IDs starting from 1
           listingId: row.id, // Keep the original listing ID
-          title: row.attributes.title,
+          // the server sends listing_title / listing_picture (title / picture were always empty,
+          // so the Listing column showed no name and a broken image)
+          title: row.attributes.listing_title,
+          category: row.attributes.listing_category,
           rating: row.attributes.rating,
+          replied: Boolean(row.attributes.replied),
           status: row.attributes.status,
           createdAt: row.attributes.created_at,
           name: row.attributes.name,
@@ -142,7 +146,7 @@ function ListReview() {
           email: row.attributes.email,
 
 
-          picture: row.attributes.picture,
+          picture: row.attributes.listing_picture,
         }));
     
         setTableData(transformedData);
@@ -245,7 +249,27 @@ function ListReview() {
       field: 'rating',
       headerName: 'Rating',
       width: 100,
+      renderCell: (params) => (
+        <SoftTypography variant="button" fontWeight="medium">
+          <span style={{ color: '#f59e0b' }}>★</span> {Number(params.value || 0).toFixed(1)}
+        </SoftTypography>
+      ),
+    },
 
+    // Public reply: a reply shows customers the seller cares (and answers criticism)
+    {
+      field: 'replied',
+      headerName: 'Your reply',
+      width: 140,
+      renderCell: (params) => (
+        <SoftBadge
+          variant="contained"
+          color={params.value ? 'success' : params.row.status === 'published' ? 'warning' : 'secondary'}
+          badgeContent={params.value ? t('Replied') : t('Needs reply')}
+          container
+          size="xs"
+        />
+      ),
     },
 
     
@@ -382,6 +406,14 @@ function ListReview() {
                   avg: (tableData.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / tableData.length).toFixed(1),
                 })
               : t("What customers say about their rentals on rents.ma.")}
+            {(() => {
+              const waiting = tableData.filter((r) => !r.replied && r.status === 'published').length;
+              return waiting > 0 ? (
+                <SoftTypography component="span" variant="button" color="warning" fontWeight="bold">
+                  {" · "}{t("{{count}} waiting for your reply", { count: waiting })}
+                </SoftTypography>
+              ) : null;
+            })()}
           </SoftTypography>
         </SoftBox>
 
@@ -410,7 +442,7 @@ function ListReview() {
                     <EmptyContent
                       icon="star_outline"
                       title="No reviews yet"
-                      description="Customers who completed a booking can review your listings on rents.ma. After a rental, send the WhatsApp “Thank you” message from the booking to invite them."
+                      description="When you mark a booking completed, the customer gets an email inviting them to review your listing on rents.ma. You can also send the WhatsApp “Thank you” message from the booking."
                     />
                   ),
                   noResultsOverlay: () => <EmptyContent title="No results found" />,

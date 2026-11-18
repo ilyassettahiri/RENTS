@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { format, parseISO } from 'date-fns';
+import { hasBookingTime } from 'utils/booking-time';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -14,14 +15,19 @@ import NotificationItem from "examples/Items/NotificationItem";
 import InitialsAvatar from "components/InitialsAvatar";
 import SoftBadge from "components/SoftBadge";
 
-function NextEvents({ reservations }) {
+function NextEvents({ reservations = [] }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  // Safely grab and display the top 4 upcoming reservations
-  const upcomingReservations = reservations && reservations.length > 0 
-    ? reservations.slice(0, 4) 
-    : [];
+  // The next 4 bookings that are still to come or still running. The server sends every booking
+  // of the listing, oldest first, so this card used to show the 4 OLDEST ones (often completed or
+  // canceled months ago).
+  const now = Date.now();
+  const upcomingReservations = (reservations || [])
+    .filter((r) => !["completed", "canceled", "cancelled", "rejected"].includes((r.status || "").toLowerCase()))
+    .filter((r) => !r.end || new Date(r.end).getTime() >= now)
+    .sort((a, b) => new Date(a.start || 0) - new Date(b.start || 0))
+    .slice(0, 4);
 
   const clickViewHandler = (id) => {
     navigate(`/reservation/detail-reservation/${id}`);
@@ -33,7 +39,11 @@ function NextEvents({ reservations }) {
       case 'active': return 'success';
       case 'pending': return 'warning';
       case 'completed': return 'info';
+      case 'canceled':
       case 'cancelled': return 'error';
+      case 'upcoming': return 'info';
+      case 'ending_today':
+      case 'overdue': return 'warning';
       default: return 'secondary';
     }
   };
@@ -42,7 +52,7 @@ function NextEvents({ reservations }) {
     <Card sx={{ height: "100%" }}>
       <SoftBox pt={3} px={3} pb={1}>
         <SoftTypography variant="h6" fontWeight="bold" color="dark">
-          {t('Upcoming Bookings Matrix')}
+          {t('Upcoming bookings')}
         </SoftTypography>
       </SoftBox>
 
@@ -54,7 +64,8 @@ function NextEvents({ reservations }) {
             try {
               if (reservation.start) {
                 const startDate = parseISO(reservation.start);
-                formattedPeriod = format(startDate, 'dd MMM yyyy HH:mm');
+                // rents.ma bookings have no time (stored at midnight UTC): date only, no fake 01:00
+                formattedPeriod = format(startDate, hasBookingTime(reservation.start) ? 'dd MMM yyyy HH:mm' : 'dd MMM yyyy');
               }
             } catch (err) {
               console.error("Invalid reservation timeframe mapping:", err);
@@ -106,7 +117,7 @@ function NextEvents({ reservations }) {
         ) : (
           <SoftBox py={2} textAlign="center">
             <SoftTypography variant="button" color="text" fontWeight="medium">
-              {t('No upcoming reservations recorded for this asset')}
+              {t('No upcoming bookings for this listing.')}
             </SoftTypography>
           </SoftBox>
         )}
@@ -114,10 +125,6 @@ function NextEvents({ reservations }) {
     </Card>
   );
 }
-
-NextEvents.defaultProps = {
-  reservations: [],
-};
 
 NextEvents.propTypes = {
   reservations: PropTypes.arrayOf(

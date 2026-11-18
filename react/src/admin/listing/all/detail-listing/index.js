@@ -261,6 +261,7 @@ function DetailListing() {
       const statusInfo = STATUS_CONFIG[statusKey] || STATUS_CONFIG.pending;
 
       return {
+        id: String(reservation.id),
         title: `${reservation.name || "Guest"} (${reservation.phone || "N/A"})`,
         start: reservation.reservationstart || reservation.start,
         end: reservation.reservationsend || reservation.end,
@@ -495,8 +496,11 @@ function DetailListing() {
                 initialView="dayGridMonth"
                 initialDate={new Date()}
                 events={calendarEvents}
-                selectable
-                editable
+                // Same as the main reservations calendar: no times on the bars (rents.ma bookings
+                // have none and showed "1a"), and a click opens the booking. Dragging used to move
+                // a booking on screen without saving anything, so it is off.
+                displayEventTime={false}
+                eventClick={(info) => info.event.id && navigate(`/reservation/detail-reservation/${info.event.id}`)}
               />
             </SoftBox>
           </Card>

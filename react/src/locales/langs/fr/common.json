@@ -1019,5 +1019,12 @@
   "ZIP code cannot contain URLs.": "Le code postal ne peut pas contenir de lien.",
   "Zip code is required": "Le code postal est obligatoire",
   "Listing ID": "N° d'annonce",
-  "{{count}} canceled": "{{count}} annulée(s)"
+  "{{count}} canceled": "{{count}} annulée(s)",
+  "Upcoming bookings": "Prochaines réservations",
+  "No upcoming bookings for this listing.": "Aucune réservation à venir pour cette annonce.",
+  "Your reply": "Votre réponse",
+  "Replied": "Répondu",
+  "Needs reply": "À répondre",
+  "{{count}} waiting for your reply": "{{count}} en attente de votre réponse",
+  "When you mark a booking completed, the customer gets an email inviting them to review your listing on rents.ma. You can also send the WhatsApp “Thank you” message from the booking.": "Quand vous marquez une réservation comme terminée, le client reçoit un e-mail l'invitant à laisser un avis sur votre annonce sur rents.ma. Vous pouvez aussi envoyer le message WhatsApp « Merci » depuis la réservation."
 }
