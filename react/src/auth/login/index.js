@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 import Icon from "@mui/material/Icon";
+import Checkbox from "@mui/material/Checkbox";
 import Box from "@mui/material/Box";
 import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
@@ -35,6 +36,8 @@ function Login() {
   const [accessToken, setAccessToken] = useState(null); 
   const [refreshToken, setRefreshToken] = useState(null); 
   const [showPassword, setShowPassword] = useState(false);
+  // Ticked: stay signed in 30 days (the server's session length); unticked: until the browser closes
+  const [keepSignedIn, setKeepSignedIn] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [role, setRole] = useState(null);
 
@@ -88,7 +91,7 @@ function Login() {
       setRefreshToken(response.refresh_token);
 
       if (response.roles[0] === "seller") {
-        authContext.login(response.access_token, response.refresh_token);
+        authContext.login(response.access_token, response.refresh_token, { remember: keepSignedIn });
       } else {
         setIsSubmitting(false);
         setUserId(response.id);
@@ -185,6 +188,13 @@ function Login() {
               )}
             </Box>
 
+            <Box display="flex" alignItems="center" ml={-1} mt={0.5}>
+              <Checkbox id="keep-signed-in" size="small" checked={keepSignedIn} onChange={(e) => setKeepSignedIn(e.target.checked)} />
+              <SoftTypography component="label" htmlFor="keep-signed-in" variant="button" color="text" fontWeight="regular" sx={{ cursor: "pointer", userSelect: "none" }}>
+                {t("Keep me signed in")}
+              </SoftTypography>
+            </Box>
+
             {errors.credentialsErrors && (
               <Box mt={2} p={1.25} borderRadius="md" sx={{ bgcolor: "#fef2f2", border: "1px solid #fecaca" }}>
                 <SoftTypography variant="caption" color="error" fontWeight="medium">
@@ -215,7 +225,7 @@ function Login() {
                     if (inputs.email) {
                       localStorage.setItem("sellerEmail", inputs.email);
                       localStorage.setItem("userID", userId);
-                      authContext.loginseller(accessToken, refreshToken);
+                      authContext.loginseller(accessToken, refreshToken, { remember: keepSignedIn });
                     }
                   }}
                 >
@@ -225,8 +235,7 @@ function Login() {
             )}
           </Box>
 
-          {/* (Facebook / Apple / Google buttons removed: they had no action and did nothing.
-              "Remember me" removed too: it was not used, sign-ins last 30 days.) */}
+          {/* (Facebook / Apple / Google buttons removed: they had no action and did nothing.) */}
           <Box mt={3} pt={2.5} textAlign="center" sx={{ borderTop: "1px solid #f0f2f5" }}>
             <SoftTypography variant="button" color="text" fontWeight="regular">
               {t("New on rents.ma?")}{" "}

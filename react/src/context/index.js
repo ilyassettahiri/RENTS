@@ -100,8 +100,17 @@ export const AuthContextProvider = ({ children }) => {
     checkUserRoleAndRedirect();
   }, [navigate, location.pathname]);
 
-  const login = async (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+  // The cookie expired after 1 day while the server keeps the session 30 days, so sellers had to
+  // sign in every day. "Keep me signed in" (default) -> 30 days; unticked -> until the browser closes.
+  const cookieOptions = (remember = true) => ({
+    sameSite: 'Lax',
+    secure: true,
+    domain: '',
+    ...(remember ? { expires: 30 } : {}),
+  });
+
+  const login = async (newToken, _refreshToken, { remember = true } = {}) => {
+    Cookies.set("authToken", newToken, cookieOptions(remember));
     setIsAuthenticated(true);
 
     const { role } = await fetchUserData();
@@ -112,8 +121,8 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  const loginseller = (newToken) => {
-    Cookies.set("authToken", newToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+  const loginseller = (newToken, _refreshToken, { remember = true } = {}) => {
+    Cookies.set("authToken", newToken, cookieOptions(remember));
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
