@@ -19,17 +19,18 @@ import SoftAvatar from "components/SoftAvatar";
 
 
 function CollapseList({ title, open, image, children, ...rest }) {
+  const { t } = useTranslation();
   const { borderWidth, borderColor } = borders;
 
   return (
-    <SoftBox mb={2} border={`${borderWidth[1]} solid ${borderColor}`} borderRadius={10}>
+    <SoftBox mb={1.5} border={`${borderWidth[1]} solid ${borderColor}`} borderRadius={10}>
       <SoftBox
         {...rest}
         display="flex"
         justifyContent="space-between"
         alignItems="center"
-        p={2}
-        
+        px={1.5}
+        py={1}
         sx={{ cursor: "pointer" }}
       >
         
@@ -37,13 +38,11 @@ function CollapseList({ title, open, image, children, ...rest }) {
             
               
               <SoftBox display="flex" >
-                <SoftBox display="flex" sx={{ mr: 1}} > 
-                
+                {/* smaller icon, centred title (translated: titles were English only) */}
+                <SoftBox display="flex" alignItems="center" sx={{ mr: 1, "& img": { width: "28px !important", height: "28px" } }}>
                   {image}
-                
-
                 </SoftBox>
-                <SoftBox display="flex" sx={{ mt: 1, fontSize: '14px'}} >{title} </SoftBox>
+                <SoftBox display="flex" alignItems="center" sx={{ fontSize: "14px" }}>{typeof title === "string" ? t(title) : title}</SoftBox>
               </SoftBox>
         </SoftTypography>
         
@@ -54,7 +53,7 @@ function CollapseList({ title, open, image, children, ...rest }) {
         </SoftBox>
       </SoftBox>
       <Collapse timeout={10} in={open} >
-        <SoftBox p={1} lineHeight={1} >
+        <SoftBox px={1.5} pb={1.5} pt={0.5} lineHeight={1} >
           <SoftTypography variant="button" color="text" opacity={0.8} fontWeight="regular" >
             {children}
           </SoftTypography>

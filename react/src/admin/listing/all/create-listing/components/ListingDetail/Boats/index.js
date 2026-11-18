@@ -170,7 +170,8 @@ function Boats({ onDataChange, initialState, isOpen }) {
   
 
   return (
-    <SoftBox mt={3}>
+    // Two columns on large screens (one field per tall block made the form very long)
+    <SoftBox mt={3} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 2, alignItems: "start" }}>
 
 
       <CollapseList
