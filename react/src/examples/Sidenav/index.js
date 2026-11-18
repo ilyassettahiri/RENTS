@@ -114,7 +114,14 @@ function Sidenav({
       };
     }
     return route;
-  });
+  })
+    // A section with a single item (Finances > Overview, Store > Detail Store) took an extra
+    // click to open: show it as a direct link to that item instead.
+    .map((route) =>
+      route.type === "collapse" && Array.isArray(route.collapse) && route.collapse.length === 1 && route.collapse[0].route
+        ? { ...route, route: route.collapse[0].route, noCollapse: true, collapse: undefined }
+        : route
+    );
 
   const renderNestedCollapse = (collapse) => {
     return collapse.map(({ name, route, key, href }) =>

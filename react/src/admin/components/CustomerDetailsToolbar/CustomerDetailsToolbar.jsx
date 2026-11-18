@@ -37,7 +37,11 @@ export function CustomerDetailsToolbar({
   title,
   showName = false,
   clickAddHandler,
-  onPrintHandler,
+  // Default as a parameter: React 19 ignores defaultProps, so Print did nothing
+  onPrintHandler = () => window.print(),
+  showPrint = true,
+  onDelete,
+  deleteLabel = "Delete",
 }) {
   const { t } = useTranslation();
   const badgeProps = getStatusBadgeProps(status);
@@ -86,14 +90,16 @@ export function CustomerDetailsToolbar({
       <Stack spacing={1.5} direction="row" alignItems="center">
        
 
-        <SoftButton 
-          variant="gradient" 
-          color="dark" 
-          onClick={onPrintHandler}
-          startIcon={<PrintIcon />}
-        >
-          {t('Print')}
-        </SoftButton>
+        {onDelete && (
+          <SoftButton variant="outlined" color="error" onClick={onDelete}>
+            {t(deleteLabel)}
+          </SoftButton>
+        )}
+        {showPrint && (
+          <SoftButton variant="gradient" color="dark" onClick={onPrintHandler} startIcon={<PrintIcon />}>
+            {t('Print')}
+          </SoftButton>
+        )}
       </Stack>
     </Stack>
   );
@@ -107,10 +113,9 @@ CustomerDetailsToolbar.propTypes = {
   idname: PropTypes.string.isRequired,
   showName: PropTypes.bool,
   customerNumber: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-  clickAddHandler: PropTypes.func.isRequired,
+  clickAddHandler: PropTypes.func,
   onPrintHandler: PropTypes.func,
-};
-
-CustomerDetailsToolbar.defaultProps = {
-  onPrintHandler: () => window.print(),
+  showPrint: PropTypes.bool,
+  onDelete: PropTypes.func,
+  deleteLabel: PropTypes.string,
 };

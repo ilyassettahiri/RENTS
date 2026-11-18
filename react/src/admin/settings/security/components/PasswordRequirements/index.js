@@ -6,11 +6,12 @@ import SoftTypography from "components/SoftTypography";
 function PasswordRequirements() {
   const { t } = useTranslation();
 
+  // The real rule is at least 8 characters (the server's check); the old list said "Min 6"
+  // and asked for a special character the server does not require.
   const passwordRequirements = [
-    t("One special characters"),
-    t("Min 6 characters"),
-    t("One number (2 are recommended)"),
-    t("Change it often"),
+    t("At least 8 characters (required)"),
+    t("Mix letters and numbers, or use a few words together"),
+    t("Don't reuse a password from another website"),
   ];
 
   const renderPasswordRequirements = passwordRequirements.map((item, key) => {
@@ -32,7 +33,7 @@ function PasswordRequirements() {
           {t("Password requirements")}
         </SoftTypography>
         <SoftTypography variant="button" fontWeight="regular" color="text">
-          {t("Please follow this guide for a strong password:")}
+          {t("What makes a good password:")}
         </SoftTypography>
       </SoftBox>
       <SoftBox p={2}>

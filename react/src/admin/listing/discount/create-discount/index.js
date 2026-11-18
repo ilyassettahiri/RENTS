@@ -10,9 +10,11 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import FormField from "admin/components/FormField";
 import { useNavigate } from "react-router-dom";
 import CrudService from "services/cruds-service";
+import { toast } from "components/snackbar";
 
 const CreateDiscount = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [collectionsData, setCollectionsData] = useState([]);
   const [listingsData, setListingsData] = useState([]);
@@ -55,7 +57,7 @@ const CreateDiscount = () => {
 
 
   const [purchaseRequirement, setPurchaseRequirement] = useState({
-    value: "",
+    value: "nominimum", // most codes have no minimum: pre-selected
     error: false,
     textError: "",
   });
@@ -147,7 +149,8 @@ const CreateDiscount = () => {
   
 
   const changeCodeHandler = (e) => {
-    const newValue = e.target.value;
+    // Codes are typed in capitals without spaces (what customers will type at checkout)
+    const newValue = e.target.value.toUpperCase().replace(/\s+/g, "");
     setCode({
       ...code,
       text: newValue,
@@ -402,9 +405,10 @@ const CreateDiscount = () => {
 
       setIsSubmitting(false);
 
-      if (err.response && err.response.data && err.response.data.errors) {
-        setCode({ ...code, error: true, textError: err.response.data.errors[0].detail });
-      }
+      // The HTTP helper throws the response body ({ message, errors }): errors were never shown
+      const detail = err?.errors?.[0]?.detail || (err?.errors?.code ? [].concat(err.errors.code)[0] : "") || err?.message;
+      if (detail) setCode({ ...code, error: true, textError: detail });
+      toast.error(detail ? t(detail) : t("The discount code could not be saved."));
       console.error(err);
     }
 
@@ -418,7 +422,16 @@ const CreateDiscount = () => {
 
   return (
     <>
-      <SoftBox mt={5} mb={10} component="form" method="POST" onSubmit={submitHandler}>
+      <SoftBox mt={3} mb={10} component="form" method="POST" onSubmit={submitHandler}>
+        {/* Title (the form had none) */}
+        <SoftBox mb={1}>
+          <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+            {t("New discount code")}
+          </SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {t("Customers type the code when booking on rents.ma and get the discount on the listings you choose.")}
+          </SoftTypography>
+        </SoftBox>
         <Grid container justifyContent="center">
           <Grid item xs={12} lg={12}>
             <Card sx={{ overflow: "visible", mt: 2, mb: 5 }}>
@@ -428,37 +441,34 @@ const CreateDiscount = () => {
                   <Grid container spacing={3}>
                     <Grid item xs={12} sm={6}>
                       <SoftBox>
-                        <FormField placeholder ="EXAMPLE10"
+                        <FormField placeholder ="SUMMER10"
                           type="text"
-                          label="Code"
+                          label={t("Code")}
                           name="code"
                           value={code.text}
                           onChange={changeCodeHandler}
                           error={code.error}
                         />
-                        {code.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {code.textError}
-                          </SoftTypography>
-                        )}
+                        <SoftTypography variant="caption" color={code.error ? "error" : "text"} display="block" mt={0.5}>
+                          {code.error ? t(code.textError) : t("Letters and numbers, e.g. SUMMER10 or WELCOME15.")}
+                        </SoftTypography>
                       </SoftBox>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
                       <SoftBox>
-                        <FormField placeholder ="10%"
+                        <FormField placeholder ="10"
                           type="text"
-                          label="Discount Value"
+                          inputMode="numeric"
+                          label={t("Discount (%)")}
                           name="discountvalue"
                           value={discountValue.text}
                           onChange={changeDiscountValueHandler}
                           error={discountValue.error}
                         />
-                        {discountValue.error && (
-                          <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {discountValue.textError}
-                          </SoftTypography>
-                        )}
+                        <SoftTypography variant="caption" color={discountValue.error ? "error" : "text"} display="block" mt={0.5}>
+                          {discountValue.error ? t(discountValue.textError) : t("A percentage from 1 to 99. 10 = 10% off.")}
+                        </SoftTypography>
                       </SoftBox>
                     </Grid>
                   </Grid>
@@ -475,14 +485,14 @@ const CreateDiscount = () => {
                             fontWeight="bold"
                             textTransform="capitalize"
                           >
-                            Applies to  <span style={{ color: "red",}}> * </span>
+                            {t("Works on")} <span style={{ color: "red",}}> * </span>
 
                           </SoftTypography>
                         </SoftBox>
                         <SoftSelect
                           options={[
-                            { value: "collection", label: "Specific Collection" },
-                            { value: "product", label: "Specific Product" },
+                            { value: "product", label: t("Specific listings") },
+                            { value: "collection", label: t("All listings in a collection") },
                           ]}
                           
 
@@ -510,7 +520,7 @@ const CreateDiscount = () => {
                       <Grid item xs={12}>
                         <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                           <SoftTypography component="label" variant="caption" fontWeight="bold">
-                            Select Specific Collection 
+                            {t("Choose the collections")} 
                             <span style={{ color: "red",}}> * </span>
 
                           </SoftTypography>
@@ -544,7 +554,7 @@ const CreateDiscount = () => {
                       <Grid item xs={12}>
                         <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                           <SoftTypography component="label" variant="caption" fontWeight="bold">
-                            Select Specific Product
+                            {t("Choose the listings")}
                             <span style={{ color: "red",}}> * </span>
 
                           </SoftTypography>
@@ -582,16 +592,20 @@ const CreateDiscount = () => {
                     fontWeight="bold"
                     textTransform="capitalize"
                   >
-                    Minimum purchase requirements
-                    <span style={{ color: "red",}}> * </span>
+                    {t("Minimum booking amount")}
 
                   </SoftTypography>
                 </SoftBox>
                 <SoftSelect
                   options={[
-                    { value: "nominimum", label: "No minimum requirements" },
-                    { value: "purchaseamount", label: "Minimum purchase amount" },
+                    { value: "nominimum", label: t("No minimum") },
+                    { value: "purchaseamount", label: t("Only from a minimum amount") },
                   ]}
+                  value={
+                    purchaseRequirement.value === "purchaseamount"
+                      ? { value: "purchaseamount", label: t("Only from a minimum amount") }
+                      : { value: "nominimum", label: t("No minimum") }
+                  }
                   onChange={changePurchaseRequirementHandler}
 
                   
@@ -612,8 +626,8 @@ const CreateDiscount = () => {
                 <SoftBox p={3}>
                   <FormField
                     type="text"
-                    placeholder="Minimum purchase amount"
-                    label="Minimum purchase amount"
+                    placeholder="500"
+                    label={t("Minimum booking amount (MAD)")}
                     name="purchaseamount"
                     value={purchaseAmount.value}
                     onChange={changePurchaseAmountHandler}
@@ -628,6 +642,24 @@ const CreateDiscount = () => {
                 </SoftBox>
               )}
             </Card>
+
+            {/* What the code will do, in one sentence */}
+            {code.text && /^[1-9][0-9]?$/.test(discountValue.text) && (
+              <SoftBox p={1.5} mb={1} borderRadius="md" sx={{ bgcolor: "#f0f9ff", border: "1px solid #bae6fd" }}>
+                <SoftTypography variant="button" fontWeight="medium" sx={{ color: "#075985" }}>
+                  {t("Customers who enter {{code}} get {{pct}}% off", { code: code.text, pct: discountValue.text })}
+                  {appliesTo.value === "product" && selectedListings.value.length > 0
+                    ? ` ${t("on {{count}} listing(s)", { count: selectedListings.value.length })}`
+                    : appliesTo.value === "collection" && selectedCollections.value.length > 0
+                    ? ` ${t("on the listings of {{count}} collection(s)", { count: selectedCollections.value.length })}`
+                    : ""}
+                  {purchaseRequirement.value === "purchaseamount" && Number(purchaseAmount.value) > 0
+                    ? ` ${t("for bookings of {{amount}} MAD or more", { amount: purchaseAmount.value })}`
+                    : ""}
+                  .
+                </SoftTypography>
+              </SoftBox>
+            )}
 
             <SoftBox ml="auto" mt={4} mb={2} display="flex" justifyContent="flex-end">
               <SoftBox mx={2}>

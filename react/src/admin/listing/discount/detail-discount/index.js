@@ -29,6 +29,7 @@ import FormField from "admin/components/FormField";
 import { useNavigate, useParams } from "react-router-dom";
 
 import CrudService from "services/cruds-service";
+import { toast } from "components/snackbar";
 
 const DetailDiscount = () => {
   const { id } = useParams();
@@ -36,6 +37,7 @@ const DetailDiscount = () => {
 
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [collectionsData, setCollectionsData] = useState([]);
   const [listingsData, setListingsData] = useState([]);
@@ -239,7 +241,8 @@ const DetailDiscount = () => {
   
 
   const changeCodeHandler = (e) => {
-    const newValue = e.target.value;
+    // Capitals, no spaces (what customers type at checkout)
+    const newValue = e.target.value.toUpperCase().replace(/\s+/g, "");
     setCode({
       ...code,
       text: newValue,
@@ -496,9 +499,10 @@ const DetailDiscount = () => {
 
       setIsSubmitting(false);
 
-      if (err.response && err.response.data && err.response.data.errors) {
-        setCode({ ...code, error: true, textError: err.response.data.errors[0].detail });
-      }
+      // The HTTP helper throws the response body ({ message, errors }): errors were never shown
+      const detail = err?.errors?.[0]?.detail || (err?.errors?.code ? [].concat(err.errors.code)[0] : "") || err?.message;
+      if (detail) setCode({ ...code, error: true, textError: detail });
+      toast.error(detail ? t(detail) : t("The discount code could not be saved."));
       console.error(err);
     }
 
@@ -511,7 +515,7 @@ const DetailDiscount = () => {
 
 
   const clickDeleteHandler = async () => {
-    const isConfirmed = window.confirm("Are you sure you want to delete this listing?");
+    const isConfirmed = window.confirm(t("Delete this discount code? Customers will no longer be able to use it."));
   
     if (!isConfirmed) {
       // If the user cancels, stop the function execution
@@ -523,10 +527,11 @@ const DetailDiscount = () => {
       await CrudService.deleteDiscount(id);
       
       // Navigate after successful deletion
-      navigate("/listing/create-listing");
+      toast.success(t("Discount code deleted"));
+      navigate("/listing/discount"); // it went to "Create listing"
     } catch (error) {
-      console.error('Failed to delete listing:', error);
-      // You can show an error message here if needed
+      console.error('Failed to delete discount:', error);
+      toast.error(t("The discount code could not be deleted."));
     }
   };
 
@@ -582,9 +587,12 @@ const DetailDiscount = () => {
             customerNumber={id}
             createdAt={data.created_at || ''}
             status={data.status || ''}
-            title="Delete Discount"
-            idname="Discount"
-            clickAddHandler={clickDeleteHandler}
+            title={code.text || t("Discount code")}
+            idname="Discount code"
+            showName
+            onDelete={clickDeleteHandler}
+            deleteLabel="Delete code"
+            showPrint={false}
             statusOptions={[
               { value: 'pending', label: 'Pending' },
               { value: 'active', label: 'Active' },
@@ -616,9 +624,9 @@ const DetailDiscount = () => {
                               <Grid container spacing={3}>
                                 <Grid item xs={12} sm={6}>
                                   <SoftBox>
-                                    <FormField placeholder ="EXAMPLE10"
+                                    <FormField placeholder ="SUMMER10"
                                       type="text"
-                                      label="Code"
+                                      label={t("Code")}
                                       name="code"
                                       value={code.text}
                                       onChange={changeCodeHandler}
@@ -634,9 +642,9 @@ const DetailDiscount = () => {
 
                                 <Grid item xs={12} sm={6}>
                                   <SoftBox>
-                                    <FormField placeholder ="10%"
+                                    <FormField placeholder ="10"
                                       type="text"
-                                      label="Discount Value"
+                                      label={t("Discount (%)")}
                                       name="discountvalue"
                                       value={discountValue.text}
                                       onChange={changeDiscountValueHandler}
@@ -663,17 +671,17 @@ const DetailDiscount = () => {
                                         fontWeight="bold"
                                         textTransform="capitalize"
                                       >
-                                        Applies to  <span style={{ color: "red",}}> * </span>
+                                        {t("Works on")} <span style={{ color: "red",}}> * </span>
 
                                       </SoftTypography>
                                     </SoftBox>
                                     <SoftSelect
 
-                                      value={{ value: appliesTo.value, label: appliesTo.value  }}
+                                      value={appliesTo.value ? { value: appliesTo.value, label: appliesTo.value === "collection" ? t("All listings in a collection") : t("Specific listings") } : null}
 
                                       options={[
-                                        { value: "collection", label: "Specific Collection" },
-                                        { value: "product", label: "Specific Product" },
+                                        { value: "product", label: t("Specific listings") },
+                                        { value: "collection", label: t("All listings in a collection") },
                                       ]}
                                       
 
@@ -701,7 +709,7 @@ const DetailDiscount = () => {
                                   <Grid item xs={12}>
                                     <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                                       <SoftTypography component="label" variant="caption" fontWeight="bold">
-                                        Select Specific Collection 
+                                        {t("Choose the collections")} 
                                         <span style={{ color: "red",}}> * </span>
 
                                       </SoftTypography>
@@ -735,7 +743,7 @@ const DetailDiscount = () => {
                                   <Grid item xs={12}>
                                     <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
                                       <SoftTypography component="label" variant="caption" fontWeight="bold">
-                                        Select Specific Product
+                                        {t("Choose the listings")}
                                         <span style={{ color: "red",}}> * </span>
 
                                       </SoftTypography>
@@ -773,18 +781,18 @@ const DetailDiscount = () => {
                                 fontWeight="bold"
                                 textTransform="capitalize"
                               >
-                                Minimum purchase requirements
+                                {t("Minimum booking amount")}
                                 <span style={{ color: "red",}}> * </span>
 
                               </SoftTypography>
                             </SoftBox>
                             <SoftSelect
 
-                              value={{ value: purchaseRequirement.value, label: purchaseRequirement.value  }}
+                              value={{ value: purchaseRequirement.value || "nominimum", label: purchaseRequirement.value === "purchaseamount" ? t("Only from a minimum amount") : t("No minimum") }}
 
                               options={[
-                                { value: "nominimum", label: "No minimum requirements" },
-                                { value: "purchaseamount", label: "Minimum purchase amount" },
+                                { value: "nominimum", label: t("No minimum") },
+                                { value: "purchaseamount", label: t("Only from a minimum amount") },
                               ]}
                               onChange={changePurchaseRequirementHandler}
 
@@ -806,8 +814,8 @@ const DetailDiscount = () => {
                             <SoftBox p={3}>
                               <FormField
                                 type="text"
-                                placeholder="Minimum purchase amount"
-                                label="Minimum purchase amount"
+                                placeholder="500"
+                                label={t("Minimum booking amount (MAD)")}
                                 name="purchaseamount"
                                 value={purchaseAmount.value}
                                 onChange={changePurchaseAmountHandler}

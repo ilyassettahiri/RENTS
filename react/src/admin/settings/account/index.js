@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useContext } from "react";
 import { AuthContext } from "context";
+import { useLocation } from "react-router-dom";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
@@ -17,6 +18,23 @@ import DeleteAccount from "admin/settings/account/components/DeleteAccount";
 import AuthService from "services/auth-service";
 
 function Account() {
+  // Links like /settings/account#sessions (from Security > Manage devices): scroll to that
+  // section once it is on the page (the browser can't: the sections load after the page).
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return undefined;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const el = document.getElementById(hash.slice(1));
+      tries += 1;
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        clearInterval(timer);
+      } else if (tries > 20) clearInterval(timer);
+    }, 150);
+    return () => clearInterval(timer);
+  }, [hash]);
+
   const [user, setUser] = useState({
     id: '',
     name: '',

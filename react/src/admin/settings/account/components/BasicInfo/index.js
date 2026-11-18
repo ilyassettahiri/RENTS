@@ -13,6 +13,7 @@ import SoftButton from "components/SoftButton";
 import FormField from "admin/components/FormField";
 import AuthService from "services/auth-service";
 import CrudService from "services/cruds-service";
+import { toast } from "components/snackbar";
 
 function BasicInfo({ user }) {
 
@@ -285,14 +286,14 @@ function BasicInfo({ user }) {
         setPhoneNumber({
           ...phoneNumber,
           text: newValue,
-          error: newValue.trim().length < 1 || !/^\d+$/.test(newValue) || newValue.length < 10 || newValue.length > 15,
+          error: newValue.trim().length < 1 || !/^\+?[\d\s\-()]+$/.test(newValue) || newValue.replace(/\D/g, "").length < 9 || newValue.replace(/\D/g, "").length > 15,
           textError:
             newValue.trim().length < 1
               ? "The Phone Number is required."
-              : !/^\d+$/.test(newValue)
-              ? "The Phone Number must contain only numbers."
-              : newValue.length < 10 || newValue.length > 15
-              ? "The Phone Number must be between 10 and 15 digits."
+              : !/^\+?[\d\s\-()]+$/.test(newValue)
+              ? "Use digits, with an optional + and country code (e.g. +212 6 12 34 56 78)."
+              : newValue.replace(/\D/g, "").length < 9 || newValue.replace(/\D/g, "").length > 15
+              ? "The phone number must have 9 to 15 digits."
               : "",
         });
       };
@@ -377,8 +378,8 @@ function BasicInfo({ user }) {
         setBirthday({
           ...birthday,
           text: formattedDate,
-          error: !formattedDate,
-          textError: !formattedDate ? "The Birthday is required." : "",
+          error: false, // optional
+          textError: "",
         });
       };
       
@@ -408,22 +409,6 @@ function BasicInfo({ user }) {
       };
       
 
-      const changePhoneHandler = (e) => {
-        const newValue = e.target.value;
-        setPhoneNumber({
-          ...phone,
-          text: newValue,
-          error: newValue.trim().length < 1 || !/^\d+$/.test(newValue) || newValue.length < 10 || newValue.length > 15,
-          textError:
-            newValue.trim().length < 1
-              ? "The Phone is required"
-              : !/^\d+$/.test(newValue)
-              ? "The Phone must contain only numbers"
-              : newValue.length < 10 || newValue.length > 15
-              ? "The Phone must be between 10 and 15 digits"
-              : "",
-        });
-      };
 
 
 
@@ -511,9 +496,9 @@ function BasicInfo({ user }) {
       // Phone Number validation
       if (
         phoneNumber.text.trim().length === 0 ||
-        !/^\d+$/.test(phoneNumber.text) ||
-        phoneNumber.text.length < 10 ||
-        phoneNumber.text.length > 15
+        !/^\+?[\d\s\-()]+$/.test(phoneNumber.text) ||
+        phoneNumber.text.replace(/\D/g, "").length < 9 ||
+        phoneNumber.text.replace(/\D/g, "").length > 15
       ) {
         setPhoneNumber({
           ...phoneNumber,
@@ -521,9 +506,9 @@ function BasicInfo({ user }) {
           textError:
             phoneNumber.text.trim().length === 0
               ? "The Phone Number is required."
-              : !/^\d+$/.test(phoneNumber.text)
-              ? "The Phone Number must contain only numbers."
-              : "The Phone Number must be between 10 and 15 digits.",
+              : !/^\+?[\d\s\-()]+$/.test(phoneNumber.text)
+              ? "Use digits, with an optional + and country code (e.g. +212 6 12 34 56 78)."
+              : "The phone number must have 9 to 15 digits.",
         });
         setIsSubmitting(false);
         return;
@@ -533,7 +518,6 @@ function BasicInfo({ user }) {
 
       // Street Address validation
       if (
-        streetAddress.text.trim().length === 0 ||
         streetAddress.text.length > 255 ||
         /https?:\/\/[^\s]+/.test(streetAddress.text)
       ) {
@@ -554,7 +538,7 @@ function BasicInfo({ user }) {
       }
 
       // City validation
-      if (city.text.trim().length === 0 || city.text.length > 255 || /https?:\/\/[^\s]+/.test(city.text)) {
+      if (city.text.length > 255 || /https?:\/\/[^\s]+/.test(city.text)) {
         setCity({
           ...city,
           error: true,
@@ -572,7 +556,7 @@ function BasicInfo({ user }) {
       }
 
       // Zip Code validation
-      if (zipCode.text.trim().length === 0 || zipCode.text.length > 255) {
+      if (zipCode.text.length > 255) {
         setZipCode({
           ...zipCode,
           error: true,
@@ -606,7 +590,8 @@ function BasicInfo({ user }) {
       }
 
       // Birthday validation
-      if (!birthday.text || new Date(birthday.text) > new Date()) {
+      // optional (the server accepts it empty); only a future date is refused
+      if (birthday.text && new Date(birthday.text) > new Date()) {
         setBirthday({
           ...birthday,
           error: true,
@@ -628,7 +613,13 @@ function BasicInfo({ user }) {
         firstName: firstName.text,
         lastName: lastName.text,
         emailAddress: email.text,
-        phoneNumber: phoneNumber.text,
+        // stored like everywhere else: +212612345678 (no spaces; a local 06... gets +212)
+        phoneNumber: (() => {
+          let p = phoneNumber.text.replace(/[^\d+]/g, "");
+          if (p.startsWith("00")) p = `+${p.slice(2)}`;
+          else if (/^0\d{9}$/.test(p)) p = `+212${p.slice(1)}`;
+          return p;
+        })(),
         birthday: birthday.text ? format(new Date(birthday.text), 'yyyy-MM-dd') : null,
         gender: gender.text,
         streetAddress: streetAddress.text,
@@ -649,6 +640,12 @@ function BasicInfo({ user }) {
 
       setIsSubmitting(false);
 
+      // Say why (it only went to the console): e.g. the email is already used by another account
+      {
+        const fe = error?.errors || {};
+        const first = Object.values(fe).flat()[0];
+        toast.error(first ? t(first) : error?.message ? t(error.message) : t("Your profile could not be saved."));
+      }
       console.error("Failed to update profile:", error);
     }
 
@@ -780,14 +777,8 @@ function BasicInfo({ user }) {
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormField
-              label={t("Confirmation Email")}
-              placeholder="Eg: example@email.com"
-              inputProps={{ type: "email" }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <FormField
               label={t("Address")}
+              required={false}
               placeholder="Eg: your address"
     
               name="streetAddress"
@@ -829,6 +820,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={5}>
             <FormField
               label={t("City")}
+              required={false}
               placeholder="Eg: Marrakech"
               name="city"
               value={city.text}
@@ -848,6 +840,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} md={2}>
             <FormField
               label={t("Zip")}
+              required={false}
               placeholder="Eg: 40000"
               name="zipCode"
               value={zipCode.text}

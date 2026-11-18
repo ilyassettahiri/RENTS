@@ -104,6 +104,10 @@ function ChangePassword() {
       confirmNewPassword: validateField("confirmNewPassword", formValues.confirmNewPassword),
     };
 
+    // Same rule as the server: at least 8 characters (it failed later with a misleading message)
+    if (!tempErrors.newPassword && formValues.newPassword.length < 8) {
+      tempErrors.newPassword = t("Use at least 8 characters.");
+    }
     // Check matching passwords
     if (!tempErrors.newPassword && !tempErrors.confirmNewPassword) {
       if (formValues.newPassword !== formValues.confirmNewPassword) {
@@ -141,6 +145,12 @@ function ChangePassword() {
       }
     } catch (error) {
       console.error("Failed to change password:", error);
+      // Say why: wrong current password, or the server's rule (it always said "verify your current password")
+      if (isMounted.current && /old password/i.test(String(error?.error || error?.message || ""))) {
+        setErrors((prev) => ({ ...prev, oldPassword: t("Your current password is incorrect.") }));
+      } else if (isMounted.current && error?.errors?.newPassword) {
+        setErrors((prev) => ({ ...prev, newPassword: t([].concat(error.errors.newPassword)[0]) }));
+      }
       if (isMounted.current) {
         setNotification({
           value: true,

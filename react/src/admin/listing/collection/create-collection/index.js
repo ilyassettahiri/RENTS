@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import Icon from "@mui/material/Icon";
+import SoftSelect from "components/SoftSelect";
+import HttpService from "services/http.service";
+import { toast } from "components/snackbar";
 import { useNavigate } from "react-router-dom";
 
 // @mui material components
@@ -35,6 +40,12 @@ export {
 
 const CreateCollection = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  // Which listings are in the collection (nothing could set this before: collections stayed empty)
+  const { data: listingsData } = useQuery({ queryKey: ["listings"], queryFn: () => CrudService.getListings() });
+  const listingOptions = (listingsData?.data || []).map((l) => ({ value: String(l.id), label: l.attributes?.title || `#${l.id}` }));
+  const [chosenListings, setChosenListings] = useState([]);
+
 
   
   const [name, setName] = useState({
@@ -164,10 +175,10 @@ const CreateCollection = () => {
         error: true,
         textError:
           name.text.trim().length < 1
-            ? "The Store Name is Required."
+            ? "The collection name is required."
             : name.text.length > 255
             ? "The Name cannot exceed 255 characters."
-            : "The Store Name cannot contain a URL.",
+            : "The collection name cannot contain a URL.",
       });
       return;
     }
@@ -211,16 +222,25 @@ const CreateCollection = () => {
 
 
     try {
-      await CrudService.createCollection(formData);
+      const created = await CrudService.createCollection(formData);
+      const newId = created?.data?.id;
+      if (newId && chosenListings.length) {
+        try {
+          await HttpService.put(`seller-collections/${newId}/listings`, { listing_ids: chosenListings.map((o) => Number(o.value)) });
+        } catch (e) {
+          toast.error(t("The collection was created, but its listings could not be saved. Add them from the collection page."));
+        }
+      }
       navigate("/listing/collection", {
         state: { value: true, text: "The Collection was successfully created" },
       });
     } catch (err) {
       setIsSubmitting(false);
 
-      if (err.hasOwnProperty("errors")) {
+      if (err?.errors?.[0]?.detail) {
         setName({ ...name, error: true, textError: err.errors[0].detail });
       }
+      toast.error(err?.errors?.[0]?.detail || err?.message || t("The collection could not be saved."));
       console.error(err);
     }
 
@@ -230,7 +250,15 @@ const CreateCollection = () => {
 
   return (
     <>
-      <SoftBox mt={5} mb={9}>
+      <SoftBox mt={3} mb={9}>
+        <SoftBox mb={2}>
+          <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+            {t("New collection")}
+          </SoftTypography>
+          <SoftTypography variant="button" color="text" fontWeight="regular">
+            {t("Group listings, e.g. \"Scooters with surf rack\". You can use a collection for a discount code.")}
+          </SoftTypography>
+        </SoftBox>
 
 
 
@@ -243,8 +271,8 @@ const CreateCollection = () => {
                   <SoftBox p={1}>
                     <FormField
                       type="text"
-                      label="Name"
-                      placeholder="Newest "
+                      label={t("Name")}
+                      placeholder={t("e.g. Scooters with surf rack")}
 
                       name="name"
                       value={name.text}
@@ -281,6 +309,24 @@ const CreateCollection = () => {
                     )}
                   </SoftBox>
 
+                  <SoftBox mt={3}>
+                    <SoftBox mb={1} ml={0.5} lineHeight={0} display="inline-block">
+                      <SoftTypography component="label" variant="caption" fontWeight="bold">
+                        {t("Listings in this collection")} ({t("optional")})
+                      </SoftTypography>
+                    </SoftBox>
+                    <SoftSelect
+                      isMulti
+                      options={listingOptions}
+                      value={chosenListings}
+                      onChange={(opts) => setChosenListings(opts || [])}
+                      placeholder={t("Choose listings...")}
+                    />
+                    <SoftTypography variant="caption" color="text" display="block" mt={0.5}>
+                      {t("A listing can be in one collection at a time. You can change this later.")}
+                    </SoftTypography>
+                  </SoftBox>
+
                 </SoftBox>
               </SoftBox>
             </Card>
@@ -299,13 +345,13 @@ const CreateCollection = () => {
                           })
                         }
                       >
-                        Back
+                        {t("Back")}
                       </SoftButton>
                     </SoftBox>
                     <SoftButton variant="gradient" color="info" size="small" type="submit"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Saving..." : "Save"}
+                      {isSubmitting ? t("Saving...") : t("Create collection")}
                     </SoftButton>
                   </SoftBox>
 
@@ -358,14 +404,13 @@ const CreateCollection = () => {
                           width="100%"
                         />
                       ) : (
-                        <SoftBox
-                          component="img"
-                          src={curved9}
-                          alt="Product Image"
-                          borderRadius="lg"
-                          shadow="lg"
-                          width="100%"
-                        />
+                        // No stock picture (it looked like an image was already chosen)
+                        <SoftBox py={5} display="flex" flexDirection="column" alignItems="center" gap={1} color="text">
+                          <Icon sx={{ fontSize: "40px !important", color: "#8392ab" }}>add_photo_alternate</Icon>
+                          <SoftTypography variant="button" fontWeight="medium">
+                            {t("Click to add a cover image")}
+                          </SoftTypography>
+                        </SoftBox>
                       )}
                       <IconButton
                         color="primary"

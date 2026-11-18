@@ -278,6 +278,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('seller-reservations/{id}', [\App\Http\Controllers\Api\V2\Admin\ReservationC\SellerReservationController::class, 'update']);
     Route::get('finance-overview', [\App\Http\Controllers\Api\V2\Admin\FinanceC\FinanceOverviewController::class, 'index']);
     Route::patch('collections/{id}/status', [CollectionController::class, 'updateStatus']);
+    Route::put('seller-collections/{id}/listings', [\App\Http\Controllers\Api\V2\Admin\CollectionC\CollectionListingsController::class, 'update']);
     Route::patch('listings/{id}/status', [DetailListingController::class, 'updateStatus']);
     Route::patch('discounts/{id}/status', [DiscountController::class, 'updateStatus']);
     Route::delete('deletediscounts/{id}', [DiscountController::class, 'delete']);

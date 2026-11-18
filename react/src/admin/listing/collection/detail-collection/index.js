@@ -13,7 +13,10 @@ import { useTranslation } from 'react-i18next';
 import SoftButton from "components/SoftButton";
 import SoftTypography from "components/SoftTypography";
 import SoftEditor from "components/MDEditor";
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import SoftSelect from "components/SoftSelect";
+import HttpService from "services/http.service";
+import { toast } from "components/snackbar";
 import { format } from 'date-fns';
 
 import Menu from "@mui/material/Menu";
@@ -59,6 +62,7 @@ const DetailCollection = () => {
   const navigate = useNavigate();
 
 
+  const { t } = useTranslation();
   const [data, setData] = useState(null);
 
 
@@ -121,6 +125,27 @@ const DetailCollection = () => {
       }
     }, [collectionData]);
 
+  // Choose which listings are in this collection (nothing could set this before)
+  const queryClient = useQueryClient();
+  const { data: allListingsData } = useQuery({ queryKey: ["listings"], queryFn: () => CrudService.getListings() });
+  const listingOptions = (allListingsData?.data || []).map((l) => ({ value: String(l.id), label: l.attributes?.title || `#${l.id}` }));
+  const [chosenListings, setChosenListings] = useState(null); // null = not edited yet: show the current ones
+  const currentListings = (collectionData?.data?.attributes?.listings || []).map((l) => ({ value: String(l.id), label: l.title }));
+  const [savingListings, setSavingListings] = useState(false);
+  const saveListings = async () => {
+    setSavingListings(true);
+    try {
+      await HttpService.put(`seller-collections/${id}/listings`, { listing_ids: (chosenListings ?? currentListings).map((o) => Number(o.value)) });
+      toast.success(t("Collection listings saved"));
+      setChosenListings(null);
+      queryClient.invalidateQueries({ queryKey: ["collection", id] });
+    } catch (e) {
+      toast.error(e?.message ? t(e.message) : t("The listings could not be saved."));
+    } finally {
+      setSavingListings(false);
+    }
+  };
+
   // Memoize the table data for listings
   const tableData = useMemo(() => {
     if (!collectionData) return [];
@@ -182,11 +207,12 @@ const DetailCollection = () => {
   };
 
   const clickDeleteHandler = async () => {
-    const isConfirmed = window.confirm("Are you sure you want to delete this listing?");
+    const isConfirmed = window.confirm(t("Delete this collection? Its listings are kept, they just leave the collection."));
     if (!isConfirmed) return;
 
     try {
       await CrudService.deleteCollection(id);
+      toast.success(t("Collection deleted"));
       navigate("/listing/collection");
     } catch (error) {
       console.error('Failed to delete listing:', error);
@@ -418,9 +444,12 @@ const DetailCollection = () => {
             customerNumber={id}
             createdAt={collectionData?.data?.attributes?.created_at || ''}
             status={collectionData?.data?.attributes?.status || ''}
-            title="Delete Collection"
+            title={collectionData?.data?.attributes?.name || t("Collection")}
             idname="Collection"
-            clickAddHandler={clickDeleteHandler}
+            showName
+            onDelete={clickDeleteHandler}
+            deleteLabel="Delete collection"
+            showPrint={false}
             statusOptions={[
               { value: 'pending', label: 'Pending' },
               { value: 'active', label: 'Active' },
@@ -516,7 +545,28 @@ const DetailCollection = () => {
                   </SoftBox>
 
 
-            <Card sx={{ mt:5 }}>
+            <Card sx={{ mt: 5, p: 2.5, overflow: "visible" }}>
+              <SoftTypography variant="h6" fontWeight="bold">
+                {t("Listings in this collection")}
+              </SoftTypography>
+              <SoftTypography variant="caption" color="text" display="block" mb={1.5}>
+                {t("A listing can be in one collection at a time. Adding it here moves it from another collection.")}
+              </SoftTypography>
+              <SoftSelect
+                isMulti
+                options={listingOptions}
+                value={chosenListings ?? currentListings}
+                onChange={(opts) => setChosenListings(opts || [])}
+                placeholder={t("Choose listings...")}
+              />
+              <SoftBox display="flex" justifyContent="flex-end" mt={1.5}>
+                <SoftButton variant="gradient" color="info" size="small" onClick={saveListings} disabled={savingListings || chosenListings === null}>
+                  {savingListings ? t("Saving...") : t("Save listings")}
+                </SoftButton>
+              </SoftBox>
+            </Card>
+
+            <Card sx={{ mt: 3 }}>
 
               {isCollectionLoading ? (
                 <TableSkeleton rows={5} columns={5} />  
