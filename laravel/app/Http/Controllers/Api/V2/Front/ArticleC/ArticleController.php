@@ -38,6 +38,10 @@ class ArticleController extends JsonApiController
     public function index(JsonApiRoute $route, Store $store)
     {
         $user = Auth::user();
+        // Public route: a visitor who isn't signed in has nothing here (it crashed with a 500)
+        if (!$user) {
+            return response()->json(['data' => []]);
+        }
         $collections = Collection::where('user_id', $user->id)->get();
 
 

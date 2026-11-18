@@ -40,7 +40,8 @@ class TermConditionController extends JsonApiController
 
 
                     // Format about data
-                    $policypageData = [
+                    // No policy page row yet: answer without it (it crashed with a 500)
+                    $policypageData = !$policypage ? null : [
                         'type' => 'policypage',
                         'id' => $policypage->id,
                         'attributes' => [

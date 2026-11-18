@@ -95,7 +95,8 @@ class AboutController extends JsonApiController
 
 
             // Format about data
-            $aboutData = [
+            // No "about" row yet: answer without it (it crashed with a 500 on every visit)
+            $aboutData = !$about ? null : [
                 'type' => 'about',
                 'id' => $about->id,
                 'attributes' => [

@@ -352,21 +352,25 @@ JsonApiRoute::server('v2')
     ->prefix('v2')
     ->middleware('public.listings')
     ->resources(function (ResourceRegistrar $server) {
+        // Content pages are read-only here. Their controllers' store/update methods (copied from
+        // the collections controller) had no sign-in check and edited any seller's collection
+        // (PATCH /abouts/{id}, /articles/{id}, /blogs/{id}, /faqs/{id}, /cancelleds/{id},
+        // /termconditions/{id}). The site only reads them; the contact form still posts to contacts.
         $server->resource('categories', JsonApiController::class);
         $server->resource('items', JsonApiController::class);
         $server->resource('tags', JsonApiController::class);
-        $server->resource('abouts', AboutController::class);
-        $server->resource('articles', ArticleController::class);
-        $server->resource('blogs', BlogController::class);
+        $server->resource('abouts', AboutController::class)->only('index', 'show');
+        $server->resource('articles', ArticleController::class)->only('index', 'show');
+        $server->resource('blogs', BlogController::class)->only('index', 'show');
         $server->resource('contacts', ContactController::class);
-        $server->resource('faqs', FaqController::class);
-        $server->resource('cancelleds', CancelledController::class);
+        $server->resource('faqs', FaqController::class)->only('index', 'show');
+        $server->resource('cancelleds', CancelledController::class)->only('index', 'show');
 
         $server->resource('homes', HomeController::class);
         $server->resource('listingfronts', ListingFrontController::class);
 
         $server->resource('stores', StoreController::class);
-        $server->resource('termconditions', TermConditionController::class);
+        $server->resource('termconditions', TermConditionController::class)->only('index', 'show');
         $server->resource('thankyous', ThankYouController::class);
         // Read-only: store/update had no auth check, so anyone could rename any seller's
         // collection or replace its picture (PATCH /pricings/{id}). Nothing on the site uses them.
@@ -402,17 +406,15 @@ Route::prefix('v2')->middleware('public.listings')->group(function () {
     // Localized geo-searches
     Route::get('search/{city}', [SearchController::class, 'getSearchCity']);
     Route::get('search/{city}/{category}', [SearchController::class, 'getSearchCategory']);
-    Route::get('search/{city}/{category}/{type}', [SearchController::class, 'getSearchType']);
 
     Route::get('searchactivitie/{city}', [SearchActivitieController::class, 'getSearchActivitieCity']);
-    Route::get('searchactivitie/{city}/{type}', [SearchActivitieController::class, 'getSearchActivitieType']);
 
     Route::get('searchtour/{city}', [SearchTourController::class, 'getSearchTourCity']);
-    Route::get('searchtour/{city}/{type}', [SearchTourController::class, 'getSearchTourType']);
 
 
     Route::get('searchservice/{city}', [SearchServiceController::class, 'getSearchServiceCity']);
-    Route::get('searchservice/{city}/{type}', [SearchServiceController::class, 'getSearchServiceType']);
+    // The search{,activitie,tour,service}/{city}/.../{type} routes were removed: their controller
+    // methods don't exist (every call was a 500) and nothing on the site uses them.
 
     // Catalog details & profiles
     Route::get('listings/{category}/{url}', [ListingFrontController::class, 'getListingsFront']);

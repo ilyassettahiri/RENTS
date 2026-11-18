@@ -123,7 +123,7 @@
             @elseif($status === 'overdue')
                 <h2>Vehicle Not Returned ⚠️</h2>
                 <p>Hello Host,</p>
-                <p>Booking <strong>#{{ $reservation->id }}</strong> for <strong>{{ $reservation->listing->title ?? 'your vehicle' }}</strong> was due back on <strong>{{ \Carbon\Carbon::parse($reservation->reservationsend, 'UTC')->setTimezone('Africa/Casablanca')->format('d/m/Y H:i') }}</strong> and is not marked as returned.</p>
+                <p>Booking <strong>#{{ $reservation->id }}</strong> for <strong>{{ $reservation->listing->title ?? 'your vehicle' }}</strong> was due back on <strong>{{ \App\Support\BookingTime::format($reservation->reservationsend, 'd/m/Y', ' H:i') }}</strong> and is not marked as returned.</p>
                 <p>Please contact the customer{{ $reservation->phone ? ' (' . $reservation->phone . ')' : '' }}. When the vehicle is back, open the booking in your dashboard and tap <strong>Complete</strong>. If you agreed on an extension, edit the booking's return date instead.</p>
                 <p><a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}">Open booking #{{ $reservation->id }}</a></p>
 
@@ -150,11 +150,11 @@
                 </div>
                 <div class="details-row">
                     <span class="label">Start Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">End Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
                 </div>
             </div>
 

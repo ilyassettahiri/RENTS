@@ -107,11 +107,11 @@
                 </tr>
                 <tr>
                     <td class="label">Start Date</td>
-                    <td class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart)->format('M d, Y - H:i') }}</td>
+                    <td class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</td>
                 </tr>
                 <tr>
                     <td class="label">End Date</td>
-                    <td class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend)->format('M d, Y - H:i') }}</td>
+                    <td class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</td>
                 </tr>
                 <tr>
                     <td class="label">Payment Method</td>

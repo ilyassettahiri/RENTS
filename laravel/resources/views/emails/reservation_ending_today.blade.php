@@ -121,13 +121,13 @@
                 @if(isset($reservation->reservationstart))
                 <div class="details-row">
                     <span class="label">Check-In:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart)->format('M d, Y') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart, 'M d, Y', '') }}</span>
                 </div>
                 @endif
                 @if(isset($reservation->reservationsend))
                 <div class="details-row">
                     <span class="label">Check-Out (Today):</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend)->format('M d, Y') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend, 'M d, Y', '') }}</span>
                 </div>
                 @endif
             </div>

@@ -113,11 +113,11 @@
                 </div>
                 <div class="details-row">
                     <span class="label">Start Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationstart, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">End Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($reservation->reservationsend, 'UTC')->timezone('Africa/Casablanca')->format('M d, Y · H:i') }}</span>
+                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
                 </div>
             </div>
 
