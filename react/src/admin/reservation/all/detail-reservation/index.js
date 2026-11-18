@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState, useMemo, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { format, differenceInDays } from 'date-fns';
@@ -39,6 +39,7 @@ import printRentalSlip from "utils/print-rental-slip";
 
 function DetailReservation() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const { id } = useParams();
   const queryClient = useQueryClient();
 
@@ -205,6 +206,21 @@ function DetailReservation() {
           status={localStatus || attributes.status}
           onChangeStatus={handleStatusChange}
           onEdit={handleOpenDialog}
+          onBookAgain={() =>
+            navigate("/reservation/create-reservation", {
+              state: {
+                // same customer and vehicle; the seller picks the new dates
+                customer: {
+                  first_name: attributes.first_name || (attributes.name || "").split(" ")[0] || "",
+                  last_name: attributes.last_name || (attributes.name || "").split(" ").slice(1).join(" "),
+                  phone: attributes.phone || "",
+                  email: attributes.email || "",
+                  nationality: attributes.nationality || "",
+                },
+                booking: { listing_id: attributes.listing_id ? String(attributes.listing_id) : "" },
+              },
+            })
+          }
           statusOptions={[
             { value: 'pending', label: t('Pending') },
             { value: 'active', label: t('Active') },

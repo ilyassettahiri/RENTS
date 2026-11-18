@@ -168,7 +168,16 @@ function ListReservation() {
   const unpaidTotal = unpaidRows.reduce((s, r) => s + r.due, 0);
   const byStatus =
     statusFilter === 'all' ? periodRows : statusFilter === 'unpaid' ? unpaidRows : periodRows.filter((r) => r.status === statusFilter);
-  const dataFiltered = applyFilter({ inputData: byStatus, filters: filters.state });
+  // Useful order per tab (rows came in creation order): next pickups / returns first for bookings
+  // in progress, oldest debt first for Unpaid, most recent first for the rest.
+  const time = (iso) => (iso ? new Date(iso).getTime() : 0);
+  const sortedByTab = [...byStatus].sort((x, y) => {
+    if (['upcoming', 'pending', 'starting_today'].includes(statusFilter)) return time(x.reservationStart) - time(y.reservationStart);
+    if (['active', 'ending_today', 'overdue'].includes(statusFilter)) return time(x.reservationEnd) - time(y.reservationEnd);
+    if (statusFilter === 'unpaid') return time(x.reservationStart) - time(y.reservationStart);
+    return time(y.reservationStart) - time(x.reservationStart);
+  });
+  const dataFiltered = applyFilter({ inputData: sortedByTab, filters: filters.state });
 
   // "Export (Excel)": the bookings in the selected status tab, with what accounting needs
   // (customer contact, dates in Morocco time, total / paid / still to pay, payment method).
@@ -178,7 +187,7 @@ function ListReservation() {
     const byId = new Map((listingsData?.data || []).map((r) => [String(r.attributes?.id || r.id), r.attributes || {}]));
     const payLabel = { ondelivery: t('Cash at pickup'), bank_transfer: t('Bank transfer'), creditcard: t('Card'), cmi: t('Card') };
     const statusLabel = (st) => (st ? t(st.replace('_', ' ').replace(/^\w/, (c) => c.toUpperCase())) : '');
-    const rows = byStatus.map((r) => {
+    const rows = sortedByTab.map((r) => { // same order as the list
       const a = byId.get(String(r.id)) || {};
       const total = Number(a.total) || 0;
       const paid = Math.min(Number(a.total_paid) || 0, total);

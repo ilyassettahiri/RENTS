@@ -1,8 +1,9 @@
+/* eslint-disable react/prop-types */
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
-import Switch from "@mui/material/Switch";
+import Icon from "@mui/material/Icon";
 import Box from "@mui/material/Box";
 import { useTranslation } from 'react-i18next';
 import SoftTypography from "components/SoftTypography";
@@ -11,12 +12,19 @@ import SoftButton from "components/SoftButton";
 
 import AuthService from "services/auth-service";
 import { AuthContext } from "context";
-import Socials from "auth/components/Socials";
-import Separator from "auth/components/Separator";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 const curved9 = `${imagePath}/curved-images/curved9.jpg`;
 export { curved9 };
+
+// Visible label above each field (the fields only had placeholders, which disappear when typing)
+function Label({ htmlFor, children }) {
+  return (
+    <SoftTypography component="label" htmlFor={htmlFor} variant="caption" fontWeight="bold" display="block" mb={0.75} ml={0.25}>
+      {children}
+    </SoftTypography>
+  );
+}
 
 function Login() {
   const { t } = useTranslation();
@@ -26,7 +34,7 @@ function Login() {
   const [userId, setUserId] = useState(null);
   const [accessToken, setAccessToken] = useState(null); 
   const [refreshToken, setRefreshToken] = useState(null); 
-  const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [role, setRole] = useState(null);
 
@@ -38,7 +46,6 @@ function Login() {
     textError: "",
   });
 
-  const handleSetRememberMe = () => setRememberMe(!rememberMe);
 
   // SUCCESS: Typing now dynamically clears field-specific red error borders
   const changeHandler = (e) => {
@@ -102,103 +109,105 @@ function Login() {
   };
 
   return (
-    <Grid item xs={11} sm={10} md={8} lg={8} xl={4} sx={{ m: 3, mx: "auto" }}>
+    <Grid item xs={11} sm={8} md={6} lg={5} xl={4} sx={{ m: 3, mx: "auto" }}>
       <Card sx={{ boxShadow: 3 }}>
-        <Box p={2.6}>
+        <Box p={{ xs: 2.5, sm: 3.5 }}>
           <Box mb={3} textAlign="center">
             <SoftTypography variant="h4" color="dark" fontWeight="bold">
-              Login
+              {t("Sign in")}
             </SoftTypography>
-            <SoftTypography variant="button" color="text" fontWeight="regular">
-              Don’t have an account?&nbsp;
-              <SoftTypography
-                component={Link}
-                to="/auth/register"
-                variant="button"
-                color="info"
-                fontWeight="bold"
-                textGradient
-              >
-                Get started
-              </SoftTypography>
+            {/* What this is: the seller side of rents.ma */}
+            <SoftTypography variant="button" color="text" fontWeight="regular" display="block">
+              {t("Seller dashboard: your bookings, listings and customers on rents.ma.")}
             </SoftTypography>
           </Box>
 
-          <Box component="form" role="form" method="POST" onSubmit={submitHandler}>
-            <Box mb={3}>
-              <SoftInput 
+          <Box component="form" role="form" method="POST" onSubmit={submitHandler} noValidate>
+            <Box mb={2.5}>
+              <Label htmlFor="login-email">{t("Email Address")}</Label>
+              <SoftInput
+                id="login-email"
                 type="email"
-                label="Email"
                 fullWidth
                 name="email"
+                autoComplete="email"
+                inputMode="email"
                 value={inputs.email}
-                placeholder="Email Address"
+                placeholder="you@example.com"
                 onChange={changeHandler}
-                error={errors.emailError} 
+                error={errors.emailError}
               />
+              {errors.emailError && (
+                <SoftTypography variant="caption" color="error" display="block" mt={0.5}>
+                  {t("Enter a valid email address.")}
+                </SoftTypography>
+              )}
             </Box>
-            <Box mb={3}>
-              <SoftInput 
-                type="password"
-                label="Password"
+
+            <Box mb={1}>
+              <Box display="flex" justifyContent="space-between" alignItems="baseline">
+                <Label htmlFor="login-password">{t("Password")}</Label>
+                {/* The reset page existed but nothing linked to it */}
+                <SoftTypography component={Link} to="/auth/forgot-password" variant="caption" color="info" fontWeight="medium">
+                  {t("Forgot password?")}
+                </SoftTypography>
+              </Box>
+              <SoftInput
+                id="login-password"
+                type={showPassword ? "text" : "password"}
                 fullWidth
                 name="password"
+                autoComplete="current-password"
                 value={inputs.password}
-                placeholder="Password"
+                placeholder="••••••••"
                 onChange={changeHandler}
                 error={errors.passwordError}
+                icon={{
+                  direction: "right",
+                  component: (
+                    <Box
+                      component="button"
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={showPassword ? t("Hide password") : t("Show password")}
+                      title={showPassword ? t("Hide password") : t("Show password")}
+                      sx={{ border: 0, background: "none", p: 0, cursor: "pointer", color: "#8392ab", display: "flex" }}
+                    >
+                      <Icon fontSize="small">{showPassword ? "visibility_off" : "visibility"}</Icon>
+                    </Box>
+                  ),
+                }}
               />
-            </Box>
-            
-            <Box display="flex" alignItems="center">
-              <Switch checked={rememberMe} onChange={handleSetRememberMe} />
-              <SoftTypography
-                variant="button"
-                fontWeight="regular"
-                color="text"
-                onClick={handleSetRememberMe}
-                sx={{ cursor: "pointer", userSelect: "none", ml: -1 }}
-              >
-                &nbsp;&nbsp; Remember me
-              </SoftTypography>
+              {errors.passwordError && (
+                <SoftTypography variant="caption" color="error" display="block" mt={0.5}>
+                  {t("The password has at least 6 characters.")}
+                </SoftTypography>
+              )}
             </Box>
 
             {errors.credentialsErrors && (
-              <Box mt={2}>
+              <Box mt={2} p={1.25} borderRadius="md" sx={{ bgcolor: "#fef2f2", border: "1px solid #fecaca" }}>
                 <SoftTypography variant="caption" color="error" fontWeight="medium">
-                  {errors.textError}
+                  {t(errors.textError)}
                 </SoftTypography>
               </Box>
             )}
 
             {(role === "seller" || role === null) && (
-              <Box mt={4} mb={1}>
-                <SoftButton 
-                  sx={{ py: 2 }} 
-                  variant="gradient" 
-                  color="info" 
-                  fullWidth 
-                  type="submit"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Sign in..." : "Sign in"}
+              <Box mt={3} mb={1}>
+                <SoftButton sx={{ py: 1.75 }} variant="gradient" color="info" fullWidth type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? t("Signing in...") : t("Sign in")}
                 </SoftButton>
               </Box>
             )}
 
             {role && role !== "seller" && (
               <Box mt={2}>
-                <SoftTypography
-                  variant="body2"
-                  color="error"
-                  fontWeight="medium"
-                  textAlign="center"
-                  mb={2}
-                >
-                  You aren’t currently a seller. To access seller features, please upgrade your account.
+                <SoftTypography variant="body2" color="error" fontWeight="medium" textAlign="center" mb={2}>
+                  {t("This account is not a seller account yet. Become a seller to rent out on rents.ma.")}
                 </SoftTypography>
                 <SoftButton
-                  sx={{ py: 1.8 }}
+                  sx={{ py: 1.75 }}
                   variant="gradient"
                   color="info"
                   fullWidth
@@ -210,18 +219,29 @@ function Login() {
                     }
                   }}
                 >
-                  Become a seller
+                  {t("Become a seller")}
                 </SoftButton>
               </Box>
             )}
           </Box>
-        </Box>
 
-        <Separator />
-        <Box py={2} display="flex" justifyContent="center" alignItems="center">
-          <Socials />
+          {/* (Facebook / Apple / Google buttons removed: they had no action and did nothing.
+              "Remember me" removed too: it was not used, sign-ins last 30 days.) */}
+          <Box mt={3} pt={2.5} textAlign="center" sx={{ borderTop: "1px solid #f0f2f5" }}>
+            <SoftTypography variant="button" color="text" fontWeight="regular">
+              {t("New on rents.ma?")}{" "}
+              <SoftTypography component={Link} to="/auth/register" variant="button" color="info" fontWeight="bold">
+                {t("Create a seller account")}
+              </SoftTypography>
+            </SoftTypography>
+          </Box>
         </Box>
       </Card>
+      <Box mt={2} textAlign="center">
+        <SoftTypography component="a" href="https://rents.ma" variant="caption" color="text">
+          ← {t("Back to rents.ma")}
+        </SoftTypography>
+      </Box>
     </Grid>
   );
 }

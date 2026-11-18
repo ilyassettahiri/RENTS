@@ -10,6 +10,7 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import EditIcon from '@mui/icons-material/Edit';
+import ReplayIcon from '@mui/icons-material/Replay';
 import KeyIcon from '@mui/icons-material/Key';
 import AssignmentReturnIcon from '@mui/icons-material/AssignmentReturn';
 
@@ -26,6 +27,7 @@ export function OrderDetailsToolbar({
   statusOptions,
   onChangeStatus,
   onEdit,
+  onBookAgain,
 }) {
   const { t } = useTranslation();
 
@@ -81,7 +83,17 @@ export function OrderDetailsToolbar({
       );
     }
 
-    return editButton;
+    // Finished (completed / canceled / rejected): the useful next step is booking them again
+    return (
+      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        {onBookAgain && (
+          <SoftButton variant="gradient" color="info" onClick={onBookAgain} sx={{ px: 3 }} startIcon={<ReplayIcon />}>
+            {t('Book again')}
+          </SoftButton>
+        )}
+        {editButton}
+      </Stack>
+    );
   };
 
   const formattedDate = () => {
@@ -139,6 +151,7 @@ export function OrderDetailsToolbar({
 
 OrderDetailsToolbar.propTypes = {
   onEdit: PropTypes.func,
+  onBookAgain: PropTypes.func,
   status: PropTypes.string.isRequired,
   backLink: PropTypes.string.isRequired,
   createdAt: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]).isRequired,

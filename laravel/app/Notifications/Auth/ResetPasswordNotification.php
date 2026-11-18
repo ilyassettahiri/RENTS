@@ -22,7 +22,7 @@ class ResetPasswordNotification extends ResetPassword
     public function __construct($token)
     {
         $this->token = $token;
-        $this->url = request()->get('redirect_url');
+        $this->url = request()->input('redirect_url');
     }
     /**
      * Get the mail representation of the notification.

@@ -15,8 +15,6 @@ import FormField from "admin/components/FormField";
 import SoftSelect from "components/SoftSelect";
 
 import { useTranslation } from "react-i18next";
-import Separator from "auth/components/Separator";
-import Socials from "auth/components/Socials";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
@@ -549,10 +547,7 @@ function Register() {
           </SoftBox>
         </SoftBox>
 
-        <Separator />
-        <SoftBox p={2} display="flex" justifyContent="center" alignItems="center">
-          <Socials />
-        </SoftBox>
+        {/* (Facebook / Apple / Google buttons removed: they had no action and did nothing) */}
       </Card>
     </Grid>
   );
