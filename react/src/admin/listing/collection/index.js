@@ -28,6 +28,7 @@ import ViewIcon from "@mui/icons-material/Visibility";
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
+import SoftButton from "components/SoftButton";
 
 import SoftBox from "components/SoftBox";
 
@@ -338,7 +339,12 @@ function ListCollection() {
       )}
       <SoftBox my={3}>
 
-      <ListActionHeader title="createListing" clickAddHandler={clickAddHandler} />
+      <ListActionHeader
+        title="Create collection"
+        clickAddHandler={clickAddHandler}
+        heading={t("Collections")}
+        subheading={t("Group your listings, e.g. \"Scooters with surf rack\".")}
+      />
 
 
           
@@ -360,7 +366,18 @@ function ListCollection() {
                 slots={{
                   toolbar: CustomToolbarCallback,
                   
-                  noRowsOverlay: () => <EmptyContent />,
+                  noRowsOverlay: () => (
+                    <EmptyContent
+                      icon="collections_bookmark"
+                      title="No collections yet"
+                      description="Group similar listings to organise your offer."
+                      action={
+                        <SoftButton variant="gradient" color="info" size="small" onClick={clickAddHandler}>
+                          {t("Create collection")}
+                        </SoftButton>
+                      }
+                    />
+                  ),
                   noResultsOverlay: () => <EmptyContent title="No results found" />,
                 }}
                 slotProps={{

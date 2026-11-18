@@ -889,4 +889,17 @@
   "Opening your seller space...": "Ouverture de votre espace vendeur...",
   "This phone number is already registered to another account.": "Ce numéro de téléphone est déjà utilisé par un autre compte.",
   "The phone number must include a valid country code (e.g., +212 6 12 34 56 78).": "Le numéro doit inclure un indicatif pays valide (ex. +212 6 12 34 56 78).",
-  "Keep me signed in": "Rester connecté"}
+  "Keep me signed in": "Rester connecté",
+  "Blog": "Blog",
+  "Terms of service": "Conditions d'utilisation",
+  "Create a discount code": "Créer un code promo",
+  "Discount codes": "Codes promo",
+  "Codes customers type when booking on rents.ma to get a percentage off.": "Codes que les clients saisissent en réservant sur rents.ma pour obtenir une remise en pourcentage.",
+  "No discount codes yet": "Aucun code promo pour l'instant",
+  "Create a code (e.g. SUMMER10) and share it with customers on WhatsApp or Instagram.": "Créez un code (ex. ETE10) et partagez-le avec vos clients sur WhatsApp ou Instagram.",
+  "Create collection": "Créer une collection",
+  "Group your listings, e.g. \"Scooters with surf rack\".": "Regroupez vos annonces, ex. « Scooters avec porte-planche ».",
+  "No collections yet": "Aucune collection pour l'instant",
+  "Group similar listings to organise your offer.": "Regroupez des annonces similaires pour organiser votre offre.",
+  "No data": "Aucune donnée",
+  "No results found": "Aucun résultat"}

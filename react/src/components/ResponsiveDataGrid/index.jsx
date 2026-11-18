@@ -50,6 +50,8 @@ export default function ResponsiveDataGrid(props) {
         "& .MuiTablePagination-root .MuiInputBase-root": { width: "auto !important" },
         "& .MuiTablePagination-select": { width: "auto !important", minWidth: "2.5rem" },
         "& .MuiTablePagination-toolbar": { flexWrap: "wrap" },
+        // room for the empty-list message (it was squeezed into ~100px)
+        "--DataGrid-overlayHeight": "260px",
       },
       ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
     ].filter(Boolean);

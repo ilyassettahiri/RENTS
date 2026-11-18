@@ -30,6 +30,7 @@ import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
 import ListingTips from "admin/listing/all/ListingTips";
+import publicListingUrl from "utils/public-listing-url";
 import BulkPriceDialog from "admin/listing/all/BulkPriceDialog";
 import SoftButton from "components/SoftButton";
 
@@ -661,8 +662,4 @@ function applyFilter({ inputData, filters }) {
   return inputData;
 }
 
-// Public page of a listing on rents.ma (services / jobs have no category in the path)
-export function publicListingUrl({ category, url, city, lang = 'en' }) {
-  const path = ['services', 'jobs'].includes(category) ? `${lang}/${city}/${url}` : `${lang}/${city}/${category}/${url}`;
-  return `https://rents.ma/${path}`;
-}
+export { publicListingUrl };

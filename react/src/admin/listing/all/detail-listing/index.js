@@ -30,6 +30,7 @@ import SoftBadge from "components/SoftBadge";
 
 // Application Services & Customs
 import CrudService from "services/cruds-service";
+import publicListingUrl from "utils/public-listing-url";
 import EventCalendar from "examples/Calendar";
 import { ListingDetailsToolbar } from "admin/components/ListingDetailsToolbar/ListingDetailsToolbar";
 
@@ -235,7 +236,7 @@ function ReservationListCard({ reservations = [] }) {
 }
 
 function DetailListing() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -247,6 +248,9 @@ function DetailListing() {
   });
 
   const data = listingData?.data?.attributes;
+  // The detail endpoint has no city (needed for the rents.ma link): take it from the listings list
+  const { data: allListings } = useQuery({ queryKey: ["listings"], queryFn: () => CrudService.getListings() });
+  const listingCity = (allListings?.data || []).find((l) => String(l.id) === String(id))?.attributes?.city;
 
   // Memoize calendar events with stable theme tokens derived from full status config
   const calendarEvents = useMemo(() => {
@@ -270,13 +274,10 @@ function DetailListing() {
   const clickAddHandler = () => navigate("/listing/create-listing");
   const clickEditHandler = (listingId) => navigate(`/listing/edit-listing/${listingId}`);
 
+  // Same address as the listings page (this one opened rents.ma/{category}/{url}: a 404)
   const clickOpenHandler = (cat, urlSlug) => {
-    if (!urlSlug) return;
-    const baseUrl =
-      cat === "services"
-        ? `https://rents.ma/service/${urlSlug}`
-        : `https://rents.ma/${cat || "listings"}/${urlSlug}`;
-    window.open(baseUrl, "_blank");
+    if (!urlSlug || !(data?.city || listingCity)) return;
+    window.open(publicListingUrl({ category: cat, url: urlSlug, city: data?.city || listingCity, lang: i18n.language === "fr" ? "fr" : "en" }), "_blank", "noopener,noreferrer");
   };
 
   // Loading Shell State

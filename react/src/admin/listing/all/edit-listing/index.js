@@ -2526,7 +2526,7 @@ function EditListing() {
                   status={data?.status || "pending"}
                   title={data?.title || t("Untitled Listing")}
                   picture={data?.picture || data?.image}
-                  clickOpenHandler={() => clickOpenHandler(data?.category, data?.url)}
+                  clickOpenHandler={() => clickOpenHandler(data?.category, data?.url, data?.city)}
                 />
         )}
 

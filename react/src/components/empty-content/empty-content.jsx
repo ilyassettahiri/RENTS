@@ -5,6 +5,8 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import Icon from '@mui/material/Icon';
+import { useTranslation } from 'react-i18next';
 
 
 import { varAlpha } from 'theme/styles';
@@ -19,11 +21,10 @@ export function EmptyContent({
   slotProps,
   description,
   title = 'No data',
+  icon = 'inbox',
   ...other
 }) {
-
-
-    const imageUrl = `${process.env.REACT_APP_IMAGE_BASE_URL}/ic-file.svg`;
+  const { t } = useTranslation();
 
   return (
     <Stack
@@ -42,12 +43,26 @@ export function EmptyContent({
       }}
       {...other}
     >
-       <Box
-        component="img"
-        alt="empty content"
-        src={imageUrl}   // 👈 display the image here
-        sx={{ width: 1, maxWidth: 60, ...slotProps?.img }}
-      />
+      {/* An icon instead of a downloaded picture (ic-file.svg), which showed as a broken image
+          when the file was not there; titles are translated here */}
+      {imgUrl ? (
+        <Box component="img" alt="" src={imgUrl} sx={{ width: 1, maxWidth: 60, ...slotProps?.img }} />
+      ) : (
+        <Box
+          sx={{
+            width: 56,
+            height: 56,
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            bgcolor: '#f0f9ff',
+            color: '#0ea5e9',
+          }}
+        >
+          <Icon sx={{ fontSize: '28px !important' }}>{icon}</Icon>
+        </Box>
+      )}
 
       {title && (
         <Typography
@@ -60,7 +75,7 @@ export function EmptyContent({
             color: 'text.disabled',
           }}
         >
-          {title}
+          {typeof title === 'string' ? t(title) : title}
         </Typography>
       )}
 
@@ -68,17 +83,18 @@ export function EmptyContent({
         <Typography
           variant="caption"
           sx={{
-            mt: 1,
+            mt: 0.5,
+            maxWidth: 360,
             textAlign: 'center',
-            color: 'text.disabled',
+            color: 'text.secondary',
             ...slotProps?.description,
           }}
         >
-          {description}
+          {typeof description === 'string' ? t(description) : description}
         </Typography>
       )}
 
-      {action && action}
+      {action && <Box sx={{ mt: 2, pointerEvents: 'auto' }}>{action}</Box>}
     </Stack>
   );
 }

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 
 // @mui material components
 import Link from "@mui/material/Link";
@@ -10,18 +11,28 @@ import SoftTypography from "components/SoftTypography";
 // Soft UI Dashboard PRO React base styles
 import typography from "assets/theme/base/typography";
 
-function Footer({ company, links }) {
-  // Safely fallback company props
-  const { href = "#", name = "RENTS.ma" } = company || {};
+// Defaults as parameters: React 19's JSX runtime ignores Footer.defaultProps, so the "RENTS.ma"
+// link went to "#" and the Contact / Blog links never showed (and "Contact us" pointed to
+// rents.ma/contact/, a 404; the page is /contact-us).
+const DEFAULT_COMPANY = { href: "https://rents.ma", name: "RENTS.ma" };
+const DEFAULT_LINKS = [
+  { href: "https://rents.ma/contact-us", name: "Contact us" },
+  { href: "https://rents.ma/blog", name: "Blog" },
+  { href: "https://rents.ma/terms-of-service", name: "Terms of service" },
+];
+
+function Footer({ company = DEFAULT_COMPANY, links = DEFAULT_LINKS }) {
+  const { t } = useTranslation();
+  const { href = "https://rents.ma", name = "RENTS.ma" } = company || {};
   const { size } = typography;
 
   // Safely map links with optional chaining
   const renderLinks = () =>
     (links || []).map((link, index) => (
       <SoftBox key={link?.name || index} component="li" px={2} lineHeight={1}>
-        <Link href={link?.href || "#"} target="_blank">
+        <Link href={link?.href || "https://rents.ma"} target="_blank" rel="noopener noreferrer">
           <SoftTypography variant="button" fontWeight="regular" color="text">
-            {link?.name || ""}
+            {t(link?.name || "")}
           </SoftTypography>
         </Link>
       </SoftBox>
@@ -73,14 +84,6 @@ function Footer({ company, links }) {
   );
 }
 
-// Settings default values for the props of Footer
-Footer.defaultProps = {
-  company: { href: "https://rents.ma", name: "RENTS.ma" },
-  links: [
-    { href: "https://rents.ma/contact/", name: "Contact us" },
-    { href: "https://rents.ma/blog/", name: "Blog" },
-  ],
-};
 
 // Typechecking props for the Footer
 Footer.propTypes = {

@@ -28,6 +28,7 @@ import ViewIcon from "@mui/icons-material/Visibility";
 import { useSetState } from 'hooks/use-set-state';
 
 import ListActionHeader from "admin/components/ListActionHeader";
+import SoftButton from "components/SoftButton";
 
 import SoftBox from "components/SoftBox";
 
@@ -369,7 +370,12 @@ function ListDiscount() {
       )}
       <SoftBox my={3}>
 
-      <ListActionHeader title="Create Discount" clickAddHandler={clickAddHandler} />
+      <ListActionHeader
+        title="Create a discount code"
+        clickAddHandler={clickAddHandler}
+        heading={t("Discount codes")}
+        subheading={t("Codes customers type when booking on rents.ma to get a percentage off.")}
+      />
 
 
           
@@ -391,7 +397,18 @@ function ListDiscount() {
                 slots={{
                   toolbar: CustomToolbarCallback,
                   
-                  noRowsOverlay: () => <EmptyContent />,
+                  noRowsOverlay: () => (
+                    <EmptyContent
+                      icon="local_offer"
+                      title="No discount codes yet"
+                      description="Create a code (e.g. SUMMER10) and share it with customers on WhatsApp or Instagram."
+                      action={
+                        <SoftButton variant="gradient" color="info" size="small" onClick={clickAddHandler}>
+                          {t("Create a discount code")}
+                        </SoftButton>
+                      }
+                    />
+                  ),
                   noResultsOverlay: () => <EmptyContent title="No results found" />,
                 }}
                 slotProps={{
