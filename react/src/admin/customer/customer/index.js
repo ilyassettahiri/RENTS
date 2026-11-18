@@ -22,6 +22,8 @@ import SoftBadge from "components/SoftBadge";
 
 
 import DeleteIcon from "@mui/icons-material/Delete";
+import MuiIcon from "@mui/material/Icon";
+import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
 import EditIcon from "@mui/icons-material/Edit";
 import ViewIcon from "@mui/icons-material/Visibility";
 
@@ -307,6 +309,46 @@ function ListCustomer() {
       filterable: false,
       disableColumnMenu: true,
       getActions: (params) => [
+        // Book again / contact, without opening the customer first
+        <GridActionsCellItem
+          key={`${params.row.id}-book`}
+          showInMenu
+          icon={<MuiIcon fontSize="small">event</MuiIcon>}
+          label={t("New booking")}
+          onClick={() => {
+            const customer = (listingsData?.data || []).find((r) => String(r.id) === String(params.row.listingId))?.attributes;
+            navigate("/reservation/create-reservation", { state: { customer } });
+          }}
+        />,
+        ...(whatsappNumber(params.row.phone)
+          ? [
+              <GridActionsCellItem
+                key={`${params.row.id}-wa`}
+                showInMenu
+                icon={<MuiIcon fontSize="small">chat</MuiIcon>}
+                label={`WhatsApp · ${params.row.phone}`}
+                onClick={() =>
+                  window.open(
+                    `https://wa.me/${whatsappNumber(params.row.phone)}?text=${encodeURIComponent(
+                      t("Hello {{name}}, this is about your booking on RENTS.ma.", { name: (params.row.name || "").split(" ")[0] })
+                    )}`,
+                    "_blank",
+                    "noopener,noreferrer"
+                  )
+                }
+                sx={{ color: "#128C7E" }}
+              />,
+              <GridActionsCellItem
+                key={`${params.row.id}-call`}
+                showInMenu
+                icon={<MuiIcon fontSize="small">call</MuiIcon>}
+                label={t("Call")}
+                onClick={() => {
+                  window.location.href = `tel:${params.row.phone}`;
+                }}
+              />,
+            ]
+          : []),
         <GridActionsCellItem
           key={`${params.row.id}-view`} 
 

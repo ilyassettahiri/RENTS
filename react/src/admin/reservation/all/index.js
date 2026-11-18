@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 
 import { Card, Button, Stack, Typography } from "@mui/material";
+import Icon from "@mui/material/Icon";
 
 import SoftAlert from "components/SoftAlert";
 import SoftBadge from "components/SoftBadge";
@@ -23,6 +24,7 @@ import { useSetState } from 'hooks/use-set-state';
 import ListActionHeader from "admin/components/ListActionHeader";
 import { downloadCsv, exportFormat, todayStamp } from "utils/export-csv";
 import { formatMAD } from "admin/listing/all/product-price-sample";
+import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
 
 import { toast } from 'components/snackbar';
 import { Iconify } from 'components/iconify';
@@ -340,6 +342,34 @@ function ListReservation() {
           label="Edit"
           onClick={() => handleEditRow(params.row.reservationId)}
         />,
+        // Contact the customer without opening the booking
+        ...(whatsappNumber(params.row.phone) ? [
+          <GridActionsCellItem
+            key={`${params.row.id}-wa`}
+            showInMenu
+            icon={<Icon fontSize="small">chat</Icon>}
+            label={`WhatsApp · ${params.row.phone}`}
+            onClick={() =>
+              window.open(
+                `https://wa.me/${whatsappNumber(params.row.phone)}?text=${encodeURIComponent(
+                  t("Hello {{name}}, this is about your booking on RENTS.ma.", { name: (params.row.name || "").split(" ")[0] })
+                )}`,
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
+            sx={{ color: '#128C7E' }}
+          />,
+          <GridActionsCellItem
+            key={`${params.row.id}-call`}
+            showInMenu
+            icon={<Icon fontSize="small">call</Icon>}
+            label={t('Call')}
+            onClick={() => {
+              window.location.href = `tel:${params.row.phone}`;
+            }}
+          />,
+        ] : []),
         // Rest collected (e.g. cash at pickup): one tap, with Undo in the toast
         ...(params.row.due > 0 && !['canceled', 'cancelled', 'rejected'].includes(params.row.status) ? [
           <GridActionsCellItem

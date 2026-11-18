@@ -20,7 +20,7 @@ import SoftAvatar from "components/SoftAvatar";
 import SoftButton from "components/SoftButton";
 import SoftAlert from "components/SoftAlert";
 import SoftInput from "components/SoftInput";
-import  Image  from 'components/image';
+import InitialsAvatar from 'components/InitialsAvatar';
 // Services and Context
 import AuthService from "services/auth-service";
 import CrudService from "services/cruds-service";
@@ -29,6 +29,7 @@ function Header({ user, isDemo }) {
   const [image, setImage] = useState(user.profile_image || "");
   const [fileState, setFileState] = useState(null);
   const [imageUrl, setImageUrl] = useState(null);
+  const [imageFailed, setImageFailed] = useState(false);
   const [notification, setNotification] = useState({ value: false, color: "info", message: "" });
   const [error, setError] = useState(null);
   const [isImageSelected, setIsImageSelected] = useState(false);
@@ -155,15 +156,18 @@ function Header({ user, isDemo }) {
 
               <SoftBox width="4rem" >
 
-                  <Image
+                  {/* Photo, or initials when there is none / it does not load (the default
+                      "admin.jpg" placeholder does not exist: a broken image showed) */}
+                  {imageUrl || (image && !/admin\.jpg$/.test(image) && !imageFailed) ? (
+                    <img
                       src={imageUrl ?? `${process.env.REACT_APP_IMAGE_BASE_URL}${image}`}
-                    
-                      
-                      ratio="1/1"
-
-                      sx={{ width: 60, height: 60,  borderRadius: '50px' }}
-                            
-                  />
+                      alt=""
+                      onError={() => setImageFailed(true)}
+                      style={{ width: 60, height: 60, borderRadius: "50%", objectFit: "cover" }}
+                    />
+                  ) : (
+                    <InitialsAvatar name={user.name || `${user.first_name || ""} ${user.last_name || ""}`.trim() || user.email} size={60} />
+                  )}
               </SoftBox>
 
               <input

@@ -65,8 +65,8 @@ export function DashboardNavbar({ userDetails }) {
   const [openLanguage, setOpenLanguage] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
-  const isDashboard = location.pathname === "/dashboard" || location.pathname === "/";
-  const shouldShowButton = isDashboard;
+  // "+ New" on every page (it was only on the dashboard home): a booking can be added from anywhere
+  const shouldShowButton = true;
 
   const currentLang = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
 
@@ -236,8 +236,13 @@ export function DashboardNavbar({ userDetails }) {
     };
   }, [userId, t]);
 
-  const clickAddHandler = () => {
-    navigate("/listing/create-listing");
+  // "+ New" opens a small menu: sellers record bookings far more often than they create
+  // listings, and the button only offered "Create Listing".
+  const [newMenu, setNewMenu] = useState(null);
+  const clickAddHandler = (e) => setNewMenu(e.currentTarget);
+  const goNew = (path) => {
+    setNewMenu(null);
+    navigate(path);
   };
 
   const handleMiniSidenav = () => setMiniSidenav(dispatch, !miniSidenav);
@@ -508,8 +513,8 @@ export function DashboardNavbar({ userDetails }) {
               {shouldShowButton && (
                 <>
                   <SoftBox mr={1} display={{ xs: "none", sm: "block" }}>
-                    <SoftButton variant="gradient" onClick={clickAddHandler} color="info" startIcon={<AddIcon />}>
-                      {t("Create Listing")}
+                    <SoftButton variant="gradient" onClick={clickAddHandler} color="info" startIcon={<AddIcon />} aria-haspopup="menu">
+                      {t("New")}
                     </SoftButton>
                   </SoftBox>
                   <SoftBox display={{ xs: "block", sm: "none" }}>
@@ -519,12 +524,34 @@ export function DashboardNavbar({ userDetails }) {
                       iconOnly
                       circular
                       onClick={clickAddHandler}
-                      aria-label={t("Create Listing")}
-                      title={t("Create Listing")}
+                      aria-label={t("New")}
+                      aria-haspopup="menu"
+                      title={t("New")}
                     >
                       <AddIcon />
                     </SoftButton>
                   </SoftBox>
+                  <Menu
+                    anchorEl={newMenu}
+                    open={Boolean(newMenu)}
+                    onClose={() => setNewMenu(null)}
+                    anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                    transformOrigin={{ vertical: "top", horizontal: "right" }}
+                    PaperProps={{ sx: { mt: 1, minWidth: 220 } }}
+                  >
+                    {[
+                      { icon: "event", label: t("New reservation"), path: "/reservation/create-reservation" },
+                      { icon: "directions_car", label: t("New listing"), path: "/listing/create-listing" },
+                      { icon: "person_add", label: t("New customer"), path: "/customer/create-customer" },
+                    ].map((item) => (
+                      <MenuItem key={item.path} onClick={() => goNew(item.path)} sx={{ gap: 1.5, py: 1 }}>
+                        <Icon fontSize="small" sx={{ color: "#17c1e8" }}>
+                          {item.icon}
+                        </Icon>
+                        {item.label}
+                      </MenuItem>
+                    ))}
+                  </Menu>
                 </>
               )}
 

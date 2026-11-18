@@ -126,7 +126,7 @@ export default function ReservationCalendar() {
           <SoftBox>
             <SoftTypography variant="h5">{t("Booking calendar")}</SoftTypography>
             <SoftTypography variant="caption" color="text">
-              {t("All your bookings by date. Click a booking to open it.")}
+              {t("Tap a booking to open it, or tap a day (drag across days) to add a booking.")}
             </SoftTypography>
           </SoftBox>
           <select
@@ -165,6 +165,41 @@ export default function ReservationCalendar() {
               locale={i18n.language === "fr" ? "fr" : "en-gb"}
               events={events}
               eventClick={(info) => navigate(`/reservation/detail-reservation/${info.event.id}`)}
+              // Tap a day (or drag across days) to add a booking for those dates, 09:00 to 09:00
+              selectable
+              selectMirror
+              longPressDelay={300}
+              // Touch screens only start a selection after a press-and-hold: a quick tap on a day
+              // opens a one-day booking too (on a computer the click already goes through select)
+              dateClick={(info) => {
+                if (!window.matchMedia?.("(pointer: coarse)").matches) return;
+                const pad = (n) => String(n).padStart(2, "0");
+                const d = new Date(info.date);
+                const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+                const at9 = (x) => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}T09:00`;
+                navigate("/reservation/create-reservation", {
+                  state: { booking: { listing_id: listingFilter !== "all" ? listingFilter : "", reservationstart: at9(d), reservationsend: at9(next) } },
+                });
+              }}
+              select={(info) => {
+                // on touch screens a one-day tap is handled by dateClick (avoid opening it twice)
+                const oneDay = info.allDay && new Date(info.end) - new Date(info.start) <= 864e5;
+                if (oneDay && window.matchMedia?.("(pointer: coarse)").matches) return;
+                const pad = (n) => String(n).padStart(2, "0");
+                const at9 = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T09:00`;
+                const start = new Date(info.start);
+                // month view: end is the day after the last selected day; one day = 24 h
+                const end = new Date(info.end);
+                navigate("/reservation/create-reservation", {
+                  state: {
+                    booking: {
+                      listing_id: listingFilter !== "all" ? listingFilter : "",
+                      reservationstart: info.allDay ? at9(start) : `${at9(start).slice(0, 11)}${pad(start.getHours())}:${pad(start.getMinutes())}`,
+                      reservationsend: info.allDay ? at9(end) : `${at9(end).slice(0, 11)}${pad(end.getHours())}:${pad(end.getMinutes())}`,
+                    },
+                  },
+                });
+              }}
               dayMaxEvents={4}
               displayEventTime={false}
               height="auto"

@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 // @mui material components
@@ -90,6 +91,17 @@ function Overview() {
   });
   const f = data?.data;
   const cur = f?.currency || "MAD";
+  const navigate = useNavigate();
+
+  // Money still owed by customers (revenue above counts a booking's total even when nothing was
+  // paid yet): same rule as the bookings list's "Unpaid" filter, with a link to it.
+  const { data: bookingsData } = useQuery({ queryKey: ["reservations"], queryFn: () => CrudService.getReservations() });
+  const unpaid = (bookingsData?.data || [])
+    .map((r) => r.attributes || {})
+    .filter((a) => !["canceled", "cancelled", "rejected"].includes(a.status))
+    .map((a) => Math.max(0, (Number(a.total) || 0) - (Number(a.total_paid) || 0)))
+    .filter((due) => due > 0);
+  const unpaidTotal = unpaid.reduce((sum, d) => sum + d, 0);
 
   if (isLoading) {
     return (
@@ -116,6 +128,45 @@ function Overview() {
 
   return (
     <SoftBox py={3}>
+      {/* Title (the page had none) */}
+      <SoftBox mb={2}>
+        <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>
+          {t("Finances")}
+        </SoftTypography>
+        <SoftTypography variant="button" color="text" fontWeight="regular">
+          {t("What your bookings bring in, by period, city and listing.")}
+        </SoftTypography>
+      </SoftBox>
+
+      {unpaidTotal > 0 && (
+        <Card sx={{ mb: 3, border: "1px solid #fed7aa", bgcolor: "#fff7ed", boxShadow: "none" }}>
+          <SoftBox p={2} display="flex" flexWrap="wrap" alignItems="center" justifyContent="space-between" gap={1.5}>
+            <SoftBox display="flex" alignItems="center" gap={1.5}>
+              <Icon sx={{ color: "#c2410c" }}>payments</Icon>
+              <SoftBox>
+                <SoftTypography variant="h6" fontWeight="bold" sx={{ color: "#9a3412" }}>
+                  {t("Still to collect: {{amount}}", { amount: money(unpaidTotal, cur) })}
+                </SoftTypography>
+                <SoftTypography variant="caption" sx={{ color: "#9a3412" }}>
+                  {t("Customers still owe this on {{count}} bookings (included in the revenue below).", { count: unpaid.length })}
+                </SoftTypography>
+              </SoftBox>
+            </SoftBox>
+            <SoftBox
+              component="button"
+              type="button"
+              onClick={() => navigate("/reservation/all?status=unpaid")}
+              px={2}
+              py={0.75}
+              borderRadius="lg"
+              sx={{ border: "1px solid #c2410c", bgcolor: "#fff", color: "#c2410c", fontWeight: 700, fontSize: "0.8rem", cursor: "pointer", fontFamily: "inherit" }}
+            >
+              {t("See unpaid bookings")}
+            </SoftBox>
+          </SoftBox>
+        </Card>
+      )}
+
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} lg={3}>
           <StatCard

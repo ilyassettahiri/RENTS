@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
@@ -42,6 +43,11 @@ function Sessions() {
   });
   const sessions = data?.data || [];
   const others = sessions.filter((s) => !s.current);
+  // Long lists (one row per login) made this page thousands of pixels tall: show the first 5,
+  // this device first, then "Show all".
+  const [showAll, setShowAll] = useState(false);
+  const ordered = [...sessions].sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0));
+  const visible = showAll ? ordered : ordered.slice(0, 5);
 
   const signOutOne = useConfirmDelete({
     run: (id) => HttpService.delete(`my-sessions/${id}`),
@@ -88,7 +94,7 @@ function Sessions() {
             <CircularProgress size={24} />
           </SoftBox>
         )}
-        {sessions.map((s, i) => (
+        {visible.map((s, i) => (
           <SoftBox key={s.id}>
             {i > 0 && <Divider />}
             <SoftBox display="flex" justifyContent="space-between" alignItems="center" gap={2}>
@@ -116,6 +122,13 @@ function Sessions() {
             </SoftBox>
           </SoftBox>
         ))}
+        {sessions.length > 5 && (
+          <SoftBox mt={1.5}>
+            <SoftButton variant="text" color="info" size="small" onClick={() => setShowAll((v) => !v)}>
+              {showAll ? t("Show less") : t("Show all ({{count}})", { count: sessions.length })}
+            </SoftButton>
+          </SoftBox>
+        )}
       </SoftBox>
     </Card>
   );

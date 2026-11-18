@@ -27,6 +27,7 @@ import TodayPanel from "admin/dashboard/components/TodayPanel";
 import { formatMAD } from "admin/listing/all/product-price-sample";
 import AvailabilityCheck from "admin/dashboard/components/AvailabilityCheck";
 import DashboardHeader from "admin/dashboard/components/DashboardHeader";
+import GettingStarted from "admin/dashboard/components/GettingStarted";
 
 /**
  * Modern Stat Card Component
@@ -360,6 +361,11 @@ function Dashboard() {
         {/* Greeting, date, today in one line, main actions */}
         <Grid item xs={12}>
           <DashboardHeader />
+        </Grid>
+
+        {/* New sellers: the steps to a store that gets bookings (hidden once done or dismissed) */}
+        <Grid item xs={12} sx={{ "&:empty": { display: "none" } }}>
+          <GettingStarted />
         </Grid>
 
         {/* Today: pickups, returns, tomorrow's pickups (with amount due, call / WhatsApp) */}
