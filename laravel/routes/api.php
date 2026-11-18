@@ -368,7 +368,9 @@ JsonApiRoute::server('v2')
         $server->resource('stores', StoreController::class);
         $server->resource('termconditions', TermConditionController::class);
         $server->resource('thankyous', ThankYouController::class);
-        $server->resource('pricings', PricingController::class);
+        // Read-only: store/update had no auth check, so anyone could rename any seller's
+        // collection or replace its picture (PATCH /pricings/{id}). Nothing on the site uses them.
+        $server->resource('pricings', PricingController::class)->only('index', 'show');
         $server->resource('businesslists', BusinessController::class);
     });
 

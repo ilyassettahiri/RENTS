@@ -55,7 +55,7 @@ class AnalyticsController extends JsonApiController
         $reviewsQuery = Review::where('seller_id', $sellerId);
         $totalReviews = (clone $reviewsQuery)->count();
         $averageRating = (float) ((clone $reviewsQuery)->avg('rating') ?? 0);
-        $approvedReviews = (clone $reviewsQuery)->where('status', 'approved')->count();
+        $approvedReviews = (clone $reviewsQuery)->where('status', 'published')->count(); // the enum has no 'approved'
 
         // 4. Renter Demographics (Nationality Distribution)
         // Country names and nationalities typed differently ("Morocco" / "Moroccan" / "morocco")

@@ -34,7 +34,8 @@ class PricingController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
-        $reviews = Review::all();
+        // Public endpoint: only published reviews, and never the reviewers' email addresses
+        $reviews = Review::where('status', 'published')->get();
 
         // Ensure JSON:API compliance
         return response()->json([
@@ -44,7 +45,6 @@ class PricingController extends JsonApiController
                     'id' => $review->id,
                     'attributes' => [
                         'name' => $review->name,
-                        'email' => $review->email,
                         'description' => $review->description,
                         'like' => $review->like,
                         'rating' => $review->rating,
@@ -208,7 +208,10 @@ class PricingController extends JsonApiController
 
 
         // Find the user by ID
-        $review = Review::find($reviewId);
+        $review = Review::where('status', 'published')->find($reviewId);
+        if (!$review) {
+            return response()->json(['message' => 'Review not found'], 404);
+        }
 
 
         return response()->json([
@@ -217,7 +220,6 @@ class PricingController extends JsonApiController
                 'type' => 'review',
                 'attributes' => [
                     'name' => $review->name,
-                    'email' => $review->email,
                     'description' => $review->description,
                     'like' => $review->like,
                     'rating' => $review->rating,

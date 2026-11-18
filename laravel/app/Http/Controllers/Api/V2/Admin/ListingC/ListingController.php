@@ -3240,9 +3240,8 @@ class ListingController extends JsonApiController
         if (method_exists($listing, 'reservation')) {
             $listing->reservation()->delete();
         }
-        if (method_exists($listing, 'review')) {
-            $listing->review()->delete();
-        }
+        // all of the listing's reviews (review() only returns the published ones)
+        \App\Models\Review::where('listing_id', $listing->id)->delete();
 
         // 5. Delete the main listing row itself
         $listing->delete();

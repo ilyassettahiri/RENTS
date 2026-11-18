@@ -157,10 +157,16 @@ class ReviewController extends JsonApiController
         $review = Review::where('seller_id', $user->id)->findOrFail($id);
         $status = $request->input('status');
 
-        if (in_array($status, ['pending', 'approved', 'spam', 'hidden', 'archived'])) {
-            $review->status = $status;
-            $review->save();
+        // reviews.status is an enum of published / hidden / archived. The old list ('approved',
+        // 'pending', 'spam') made the database refuse the save (500) for most choices.
+        if (!in_array($status, ['published', 'hidden', 'archived'], true)) {
+            return response()->json([
+                'message' => 'Invalid status.',
+                'errors' => ['status' => ['Choose published, hidden or archived.']],
+            ], 422);
         }
+        $review->status = $status;
+        $review->save();
 
         return response()->json([
             'data' => [

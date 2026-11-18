@@ -159,10 +159,11 @@ class Onlinestore extends Model
     }
 
 
+    // Public reviews only: the seller can hide or archive a review from the dashboard, and those
+    // must not show on rents.ma or count in the rating. The seller's own review pages query the
+    // Review model directly, so they still see every review.
     public function review(): HasMany {
-
-
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class)->where('status', 'published');
     }
 
     public function collection(): HasMany {

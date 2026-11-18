@@ -10,7 +10,7 @@ import SoftTypography from "components/SoftTypography";
 import { useTranslation } from "react-i18next";
 
 
-function Address({ address, onAddressChange }) {
+function Address({ address, onAddressChange, zipRequired = false }) {
 
   const { t } = useTranslation();
 
@@ -109,7 +109,9 @@ function Address({ address, onAddressChange }) {
           <Grid item xs={12} md={6}>
             <FormField
               type="text"
-              label={t("Zip")}
+              label={zipRequired ? t("Zip") : `${t("Zip")} (${t("optional")})`}
+              required={zipRequired}
+              inputProps={{ maxLength: 10 }}
               name="zip"
               value={address.zip.value}
               onChange={onAddressChange}

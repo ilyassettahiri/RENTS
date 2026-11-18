@@ -6,7 +6,7 @@ import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 import SoftSelect from "components/SoftSelect";
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -27,6 +27,7 @@ import Address from "components/Address";
 // Services
 import { useConfirmDelete } from "hooks/use-confirm-delete";
 import CrudService from "services/cruds-service";
+import { toast } from "components/snackbar";
 
 
 
@@ -89,6 +90,7 @@ function DetailStore() {
   const { t, i18n } = useTranslation();
 
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   
    const [data, setData] = useState([]);
@@ -262,10 +264,8 @@ function DetailStore() {
     setSeo((prevSeo) => ({
       ...prevSeo,
       text: newText,
-      error: newText.trim().length === 0 || newText.length > 255 || urlPattern.test(newText),
-      textError: newText.trim().length === 0
-        ? "The Seo is required."
-        : newText.length > 255
+      error: newText.length > 255 || urlPattern.test(newText),
+      textError: newText.length > 255
         ? "The Seo cannot exceed 255 characters."
         : urlPattern.test(newText)
         ? "The Seo cannot contain a URL."
@@ -305,8 +305,8 @@ function DetailStore() {
     setPatenteNumber({
       ...patenteNumber,
       text: newValue,
-      error: newValue.trim().length < 1,
-      textError: newValue.trim().length < 1 ? "The Patente Number is required" : "",
+      error: newValue.length > 255,
+      textError: newValue.length > 255 ? "Use 255 characters or fewer." : "",
     });
   };
 
@@ -315,8 +315,8 @@ function DetailStore() {
     setCinPassport({
       ...cinPassport,
       text: newValue,
-      error: newValue.trim().length < 1,
-      textError: newValue.trim().length < 1 ? "The CIN / Passport is required" : "",
+      error: newValue.length > 255,
+      textError: newValue.length > 255 ? "Use 255 characters or fewer." : "",
     });
   };
 
@@ -325,8 +325,8 @@ function DetailStore() {
     setLegalDocument({
       ...legalDocument,
       text: newValue,
-      error: newValue.trim().length < 1,
-      textError: newValue.trim().length < 1 ? "The Legal Document (ICE) is required" : "",
+      error: newValue.length > 255,
+      textError: newValue.length > 255 ? "Use 255 characters or fewer." : "",
     });
   };
     
@@ -392,9 +392,9 @@ function DetailStore() {
       [name]: {
         ...prevAddress[name],
         value: value,
-        error: value.trim().length === 0 || value.length > 255 || urlPattern.test(value),
+        error: (value.trim().length === 0 && name !== "zip") || value.length > 255 || urlPattern.test(value),
         textError:
-          value.trim().length === 0
+          value.trim().length === 0 && name !== "zip"
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
           : value.length > 255
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
@@ -468,7 +468,6 @@ function DetailStore() {
 
                
       if (
-        seo.text.trim().length < 1 ||
         seo.text.length > 255 ||
         urlPattern.test(seo.text)
       ) {
@@ -477,9 +476,7 @@ function DetailStore() {
           ...seo,
           error: true,
           textError:
-            seo.text.trim().length < 1
-              ? "The Seo name is required."
-              : seo.text.length > 255
+            seo.text.length > 255
               ? "The Seo cannot exceed 255 characters."
               : "The Seo cannot contain a URL.",
         });
@@ -487,35 +484,8 @@ function DetailStore() {
       }
 
 
-      if (patenteNumber.text.trim().length < 1) {
-        setIsSubmitting(false);
-        setPatenteNumber({
-          ...patenteNumber,
-          error: true,
-          textError: "The Patente Number is required.",
-        });
-        return;
-      }
 
-      if (cinPassport.text.trim().length < 1) {
-        setIsSubmitting(false);
-        setCinPassport({
-          ...cinPassport,
-          error: true,
-          textError: "The CIN / Passport is required.",
-        });
-        return;
-      }
 
-      if (legalDocument.text.trim().length < 1) {
-        setIsSubmitting(false);
-        setLegalDocument({
-          ...legalDocument,
-          error: true,
-          textError: "The Legal Document (ICE) is required.",
-        });
-        return;
-      }
 
             
 
@@ -631,8 +601,7 @@ function DetailStore() {
       
       // Check for ZIP code
       if (
-        address.zip.value.trim().length < 1 ||
-        address.zip.value.length > 255 ||
+        address.zip.value.length > 10 ||
         urlPattern.test(address.zip.value)
       ) {
         setIsSubmitting(false);
@@ -642,10 +611,8 @@ function DetailStore() {
             ...prevAddress.zip,
             error: true,
             textError:
-              address.zip.value.trim().length < 1
-                ? "ZIP code is required."
-                : address.zip.value.length > 255
-                ? "ZIP code cannot exceed 255 characters."
+              address.zip.value.length > 10
+                ? "ZIP code cannot exceed 10 characters."
                 : "ZIP code cannot contain URLs.",
           },
         }));
@@ -717,9 +684,11 @@ function DetailStore() {
         
 
        await CrudService.updateOnlinestore(updatedStore, storeId);
-       navigate("/listing/all", {
-         state: { value: true, text: "The Store was successfully created" },
-       });
+       // Stay on the page (it used to jump to the listings with "The Store was successfully created")
+       toast.success(t("Store details saved."));
+       // the dashboard's "Getting started" and other cards read the store from this cache
+       queryClient.invalidateQueries({ queryKey: ['onlinestores'] });
+       queryClient.invalidateQueries({ queryKey: ['storeDetail'] });
      } catch (err) {
 
       setIsSubmitting(false);
@@ -740,8 +709,7 @@ function DetailStore() {
           textError: ErrorMessage,
         });
       } else {
-        console.error(err);
-        // Handle other errors
+        toast.error(err?.message ? t(err.message) : t("Your store could not be saved. Please try again."));
       }
 
      }
@@ -1002,15 +970,21 @@ function DetailStore() {
 
 
 
-                            {/* Legal & Verification Details Section */}
+                            {/* Legal & Verification Details Section (optional: the server and database
+                                accept them empty; they were required here, so a seller without an
+                                ICE could not even save their phone number) */}
                             <SoftBox mt={3}>
+                              <SoftTypography variant="caption" color="text" display="block" ml={1}>
+                                {t("Legal details are optional. Add them when you have them: they help rents.ma verify your store.")}
+                              </SoftTypography>
                               
                               <Grid container spacing={3}>
                                 <Grid item xs={12} sm={4}>
                                   <SoftBox p={1}>
                                     <FormField
                                       type="text"
-                                      label={t("ICE (Legal Document)")}
+                                      label={`${t("ICE (Legal Document)")} (${t("optional")})`}
+                                      required={false}
                                       placeholder="Eg: 003730262000063"
                                       name="legal_document"
                                       value={legalDocument.text}
@@ -1019,7 +993,7 @@ function DetailStore() {
                                     />
                                     {legalDocument.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {legalDocument.error}
+                                        {legalDocument.textError}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1028,7 +1002,8 @@ function DetailStore() {
                                   <SoftBox p={1}>
                                     <FormField
                                       type="text"
-                                      label={t("Patente Number")}
+                                      label={`${t("Patente Number")} (${t("optional")})`}
+                                      required={false}
                                       placeholder="Eg: 12345678"
                                       name="patente_number"
                                       value={patenteNumber.text}
@@ -1037,7 +1012,7 @@ function DetailStore() {
                                     />
                                     {patenteNumber.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {patenteNumber.error}
+                                        {patenteNumber.textError}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1046,7 +1021,8 @@ function DetailStore() {
                                   <SoftBox p={1}>
                                     <FormField
                                       type="text"
-                                      label={t("CIN / Passport Number")}
+                                      label={`${t("CIN / Passport Number")} (${t("optional")})`}
+                                      required={false}
                                       placeholder="Eg: AB123456"
                                       name="cin_passport"
                                       value={cinPassport.text}
@@ -1055,7 +1031,7 @@ function DetailStore() {
                                     />
                                     {cinPassport.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {cinPassport.error}
+                                        {cinPassport.textError}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1109,7 +1085,8 @@ function DetailStore() {
                               <FormField
                                     type="text"
                                     placeholder="Eg: apartment for rent..."
-                                    label={t("Meta Description")}
+                                    label={`${t("Meta Description")} (${t("optional")})`}
+                                    required={false}
                                     name="seo"
                                     value={seo.text}
                                     onChange={changeSeoHandler}

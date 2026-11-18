@@ -27,6 +27,10 @@ import CrudService from "services/cruds-service";
 import HttpService from "services/http.service";
 import { toast } from "components/snackbar";
 
+// reviews.status only allows these three values (the old options approved / pending / spam were
+// refused by the database, and a failed save was only logged to the console).
+const STATUS_VALUES = ["published", "hidden", "archived"];
+
 export default function DetailReview() {
   const { t } = useTranslation();
   const { id } = useParams();
@@ -66,7 +70,7 @@ export default function DetailReview() {
       const root = response.data?.data || response.data;
       setData(root);
 
-      const status = root?.attributes?.status || "pending";
+      const status = root?.attributes?.status || "published";
       setSelectedStatus(status);
       setInitialStatus(status);
     } catch (error) {
@@ -100,8 +104,9 @@ export default function DetailReview() {
         },
       }));
       setInitialStatus(selectedStatus);
+      toast.success(t("Review status saved."));
     } catch (error) {
-      console.error(`Error updating review status:`, error);
+      toast.error(error?.message ? t(error.message) : t("The status could not be saved. Please try again."));
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -109,6 +114,7 @@ export default function DetailReview() {
 
   const getStatusBadgeColor = (status) => {
     switch ((status || "").toLowerCase()) {
+      case "published":
       case "approved":
       case "active":
         return "success";
@@ -134,6 +140,10 @@ export default function DetailReview() {
   }
 
   const attrs = data?.attributes || {};
+  const statusOptions = STATUS_VALUES.map((v) => ({
+    value: v,
+    label: { published: t("Published"), hidden: t("Hidden"), archived: t("Archived") }[v],
+  }));
   const listingImage = attrs.listing_picture
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ""}${attrs.listing_picture}`
     : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
@@ -156,12 +166,7 @@ export default function DetailReview() {
             title={t("Customer Review")}
             idname="Review"
             clickAddHandler={() => navigate("/customers/reviews")}
-            statusOptions={[
-              { value: "approved", label: t("Approved") },
-              { value: "pending", label: t("Pending") },
-              { value: "hidden", label: t("Hidden") },
-              { value: "spam", label: t("Spam") },
-            ]}
+            statusOptions={statusOptions}
           />
         </SoftBox>
       )}
@@ -358,22 +363,20 @@ export default function DetailReview() {
 
             {/* Review Status Control Card */}
             <Card sx={{ p: 2.5 }}>
-              <SoftTypography variant="h6" fontWeight="bold" mb={1}>
-                {t("Moderation Status")}
+              <SoftTypography variant="h6" fontWeight="bold">
+                {t("Visibility on rents.ma")}
+              </SoftTypography>
+              <SoftTypography variant="caption" color="text" display="block" mb={1}>
+                {t("Published reviews show on your listing page and count in its rating. Hidden and archived reviews are only visible to you.")}
               </SoftTypography>
 
               <SoftBox mt={1}>
                 <SoftSelect
                   value={{
                     value: selectedStatus,
-                    label: selectedStatus.toUpperCase() || t("Select Status"),
+                    label: statusOptions.find((o) => o.value === selectedStatus)?.label || selectedStatus,
                   }}
-                  options={[
-                    { value: "approved", label: t("Approved") },
-                    { value: "pending", label: t("Pending") },
-                    { value: "hidden", label: t("Hidden") },
-                    { value: "spam", label: t("Spam") },
-                  ]}
+                  options={statusOptions}
                   onChange={handleStatusChange}
                 />
               </SoftBox>

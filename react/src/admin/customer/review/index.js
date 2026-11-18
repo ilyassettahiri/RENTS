@@ -210,18 +210,20 @@ function ListReview() {
       width: 140,
       renderCell: (params) => {
         let color = 'default';
-        let badgeContent = 'unknown';
+        let badgeContent = params.value || '-';
     
         // Dynamically set color and badgeContent based on status value
-        if (params.value === 'active') {
+        // reviews.status: published / hidden / archived (the old checks for active / draft
+        // matched nothing, so every row said "unknown")
+        if (params.value === 'published') {
           color = 'success';
-          badgeContent = 'Active';
-        } else if (params.value === 'draft') {
-          color = 'warning';
-          badgeContent = 'Draft';
-        } else if (params.value === 'pending') {
-          color = 'success';
-          badgeContent = 'Pending';
+          badgeContent = t('Published');
+        } else if (params.value === 'hidden') {
+          color = 'secondary';
+          badgeContent = t('Hidden');
+        } else if (params.value === 'archived') {
+          color = 'secondary';
+          badgeContent = t('Archived');
         }
     
         return (

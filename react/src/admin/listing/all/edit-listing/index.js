@@ -1013,9 +1013,9 @@ function EditListing() {
       [name]: {
         ...prevAddress[name],
         value: value,
-        error: value.trim().length === 0 || value.length > 255 || urlPattern.test(value),
+        error: (value.trim().length === 0 && name !== "zip") || value.length > 255 || urlPattern.test(value),
         textError:
-          value.trim().length === 0
+          value.trim().length === 0 && name !== "zip"
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
           : value.length > 255
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
@@ -2051,8 +2051,8 @@ function EditListing() {
 
       // Check for ZIP code
       if (
-        safeTrim(address.zip.value).length < 1 ||
-        address.zip.value.length > 255 ||
+        // optional (the column is nullable), at most 10 characters
+        (address.zip.value || "").length > 10 ||
         urlPattern.test(address.zip.value)
       ) {
         setIsSubmitting(false);
@@ -2062,10 +2062,8 @@ function EditListing() {
             ...prevAddress.zip,
             error: true,
             textError:
-              safeTrim(address.zip.value).length < 1
-                ? "ZIP code is required."
-                : address.zip.value.length > 255
-                ? "ZIP code cannot exceed 255 characters."
+              (address.zip.value || "").length > 10
+                ? "ZIP code cannot exceed 10 characters."
                 : "ZIP code cannot contain URLs.",
           },
         }));
