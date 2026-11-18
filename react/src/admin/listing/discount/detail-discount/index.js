@@ -634,7 +634,7 @@ const DetailDiscount = () => {
                                     />
                                     {code.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {code.textError}
+                                        {t(code.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -652,7 +652,7 @@ const DetailDiscount = () => {
                                     />
                                     {discountValue.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {discountValue.textError}
+                                        {t(discountValue.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -693,7 +693,7 @@ const DetailDiscount = () => {
 
                                       {appliesTo.error && (
                                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                                          {appliesTo.textError}
+                                          {t(appliesTo.textError)}
                                         </SoftTypography>
                                       )}
 
@@ -728,7 +728,7 @@ const DetailDiscount = () => {
 
                                       {selectedCollections.error && (
                                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                                          {selectedCollections.textError}
+                                          {t(selectedCollections.textError)}
                                         </SoftTypography>
                                       )}
 
@@ -760,7 +760,7 @@ const DetailDiscount = () => {
 
                                       {selectedListings.error && (
                                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                                          {selectedListings.textError}
+                                          {t(selectedListings.textError)}
                                         </SoftTypography>
                                       )}
 
@@ -805,7 +805,7 @@ const DetailDiscount = () => {
 
                                       {purchaseRequirement.error && (
                                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                                          {purchaseRequirement.textError}
+                                          {t(purchaseRequirement.textError)}
                                         </SoftTypography>
                                       )}
                           </SoftBox>
@@ -824,7 +824,7 @@ const DetailDiscount = () => {
 
                                     {purchaseAmount.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {purchaseAmount.textError}
+                                        {t(purchaseAmount.textError)}
                                       </SoftTypography>
                                     )}
                             </SoftBox>

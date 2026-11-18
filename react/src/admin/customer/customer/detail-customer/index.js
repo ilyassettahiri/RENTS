@@ -28,9 +28,10 @@ import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/
 
 import CrudService from "services/cruds-service";
 import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
+import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 export default function DetailCustomer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -95,7 +96,7 @@ export default function DetailCustomer() {
   // Calculated Stats
   const metrics = useMemo(() => {
     if (!reservations.length) {
-      return { totalBookings: 0, activeRentals: 0, completedRentals: 0, totalSpent: 0 };
+      return { totalBookings: 0, canceled: 0, activeRentals: 0, completedRentals: 0, totalSpent: 0 };
     }
 
     return reservations.reduce(
@@ -104,16 +105,22 @@ export default function DetailCustomer() {
         const status = (attrs.status || "").toLowerCase();
         const paid = parseFloat(attrs.total_paid || attrs.total || 0);
 
+        // Same rules as the customers list: canceled / rejected bookings are not counted as
+        // bookings and bring no revenue (the list said 14 bookings, this page said 16)
+        if (["canceled", "cancelled", "rejected"].includes(status)) {
+          acc.canceled += 1;
+          return acc;
+        }
         acc.totalBookings += 1;
-        // Same rule as the rest of the dashboard: canceled / rejected bookings bring no revenue
-        if (!["canceled", "cancelled", "rejected"].includes(status)) acc.totalSpent += paid;
+        acc.totalSpent += paid;
 
-        if (status === "active") acc.activeRentals += 1;
+        // vehicles out right now, including those due back today or late
+        if (["active", "ending_today", "overdue"].includes(status)) acc.activeRentals += 1;
         if (status === "completed") acc.completedRentals += 1;
 
         return acc;
       },
-      { totalBookings: 0, activeRentals: 0, completedRentals: 0, totalSpent: 0 }
+      { totalBookings: 0, canceled: 0, activeRentals: 0, completedRentals: 0, totalSpent: 0 }
     );
   }, [reservations]);
 
@@ -189,6 +196,11 @@ export default function DetailCustomer() {
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
               {metrics.totalBookings}
             </SoftTypography>
+            {metrics.canceled > 0 && (
+              <SoftTypography variant="caption" color="text" display="block">
+                {t("{{count}} canceled", { count: metrics.canceled })}
+              </SoftTypography>
+            )}
           </Card>
         </Grid>
 
@@ -220,7 +232,7 @@ export default function DetailCustomer() {
               {t("Total Revenue")}
             </SoftTypography>
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
-              {metrics.totalSpent.toFixed(2)} MAD
+              {metrics.totalSpent.toLocaleString(i18n.language === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 2 })} MAD
             </SoftTypography>
           </Card>
         </Grid>
@@ -276,7 +288,7 @@ export default function DetailCustomer() {
                   const rawPicture = resAttrs.picture || listing.picture?.data?.attributes?.url || listing.picture;
                   const imageSource = rawPicture
                     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${rawPicture}`
-                    : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
+                    : LISTING_PLACEHOLDER;
 
                   // Safe date parsing to prevent date-fns crashes on invalid strings
                   const formatDateSafe = (dateString) => {

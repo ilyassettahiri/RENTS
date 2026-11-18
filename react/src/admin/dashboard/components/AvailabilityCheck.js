@@ -11,6 +11,7 @@ import SoftButton from "components/SoftButton";
 import SoftTypography from "components/SoftTypography";
 
 import CrudService from "services/cruds-service";
+import { withBookingTime } from "utils/booking-time";
 
 // "Check availability" on the dashboard: a customer asks "is it free from Friday to Sunday?",
 // the seller picks the dates and sees which listings are free (with the price for those
@@ -82,7 +83,7 @@ export default function AvailabilityCheck() {
     return { free, busy };
   }, [listingsData, bookingsData, from, to]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fmt = (iso) => new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const fmt = (iso) => new Date(iso).toLocaleString(locale, withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
   const loading = l1 || l2;
 
   return (

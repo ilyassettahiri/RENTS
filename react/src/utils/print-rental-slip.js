@@ -1,3 +1,4 @@
+import { withBookingTime } from "utils/booking-time";
 // Printable rental slip for a reservation (opened in a new window, then the print dialog).
 // Used at handover: who rents what, for which dates, how much is paid and still due, and
 // signature lines. Values are escaped before going into the page.
@@ -14,7 +15,7 @@ const money = (n, locale) => `${(Number(n) || 0).toLocaleString(locale, { minimu
 export default function printRentalSlip({ id, attributes: a = {}, store = {}, t, language }) {
   const locale = language === "fr" ? "fr-FR" : "en-GB";
   const when = (iso) =>
-    iso ? new Date(iso).toLocaleString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+    iso ? new Date(iso).toLocaleString(locale, withBookingTime(iso, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })) : "—";
   const days = a.reservationstart && a.reservationsend
     ? Math.max(1, Math.ceil((new Date(a.reservationsend) - new Date(a.reservationstart)) / 864e5))
     : null;

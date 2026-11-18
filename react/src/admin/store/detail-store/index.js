@@ -836,7 +836,7 @@ function DetailStore() {
                                   />
                                   {name.error && (
                                     <SoftTypography variant="caption" color="error" fontWeight="light">
-                                      {name.textError}
+                                      {t(name.textError)}
                                     </SoftTypography>
                                   )}
                                 </SoftBox>
@@ -904,7 +904,7 @@ function DetailStore() {
 
                                         {selectedCategory.error && (
                                           <SoftTypography variant="caption" color="error" fontWeight="light">
-                                            {selectedCategory.textError}
+                                            {t(selectedCategory.textError)}
                                           </SoftTypography>
                                         )}
 
@@ -933,7 +933,7 @@ function DetailStore() {
                                   />
                                   {phone.error && (
                                     <SoftTypography variant="caption" color="error" fontWeight="light">
-                                      {phone.textError}
+                                      {t(phone.textError)}
                                     </SoftTypography>
                                   )}
                                 </SoftBox>
@@ -952,7 +952,7 @@ function DetailStore() {
                                   />
                                   {email.error && (
                                     <SoftTypography variant="caption" color="error" fontWeight="light">
-                                      {email.textError}
+                                      {t(email.textError)}
                                     </SoftTypography>
                                   )}
                                 </SoftBox>
@@ -993,7 +993,7 @@ function DetailStore() {
                                     />
                                     {legalDocument.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {legalDocument.textError}
+                                        {t(legalDocument.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1012,7 +1012,7 @@ function DetailStore() {
                                     />
                                     {patenteNumber.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {patenteNumber.textError}
+                                        {t(patenteNumber.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1031,7 +1031,7 @@ function DetailStore() {
                                     />
                                     {cinPassport.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
-                                        {cinPassport.textError}
+                                        {t(cinPassport.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -1067,7 +1067,7 @@ function DetailStore() {
                               />
                               {description.error && (
                                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                                  {description.textError}
+                                  {t(description.textError)}
                                 </SoftTypography>
                               )}
                             </SoftBox>
@@ -1094,7 +1094,7 @@ function DetailStore() {
                                   />
                                   {seo.error && (
                                     <SoftTypography variant="caption" color="error" fontWeight="light">
-                                      {seo.textError}
+                                      {t(seo.textError)}
                                     </SoftTypography>
                                   )}
 

@@ -504,7 +504,7 @@ const CreateDiscount = () => {
 
                           {appliesTo.error && (
                             <SoftTypography variant="caption" color="error" fontWeight="light">
-                              {appliesTo.textError}
+                              {t(appliesTo.textError)}
                             </SoftTypography>
                           )}
 
@@ -539,7 +539,7 @@ const CreateDiscount = () => {
 
                           {selectedCollections.error && (
                             <SoftTypography variant="caption" color="error" fontWeight="light">
-                              {selectedCollections.textError}
+                              {t(selectedCollections.textError)}
                             </SoftTypography>
                           )}
 
@@ -571,7 +571,7 @@ const CreateDiscount = () => {
 
                           {selectedListings.error && (
                             <SoftTypography variant="caption" color="error" fontWeight="light">
-                              {selectedListings.textError}
+                              {t(selectedListings.textError)}
                             </SoftTypography>
                           )}
 
@@ -617,7 +617,7 @@ const CreateDiscount = () => {
 
                           {purchaseRequirement.error && (
                             <SoftTypography variant="caption" color="error" fontWeight="light">
-                              {purchaseRequirement.textError}
+                              {t(purchaseRequirement.textError)}
                             </SoftTypography>
                           )}
               </SoftBox>
@@ -636,7 +636,7 @@ const CreateDiscount = () => {
 
                         {purchaseAmount.error && (
                           <SoftTypography variant="caption" color="error" fontWeight="light">
-                            {purchaseAmount.textError}
+                            {t(purchaseAmount.textError)}
                           </SoftTypography>
                         )}
                 </SoftBox>

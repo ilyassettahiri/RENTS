@@ -27,6 +27,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import CrudService from "services/cruds-service";
 
 const DetailTeam = () => {
+  const { t } = useTranslation();
 
 
 
@@ -239,7 +240,7 @@ const DetailTeam = () => {
                       />
                       {error.name && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -255,7 +256,7 @@ const DetailTeam = () => {
                       />
                       {error.email && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -292,7 +293,7 @@ const DetailTeam = () => {
                           fontWeight="light"
                           paddingTop="1rem"
                         >
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </SoftBox>
@@ -330,7 +331,7 @@ const DetailTeam = () => {
                   </SoftBox>
                   {error.error && (
                     <SoftTypography variant="caption" color="error" fontWeight="light" pt={2}>
-                      {error.textError}
+                      {t(error.textError)}
                     </SoftTypography>
                   )}
                   <SoftBox ml="auto" mt={4} mb={2} display="flex" justifyContent="flex-end">

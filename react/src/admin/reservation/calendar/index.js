@@ -20,6 +20,7 @@ import SoftTypography from "components/SoftTypography";
 import CalendarRoot from "examples/Calendar/CalendarRoot";
 
 import CrudService from "services/cruds-service";
+import { withBookingTime } from "utils/booking-time";
 
 // Reservations > Calendar: every booking on one month view, coloured by status, with a
 // filter per listing; clicking a booking opens it. Before, a seller had to open the lists one
@@ -117,7 +118,7 @@ export default function ReservationCalendar() {
       .filter((e) => new Date(e.end).getTime() >= now && new Date(e.start).getTime() <= limit)
       .sort((x, y) => new Date(x.start) - new Date(y.start));
   }, [events]);
-  const fmt = (iso) => new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const fmt = (iso) => new Date(iso).toLocaleString(locale, withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
 
   return (
     <SoftBox py={3}>

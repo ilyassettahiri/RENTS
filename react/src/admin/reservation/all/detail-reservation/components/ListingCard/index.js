@@ -4,11 +4,12 @@ import Box from "@mui/material/Box";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
+import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 function ListingCard({ title, picture, category, city, price, currency }) {
   const imageSource = picture 
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picture}`
-    : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
+    : LISTING_PLACEHOLDER;
 
   const formattedPrice = price ? parseFloat(price).toFixed(2) : '0.00';
   const unitCurrency = currency || 'MAD';

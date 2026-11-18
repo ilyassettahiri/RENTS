@@ -36,7 +36,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.questiona.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.questiona.textError || "Question A is required"}
+                {t(qa.questiona.textError || "Question A is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -53,7 +53,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.answera.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.answera.textError || "Answer A is required"}
+                {t(qa.answera.textError || "Answer A is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -72,7 +72,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.questionb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.questionb.textError || "Question B is required"}
+                {t(qa.questionb.textError || "Question B is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -89,7 +89,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.answerb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.answerb.textError || "Answer B is required"}
+                {t(qa.answerb.textError || "Answer B is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -108,7 +108,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.questionc.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.questionc.textError || "Question C is required"}
+                {t(qa.questionc.textError || "Question C is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -125,7 +125,7 @@ function QA({ qa, onQaChange }) {
             />
             {qa.answerc.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {qa.answerc.textError || "Answer C is required"}
+                {t(qa.answerc.textError || "Answer C is required")}
               </SoftTypography>
             )}
           </Grid>

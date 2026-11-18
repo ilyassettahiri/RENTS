@@ -485,7 +485,7 @@ const DetailCollection = () => {
                     />
                     {name.error && (
                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {name.textError}
+                        {t(name.textError)}
                       </SoftTypography>
                     )}
 
@@ -510,7 +510,7 @@ const DetailCollection = () => {
                     />
                     {description.error && (
                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {description.textError}
+                        {t(description.textError)}
                       </SoftTypography>
                     )}
                   </SoftBox>

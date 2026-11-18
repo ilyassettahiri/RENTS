@@ -32,7 +32,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
 
             {address.address.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {address.address.textError || "Address is required"}
+                {t(address.address.textError || "Address is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -101,7 +101,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
 
             {address.country.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {address.country.textError || "Country is required"}
+                {t(address.country.textError || "Country is required")}
               </SoftTypography>
             )}
           </Grid> */}
@@ -121,7 +121,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
 
             {address.zip.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {address.zip.textError || "Zip code is required"}
+                {t(address.zip.textError || "Zip code is required")}
               </SoftTypography>
             )}
           </Grid>

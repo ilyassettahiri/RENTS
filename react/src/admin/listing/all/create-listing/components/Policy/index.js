@@ -37,7 +37,7 @@ function Policy({ policy, onPolicyChange }) {
             />
             {policy.policiea.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {policy.policiea.textError || "Policy A is required"}
+                {t(policy.policiea.textError || "Policy A is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -56,7 +56,7 @@ function Policy({ policy, onPolicyChange }) {
             />
             {policy.policieb.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {policy.policieb.textError || "Policy B is required"}
+                {t(policy.policieb.textError || "Policy B is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -75,7 +75,7 @@ function Policy({ policy, onPolicyChange }) {
             />
             {policy.policiec.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {policy.policiec.textError || "Policy C is required"}
+                {t(policy.policiec.textError || "Policy C is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -94,7 +94,7 @@ function Policy({ policy, onPolicyChange }) {
             />
             {policy.policied.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {policy.policied.textError || "Policy D is required"}
+                {t(policy.policied.textError || "Policy D is required")}
               </SoftTypography>
             )}
           </Grid>

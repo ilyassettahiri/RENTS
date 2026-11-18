@@ -22,6 +22,7 @@ import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import SoftBadge from "components/SoftBadge";
 import Image from "components/image";
+import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 export function ListingDetailsToolbar({
   status,
@@ -48,7 +49,7 @@ export function ListingDetailsToolbar({
   // Construct image source with fallback
   const imageSource = picture
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL}${picture}`
-    : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=300&q=80";
+    : LISTING_PLACEHOLDER;
 
   return (
     <Card

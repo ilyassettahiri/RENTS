@@ -25,6 +25,7 @@ import CrudService from "services/cruds-service";
 import AuthService from "services/auth-service";
 
 const CreateTeam = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [roles, setRoles] = useState([]);
   const [image, setImage] = useState("");
@@ -245,7 +246,7 @@ const CreateTeam = () => {
                       />
                       {error.name && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -267,7 +268,7 @@ const CreateTeam = () => {
                       />
                       {error.email && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -285,7 +286,7 @@ const CreateTeam = () => {
                       />
                       {error.password && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -301,7 +302,7 @@ const CreateTeam = () => {
                       />
                       {error.confirm && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </Grid>
@@ -333,7 +334,7 @@ const CreateTeam = () => {
                           fontWeight="light"
                           paddingTop="1rem"
                         >
-                          {error.textError}
+                          {t(error.textError)}
                         </SoftTypography>
                       )}
                     </SoftBox>
@@ -366,7 +367,7 @@ const CreateTeam = () => {
                   </SoftBox>
                   {error.error && (
                     <SoftTypography variant="caption" color="error" fontWeight="light" pt={2}>
-                      {error.textError}
+                      {t(error.textError)}
                     </SoftTypography>
                   )}
                   <SoftBox ml="auto" mt={4} mb={2} display="flex" justifyContent="flex-end">

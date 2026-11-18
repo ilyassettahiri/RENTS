@@ -28,6 +28,7 @@ import { formatMAD } from "admin/listing/all/product-price-sample";
 import AvailabilityCheck from "admin/dashboard/components/AvailabilityCheck";
 import DashboardHeader from "admin/dashboard/components/DashboardHeader";
 import GettingStarted from "admin/dashboard/components/GettingStarted";
+import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 /**
  * Modern Stat Card Component
@@ -140,7 +141,7 @@ function ModernTopListings({ listings, title, t }) {
 
           const imageSource = item.picture
             ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${item.picture}`
-            : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
+            : LISTING_PLACEHOLDER;
 
           return (
             <Grid item xs={12} key={item.id || index}>

@@ -18,6 +18,7 @@ import FormField from "admin/components/FormField";
 
 import { toast } from "components/snackbar";
 import CrudService from "services/cruds-service";
+import { withBookingTime } from "utils/booking-time";
 
 // "New Reservation": the seller records a booking themselves (walk-in, phone, WhatsApp).
 // This page used to be empty. It posts to seller-reservations, which applies the same
@@ -122,7 +123,7 @@ function CreateReservation() {
     };
   }, [bookingsData, form.listing_id, form.reservationstart, form.reservationsend, listings]); // eslint-disable-line react-hooks/exhaustive-deps
   const fmtDate = (iso) =>
-    new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    new Date(iso).toLocaleString(undefined, withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
   const suggestedTotal = listing && nbDays ? listing.price * nbDays : 0;
 
   const submit = async (e) => {

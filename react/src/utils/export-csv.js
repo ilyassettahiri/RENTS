@@ -1,3 +1,4 @@
+import { hasBookingTime } from "utils/booking-time";
 // Spreadsheet export (CSV that opens directly in Excel / Google Sheets / Numbers).
 // - UTF-8 with BOM so accents and Arabic names show correctly in Excel.
 // - French Excel expects ";" between columns and "," for decimals; English Excel ",", ".".
@@ -52,7 +53,7 @@ export function exportFormat(language) {
           .map((x) => [x.type, x.value])
       );
       const day = fr ? `${p.day}/${p.month}/${p.year}` : `${p.year}-${p.month}-${p.day}`;
-      return withTime ? `${day} ${p.hour}:${p.minute}` : day;
+      return withTime && hasBookingTime(iso) ? `${day} ${p.hour}:${p.minute}` : day;
     },
   };
 }

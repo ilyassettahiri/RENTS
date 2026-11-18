@@ -672,7 +672,7 @@ function BasicInfo({ user }) {
 
               {firstName.error && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                  {firstName.textError}
+                  {t(firstName.textError)}
                 </SoftTypography>
               )}
 
@@ -693,7 +693,7 @@ function BasicInfo({ user }) {
 
               {lastName.error && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                  {lastName.textError}
+                  {t(lastName.textError)}
                 </SoftTypography>
               )}
           </Grid>
@@ -721,7 +721,7 @@ function BasicInfo({ user }) {
 
                     {gender.error && (
                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {gender.textError}
+                        {t(gender.textError)}
                       </SoftTypography>
                     )}
 
@@ -748,7 +748,7 @@ function BasicInfo({ user }) {
 
                       {birthday.error && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {birthday.textError}
+                          {t(birthday.textError)}
                         </SoftTypography>
                       )}
                 </SoftBox>
@@ -769,7 +769,7 @@ function BasicInfo({ user }) {
 
               {email.error && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                  {email.textError}
+                  {t(email.textError)}
                 </SoftTypography>
               )}
 
@@ -790,7 +790,7 @@ function BasicInfo({ user }) {
 
               {streetAddress.error && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                  {streetAddress.textError}
+                  {t(streetAddress.textError)}
                 </SoftTypography>
               )}
 
@@ -811,7 +811,7 @@ function BasicInfo({ user }) {
 
                 {phoneNumber.error && (
                   <SoftTypography variant="caption" color="error" fontWeight="light">
-                    {phoneNumber.textError}
+                    {t(phoneNumber.textError)}
                   </SoftTypography>
                 )}
 
@@ -831,7 +831,7 @@ function BasicInfo({ user }) {
 
                 {city.error && (
                   <SoftTypography variant="caption" color="error" fontWeight="light">
-                    {city.textError}
+                    {t(city.textError)}
                   </SoftTypography>
                 )}
 
@@ -851,7 +851,7 @@ function BasicInfo({ user }) {
 
               {zipCode.error && (
                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                  {zipCode.textError}
+                  {t(zipCode.textError)}
                 </SoftTypography>
               )}
 
@@ -878,7 +878,7 @@ function BasicInfo({ user }) {
 
                 {country.error && (
                   <SoftTypography variant="caption" color="error" fontWeight="light">
-                    {country.textError}
+                    {t(country.textError)}
                   </SoftTypography>
                 )}
 

@@ -2620,7 +2620,7 @@ function EditListing() {
 
                                       {selectedCategory.error && (
                                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                                          {selectedCategory.textError}
+                                          {t(selectedCategory.textError)}
                                         </SoftTypography>
                                       )}
 
@@ -2639,7 +2639,7 @@ function EditListing() {
                                     />
                                     {title.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {title.textError}
+                                        {t(title.textError)}
                                       </SoftTypography>
                                     )}
                                   </SoftBox>
@@ -2666,7 +2666,7 @@ function EditListing() {
                                     />
                                     {description.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {description.textError}
+                                        {t(description.textError)}
                                       </SoftTypography>
                                     )}
                               </SoftBox>
@@ -2832,7 +2832,7 @@ function EditListing() {
                                     />
                                     {seo.error && (
                                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                                        {seo.textError}
+                                        {t(seo.textError)}
                                       </SoftTypography>
                                     )}
 

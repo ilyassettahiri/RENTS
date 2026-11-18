@@ -26,13 +26,15 @@ import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/
 import CrudService from "services/cruds-service";
 import HttpService from "services/http.service";
 import { toast } from "components/snackbar";
+import LISTING_PLACEHOLDER from "utils/listing-placeholder";
+import publicListingUrl from "utils/public-listing-url";
 
 // reviews.status only allows these three values (the old options approved / pending / spam were
 // refused by the database, and a failed save was only logged to the console).
 const STATUS_VALUES = ["published", "hidden", "archived"];
 
 export default function DetailReview() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -146,7 +148,7 @@ export default function DetailReview() {
   }));
   const listingImage = attrs.listing_picture
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ""}${attrs.listing_picture}`
-    : "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80";
+    : LISTING_PLACEHOLDER;
 
   const ratingValue = Number(attrs.rating || 0);
   const formattedDate = attrs.created_at
@@ -303,7 +305,7 @@ export default function DetailReview() {
                       {attrs.listing_id && (
                         <SoftBox mt={1} display="flex" alignItems="center" gap={1}>
                           <SoftTypography variant="caption" color="text">
-                            Listing ID: <strong>#{attrs.listing_id}</strong>
+                            {t("Listing ID")}: <strong>#{attrs.listing_id}</strong>
                           </SoftTypography>
                           <Tooltip title={t("View Listing")} placement="top">
                             <IconButton
@@ -315,6 +317,21 @@ export default function DetailReview() {
                             </IconButton>
                           </Tooltip>
                         </SoftBox>
+                      )}
+                      {/* the review as customers see it, under the listing on rents.ma */}
+                      {attrs.listing_url && attrs.listing_city && (
+                        <SoftTypography
+                          component="a"
+                          href={publicListingUrl({ category: attrs.listing_category, url: attrs.listing_url, city: attrs.listing_city, lang: i18n.language === "fr" ? "fr" : "en" })}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="caption"
+                          color="info"
+                          fontWeight="bold"
+                          mt={1}
+                        >
+                          {t("View on rents.ma")} ↗
+                        </SoftTypography>
                       )}
                     </SoftBox>
                   </Grid>

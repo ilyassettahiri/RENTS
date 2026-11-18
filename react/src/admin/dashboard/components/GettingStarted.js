@@ -136,11 +136,12 @@ export default function GettingStarted() {
       {steps.map((s) => {
         const isNext = s.key === next?.key;
         return (
-          <SoftBox key={s.key} display="flex" alignItems="center" gap={1.5} py={1} sx={{ borderTop: "1px solid #f0f2f5" }}>
+          // wraps on phones: the button goes under the text instead of squeezing it into a narrow column
+          <SoftBox key={s.key} display="flex" alignItems="center" flexWrap="wrap" columnGap={1.5} rowGap={1} py={1} sx={{ borderTop: "1px solid #f0f2f5" }}>
             <Icon sx={{ color: s.done ? "#16a34a" : isNext ? "#0ea5e9" : "#cbd5e1", flexShrink: 0 }}>
               {s.done ? "check_circle" : "radio_button_unchecked"}
             </Icon>
-            <SoftBox flex={1} minWidth={0}>
+            <SoftBox flex="1 1 180px" minWidth={0}>
               <SoftTypography
                 variant="button"
                 fontWeight={isNext ? "bold" : "medium"}
@@ -160,7 +161,7 @@ export default function GettingStarted() {
                 size="small"
                 variant={isNext ? "gradient" : "outlined"}
                 color="info"
-                sx={{ flexShrink: 0, px: 1.5 }}
+                sx={{ flexShrink: 0, px: 1.5, ml: { xs: 4.5, sm: 0 } }}
                 onClick={() => navigate(s.to)}
               >
                 {s.action}

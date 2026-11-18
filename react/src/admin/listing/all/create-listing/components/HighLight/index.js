@@ -35,7 +35,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.detaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.detaila.textError || "Title is required"}
+              {t(highlight.detaila.textError || "Title is required")}
             </SoftTypography>
           )}
         </Grid>
@@ -53,7 +53,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.answerdetaila.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerdetaila.textError || "Description is required"}
+              {t(highlight.answerdetaila.textError || "Description is required")}
             </SoftTypography>
           )}
         </Grid>
@@ -72,7 +72,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.detailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.detailb.textError || "Title is required"}
+              {t(highlight.detailb.textError || "Title is required")}
             </SoftTypography>
           )}
         </Grid>
@@ -90,7 +90,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.answerdetailb.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerdetailb.textError || "Description is required"}
+              {t(highlight.answerdetailb.textError || "Description is required")}
             </SoftTypography>
           )}
         </Grid>
@@ -109,7 +109,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.detailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.detailc.textError || "Title is required"}
+              {t(highlight.detailc.textError || "Title is required")}
             </SoftTypography>
           )}
         </Grid>
@@ -127,7 +127,7 @@ function HighLight({ highlight, onHighlightChange }) {
           />
           {highlight.answerdetailc.error && (
             <SoftTypography variant="caption" color="error" fontWeight="light">
-              {highlight.answerdetailc.textError || "Description is required"}
+              {t(highlight.answerdetailc.textError || "Description is required")}
             </SoftTypography>
           )}
         </Grid>

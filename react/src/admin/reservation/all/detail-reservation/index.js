@@ -36,6 +36,7 @@ import CrudService from "services/cruds-service";
 import { formatMAD } from "admin/listing/all/product-price-sample";
 import HttpService from "services/http.service";
 import printRentalSlip from "utils/print-rental-slip";
+import { hasBookingTime } from "utils/booking-time";
 
 function DetailReservation() {
   const { t, i18n } = useTranslation();
@@ -257,7 +258,7 @@ function DetailReservation() {
                 {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'EEE d MMM yyyy') : '-'}
               </SoftTypography>
               <SoftTypography variant="button" fontWeight="medium" color="text" display="block">
-                {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'HH:mm') : ''}
+                {hasBookingTime(attributes.reservationstart) ? format(new Date(attributes.reservationstart), 'HH:mm') : ''}
               </SoftTypography>
             </SoftBox>
           </Grid>
@@ -271,7 +272,7 @@ function DetailReservation() {
                 {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'EEE d MMM yyyy') : '-'}
               </SoftTypography>
               <SoftTypography variant="button" fontWeight="medium" color="text" display="block">
-                {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'HH:mm') : ''}
+                {hasBookingTime(attributes.reservationsend) ? format(new Date(attributes.reservationsend), 'HH:mm') : ''}
               </SoftTypography>
             </SoftBox>
           </Grid>

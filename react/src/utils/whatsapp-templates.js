@@ -1,3 +1,4 @@
+import { withBookingTime } from "utils/booking-time";
 // Ready-made WhatsApp messages for a booking (confirmation, pickup / return reminders,
 // payment due, thank you), filled with the booking's details. Written in the customer's
 // language (French or English, chosen by the seller), not the dashboard's, so they are plain
@@ -7,14 +8,10 @@ const fmtDate = (iso, lang) => {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", {
-    timeZone: "Africa/Casablanca",
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  return d.toLocaleString(
+    lang === "fr" ? "fr-FR" : "en-GB",
+    withBookingTime(iso, { timeZone: "Africa/Casablanca", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+  );
 };
 
 const money = (n, lang) =>
