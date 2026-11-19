@@ -13,7 +13,7 @@ class ThankYouController extends JsonApiController
     public function getThankYou(Request $request, $checkout_id)
     {
         // ✅ Eager-load the listing relationship for data integrity
-        $reservation = Reservation::with('listing')->where('checkout_id', $checkout_id)->first();
+        $reservation = Reservation::with('listing.user.onlinestore')->where('checkout_id', $checkout_id)->first();
 
         if (!$reservation) {
             return response()->json(['error' => 'Reservation not found'], 404);
@@ -29,10 +29,11 @@ class ThankYouController extends JsonApiController
                     // 👤 Customer Profile & Logistics
                     'name'             => $reservation->name,
                     'phone'            => $reservation->phone,
-                    'city'             => $reservation->city ?? 'Casablanca',
-                    'address'          => $reservation->address ?? 'Centre Ville',
+                    // empty when not given (it showed made-up "Casablanca" / "Centre Ville" / "9000")
+                    'city'             => $reservation->city,
+                    'address'          => $reservation->address,
                     'country'          => $reservation->country ?? 'Morocco',
-                    'zip'              => $reservation->zip ?? '9000',
+                    'zip'              => $reservation->zip,
 
                     // 🗓️ Rental Timeline Sequences
                     'reservationstart' => $reservation->reservationstart,
@@ -48,6 +49,17 @@ class ThankYouController extends JsonApiController
                     'price'            => $listing->price ?? 0,
                     'picture'          => $listing->picture ?? null,
                     'category'         => $listing->category ?? 'listing',
+
+                    // The rental shop, so the customer can reach it right after booking
+                    'seller' => ($listing && $listing->user) ? [
+                        'name'    => optional($listing->user->onlinestore)->name ?: $listing->user->name,
+                        'phone'   => optional($listing->user->onlinestore)->phone ?: $listing->user->phone_number,
+                        'address' => (function () use ($listing) {
+                            $street = trim((string) ($listing->address ?: optional($listing->user->onlinestore)->address));
+                            $city = ucfirst(trim((string) ($listing->city ?: optional($listing->user->onlinestore)->city)));
+                            return ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
+                        })(),
+                    ] : null,
                 ],
             ],
         ]);

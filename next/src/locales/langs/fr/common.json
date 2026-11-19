@@ -454,5 +454,10 @@
   "Upcoming": "À venir",
   "In progress": "En cours",
   "No messages yet": "Aucun message pour l'instant",
-  "Ask the rental provider about availability, delivery or your booking. They usually reply on WhatsApp too.": "Posez vos questions au loueur sur la disponibilité, la livraison ou votre réservation. Il répond souvent aussi sur WhatsApp."
+  "Ask the rental provider about availability, delivery or your booking. They usually reply on WhatsApp too.": "Posez vos questions au loueur sur la disponibilité, la livraison ou votre réservation. Il répond souvent aussi sur WhatsApp.",
+  "optional": "facultatif",
+  "What happens next": "Et maintenant ?",
+  "{{name}} will contact you to confirm the delivery or pickup. You can also message them now.": "{{name}} vous contactera pour confirmer la livraison ou la prise en charge. Vous pouvez aussi lui écrire dès maintenant.",
+  "The rental provider": "Le loueur",
+  "Hello, I just booked \"{{title}}\" on RENTS.ma (booking #{{id}}).": "Bonjour, je viens de réserver « {{title}} » sur RENTS.ma (réservation n°{{id}})."
 }

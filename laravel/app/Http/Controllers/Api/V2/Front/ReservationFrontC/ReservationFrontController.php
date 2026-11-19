@@ -252,10 +252,11 @@ class ReservationFrontController extends Controller
         $validatedData = $request->validate([
             'firstName'        => 'required|string|max:255',
             'lastName'         => 'required|string|max:255',
-            'gender'           => 'required|string|in:male,female',
+            // optional: sellers don't need them to hand over a rental (fewer checkout fields)
+            'gender'           => 'nullable|string|in:male,female',
             'age'              => 'required|integer|min:16|max:100',
             'nationality'      => 'required|string|max:100',
-            'city'             => 'required|string|max:100',
+            'city'             => 'nullable|string|max:100',
             'fullAddress'      => 'required|string|max:255',
             'email'            => 'required|email|max:255',
             'guests'           => 'required|integer',
@@ -343,13 +344,15 @@ class ReservationFrontController extends Controller
                 'name'        => $fullName,
                 'phone'       => $validatedData['phoneNumber'],
                 'address'     => $validatedData['fullAddress'],
-                'city'        => $validatedData['city'],
-                'gender'      => $validatedData['gender'],
                 'age'         => $validatedData['age'],
 
                 'nationality' => $validatedData['nationality'],
                 'status'      => 'active',
-            ]
+            ] + array_filter([
+                // only when given, so a repeat booking doesn't erase what the seller already has
+                'city'        => $validatedData['city'] ?? null,
+                'gender'      => $validatedData['gender'] ?? null,
+            ], fn ($v) => $v !== null && $v !== '')
         );
 
         // 📝 6. Establish reservation record
@@ -367,8 +370,8 @@ class ReservationFrontController extends Controller
             'email'            => $validatedData['email'],
             'phone'            => $validatedData['phoneNumber'],
             'address'          => $validatedData['fullAddress'],
-            'city'             => $validatedData['city'],
-            'gender'           => $validatedData['gender'],
+            'city'             => $validatedData['city'] ?? null,
+            'gender'           => $validatedData['gender'] ?? null,
             'age'              => $validatedData['age'],
             'nationality'      => $validatedData['nationality'],
 

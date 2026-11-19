@@ -21,6 +21,14 @@ import Iconify from 'src/components/iconify';
 
 import ThankYouInfo from './thank-you-info';
 
+// wa.me needs the international number, digits only (06... -> 2126...)
+const waNumber = (phone) => {
+  const d = String(phone || '').replace(/\D/g, '');
+  if (d.startsWith('00')) return d.slice(2);
+  if (/^0\d{9}$/.test(d)) return `212${d.slice(1)}`;
+  return d;
+};
+
 export default function ThankYouSummary({ reservation }) {
   const router = useRouter();
   const { attributes } = reservation;
@@ -137,10 +145,57 @@ export default function ThankYouSummary({ reservation }) {
           >
             <InfoTile icon="solar:user-bold-duotone" label={t('Customer Name')} value={attributes.name} />
             <InfoTile icon="solar:phone-calling-bold-duotone" label={t('Phone Number')} value={attributes.phone} />
-            <InfoTile icon="solar:city-bold-duotone" label={t('Target City')} value={attributes.city} />
+            {attributes.city && (
+              <InfoTile icon="solar:city-bold-duotone" label={t('Target City')} value={attributes.city} />
+            )}
             <InfoTile icon="solar:home-smile-bold-duotone" label={t('Accommodation / Address')} value={attributes.address} />
           </Box>
         </Box>
+
+        {/* 🏪 The rental shop: what happens next, and how to reach them (nothing told the guest who
+            to contact after booking) */}
+        {attributes.seller?.phone && (
+          <Paper
+            variant="outlined"
+            sx={{ p: 2.5, borderRadius: 2, borderColor: (theme) => theme.palette.success.light }}
+          >
+            <Typography variant="subtitle1" sx={{ mb: 0.5 }}>
+              {t('What happens next')}
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+              {t('{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
+                name: attributes.seller.name || t('The rental provider'),
+              })}
+            </Typography>
+            {attributes.seller.address && (
+              <Typography variant="body2" sx={{ mb: 2 }}>
+                <Iconify icon="solar:map-point-bold-duotone" width={18} sx={{ verticalAlign: 'middle', mr: 0.5 }} />
+                {attributes.seller.address}
+              </Typography>
+            )}
+            <Stack direction="row" spacing={1.5}>
+              <Button
+                variant="contained"
+                href={`https://wa.me/${waNumber(attributes.seller.phone)}?text=${encodeURIComponent(
+                  t('Hello, I just booked "{{title}}" on RENTS.ma (booking #{{id}}).', { title: attributes.title, id: reservation.id })
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                startIcon={<Iconify icon="logos:whatsapp-icon" />}
+                sx={{ bgcolor: '#25D366', '&:hover': { bgcolor: '#20BA5A' } }}
+              >
+                WhatsApp
+              </Button>
+              <Button
+                variant="outlined"
+                href={`tel:${String(attributes.seller.phone).replace(/\s/g, '')}`}
+                startIcon={<Iconify icon="solar:phone-bold" />}
+              >
+                {t('Call')}
+              </Button>
+            </Stack>
+          </Paper>
+        )}
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -245,11 +300,18 @@ export default function ThankYouSummary({ reservation }) {
 
 ThankYouSummary.propTypes = {
   reservation: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     attributes: PropTypes.shape({
       name: PropTypes.string.isRequired,
       phone: PropTypes.string.isRequired,
-      city: PropTypes.string.isRequired,
-      address: PropTypes.string.isRequired,
+      city: PropTypes.string,
+      address: PropTypes.string,
+      title: PropTypes.string,
+      seller: PropTypes.shape({
+        name: PropTypes.string,
+        phone: PropTypes.string,
+        address: PropTypes.string,
+      }),
       payment_method: PropTypes.string.isRequired,
       reservationstart: PropTypes.string.isRequired,
       reservationsend: PropTypes.string.isRequired,

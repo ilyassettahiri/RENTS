@@ -39,14 +39,15 @@ const CheckoutSchema = Yup.object().shape({
   billingAddress: Yup.object().shape({
     firstName: Yup.string().required('First name is required'),
     lastName: Yup.string().required('Last name is required'),
-    gender: Yup.string().required('Gender is required'),
+    // gender and city are optional (fewer fields at checkout; sellers don't need them)
+    gender: Yup.string(),
     age: Yup.number()
       .typeError('Age must be a valid number')
       .required('Age is required')
       .positive('Age must be positive')
       .integer('Age must be an integer'),
     nationality: Yup.string().required('Nationality is required'),
-    city: Yup.string().required('Current city in Morocco is required'),
+    city: Yup.string(),
 
 
     phoneNumber: Yup.string()

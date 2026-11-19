@@ -1,7 +1,6 @@
 'use client';
 
 import Stack from '@mui/material/Stack';
-import MenuItem from '@mui/material/MenuItem';
 import { useTranslation } from 'react-i18next';
 import { RHFTextField } from 'src/components/hook-form';
 
@@ -18,45 +17,29 @@ export default function TravelCheckOutShippingForm() {
             <RHFTextField name="billingAddress.lastName" label={t('LastName')} />
           </Stack>
 
-          {/* Row 2: Gender & Age */}
+          {/* Row 2: Age & Nationality (gender was removed: not needed to rent) */}
           <Stack spacing={{ xs: 2.5, md: 2 }} direction={{ xs: 'column', md: 'row' }}>
-            <RHFTextField
-              name="billingAddress.gender"
-              label={t('Gender')}
-              select
-              SelectProps={{ native: false }}
-            >
-              <MenuItem value="male">{t('Male')}</MenuItem>
-              <MenuItem value="female">{t('Female')}</MenuItem>
-            </RHFTextField>
-
             <RHFTextField
               name="billingAddress.age"
               label={t('Age')}
               type="number"
               inputProps={{ min: 16, max: 100 }}
             />
-          </Stack>
 
-          {/* Row 3: Nationality & Current City in Morocco */}
-          <Stack spacing={{ xs: 2.5, md: 2 }} direction={{ xs: 'column', md: 'row' }}>
             <RHFTextField
               name="billingAddress.nationality"
               label={t('Nationality')}
               placeholder={t('e.g., French, British, Moroccan')}
             />
-
-            <RHFTextField
-              name="billingAddress.phoneNumber"
-              label={t('PhoneNumber')}
-              placeholder={t('e.g. +212 612 345 678')}
-              helperText={t('Include country code starting with +')}
-            />
-
           </Stack>
 
-
-
+          {/* Row 3: Phone */}
+          <RHFTextField
+            name="billingAddress.phoneNumber"
+            label={t('PhoneNumber')}
+            placeholder={t('e.g. +212 612 345 678')}
+            helperText={t('Include country code starting with +')}
+          />
 
             <RHFTextField name="billingAddress.email" label={t('Email')} />
 
@@ -75,7 +58,7 @@ export default function TravelCheckOutShippingForm() {
 
               <RHFTextField
                 name="billingAddress.city"
-                label={t('City')}
+                label={`${t('City')} (${t('optional')})`}
                 placeholder={t('e.g., Taghazout, Tamraght')}
                 sx={{
                   flex: { xs: '1 1 auto', md: 4 } // 30% proportional layout weight on desktop
