@@ -24,7 +24,7 @@ class FavoriteController extends Controller
         }
 
         // Eager load listings, images, and merchant relations
-        $favorites = Favorite::with(['listing.listingsimg', 'listing.user'])
+        $favorites = Favorite::with(['listing.listingsimg', 'listing.user', 'listing.review'])
             ->where('user_id', $authuser->id)
             ->get();
 
@@ -52,7 +52,9 @@ class FavoriteController extends Controller
                     'url'           => $listing->url,
                     'per'           => $listing->per ?? 'day',
                     'phone'         => $listing->phone ?? '',
-                    'averageRating' => (float) ($listing->averageRating ?? 5.0),
+                    // real average of the published reviews; 0 = no reviews yet (it showed a made-up 5.0)
+                    'averageRating' => $listing->review->count() > 0 ? round((float) $listing->review->avg('rating'), 1) : 0,
+                    'totalReviews'  => $listing->review->count(),
                     'is_favorited'  => true,
                     'created_at'    => $listing->created_at ? $listing->created_at->toIso8601String() : null,
 

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -32,8 +32,8 @@ function getAttributes(activityData) {
 
 function getDescription(attributes, fallback) {
   const meta = attributes.meta_description?.trim();
-  if (meta) return meta;
-  const plain = stripHtml(attributes.description).substring(0, 160).trim();
+  if (meta) return metaDescription(meta);
+  const plain = metaDescription(attributes.description);
   return plain || fallback;
 }
 

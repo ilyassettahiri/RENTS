@@ -17,7 +17,7 @@ const PAGE_URL = `${SITE_URL}/fr`;
 
 const TITLE = 'Location de scooters, voitures et matériel de surf au Maroc | RENTS.ma';
 const DESCRIPTION =
-  'Louez des scooters avec porte-planche, des voitures et du matériel de surf à Taghazout, Tamraght et Agadir auprès de partenaires locaux vérifiés. Livraison et paiement à la livraison.';
+  'Louez scooters avec porte-planche, voitures et matériel de surf à Taghazout, Tamraght et Agadir auprès de loueurs vérifiés. Livraison et paiement sur place.';
 
 const SHARE_IMAGE = {
   url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',

@@ -142,6 +142,17 @@ export function stripHtml(htmlText = '') {
     .trim();
 }
 
+// Meta description for search results: Google shows about 155-160 characters, so longer text
+// is cut at a word boundary with "…" (seller descriptions of 180+ characters were cut mid-sentence
+// by Google, and the fallback cut the description mid-word at 160).
+export function metaDescription(text = '', max = 158) {
+  const clean = stripHtml(text);
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-–]+$/, '')}…`;
+}
+
 // JSON for <script type="application/ld+json">. "<" is escaped so text from
 // listings can never close the script tag.
 export function toJsonLd(data) {

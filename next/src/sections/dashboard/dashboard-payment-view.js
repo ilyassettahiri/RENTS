@@ -1,166 +1,93 @@
 'use client';
 
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import Collapse from '@mui/material/Collapse';
 import { alpha } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
-import CrudService from 'src/services/cruds-service';
+import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
+import { useTranslate } from 'src/locales/use-locales';
 
-import EcommerceAccountPaymentCard from '../components/dashboard/account/dashboard-payment-card';
-import EcommerceAccountNewCardForm from '../components/dashboard/account/dashboard-new-card-form';
+// How payment works on RENTS.ma. This page used to show demo saved cards from the design template
+// ("Paypal **** 1234", "Mastercard **** 5678 Primary"...) to every customer, as if their cards were
+// stored here. Rentals are paid to the rental provider; RENTS.ma stores no card.
 
-// Default card options fallback
-const FALLBACK_CARD_OPTIONS = [
+const STEPS = [
   {
-    id: 1,
-    value: 'paypal',
-    label: 'Paypal',
-    cardNumber: '2904 1902 1802 1234',
-    cardHolder: 'Account Owner',
-    expirationDate: '08/26',
-    isPrimary: false,
+    icon: 'solar:calendar-mark-bold-duotone',
+    title: 'Book online',
+    text: 'Choose your dates and send your booking. You pay nothing on RENTS.ma when you book.',
   },
   {
-    id: 2,
-    value: 'mastercard',
-    label: 'Mastercard',
-    cardNumber: '2904 1902 1802 5678',
-    cardHolder: 'Account Owner',
-    expirationDate: '11/27',
-    isPrimary: true,
+    icon: 'solar:hand-money-bold-duotone',
+    title: 'Pay the rental provider',
+    text: 'Pay at pickup or delivery, in cash or as agreed with the provider (for example a bank transfer). Ask for a receipt.',
   },
   {
-    id: 3,
-    value: 'visa',
-    label: 'Visa',
-    cardNumber: '2904 1902 1802 7890',
-    cardHolder: 'Account Owner',
-    expirationDate: '03/28',
-    isPrimary: false,
+    icon: 'solar:shield-check-bold-duotone',
+    title: 'No card stored',
+    text: 'RENTS.ma does not keep any card details. Never share a card number or a code by message.',
   },
 ];
 
 export default function DashboardPaymentView() {
-  const { t } = useTranslation();
-  const [showAddForm, setShowAddForm] = useState(false);
-
-  // Fetch saved payment fronts/methods using React Query
-  const { data: paymentMethodsData, isLoading } = useQuery({
-    queryKey: ['paymentMethods'],
-    queryFn: () => CrudService.getPaymentfronts(),
-  });
-
-  // Fallback to static cards if server list is empty or loading
-  const cardList = paymentMethodsData?.data?.length
-    ? paymentMethodsData.data
-    : FALLBACK_CARD_OPTIONS;
+  const { t, currentLang } = useTranslate();
+  const paths = getPaths(currentLang?.value || 'en');
 
   return (
-    <Stack spacing={4} sx={{ pb: 6 }}>
-      {/* Title Header */}
-      <Box>
-        <Typography variant="h5" sx={{ fontWeight: 700 }}>
-          {t('PaymentMethod')}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-          {t('Manage your saved payment methods and billing preferences.')}
-        </Typography>
-      </Box>
+    <Box>
+      <Typography variant="h5" sx={{ mb: 1 }}>
+        {t('Payment')}
+      </Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
+        {t('How paying for a rental works on RENTS.ma.')}
+      </Typography>
 
-      {/* Main Payment Container */}
-      <Paper
-        elevation={0}
-        sx={{
-          p: { xs: 2.5, md: 4 },
-          borderRadius: 3,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
-          boxShadow: (theme) => `0 8px 24px -4px ${alpha(theme.palette.common.black, 0.04)}`,
-          bgcolor: 'background.paper',
-        }}
+      <Stack spacing={2}>
+        {STEPS.map((step) => (
+          <Paper
+            key={step.title}
+            variant="outlined"
+            sx={{ p: 2.5, display: 'flex', gap: 2, alignItems: 'flex-start', borderRadius: 2 }}
+          >
+            <Box
+              sx={{
+                width: 44,
+                height: 44,
+                flexShrink: 0,
+                borderRadius: 1.5,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                color: 'primary.main',
+              }}
+            >
+              <Iconify icon={step.icon} width={26} />
+            </Box>
+            <Box>
+              <Typography variant="subtitle1">{t(step.title)}</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+                {t(step.text)}
+              </Typography>
+            </Box>
+          </Paper>
+        ))}
+      </Stack>
+
+      <Button
+        component={RouterLink}
+        href={paths.eCommerce.reservations}
+        variant="contained"
+        sx={{ mt: 4 }}
+        startIcon={<Iconify icon="carbon:document" />}
       >
-        <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          sx={{ mb: 3 }}
-        >
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            {t('Saved Cards')}
-          </Typography>
-
-          <Button
-            size="medium"
-            variant={showAddForm ? 'outlined' : 'contained'}
-            color={showAddForm ? 'inherit' : 'primary'}
-            startIcon={
-              <Iconify icon={showAddForm ? 'mingcute:close-line' : 'mingcute:add-line'} />
-            }
-            onClick={() => setShowAddForm((prev) => !prev)}
-            sx={{ borderRadius: 2 }}
-          >
-            {showAddForm ? t('Cancel') : t('AddCard')}
-          </Button>
-        </Stack>
-
-        <Divider sx={{ borderStyle: 'dashed', mb: 3 }} />
-
-        {/* Payment Cards Grid */}
-        <Box
-          gap={3}
-          display="grid"
-          gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
-        >
-          {cardList.map((card) => (
-            <EcommerceAccountPaymentCard key={card.id} card={card} />
-          ))}
-        </Box>
-
-        {/* Collapsible Add New Card Form */}
-        <Collapse in={showAddForm} timeout="auto" unmountOnExit>
-          <Box
-            sx={{
-              mt: 4,
-              pt: 3,
-              borderTop: (theme) => `dashed 1px ${alpha(theme.palette.grey[500], 0.2)}`,
-            }}
-          >
-            <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
-              {t('Add New Payment Method')}
-            </Typography>
-
-            <EcommerceAccountNewCardForm />
-
-            <Stack direction="row" justifyContent="flex-end" spacing={2} sx={{ mt: 3 }}>
-              <Button
-                variant="outlined"
-                color="inherit"
-                onClick={() => setShowAddForm(false)}
-                sx={{ borderRadius: 2 }}
-              >
-                {t('Cancel')}
-              </Button>
-              <Button
-                color="primary"
-                size="large"
-                variant="contained"
-                sx={{ borderRadius: 2, px: 4 }}
-              >
-                {t('Save')}
-              </Button>
-            </Stack>
-          </Box>
-        </Collapse>
-      </Paper>
-    </Stack>
+        {t('See my reservations and amounts due')}
+      </Button>
+    </Box>
   );
 }

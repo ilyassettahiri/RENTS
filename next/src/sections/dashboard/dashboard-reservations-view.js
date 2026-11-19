@@ -38,13 +38,23 @@ import EcommerceAccountOrdersTableHead from '../components/dashboard/account/das
 import EcommerceAccountOrdersTableToolbar from '../components/dashboard/account/dashboard-orders-table-toolbar';
 
 // ⚡ Reservation statuses
-const TABS = ['All', 'Active', 'Completed', 'Paid', 'Archived', 'Cancelled'];
+// Tabs group the real booking statuses. There was no tab for upcoming bookings (most of a
+// customer's bookings), "Cancelled" never matched the saved "canceled", and Paid / Archived
+// matched nothing.
+const TAB_STATUSES = {
+  Upcoming: ['pending', 'upcoming', 'starting_today'],
+  'In progress': ['active', 'ending_today', 'overdue'],
+  Completed: ['completed', 'paid'],
+  Cancelled: ['canceled', 'cancelled', 'rejected'],
+};
+const TABS = ['All', ...Object.keys(TAB_STATUSES)];
+const inTab = (tab, status) => tab === 'All' || (TAB_STATUSES[tab] || []).includes((status || '').toLowerCase());
 
 // ⚡ Table Headers
 export const TABLE_HEAD = [
   { id: 'id', label: 'ID' },
   { id: 'title', label: 'Listing Title' },
-  { id: 'total_paid', label: 'Total Paid' },
+  { id: 'total', label: 'Total' },
   { id: 'status', label: 'Status' },
   { id: 'reservationstart', label: 'Start Date' },
   { id: 'reservationsend', label: 'End Date' },
@@ -101,10 +111,9 @@ export default function DashboardReservationsPage() {
 
   // Calculate dynamic tab counts
   const statusCounts = useMemo(() => {
-    const counts = { all: rawReservations.length };
-    rawReservations.forEach((item) => {
-      const statusKey = (item.status || '').toLowerCase();
-      counts[statusKey] = (counts[statusKey] || 0) + 1;
+    const counts = {};
+    TABS.forEach((tabName) => {
+      counts[tabName] = rawReservations.filter((item) => inTab(tabName, item.status)).length;
     });
     return counts;
   }, [rawReservations]);
@@ -115,11 +124,7 @@ export default function DashboardReservationsPage() {
     () =>
       rawReservations.filter((item) => {
         // 1. Status Tab filter
-        if (tab !== 'All') {
-          const itemStatus = (item.status || '').toLowerCase();
-          const targetTab = tab.toLowerCase();
-          if (itemStatus !== targetTab) return false;
-        }
+        if (!inTab(tab, item.status)) return false;
 
         // 2. Search Text filter
         if (searchQuery.trim()) {
@@ -319,8 +324,7 @@ export default function DashboardReservationsPage() {
             }}
           >
             {TABS.map((category) => {
-              const countKey = category.toLowerCase();
-              const count = statusCounts[countKey] || 0;
+              const count = statusCounts[category] || 0;
 
               return (
                 <Tab

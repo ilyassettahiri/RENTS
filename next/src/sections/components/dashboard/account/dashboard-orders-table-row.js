@@ -16,13 +16,28 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
+import Chip from '@mui/material/Chip';
 import  { inputBaseClasses } from '@mui/material/InputBase';
 
 //  utils
 import { fDate } from 'src/utils/format-time';
-import { fCurrency } from 'src/utils/format-number';
 
 import Iconify from 'src/components/iconify';
+
+// Status chip colours for the real booking statuses
+const STATUS_COLOR = {
+  pending: 'warning',
+  upcoming: 'info',
+  starting_today: 'info',
+  active: 'success',
+  ending_today: 'warning',
+  overdue: 'error',
+  completed: 'default',
+  paid: 'default',
+  canceled: 'error',
+  cancelled: 'error',
+  rejected: 'error',
+};
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +47,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
   const router = useRouter();
 
 
-    const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
 
@@ -78,7 +93,18 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
 
         <TableCell>{row.id}</TableCell>
         <TableCell onClick={handleRowClick}>{row.title}</TableCell>
-        <TableCell onClick={handleRowClick}>{fCurrency(row.price)}</TableCell>
+        {/* The header has a Total and a Status column; the row had no status cell and showed
+            row.price (undefined), so every column after the title was shifted */}
+        <TableCell onClick={handleRowClick}>{`${Number(row.total || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${row.currency || 'MAD'}`}</TableCell>
+        <TableCell onClick={handleRowClick}>
+          <Chip
+            size="small"
+            variant="soft"
+            color={STATUS_COLOR[(row.status || '').toLowerCase()] || 'default'}
+            label={t((row.status || 'pending').replace(/_/g, ' '))}
+            sx={{ textTransform: 'capitalize' }}
+          />
+        </TableCell>
         <TableCell onClick={handleRowClick}>{fDate(row.reservationstart)}</TableCell>
         <TableCell onClick={handleRowClick}>{fDate(row.reservationsend)}</TableCell> {/* Display reservationsend as date */}
         <TableCell onClick={handleRowClick}>{fDate(row.created_at)}</TableCell>

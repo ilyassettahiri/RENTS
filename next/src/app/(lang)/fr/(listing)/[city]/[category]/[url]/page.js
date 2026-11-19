@@ -14,6 +14,7 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
+  metaDescription,
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
@@ -49,8 +50,8 @@ function getCategoryInfo(category, city) {
 
 function getDescription(attributes, fallback) {
   const meta = attributes.meta_description?.trim();
-  if (meta) return meta;
-  const plain = stripHtml(attributes.description).substring(0, 160).trim();
+  if (meta) return metaDescription(meta);
+  const plain = metaDescription(attributes.description);
   return plain || fallback;
 }
 

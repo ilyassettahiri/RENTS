@@ -189,15 +189,25 @@ export default function ListingHeader({ tour, seller }) {
             }}
           >
 
-              <Stack direction="row" alignItems="center" spacing={0.5}>
-                <StarFilledIcon color="#FFAB00" width={18} height={18} />
-                <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                  {Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating}
-                </Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-                  ({fShortenNumber(total_reviews)} {t('Reviews')})
-                </Typography>
-              </Stack>
+              {/* No reviews yet: "New" (a "0.0 (0 Reviews)" chip read like a terrible score) */}
+              {Number(total_reviews) > 0 ? (
+                <Stack direction="row" alignItems="center" spacing={0.5}>
+                  <StarFilledIcon color="#FFAB00" width={18} height={18} />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                    {Number(average_rating || 0).toFixed(1)}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
+                    ({fShortenNumber(total_reviews)} {t('Reviews')})
+                  </Typography>
+                </Stack>
+              ) : (
+                <Stack direction="row" alignItems="center" spacing={0.5}>
+                  <StarFilledIcon color="#FFAB00" width={18} height={18} />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                    {t('New')}
+                  </Typography>
+                </Stack>
+              )}
 
           </Stack>
         </Stack>
@@ -321,12 +331,29 @@ export default function ListingHeader({ tour, seller }) {
             zIndex: { xs: 1200, md: 'auto' },
           }}
         >
+          {/* Book (phones): the booking box is far up the page once the guest reads the details;
+              the sticky bar only offered Call and Live Chat */}
+          <StyledActionButton
+            onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            sx={{
+              display: { xs: 'inline-flex', md: 'none' },
+              flex: 1,
+              bgcolor: 'primary.main',
+              color: '#FFFFFF',
+              '&:hover': { bgcolor: 'primary.dark' },
+            }}
+          >
+            <Typography variant="button">{t('Book')}</Typography>
+          </StyledActionButton>
+
           {/* Call Button */}
           <StyledActionButton
             onClick={handleOpenCall}
+            aria-label={t('Call') || 'Call'}
             sx={{
-              flex: { xs: 1, sm: 'initial' },
-              minWidth: { sm: 120 },
+              // icon only on phones, so Book / Call / Live Chat fit on one line
+              flex: { xs: '0 0 56px', sm: 'initial' },
+              minWidth: { xs: 56, sm: 120 },
               bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
               color: 'primary.main',
               border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
@@ -336,17 +363,22 @@ export default function ListingHeader({ tour, seller }) {
             }}
           >
             <PhoneIcon width={20} />
-            <Typography variant="button">{t('Call') || 'Call'}</Typography>
+            <Typography variant="button" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('Call') || 'Call'}</Typography>
           </StyledActionButton>
 
           {/* WhatsApp Button */}
           <StyledActionButton
             onClick={() => {
-              const formattedPhone = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
+              // wa.me needs the international number, digits only. It used the raw phone, so
+              // numbers saved as 06... opened WhatsApp on an invalid number.
+              const d = String(phone || '').replace(/\D/g, '');
+              let waNumber = d;
+              if (d.startsWith('00')) waNumber = d.slice(2);
+              else if (/^0\d{9}$/.test(d)) waNumber = `212${d.slice(1)}`;
               const message = encodeURIComponent(
                 `Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`
               );
-              window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+              window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
             }}
             sx={{
               flex: { xs: 1, sm: 'initial' },

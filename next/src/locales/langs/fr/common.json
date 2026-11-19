@@ -438,7 +438,21 @@
   "Link copied": "Lien copié",
   "Address not specified": "Adresse non précisée",
   "Sorry, we couldn’t find the page you’re looking for. It may have been moved or deleted.": "Désolé, nous n'avons pas trouvé la page que vous cherchez. Elle a peut-être été déplacée ou supprimée.",
-  "& Up": "et plus"
-,
+  "& Up": "et plus",
   "Currently unavailable": "Actuellement indisponible",
-  "This rental is not taking bookings at the moment. Please choose another one nearby.": "Cette location n'accepte pas de réservations pour le moment. Choisissez-en une autre à proximité."}
+  "This rental is not taking bookings at the moment. Please choose another one nearby.": "Cette location n'accepte pas de réservations pour le moment. Choisissez-en une autre à proximité.",
+  "Book": "Réserver",
+  "New": "Nouveau",
+  "How paying for a rental works on RENTS.ma.": "Comment se passe le paiement d'une location sur RENTS.ma.",
+  "Book online": "Réservez en ligne",
+  "Choose your dates and send your booking. You pay nothing on RENTS.ma when you book.": "Choisissez vos dates et envoyez votre réservation. Vous ne payez rien sur RENTS.ma au moment de réserver.",
+  "Pay the rental provider": "Payez le loueur",
+  "Pay at pickup or delivery, in cash or as agreed with the provider (for example a bank transfer). Ask for a receipt.": "Payez à la prise en charge ou à la livraison, en espèces ou comme convenu avec le loueur (par exemple un virement). Demandez un reçu.",
+  "No card stored": "Aucune carte enregistrée",
+  "RENTS.ma does not keep any card details. Never share a card number or a code by message.": "RENTS.ma ne conserve aucune donnée de carte. Ne communiquez jamais un numéro de carte ou un code par message.",
+  "See my reservations and amounts due": "Voir mes réservations et les montants dus",
+  "Upcoming": "À venir",
+  "In progress": "En cours",
+  "No messages yet": "Aucun message pour l'instant",
+  "Ask the rental provider about availability, delivery or your booking. They usually reply on WhatsApp too.": "Posez vos questions au loueur sur la disponibilité, la livraison ou votre réservation. Il répond souvent aussi sur WhatsApp."
+}

@@ -44,9 +44,16 @@ export function isAfterDate(startDate, endDate) {
   return dayjs(startDate).isAfter(endDate);
 }
 
+// First letter in capitals, the rest as the seller wrote it. It used to lowercase everything
+// after the first letter, so titles and names lost their capitals ("Tamraght & Taghazout" became
+// "tamraght & taghazout" in the listing's H1, store names were mangled). Text typed entirely in
+// capitals is still softened ("SCOOTER FOR RENT" -> "Scooter for rent").
 export function capitalizeFirstLetter(string) {
   if (!string) return '';
-  return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+  const text = String(string);
+  const shouting = text === text.toUpperCase() && /[A-Z]{4,}/.test(text);
+  const rest = shouting ? text.slice(1).toLowerCase() : text.slice(1);
+  return text.charAt(0).toUpperCase() + rest;
 }
 
 // ----------------------------------------------------------------------

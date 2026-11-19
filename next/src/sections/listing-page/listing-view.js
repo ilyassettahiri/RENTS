@@ -169,7 +169,7 @@ export default function ListingView({ params, listingData: serverData}) {
                       <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
                     </Box>
 
-                    <Box sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 } }}>
+                    <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80 }}>
                       <ListingForm tour={listingData.data} />
                     </Box>
 

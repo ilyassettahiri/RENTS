@@ -9,7 +9,7 @@ const SITE_URL = 'https://rents.ma';
 
 const DEFAULT_TITLE = 'Location de scooters, voitures et matériel de surf au Maroc | RENTS.ma';
 const DEFAULT_DESCRIPTION =
-  'Louez des scooters avec porte-planche, des voitures et du matériel de surf à Taghazout, Tamraght et Agadir auprès de partenaires locaux vérifiés. Livraison et paiement à la livraison.';
+  'Louez scooters avec porte-planche, voitures et matériel de surf à Taghazout, Tamraght et Agadir auprès de loueurs vérifiés. Livraison et paiement sur place.';
 
 // Real wide image (1403x800). The old default was the 50x50 favicon.
 const SHARE_IMAGE = {
