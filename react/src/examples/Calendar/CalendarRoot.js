@@ -112,43 +112,59 @@ export default styled(Box)(({ theme }) => {
     },
 
     "& .event-primary": {
-     
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.primary?.main || palette.primary.main, gradients.primary?.state || palette.primary.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-secondary": {
-      
+      // background per status (these were empty, so every booking was the default blue)
+      // grey like the page legend (the theme's secondary *gradient* is blue, same as info)
+      background: `${linearGradient(palette.secondary.main, palette.secondary.focus)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-info": {
-    
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.info?.main || palette.info.main, gradients.info?.state || palette.info.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-success": {
-      
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.success?.main || palette.success.main, gradients.success?.state || palette.success.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-warning": {
-      
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.warning?.main || palette.warning.main, gradients.warning?.state || palette.warning.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-error": {
-    
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.error?.main || palette.error.main, gradients.error?.state || palette.error.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
 
     "& .event-light": {
-      
-
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.light?.main || palette.light.main, gradients.light?.state || palette.light.main)} !important`,
+      border: "none",
       "& *": { color: dark.main },
     },
 
     "& .event-dark": {
-     
+      // background per status (these were empty, so every booking was the default blue)
+      background: `${linearGradient(gradients.dark?.main || palette.dark.main, gradients.dark?.state || palette.dark.main)} !important`,
+      border: "none",
       "& *": { color: white.main },
     },
   };

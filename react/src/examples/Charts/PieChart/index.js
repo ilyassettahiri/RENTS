@@ -32,7 +32,9 @@ import SoftTypography from "components/SoftTypography";
 // PieChart configurations
 import configs from "examples/Charts/PieChart/configs";
 
-function PieChart({ title, description, height, chart }) {
+// Defaults as parameters: React 19 ignores defaultProps, so height was undefined and the chart
+// shrank to the browser's default canvas size (150px tall).
+function PieChart({ title = "", description = "", height = "19.125rem", chart }) {
   const { data, options } = configs(chart.labels || [], chart.datasets || {});
 
   const renderChart = (
@@ -66,11 +68,6 @@ function PieChart({ title, description, height, chart }) {
 }
 
 // settings default values for the props of PieChart
-PieChart.defaultProps = {
-  title: "",
-  description: "",
-  height: "19.125rem",
-};
 
 // Typechecking props for the PieChart
 PieChart.propTypes = {

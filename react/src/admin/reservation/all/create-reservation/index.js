@@ -93,6 +93,38 @@ function CreateReservation() {
   });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState(null);
+
+  // Returning customer: search the seller's customers and fill in their details (they had to be
+  // typed again for every booking)
+  const [customerSearch, setCustomerSearch] = useState("");
+  const { data: customersData } = useQuery({ queryKey: ["customers"], queryFn: () => CrudService.getCustomers() });
+  const customerMatches = useMemo(() => {
+    const q = customerSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    // Moroccan numbers are saved as 06..., +2126... or 002126...: compare without the prefix
+    const local = (v) => String(v || "").replace(/\D/g, "").replace(/^(00212|212|0)/, "");
+    const digits = local(q);
+    return (customersData?.data || [])
+      .map((c) => c.attributes || {})
+      .filter((a) => {
+        const name = `${a.first_name || ""} ${a.last_name || ""} ${a.email || ""}`.toLowerCase();
+        const phone = local(a.phone);
+        return name.includes(q) || (digits.length >= 3 && phone.includes(digits));
+      })
+      .slice(0, 5);
+  }, [customerSearch, customersData]);
+  const pickCustomer = (a) => {
+    setForm((f) => ({
+      ...f,
+      first_name: a.first_name || "",
+      last_name: a.last_name || "",
+      phone: a.phone || "",
+      email: a.email || "",
+      nationality: a.nationality || f.nationality,
+    }));
+    setErrors((e) => ({ ...e, first_name: undefined, last_name: undefined, phone: undefined, email: undefined }));
+    setCustomerSearch("");
+  };
   const [saving, setSaving] = useState(false);
 
   const set = (key) => (e) => {
@@ -141,6 +173,8 @@ function CreateReservation() {
         total: form.total === "" ? undefined : Number(form.total),
         total_paid: form.total_paid === "" ? 0 : Number(form.total_paid),
         nationality: form.nationality || undefined,
+        email: form.email.trim() || undefined,
+        notify_customer: form.notify_customer && Boolean(form.email.trim()),
       };
       const res = await CrudService.createSellerReservation(payload);
       toast.success(t("Reservation created"));
@@ -266,6 +300,42 @@ function CreateReservation() {
           <SoftTypography variant="h6" mt={3}>
             {t("Customer")}
           </SoftTypography>
+          {(customersData?.data || []).length > 0 && (
+            <SoftBox mt={1} position="relative">
+              <FormField
+                label={t("Returning customer?")}
+                required={false}
+                placeholder={t("Search by name, phone or email")}
+                value={customerSearch}
+                onChange={(e) => setCustomerSearch(e.target.value)}
+              />
+              {customerMatches.length > 0 && (
+                <SoftBox mt={0.5} borderRadius="md" sx={{ border: "1px solid #e2e8f0", overflow: "hidden" }}>
+                  {customerMatches.map((a, i) => (
+                    <SoftBox
+                      key={`${a.email || a.phone}-${i}`}
+                      component="button"
+                      type="button"
+                      onClick={() => pickCustomer(a)}
+                      sx={{ display: "block", width: "100%", textAlign: "left", px: 1.5, py: 1, border: 0, borderTop: i ? "1px solid #f0f2f5" : 0, bgcolor: "#fff", cursor: "pointer", "&:hover": { bgcolor: "#f0f9ff" } }}
+                    >
+                      <SoftTypography variant="button" fontWeight="medium" display="block">
+                        {`${a.first_name || ""} ${a.last_name || ""}`.trim() || a.email}
+                      </SoftTypography>
+                      <SoftTypography variant="caption" color="text">
+                        {[a.phone, a.email, a.bookings ? (a.bookings === 1 ? t("1 booking") : t("{{count}} bookings", { count: a.bookings })) : null].filter(Boolean).join(" · ")}
+                      </SoftTypography>
+                    </SoftBox>
+                  ))}
+                </SoftBox>
+              )}
+              {customerSearch.trim().length >= 2 && customerMatches.length === 0 && (
+                <SoftTypography variant="caption" color="text" display="block" mt={0.5}>
+                  {t("No customer found. Fill in the details below.")}
+                </SoftTypography>
+              )}
+            </SoftBox>
+          )}
           <Grid container spacing={2} mt={0}>
             <Grid item xs={12} sm={6}>
               <FormField label={t("First Name")} value={form.first_name} onChange={set("first_name")} />
@@ -280,8 +350,13 @@ function CreateReservation() {
               {fieldError("phone")}
             </Grid>
             <Grid item xs={12} sm={6}>
-              <FormField label={t("Email")} type="email" value={form.email} onChange={set("email")} />
-              {fieldError("email")}
+              {/* optional: walk-in and WhatsApp customers often have no email */}
+              <FormField label={`${t("Email")} (${t("optional")})`} required={false} type="email" value={form.email} onChange={set("email")} />
+              {fieldError("email") || (!form.email.trim() && (
+                <SoftTypography variant="caption" color="text" display="block" mt={0.5}>
+                  {t("Without an email, the customer gets no confirmation, reminder or review request.")}
+                </SoftTypography>
+              ))}
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormField label={t("Nationality")} required={false} value={form.nationality} onChange={set("nationality")} />
@@ -323,12 +398,15 @@ function CreateReservation() {
             </Grid>
           </Grid>
 
+          {/* only with an email to send it to */}
+          {Boolean(form.email.trim()) && (
           <SoftBox display="flex" alignItems="center" mt={2} ml={-1}>
             <Checkbox checked={form.notify_customer} onChange={set("notify_customer")} id="notify-customer" />
             <SoftTypography component="label" htmlFor="notify-customer" variant="button" fontWeight="regular" sx={{ cursor: "pointer" }}>
               {t("Email the customer a booking confirmation")}
             </SoftTypography>
           </SoftBox>
+          )}
 
           <SoftBox display="flex" justifyContent="flex-end" gap={1.5} mt={3}>
             <SoftButton variant="outlined" color="dark" onClick={() => navigate(-1)} disabled={saving}>

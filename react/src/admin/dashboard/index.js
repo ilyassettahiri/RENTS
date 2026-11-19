@@ -107,17 +107,23 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
 /**
  * Modern Top Listings Cards Layout
  */
-function ModernTopListings({ listings, title, t }) {
+function ModernTopListings({ listings: allListings, title, t }) {
+  // Only listings that were booked: with no bookings this month the card used to rank 5 listings
+  // at "0 bookings · 0% of top demand"
+  const listings = useMemo(() => (allListings || []).filter((l) => Number(l.booking_count) > 0), [allListings]);
   const maxBookings = useMemo(() => {
-    if (!listings || listings.length === 0) return 1;
+    if (listings.length === 0) return 1;
     return Math.max(...listings.map((l) => Number(l.booking_count) || 0)) || 1;
   }, [listings]);
 
-  if (!listings || listings.length === 0) {
+  if (listings.length === 0) {
     return (
       <Card sx={{ p: 3, borderRadius: "1rem" }}>
-        <SoftTypography variant="button" color="text" fontWeight="medium">
-          {t("No top listings recorded for this period.")}
+        <SoftTypography variant="h6" fontWeight="bold" color="dark">
+          {title}
+        </SoftTypography>
+        <SoftTypography variant="button" color="text" fontWeight="regular" display="block" mt={1}>
+          {t("No bookings yet this month. Bookings from rents.ma and the ones you record here will rank your listings.")}
         </SoftTypography>
       </Card>
     );
@@ -476,6 +482,8 @@ function Dashboard() {
                   <SoftTypography variant="h6" fontWeight="bold" color="dark">
                     {t("Reservation Overview")}
                   </SoftTypography>
+                  {/* only when there is a month to compare with (it said "0% more" for 0 vs 0) */}
+                  {lastMonthTotalBookings > 0 && (
                   <SoftBox
                     display="flex"
                     alignItems="center"
@@ -495,6 +503,7 @@ function Dashboard() {
                     </Icon>
                     {Math.abs(bookingGrowth)}% {isPositiveBookingGrowth ? t("more") : t("less")}
                   </SoftBox>
+                  )}
                 </SoftBox>
                 <SoftTypography variant="caption" color="text" fontWeight="regular">
                   {t("Daily reservation volume comparing current vs last month")}

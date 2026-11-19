@@ -12,7 +12,17 @@ import ProductPriceSample from "admin/listing/all/product-price-sample";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
-function MiniStatisticsCard({ bgColor, title, count, percentage, icon, isPrice }) {
+// Defaults as parameters: React 19 ignores defaultProps on function components, so bgColor was
+// undefined, the card used its "coloured background" styles, and the Analytics cards showed white
+// text on a white card (blank). The subtitle (percentage) was also never displayed.
+function MiniStatisticsCard({
+  bgColor = "white",
+  title = { fontWeight: "medium", text: "" },
+  count,
+  percentage = { color: "success", text: "" },
+  icon,
+  isPrice = false,
+}) {
   return (
     <Card>
       <SoftBox bgColor={bgColor} variant="gradient">
@@ -48,6 +58,16 @@ function MiniStatisticsCard({ bgColor, title, count, percentage, icon, isPrice }
                     count
                   )}
                 </SoftTypography>
+                {percentage?.text ? (
+                  <SoftTypography
+                    variant="caption"
+                    fontWeight="medium"
+                    color={bgColor === "white" ? percentage.color || "text" : "white"}
+                    mt={-1}
+                  >
+                    {percentage.text}
+                  </SoftTypography>
+                ) : null}
               </SoftBox>
             </Grid>
 
@@ -77,20 +97,6 @@ function MiniStatisticsCard({ bgColor, title, count, percentage, icon, isPrice }
     </Card>
   );
 }
-
-// setting default values for the props of MiniStatisticsCard
-MiniStatisticsCard.defaultProps = {
-  bgColor: "white",
-  title: {
-    fontWeight: "medium",
-    text: "",
-  },
-  percentage: {
-    color: "success",
-    text: "",
-  },
-  isPrice: false,
-};
 
 // Typechecking props for the MiniStatisticsCard
 MiniStatisticsCard.propTypes = {

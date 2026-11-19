@@ -17,11 +17,10 @@ import SoftTypography from "components/SoftTypography";
 import CalendarRoot from "examples/Calendar/CalendarRoot";
 
 function EventCalendar({ header, ...rest }) {
-  const validClassNames = [
-    
-    "info",
-    
-  ];
+  // Every colour the calendar styles define (CalendarRoot: .event-primary ... .event-dark). Only
+  // "info" was allowed, so all bookings had the same colour and the listing page's status legend
+  // (Active, Upcoming, Overdue, Completed, Canceled) matched nothing.
+  const validClassNames = ["primary", "secondary", "info", "success", "warning", "error", "light", "dark"];
 
   // Convert semantic classification strings safely into matching dashboard styles
   const formattedEvents = rest.events

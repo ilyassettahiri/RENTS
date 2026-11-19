@@ -25,7 +25,9 @@ import configs from "examples/Charts/LineCharts/GradientLineChart/configs";
 // Soft UI Dashboard PRO React base styles
 import colors from "assets/theme/base/colors";
 
-function GradientLineChart({ title, description, height, chart }) {
+// Defaults as parameters: React 19 ignores defaultProps, so height was undefined and the chart
+// shrank to the browser's default canvas size (150px tall).
+function GradientLineChart({ title = "", description = "", height = "19.125rem", chart }) {
   const chartRef = useRef(null);
   const [chartData, setChartData] = useState({});
   const { data, options } = chartData;
@@ -71,7 +73,10 @@ function GradientLineChart({ title, description, height, chart }) {
       {useMemo(
         () => (
           <SoftBox ref={chartRef} sx={{ height }}>
-            <Line data={data} options={options} />
+            {/* Only once the options are ready: drawn without them first, Chart.js kept its default
+                2:1 shape (161px tall in a 300px box) and didn't resize when they arrived. The blank
+                canvas gives the gradient helper something to draw on until then. */}
+            {options ? <Line data={data} options={options} /> : <canvas />}
           </SoftBox>
         ),
         [chartData, height]
@@ -83,11 +88,6 @@ function GradientLineChart({ title, description, height, chart }) {
 }
 
 // settings default values for the props of GradientLineChart
-GradientLineChart.defaultProps = {
-  title: "",
-  description: "",
-  height: "19.125rem",
-};
 
 // Typechecking props for the GradientLineChart
 GradientLineChart.propTypes = {

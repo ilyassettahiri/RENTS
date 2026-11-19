@@ -47,7 +47,8 @@ class SellerReservationController extends Controller
             'listing_id'       => 'required|integer',
             'first_name'       => 'required|string|max:255',
             'last_name'        => 'required|string|max:255',
-            'email'            => 'required|email|max:255',
+            // optional: walk-in / WhatsApp customers often have none (see App\Support\GuestEmail)
+            'email'            => 'nullable|email|max:255',
             'phone'            => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
             'nationality'      => 'nullable|string|max:100',
             'reservationstart' => 'required|date',
@@ -80,8 +81,11 @@ class SellerReservationController extends Controller
         $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
 
         // Same as the public booking: the customer's user account is found or created by email.
+        // Without an email, by a placeholder built from the phone number (never emailed).
+        $email = !empty($data['email']) ? strtolower(trim($data['email'])) : null;
+        $accountEmail = $email ?: \App\Support\GuestEmail::forPhone($data['phone']);
         $user = User::firstOrCreate(
-            ['email' => $data['email']],
+            ['email' => $accountEmail],
             [
                 'name'       => $fullName,
                 'first_name' => $data['first_name'],
@@ -91,8 +95,10 @@ class SellerReservationController extends Controller
             ]
         );
 
+        // The seller's customer record: by email, or by phone when there is none (so two
+        // customers without email are not merged into one)
         $customer = Customer::updateOrCreate(
-            ['seller_id' => $seller->id, 'email' => $data['email']],
+            $email ? ['seller_id' => $seller->id, 'email' => $email] : ['seller_id' => $seller->id, 'phone' => $data['phone']],
             array_filter([
                 'user_id'     => $user->id,
                 'listing_id'  => $listing->id,
@@ -115,7 +121,7 @@ class SellerReservationController extends Controller
             'first_name'       => $data['first_name'],
             'last_name'        => $data['last_name'],
             'name'             => $fullName,
-            'email'            => $data['email'],
+            'email'            => $email,
             'phone'            => $data['phone'],
             'nationality'      => $data['nationality'] ?? null,
             'persons'          => 1,
@@ -142,7 +148,7 @@ class SellerReservationController extends Controller
             return $this->unavailable();
         }
 
-        if (!empty($data['notify_customer'])) {
+        if (!empty($data['notify_customer']) && $reservation->email) {
             Mail::to($reservation->email)->queue(new ReservationConfirmationMail($reservation, $listing));
         }
 

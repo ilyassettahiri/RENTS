@@ -21,7 +21,7 @@ import CrudService from "services/cruds-service";
 import OccupancyCard from "admin/analytics/components/OccupancyCard";
 
 export default function Analytics() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [analytics, setAnalytics] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -68,8 +68,9 @@ export default function Analytics() {
           <Grid item xs={12} sm={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Total Earned"), fontWeight: "medium" }}
-              count={`${financials.total_earned.toFixed(2)} ${financials.currency}`}
-              percentage={{ color: "success", text: t("Net Revenue") }}
+              count={`${Number(financials.total_earned || 0).toLocaleString(i18n.language === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 2 })} ${financials.currency}`}
+              // Finances also counts upcoming bookings; this one only rentals that have started
+              percentage={{ color: "text", text: t("From rentals that started or ended") }}
               icon={{ color: "success", component: "paid" }}
             />
           </Grid>
@@ -78,7 +79,7 @@ export default function Analytics() {
             <MiniStatisticsCard
               title={{ text: t("Total Reservations"), fontWeight: "medium" }}
               count={reservations.total.toString()}
-              percentage={{ color: "info", text: `${reservations.active} ${t("Active Now")}` }}
+              percentage={{ color: "info", text: t("{{count}} out right now", { count: reservations.active }) }}
               icon={{ color: "info", component: "date_range" }}
             />
           </Grid>
@@ -87,7 +88,7 @@ export default function Analytics() {
             <MiniStatisticsCard
               title={{ text: t("Active Listings"), fontWeight: "medium" }}
               count={`${listings.active} / ${listings.total}`}
-              percentage={{ color: "dark", text: t("Online Inventory") }}
+              percentage={{ color: "text", text: t("Visible on rents.ma") }}
               icon={{ color: "warning", component: "directions_car" }}
             />
           </Grid>

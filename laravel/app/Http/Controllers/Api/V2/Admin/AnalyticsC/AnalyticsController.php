@@ -38,8 +38,10 @@ class AnalyticsController extends JsonApiController
             ->whereIn('status', $earnedStatuses)
             ->sum(DB::raw($amount));
 
-        $totalReservations = (clone $reservationsQuery)->count();
-        $activeReservations = (clone $reservationsQuery)->where('status', 'active')->count();
+        // Same counting as the customers list and Finances: canceled / rejected bookings are not
+        // bookings (this said 17 where the other pages said 15). "Active" = vehicles out now.
+        $totalReservations = (clone $reservationsQuery)->whereNotIn('status', ['canceled', 'cancelled', 'rejected'])->count();
+        $activeReservations = (clone $reservationsQuery)->whereIn('status', ['active', 'ending_today', 'overdue'])->count();
         $completedReservations = (clone $reservationsQuery)->where('status', 'completed')->count();
         $pendingReservations = (clone $reservationsQuery)->where('status', 'pending')->count();
         // Reservations are saved as "canceled" (see ReservationController::updateStatus); this
