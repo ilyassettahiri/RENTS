@@ -25,6 +25,67 @@ use App\Mail\ReservationConfirmationMail;
 class ReservationFrontController extends Controller
 {
     /**
+     * A customer may cancel their own booking until 24 hours before pickup, if it hasn't started.
+     */
+    private static function customerCanCancel(Reservation $reservation): bool
+    {
+        return in_array($reservation->status, ['pending', 'upcoming'], true)
+            && $reservation->reservationstart
+            && Carbon::parse($reservation->reservationstart, 'UTC')->greaterThan(now('UTC')->addHours(24));
+    }
+
+    /**
+     * POST customerreservation/{id}/cancel: the customer cancels their own booking (until 24h
+     * before pickup). The dates are freed (canceled bookings don't block availability) and the
+     * seller is emailed. Before, only the seller could cancel.
+     */
+    public function cancelCustomerReservation(Request $request, $id)
+    {
+        $authUser = Auth::user();
+        if (!$authUser) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        $data = $request->validate(['reason' => 'nullable|string|max:255']);
+
+        $reservation = Reservation::with(['listing', 'seller'])
+            ->where('id', $id)
+            ->where('seller_id', '!=', $authUser->id)
+            ->where(function ($query) use ($authUser) {
+                $query->where('user_id', $authUser->id)->orWhere('email', $authUser->email);
+            })
+            ->first();
+
+        if (!$reservation) {
+            return response()->json(['message' => 'Reservation not found or unauthorized access.'], 404);
+        }
+
+        if (!self::customerCanCancel($reservation)) {
+            return response()->json([
+                'message' => 'This booking can no longer be cancelled online. Please contact the rental provider.',
+            ], 422);
+        }
+
+        $reservation->status = 'canceled';
+        $reservation->save();
+
+        try {
+            $sellerEmail = optional($reservation->seller)->email;
+            if ($sellerEmail) {
+                Mail::to($sellerEmail)->queue(new \App\Mail\CustomerCancelledSellerMail($reservation, $data['reason'] ?? null));
+            }
+            // and the dashboard bell
+            if ($reservation->seller) {
+                $reservation->seller->notify(new \App\Notifications\ReservationCancelledByCustomerNotification($reservation));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Customer cancellation email not queued for reservation ' . $reservation->id . ': ' . $e->getMessage());
+        }
+
+        return response()->json(['data' => ['id' => (string) $reservation->id, 'status' => $reservation->status]]);
+    }
+
+    /**
      * Retrieve ONLY reservations made BY the authenticated user as a customer/renter.
      */
     public function getCustomerReservations(Request $request)
@@ -137,6 +198,8 @@ class ReservationFrontController extends Controller
                 'id'               => $reservation->id,
                 'checkout_id'      => $reservation->checkout_id,
                 'status'           => $reservation->status ?? 'pending',
+                // the customer can cancel it themself (button on their booking page)
+                'can_cancel'       => self::customerCanCancel($reservation),
                 'admin_status'     => $reservation->admin_status ?? 'pending',
                 'payment_method'   => $reservation->payment_method,
                 'total'            => (float) $reservation->total,

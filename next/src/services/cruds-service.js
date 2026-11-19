@@ -650,6 +650,9 @@ class CrudService {
       return  HttpService.get(reservationsEndpoint);
     };
 
+    // the customer cancels their own booking (allowed until 24h before pickup)
+    cancelCustomerReservation = async (id, reason) => HttpService.post(`customerreservation/${id}/cancel`, { reason: reason || undefined });
+
 
 
 

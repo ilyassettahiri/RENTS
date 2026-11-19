@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm, Controller } from 'react-hook-form';
@@ -10,6 +10,8 @@ import dayjs from 'dayjs';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Link from '@mui/material/Link';
+import { RouterLink } from 'src/routes/components';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -32,11 +34,15 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 const URL_PATTERN = /(https?:\/\/[^\s]+)/;
 
 export default function DashboardPersonalView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = { value: i18n.language === 'fr' ? 'fr' : 'en' };
   const queryClient = useQueryClient();
 
   const passwordShow = useBoolean();
   const passwordStatus = useBoolean(); // Feedback banner state
+  // Saving used to be silent (errors only went to the console)
+  const [infoMessage, setInfoMessage] = useState(null);
+  const [passwordError, setPasswordError] = useState('');
 
   // Fetch user profile via React Query
   const { data: rawUserData, isLoading: isUserLoading } = useQuery({
@@ -102,18 +108,16 @@ export default function DashboardPersonalView() {
               const digitsOnly = value.replace(/\D/g, '');
               return digitsOnly.length >= 8 && digitsOnly.length <= 15;
             }),
-    birthday: Yup.mixed().nullable().required('Birthday is required'),
+    // optional: customers could not save a phone change without a birthday and a full address
+    birthday: Yup.mixed().nullable(),
     gender: Yup.string().required('Gender is required').max(255),
     streetAddress: Yup.string()
-      .required('Street address is required')
       .max(255)
       .test('no-url', 'Street address cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     city: Yup.string()
-      .required('City is required')
       .max(255)
       .test('no-url', 'City cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
     zipCode: Yup.string()
-      .required('Zip code is required')
       .max(255)
       .test('no-url', 'Zip code cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
   });
@@ -157,12 +161,15 @@ export default function DashboardPersonalView() {
 
       await CrudService.updateUser(payload, userData.id);
       await queryClient.invalidateQueries({ queryKey: ['userProfile'] });
+      setInfoMessage({ severity: 'success', text: t('Your details were saved.') });
     } catch (error) {
-      console.error('Failed to update personal details:', error);
+      const first = error?.errors ? Object.values(error.errors).flat()[0] : null;
+      setInfoMessage({ severity: 'error', text: t(first || error?.message || 'Your details could not be saved. Please try again.') });
     }
   });
 
   const onSubmitPassword = passwordMethods.handleSubmit(async (data) => {
+    setPasswordError('');
     try {
       await CrudService.updateUser(data, userData.id);
       passwordMethods.reset({
@@ -172,7 +179,7 @@ export default function DashboardPersonalView() {
       });
       passwordStatus.onTrue();
     } catch (error) {
-      console.error('Failed to change password:', error);
+      setPasswordError(t(error?.error || error?.message || 'The password could not be changed. Please try again.'));
     }
   });
 
@@ -202,6 +209,11 @@ export default function DashboardPersonalView() {
 
           <Divider sx={{ borderStyle: 'dashed', mb: 3 }} />
 
+          {infoMessage && (
+            <Alert severity={infoMessage.severity} onClose={() => setInfoMessage(null)} sx={{ mb: 3, borderRadius: 2 }}>
+              {infoMessage.text}
+            </Alert>
+          )}
           <FormProvider methods={personalInfoMethods} onSubmit={onSubmitPersonalInfo}>
             <Box
               rowGap={2.5}
@@ -293,6 +305,18 @@ export default function DashboardPersonalView() {
             </Alert>
           )}
 
+          {passwordError && (
+            <Alert severity="error" onClose={() => setPasswordError('')} sx={{ mb: 3, borderRadius: 2 }}>
+              {passwordError}
+            </Alert>
+          )}
+          {/* accounts created by a guest booking never had a password */}
+          <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
+            {t('Never set a password (you booked as a guest)?')}{' '}
+            <Link component={RouterLink} href={`/${currentLang?.value === 'fr' ? 'fr' : 'en'}/auth/forgot-password`} sx={{ fontWeight: 600 }}>
+              {t('Set it by email')}
+            </Link>
+          </Typography>
           <FormProvider methods={passwordMethods} onSubmit={onSubmitPassword}>
             <Stack spacing={2.5} sx={{ maxWidth: 600 }}>
               <RHFTextField

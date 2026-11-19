@@ -1,9 +1,16 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import CrudService from "src/services/cruds-service";
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogActions from '@mui/material/DialogActions';
+import TextField from '@mui/material/TextField';
+import Alert from '@mui/material/Alert';
 import { useTranslate } from 'src/locales/use-locales';
 
 import Stack from '@mui/material/Stack';
@@ -20,7 +27,13 @@ import { OrderDetailsItems } from 'src/sections/reservation-detail/order-details
 
 export default function DashboardReservationPage({ params }) {
   const { id } = params;
-  const { currentLang } = useTranslate();
+  const { currentLang, t } = useTranslate();
+  const queryClient = useQueryClient();
+  // Cancel booking (customer), allowed by the server until 24h before pickup
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [cancelReason, setCancelReason] = useState('');
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState('');
 
   const { data: rawOrderResponse, isLoading: isOrderLoading, error: orderError } = useQuery({
     queryKey: ['reservation-detail', id],
@@ -39,6 +52,7 @@ export default function DashboardReservationPage({ params }) {
       id: root.id || attrs.id || id,
       checkout_id: attrs.checkout_id,
       status: attrs.status || 'pending',
+      canCancel: Boolean(attrs.can_cancel),
       paymentMethod: attrs.payment_method || 'Direct Payment',
       total: attrs.total || 0,
       totalPaid: attrs.total_paid ?? attrs.total ?? 0,
@@ -66,6 +80,23 @@ export default function DashboardReservationPage({ params }) {
       </Typography>
     );
   }
+
+  const confirmCancel = async () => {
+    setCancelling(true);
+    setCancelError('');
+    try {
+      await CrudService.cancelCustomerReservation(reservationData.id, cancelReason.trim());
+      setCancelOpen(false);
+      queryClient.invalidateQueries({ queryKey: ['reservation-detail', id] });
+      queryClient.invalidateQueries({ queryKey: ['customer-reservations'] });
+    } catch (e) {
+      setCancelError(t(e?.message || 'The booking could not be cancelled. Please try again.'));
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const notStarted = ['pending', 'upcoming'].includes(String(reservationData.status).toLowerCase());
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -96,8 +127,46 @@ export default function DashboardReservationPage({ params }) {
             paymentMethod={reservationData.paymentMethod}
             status={reservationData.status}
           />
+
+          {/* Customers could not cancel at all (only the seller could) */}
+          {reservationData.canCancel && (
+            <Button fullWidth color="error" variant="outlined" sx={{ mt: 2 }} onClick={() => setCancelOpen(true)}>
+              {t('Cancel booking')}
+            </Button>
+          )}
+          {!reservationData.canCancel && notStarted && (
+            <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>
+              {t('Less than 24 hours before pickup: to change or cancel, contact the rental provider.')}
+            </Typography>
+          )}
         </Grid>
       </Grid>
+
+      <Dialog open={cancelOpen} onClose={() => !cancelling && setCancelOpen(false)} fullWidth maxWidth="xs">
+        <DialogTitle>{t('Cancel this booking?')}</DialogTitle>
+        <DialogContent>
+          <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
+            {t('The provider will be told by email and the dates will be freed. This cannot be undone.')}
+          </Typography>
+          <TextField
+            fullWidth
+            multiline
+            minRows={2}
+            label={t('Reason (optional)')}
+            value={cancelReason}
+            onChange={(e) => setCancelReason(e.target.value.slice(0, 255))}
+          />
+          {cancelError && <Alert severity="error" sx={{ mt: 2 }}>{cancelError}</Alert>}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setCancelOpen(false)} disabled={cancelling}>
+            {t('Keep my booking')}
+          </Button>
+          <Button color="error" variant="contained" onClick={confirmCancel} disabled={cancelling}>
+            {cancelling ? t('Cancelling...') : t('Cancel booking')}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </LocalizationProvider>
   );
 }

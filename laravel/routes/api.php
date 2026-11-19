@@ -333,6 +333,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::get('customer/reservations', [ReservationFrontController::class, 'getCustomerReservations']);
 
     Route::get('customerreservation/{id}', [ReservationFrontController::class, 'getCustomerReservation']);
+    Route::post('customerreservation/{id}/cancel', [ReservationFrontController::class, 'cancelCustomerReservation'])->middleware('throttle:10,1');
 
     // Interactive CMS Content Creators
     Route::post('blogs/category', [DetailBlogController::class, 'createBlogCategory']);

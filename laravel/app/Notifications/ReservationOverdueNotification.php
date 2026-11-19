@@ -36,4 +36,11 @@ class ReservationOverdueNotification extends Notification
             'url'            => "/reservation/detail-reservation/{$this->reservation->id}",
         ];
     }
+
+    // The live (broadcast) notification's "type". Without it Laravel sends the class name, so the
+    // dashboard bell never recognised it (generic title and icon).
+    public function broadcastType()
+    {
+        return 'overdue';
+    }
 }

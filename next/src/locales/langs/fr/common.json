@@ -472,5 +472,20 @@
   "Pay directly during vehicle hand-over using Cash, or portable TPE/POS terminal.": "Payez directement à la remise du véhicule, en espèces ou par terminal de paiement (TPE).",
   "Listing Title": "Annonce",
   "Status": "Statut",
-  "Booked On": "Réservée le"
+  "Booked On": "Réservée le",
+  "Cancel booking": "Annuler la réservation",
+  "Less than 24 hours before pickup: to change or cancel, contact the rental provider.": "Moins de 24 heures avant la prise en charge : pour modifier ou annuler, contactez le loueur.",
+  "Cancel this booking?": "Annuler cette réservation ?",
+  "The provider will be told by email and the dates will be freed. This cannot be undone.": "Le loueur sera prévenu par e-mail et les dates seront libérées. Cette action est définitive.",
+  "Reason (optional)": "Motif (facultatif)",
+  "Keep my booking": "Garder ma réservation",
+  "Cancelling...": "Annulation...",
+  "The booking could not be cancelled. Please try again.": "La réservation n'a pas pu être annulée. Veuillez réessayer.",
+  "This booking can no longer be cancelled online. Please contact the rental provider.": "Cette réservation ne peut plus être annulée en ligne. Contactez le loueur.",
+  "Your details were saved.": "Vos informations ont été enregistrées.",
+  "Your details could not be saved. Please try again.": "Vos informations n'ont pas pu être enregistrées. Veuillez réessayer.",
+  "The password could not be changed. Please try again.": "Le mot de passe n'a pas pu être modifié. Veuillez réessayer.",
+  "Old password does not match": "L'ancien mot de passe est incorrect",
+  "Never set a password (you booked as a guest)?": "Jamais créé de mot de passe (réservation sans compte) ?",
+  "Set it by email": "Créez-le par e-mail"
 }

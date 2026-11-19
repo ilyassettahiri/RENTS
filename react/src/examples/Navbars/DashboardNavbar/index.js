@@ -201,6 +201,9 @@ export function DashboardNavbar({ userDetails }) {
           notifTitle = t("Checkout Today");
         } else if (notification.type === "overdue") {
           notifTitle = t("Vehicle not returned");
+        } else if (notification.type === "canceled") {
+          // a customer cancelled their booking on rents.ma
+          notifTitle = t("Booking cancelled by the customer");
         }
 
         const newNotif = {
@@ -309,6 +312,8 @@ export function DashboardNavbar({ userDetails }) {
         return { name: "warning", color: "error" };
       case "placed":
         return { name: "shopping_bag", color: "info" };
+      case "canceled":
+        return { name: "event_busy", color: "error" };
       default:
         return { name: "notifications", color: "dark" };
     }
