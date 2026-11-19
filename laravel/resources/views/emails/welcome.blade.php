@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Rents.ma</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Bienvenue sur Rents.ma' : 'Welcome to Rents.ma' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -93,27 +93,34 @@
         <div class="header">
             <h1>RENTS</h1>
         </div>
+        @php
+            $fr = ($lang ?? 'en') === 'fr';
+            $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            $site = 'https://rents.ma/' . ($fr ? 'fr' : 'en');
+        @endphp
         <div class="content">
-            <h2>Welcome aboard, {{ $user->name ?? 'Renter' }}! 👋</h2>
-            <p>Thank you for joining <strong>Rents.ma</strong>, your go-to rental marketplace in Morocco. Whether you need a scooter with a surf rack, a car, or gear for your next trip, we've got you covered.</p>
+            <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ $user->first_name ?: ($user->name ?: '') }}{{ $fr ? ' !' : '!' }} 👋</h2>
+            <p>{!! $tr('Thank you for joining <strong>Rents.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local providers.', 'Merci de votre inscription sur <strong>Rents.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
 
             <div class="features">
                 <ul>
-                    <li>🛵 <strong>Wide Selection:</strong> Scooters, cars, bikes, and specialized rental gear across Morocco.</li>
-                    <li>⚡ <strong>Fast & Easy Booking:</strong> Reserve directly from verified local owners and vendors.</li>
-                    <li>🛡️ <strong>Direct Communication:</strong> Stay connected with hosts for hassle-free pick-ups.</li>
+                    <li>🛵 {!! $tr('<strong>Book in a minute:</strong> choose your dates, nothing to pay online.', '<strong>Réservez en une minute :</strong> choisissez vos dates, rien à payer en ligne.') !!}</li>
+                    <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many providers bring the vehicle to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent le véhicule à votre hôtel ou riad.') !!}</li>
+                    <li>💬 {!! $tr('<strong>Talk to the provider:</strong> by WhatsApp or from your account, before and during the rental.', '<strong>Échangez avec le loueur :</strong> par WhatsApp ou depuis votre compte, avant et pendant la location.') !!}</li>
                 </ul>
             </div>
 
-            <p>Ready to start your journey?</p>
-
             <div class="btn-wrapper">
-                <a href="https://rents.ma/en" class="btn">Explore Available Rentals</a>
+                <a href="{{ $site }}" class="btn">{{ $tr('Explore Available Rentals', 'Voir les locations') }}</a>
             </div>
+            <p style="text-align:center; font-size:13px;">
+                <a href="{{ $site }}/dashboard/reservations">{{ $tr('My reservations', 'Mes réservations') }}</a> ·
+                <a href="{{ $site }}/dashboard/wishlist">{{ $tr('My wishlist', 'Mes favoris') }}</a>
+            </p>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
-            <p>Morocco's leading rental marketplace.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
+            <p>{{ ($lang ?? 'en') === 'fr' ? 'La location au Maroc, simplement.' : 'Rentals in Morocco, made simple.' }}</p>
         </div>
     </div>
 </body>

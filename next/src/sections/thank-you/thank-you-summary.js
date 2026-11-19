@@ -33,7 +33,8 @@ export default function ThankYouSummary({ reservation }) {
   const router = useRouter();
   const { attributes } = reservation;
   const { isAuthenticated } = useContext(AuthContext);
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
 
   const totalAmount = Number(attributes.total) || 0;
   const paidAmount = Number(attributes.total_paid) || 0;
@@ -219,14 +220,17 @@ export default function ThankYouSummary({ reservation }) {
               />
             </Stack>
 
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Typography variant="body2" color="text.secondary">
-                {t('Deposit Paid')}
-              </Typography>
-              <Typography variant="subtitle2" color="text.secondary" fontWeight="bold">
-                <ProductPriceSample price={paidAmount} />
-              </Typography>
-            </Stack>
+            {/* only when something was paid (it showed "Deposit Paid $0" for pay-on-delivery) */}
+            {paidAmount > 0 && (
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography variant="body2" color="text.secondary">
+                  {t('Deposit Paid')}
+                </Typography>
+                <Typography variant="subtitle2" color="text.secondary" fontWeight="bold">
+                  <ProductPriceSample price={paidAmount} />
+                </Typography>
+              </Stack>
+            )}
 
             {balanceDue > 0 && (
               <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -259,29 +263,28 @@ export default function ThankYouSummary({ reservation }) {
             severity="info"
             icon={<Iconify icon="solar:user-bold-duotone" width={28} />}
             action={
+              // The booking already created an account under this email: sign in (back to this
+              // booking) or set a password. "Register" failed with "email already taken", the
+              // links were always /en and used a returnTo parameter the login page ignores.
               <Stack direction="row" spacing={1}>
                 <Button
                   color="inherit"
                   size="small"
                   onClick={() =>
                     router.push(
-                      `/en/auth/login?returnTo=${encodeURIComponent('/dashboard/reservations')}`
+                      `/${lang}/auth/login?redirect=${encodeURIComponent(`/${lang}/dashboard/reservation-detail/${reservation.id}`)}`
                     )
                   }
                 >
-                  {t('Login')}
+                  {t('Sign In')}
                 </Button>
                 <Button
                   color="primary"
                   variant="contained"
                   size="small"
-                  onClick={() =>
-                    router.push(
-                      `/en/auth/register?returnTo=${encodeURIComponent('/dashboard/reservations')}`
-                    )
-                  }
+                  onClick={() => router.push(`/${lang}/auth/forgot-password`)}
                 >
-                  {t('Register')}
+                  {t('Set your password')}
                 </Button>
               </Stack>
             }
@@ -289,6 +292,9 @@ export default function ThankYouSummary({ reservation }) {
           >
             <Typography variant="subtitle2" fontWeight="bold">
               {t('Track your reservation')}
+            </Typography>
+            <Typography variant="caption" sx={{ display: 'block' }}>
+              {t('Your account uses the email of this booking.')}
             </Typography>
           </Alert>
         )}

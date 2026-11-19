@@ -273,7 +273,9 @@ export default function CheckoutView({ params }) {
                         size="small"
                         onClick={() =>
                           router.push(
-                            `/en/auth/login?returnTo=${encodeURIComponent(
+                            // back to this checkout after signing in (it was always /en and used
+                            // returnTo, which the login page ignores: guests landed on the home page)
+                            `/${currentLang.value}/auth/login?redirect=${encodeURIComponent(
                               typeof window !== 'undefined' ? window.location.pathname : ''
                             )}`
                           )
@@ -288,7 +290,7 @@ export default function CheckoutView({ params }) {
                         size="small"
                         onClick={() =>
                           router.push(
-                            `/en/auth/register?returnTo=${encodeURIComponent(
+                            `/${currentLang.value}/auth/register?redirect=${encodeURIComponent(
                               typeof window !== 'undefined' ? window.location.pathname : ''
                             )}`
                           )

@@ -13,6 +13,7 @@ class PickupReminderMail extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     public Reservation $reservation;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -22,6 +23,8 @@ class PickupReminderMail extends Mailable implements ShouldQueue
     public function __construct(Reservation $reservation)
     {
         $this->reservation = $reservation;
+        // French for Moroccan, French, Belgian... customers (same rule as the other customer emails)
+        $this->lang = ReviewRequestMail::languageFor($reservation->nationality);
     }
 
     /**
@@ -29,7 +32,11 @@ class PickupReminderMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - Rents.ma')
+        $subject = $this->lang === 'fr'
+            ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - Rents.ma'
+            : 'Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - Rents.ma';
+
+        return $this->subject($subject)
                     ->view('emails.pickup_reminder');
     }
 }

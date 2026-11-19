@@ -15,6 +15,7 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
 
     public Reservation $reservation;
     public ?Listing $listing;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -27,6 +28,8 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
         $this->reservation = $reservation;
         // Automatically load the associated listing if not explicitly provided
         $this->listing = $listing ?? $reservation->listing;
+        // French for Moroccan, French, Belgian... customers (same rule as the review request)
+        $this->lang = ReviewRequestMail::languageFor($reservation->nationality);
     }
 
     /**
@@ -34,7 +37,11 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('Booking Confirmation #' . $this->reservation->id . ' - Rents.ma')
+        $subject = $this->lang === 'fr'
+            ? 'Confirmation de réservation n°' . $this->reservation->id . ' - Rents.ma'
+            : 'Booking Confirmation #' . $this->reservation->id . ' - Rents.ma';
+
+        return $this->subject($subject)
                     ->view('emails.reservation_confirmation');
     }
 }

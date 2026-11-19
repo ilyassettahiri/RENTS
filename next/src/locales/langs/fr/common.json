@@ -463,5 +463,6 @@
   "Choose your dates first": "Choisissez d'abord vos dates",
   "Choose your pickup and return dates to continue.": "Choisissez vos dates de prise en charge et de retour pour continuer.",
   "Booked as a guest? Your account uses the email of your booking.": "Vous avez réservé sans compte ? Votre compte utilise l'e-mail de votre réservation.",
-  "Set your password": "Créez votre mot de passe"
+  "Set your password": "Créez votre mot de passe",
+  "Your account uses the email of this booking.": "Votre compte utilise l'e-mail de cette réservation."
 }

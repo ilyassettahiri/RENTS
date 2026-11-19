@@ -80,7 +80,9 @@ export default function LoginView() {
         typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
       const redirectTo = searchParams ? searchParams.get('redirect') : null;
 
-      if (redirectTo) {
+      // Only addresses on rents.ma ("/fr/..."): any URL was accepted, so a crafted link could send
+      // a customer from the real login page to another site.
+      if (redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')) {
         window.location.href = redirectTo;
       } else {
         const locale = currentLang.value === 'fr' ? 'fr' : 'en';

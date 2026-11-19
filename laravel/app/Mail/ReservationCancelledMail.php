@@ -14,6 +14,7 @@ class ReservationCancelledMail extends Mailable implements ShouldQueue
 
     public Reservation $reservation;
     public string $reason;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -25,6 +26,8 @@ class ReservationCancelledMail extends Mailable implements ShouldQueue
     {
         $this->reservation = $reservation;
         $this->reason = $reason;
+        // French for Moroccan, French, Belgian... customers (same rule as the other customer emails)
+        $this->lang = ReviewRequestMail::languageFor($reservation->nationality);
     }
 
     /**
@@ -32,7 +35,11 @@ class ReservationCancelledMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('Booking #' . $this->reservation->id . ' Cancelled - Rents.ma')
+        $subject = $this->lang === 'fr'
+            ? 'Réservation n°' . $this->reservation->id . ' annulée - Rents.ma'
+            : 'Booking #' . $this->reservation->id . ' Cancelled - Rents.ma';
+
+        return $this->subject($subject)
                     ->view('emails.reservation_cancelled');
     }
 }

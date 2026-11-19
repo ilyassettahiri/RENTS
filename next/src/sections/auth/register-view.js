@@ -127,7 +127,9 @@ export default function RegisterView() {
     try {
       const response = await AuthService.register(myData);
       authContext.login(response.access_token);
-      router.push(`/${currentLang.value}`);
+      // back to where the visitor was (checkout...), like the login page; rents.ma paths only
+      const redirectTo = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null;
+      router.push(redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//') ? redirectTo : `/${currentLang.value}`);
     } catch (err) {
       console.error('Sign up failed:', err);
 

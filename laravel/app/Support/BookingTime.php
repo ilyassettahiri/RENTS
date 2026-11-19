@@ -13,13 +13,19 @@ use Carbon\Carbon;
  */
 class BookingTime
 {
-    public static function format($value, string $dateFormat = 'M d, Y', string $timeFormat = ' · H:i'): string
+    public static function format($value, string $dateFormat = 'M d, Y', string $timeFormat = ' · H:i', ?string $locale = null): string
     {
         if (empty($value)) {
             return '—';
         }
         $utc = Carbon::parse($value, 'UTC');
         $local = $utc->copy()->setTimezone('Africa/Casablanca');
+        if ($locale) {
+            // month names in the customer's language ("22 août 2026")
+            $local->locale($locale);
+            $hasTime = $utc->format('H:i:s') !== '00:00:00';
+            return $local->translatedFormat($dateFormat) . ($hasTime ? $local->format($timeFormat) : '');
+        }
         $hasTime = $utc->format('H:i:s') !== '00:00:00';
 
         return $local->format($dateFormat) . ($hasTime ? $local->format($timeFormat) : '');

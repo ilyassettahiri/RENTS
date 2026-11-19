@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Confirmation</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Confirmation de réservation' : 'Booking Confirmation' }}</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -81,54 +81,106 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>Booking Confirmed!</h1>
+            @php
+                // The rental shop and its contact (the email had none: "we will contact you"
+                // with no way to reach anyone), and the customer's booking page
+                $shopUser = optional($listing)->user;
+                $shop = optional($shopUser)->onlinestore;
+                $shopName = optional($shop)->name ?: optional($shopUser)->name;
+                $shopPhone = optional($shop)->phone ?: optional($shopUser)->phone_number;
+                $waDigits = preg_replace('/\D/', '', (string) $shopPhone);
+                if (str_starts_with($waDigits, '00')) { $waDigits = substr($waDigits, 2); }
+                elseif (preg_match('/^0\d{9}$/', $waDigits)) { $waDigits = '212' . substr($waDigits, 1); }
+                $street = trim((string) (optional($listing)->address ?: optional($shop)->address));
+                $city = ucfirst(trim((string) (optional($listing)->city ?: optional($shop)->city)));
+                $pickup = ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
+                $fr = ($lang ?? 'en') === 'fr';
+                $tr = fn ($en, $frText) => $fr ? $frText : $en;
+                $paymentLabels = $fr
+                    ? ['ondelivery' => 'Paiement à la livraison / sur place', 'bank_transfer' => 'Virement bancaire', 'creditcard' => 'Carte', 'cmi' => 'Carte (CMI)']
+                    : ['ondelivery' => 'Pay on delivery / at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
+                $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+            @endphp
+            <h1>{{ $tr('Booking Confirmed!', 'Réservation confirmée !') }}</h1>
         </div>
 
         <!-- Content -->
         <div class="content">
-            <p>Hello <strong>{{ $reservation->first_name }}</strong>,</p>
-            <p>Thank you for your reservation with <strong>Rents.ma</strong>. Your booking has been successfully recorded.</p>
+            <p>{{ $tr('Hello', 'Bonjour') }} <strong>{{ $reservation->first_name }}</strong>,</p>
+            <p>{!! $tr('Thank you for your reservation with <strong>Rents.ma</strong>. Your booking has been successfully recorded.', 'Merci pour votre réservation sur <strong>Rents.ma</strong>. Elle a bien été enregistrée.') !!}</p>
 
             <!-- WhatsApp / Contact Info Box -->
             <div class="notice-box">
-                <p>📲 <strong>Next Steps:</strong> We will contact you shortly via <strong>WhatsApp</strong> or <strong>Email</strong> to confirm your exact pickup time and details.</p>
+                @if($fr)
+                <p>📲 <strong>Et maintenant :</strong> {{ $shopName ?: 'Le loueur' }} vous contactera très vite par <strong>WhatsApp</strong> ou <strong>e-mail</strong> pour confirmer l'heure et le lieu de prise en charge.</p>
+                @else
+                <p>📲 <strong>Next Steps:</strong> {{ $shopName ?: 'The rental provider' }} will contact you shortly via <strong>WhatsApp</strong> or <strong>Email</strong> to confirm your exact pickup time and details.</p>
+                @endif
             </div>
 
-            <!-- Booking Summary -->
-            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0F172A;">Reservation Summary</h3>
+            @if($shopPhone)
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0F172A;">{{ $tr('Your rental provider', 'Votre loueur') }}</h3>
             <table class="details-table">
                 <tr>
-                    <td class="label">Booking ID</td>
+                    <td class="label">{{ $tr('Provider', 'Loueur') }}</td>
+                    <td class="value">{{ $shopName }}</td>
+                </tr>
+                <tr>
+                    <td class="label">{{ $tr('Phone', 'Téléphone') }}</td>
+                    <td class="value"><a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}" style="color:#0284C7;">{{ $shopPhone }}</a></td>
+                </tr>
+                @if($pickup)
+                <tr>
+                    <td class="label">{{ $tr('Pickup', 'Prise en charge') }}</td>
+                    <td class="value"><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($pickup) }}" style="color:#0284C7;">{{ $pickup }}</a></td>
+                </tr>
+                @endif
+            </table>
+            <p style="text-align:center; margin: 0 0 24px;">
+                <a href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode($fr ? 'Bonjour, j\'ai réservé « ' . ($listing->title ?? 'votre annonce') . ' » sur RENTS.ma (réservation n°' . $reservation->id . ').' : 'Hello, I booked "' . ($listing->title ?? 'your listing') . '" on RENTS.ma (booking #' . $reservation->id . ').') }}"
+                   style="display:inline-block; background:#25D366; color:#ffffff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">{{ $tr('Message on WhatsApp', 'Écrire sur WhatsApp') }}</a>
+            </p>
+            @endif
+
+            <!-- Booking Summary -->
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0F172A;">{{ $tr('Reservation Summary', 'Récapitulatif') }}</h3>
+            <table class="details-table">
+                <tr>
+                    <td class="label">{{ $tr('Booking ID', 'N° de réservation') }}</td>
                     <td class="value">#{{ $reservation->id }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Vehicle / Listing</td>
+                    <td class="label">{{ $tr('Vehicle / Listing', 'Véhicule / annonce') }}</td>
                     <td class="value">{{ $listing->title ?? $listing->name ?? 'Listing' }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Start Date</td>
-                    <td class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</td>
+                    <td class="label">{{ $tr('Start Date', 'Début') }}</td>
+                    <td class="value">{{ $dateFmt($reservation->reservationstart) }}</td>
                 </tr>
                 <tr>
-                    <td class="label">End Date</td>
-                    <td class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</td>
+                    <td class="label">{{ $tr('End Date', 'Fin') }}</td>
+                    <td class="value">{{ $dateFmt($reservation->reservationsend) }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Payment Method</td>
-                    <td class="value" style="text-transform: uppercase;">{{ $reservation->payment_method }}</td>
+                    <td class="label">{{ $tr('Payment Method', 'Paiement') }}</td>
+                    <td class="value">{{ $paymentLabels[$reservation->payment_method] ?? $reservation->payment_method }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Total Amount</td>
+                    <td class="label">{{ $tr('Total Amount', 'Montant total') }}</td>
                     <td class="value" style="color: #0284C7; font-size: 16px;">{{ number_format($reservation->total, 2) }} MAD</td>
                 </tr>
             </table>
 
-            <p style="font-size: 14px; color: #64748B;">If you have any immediate questions, feel free to reply directly to this email or reach out to our team.</p>
+            <p style="text-align:center; margin: 8px 0 20px;">
+                <a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/dashboard/reservation-detail/{{ $reservation->id }}"
+                   style="display:inline-block; background:#0284C7; color:#ffffff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">{{ $tr('View my booking', 'Voir ma réservation') }}</a>
+            </p>
+            <p style="font-size: 13px; color: #64748B; text-align:center;">{{ $tr('To open your booking, sign in with this email. First time? Use “Forgot password?” to set your password.', 'Pour ouvrir votre réservation, connectez-vous avec cet e-mail. Première fois ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.') }}</p>
         </div>
 
         <!-- Footer -->
         <div class="footer">
-            &copy; {{ date('Y') }} Rents.ma. All rights reserved.
+            &copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}
         </div>
     </div>
 </body>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pickup Reminder</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Rappel de prise en charge' : 'Pickup Reminder' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -117,44 +117,79 @@
         <div class="header">
             <h1>RENTS</h1>
         </div>
+        @php
+            $fr = ($lang ?? 'en') === 'fr';
+            $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+            // the rental shop: the reminder said "contact your host" without any contact
+            $listing = $reservation->listing;
+            $shopUser = optional($listing)->user;
+            $shop = optional($shopUser)->onlinestore;
+            $shopName = optional($shop)->name ?: optional($shopUser)->name;
+            $shopPhone = optional($shop)->phone ?: optional($shopUser)->phone_number;
+            $waDigits = preg_replace('/\D/', '', (string) $shopPhone);
+            if (str_starts_with($waDigits, '00')) { $waDigits = substr($waDigits, 2); }
+            elseif (preg_match('/^0\d{9}$/', $waDigits)) { $waDigits = '212' . substr($waDigits, 1); }
+            $street = trim((string) (optional($listing)->address ?: optional($shop)->address));
+            $city = ucfirst(trim((string) (optional($listing)->city ?: optional($shop)->city)));
+            $pickup = ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
+            $due = max(0, (float) $reservation->total - (float) $reservation->total_paid);
+        @endphp
         <div class="content">
-            <span class="badge-upcoming">Pickup Tomorrow</span>
-            <h2>Get ready for your rental! 🔑</h2>
-            <p>Hello {{ $reservation->name ?? 'Renter' }},</p>
-            <p>This is a quick reminder that your booking for <strong>{{ $reservation->listing->title ?? 'Rental Vehicle' }}</strong> starts tomorrow.</p>
+            <span class="badge-upcoming">{{ $tr('Pickup Tomorrow', 'Prise en charge demain') }}</span>
+            <h2>{{ $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
+            <p>{{ $tr('Hello', 'Bonjour') }} {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+            <p>{!! $tr('This is a quick reminder that your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> starts tomorrow.', 'Petit rappel : votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> commence demain.') !!}</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Reservation ID:</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Pickup Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
+                    <span class="label">{{ $tr('Pickup Date:', 'Prise en charge :') }}</span>
+                    <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Return Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
+                    <span class="label">{{ $tr('Return Date:', 'Retour :') }}</span>
+                    <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
+                @if($due > 0)
+                <div class="details-row">
+                    <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>
+                    <span class="value">{{ number_format($due, 0, ',', ' ') }} MAD</span>
+                </div>
+                @endif
+                @if($pickup)
+                <div class="details-row">
+                    <span class="label">{{ $tr('Pickup place:', 'Lieu :') }}</span>
+                    <span class="value"><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($pickup) }}" style="color:#2563eb;">{{ $pickup }}</a></span>
+                </div>
+                @endif
             </div>
 
             <div class="checklist">
-                <h4>📋 Pickup Checklist:</h4>
+                <h4>📋 {{ $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
                 <ul>
-                    <li>Bring a valid Driver's License and ID/Passport.</li>
-                    <li>Prepare any required cash deposit or balance payment.</li>
-                    <li>Inspect the vehicle and verify fuel level before riding off.</li>
+                    <li>{{ $tr("Bring a valid driver's license and ID or passport.", "Apportez un permis de conduire valide et une pièce d'identité ou un passeport.") }}</li>
+                    <li>{{ $tr('Prepare the payment due (cash or as agreed with the provider).', 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).') }}</li>
+                    <li>{{ $tr('Check the vehicle and the fuel level before you leave.', 'Vérifiez le véhicule et le niveau de carburant avant de partir.') }}</li>
                 </ul>
             </div>
 
-            <p>Need to coordinate pickup location or contact your host?</p>
+            @if($shopPhone)
+            <p>{{ $tr('Questions about the time or the place? Contact', 'Une question sur l\'heure ou le lieu ? Contactez') }} <strong>{{ $shopName }}</strong>{{ $fr ? ' :' : ':' }} <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}" style="color:#2563eb;">{{ $shopPhone }}</a></p>
+            <div class="btn-wrapper">
+                <a href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode($fr ? 'Bonjour, ma réservation n°' . $reservation->id . ' sur RENTS.ma commence demain.' : 'Hello, my RENTS.ma booking #' . $reservation->id . ' starts tomorrow.') }}" class="btn" style="background-color:#25D366;">{{ $tr('Message on WhatsApp', 'Écrire sur WhatsApp') }}</a>
+            </div>
+            @endif
 
             <div class="btn-wrapper">
-                <a href="https://rents.ma/en/dashboard/reservation-detail/{{ $reservation->id }}" class="btn">View Booking Details</a>
+                <a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/dashboard/reservation-detail/{{ $reservation->id }}" class="btn">{{ $tr('View Booking Details', 'Voir ma réservation') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
         </div>
     </div>
 </body>

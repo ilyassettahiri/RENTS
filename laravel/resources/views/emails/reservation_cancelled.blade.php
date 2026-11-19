@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Cancelled</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Réservation annulée' : 'Booking Cancelled' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -100,35 +100,68 @@
         <div class="header">
             <h1>RENTS</h1>
         </div>
+        @php
+            $fr = ($lang ?? 'en') === 'fr';
+            $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+            // the dashboard's default reasons in French; a reason typed by the seller is shown as written
+            $reasonText = $fr
+                ? (['Booking canceled by vendor' => 'Réservation annulée par le loueur', 'Booking rejected by vendor' => 'Réservation refusée par le loueur', 'Cancelled as requested' => 'Annulée à votre demande'][$reason] ?? $reason)
+                : $reason;
+            // "Find another rental": the same kind of rental in the same city (it opened the home page)
+            $listing = $reservation->listing;
+            $singular = [
+                'motorcycles' => 'motorcycle', 'cars' => 'car', 'surf' => 'surf', 'scooters' => 'scooter', 'bicycles' => 'bicycle',
+                'boats' => 'boat', 'villas' => 'villa', 'apartments' => 'apartment', 'riads' => 'riad', 'caravans' => 'caravan',
+            ][optional($listing)->category] ?? null;
+            $langPath = $fr ? 'fr' : 'en';
+            $searchUrl = (optional($listing)->city && $singular)
+                ? "https://rents.ma/{$langPath}/{$listing->city}/{$singular}-rentals"
+                : "https://rents.ma/{$langPath}";
+        @endphp
         <div class="content">
-            <span class="badge-cancelled">Booking Cancelled</span>
-            <h2>Reservation #{{ $reservation->id }} Notice</h2>
-            <p>Hello {{ $reservation->name ?? 'Renter' }},</p>
-            <p>Your booking for <strong>{{ $reservation->listing->title ?? 'Rental Vehicle' }}</strong> has been officially cancelled.</p>
+            <span class="badge-cancelled">{{ $tr('Booking Cancelled', 'Réservation annulée') }}</span>
+            <h2>{{ $tr('Reservation', 'Réservation') }} #{{ $reservation->id }}</h2>
+            <p>{{ $tr('Hello', 'Bonjour') }} {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+            <p>{!! $tr('Your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> has been cancelled.', 'Votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> a été annulée.') !!}</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Reason:</span>
-                    <span class="value">{{ $reason }}</span>
+                    <span class="label">{{ $tr('Reason:', 'Motif :') }}</span>
+                    <span class="value">{{ $reasonText }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Start Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
+                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
+                    <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">End Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
             </div>
 
-            <p>If you need an alternative vehicle or have questions regarding refunds/deposits, please reach out to support or browse other available listings.</p>
+            @if((float) $reservation->total_paid > 0)
+            @php
+                $shop = optional(optional($listing)->user)->onlinestore;
+                $shopName = optional($shop)->name ?: optional(optional($listing)->user)->name;
+                $shopPhone = optional($shop)->phone ?: optional(optional($listing)->user)->phone_number;
+            @endphp
+            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ number_format((float) $reservation->total_paid, 0, ',', ' ') }} MAD</strong>{{ $tr(': please contact the provider about it.', ' : contactez le loueur à ce sujet.') }}
+            @if($shopPhone)
+                <br><strong>{{ $shopName }}</strong> · <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}">{{ $shopPhone }}</a>
+            @endif
+            </p>
+            @else
+            <p>{{ $tr('You have nothing to pay for this booking.', "Vous n'avez rien à payer pour cette réservation.") }}</p>
+            @endif
+            <p>{{ $tr('Other providers may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
 
             <div class="btn-wrapper">
-                <a href="https://rents.ma/en" class="btn">Find Another Rental</a>
+                <a href="{{ $searchUrl }}" class="btn">{{ $tr('Find Another Rental', 'Trouver une autre location') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
         </div>
     </div>
 </body>
