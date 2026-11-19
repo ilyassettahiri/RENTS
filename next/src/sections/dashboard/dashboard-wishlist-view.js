@@ -223,7 +223,11 @@ export default function DashboardWishlistView() {
           },
         }}
       >
-        {CATEGORIES.map((category) => {
+        {/* only the categories that have favourites: 18 tabs, most of them "(0)" and greyed out,
+            buried the ones that matter */}
+        {CATEGORIES.filter(
+          (category) => category === 'All categories' || (categoryCounts[category.toLowerCase()] || 0) > 0
+        ).map((category) => {
           const countKey = category.toLowerCase();
           const count = categoryCounts[countKey] || 0;
 

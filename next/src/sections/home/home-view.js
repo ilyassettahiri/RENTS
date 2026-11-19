@@ -27,6 +27,7 @@ import ServiceSearch from 'src/sections/components/services/filters/services-sea
 
 import ListingList from 'src/sections/components/listings/list/listings-list';
 
+import { rentalSuggestions, isRentalSuggestion } from 'src/utils/search-suggestions';
 import HomeHero from './home-hero';
 
 
@@ -136,10 +137,6 @@ const seoCategoryMap = {
 
 
 
-const keywordCategoryMap = {
-
-
-};
 
 
 export default function HomeView({ homeData }) {
@@ -248,8 +245,11 @@ export default function HomeView({ homeData }) {
 
     }
 
-    // Only add the searchKeyword if it's provided
-    const searchQuery = searchKeyword ? `?searchKeyword=${searchKeyword}` : '';
+    // Only add the searchKeyword if it's provided: encoded ("&" or "#" broke the link), and not
+    // for a picked suggestion, which is a category ("Car" must not filter titles)
+    const searchQuery = searchKeyword && !isRentalSuggestion(searchKeyword)
+      ? `?searchKeyword=${encodeURIComponent(searchKeyword)}`
+      : '';
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
@@ -304,7 +304,7 @@ export default function HomeView({ homeData }) {
                     onCategoryClick={handleCategoryClick}
                     onSearch={handleSearch}
                     categories={categories}
-                    keywordCategoryMap={keywordCategoryMap}
+                    keywordCategoryMap={rentalSuggestions(currentLang?.value)}
 
                   />
 

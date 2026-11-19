@@ -60,17 +60,18 @@ export default function TravelCheckOutPaymentForm() {
 // ----------------------------------------------------------------------
 
 function OptionItem({ option, isCredit, selected }) {
+  const { t } = useTranslate();
   const { value, label, description } = option;
 
   const renderLabel = (
     <Stack direction="row" alignItems="center">
       <Stack spacing={0.5} flexGrow={1}>
         <Box component="span" sx={{ typography: 'subtitle1' }}>
-          {label}
+          {t(label)}
         </Box>
 
         <Box component="span" sx={{ typography: 'caption', color: 'text.secondary' }}>
-          {description}
+          {t(description)}
         </Box>
       </Stack>
 

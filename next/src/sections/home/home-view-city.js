@@ -37,6 +37,7 @@ import { EmptyContent } from 'src/components/empty-content';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
+import { rentalSuggestions, isRentalSuggestion } from 'src/utils/search-suggestions';
 import HomeHero from './home-hero';
 
 
@@ -138,10 +139,6 @@ const seoCategoryMap = {
 
 
 
-const keywordCategoryMap = {
-
-
-};
 
 
 
@@ -263,8 +260,11 @@ export default function HomeViewCity({listingData, params }) {
       newPath += `/${singular}-rentals`;
     }
 
-    // Only add the searchKeyword if it's provided
-    const searchQuery = searchKeyword ? `?searchKeyword=${searchKeyword}` : '';
+    // Only add the searchKeyword if it's provided: encoded ("&" or "#" broke the link), and not
+    // for a picked suggestion, which is a category ("Car" must not filter titles)
+    const searchQuery = searchKeyword && !isRentalSuggestion(searchKeyword)
+      ? `?searchKeyword=${encodeURIComponent(searchKeyword)}`
+      : '';
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
@@ -323,7 +323,7 @@ export default function HomeViewCity({listingData, params }) {
                     initialLocation={city}
 
                     initialKeyword={getsearchKeyword}
-                    keywordCategoryMap={keywordCategoryMap}
+                    keywordCategoryMap={rentalSuggestions(currentLang?.value)}
 
                   />
 

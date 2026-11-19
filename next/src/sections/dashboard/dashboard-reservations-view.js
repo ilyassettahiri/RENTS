@@ -415,7 +415,8 @@ export default function DashboardReservationsPage() {
                   order={order}
                   orderBy={orderBy}
                   onSort={handleSort}
-                  headCells={TABLE_HEAD}
+                  // column titles in the visitor's language (they were English on the French site)
+                  headCells={TABLE_HEAD.map((head) => ({ ...head, label: t(head.label) }))}
                   rowCount={filteredReservations.length}
                   numSelected={selected.length}
                   onSelectAllRows={handleSelectAllRows}

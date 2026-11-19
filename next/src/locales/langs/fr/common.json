@@ -464,5 +464,13 @@
   "Choose your pickup and return dates to continue.": "Choisissez vos dates de prise en charge et de retour pour continuer.",
   "Booked as a guest? Your account uses the email of your booking.": "Vous avez réservé sans compte ? Votre compte utilise l'e-mail de votre réservation.",
   "Set your password": "Créez votre mot de passe",
-  "Your account uses the email of this booking.": "Votre compte utilise l'e-mail de cette réservation."
+  "Your account uses the email of this booking.": "Votre compte utilise l'e-mail de cette réservation.",
+  "One person less": "Une personne de moins",
+  "One person more": "Une personne de plus",
+  "See all rentals of this type": "Voir toutes les locations de ce type",
+  "Pay on Delivery": "Paiement à la livraison",
+  "Pay directly during vehicle hand-over using Cash, or portable TPE/POS terminal.": "Payez directement à la remise du véhicule, en espèces ou par terminal de paiement (TPE).",
+  "Listing Title": "Annonce",
+  "Status": "Statut",
+  "Booked On": "Réservée le"
 }

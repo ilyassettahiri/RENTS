@@ -49,6 +49,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
+import { rentalSuggestions, isRentalSuggestion } from 'src/utils/search-suggestions';
 import ListingList from '../components/listings/list/listings-list';
 
 
@@ -153,10 +154,6 @@ const seoCategoryMap = {
 
 
 
-const keywordCategoryMap = {
-
-
-};
 
 
 
@@ -186,6 +183,7 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
   const { t, i18n } = useTranslation();
+  const currentLang = { value: i18n.language === 'fr' ? 'fr' : 'en' };
 
   const {city } = params;
 
@@ -347,7 +345,8 @@ export default function HomeViewCategory({listingData, params,category}) {
     const location = searchLocation || "morocco";
 
     // Construct the base URL path
-    let newPath = `/en/${location}`;
+    // in the page's language (it always went to the English site)
+    let newPath = `/${currentLang.value}/${location}`;
     if (searchCategories) {
 
 
@@ -355,12 +354,15 @@ export default function HomeViewCategory({listingData, params,category}) {
       newPath += `/${singular}-rentals`;
     }
 
-    // Only add the searchKeyword if it's provided
-    const searchQuery = searchKeyword ? `?searchKeyword=${searchKeyword}` : '';
+    // Only add the searchKeyword if it's provided: encoded ("&" or "#" broke the link), and not
+    // for a picked suggestion, which is a category ("Car" must not filter titles)
+    const searchQuery = searchKeyword && !isRentalSuggestion(searchKeyword)
+      ? `?searchKeyword=${encodeURIComponent(searchKeyword)}`
+      : '';
 
     // Navigate to the new URL with router.push
     router.push(`${newPath}${searchQuery}`);
-  }, [router]);
+  }, [router, currentLang.value]);
 
 
 
@@ -425,7 +427,7 @@ export default function HomeViewCategory({listingData, params,category}) {
                                 initialLocation={city}
                                 initialCategory={category}
                                 initialKeyword={getsearchKeyword}
-                                keywordCategoryMap={keywordCategoryMap}
+                                keywordCategoryMap={rentalSuggestions(currentLang?.value)}
 
                               />
 

@@ -99,6 +99,7 @@ export default function FilterGuests({
           size="small"
           onClick={handleDecrease}
           disabled={totalGuests <= minGuests}
+          aria-label={t('One person less')}
           sx={{
             width: 28,
             height: 28,
@@ -135,6 +136,7 @@ export default function FilterGuests({
           size="small"
           onClick={handleIncrement}
           disabled={totalGuests >= maxGuests}
+          aria-label={t('One person more')}
           sx={{
             width: 28,
             height: 28,

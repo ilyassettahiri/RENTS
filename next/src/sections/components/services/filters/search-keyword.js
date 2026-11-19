@@ -1,17 +1,19 @@
 'use client';
 
-import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
-import TextField from '@mui/material/TextField';
-import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
-import InputAdornment from '@mui/material/InputAdornment';
+import { useRef, useState } from 'react';
+
 import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+import InputAdornment from '@mui/material/InputAdornment';
+import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
-import Iconify from 'src/components/iconify';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 import { useTranslate } from 'src/locales/use-locales';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -143,10 +145,7 @@ export default function SearchKeyword({
           }}
         />
       )}
-      renderOption={(props, option) => {
-        const category = keywordCategoryMap[option] || 'Uncategorized';
-
-        return (
+      renderOption={(props, option) => (
           <Box
             component="li"
             {...props}
@@ -169,13 +168,13 @@ export default function SearchKeyword({
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                 {option}
               </Typography>
+              {/* a readable hint instead of the raw category key ("cars") */}
               <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-                {category}
+                {t('See all rentals of this type')}
               </Typography>
             </Box>
           </Box>
-        );
-      }}
+        )}
     />
   );
 }
