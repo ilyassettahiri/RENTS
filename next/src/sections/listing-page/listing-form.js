@@ -282,6 +282,17 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         >
           {t(action)}
         </Button>
+
+        {/* Reassurance under the button: customers can cancel online until 24h before pickup,
+            and nothing is paid on RENTS.ma */}
+        <Stack spacing={0.75} sx={{ mt: -2.5 }}>
+          <Typography variant="caption" sx={{ color: 'success.dark', fontWeight: 600, textAlign: 'center' }}>
+            ✓ {t('Free cancellation up to 24 hours before pickup')}
+          </Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
+            {t('Nothing to pay now: you pay the provider at pickup')}
+          </Typography>
+        </Stack>
       </Stack>
     </Card>
   );

@@ -26,6 +26,8 @@ export default function FilterTime({
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
+  // Dates are shown day first (dd/MM/yyyy), like most visitors write them (Europe, Morocco): it
+  // was MM/dd/yyyy for everyone, so "05/08" could be read as 8 May instead of 5 August.
 
   const [openStart, setOpenStart] = useState(false);
   const [openEnd, setOpenEnd] = useState(false);
@@ -176,7 +178,7 @@ export default function FilterTime({
           minDate={minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
-          format="MM/dd/yyyy"
+          format="dd/MM/yyyy"
           slots={{
             openPickerIcon: () => null,
           }}
@@ -191,7 +193,7 @@ export default function FilterTime({
               onClick: () => setOpenStart(true),
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
-                placeholder: 'MM/DD/YYYY',
+                placeholder: t('DD/MM/YYYY'),
               },
               InputProps: {
                 disableUnderline: true,
@@ -238,7 +240,7 @@ export default function FilterTime({
           minDate={startDate || minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
-          format="MM/dd/yyyy"
+          format="dd/MM/yyyy"
           slots={{
             openPickerIcon: () => null,
           }}
@@ -253,7 +255,7 @@ export default function FilterTime({
               onClick: () => setOpenEnd(true),
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
-                placeholder: 'MM/DD/YYYY',
+                placeholder: t('DD/MM/YYYY'),
               },
               InputProps: {
                 disableUnderline: true,

@@ -53,6 +53,8 @@ export default function DashboardChatPage() {
   const conversationsNav = useCollapseNav();
 
   const [message, setMessage] = useState('');
+  // a message that failed to send just stayed in the box, with no sign of the problem
+  const [sendError, setSendError] = useState('');
 
 
 
@@ -260,10 +262,11 @@ export default function DashboardChatPage() {
       }
 
       setMessage(''); // Clear input
+      setSendError('');
     } catch (error) {
-      console.error('Failed to send message:', error);
+      setSendError(t(error?.message || 'Your message could not be sent. Please try again.'));
     }
-  }, [message, authuser.id, userID, queryClient, selectedConversationId, router, paths.eCommerce.chat]);
+  }, [message, authuser.id, userID, queryClient, selectedConversationId, router, paths.eCommerce.chat, t]);
 
 
 
@@ -353,6 +356,11 @@ export default function DashboardChatPage() {
                 />
               )}
 
+              {sendError && (
+                <Typography variant="caption" sx={{ color: 'error.main', px: 2, py: 0.5, display: 'block' }}>
+                  {sendError}
+                </Typography>
+              )}
               <ChatMessageInput
                 disabled={!recipients.length && !selectedConversationId}
 

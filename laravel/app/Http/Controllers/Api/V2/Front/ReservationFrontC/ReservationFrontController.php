@@ -78,6 +78,12 @@ class ReservationFrontController extends Controller
             if ($reservation->seller) {
                 $reservation->seller->notify(new \App\Notifications\ReservationCancelledByCustomerNotification($reservation));
             }
+            // a confirmation for the customer (in their language; says what is owed and links to
+            // other rentals in the same city)
+            $customerEmail = $reservation->email ?: $authUser->email;
+            if ($customerEmail) {
+                Mail::to($customerEmail)->queue(new \App\Mail\ReservationCancelledMail($reservation, 'Cancelled as requested'));
+            }
         } catch (\Throwable $e) {
             Log::warning('Customer cancellation email not queued for reservation ' . $reservation->id . ': ' . $e->getMessage());
         }

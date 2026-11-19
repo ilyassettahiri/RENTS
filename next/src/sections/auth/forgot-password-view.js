@@ -116,7 +116,7 @@ export default function ForgotPasswordView() {
         <Stack spacing={2.5}>
           {serverError && (
             <Alert severity="error" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
-              {serverError}
+              {t(serverError)}
             </Alert>
           )}
 

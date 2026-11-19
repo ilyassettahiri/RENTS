@@ -47,6 +47,8 @@ const defaultValues = {
 export default function ContactForm() {
   const theme = useTheme();
   const [successMessage, setSuccessMessage] = useState('');
+  // a failed send used to show nothing (the visitor could think the message went through)
+  const [errorMessage, setErrorMessage] = useState('');
 
   const methods = useForm({
     resolver: yupResolver(ElearningContactSchema),
@@ -73,12 +75,17 @@ export default function ContactForm() {
         },
       };
 
+      setErrorMessage('');
       await CrudService.createContact(payload);
       reset();
       setSuccessMessage('Thank you for reaching out! Your message has been sent successfully.');
       setTimeout(() => setSuccessMessage(''), 8000);
     } catch (error) {
-      console.error('Error sending message:', error);
+      const fieldError = error?.errors ? Object.values(error.errors).flat()[0] : null;
+      setErrorMessage(
+        fieldError?.detail || (typeof fieldError === 'string' ? fieldError : null) ||
+          'Your message could not be sent. Please try again in a moment.'
+      );
     }
   });
 
@@ -104,6 +111,12 @@ export default function ContactForm() {
               Have questions or feedback? We&apos;re here to help you move forward.
             </Typography>
           </Stack>
+
+          {errorMessage && (
+            <Alert severity="error" variant="soft" onClose={() => setErrorMessage('')} sx={{ mb: 4, borderRadius: 2 }}>
+              {errorMessage}
+            </Alert>
+          )}
 
           {successMessage && (
             <Alert

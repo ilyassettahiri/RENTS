@@ -39,6 +39,7 @@ export default function ReviewItem({
 }) {
   const replyOpen = useBoolean();
   const [replyMessage, setReplyMessage] = useState('');
+  const [replyError, setReplyError] = useState('');
   const [helpfulCount, setHelpfulCount] = useState(helpful);
   const { t } = useTranslation();
 
@@ -91,6 +92,7 @@ export default function ReviewItem({
 
   const handleReplySubmit = async () => {
     if (!replyMessage.trim()) return;
+    setReplyError('');
     try {
       const response = await CrudService.createReviewReply({ message: replyMessage }, category, url, id);
       if (response.data) {
@@ -99,7 +101,9 @@ export default function ReviewItem({
         replyOpen.onFalse();
       }
     } catch (error) {
-      console.error('Failed to submit reply:', error);
+      // it failed silently before
+      const fieldError = error?.errors ? Object.values(error.errors).flat()[0] : null;
+      setReplyError(t(fieldError || error?.message || 'Your reply could not be posted. Please try again.'));
     }
   };
 
@@ -247,6 +251,11 @@ export default function ReviewItem({
                 },
               }}
             />
+            {replyError && (
+              <Typography variant="caption" sx={{ color: 'error.main' }}>
+                {replyError}
+              </Typography>
+            )}
             <Stack direction="row" justifyContent="flex-end" spacing={1}>
               <Button size="small" color="inherit" onClick={replyOpen.onFalse}>
                 {t('Cancel')}

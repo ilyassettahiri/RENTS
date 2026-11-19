@@ -175,7 +175,7 @@ export default function LoginView() {
       <Stack spacing={2.5}>
         {serverError && (
           <Alert severity="error" sx={{ borderRadius: 2, width: 1 }}>
-            {serverError}
+            {t(serverError)}
           </Alert>
         )}
 

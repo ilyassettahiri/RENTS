@@ -216,7 +216,7 @@ export default function RegisterView() {
         {serverError && (
           <Grid item xs={12}>
             <Alert severity="error" sx={{ borderRadius: 2, width: 1 }}>
-              {serverError}
+              {t(serverError)}
             </Alert>
           </Grid>
         )}

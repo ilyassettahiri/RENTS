@@ -4,7 +4,6 @@ import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useRouter } from 'src/routes/hooks';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 
@@ -100,7 +99,6 @@ CustomRatingInput.propTypes = {
 
 export default function ReviewNewForm({ open, onClose, category, url, ...other }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const [errorMessage, setErrorMessage] = useState('');
 
   const defaultValues = {
@@ -144,11 +142,14 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
       await CrudService.createReview(payload, category, url);
       reset();
       onClose();
-      router.reload();
+      // show the new review: the app router has no router.reload() (it threw after a successful
+      // post, so the review never appeared until the visitor reloaded the page)
+      window.location.reload();
     } catch (error) {
-      const backendError =
-        error?.response?.data?.message || t('Only verified renters can post reviews.');
-      setErrorMessage(backendError);
+      // the HTTP helper throws the response body ({ message, errors }), not an axios error, so
+      // every failure used to show "Only verified renters can post reviews."
+      const fieldError = error?.errors ? Object.values(error.errors).flat()[0] : null;
+      setErrorMessage(t(fieldError || error?.message || 'Your review could not be posted. Please try again.'));
     }
   });
 

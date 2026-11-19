@@ -147,6 +147,8 @@ export default function DateRange({
   };
 
   return (
+    // Day first (DD/MM/YYYY), like Moroccan and European sellers write dates: it was MM/DD/YYYY,
+    // so "05/08" meant 8 May.
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box
         sx={{
@@ -180,7 +182,7 @@ export default function DateRange({
           minDate={minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
-          format="MM/DD/YYYY"
+          format="DD/MM/YYYY"
           slots={{
             openPickerIcon: () => null,
           }}
@@ -195,7 +197,7 @@ export default function DateRange({
               onClick: () => setOpenStart(true),
               InputLabelProps: { shrink: true },
               inputProps: {
-                placeholder: 'MM/DD/YYYY',
+                placeholder: 'DD/MM/YYYY',
               },
               InputProps: {
                 disableUnderline: true,
@@ -242,7 +244,7 @@ export default function DateRange({
           minDate={startDate || minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
-          format="MM/DD/YYYY"
+          format="DD/MM/YYYY"
           slots={{
             openPickerIcon: () => null,
           }}
@@ -257,7 +259,7 @@ export default function DateRange({
               onClick: () => setOpenEnd(true),
               InputLabelProps: { shrink: true },
               inputProps: {
-                placeholder: 'MM/DD/YYYY',
+                placeholder: 'DD/MM/YYYY',
               },
               InputProps: {
                 disableUnderline: true,
