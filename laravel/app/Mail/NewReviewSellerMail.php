@@ -27,7 +27,8 @@ class NewReviewSellerMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $rating = $this->review->rating ?? 5;
+        // "4.0" from the decimal column, shown as 4 (or 4.5)
+        $rating = rtrim(rtrim(number_format((float) ($this->review->rating ?? 5), 1), '0'), '.');
         $listingTitle = $this->review->listing->title ?? 'your listing';
 
         return $this->subject("⭐ New {$rating}-Star Review for \"{$listingTitle}\" - Rents.ma")

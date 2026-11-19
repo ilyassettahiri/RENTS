@@ -150,7 +150,7 @@
             <p>Need to coordinate pickup location or contact your host?</p>
 
             <div class="btn-wrapper">
-                <a href="https://rents.ma/en" class="btn">View Booking Details</a>
+                <a href="https://rents.ma/en/dashboard/reservation-detail/{{ $reservation->id }}" class="btn">View Booking Details</a>
             </div>
         </div>
         <div class="footer">

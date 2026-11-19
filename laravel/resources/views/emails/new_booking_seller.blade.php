@@ -138,7 +138,7 @@
             <p>Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.</p>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/dashboard" class="btn">Manage Booking</a>
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">Manage Booking</a>
             </div>
         </div>
         <div class="footer">

@@ -141,7 +141,7 @@
             </div>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/dashboard" class="btn">View Reservation Details</a>
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">View Reservation Details</a>
             </div>
         </div>
         <div class="footer">

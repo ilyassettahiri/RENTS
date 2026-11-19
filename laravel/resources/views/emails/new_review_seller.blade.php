@@ -131,7 +131,7 @@
                     @endif
                 @endfor
                 <span style="font-size: 16px; color: #0f172a; font-weight: bold; margin-left: 6px;">
-                    {{ $review->rating ?? 5 }}.0 / 5.0
+                    {{ number_format((float) ($review->rating ?? 5), 1) }} / 5
                 </span>
             </div>
 
@@ -159,7 +159,7 @@
             <p>Maintaining high ratings increases your listing visibility and booking rates on Rents.ma!</p>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/customers/reviews" class="btn">View & Reply to Review</a>
+                <a href="https://accounts.rents.ma/review/detail-review/{{ $review->id }}" class="btn">View & Reply to Review</a>
             </div>
         </div>
         <div class="footer">

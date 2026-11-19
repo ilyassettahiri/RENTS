@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo  } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import PropTypes from 'prop-types';
 
 import dynamic from 'next/dynamic';
@@ -73,6 +73,17 @@ export default function ListingView({ params, listingData: serverData}) {
   const { category, url } = params;
 
   const { t } = useTranslation();
+
+  // Link from the "How was your rental?" email (#write-review): the reviews load only when
+  // scrolled near, so scroll to their placeholder first; once loaded, the review section opens
+  // the form for a signed-in customer.
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hash !== '#write-review') return undefined;
+    const timer = setTimeout(() => {
+      document.getElementById('reviews-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, []);
 
 
 
@@ -190,6 +201,7 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
+                  <Box id="reviews-anchor" sx={{ scrollMarginTop: 96 }} />
                   <LazyWhenVisible minHeight={200}>
                     <Review
                       category={category}
