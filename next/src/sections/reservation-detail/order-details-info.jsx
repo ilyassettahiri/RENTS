@@ -17,7 +17,20 @@ const STATUS_COLOR_MAP = {
   paid: 'success',
   archived: 'default',
   cancelled: 'error',
+  canceled: 'error', // the status saved by the dashboard
+  rejected: 'error',
+  upcoming: 'info',
+  ending_today: 'warning',
+  overdue: 'error',
   pending: 'warning',
+};
+
+// wa.me needs the number in international form without "+" or spaces (06... -> 2126...)
+const waNumber = (phone) => {
+  const d = String(phone || '').replace(/\D/g, '');
+  if (d.startsWith('00')) return d.slice(2);
+  if (/^0\d{9}$/.test(d)) return `212${d.slice(1)}`;
+  return d;
 };
 
 export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
@@ -63,6 +76,8 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
     </>
   );
 
+  // The rental shop: name, a phone to call or WhatsApp, and where to pick up (the customer opens
+  // this page from the pickup reminder; it showed only the owner's name and a plain number)
   const renderSeller = (
     <>
       <CardHeader title="Rental Provider" />
@@ -79,7 +94,47 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
               Contact
             </Box>
-            {seller.phone}
+            <Box component="a" href={`tel:${seller.phone.replace(/\s/g, '')}`} sx={{ color: 'inherit' }}>
+              {seller.phone}
+            </Box>
+          </Stack>
+        )}
+
+        {seller?.address && (
+          <Stack direction="row" alignItems="flex-start">
+            <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+              Pickup
+            </Box>
+            <Box
+              component="a"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(seller.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ color: 'inherit' }}
+            >
+              {seller.address}
+            </Box>
+          </Stack>
+        )}
+
+        {seller?.phone && (
+          <Stack direction="row" spacing={1} sx={{ pt: 0.5 }}>
+            <Box
+              component="a"
+              href={`https://wa.me/${waNumber(seller.phone)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, px: 1.5, py: 0.75, borderRadius: 1, bgcolor: '#25D366', color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}
+            >
+              <Iconify icon="logos:whatsapp-icon" width={16} /> WhatsApp
+            </Box>
+            <Box
+              component="a"
+              href={`tel:${seller.phone.replace(/\s/g, '')}`}
+              sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, px: 1.5, py: 0.75, borderRadius: 1, border: '1px solid', borderColor: 'divider', color: 'text.primary', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}
+            >
+              <Iconify icon="solar:phone-bold" width={16} /> Call
+            </Box>
           </Stack>
         )}
       </Stack>
@@ -140,6 +195,7 @@ OrderDetailsInfo.propTypes = {
   seller: PropTypes.shape({
     name: PropTypes.string,
     phone: PropTypes.string,
+    address: PropTypes.string,
   }),
   paymentMethod: PropTypes.string,
   status: PropTypes.string,

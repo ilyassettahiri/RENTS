@@ -113,7 +113,7 @@ class ReservationFrontController extends Controller
         }
 
         // 🎯 Query single booking ensuring it belongs to the authenticated user and isn't their own seller listing
-        $reservation = Reservation::with(['listing.listingsimg', 'listing.user'])
+        $reservation = Reservation::with(['listing.listingsimg', 'listing.user.onlinestore'])
             ->where('id', $id)
             ->where('seller_id', '!=', $authUser->id)
             ->where(function ($query) use ($authUser) {
@@ -163,10 +163,21 @@ class ReservationFrontController extends Controller
                     'url'       => $listing->url,
                     'per'       => $listing->per ?? 'day',
                     'picture'   => $listing->picture ?? optional($listing->listingsimg->first())->picturesmall,
+                    // The rental shop, as the customer knows it: store name, store phone (it showed the
+                    // owner's personal name and phone), and where to pick up (the listing's address,
+                    // else the store's).
                     'seller'    => $listing->user ? [
-                        'id'    => (string) $listing->user->id,
-                        'name'  => $listing->user->name,
-                        'phone' => $listing->user->phone_number,
+                        'id'      => (string) $listing->user->id,
+                        'name'    => optional($listing->user->onlinestore)->name ?: $listing->user->name,
+                        'phone'   => optional($listing->user->onlinestore)->phone ?: $listing->user->phone_number,
+                        'email'   => optional($listing->user->onlinestore)->email,
+                        'address' => (function () use ($listing) {
+                            $street = trim((string) ($listing->address ?: optional($listing->user->onlinestore)->address));
+                            $city = ucfirst(trim((string) ($listing->city ?: optional($listing->user->onlinestore)->city)));
+                            // the city only when the address doesn't already name it
+                            return ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
+                        })(),
+                        'store_url' => optional($listing->user->onlinestore)->url,
                     ] : null,
                 ] : null,
             ],
