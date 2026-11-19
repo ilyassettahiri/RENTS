@@ -35,18 +35,22 @@ class SellerCustomerController extends Controller
         $data = $request->validate([
             'first_name'  => 'required|string|max:255',
             'last_name'   => 'required|string|max:255',
-            'email'       => 'required|email|max:255',
-            'phone'       => ['nullable', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
+            // an email or a phone: walk-in customers often have no email (App\Support\GuestEmail)
+            'email'       => 'nullable|required_without:phone|email|max:255',
+            'phone'       => ['nullable', 'required_without:email', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
             'nationality' => 'nullable|string|max:100',
             'city'        => 'nullable|string|max:100',
         ], [
             'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
+            'email.required_without' => 'Enter an email or a phone number.',
+            'phone.required_without' => 'Enter an email or a phone number.',
         ]);
+        $email = !empty($data['email']) ? strtolower(trim($data['email'])) : null;
 
         $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
 
         $user = User::firstOrCreate(
-            ['email' => $data['email']],
+            ['email' => $email ?: \App\Support\GuestEmail::forPhone($data['phone'])],
             [
                 'name'       => $fullName,
                 'first_name' => $data['first_name'],
@@ -56,10 +60,12 @@ class SellerCustomerController extends Controller
             ]
         );
 
-        $existed = Customer::where('seller_id', $seller->id)->where('email', $data['email'])->exists();
+        // the seller's customer: by email, or by phone when there is none
+        $key = $email ? ['seller_id' => $seller->id, 'email' => $email] : ['seller_id' => $seller->id, 'phone' => $data['phone']];
+        $existed = Customer::where($key)->exists();
 
         $customer = Customer::updateOrCreate(
-            ['seller_id' => $seller->id, 'email' => $data['email']],
+            $key,
             array_filter([
                 'user_id'     => $user->id,
                 'first_name'  => $data['first_name'],
@@ -101,7 +107,7 @@ class SellerCustomerController extends Controller
         $data = $request->validate([
             'first_name'  => 'sometimes|required|string|max:255',
             'last_name'   => 'sometimes|required|string|max:255',
-            'email'       => 'sometimes|required|email|max:255',
+            'email'       => 'sometimes|nullable|email|max:255',
             'phone'       => ['sometimes', 'nullable', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
             'nationality' => 'sometimes|nullable|string|max:100',
             'city'        => 'sometimes|nullable|string|max:100',

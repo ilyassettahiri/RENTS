@@ -86,12 +86,18 @@ function CreateCustomer() {
               {err("last_name")}
             </Grid>
             <Grid item xs={12} sm={6}>
-              <FormField label={t("Email")} type="email" value={form.email} onChange={set("email")} />
+              {/* an email or a phone is enough (walk-in customers often have no email) */}
+              <FormField label={t("Email")} required={false} type="email" value={form.email} onChange={set("email")} />
               {err("email")}
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormField label={t("Phone Number")} required={false} type="tel" placeholder="+212 6 12 34 56 78" value={form.phone} onChange={set("phone")} />
               {err("phone")}
+            </Grid>
+            <Grid item xs={12}>
+              <SoftTypography variant="caption" color="text" display="block" mt={-1}>
+                {t("Enter an email or a phone number (or both).")}
+              </SoftTypography>
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormField label={t("Nationality")} required={false} value={form.nationality} onChange={set("nationality")} />
