@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { SITE_URL, toJsonLd, fetchApi, inCityFr, listingPath, listingImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import { experienceFaq, faqSchema } from 'src/utils/category-faq';
 
 import ActivitiesView from 'src/sections/activities-list/activities-list-view';
 
@@ -65,9 +66,13 @@ export default async function ActivitiesPage() {
   // City pages that really have activities.
   const cities = [...new Set(activities.map((activity) => activity.city.toLowerCase()))];
 
+  const faqMin = Math.min(...activities.map((l) => Number(l.price)).filter((n) => n > 0));
+  const faq = experienceFaq({ lang: 'fr', kind: 'activities', place: 'au Maroc', total: activities.length, minPrice: Number.isFinite(faqMin) ? faqMin : 0 });
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...(faq.length > 0 ? [faqSchema(faq, PAGE_URL, 'fr')] : []),
       {
         '@type': 'CollectionPage',
         '@id': `${PAGE_URL}/#webpage`,
@@ -157,6 +162,21 @@ export default async function ActivitiesPage() {
               ))}
             </Box>
           </>
+        )}
+        {faq.length > 0 && (
+          <Box sx={{ mt: 6, maxWidth: 820 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+              Questions sur les activités au Maroc
+            </Typography>
+            {faq.map((item) => (
+              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
+                  {item.a}
+                </Typography>
+              </details>
+            ))}
+          </Box>
         )}
       </Container>
     </MainLayout>

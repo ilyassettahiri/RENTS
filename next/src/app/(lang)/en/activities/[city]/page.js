@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
 import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
 import {
@@ -17,6 +18,7 @@ import {
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import { experienceFaq, faqSchema } from 'src/utils/category-faq';
 
 import ActivitiesListViewCity from 'src/sections/activities-list/activities-list-view-city';
 
@@ -98,9 +100,13 @@ export default async function ActivitiesPageCity({ params }) {
   const pageUrl = `${SITE_URL}/en/activities/${city}`;
   const activities = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
+  const faqMin = Math.min(...activities.map((l) => Number(l.price)).filter((n) => n > 0));
+  const faq = experienceFaq({ lang: 'en', kind: 'activities', place: cityName, total: activities.length, minPrice: Number.isFinite(faqMin) ? faqMin : 0 });
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...(faq.length > 0 ? [faqSchema(faq, pageUrl, 'en')] : []),
       {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}/#webpage`,
@@ -172,6 +178,21 @@ export default async function ActivitiesPageCity({ params }) {
           <Link href="/en/activities">All activities in Morocco</Link>
           {isKnownCity(city) && <Link href={`/en/${city}`}>Rentals in {cityName}</Link>}
         </Typography>
+        {faq.length > 0 && (
+          <Box sx={{ mt: 6, maxWidth: 820 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+              Questions about activities in {cityName}
+            </Typography>
+            {faq.map((item) => (
+              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
+                  {item.a}
+                </Typography>
+              </details>
+            ))}
+          </Box>
+        )}
       </Container>
     </MainLayout>
   );

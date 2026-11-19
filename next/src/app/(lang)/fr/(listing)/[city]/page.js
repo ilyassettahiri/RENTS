@@ -23,6 +23,7 @@ import {
 import MainLayout from 'src/layouts/main';
 
 import HomeViewCity from 'src/sections/home/home-view-city';
+import { categoryFaq, faqSchema } from 'src/utils/category-faq';
 
 // Cached page: built on the first visit, reused for everyone for 10 minutes, then rebuilt in
 // the background. Public data only (no login cookie); logged-in users' favourites are loaded
@@ -134,6 +135,9 @@ export default async function HomeCityPage({ params }) {
 
   const pageUrl = `${SITE_URL}/fr/${city}`;
   const cityLinks = getCityLinks(data, city);
+  const cityListings = (data?.data || []).map((item) => item.attributes || {});
+  const minPrice = Math.min(...cityListings.map((l) => Number(l.price)).filter((n) => n > 0));
+  const faq = categoryFaq({ lang: 'fr', label: null, place: inCityFr(city), total, minPrice: Number.isFinite(minPrice) ? minPrice : 0 });
 
   const schema = {
     '@context': 'https://schema.org',
@@ -156,6 +160,7 @@ export default async function HomeCityPage({ params }) {
           { '@type': 'ListItem', position: 2, name: cityName, item: pageUrl },
         ],
       },
+      ...(faq.length > 0 ? [faqSchema(faq, pageUrl, 'fr')] : []),
       ...(cityLinks.length > 0
         ? [
             {
@@ -222,6 +227,22 @@ export default async function HomeCityPage({ params }) {
               ))}
             </Box>
           </>
+        )}
+
+        {faq.length > 0 && (
+          <Box sx={{ mt: 6, maxWidth: 820 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+              Questions sur la location {inCityFr(city)}
+            </Typography>
+            {faq.map((item) => (
+              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
+                  {item.a}
+                </Typography>
+              </details>
+            ))}
+          </Box>
         )}
       </Container>
     </MainLayout>

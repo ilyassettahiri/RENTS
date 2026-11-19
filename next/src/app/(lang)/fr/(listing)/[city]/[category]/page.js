@@ -24,6 +24,7 @@ import {
 import MainLayout from 'src/layouts/main';
 
 import HomeViewCategory from 'src/sections/home/home-view-category';
+import { categoryFaq, faqSchema } from 'src/utils/category-faq';
 
 // Cached page: built on the first visit, reused for everyone for 10 minutes, then rebuilt in
 // the background. Public data only (no login cookie); logged-in users' favourites are loaded
@@ -124,6 +125,8 @@ export default async function HomeCategoryPage({ params }) {
   const cityName = formatLabelFr(city);
   const pageUrl = `${SITE_URL}${categoryPath(city, singular, 'fr')}`;
   const listings = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
+  const minPrice = Math.min(...listings.map((l) => Number(l.price)).filter((n) => n > 0));
+  const faq = categoryFaq({ lang: 'fr', label: config.fr, place: inCityFr(city), total, minPrice: Number.isFinite(minPrice) ? minPrice : 0 });
 
   const schema = {
     '@context': 'https://schema.org',
@@ -147,6 +150,7 @@ export default async function HomeCategoryPage({ params }) {
           { '@type': 'ListItem', position: 3, name: `Location de ${config.fr}`, item: pageUrl },
         ],
       },
+      ...(faq.length > 0 ? [faqSchema(faq, pageUrl, 'fr')] : []),
       ...(listings.length > 0
         ? [
             {
@@ -195,6 +199,22 @@ export default async function HomeCategoryPage({ params }) {
         <Typography variant="body2" sx={{ '& a': { color: 'text.primary', fontWeight: 600 } }}>
           <Link href={`/fr/${city}`}>Voir toutes les locations {inCityFr(city)}</Link>
         </Typography>
+
+        {faq.length > 0 && (
+          <Container disableGutters maxWidth={false} sx={{ mt: 6, maxWidth: 820, mx: 0 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+              Questions sur la location de {config.fr} {inCityFr(city)}
+            </Typography>
+            {faq.map((item) => (
+              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
+                  {item.a}
+                </Typography>
+              </details>
+            ))}
+          </Container>
+        )}
       </Container>
     </MainLayout>
   );
