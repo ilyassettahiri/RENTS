@@ -36,10 +36,20 @@ export default function ResponsiveDataGrid(props) {
 
   // Column titles are written in English in each page; translate them here (French pages
   // used to show English table headers).
-  const columns = useMemo(
-    () => (props.columns || []).map((c) => (c.headerName ? { ...c, headerName: t(c.headerName) } : c)),
-    [props.columns, t]
-  );
+  // The table's search box only looked at the visible columns, so a phone number or an email
+  // that isn't a column found nothing. The first searchable column now matches the whole row
+  // (the grid's quick filter keeps a row when any column matches each word).
+  const columns = useMemo(() => {
+    let searchAdded = false;
+    return (props.columns || []).map((c) => {
+      const col = c.headerName ? { ...c, headerName: t(c.headerName) } : { ...c };
+      if (!searchAdded && col.type !== "actions" && col.field !== "__check__" && col.filterable !== false) {
+        searchAdded = true;
+        col.getApplyQuickFilterFn = (word) => (word ? (_value, row) => rowMatches(row, String(word)) : null);
+      }
+      return col;
+    });
+  }, [props.columns, t]);
 
   if (!isSmall) {
     // The global form styles stretch every input to 100% width, which broke the
@@ -80,6 +90,19 @@ function rowText(row) {
     .toLowerCase();
 }
 
+// Phone numbers are saved as 06..., +2126... or 002126...: compare digits without the prefix,
+// so searching "0623 22 83 92" finds "+212623228392".
+const localDigits = (v) => String(v || "").replace(/\D/g, "").replace(/^(00212|212|0)/, "");
+
+function rowMatches(row, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  if (rowText(row).includes(q)) return true;
+  const digits = localDigits(q);
+  if (digits.length < 3 || /[a-z@]/.test(q)) return false;
+  return Object.values(row).some((v) => typeof v === "string" && /\d{6,}/.test(v.replace(/\D/g, "")) && localDigits(v).includes(digits));
+}
+
 function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibilityModel = {} }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
@@ -94,7 +117,7 @@ function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibili
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? rows.filter((row) => rowText(row).includes(q)) : rows;
+    return q ? rows.filter((row) => rowMatches(row, q)) : rows;
   }, [rows, query]);
 
   const NoRows = slots.noRowsOverlay;

@@ -166,7 +166,7 @@ export default function EditReservationDialog({ open, onClose, reservationId, at
             {err("phone")}
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormField label={t("Email")} type="email" value={form.email} onChange={set("email")} />
+            <FormField label={t("Email")} required={false} type="email" value={form.email} onChange={set("email")} />
             {err("email")}
           </Grid>
         </Grid>

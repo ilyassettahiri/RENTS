@@ -1036,5 +1036,7 @@
   "No customer found. Fill in the details below.": "Aucun client trouvé. Remplissez les informations ci-dessous.",
   "Without an email, the customer gets no confirmation, reminder or review request.": "Sans e-mail, le client ne reçoit ni confirmation, ni rappel, ni demande d'avis.",
   "Enter an email or a phone number (or both).": "Saisissez un e-mail ou un numéro de téléphone (ou les deux).",
-  "Enter an email or a phone number.": "Saisissez un e-mail ou un numéro de téléphone."
+  "Enter an email or a phone number.": "Saisissez un e-mail ou un numéro de téléphone.",
+  "Start with “{{title}}”: listings with several photos get far more bookings.": "Commencez par « {{title}} » : les annonces avec plusieurs photos reçoivent beaucoup plus de réservations.",
+  "Add photos": "Ajouter des photos"
 }

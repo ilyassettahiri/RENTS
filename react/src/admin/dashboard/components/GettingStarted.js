@@ -52,6 +52,10 @@ export default function GettingStarted() {
   const needPhotos = new Set(
     (tipsData?.data || []).filter((r) => r.issues?.some((i) => i === "no_photos" || i === "few_photos")).map((r) => String(r.id))
   );
+  // the first live listing that needs photos: the step opens its edit page (it sent sellers to the
+  // whole list to find it)
+  const photoTarget = listings.find((l) => needPhotos.has(String(l.id)) && ["active", "rented"].includes(l.attributes?.status))
+    || listings.find((l) => needPhotos.has(String(l.id)));
 
   const steps = [
     {
@@ -84,9 +88,11 @@ export default function GettingStarted() {
             key: "photos",
             done: listings.length > 0 && listings.some((l) => !needPhotos.has(String(l.id))),
             title: t("Add 3 or more photos to a listing"),
-            hint: t("Listings with several photos get far more bookings."),
-            action: t("Open my listings"),
-            to: "/listing/all",
+            hint: photoTarget?.attributes?.title
+              ? t("Start with “{{title}}”: listings with several photos get far more bookings.", { title: photoTarget.attributes.title })
+              : t("Listings with several photos get far more bookings."),
+            action: photoTarget ? t("Add photos") : t("Open my listings"),
+            to: photoTarget ? `/listing/edit-listing/${photoTarget.id}` : "/listing/all",
           },
         ]
       : []),

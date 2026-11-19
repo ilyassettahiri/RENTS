@@ -202,7 +202,8 @@ class SellerReservationController extends Controller
             'total_paid'       => 'sometimes|numeric|min:0',
             'first_name'       => 'sometimes|string|max:255',
             'last_name'        => 'sometimes|string|max:255',
-            'email'            => 'sometimes|email|max:255',
+            // empty for walk-in bookings made without an email (it refused every edit of those)
+            'email'            => 'sometimes|nullable|email|max:255',
             'phone'            => ['sometimes', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
         ], [
             'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
