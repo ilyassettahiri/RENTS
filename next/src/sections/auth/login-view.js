@@ -229,6 +229,15 @@ export default function LoginView() {
         >
           {t('Sign In')}
         </LoadingButton>
+
+        {/* Customers who booked without an account have one under their booking email, but never
+            chose a password: point them to "Forgot password?" */}
+        <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center', display: 'block' }}>
+          {t('Booked as a guest? Your account uses the email of your booking.')}{' '}
+          <Link component={RouterLink} href={paths.forgotPassword} variant="caption" sx={{ fontWeight: 700 }}>
+            {t('Set your password')}
+          </Link>
+        </Typography>
       </Stack>
     </FormProvider>
   );

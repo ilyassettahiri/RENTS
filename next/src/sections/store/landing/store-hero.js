@@ -168,10 +168,17 @@ export default function StoreHero({ StoreData }) {
                     <span className={styles.dot}>•</span>
                     <span className={styles.rating}>
                       <StarFilledIcon color="#FFAB00" width={16} />
-                      <span className={styles.ratingValue}>{ratingLabel}</span>
-                      <span>
-                        ({fShortenNumber(total_reviews)} {t('Reviews')})
-                      </span>
+                      {/* no reviews yet: "New" (a "0.0 (0 Reviews)" score put guests off) */}
+                      {Number(total_reviews) > 0 ? (
+                        <>
+                          <span className={styles.ratingValue}>{ratingLabel}</span>
+                          <span>
+                            ({fShortenNumber(total_reviews)} {t('Reviews')})
+                          </span>
+                        </>
+                      ) : (
+                        <span className={styles.ratingValue}>{t('New')}</span>
+                      )}
                     </span>
                   </div>
                 </div>

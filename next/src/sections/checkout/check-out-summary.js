@@ -22,11 +22,16 @@ import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 import { useTranslate } from 'src/locales/use-locales';
 
-export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting }) {
-  const { t } = useTranslate();
+export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting, datesValid = true }) {
+  const { t, currentLang } = useTranslate();
 
   const { attributes } = tour || {};
-  const { title, price, picture, url, per, category } = attributes || {};
+  const { title, price, picture, url, per, category, city } = attributes || {};
+  const lang = currentLang?.value || 'en';
+  // back to the listing's booking box to pick dates (services have no category in the path)
+  const listingHref = city && url
+    ? `/${lang}/${city}/${category === 'services' ? '' : `${category}/`}${url}#booking-form`
+    : `/${lang}`;
 
   const [discountCode, setDiscountCode] = useState('');
   const [discountValue, setDiscountValue] = useState(0);
@@ -191,9 +196,20 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
               >
                 {t('Rental Dates')}
               </Typography>
-              <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
-                {formattedStartDate} — {formattedEndDate}
-              </Typography>
+              {datesValid ? (
+                <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
+                  {formattedStartDate} — {formattedEndDate}
+                </Typography>
+              ) : (
+                <Typography
+                  component="a"
+                  href={listingHref}
+                  variant="subtitle2"
+                  sx={{ color: 'error.main', fontWeight: 700, mt: 0.5, display: 'block' }}
+                >
+                  {t('Choose your dates first')} →
+                </Typography>
+              )}
             </Box>
 
             {/* Guests Box */}
@@ -222,6 +238,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         variant="contained"
         color="primary"
         loading={isSubmitting}
+        disabled={!datesValid}
         fullWidth
         sx={{
           mt: 3,
@@ -242,6 +259,7 @@ CheckOutSummary.propTypes = {
   isSubmitting: PropTypes.bool,
   guests: PropTypes.number,
   departureDay: PropTypes.arrayOf(PropTypes.instanceOf(Date)),
+  datesValid: PropTypes.bool,
   tour: PropTypes.shape({
     attributes: PropTypes.shape({
       title: PropTypes.string.isRequired,

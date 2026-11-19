@@ -229,6 +229,14 @@ export default function LoginDialog({ open, onClose }) {
         >
           {t('Sign In')}
         </LoadingButton>
+
+        {/* same hint as the login page, for customers who booked as a guest */}
+        <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center', display: 'block' }}>
+          {t('Booked as a guest? Your account uses the email of your booking.')}{' '}
+          <Link component={RouterLink} href={paths.forgotPassword} variant="caption" sx={{ fontWeight: 700 }}>
+            {t('Set your password')}
+          </Link>
+        </Typography>
       </Stack>
     </FormProvider>
   );

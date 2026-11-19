@@ -110,6 +110,9 @@ export default function CheckoutView({ params }) {
 
   const { user, isAuthenticated } = useContext(AuthContext);
   const [departureDay, setDepartureDay] = useState(() => [getTodayDate(), getTodayDate()]);
+  // Dates come from the listing page (sessionStorage). Without them, checkout used today -> today
+  // and the booking was refused only after the whole form was filled in.
+  const [datesChosen, setDatesChosen] = useState(false);
 
   // State to store guest count retrieved from session
   const [guests, setGuests] = useState(1);
@@ -141,6 +144,7 @@ export default function CheckoutView({ params }) {
 
     if (storedStartDate && storedEndDate) {
       setDepartureDay([new Date(storedStartDate), new Date(storedEndDate)]);
+      setDatesChosen(true);
     }
 
     if (storedGuests) {
@@ -352,6 +356,7 @@ export default function CheckoutView({ params }) {
                 <CheckOutSummary
                   tour={memoizedReservationData}
                   departureDay={departureDay}
+                  datesValid={datesChosen && departureDay?.[0] && departureDay?.[1] && departureDay[1] > departureDay[0]}
                   guests={guests}
                   isSubmitting={isSubmitting}
                 />

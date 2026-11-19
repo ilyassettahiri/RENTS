@@ -41,6 +41,8 @@ const FilterTime = dynamic(
 export default function ListingForm({ tour, action = 'Book Now' }) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+  // "Choose your dates" hint when Book Now is pressed without dates
+  const [needDates, setNeedDates] = useState(false);
 
   // Stored strictly as a numeric value (e.g., 1 person)
   const [guests, setGuests] = useState(1);
@@ -161,6 +163,11 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             >
               {t('Select Dates') || 'Select Dates'}
             </Typography>
+            {needDates && (!startDate || !endDate || new Date(endDate) <= new Date(startDate)) && (
+              <Typography variant="caption" sx={{ color: 'error.main', display: 'block', mb: 1, fontWeight: 600 }}>
+                {t('Choose your pickup and return dates to continue.')}
+              </Typography>
+            )}
             <FilterTime
               departureDay={[startDate, endDate]}
               onChangeDepartureDay={handleChangeDepartureDay}
@@ -252,9 +259,16 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           size="large"
           variant="contained"
           color="primary"
-          onClick={() => {
-            if (startDate) sessionStorage.setItem('startDate', startDate);
-            if (endDate) sessionStorage.setItem('endDate', endDate);
+          onClick={(event) => {
+            // No dates: stay here and ask for them. Before, checkout opened anyway with today ->
+            // today, or with the dates of another listing left in sessionStorage.
+            if (!startDate || !endDate || new Date(endDate) <= new Date(startDate)) {
+              event.preventDefault();
+              setNeedDates(true);
+              return;
+            }
+            sessionStorage.setItem('startDate', startDate);
+            sessionStorage.setItem('endDate', endDate);
             sessionStorage.setItem('guests', String(guests));
           }}
           sx={{

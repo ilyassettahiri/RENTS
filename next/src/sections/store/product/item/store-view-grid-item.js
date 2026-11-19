@@ -268,10 +268,13 @@ export default function StoreViewGridItem({ product }) {
             <p className={styles.title}>{capitalizeFirstLetter(title)}</p>
           </RouterLink>
 
-          <div className={styles.rating}>
-            <Stars value={averageRating} />
-            <span className={styles.ratingLabel}>{`${totalReviews ?? 0} ${t('reviews')}`}</span>
-          </div>
+          {/* stars only once there are reviews (every card said "0 reviews" with empty stars) */}
+          {Number(totalReviews) > 0 && (
+            <div className={styles.rating}>
+              <Stars value={averageRating} />
+              <span className={styles.ratingLabel}>{`${totalReviews} ${t('reviews')}`}</span>
+            </div>
+          )}
         </div>
       </article>
 

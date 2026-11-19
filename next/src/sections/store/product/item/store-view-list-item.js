@@ -219,10 +219,12 @@ export default function StoreViewListItem({ product, ...other }) {
             </TextMaxLine>
           </Link>
 
-          <ProductRating
-            ratingNumber={product.attributes.averageRating}
-            label={`${product.attributes.totalReviews} ${translate('reviews')}`}
-          />
+          {Number(product.attributes.totalReviews) > 0 && (
+            <ProductRating
+              ratingNumber={product.attributes.averageRating}
+              label={`${product.attributes.totalReviews} ${translate('reviews')}`}
+            />
+          )}
         </Stack>
       </Card>
 

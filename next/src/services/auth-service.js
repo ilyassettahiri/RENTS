@@ -23,7 +23,10 @@ class AuthService {
     // SUCCESS: Merges flat email payload directly alongside the reset URL
     return HttpService.post(forgotPasswordEndpoint, {
       ...payload,
-      redirect_url: "https://rents.ma/en/auth/password-reset",
+      // the reset page in the visitor's language (it was always the English one)
+      redirect_url: `https://rents.ma/${
+        typeof window !== 'undefined' && window.location.pathname.startsWith('/fr') ? 'fr' : 'en'
+      }/auth/password-reset`,
     });
   };
 

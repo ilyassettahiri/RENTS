@@ -71,6 +71,14 @@ export default function SearchKeyword({
     onSubmit();
   };
 
+  // Open the suggestions only when one matches what was typed. Every search box passes an empty
+  // suggestion list, so typing "scooter" showed "No matches found" although there are many
+  // scooters (pressing Search did find them); guests gave up there.
+  const typedLower = inputValue.trim().toLowerCase();
+  const hasSuggestion = Object.keys(keywordCategoryMap || {}).some(
+    (k) => !typedLower || k.toLowerCase().includes(typedLower)
+  );
+
   return (
     <Autocomplete
       clearText={t('Clear')}
@@ -84,7 +92,7 @@ export default function SearchKeyword({
       inputValue={inputValue}
       onInputChange={handleInputChange}
       onChange={handleOptionSelect}
-      open={open}
+      open={open && hasSuggestion}
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
       autoHighlight
