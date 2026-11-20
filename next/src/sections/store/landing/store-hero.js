@@ -158,7 +158,8 @@ export default function StoreHero({ StoreData }) {
                 />
                 <div className={styles.details}>
                   <div className={styles.nameRow}>
-                    <h2 className={styles.name}>{capitalizeFirstLetter(name)}</h2>
+                    {/* The visible store name is the page H1 (the server section below uses an H2) */}
+                    <h1 className={styles.name}>{capitalizeFirstLetter(name)}</h1>
                     <Verified />
                   </div>
                   <div className={styles.meta}>

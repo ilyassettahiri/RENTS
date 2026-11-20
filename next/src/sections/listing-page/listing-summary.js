@@ -103,9 +103,25 @@ function renderSpecificationsByCategory(category, specifications) {
       key={key}
       icon={`${imageBaseUrl}/categoryicons/${folder}/${key}.svg`}
       label={formatLabel(key)}
-      text={formatLabel(value)}
+      text={withUnit(key, category, formatLabel(value))}
     />
   ));
+}
+
+// Units for specs that sellers enter as bare numbers ("100" range showed without "km").
+// Only applied when the value is a plain number, so "100 km" or "2h" stay as typed.
+const SPEC_UNITS = {
+  autonomy: 'km',
+  speed: 'km/h',
+  surface: 'm²',
+  length: 'm',
+  volume: 'L',
+};
+
+function withUnit(key, category, text) {
+  const unit = key === 'engine' && category === 'motorcycles' ? 'cc' : SPEC_UNITS[key];
+  if (!unit || !/^\d+([.,]\d+)?$/.test(String(text).trim())) return text;
+  return `${String(text).trim()} ${unit}`;
 }
 
 function formatLabel(label) {
@@ -119,7 +135,13 @@ function formatLabel(label) {
 
 function OverviewItem({ icon, label, text = '-' }) {
   const { t } = useTranslation();
-  const translatedText = t(text.split(',').join(', '));
+  // Multi-select values arrive as "ABS,Traction Control": translate each option, not the whole list.
+  const translatedText = text
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => t(part))
+    .join(', ');
   const translatedLabel = t(label);
 
   return (

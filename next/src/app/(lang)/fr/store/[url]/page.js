@@ -242,7 +242,7 @@ export default async function StorePage({ params }) {
 
       {/* Server-rendered heading, description and rental links (the view above loads in the browser) */}
       <Container component="section" sx={{ pb: { xs: 8, md: 10 } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
+        <Typography component="h2" variant="h4" sx={{ mb: 2 }}>
           {storeName}
           {attributes.city ? ` – Locations ${inCityFr(attributes.city)}` : ''}
         </Typography>

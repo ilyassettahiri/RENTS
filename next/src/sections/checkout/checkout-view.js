@@ -117,7 +117,7 @@ export default function CheckoutView({ params }) {
   // State to store guest count retrieved from session
   const [guests, setGuests] = useState(1);
 
-  const { data: reservationData, isLoading, error: reservationError } = useQuery({
+  const { data: reservationData, isLoading, error: reservationError, refetch } = useQuery({
     queryKey: ['reservation', category, url],
     queryFn: async () => {
       try {
@@ -127,6 +127,8 @@ export default function CheckoutView({ params }) {
         throw err;
       }
     },
+    // A removed listing used to be retried 3 times (~10s of skeletons) before anything showed.
+    retry: 1,
   });
 
   const memoizedReservationData = useMemo(() => {
@@ -248,6 +250,45 @@ export default function CheckoutView({ params }) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
+
+  // Listing removed or link broken: say so instead of an empty "$0 / day" checkout.
+  if (reservationError) {
+    return (
+      <Container sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 10, md: 15 } }}>
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 3, sm: 5 },
+            maxWidth: 560,
+            mx: 'auto',
+            textAlign: 'center',
+            borderRadius: 3,
+            border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,
+          }}
+        >
+          <Typography variant="h5" component="h1" sx={{ mb: 1.5 }}>
+            {t('This rental is not available')}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
+            {t('It may have been removed, or the link may be incomplete. You can try again or browse other rentals.')}
+          </Typography>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={1.5}
+            justifyContent="center"
+            sx={{ '& .MuiButton-root': { textTransform: 'none' } }}
+          >
+            <Button variant="contained" size="large" href={`/${currentLang.value}`}>
+              {t('Browse rentals')}
+            </Button>
+            <Button variant="outlined" size="large" onClick={() => refetch()}>
+              {t('Try again')}
+            </Button>
+          </Stack>
+        </Paper>
+      </Container>
+    );
+  }
 
   return (
     <Container
