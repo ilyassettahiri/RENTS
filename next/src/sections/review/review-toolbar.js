@@ -77,7 +77,8 @@ export default function ReviewToolbar({
 
         {/* Action Controls */}
         <Stack direction="row" spacing={1.5} alignItems="center">
-          {/* Mobile Summary Trigger */}
+          {/* Mobile Summary Trigger: hidden when there is nothing to summarise yet */}
+          {Number(totalReviews) > 0 && (
           <Button
             size="medium"
             variant="outlined"
@@ -92,6 +93,7 @@ export default function ReviewToolbar({
           >
             {t('Summary')}
           </Button>
+          )}
 
           {/* Write a Review Button */}
           <Button

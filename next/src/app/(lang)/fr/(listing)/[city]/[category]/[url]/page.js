@@ -24,6 +24,10 @@ import ListingView from 'src/sections/listing-page/listing-view';
 // Cached page: built on its first visit, reused for everyone for 10 minutes, then rebuilt in
 // the background. Public data only (no login cookie). Booked dates and favourites are
 // reloaded in the browser by the view, so the calendar is always current.
+
+// UN/CEFACT codes used by schema.org for rental periods.
+const PRICE_UNIT_CODES = { hour: 'HUR', day: 'DAY', week: 'WEE', month: 'MON', night: 'DAY' };
+
 export const revalidate = 600;
 
 // No pages are built in advance; without this function Next.js 14 renders them fresh every time.
@@ -153,7 +157,8 @@ export default async function ListingPage({ params }) {
     name: listingTitle,
     description,
     url: pageUrl,
-    sku: String(listingData.data.id),
+    // data.id is the id inside its category table (a car and a scooter can both be 7): prefix it.
+    sku: `${params.category}-${listingData.data.id}`,
     category: `Location de ${label}`,
     image: images.length ? images : [FALLBACK_IMAGE],
     ...(price > 0 && {
@@ -163,6 +168,14 @@ export default async function ListingPage({ params }) {
         price: price.toFixed(2),
         priceCurrency: attributes.currency || 'MAD',
         availability: 'https://schema.org/InStock',
+        // The price is per day (or per hour/week/month), not for buying the item.
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: price.toFixed(2),
+          priceCurrency: attributes.currency || 'MAD',
+          unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY' },
+        },
         ...(seller && { seller }),
       },
     }),

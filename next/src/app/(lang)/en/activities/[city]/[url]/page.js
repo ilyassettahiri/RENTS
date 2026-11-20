@@ -132,7 +132,8 @@ export default async function ActivitiePage({ params }) {
     name: activityTitle,
     description,
     url: pageUrl,
-    sku: String(activityData.data.id ?? attributes.id),
+    // Prefixed like listing SKUs (motorcycles-7) so ids stay unique across page types.
+    sku: `activities-${activityData.data.id ?? attributes.id}`,
     category: 'Activity',
     image: images.length ? images : [FALLBACK_IMAGE],
     ...(price > 0 && {

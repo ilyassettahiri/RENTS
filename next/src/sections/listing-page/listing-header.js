@@ -15,6 +15,9 @@ import Divider from '@mui/material/Divider';
 import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import Checkbox from '@mui/material/Checkbox';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import BundleIcon from 'src/components/iconify/bundle-icon';
 import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 import { alpha, styled } from '@mui/material/styles';
@@ -115,6 +118,28 @@ export default function ListingHeader({ tour, seller }) {
     return `${paths.travel.tour}/${city}/${category}/${url}`;
   };
 
+  // Travellers send rentals to the friends they travel with: native share sheet on phones,
+  // copy the link elsewhere.
+  const [linkCopied, setLinkCopied] = useState(false);
+  const handleShare = useCallback(async () => {
+    const shareUrl = window.location.href.split('#')[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url: shareUrl });
+      } catch (err) {
+        // closed by the visitor
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    } catch (err) {
+      window.prompt(t('Copy this link'), shareUrl);
+    }
+  }, [title, t]);
+
   const handleChangeFavorite = useCallback(() => {
     requireAuth(async () => {
       try {
@@ -212,6 +237,24 @@ export default function ListingHeader({ tour, seller }) {
           </Stack>
         </Stack>
 
+        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+        {/* Share Button */}
+        <Tooltip title={linkCopied ? t('Link copied') : t('Share')} open={linkCopied || undefined}>
+          <IconButton
+            onClick={handleShare}
+            aria-label={t('Share')}
+            sx={{
+              width: 40,
+              height: 40,
+              border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.2)}`,
+              bgcolor: 'background.paper',
+              color: 'text.primary',
+            }}
+          >
+            <BundleIcon icon="solar:share-bold-duotone" size={20} />
+          </IconButton>
+        </Tooltip>
+
         {/* Favorite Button */}
         <Box
           sx={{
@@ -240,6 +283,7 @@ export default function ListingHeader({ tour, seller }) {
             sx={{ p: 0.5 }}
           />
         </Box>
+        </Stack>
       </Stack>
 
       <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
