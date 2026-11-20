@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, EMPTY_PAGE_ROBOTS } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 import { experienceFaq, faqSchema } from 'src/utils/category-faq';
@@ -24,7 +24,7 @@ const DESCRIPTION =
   'Book guided tours and day trips in Morocco with verified local partners: Paradise Valley, desert trips, coastal excursions and more from Taghazout, Agadir and beyond.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-export const metadata = {
+const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
@@ -51,6 +51,14 @@ export const metadata = {
     },
   },
 };
+
+// Empty section (e.g. no tours listed yet): stay out of Google, like the city pages do. Only when
+// the API answered; on an API error the page keeps its normal metadata.
+export async function generateMetadata() {
+  const { ok, data } = await fetchApi('/tour/search?page=1', undefined, 600);
+  const total = data?.pagination?.total ?? data?.data?.length ?? 0;
+  return ok && total === 0 ? { ...metadata, robots: EMPTY_PAGE_ROBOTS } : metadata;
+}
 
 async function getToursData() {
   const { data } = await fetchApi('/tour/search?page=1', undefined, 600);

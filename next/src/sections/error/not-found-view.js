@@ -12,7 +12,17 @@ import MainLayout from 'src/layouts/main';
 import { useTranslate } from 'src/locales/use-locales';
 
 export default function NotFoundView() {
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
+  // Old links (often a listing that was removed) landed on a dead end with only "Go Back Home":
+  // offer the most visited rental pages instead, in the visitor's language.
+  const popular = [
+    { href: `/${lang}/tamraght/motorcycle-rentals`, label: t('Scooter rentals in Tamraght') },
+    { href: `/${lang}/taghazout/motorcycle-rentals`, label: t('Scooter rentals in Taghazout') },
+    { href: `/${lang}/agadir/car-rentals`, label: t('Car rentals in Agadir') },
+    { href: `/${lang}/tamraght/surf-rentals`, label: t('Surfboard rentals in Tamraght') },
+    { href: `/${lang}/stores`, label: t('All rental shops') },
+  ];
 
   return (
     <MainLayout>
@@ -41,12 +51,26 @@ export default function NotFoundView() {
             </Typography>
             <Button
               component={RouterLink}
-              href="/"
+              href={`/${lang}`}
               variant="contained"
               size="large"
+              sx={{ textTransform: 'none' }}
             >
               {t('Go Back Home')}
             </Button>
+
+            <Box sx={{ pt: 2, width: 1 }}>
+              <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
+                {t('Popular rentals')}
+              </Typography>
+              <Stack spacing={1} alignItems="center">
+                {popular.map((item) => (
+                  <Button key={item.href} component={RouterLink} href={item.href} variant="text" size="small" sx={{ textTransform: 'none' }}>
+                    {item.label}
+                  </Button>
+                ))}
+              </Stack>
+            </Box>
           </Stack>
         </Container>
       </Box>

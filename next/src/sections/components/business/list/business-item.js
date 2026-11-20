@@ -210,12 +210,22 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
           >
             <Stack direction="row" alignItems="center" spacing={0.5}>
               <Iconify icon="solar:star-bold" width={18} sx={{ color: 'warning.main' }} />
-              <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-                {Number.isInteger(averageRating) ? `${averageRating}.0` : averageRating}
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                ({fShortenNumber(totalReviews)} reviews)
-              </Typography>
+              {/* "New" until the store has reviews ("0.0 (0 reviews)" read like a bad score);
+                  the word "reviews" was also English on the French site */}
+              {Number(totalReviews) > 0 ? (
+                <>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+                    {Number(averageRating || 0).toFixed(1)}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    ({fShortenNumber(totalReviews)} {t('reviews')})
+                  </Typography>
+                </>
+              ) : (
+                <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+                  {t('New')}
+                </Typography>
+              )}
             </Stack>
 
             <Stack direction="row" alignItems="center" spacing={0.5}>

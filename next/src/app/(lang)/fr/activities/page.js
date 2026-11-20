@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { SITE_URL, toJsonLd, fetchApi, inCityFr, listingPath, listingImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, fetchApi, inCityFr, listingPath, listingImageUrl, EMPTY_PAGE_ROBOTS } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 import { experienceFaq, faqSchema } from 'src/utils/category-faq';
@@ -24,7 +24,7 @@ const DESCRIPTION =
   'Réservez des activités au Maroc avec des partenaires locaux vérifiés : cours de surf, quad, sandboarding, excursions à la journée et plus à Taghazout, Tamraght, Agadir et ailleurs.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-export const metadata = {
+const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
@@ -51,6 +51,14 @@ export const metadata = {
     },
   },
 };
+
+// Empty section (e.g. no tours listed yet): stay out of Google, like the city pages do. Only when
+// the API answered; on an API error the page keeps its normal metadata.
+export async function generateMetadata() {
+  const { ok, data } = await fetchApi('/activitie/search?page=1', undefined, 600);
+  const total = data?.pagination?.total ?? data?.data?.length ?? 0;
+  return ok && total === 0 ? { ...metadata, robots: EMPTY_PAGE_ROBOTS } : metadata;
+}
 
 async function getActivitiesData() {
   const { data } = await fetchApi('/activitie/search?page=1', undefined, 600);

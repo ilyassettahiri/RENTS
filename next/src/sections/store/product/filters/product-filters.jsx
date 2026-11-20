@@ -44,9 +44,14 @@ export default function ProductFilters({
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  // The price block below is built even when a page doesn't show it (the stores list uses only
+  // category + ratings and has no priceRange in its state): reading priceRange.start then crashed
+  // the whole stores page ("Application error: a client-side exception has occurred").
+  const priceRange = filters.state.priceRange || { start: 0, end: 0 };
+
   const setPrice = (key) => (event) => {
     const value = Number(event.target.value) || 0;
-    filters.setState({ priceRange: { ...filters.state.priceRange, [key]: value } });
+    filters.setState({ priceRange: { ...priceRange, [key]: value } });
   };
 
   const renderers = {
@@ -78,7 +83,7 @@ export default function ProductFilters({
             inputMode="decimal"
             placeholder={`${currencySymbol} Min`}
             aria-label={`${t('Price Range')} min (${currencySymbol})`}
-            value={filters.state.priceRange.start === 0 ? '' : filters.state.priceRange.start}
+            value={priceRange.start === 0 ? '' : priceRange.start}
             onChange={setPrice('start')}
           />
           <span>-</span>
@@ -89,7 +94,7 @@ export default function ProductFilters({
             inputMode="decimal"
             placeholder={`${currencySymbol} Max`}
             aria-label={`${t('Price Range')} max (${currencySymbol})`}
-            value={filters.state.priceRange.end === 0 ? '' : filters.state.priceRange.end}
+            value={priceRange.end === 0 ? '' : priceRange.end}
             onChange={setPrice('end')}
           />
         </div>

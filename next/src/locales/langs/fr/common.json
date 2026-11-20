@@ -509,5 +509,11 @@
   "We could not process this request. Please verify your email and try again.": "Nous n'avons pas pu traiter la demande. Vérifiez votre e-mail et réessayez.",
   "The password reset link is invalid or has expired.": "Le lien de réinitialisation est invalide ou a expiré.",
   "Invalid credentials. Please try again.": "Identifiants incorrects. Veuillez réessayer.",
-  "Unauthenticated.": "Veuillez vous connecter."
+  "Unauthenticated.": "Veuillez vous connecter.",
+  "Scooter rentals in Tamraght": "Location de scooters à Tamraght",
+  "Scooter rentals in Taghazout": "Location de scooters à Taghazout",
+  "Car rentals in Agadir": "Location de voitures à Agadir",
+  "Surfboard rentals in Tamraght": "Location de planches de surf à Tamraght",
+  "All rental shops": "Tous les loueurs",
+  "Popular rentals": "Locations populaires"
 }

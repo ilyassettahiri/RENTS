@@ -88,6 +88,17 @@ const config = {
     '/error/*',
     '/callback',
     '/verification',
+    // Reported as static by Next.js but already listed by additionalPaths (with hreflang, and the
+    // section hubs only when they have listings). The auto copies listed /en and /fr twice and kept
+    // /en/tours and /fr/tours in the sitemap with no tour listed at all.
+    '/en',
+    '/fr',
+    '/en/tours',
+    '/fr/tours',
+    '/en/activities',
+    '/fr/activities',
+    '/en/services',
+    '/fr/services',
   ],
 
   additionalPaths: async () => {
