@@ -178,7 +178,7 @@
   }
 
   .columnWide {
-    flex-basis: 100%;
+    flex-basis: calc(50% - 16px);
   }
 }
 
@@ -197,17 +197,11 @@
     gap: 48px;
   }
 
-  /* 4 / 3 / 4 columns, like the MUI grid */
-  .column {
-    flex: 0 1 calc(33.333% - 32px);
-  }
-
-  .columnNarrow {
-    flex-basis: calc(25% - 32px);
-  }
-
+  /* Four columns: social, popular rentals, links, contact */
+  .column,
+  .columnNarrow,
   .columnWide {
-    flex-basis: calc(33.333% - 32px);
+    flex: 1 1 0;
   }
 
   .heading {

@@ -23,7 +23,8 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
   const currentYear = new Date().getFullYear();
 
   const links = [
@@ -33,6 +34,16 @@ export default function Footer() {
     { href: '/blog', label: t('blog') || 'Blog' },
     { href: '/privacy-policy', label: t('privacyPolicy') || 'Privacy Policy' },
     { href: '/terms-of-service', label: t('termsOfService') || 'Terms of Service' },
+  ];
+
+  // Main rental pages, linked from every page (visitors and Google), in the visitor's language.
+  const rentalLinks = [
+    { href: `/${lang}/tamraght/motorcycle-rentals`, label: t('Scooter rentals in Tamraght') },
+    { href: `/${lang}/taghazout/motorcycle-rentals`, label: t('Scooter rentals in Taghazout') },
+    { href: `/${lang}/agadir/motorcycle-rentals`, label: t('Scooter rentals in Agadir') },
+    { href: `/${lang}/agadir/car-rentals`, label: t('Car rentals in Agadir') },
+    { href: `/${lang}/tamraght/car-rentals`, label: t('Car rentals in Tamraght') },
+    { href: `/${lang}/tamraght/surf-rentals`, label: t('Surfboard rentals in Tamraght') },
   ];
 
   return (
@@ -70,6 +81,18 @@ export default function Footer() {
                 decoding="async"
               />
             </div>
+          </div>
+
+          {/* Popular rentals */}
+          <div className={`${styles.column} ${styles.columnNarrow}`}>
+            <h6 className={styles.heading}>{t('Popular rentals')}</h6>
+            <nav className={styles.links} aria-label={t('Popular rentals')}>
+              {rentalLinks.map((link) => (
+                <a key={link.href} href={link.href} className={styles.link}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
           {/* Quick links */}

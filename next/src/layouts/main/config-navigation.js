@@ -97,6 +97,10 @@ export const navConfig = (lang = 'en') => {
   }));
 
   return [
+    // The main rentals were missing from the menu (only activities, tours, services, stores).
+    { title: 'Scooters', path: `/${lang}/morocco/motorcycle-rentals` },
+    { title: 'Cars', path: `/${lang}/morocco/car-rentals` },
+    { title: 'Surf', path: `/${lang}/morocco/surf-rentals` },
 
     { title: 'Activities', path: langPaths.activities.list },
 

@@ -125,6 +125,13 @@ export default async function ListingPage({ params }) {
     permanentRedirect(`/fr/${realCity}/${category}/${url}`);
   }
 
+  // Same listing with different capitals (/RdFFF-1439) answered 200 with its own canonical: a
+  // duplicate for Google. Only a case difference redirects, so encoded/accented slugs are safe.
+  const realUrl = String(attributes.url || '');
+  if (realUrl && realUrl !== url && realUrl.toLowerCase() === String(url).toLowerCase()) {
+    permanentRedirect(`/fr/${realCity || city}/${category}/${realUrl}`);
+  }
+
   const cityName = formatLabelFr(city);
   const { label, path: categoryPagePath } = getCategoryInfo(category, city);
   const pageUrl = `${SITE_URL}/fr/${city}/${category}/${url}`;

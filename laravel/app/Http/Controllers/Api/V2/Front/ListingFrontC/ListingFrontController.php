@@ -755,7 +755,9 @@ class ListingFrontController extends JsonApiController
                 'currency'    => $listingcategory->currency ?? 'MAD',
                 'zip'         => $listingcategory->zip,
                 'category'    => $category,
-                'url'         => $url,
+                // The stored slug, not the request's spelling: MySQL matched /RdFFF-1439 case-
+                // insensitively, so the site could not tell it was a duplicate address.
+                'url'         => $listingcategory->url ?? $url,
 
                 'is_favorited'  => in_array($listingcategory->id, $favoriteIds),
 

@@ -1,7 +1,37 @@
 import { NextResponse } from 'next/server';
 
+// Segments after these keep their case (store slugs, booking ids, tokens).
+const KEEP_CASE_AFTER = new Set(['store', 'thank-you', 'auth', 'dashboard']);
+
+// Lowercase letters, but leave percent-encodings (%C3%A8) untouched.
+const lowerSegment = (segment) =>
+  segment.replace(/%[0-9A-Fa-f]{2}|[A-Z]/g, (m) => (m.length === 3 ? m : m.toLowerCase()));
+
 export function middleware(request) {
   const { pathname } = request.nextUrl;
+
+  // 0. /en/Tamraght answered 200 with its own canonical, a duplicate of /en/tamraght for Google.
+  //    Send city / section / category segments to their lowercase address (listing slugs untouched).
+  const parts = pathname.split('/');
+  if (parts[1] === 'en' || parts[1] === 'fr') {
+    const fixIndexes = [2];
+    if (parts[2] && !KEEP_CASE_AFTER.has(parts[2].toLowerCase())) fixIndexes.push(3);
+    let changed = false;
+    fixIndexes.forEach((i) => {
+      if (parts[i]) {
+        const lowered = lowerSegment(parts[i]);
+        if (lowered !== parts[i]) {
+          parts[i] = lowered;
+          changed = true;
+        }
+      }
+    });
+    if (changed) {
+      const url = request.nextUrl.clone();
+      url.pathname = parts.join('/');
+      return NextResponse.redirect(url, 308);
+    }
+  }
 
   // 1. Get the auth token from cookies
   const cookie = request.cookies.get('authToken');
