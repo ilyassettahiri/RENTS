@@ -15,7 +15,9 @@ export default function ListingList({ tours, loading,
 
   pagination,
   onPageChange,
-  columns = 4 }) {
+  columns = 4,
+  // Optional message when the list is empty (pages without their own empty state).
+  emptyState = null }) {
 
 
 
@@ -26,6 +28,10 @@ export default function ListingList({ tours, loading,
   };
 
 
+
+  if (!loading && emptyState && (!tours || tours.length === 0)) {
+    return emptyState;
+  }
 
   return (
     <>
@@ -88,6 +94,7 @@ ListingList.propTypes = {
     total: PropTypes.number,
   }),
   onPageChange: PropTypes.func.isRequired,
+  emptyState: PropTypes.node,
 
   columns: PropTypes.number,
 };

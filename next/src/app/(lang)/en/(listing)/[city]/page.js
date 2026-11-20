@@ -189,12 +189,16 @@ export default async function HomeCityPage({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeViewCity listingData={data} params={params} />
+      <HomeViewCity
+        listingData={data}
+        params={params}
+        heroTitle={`Rentals in ${cityName}: Scooters, Cars & Surf Gear`}
+      />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Rentals in {cityName}: Scooters, Cars &amp; Surf Gear
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          Renting in {cityName} with RENTS.ma
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cityLinks.length ? 4 : 0 }}>
           {total > 0

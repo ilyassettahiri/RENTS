@@ -95,7 +95,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function ToursListViewCity({listingData, params }) {
+export default function ToursListViewCity({ listingData, params, heroTitle }) {
 
 
 
@@ -261,7 +261,7 @@ export default function ToursListViewCity({listingData, params }) {
 
 
 
-                <ServicesHero categoryy="tours" htitle={currentLang.value === 'fr' ? `Excursions ${inCityFr(city)}` : `Tours in ${formatLabel(city)}`}
+                <ServicesHero h1Title={heroTitle} categoryy="tours" htitle={currentLang.value === 'fr' ? `Excursions ${inCityFr(city)}` : `Tours in ${formatLabel(city)}`}
 
                 resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
@@ -370,6 +370,7 @@ export default function ToursListViewCity({listingData, params }) {
 }
 
 ToursListViewCity.propTypes = {
+  heroTitle: PropTypes.string,
 
         listingData: PropTypes.object.isRequired,
 

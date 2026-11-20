@@ -159,12 +159,12 @@ export default async function ToursPageCity({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ToursListViewCity listingData={data} params={params} />
+      <ToursListViewCity listingData={data} params={params} heroTitle={`Tours & Day Trips from ${cityName}`} />
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Tours &amp; Day Trips from {cityName}
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          About tours from {cityName}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
           {total > 0

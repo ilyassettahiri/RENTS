@@ -133,12 +133,12 @@ export default async function ActivitiesPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ActivitiesView listingData={listingData} />
+      <ActivitiesView listingData={listingData} heroTitle="Things to Do in Morocco: Activities & Experiences" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Things to Do in Morocco: Activities &amp; Experiences
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          About activities in Morocco
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Surf lessons, quad biking, sandboarding, day trips and more, run by verified local partners. Compare prices in

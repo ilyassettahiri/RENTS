@@ -30,6 +30,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 // Cards render on the server so visitors and Google see the listings in the first HTML
 // (before, ssr:false sent only 8 grey placeholder boxes). Same as the homepage and category pages.
 import ListingList from 'src/sections/components/listings/list/listings-list';
+import SectionEmptyState from 'src/sections/components/listings/list/section-empty-state';
 
 
 
@@ -93,7 +94,7 @@ const keywordCategoryMap = {
 };
 
 
-export default function ServicesListView({ listingData }) {
+export default function ServicesListView({ listingData, heroTitle }) {
 
 
 
@@ -201,7 +202,7 @@ export default function ServicesListView({ listingData }) {
 
 
 
-                <ServicesHero categoryy="services" htitle={t('Services in morocco')}
+                <ServicesHero h1Title={heroTitle} categoryy="services" htitle={t('Services in morocco')}
 
                 resultsCount={initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
@@ -302,6 +303,7 @@ export default function ServicesListView({ listingData }) {
 
 
             <ListingList tours={services} loading={isLoading}
+                emptyState={<SectionEmptyState title={t('No services listed yet')} />}
 
                 pagination={initialData?.pagination}
                 onPageChange={setCurrentPage}
@@ -316,6 +318,7 @@ export default function ServicesListView({ listingData }) {
 
 
 ServicesListView.propTypes = {
+  heroTitle: PropTypes.string,
 
       listingData: PropTypes.object.isRequired,
 

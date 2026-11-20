@@ -133,12 +133,12 @@ export default async function ActivitiesPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ActivitiesView listingData={listingData} />
+      <ActivitiesView listingData={listingData} heroTitle="Que faire au Maroc : activités et expériences" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Que faire au Maroc : activités et expériences
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          À propos des activités au Maroc
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Cours de surf, quad, sandboarding, excursions à la journée et plus, proposés par des partenaires locaux

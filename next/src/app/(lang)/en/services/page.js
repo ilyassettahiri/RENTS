@@ -126,12 +126,12 @@ export default async function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ServicesView listingData={listingData} />
+      <ServicesView listingData={listingData} heroTitle="Traveller Services in Morocco: Luggage & Surf Storage and More" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Traveller Services in Morocco: Luggage &amp; Surf Storage and More
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          About traveller services in Morocco
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Store your luggage and surfboards, and book other local services for your trip from verified partners.

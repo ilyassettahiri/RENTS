@@ -54,10 +54,20 @@ export default function FilterTime({
     return disabledDateRanges.some((range) => date >= range.start && date <= range.end);
   };
 
+  // Return must be at least the day after pickup: checkout refuses same-day ranges, so a same-day
+  // pick used to end on "Choose your dates first" after the visitor thought they were done.
+  const dayAfterStart = startDate
+    ? new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 1)
+    : null;
+
   const handleStartChange = (newStart) => {
-    const updatedEnd = endDate && newStart > endDate ? null : endDate;
+    const updatedEnd = endDate && newStart && newStart >= endDate ? null : endDate;
     onChangeDepartureDay([newStart, updatedEnd]);
     setOpenStart(false);
+    // Go straight on to the return date while the visitor is still choosing.
+    if (newStart && !updatedEnd) {
+      setTimeout(() => setOpenEnd(true), 250);
+    }
   };
 
   const handleEndChange = (newEnd) => {
@@ -178,6 +188,9 @@ export default function FilterTime({
           onOpen={() => setOpenStart(true)}
           onClose={() => setOpenStart(false)}
           label={t('StartDate') || 'Check-in'}
+          // Tapping a day is enough (the mobile dialog also asked for "OK").
+          closeOnSelect
+          localeText={{ toolbarTitle: t('Pickup date') }}
           value={startDate}
           onChange={handleStartChange}
           minDate={minDate}
@@ -199,6 +212,7 @@ export default function FilterTime({
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
                 placeholder: t('DD/MM/YYYY'),
+                'aria-label': t('Pickup date'),
               },
               InputProps: {
                 disableUnderline: true,
@@ -240,9 +254,11 @@ export default function FilterTime({
           onOpen={() => setOpenEnd(true)}
           onClose={() => setOpenEnd(false)}
           label={t('EndDate') || 'Check-out'}
+          closeOnSelect
+          localeText={{ toolbarTitle: t('Return date') }}
           value={endDate}
           onChange={handleEndChange}
-          minDate={startDate || minDate}
+          minDate={dayAfterStart || minDate}
           maxDate={maxDate}
           shouldDisableDate={shouldDisableDate}
           format="dd/MM/yyyy"
@@ -261,6 +277,7 @@ export default function FilterTime({
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
                 placeholder: t('DD/MM/YYYY'),
+                'aria-label': t('Return date'),
               },
               InputProps: {
                 disableUnderline: true,

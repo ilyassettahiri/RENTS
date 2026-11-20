@@ -16,7 +16,7 @@ import { useTranslate } from 'src/locales/use-locales';
 
 
 
-export default function ServicesHero({categoryy, htitle, resultsCount, totalCount  }) {
+export default function ServicesHero({ categoryy, htitle, h1Title, resultsCount, totalCount }) {
   const { t } = useTranslate();
 
 
@@ -65,7 +65,8 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
               mt: { xs: -6, md: -10 } ,
             }}
           >
-              <Typography variant="homeH1" component="h4"
+              {/* Pages that pass h1Title use the visible title as their H1 (it sat at the bottom) */}
+              <Typography variant="homeH1" component={h1Title ? 'h1' : 'h4'}
 
               sx={{
                 position: 'relative',
@@ -75,7 +76,7 @@ export default function ServicesHero({categoryy, htitle, resultsCount, totalCoun
               }}
 
               >
-              {htitle}
+              {h1Title || htitle}
               </Typography>
 
 
@@ -117,6 +118,7 @@ ServicesHero.propTypes = {
 
   categoryy: PropTypes.string.isRequired,
   htitle: PropTypes.string.isRequired,
+  h1Title: PropTypes.string,
 
   resultsCount: PropTypes.number.isRequired,
   totalCount:   PropTypes.number.isRequired,

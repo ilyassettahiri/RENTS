@@ -91,19 +91,25 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
 
+  // Suggestions included the listing being viewed ("Popular cities" and "Recommended for you").
+  const notThisListing = useCallback(
+    (list) => (list || []).filter((item) => (item?.attributes?.url ?? item?.url) !== url),
+    [url]
+  );
+
   const memoizedListingData = useMemo(() => {
     const attributes = listingData.data?.attributes || {};
     return {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
-      recentListings: attributes.recentlistings || [],
+      recentListings: notThisListing(attributes.recentlistings),
 
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
       seller: attributes.seller || {},
 
     };
-  }, [listingData]);
+  }, [listingData, notThisListing]);
 
 
 
@@ -238,16 +244,16 @@ export default function ListingView({ params, listingData: serverData}) {
 
                 <LazyWhenVisible minHeight={50}>
                   <StorePopularProducts
-                    recentListingsMarrakech={listingData?.data?.attributes?.recentlistingsmarrakech}
-                    recentListingsAgadir={listingData?.data?.attributes?.recentlistingsagadir}
-                    recentListingsCasablanca={listingData?.data?.attributes?.recentlistingscasablanca}
-                    recentListingsTanger={listingData?.data?.attributes?.recentlistingstanger}
-                    recentListingsRabat={listingData?.data?.attributes?.recentlistingsrabat}
-                    recentListingsTaghazout={listingData?.data?.attributes?.recentlistingstaghazout}
-                    recentListingsTamraght={listingData?.data?.attributes?.recentlistingstamraght}
-                    recentListingsEssaouira={listingData?.data?.attributes?.recentlistingsessaouira}
-                    recentListingsOuarzazate={listingData?.data?.attributes?.recentlistingsouarzazate}
-                    recentListingsImsouane={listingData?.data?.attributes?.recentlistingsimsouane}
+                    recentListingsMarrakech={notThisListing(listingData?.data?.attributes?.recentlistingsmarrakech)}
+                    recentListingsAgadir={notThisListing(listingData?.data?.attributes?.recentlistingsagadir)}
+                    recentListingsCasablanca={notThisListing(listingData?.data?.attributes?.recentlistingscasablanca)}
+                    recentListingsTanger={notThisListing(listingData?.data?.attributes?.recentlistingstanger)}
+                    recentListingsRabat={notThisListing(listingData?.data?.attributes?.recentlistingsrabat)}
+                    recentListingsTaghazout={notThisListing(listingData?.data?.attributes?.recentlistingstaghazout)}
+                    recentListingsTamraght={notThisListing(listingData?.data?.attributes?.recentlistingstamraght)}
+                    recentListingsEssaouira={notThisListing(listingData?.data?.attributes?.recentlistingsessaouira)}
+                    recentListingsOuarzazate={notThisListing(listingData?.data?.attributes?.recentlistingsouarzazate)}
+                    recentListingsImsouane={notThisListing(listingData?.data?.attributes?.recentlistingsimsouane)}
                   />
                 </LazyWhenVisible>
 

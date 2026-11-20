@@ -1,5 +1,6 @@
 'use client';
 
+import PropTypes from 'prop-types';
 import { useState, useEffect, useCallback, useMemo  } from "react";
 import CrudService from "src/services/cruds-service";
 import { useSetState } from 'src/hooks/use-set-state';
@@ -128,7 +129,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function BusinessListView() {
+export default function BusinessListView({ heroTitle }) {
   const { t } = useTranslate();
 
   const mobileOpen = useBoolean();
@@ -294,7 +295,7 @@ export default function BusinessListView() {
 
 
 
-                        <ServicesHero categoryy="stores" htitle={t('Stores in morocco')}
+                        <ServicesHero h1Title={heroTitle} categoryy="stores" htitle={t('Stores in morocco')}
 
                         resultsCount={initialData?.pagination?.total ?? 0}
                         totalCount={initialData?.pagination?.total ?? 0}
@@ -548,4 +549,6 @@ function applyFilter({ inputData, filters, sortBy, searchParams }) {
   return inputData;
 }
 
-
+BusinessListView.propTypes = {
+  heroTitle: PropTypes.string,
+};

@@ -131,12 +131,12 @@ export default async function ToursPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ToursView listingData={listingData} />
+      <ToursView listingData={listingData} heroTitle="Excursions et visites guidées au Maroc" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Excursions et visites guidées au Maroc
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          À propos des excursions au Maroc
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Excursions et visites guidées avec des partenaires locaux vérifiés. Comparez les itinéraires et les prix en

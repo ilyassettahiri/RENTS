@@ -1,7 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
@@ -71,11 +71,45 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     [reservations]
   );
 
+  // Visitors compare several listings: pre-fill the dates they chose on the previous one (this
+  // visit only), unless they are in the past or already booked here. Separate keys from the
+  // checkout ones, which are only written by "Book Now".
+  useEffect(() => {
+    try {
+      const savedStart = sessionStorage.getItem('browseStartDate');
+      const savedEnd = sessionStorage.getItem('browseEndDate');
+      if (!savedStart || !savedEnd) return;
+      const s = new Date(savedStart);
+      const e = new Date(savedEnd);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime()) || s < today || e <= s) return;
+      const overlaps = disabledDateRanges.some((r) => s <= r.end && e >= r.start);
+      if (overlaps) return;
+      setStartDate(s.toISOString());
+      setEndDate(e.toISOString());
+    } catch (err) {
+      // sessionStorage can be unavailable (private mode): just start empty.
+    }
+    // Only on first render of this listing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Date range picker handler
   const handleChangeDepartureDay = useCallback((newValue) => {
     if (Array.isArray(newValue) && newValue.length === 2) {
-      setStartDate(newValue[0] ? newValue[0].toISOString() : null);
-      setEndDate(newValue[1] ? newValue[1].toISOString() : null);
+      const start = newValue[0] ? newValue[0].toISOString() : null;
+      const end = newValue[1] ? newValue[1].toISOString() : null;
+      setStartDate(start);
+      setEndDate(end);
+      try {
+        if (start && end) {
+          sessionStorage.setItem('browseStartDate', start);
+          sessionStorage.setItem('browseEndDate', end);
+        }
+      } catch (err) {
+        // ignore: remembering dates is only a convenience
+      }
     }
   }, []);
 

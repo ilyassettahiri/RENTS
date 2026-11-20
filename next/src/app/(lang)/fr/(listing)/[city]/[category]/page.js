@@ -184,12 +184,17 @@ export default async function HomeCategoryPage({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeViewCategory listingData={data} params={params} category={config.plural} />
+      <HomeViewCategory
+        listingData={data}
+        params={params}
+        category={config.plural}
+        heroTitle={`Location de ${config.fr} ${inCityFr(city)}`}
+      />
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Location de {config.fr} {inCityFr(city)}
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          Location de {config.fr} {inCityFr(city)} : ce qu&apos;il faut savoir
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
           {total > 0

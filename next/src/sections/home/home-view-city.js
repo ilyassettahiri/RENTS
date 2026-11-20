@@ -143,7 +143,7 @@ const seoCategoryMap = {
 
 
 
-export default function HomeViewCity({listingData, params }) {
+export default function HomeViewCity({ listingData, params, heroTitle }) {
 
 
 
@@ -282,7 +282,8 @@ export default function HomeViewCity({listingData, params }) {
 
 
 
-            <HomeHero tours={categories} categoryy="villas" city={city}/>
+            {/* Scooters lead (the main rentals); the villa cover and "Villas" tab came first before */}
+            <HomeHero tours={categories} categoryy="motorcycles" city={city} title={heroTitle} />
 
 
 
@@ -383,6 +384,7 @@ export default function HomeViewCity({listingData, params }) {
 
 
 HomeViewCity.propTypes = {
+  heroTitle: PropTypes.string,
   listingData: PropTypes.object.isRequired,
 
   params: PropTypes.shape({

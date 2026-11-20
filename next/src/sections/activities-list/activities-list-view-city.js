@@ -99,7 +99,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function ActivitiesListViewCity({listingData, params }) {
+export default function ActivitiesListViewCity({ listingData, params, heroTitle }) {
 
 
 
@@ -270,7 +270,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
 
 
 
-                <ServicesHero categoryy="activities" htitle={currentLang.value === 'fr' ? `Activités ${inCityFr(city)}` : `Activities in ${formatLabel(city)}`}
+                <ServicesHero h1Title={heroTitle} categoryy="activities" htitle={currentLang.value === 'fr' ? `Activités ${inCityFr(city)}` : `Activities in ${formatLabel(city)}`}
 
                 resultsCount={canReset ? dataFiltered.length : initialData?.pagination?.total ?? 0}
                 totalCount={initialData?.pagination?.total ?? 0}
@@ -378,6 +378,7 @@ export default function ActivitiesListViewCity({listingData, params }) {
 }
 
 ActivitiesListViewCity.propTypes = {
+  heroTitle: PropTypes.string,
 
         listingData: PropTypes.object.isRequired,
 

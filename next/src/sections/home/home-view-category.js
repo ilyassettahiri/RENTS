@@ -171,7 +171,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function HomeViewCategory({listingData, params,category}) {
+export default function HomeViewCategory({ listingData, params, category, heroTitle }) {
 
 
 
@@ -380,6 +380,7 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
                 <ServicesHero categoryy={category}
+                      h1Title={heroTitle}
 
                       htitle={i18n.language === 'fr'
                         ? `${(CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category).replace(/^./, (c) => c.toUpperCase())} ${inCityFr(city)}`
@@ -550,6 +551,7 @@ export default function HomeViewCategory({listingData, params,category}) {
 
 
 HomeViewCategory.propTypes = {
+  heroTitle: PropTypes.string,
 
     listingData: PropTypes.object.isRequired,
 

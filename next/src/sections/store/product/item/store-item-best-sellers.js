@@ -23,7 +23,7 @@ import ProductRating from '../../common/product-rating';
 const BASE_URL = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
 export default function StoreItemBestSellers({ product, ...other }) {
-  const { currentLang } = useTranslate();
+  const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
   const productTitle = product?.title ? capitalizeFirstLetter(product.title) : 'Listing';
@@ -96,7 +96,8 @@ export default function StoreItemBestSellers({ product, ...other }) {
                 letterSpacing: 0.5,
               }}
             >
-              {categoryName}
+              {/* "Motorcycles" -> "Motos" on French pages (was the raw English key) */}
+              {t(categoryName)}
             </Typography>
           )}
 
@@ -113,11 +114,17 @@ export default function StoreItemBestSellers({ product, ...other }) {
             {productTitle}
           </TextMaxLine>
 
-          {/* Rating */}
-          <ProductRating
-            ratingNumber={product.averageRating || product.ratingNumber || 0}
-            label={`(${product.totalReviews || 0})`}
-          />
+          {/* Rating: five empty stars and "(0)" read as a bad rating; unrated listings say "New" */}
+          {Number(product.totalReviews) > 0 ? (
+            <ProductRating
+              ratingNumber={product.averageRating || product.ratingNumber || 0}
+              label={`(${product.totalReviews})`}
+            />
+          ) : (
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+              {t('New')}
+            </Typography>
+          )}
 
           {/* Price */}
           <Box sx={{ pt: 0.25 }}>

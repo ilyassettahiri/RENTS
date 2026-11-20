@@ -131,12 +131,12 @@ export default async function ToursPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ToursView listingData={listingData} />
+      <ToursView listingData={listingData} heroTitle="Tours & Day Trips in Morocco" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Tours &amp; Day Trips in Morocco
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          About tours &amp; day trips in Morocco
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Guided tours and day trips with verified local partners. Compare itineraries and prices in MAD, and book

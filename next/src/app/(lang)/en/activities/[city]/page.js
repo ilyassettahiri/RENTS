@@ -159,12 +159,12 @@ export default async function ActivitiesPageCity({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ActivitiesListViewCity listingData={data} params={params} />
+      <ActivitiesListViewCity listingData={data} params={params} heroTitle={`Things to Do in ${cityName}: Activities & Experiences`} />
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Things to Do in {cityName}: Activities &amp; Experiences
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          About activities in {cityName}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
           {total > 0

@@ -126,12 +126,12 @@ export default async function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <ServicesView listingData={listingData} />
+      <ServicesView listingData={listingData} heroTitle="Services pour voyageurs au Maroc : consigne bagages et planches de surf" />
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Services pour voyageurs au Maroc : consigne bagages et planches de surf
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          À propos des services pour voyageurs
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
           Déposez vos bagages et vos planches de surf, et réservez d&apos;autres services pour votre séjour auprès de
