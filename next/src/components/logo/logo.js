@@ -7,10 +7,14 @@ import Link from '@mui/material/Link';
 
 
 import { RouterLink } from 'src/routes/components';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
 function Logo({ sx }) {
+  // The logo always linked to /en, so French visitors were sent to the English home page.
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
 
 
 
@@ -52,9 +56,9 @@ function Logo({ sx }) {
   return (
     <Link
       component={RouterLink}
-      href="/en"
+      href={`/${lang}`}
       color="inherit"
-      aria-label="go to homepage"
+      aria-label={t('Go to homepage')}
       sx={{ lineHeight: 0 }}
     >
       <Box

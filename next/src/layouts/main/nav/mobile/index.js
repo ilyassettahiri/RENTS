@@ -30,7 +30,7 @@ import { NAV } from '../../../config-layout';
 export default function NavMobile({ data, open, onClose }) {
   const pathname = usePathname();
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const ownState = useBoolean();
   const controlled = typeof open === 'boolean';
@@ -74,7 +74,11 @@ export default function NavMobile({ data, open, onClose }) {
 
           <Box sx={{ mx: 2.5, my: 2 }}>
             {/* Directly use the SVG here */}
-            <Link component={RouterLink} href="/" aria-label="go to homepage">
+            <Link
+              component={RouterLink}
+              href={i18n?.language?.startsWith('fr') ? '/fr' : '/en'}
+              aria-label={t('Go to homepage')}
+            >
               <Box
                 sx={{
                   width: 90,

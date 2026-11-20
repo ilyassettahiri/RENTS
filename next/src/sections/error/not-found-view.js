@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
@@ -23,6 +25,17 @@ export default function NotFoundView() {
     { href: `/${lang}/tamraght/surf-rentals`, label: t('Surfboard rentals in Tamraght') },
     { href: `/${lang}/stores`, label: t('All rental shops') },
   ];
+
+  // The server sends "Page not found", but after hydration Next.js applied the page's own metadata
+  // ("… in Xyzabc", or the site default) to the tab. Put the 404 title back once that has run.
+  useEffect(() => {
+    const title = lang === 'fr' ? 'Page introuvable | RENTS.ma' : 'Page not found | RENTS.ma';
+    document.title = title;
+    const timer = setTimeout(() => {
+      document.title = title;
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [lang]);
 
   return (
     <MainLayout>

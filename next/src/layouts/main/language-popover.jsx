@@ -11,7 +11,7 @@ import { useSettingsContext } from 'src/components/settings/context';
 import Image from 'src/components/image';
 
 export default function LanguagePopover({ sx, ...other }) {
-  const { onChangeLang, currentLang } = useTranslate();
+  const { t, onChangeLang, currentLang } = useTranslate();
   const settings = useSettingsContext();
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -37,7 +37,7 @@ export default function LanguagePopover({ sx, ...other }) {
   return (
     <>
       <IconButton
-        aria-label="Open language"
+        aria-label={t('Language')}
         onClick={handleOpen}
         sx={{
           p: 0,

@@ -135,12 +135,13 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
       const city = (overrideCity || cityProp || 'morocco').toLowerCase();
 
       try {
-        await router.push(`/en/${city}/${slug}-rentals`);
+        // Was always /en: category icons on the French home page opened English pages.
+        await router.push(`${localePrefix || '/en'}/${city}/${slug}-rentals`);
       } catch (err) {
         console.error('Router push failure:', err);
       }
     },
-    [router, cityProp]
+    [router, cityProp, localePrefix]
   );
 
   const combinedLoading = useMemo(() => {

@@ -34,8 +34,10 @@ export default function PasswordResetView({ searchParams }) {
   const { token, email } = searchParams || {};
 
   const theme = useTheme();
-  const { t } = useTranslation();
-  const paths = useMemo(() => getPaths(t('en')), [t]);
+  const { t, i18n } = useTranslation();
+  // Was getPaths(t('en')), which is always 'en': French visitors were sent to the English login.
+  const lang = i18n?.language?.startsWith('fr') ? 'fr' : 'en';
+  const paths = useMemo(() => getPaths(lang), [lang]);
 
   const passwordShow = useBoolean();
   const confirmPasswordShow = useBoolean();

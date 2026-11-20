@@ -263,7 +263,7 @@ export default function RegisterView() {
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Toggle password visibility')}>
                     <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
                 </InputAdornment>
@@ -281,7 +281,7 @@ export default function RegisterView() {
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="toggle password visibility">
+                  <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Toggle password visibility')}>
                     <Iconify icon={passwordShow.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
                   </IconButton>
                 </InputAdornment>

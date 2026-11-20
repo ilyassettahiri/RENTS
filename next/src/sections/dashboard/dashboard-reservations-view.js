@@ -31,6 +31,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import CrudService from 'src/services/cruds-service';
+import { RouterLink } from 'src/routes/components';
 
 import { stableSort, getComparator } from '../components/dashboard/account/utils';
 import EcommerceAccountOrdersTableRow from '../components/dashboard/account/dashboard-orders-table-row';
@@ -63,7 +64,7 @@ export const TABLE_HEAD = [
 ];
 
 export default function DashboardReservationsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [tab, setTab] = useState('All');
   const [order, setOrder] = useState('desc');
@@ -280,6 +281,46 @@ export default function DashboardReservationsPage() {
         />
       ));
   };
+
+  // No bookings at all: a table with search, date filters and column headers was shown (cut off on
+  // phones). Show a short welcome with a way to book instead.
+  if (!isLoading && rawReservations.length === 0) {
+    const lang = i18n?.language?.startsWith('fr') ? 'fr' : 'en';
+    return (
+      <Box sx={{ pb: 6 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700, mb: 3 }}>
+          {t('Reservations')}
+        </Typography>
+        <Card
+          elevation={0}
+          sx={{
+            py: { xs: 6, md: 8 },
+            px: 3,
+            textAlign: 'center',
+            borderRadius: 3,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          }}
+        >
+          <Iconify icon="solar:calendar-mark-bold-duotone" width={56} sx={{ color: 'primary.main', mb: 2 }} />
+          <Typography variant="h6" sx={{ mb: 1 }}>
+            {t('No bookings yet')}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, mx: 'auto', mb: 3 }}>
+            {t('When you book a scooter, car or surfboard, it will appear here with its dates and the shop contact.')}
+          </Typography>
+          <Button
+            component={RouterLink}
+            href={`/${lang}`}
+            variant="contained"
+            size="large"
+            sx={{ textTransform: 'none' }}
+          >
+            {t('Browse rentals')}
+          </Button>
+        </Card>
+      </Box>
+    );
+  }
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>

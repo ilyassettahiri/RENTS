@@ -357,6 +357,10 @@ function CarouselItem({ categoryy }) {
             alt=""
             style={{ width: '100%', height: '65vh', objectFit: 'cover' }}
             loading="eager"
+            // Largest image on first screen: ask the browser to fetch it before other images.
+            // React supports this attribute; the lint rule's list predates it.
+            // eslint-disable-next-line react/no-unknown-property
+            fetchPriority="high"
 
 
           />

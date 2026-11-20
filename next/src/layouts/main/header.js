@@ -169,7 +169,7 @@ export default function Header({
 
         <IconButton
           onClick={onOpenNav}
-          aria-label="user profile"
+          aria-label={t('Account')}
           sx={{
             p: 0.75,
             borderRadius: '50%',

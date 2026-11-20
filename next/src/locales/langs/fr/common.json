@@ -246,6 +246,7 @@
   "Activities in morocco": "Activités au Maroc",
   "Age Requirement": "Âge requis",
   "All Categories": "Toutes les catégories",
+  "All categories": "Toutes les catégories",
   "Amenities": "Équipements",
   "Apply": "Appliquer",
   "Automatic": "Automatique",
@@ -626,5 +627,8 @@
   "This rental is not available": "Cette location n'est pas disponible",
   "It may have been removed, or the link may be incomplete. You can try again or browse other rentals.": "Elle a peut-être été retirée, ou le lien est incomplet. Vous pouvez réessayer ou parcourir d'autres locations.",
   "Browse rentals": "Voir les locations",
-  "Try again": "Réessayer"
+  "Try again": "Réessayer",
+  "No bookings yet": "Aucune réservation pour le moment",
+  "When you book a scooter, car or surfboard, it will appear here with its dates and the shop contact.": "Quand vous réservez un scooter, une voiture ou une planche de surf, la réservation apparaît ici avec ses dates et le contact du loueur.",
+  "Go to homepage": "Aller à l'accueil"
 }

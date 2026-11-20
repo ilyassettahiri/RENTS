@@ -24,7 +24,8 @@ import ThankYouSummary from './thank-you-summary';
 
 export default function ThankYouView({ params }) {
   const { checkout_id } = params;
-  const { t } = useTranslate();
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
   const { isAuthenticated } = useContext(AuthContext);
 
   const { data: thankyouData, isLoading, error: thankyouError } = useQuery({
@@ -130,7 +131,7 @@ export default function ThankYouView({ params }) {
       >
         <Button
           component={RouterLink}
-          href="/"
+          href={`/${lang}`}
           variant="outlined"
           size="large"
           color="inherit"
@@ -143,7 +144,7 @@ export default function ThankYouView({ params }) {
         {isAuthenticated ? (
           <Button
             component={RouterLink}
-            href="/en/dashboard/reservations"
+            href={`/${lang}/dashboard/reservations`}
             variant="contained"
             size="large"
             color="primary"
