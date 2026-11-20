@@ -1,6 +1,5 @@
 'use client';
 
-import dayjs from 'dayjs';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,21 +23,21 @@ export function useTranslate(ns) {
   const onChangeLang = useCallback(
     async (newLang) => {
       try {
-        const langChangePromise = i18n.changeLanguage(newLang);
+        await i18n.changeLanguage(newLang);
 
-
-
-        if (currentLang) {
-          dayjs.locale(currentLang.adapterLocale);
+        // Swap the /en or /fr prefix and keep the query. English-only pages have no prefix
+        // (/blog, /faqs, /post/…, /contact-us): pathname.slice(3) turned /faqs into /frqs, a 404.
+        // Those pages stay put; only the menus and footer change language.
+        const { pathname, search } = window.location;
+        if (/^\/(en|fr)(\/|$)/.test(pathname)) {
+          router.push(`/${newLang}${pathname.slice(3)}${search}`);
         }
-
-        router.push(`/${newLang}${window.location.pathname.slice(3)}`);
 
       } catch (error) {
         console.error(error);
       }
     },
-    [currentLang, i18n, router]
+    [i18n, router]
   );
 
   return {

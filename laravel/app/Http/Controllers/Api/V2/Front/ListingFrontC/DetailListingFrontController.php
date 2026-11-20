@@ -118,7 +118,21 @@ class DetailListingFrontController extends JsonApiController
             ], 401);
         }
 
-        $review = Review::findOrFail($reviewId);
+        $review = Review::with('listing')->findOrFail($reviewId);
+
+        // 2. Only the listing's seller, a super-admin, or the reviewer can reply. Any signed-in
+        //    account could post a public, auto-approved reply under any review before.
+        $sellerId = $review->seller_id ?? $review->listing?->user_id;
+        $canReply = ($sellerId && (int) $sellerId === (int) $user->id)
+            || ($review->listing && (int) $review->listing->user_id === (int) $user->id)
+            || (int) $review->user_id === (int) $user->id
+            || (method_exists($user, 'hasRole') && $user->hasRole('super-admin'));
+
+        if (!$canReply) {
+            return response()->json([
+                'message' => 'Only the provider can reply to this review.'
+            ], 403);
+        }
 
         $validatedData = $request->validate([
             'message' => 'required|string|max:255',
