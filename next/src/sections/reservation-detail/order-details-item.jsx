@@ -9,7 +9,7 @@ import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, formatGuide } from 'src/utils/price-display';
+import { formatMad, formatGuide, priceUnit } from 'src/utils/price-display';
 import { fDate } from 'src/utils/format-time';
 import Scrollbar from 'src/components/scrollbar';
 
@@ -36,7 +36,7 @@ export function OrderDetailsItems({
   const renderTotal = (
     <Stack spacing={2} alignItems="flex-end" sx={{ p: 3, textAlign: 'right', typography: 'body2' }}>
       <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>{t('Rate')} / {t(listing?.per || 'Day')}</Box>
+        <Box sx={{ color: 'text.secondary' }}>{t('Rate')} / {priceUnit(t(listing?.per || 'Day'))}</Box>
         <Box sx={{ width: 190, typography: 'subtitle2' }}>{money(listing?.price)}</Box>
       </Stack>
 
@@ -97,7 +97,7 @@ export function OrderDetailsItems({
             </Box>
 
             <Box sx={{ width: 130, textAlign: 'right', typography: 'subtitle2' }}>
-              {formatMad(listing.price, lang, currency)} / {t(listing.per || 'Day')}
+              {formatMad(listing.price, lang, currency)} / {priceUnit(t(listing.per || 'Day'))}
             </Box>
           </Stack>
         )}

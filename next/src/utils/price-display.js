@@ -34,3 +34,9 @@ export function formatGuide(amount, lang = 'en', currency = 'MAD') {
   }).format(converted);
   return `≈ ${formatted}`;
 }
+
+// Unit after a price, always lowercase: "/ heure", "/ hour" (the translations mix "jour" and
+// "Heure", "day" and "Hour", so prices read "200 MAD / Heure" next to "100 MAD / jour").
+export function priceUnit(label = '') {
+  return String(label).toLocaleLowerCase();
+}

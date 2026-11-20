@@ -13,7 +13,7 @@ import { RouterLink } from 'src/routes/components';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, formatGuide } from 'src/utils/price-display';
+import { formatMad, formatGuide, priceUnit } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
 import CrudService from 'src/services/cruds-service';
@@ -134,7 +134,7 @@ export default function StoreViewGridItem({ product }) {
   const formattedDuration = dayjs(created_at).locale(currentLang.value).fromNow();
 
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
-  const priceLabel = `${formatMad(price, currentLang.value)} / ${t(per || 'Day')}`;
+  const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(per || 'Day'))}`;
   const priceGuide = formatGuide(price, currentLang.value);
 
   // ---- Photo slider: loaded on interest ----

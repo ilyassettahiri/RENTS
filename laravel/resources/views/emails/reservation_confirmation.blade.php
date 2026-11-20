@@ -167,7 +167,7 @@
                 </tr>
                 <tr>
                     <td class="label">{{ $tr('Total Amount', 'Montant total') }}</td>
-                    <td class="value" style="color: #0284C7; font-size: 16px;">{{ number_format($reservation->total, 2) }} MAD</td>
+                    <td class="value" style="color: #0284C7; font-size: 16px;">{{ number_format((float) $reservation->total, fmod((float) $reservation->total, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',') }} MAD</td>
                 </tr>
             </table>
 

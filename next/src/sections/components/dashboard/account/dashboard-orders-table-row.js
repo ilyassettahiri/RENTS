@@ -8,6 +8,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
+import { formatMad } from 'src/utils/price-display';
 
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
@@ -95,7 +96,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
         <TableCell onClick={handleRowClick}>{row.title}</TableCell>
         {/* The header has a Total and a Status column; the row had no status cell and showed
             row.price (undefined), so every column after the title was shifted */}
-        <TableCell onClick={handleRowClick}>{`${Number(row.total || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${row.currency || 'MAD'}`}</TableCell>
+        <TableCell onClick={handleRowClick}>{formatMad(row.total || 0, currentLang.value, row.currency || 'MAD')}</TableCell>
         <TableCell onClick={handleRowClick}>
           <Chip
             size="small"
