@@ -146,12 +146,14 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeView homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
+      <HomeView
+        heroTitle="Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir"
+        homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          Pourquoi louer avec RENTS.ma
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
           RENTS.ma est une plateforme marocaine de location basée à Tamraght. Réservez des scooters avec porte-planche,

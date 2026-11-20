@@ -89,7 +89,8 @@ export default function ListingImage({ images, params }) {
                 sx={{
                   gap: 1,
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  // A single extra photo fills the right half instead of leaving a gap.
+                  gridTemplateColumns: slides.length === 2 ? '1fr' : 'repeat(2, 1fr)',
                   position: 'relative',
                 }}
               >
@@ -103,7 +104,7 @@ export default function ListingImage({ images, params }) {
                     />
                 ))}
 
-                {slides.length > 5 && (
+                {slides.length >= 5 && (
                   <Box
                     sx={{
                       position: 'relative',
@@ -116,8 +117,9 @@ export default function ListingImage({ images, params }) {
                       params={params}
                       photo={slides[4].src}
                       alttext={slides[4].alttext}
-                      id={5}
+                      id={4}
                       />
+                    {slides.length > 5 && (
                     <Box
                       sx={{
                         position: 'absolute',
@@ -130,12 +132,15 @@ export default function ListingImage({ images, params }) {
                         alignItems: 'center',
                         justifyContent: 'center',
                         borderRadius: 2,
+                        // Let clicks reach the photo underneath so "+N" opens the gallery.
+                        pointerEvents: 'none',
                       }}
                     >
                       <Typography variant="h4" color="white">
                         +{slides.length - 5}
                       </Typography>
                     </Box>
+                    )}
                   </Box>
                 )}
               </Box>
@@ -309,10 +314,12 @@ function CarouselThumbnail({ data , params }) {
 
 
 
+        {data.length > 1 && (
         <CarouselArrowNumberButtons
           {...carouselLarge.arrows}
           options={carouselLarge.options}
-          totalSlides={carouselLarge.dots.dotCount}
+          // dotCount is 0 until Embla initialises in the browser, which rendered "1/0".
+          totalSlides={carouselLarge.dots.dotCount || data.length}
           selectedIndex={carouselLarge.dots.selectedIndex + 1}
           sx={{
             position: 'absolute',
@@ -320,6 +327,7 @@ function CarouselThumbnail({ data , params }) {
             right: 10,
           }}
         />
+        )}
     </Box>
   );
 

@@ -190,6 +190,7 @@ export default function PasswordResetView({ searchParams }) {
           <RHFTextField
             name="newPassword"
             label={t('New Password')}
+            autoComplete="new-password"
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -209,6 +210,7 @@ export default function PasswordResetView({ searchParams }) {
           <RHFTextField
             name="confirmNewPassword"
             label={t('Confirm New Password')}
+            autoComplete="new-password"
             type={confirmPasswordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (

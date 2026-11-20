@@ -231,6 +231,7 @@ export default function StoreViewGridItem({ product }) {
                 )}
               </RouterLink>
 
+              {photoCount > 1 && (
               <div className={styles.counter}>
                 <button type="button" className={styles.arrow} aria-label={t('Previous')} disabled>
                   <Svg>
@@ -250,6 +251,7 @@ export default function StoreViewGridItem({ product }) {
                   </Svg>
                 </button>
               </div>
+              )}
             </>
           )}
         </div>

@@ -13,8 +13,8 @@ export default function TravelCheckOutShippingForm() {
         <Stack spacing={2.5}>
           {/* Row 1: First Name & Last Name */}
           <Stack spacing={{ xs: 2.5, md: 2 }} direction={{ xs: 'column', md: 'row' }}>
-            <RHFTextField name="billingAddress.firstName" label={t('FirstName')} />
-            <RHFTextField name="billingAddress.lastName" label={t('LastName')} />
+            <RHFTextField name="billingAddress.firstName" label={t('FirstName')} autoComplete="given-name" />
+            <RHFTextField name="billingAddress.lastName" label={t('LastName')} autoComplete="family-name" />
           </Stack>
 
           {/* Row 2: Age & Nationality (gender was removed: not needed to rent) */}
@@ -23,7 +23,7 @@ export default function TravelCheckOutShippingForm() {
               name="billingAddress.age"
               label={t('Age')}
               type="number"
-              inputProps={{ min: 16, max: 100 }}
+              inputProps={{ min: 16, max: 100, inputMode: 'numeric' }}
             />
 
             <RHFTextField
@@ -38,10 +38,19 @@ export default function TravelCheckOutShippingForm() {
             name="billingAddress.phoneNumber"
             label={t('PhoneNumber')}
             placeholder={t('e.g. +212 612 345 678')}
+            // Phone keypad on mobile and browser autofill of the saved number.
+            type="tel"
+            autoComplete="tel"
             helperText={t('Include country code starting with +')}
           />
 
-            <RHFTextField name="billingAddress.email" label={t('Email')} />
+            <RHFTextField
+              name="billingAddress.email"
+              label={t('Email')}
+              autoComplete="email"
+              // inputMode (not type="email"): email keyboard without the browser's own validation bubble.
+              inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
+            />
 
 
 

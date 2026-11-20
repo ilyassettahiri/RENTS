@@ -55,13 +55,16 @@ export default function ListingPhotoSlider({
         ))}
       </Carousel>
 
-      <CarouselArrowNumberButtons
-        {...carousel.arrows}
-        options={carousel.options}
-        totalSlides={dotCount}
-        selectedIndex={selectedIndex + 1}
-        sx={counterSx}
-      />
+      {/* No "1/1" counter on single-photo listings */}
+      {images.length > 1 && (
+        <CarouselArrowNumberButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          totalSlides={dotCount || images.length}
+          selectedIndex={selectedIndex + 1}
+          sx={counterSx}
+        />
+      )}
     </>
   );
 }

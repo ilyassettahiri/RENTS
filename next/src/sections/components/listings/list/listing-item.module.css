@@ -131,7 +131,7 @@
 
 .titleRow {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 16px 16px 8px;
 }
@@ -146,12 +146,16 @@
 
 .title {
   margin: 0;
+  /* Two lines so long titles keep their key words; fixed height keeps grid cards aligned. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   font-size: 16px;
   font-weight: 700;
-  line-height: 36.8px;
+  line-height: 24px;
+  min-height: 48px;
   color: #212b36;
 }
 
@@ -162,6 +166,7 @@
 .rating {
   display: flex;
   align-items: center;
+  min-height: 24px; /* level with the first title line */
   gap: 4px;
   flex-shrink: 0;
   font-size: 14px;

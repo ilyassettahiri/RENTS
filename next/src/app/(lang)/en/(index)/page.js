@@ -162,7 +162,9 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(pageSchema) }}
       />
 
-      <HomeView homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
+      <HomeView
+        heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
+        homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container
@@ -170,8 +172,8 @@ export default async function HomePage() {
         maxWidth={false}
         sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}
       >
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Scooter, Car &amp; Surf Rentals in Taghazout, Tamraght &amp; Agadir
+        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+          Why rent with RENTS.ma
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
           RENTS.ma is a Moroccan rental marketplace based in Tamraght. Book scooters with surf racks,

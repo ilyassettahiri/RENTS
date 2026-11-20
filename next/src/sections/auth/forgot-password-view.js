@@ -126,7 +126,12 @@ export default function ForgotPasswordView() {
             </Alert>
           )}
 
-          <RHFTextField name="email" label={t('Email address')} />
+          <RHFTextField
+          name="email"
+          label={t('Email address')}
+          autoComplete="email"
+          inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
+        />
 
           <LoadingButton
             fullWidth

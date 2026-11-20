@@ -139,7 +139,7 @@ const seoCategoryMap = {
 
 
 
-export default function HomeView({ homeData }) {
+export default function HomeView({ homeData, heroTitle }) {
 
 
 
@@ -267,7 +267,7 @@ export default function HomeView({ homeData }) {
 
 
 
-            <HomeHero tours={categories} categoryy="motorcycles"/>
+            <HomeHero tours={categories} categoryy="motorcycles" title={heroTitle} />
 
 
 
@@ -383,6 +383,7 @@ export default function HomeView({ homeData }) {
 
 
 HomeView.propTypes = {
+  heroTitle: PropTypes.string,
   homeData: PropTypes.shape({
     data: PropTypes.array,
 

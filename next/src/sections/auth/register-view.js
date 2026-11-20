@@ -223,20 +223,25 @@ export default function RegisterView() {
 
         {/* Name Breakdown */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="firstName" label={t('First Name')} />
+          <RHFTextField name="firstName" label={t('First Name')} autoComplete="given-name" />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="lastName" label={t('Last Name')} />
+          <RHFTextField name="lastName" label={t('Last Name')} autoComplete="family-name" />
         </Grid>
 
         {/* Contact Specifications */}
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="email" label={t('Email address')} />
+          <RHFTextField
+          name="email"
+          label={t('Email address')}
+          autoComplete="email"
+          inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
+        />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField name="phoneNumber" label={t('Phone Number')} />
+          <RHFTextField name="phoneNumber" label={t('Phone Number')} type="tel" autoComplete="tel" />
         </Grid>
 
         {/* Identity & Demographics */}
@@ -253,6 +258,7 @@ export default function RegisterView() {
           <RHFTextField
             name="password"
             label={t('Password')}
+            autoComplete="new-password"
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (
@@ -270,6 +276,7 @@ export default function RegisterView() {
           <RHFTextField
             name="confirmPassword"
             label={t('Confirm Password')}
+            autoComplete="new-password"
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (

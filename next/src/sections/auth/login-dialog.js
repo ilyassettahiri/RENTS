@@ -176,12 +176,18 @@ export default function LoginDialog({ open, onClose }) {
           </Alert>
         )}
 
-        <RHFTextField name="email" label={t('Email address')} />
+        <RHFTextField
+          name="email"
+          label={t('Email address')}
+          autoComplete="email"
+          inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
+        />
 
         <Stack spacing={1}>
           <RHFTextField
             name="password"
             label={t('Password')}
+            autoComplete="current-password"
             type={passwordShow.value ? 'text' : 'password'}
             InputProps={{
               endAdornment: (

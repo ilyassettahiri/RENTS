@@ -191,6 +191,7 @@ export default function ListingsItem({ tour }) {
                 )}
               </RouterLink>
 
+              {photoCount > 1 && (
               <div className={styles.counter}>
                 <button type="button" className={styles.arrow} aria-label={t('Previous')} disabled>
                   <ArrowSvg d={ARROW_PREV} />
@@ -206,6 +207,7 @@ export default function ListingsItem({ tour }) {
                   <ArrowSvg d={ARROW_NEXT} />
                 </button>
               </div>
+              )}
             </>
           )}
 

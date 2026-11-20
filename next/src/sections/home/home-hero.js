@@ -41,7 +41,7 @@ const reorderTours = (tours, categoryy) => {
 
 
 
-export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
+export default function HomeHero({ tours, categoryy, city = 'morocco', title }) {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);
@@ -122,6 +122,26 @@ export default function HomeHero({ tours, categoryy,city = 'morocco',  }) {
             }}
           >
 
+              {/* Page headline shown above the categories, so visitors see what the site offers first */}
+              {title && (
+                <Typography
+                  component="h1"
+                  sx={{
+                    color: 'common.white',
+                    textAlign: 'center',
+                    fontWeight: 800,
+                    lineHeight: 1.25,
+                    fontSize: { xs: 22, sm: 28, md: 36 },
+                    maxWidth: 900,
+                    mx: 'auto',
+                    px: 1,
+                    textShadow: '0 2px 12px rgba(0,0,0,0.45)',
+                  }}
+                >
+                  {title}
+                </Typography>
+              )}
+
               <Box
                 sx={{
                   display: { xs: 'none', md: 'block' },
@@ -198,6 +218,7 @@ HomeHero.propTypes = {
   tours: PropTypes.array,
   categoryy: PropTypes.string.isRequired,
   city: PropTypes.string,
+  title: PropTypes.string,
 
 
 };
