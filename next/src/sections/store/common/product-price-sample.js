@@ -6,24 +6,9 @@ import PropTypes from 'prop-types';
 import Stack from '@mui/material/Stack';
 import { useTranslate } from 'src/locales/use-locales';
 
-import { fCurrency } from 'src/utils/format-number';
+import { formatMad, formatGuide } from 'src/utils/price-display';
 
 // ----------------------------------------------------------------------
-
-
-
-const conversionRates = {
-  MAD: 1,
-  USD: 0.1,
-  EUR: 0.1,
-};
-
-const languageCurrencyMap = {
-  en: 'USD',
-  fr: 'EUR',
-
-};
-
 
 
 
@@ -33,21 +18,17 @@ export default function ProductPriceSample({ price, priceSale = 0, fromCurrency 
   const {t, currentLang } = useTranslate();
 
 
-  const toCurrency = languageCurrencyMap[currentLang.value] || 'MAD';
-
-
-
-  const convertCurrency = (amount, from, to) => {
-    if (from === to) return amount; // No conversion needed
-    return amount * (conversionRates[to] / conversionRates[from]);
-  };
-
-  const convertedPrice = convertCurrency(price, fromCurrency, toCurrency);
-
-
   return (
     <Stack  sx={{ typography: 'subtitle2', ...sx }} {...other}>
-      {`${fCurrency(convertedPrice, { localeCode: currentLang.numberFormat?.code, currency: toCurrency })}`}
+      {/* MAD first (what is paid at pickup), visitor's currency as a guide */}
+      <span>
+        {formatMad(price, currentLang.value, fromCurrency)}
+        {formatGuide(price, currentLang.value, fromCurrency) && (
+          <span style={{ marginLeft: 6, opacity: 0.6, fontWeight: 400, fontSize: '0.85em' }}>
+            ({formatGuide(price, currentLang.value, fromCurrency)})
+          </span>
+        )}
+      </span>
 
 
     </Stack>

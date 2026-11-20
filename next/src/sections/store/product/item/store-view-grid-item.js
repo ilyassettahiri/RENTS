@@ -13,7 +13,7 @@ import { RouterLink } from 'src/routes/components';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useTranslate } from 'src/locales/use-locales';
-import { fCurrency } from 'src/utils/format-number';
+import { formatMad, formatGuide } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
 import CrudService from 'src/services/cruds-service';
@@ -35,9 +35,6 @@ const ListingPhotoSlider = dynamic(
   { ssr: false }
 );
 
-// Same prices as ProductPrice: listings are priced in MAD, shown in USD (en) or EUR (fr).
-const CONVERSION_RATES = { MAD: 1, USD: 0.1, EUR: 0.1 };
-const LANGUAGE_CURRENCY = { en: 'USD', fr: 'EUR' };
 
 const SLIDER_COUNTER_SX = { position: 'absolute', bottom: 10, right: 10, scale: '0.85' };
 
@@ -136,12 +133,9 @@ export default function StoreViewGridItem({ product }) {
   const href = getHref(category, city, url, paths);
   const formattedDuration = dayjs(created_at).locale(currentLang.value).fromNow();
 
-  const toCurrency = LANGUAGE_CURRENCY[currentLang.value] || 'MAD';
-  const convertedPrice = Number(price) * (CONVERSION_RATES[toCurrency] / CONVERSION_RATES.MAD);
-  const priceLabel = `${fCurrency(convertedPrice, {
-    localeCode: currentLang.numberFormat?.code,
-    currency: toCurrency,
-  })} / ${t(per || 'Day')}`;
+  // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
+  const priceLabel = `${formatMad(price, currentLang.value)} / ${t(per || 'Day')}`;
+  const priceGuide = formatGuide(price, currentLang.value);
 
   // ---- Photo slider: loaded on interest ----
   const [slider, setSlider] = useState({ active: false, startAt: 0 });
@@ -176,7 +170,10 @@ export default function StoreViewGridItem({ product }) {
   return (
     <>
       <article className={styles.card}>
-        <span className={styles.price}>{priceLabel}</span>
+        <span className={styles.price}>
+              {priceLabel}
+              {priceGuide && <span className={styles.priceGuide}> {priceGuide}</span>}
+            </span>
 
         <button
           type="button"

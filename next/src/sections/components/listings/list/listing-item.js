@@ -9,7 +9,7 @@ import { RouterLink } from 'src/routes/components';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useTranslate } from 'src/locales/use-locales';
-import { fCurrency } from 'src/utils/format-number';
+import { formatMad, formatGuide } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { CATEGORIES, PLURAL_TO_SINGULAR, inCityFr } from 'src/utils/listing-seo';
 
@@ -30,9 +30,6 @@ const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ss
 // Real photo slider (Embla + MUI), loaded on demand. Until then the card shows a plain <img>.
 const ListingPhotoSlider = dynamic(() => import('./listing-photo-slider'), { ssr: false });
 
-// Same prices as ProductPrice: listings are priced in MAD, shown in USD (en) or EUR (fr).
-const CONVERSION_RATES = { MAD: 1, USD: 0.1, EUR: 0.1 };
-const LANGUAGE_CURRENCY = { en: 'USD', fr: 'EUR' };
 
 const getListingHref = (category, city, url, paths) => {
   if (category === 'services') return `${paths.services.list}/${city}/${url}`;
@@ -91,12 +88,9 @@ export default function ListingsItem({ tour }) {
     ? `${title} - location de ${categoryFr} ${inCityFr(city)} - RENTS.ma`
     : `${title} - ${category} for rent in ${city} - RENTS.ma`;
 
-  const toCurrency = LANGUAGE_CURRENCY[currentLang.value] || 'MAD';
-  const convertedPrice = Number(price) * (CONVERSION_RATES[toCurrency] / CONVERSION_RATES.MAD);
-  const priceLabel = `${fCurrency(convertedPrice, {
-    localeCode: currentLang.numberFormat?.code,
-    currency: toCurrency,
-  })} / ${t(per || 'Day')}`;
+  // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
+  const priceLabel = `${formatMad(price, currentLang.value)} / ${t(per || 'Day')}`;
+  const priceGuide = formatGuide(price, currentLang.value);
 
   // ---- Photo slider: loaded on interest ----
   const [slider, setSlider] = useState({ active: false, startAt: 0 });
@@ -213,7 +207,10 @@ export default function ListingsItem({ tour }) {
 
           {/* Price & favourite overlay */}
           <div className={styles.overlay}>
-            <span className={styles.price}>{priceLabel}</span>
+            <span className={styles.price}>
+              {priceLabel}
+              {priceGuide && <span className={styles.priceGuide}> {priceGuide}</span>}
+            </span>
             <button
               type="button"
               className={`${styles.heart} ${favorite ? styles.heartOn : ''}`}

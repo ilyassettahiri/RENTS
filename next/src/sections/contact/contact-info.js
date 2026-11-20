@@ -1,6 +1,7 @@
 'use client';
 
 import Link from '@mui/material/Link';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -99,9 +100,35 @@ export default function ContactInfo() {
                 <Typography variant="subtitle2" color="text.secondary">
                   Phone
                 </Typography>
-                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                {/* Was plain text: phones could not tap it to call */}
+                <Link
+                  underline="hover"
+                  color="inherit"
+                  variant="subtitle1"
+                  href="tel:+212673044836"
+                  sx={{ fontWeight: 600 }}
+                >
                   +212 673-044836
-                </Typography>
+                </Link>
+                {/* WhatsApp is how most travellers here reach a business */}
+                <Button
+                  component="a"
+                  href={`https://wa.me/212673044836?text=${encodeURIComponent('Hello RENTS.ma, I have a question about a rental.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="contained"
+                  startIcon={<Iconify icon="ic:baseline-whatsapp" width={20} />}
+                  sx={{
+                    mt: 1,
+                    alignSelf: 'flex-start',
+                    textTransform: 'none',
+                    bgcolor: '#25D366',
+                    color: 'common.white',
+                    '&:hover': { bgcolor: '#1EBE5A' },
+                  }}
+                >
+                  Chat on WhatsApp
+                </Button>
               </Stack>
             </Stack>
 

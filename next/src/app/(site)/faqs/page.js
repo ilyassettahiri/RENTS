@@ -1,6 +1,7 @@
 import { SITE_URL, toJsonLd, fetchApi, stripHtml } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import { DEFAULT_HELP_FAQS } from 'src/utils/default-help-faqs';
 
 import FaqsView from 'src/sections/faqs/faqs-view';
 
@@ -42,7 +43,9 @@ async function getFaqsData() {
 }
 
 export default async function FaqsPage() {
-  const faqData = await getFaqsData();
+  const apiFaqData = await getFaqsData();
+  // No FAQs entered in the admin yet: show the built-in answers instead of "No questions found".
+  const faqData = apiFaqData?.faqs?.length ? apiFaqData : DEFAULT_HELP_FAQS;
 
   // Same questions and answers the page shows (faqs-content.js reads faq.attributes.question/answer).
   const faqItems = (faqData?.faqs || [])

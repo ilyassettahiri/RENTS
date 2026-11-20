@@ -1,0 +1,36 @@
+// Prices are stored in MAD and paid to the provider in MAD at pickup. They used to be shown only
+// in USD (en) or EUR (fr) at a fixed 0.10 rate, so "10 € / jour" was really 100 MAD in cash.
+// Now MAD comes first and the visitor's currency is a guide: "100 MAD (≈ 9 €)".
+//
+// Guide rates are fixed approximations (no live rates on the site): update them here if needed.
+const GUIDE = {
+  en: { currency: 'USD', rate: 0.1, locale: 'en-US' },
+  fr: { currency: 'EUR', rate: 0.092, locale: 'fr-FR' },
+};
+
+const langKey = (lang) => (lang === 'fr' ? 'fr' : 'en');
+
+// "100 MAD", "1,250 MAD" (en) / "1 250 MAD" (fr). Other currencies are shown as stored.
+export function formatMad(amount, lang = 'en', currency = 'MAD') {
+  const value = Number(amount) || 0;
+  const { locale } = GUIDE[langKey(lang)];
+  const number = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+  }).format(value);
+  return `${number} ${currency || 'MAD'}`;
+}
+
+// "≈ $10" (en) / "≈ 9 €" (fr). Empty for non-MAD prices or zero.
+export function formatGuide(amount, lang = 'en', currency = 'MAD') {
+  const value = Number(amount) || 0;
+  if (!value || (currency && currency !== 'MAD')) return '';
+  const guide = GUIDE[langKey(lang)];
+  const converted = value * guide.rate;
+  const formatted = new Intl.NumberFormat(guide.locale, {
+    style: 'currency',
+    currency: guide.currency,
+    maximumFractionDigits: converted >= 2 ? 0 : 1,
+    minimumFractionDigits: 0,
+  }).format(converted);
+  return `≈ ${formatted}`;
+}

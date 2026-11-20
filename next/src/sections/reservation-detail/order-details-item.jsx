@@ -8,7 +8,8 @@ import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
-import { fCurrency } from 'src/utils/format-number';
+import { useTranslate } from 'src/locales/use-locales';
+import { formatMad, formatGuide } from 'src/utils/price-display';
 import { fDate } from 'src/utils/format-time';
 import Scrollbar from 'src/components/scrollbar';
 
@@ -19,6 +20,15 @@ export function OrderDetailsItems({
   reservationStart,
   reservationEnd,
 }) {
+  const { t, currentLang } = useTranslate();
+  const lang = currentLang?.value;
+  const currency = listing?.currency || 'MAD';
+  // "$100 MAD" before: fCurrency without a currency used the page language's ($ or €).
+  const money = (amount) => {
+    const guide = formatGuide(amount, lang, currency);
+    return `${formatMad(amount, lang, currency)}${guide ? ` (${guide})` : ''}`;
+  };
+
   const imageSrc = listing?.picture
     ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL || ''}${listing.picture}`
     : null;
@@ -26,25 +36,19 @@ export function OrderDetailsItems({
   const renderTotal = (
     <Stack spacing={2} alignItems="flex-end" sx={{ p: 3, textAlign: 'right', typography: 'body2' }}>
       <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Rate per {listing?.per || 'day'}</Box>
-        <Box sx={{ width: 160, typography: 'subtitle2' }}>
-          {fCurrency(listing?.price)} {listing?.currency || 'MAD'}
-        </Box>
+        <Box sx={{ color: 'text.secondary' }}>{t('Rate')} / {t(listing?.per || 'Day')}</Box>
+        <Box sx={{ width: 190, typography: 'subtitle2' }}>{money(listing?.price)}</Box>
       </Stack>
 
       <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Total Estimated</Box>
-        <Box sx={{ width: 160, typography: 'subtitle2' }}>
-          {fCurrency(total)} {listing?.currency || 'MAD'}
-        </Box>
+        <Box sx={{ color: 'text.primary', fontWeight: 'bold' }}>{t('Total')}</Box>
+        <Box sx={{ width: 190, fontWeight: 'bold' }}>{money(totalPaid ?? total)}</Box>
       </Stack>
 
-      <Stack direction="row" sx={{ typography: 'subtitle1' }}>
-        <Box sx={{ color: 'text.primary', fontWeight: 'bold' }}>Total Paid</Box>
-        <Box sx={{ width: 160, color: 'success.main', fontWeight: 'bold' }}>
-          {fCurrency(totalPaid ?? total)} {listing?.currency || 'MAD'}
-        </Box>
-      </Stack>
+      {/* "Total Paid" was misleading: nothing is paid online */}
+      <Box sx={{ color: 'text.secondary', typography: 'caption' }}>
+        {t('Paid to the provider at pickup, in MAD.')}
+      </Box>
     </Stack>
   );
 
@@ -93,7 +97,7 @@ export function OrderDetailsItems({
             </Box>
 
             <Box sx={{ width: 130, textAlign: 'right', typography: 'subtitle2' }}>
-              {fCurrency(listing.price)} {listing.currency || 'MAD'} / {listing.per || 'day'}
+              {formatMad(listing.price, lang, currency)} / {t(listing.per || 'Day')}
             </Box>
           </Stack>
         )}

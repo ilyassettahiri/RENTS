@@ -133,10 +133,15 @@ export default function ContactForm() {
             <Stack spacing={2.5}>
               <Grid container spacing={2}>
                 <Grid xs={12} sm={6}>
-                  <RHFTextField name="fullName" label="Full Name" />
+                  <RHFTextField name="fullName" label="Full Name" autoComplete="name" />
                 </Grid>
                 <Grid xs={12} sm={6}>
-                  <RHFTextField name="email" label="Email Address" />
+                  <RHFTextField
+                    name="email"
+                    label="Email Address"
+                    autoComplete="email"
+                    inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
+                  />
                 </Grid>
               </Grid>
 

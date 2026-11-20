@@ -185,3 +185,10 @@
   line-height: 18px;
   color: #454f5b;
 }
+
+/* "≈ 9 €" after the MAD price: lighter so the MAD amount reads first */
+.priceGuide {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.8;
+}
