@@ -23,6 +23,7 @@ import Itenirary from 'src/sections/listing-page/itenirary';
 import ListingForm from 'src/sections/listing-page/listing-form';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
+import ListingBreadcrumbs from 'src/sections/listing-page/listing-breadcrumbs';
 
 
 
@@ -175,6 +176,34 @@ export default function ServicePageView({ params, serviceData: serverData}) {
 
 
                     <Grid xs={12} md={7} lg={8}>
+
+
+
+
+
+
+                      <ListingBreadcrumbs
+
+
+
+
+
+
+                        section="services"
+
+
+
+
+
+
+                        city={String(serviceData?.data?.attributes?.city || 'morocco').trim().toLowerCase().replace(/\s+/g, '-')}
+
+
+
+
+
+
+                      />
 
 
 

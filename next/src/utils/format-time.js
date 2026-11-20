@@ -13,9 +13,11 @@ dayjs.extend(isSameOrBefore);
 
 // ----------------------------------------------------------------------
 
-export function fDate(date, newFormat) {
+// locale (optional): format in that language without touching dayjs's global language.
+export function fDate(date, newFormat, locale) {
   const formatStr = newFormat || 'DD MMM YYYY';
-  return date ? dayjs(date).format(formatStr) : '';
+  if (!date) return '';
+  return locale ? dayjs(date).locale(locale).format(formatStr) : dayjs(date).format(formatStr);
 }
 
 export function fTime(date, newFormat) {

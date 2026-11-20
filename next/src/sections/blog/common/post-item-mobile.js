@@ -4,7 +4,6 @@
 import PropTypes from 'prop-types';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { fDate } from 'src/utils/format-time';
 import Image from 'src/components/image';
 
 import TextMaxLine from 'src/components/text-max-line';
@@ -48,7 +47,7 @@ export default function PostItemMobile({ post, onSiderbar }) {
             {attributes.title}
           </TextMaxLine>
         </Link>
-        <PostTimeBlock createdAt={fDate(attributes.created_at)}  />
+        <PostTimeBlock createdAt={attributes.created_at}  />
       </Stack>
     </Stack>
   );

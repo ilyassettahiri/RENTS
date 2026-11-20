@@ -48,7 +48,7 @@ export default function PostHero({ post }) {
               </Typography>
 
               <Typography variant="caption" sx={{ opacity: 0.72 }}>
-                {fDate(post.attributes.created_at)}
+                {fDate(post.attributes.created_at, undefined, 'en')}
               </Typography>
 
 

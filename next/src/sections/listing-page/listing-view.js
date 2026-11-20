@@ -38,6 +38,7 @@ import ListingForm from './listing-form';
 // so the listing's description, the most unique text on the page, was missing from the HTML.
 import ListingSummary from './listing-summary';
 import Qa from './qa';
+import ListingBreadcrumbs from './listing-breadcrumbs';
 
 
 
@@ -168,6 +169,13 @@ export default function ListingView({ params, listingData: serverData}) {
                     }}
                   >
                     <Box sx={{ gridArea: 'header', minWidth: 0 }}>
+                      <ListingBreadcrumbs
+                        city={String(listingData?.data?.attributes?.city || 'morocco')
+                          .trim()
+                          .toLowerCase()
+                          .replace(/\s+/g, '-')}
+                        category={category}
+                      />
                       <ListingHeader
                         tour={listingData.data}
                         seller={memoizedListingData.seller}

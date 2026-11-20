@@ -22,6 +22,7 @@ import Itenirary from 'src/sections/listing-page/itenirary';
 import ListingForm from 'src/sections/listing-page/listing-form';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
+import ListingBreadcrumbs from 'src/sections/listing-page/listing-breadcrumbs';
 
 import Map from 'src/components/map';
 import ServicesItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton'; // Assuming you have a skeleton for service items
@@ -169,6 +170,34 @@ export default function TourPageView({ params, serviceData: serverData}) {
 
 
                   <Grid xs={12} md={7} lg={8}>
+
+
+
+
+
+
+                    <ListingBreadcrumbs
+
+
+
+
+
+
+                      section="tours"
+
+
+
+
+
+
+                      city={String(serviceData?.data?.attributes?.city || 'morocco').trim().toLowerCase().replace(/\s+/g, '-')}
+
+
+
+
+
+
+                    />
 
 
 

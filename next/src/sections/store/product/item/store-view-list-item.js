@@ -47,8 +47,10 @@ export default function StoreViewListItem({ product, ...other }) {
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-  dayjs.locale(currentLang.value);
-  const formattedDuration = dayjs(new Date(product.attributes.created_at)).fromNow();
+  // Language set on this date only: the global dayjs.locale() leaked into other pages' dates.
+  const formattedDuration = dayjs(new Date(product.attributes.created_at))
+    .locale(currentLang.value)
+    .fromNow();
 
   const { id, category, url, is_favorited, city, title } = product.attributes;
 

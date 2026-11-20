@@ -54,7 +54,7 @@ export default function LandingPostItemCarousel({ post }) {
       >
         <Box sx={{ mx: 'auto', maxWidth: 400 }}>
           <Typography variant="body2" sx={{ color: 'primary.main' }}>
-            {fDate(post.attributes.created_at)}
+            {fDate(post.attributes.created_at, undefined, 'en')}
           </Typography>
 
           <Typography variant="h3" sx={{ mt: 1, mb: 5 }}>

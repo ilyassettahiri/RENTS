@@ -1,5 +1,7 @@
 'use client';
 
+import PropTypes from 'prop-types';
+
 import { useState, useMemo } from "react";
 import CrudService from "src/services/cruds-service";
 
@@ -13,7 +15,7 @@ import Posts from './travel/posts';
 import PostSearchMobile from './common/post-search-mobile';
 import FeaturedPosts from './travel/featured-posts';
 
-export default function BlogView() {
+export default function BlogView({ blogData: initialBlogData }) {
   // Pagination state and posts per page.
   const [page, setPage] = useState(1);
 
@@ -25,6 +27,8 @@ export default function BlogView() {
       console.error('Failed to fetch data:', error);
     },
     keepPreviousData: true,
+    // Page 1 comes from the server: before, the server sent skeletons and no article links.
+    initialData: page === 1 && initialBlogData ? initialBlogData : undefined,
   });
 
   // Extract the articles, total count, and blog categories from the API response.
@@ -95,3 +99,7 @@ export default function BlogView() {
     </>
   );
 }
+
+BlogView.propTypes = {
+  blogData: PropTypes.object,
+};

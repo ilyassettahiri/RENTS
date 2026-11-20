@@ -38,7 +38,7 @@ export default function LandingPostItem({ post }) {
   return (
     <div>
       <Typography variant="caption" sx={{ color: 'primary.main' }}>
-        {fDate(post.attributes.created_at)}
+        {fDate(post.attributes.created_at, undefined, 'en')}
       </Typography>
 
       <Link component={RouterLink} href={`${paths.travel.post}/${post.attributes.url}`} sx={{ color: 'common.white' }}>

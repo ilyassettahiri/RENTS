@@ -16,6 +16,7 @@ import Markdown from 'src/components/markdown';
 
 
 import PostTags from './common/post-tags';
+import ArticleRentalCta from './common/article-rental-cta';
 import PostAuthor from './common/post-author';
 import PostSidebar from './common/post-sidebar';
 
@@ -68,6 +69,7 @@ export default function ArticleView({ params, articleData }) {
             <Grid container >
               <Grid xs={12} md={12}>
                 <Markdown content={article.attributes.content}  />
+                <ArticleRentalCta title={article.attributes.title} tags={article.attributes.tag} />
                 <PostTags tags={article.attributes.tag} />
                 <PostSocialsShare />
                 <Divider sx={{ mt: 8 }} />

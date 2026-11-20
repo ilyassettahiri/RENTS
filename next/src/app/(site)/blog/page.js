@@ -40,7 +40,9 @@ export const metadata = {
 };
 
 async function getBlogsData() {
-  const { data } = await fetchApi('/blogs', null, 600);
+  // Same endpoint and shape as the browser's page 1 (articles, categories, total), so the view
+  // can render the cards on the server instead of loading placeholders.
+  const { data } = await fetchApi('/blogfetsh?include=1', null, 600);
   return data;
 }
 

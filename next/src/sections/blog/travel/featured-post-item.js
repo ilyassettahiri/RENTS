@@ -7,13 +7,12 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import Markdown from 'src/components/markdown';
+import { stripHtml } from 'src/utils/listing-seo';
 import { alpha, useTheme } from '@mui/material/styles';
 import { paths as getPaths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { RouterLink } from 'src/routes/components';
-import { fDate } from 'src/utils/format-time';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 import PostTimeBlock from '../common/post-time-block';
@@ -57,7 +56,7 @@ export default function FeaturedPostItem({ post, largePost }) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(attributes.created_at)}
+          createdAt={attributes.created_at}
 
           sx={{ color: 'inherit', opacity: 0.72 }}
         />
@@ -77,16 +76,13 @@ export default function FeaturedPostItem({ post, largePost }) {
             {attributes.title}
           </TextMaxLine>
         </Link>
-        {largePost && <TextMaxLine sx={{ opacity: 0.48 }}>
-
-
-        <Markdown content={attributes.content}  />
-
-
-
-
-
-          </TextMaxLine>}
+        {/* Short excerpt: the whole article was rendered here (clipped to one line on screen),
+            which put the full text of that article on the blog index too. */}
+        {largePost && (
+          <TextMaxLine sx={{ opacity: 0.48 }}>
+            {stripHtml(attributes.content || '').slice(0, 220)}
+          </TextMaxLine>
+        )}
 
       </Stack>
     </Box>

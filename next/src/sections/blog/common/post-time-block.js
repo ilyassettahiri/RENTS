@@ -16,7 +16,7 @@ export default function PostTimeBlock({ createdAt, duration, sx, ...other }) {
       sx={{ typography: 'caption', color: 'text.disabled', ...sx }}
       {...other}
     >
-      {fDate(createdAt)}
+      {fDate(createdAt, undefined, 'en')}
 
       {duration && (
         <>

@@ -98,7 +98,8 @@ export default function ListingHeader({ tour, seller }) {
   const router = useRouter();
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  dayjs.locale(currentLang.value);
+  // Only the year is needed (same in every language). dayjs.locale() changed the language for the
+  // whole server process, so pages rendered next (e.g. English blog posts) showed French dates.
   const year = dayjs(sellerCreated_at || created_at).format('YYYY');
 
   const handleOpenCall = useCallback((event) => {

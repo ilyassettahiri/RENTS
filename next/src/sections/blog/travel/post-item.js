@@ -11,7 +11,6 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { RouterLink } from 'src/routes/components';
-import { fDate } from 'src/utils/format-time';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 import PostTimeBlock from '../common/post-time-block';
@@ -41,7 +40,7 @@ export default function PostItem({ post }) {
       </Link>
 
       <Stack spacing={1}>
-        <PostTimeBlock createdAt={fDate(attributes.created_at)}  />
+        <PostTimeBlock createdAt={attributes.created_at}  />
         <Link component={RouterLink} href={`${paths.travel.post}/${attributes.url}`} color="inherit">
           <TextMaxLine variant="h5" persistent>
             {attributes.title}
