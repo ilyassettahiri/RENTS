@@ -16,6 +16,8 @@ import { CATEGORIES, PLURAL_TO_SINGULAR, inCityFr } from 'src/utils/listing-seo'
 import BundleIcon from 'src/components/iconify/bundle-icon';
 import CrudService from 'src/services/cruds-service';
 
+import { waLink } from 'src/utils/whatsapp';
+
 import styles from './listing-item.module.css';
 
 // Listing card, rebuilt as plain HTML + CSS (same look as the previous MUI card).
@@ -142,12 +144,11 @@ export default function ListingsItem({ tour }) {
 
   const handleWhatsApp = useCallback(() => {
     // wa.me needs the full international number, digits only.
-    const international = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-    const message = encodeURIComponent(
-      `Hello, I'm contacting you about this listing on RENTS.ma: "${title}" - https://rents.ma${listingHref}`
+    window.open(
+      waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${listingHref}` }),
+      '_blank'
     );
-    window.open(`https://wa.me/${international.replace(/\D/g, '')}?text=${message}`, '_blank');
-  }, [phone, title, listingHref]);
+  }, [phone, title, listingHref, currentLang.value]);
 
   const firstPhoto = images[0]?.picturesmall;
 

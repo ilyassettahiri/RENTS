@@ -43,6 +43,7 @@ import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
+import { waLink } from 'src/utils/whatsapp';
 
 dayjs.extend(relativeTime);
 
@@ -416,14 +417,10 @@ export default function ListingHeader({ tour, seller }) {
             onClick={() => {
               // wa.me needs the international number, digits only. It used the raw phone, so
               // numbers saved as 06... opened WhatsApp on an invalid number.
-              const d = String(phone || '').replace(/\D/g, '');
-              let waNumber = d;
-              if (d.startsWith('00')) waNumber = d.slice(2);
-              else if (/^0\d{9}$/.test(d)) waNumber = `212${d.slice(1)}`;
-              const message = encodeURIComponent(
-                `Hello, I'm contacting you about this listing on RENTS.ma : "${title}" - https://rents.ma${getHref()}`
+              window.open(
+                waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` }),
+                '_blank'
               );
-              window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
             }}
             sx={{
               flex: { xs: 1, sm: 'initial' },

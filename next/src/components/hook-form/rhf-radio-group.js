@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import Radio from '@mui/material/Radio';
@@ -20,6 +21,7 @@ export default function RHFRadioGroup({
   ...other
 }) {
   const { control } = useFormContext();
+  const { t } = useTranslation();
 
   const labelledby = label ? `${name}-${label}` : '';
 
@@ -59,7 +61,7 @@ export default function RHFRadioGroup({
 
           {(!!error || helperText) && (
             <FormHelperText error={!!error} sx={{ mx: 0 }}>
-              {error ? error?.message : helperText}
+              {error ? t(error?.message) : helperText}
             </FormHelperText>
           )}
         </FormControl>

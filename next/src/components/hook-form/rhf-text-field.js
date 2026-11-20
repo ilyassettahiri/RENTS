@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import TextField from '@mui/material/TextField';
@@ -7,6 +8,9 @@ import TextField from '@mui/material/TextField';
 
 export default function RHFTextField({ name, helperText, type, ...other }) {
   const { control } = useFormContext();
+  // Validation messages are English keys: show them in the page language (French pages showed
+  // "Phone number is required"). Missing translations fall back to the English text.
+  const { t } = useTranslation();
 
   return (
     <Controller
@@ -26,7 +30,7 @@ export default function RHFTextField({ name, helperText, type, ...other }) {
             }
           }}
           error={!!error}
-          helperText={error ? error?.message : helperText}
+          helperText={error ? t(error?.message) : helperText}
           {...other}
         />
       )}

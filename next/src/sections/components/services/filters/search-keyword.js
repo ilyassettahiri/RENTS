@@ -26,6 +26,7 @@ export default function SearchKeyword({
   onSubmit,
   placeholder,
   mobileOpen,
+  autoFocus = false,
 
 }) {
   const theme = useTheme();
@@ -89,6 +90,11 @@ export default function SearchKeyword({
       onKeyDown={handleKeyDown}
       ref={autocompleteRef}
       options={Object.keys(keywordCategoryMap)}
+      // Always filter on what was typed. MUI shows every option while the typed text equals the
+      // selected value (true here on every keystroke), so "surf" listed cars, villas and boats.
+      filterOptions={(options) =>
+        typedLower ? options.filter((option) => option.toLowerCase().includes(typedLower)) : options
+      }
       getOptionLabel={(option) => option}
       value={searchKeyword}
       inputValue={inputValue}
@@ -116,6 +122,8 @@ export default function SearchKeyword({
         <TextField
           {...params}
           hiddenLabel
+          // The phone search sheet opened with nothing focused: visitors had to tap the field again.
+          autoFocus={autoFocus}
           placeholder={placeholder}
           variant="standard"
           InputProps={{
@@ -187,6 +195,7 @@ SearchKeyword.propTypes = {
   onSearch: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
   mobileOpen: PropTypes.object,
+  autoFocus: PropTypes.bool,
   placeholder: PropTypes.string,
 
 };

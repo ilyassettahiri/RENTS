@@ -54,7 +54,7 @@ export function OrderDetailsItems({
 
   return (
     <Card>
-      <CardHeader title="Reservation Details" />
+      <CardHeader title={t('Reservation Details')} />
 
       <Scrollbar>
         {listing && (

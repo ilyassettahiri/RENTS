@@ -181,7 +181,8 @@ export default function ServiceSearch({
       {/* Field 1: Large Search Keyword */}
       <Stack spacing={0.75}>
         <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, px: 0.5 }}>
-          {t('Where to?') || 'WHAT ARE YOU LOOKING FOR?'}
+          {/* Was t('Where to?') -> "Où allez-vous ?" above the field for WHAT you are looking for */}
+          {t('What are you looking for?')}
         </Typography>
         <Box
           sx={{
@@ -205,6 +206,7 @@ export default function ServiceSearch({
             placeholder={t('searchPlaceholder') || 'Search rentals, activities...'}
             onSearch={onSearch}
             onSubmit={onSubmit}
+            autoFocus
           />
         </Box>
       </Stack>

@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import Checkbox from '@mui/material/Checkbox';
@@ -12,6 +13,7 @@ import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormCon
 
 export function RHFCheckbox({ name, helperText, ...other }) {
   const { control } = useFormContext();
+  const { t } = useTranslation();
 
   return (
     <Controller
@@ -22,7 +24,7 @@ export function RHFCheckbox({ name, helperText, ...other }) {
           <FormControlLabel control={<Checkbox {...field} checked={field.value} />} {...other} />
 
           {(!!error || helperText) && (
-            <FormHelperText error={!!error}>{error ? error?.message : helperText}</FormHelperText>
+            <FormHelperText error={!!error}>{error ? t(error?.message) : helperText}</FormHelperText>
           )}
         </div>
       )}
@@ -39,6 +41,7 @@ RHFCheckbox.propTypes = {
 
 export function RHFMultiCheckbox({ row, name, label, options, spacing, helperText, sx, ...other }) {
   const { control } = useFormContext();
+  const { t } = useTranslation();
 
   const getSelected = (selectedItems, item) =>
     selectedItems.includes(item)
@@ -93,7 +96,7 @@ export function RHFMultiCheckbox({ row, name, label, options, spacing, helperTex
 
           {(!!error || helperText) && (
             <FormHelperText error={!!error} sx={{ mx: 0 }}>
-              {error ? error?.message : helperText}
+              {error ? t(error?.message) : helperText}
             </FormHelperText>
           )}
         </FormControl>

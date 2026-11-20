@@ -208,7 +208,7 @@ export default function ReviewNewForm({ open, onClose, category, url, ...other }
               />
               {!!errors.rating && (
                 <FormHelperText error sx={{ mt: 1 }}>
-                  {errors.rating?.message}
+                  {errors.rating?.message && t(errors.rating.message)}
                 </FormHelperText>
               )}
             </Box>

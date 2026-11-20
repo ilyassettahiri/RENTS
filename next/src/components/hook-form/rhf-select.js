@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
@@ -23,6 +24,7 @@ export function RHFSelect({
   ...other
 }) {
   const { control } = useFormContext();
+  const { t } = useTranslation();
 
   return (
     <Controller
@@ -48,7 +50,7 @@ export function RHFSelect({
             sx: { textTransform: 'capitalize' },
           }}
           error={!!error}
-          helperText={error ? error?.message : helperText}
+          helperText={error ? t(error?.message) : helperText}
           {...other}
         >
           {children}
@@ -80,6 +82,7 @@ export function RHFMultiSelect({
   ...other
 }) {
   const { control } = useFormContext();
+  const { t } = useTranslation();
 
   const renderValues = (selectedIds) => {
     const selectedItems = options.filter((item) => selectedIds.includes(item.value));
@@ -132,7 +135,7 @@ export function RHFMultiSelect({
           </Select>
 
           {(!!error || helperText) && (
-            <FormHelperText error={!!error}>{error ? error?.message : helperText}</FormHelperText>
+            <FormHelperText error={!!error}>{error ? t(error?.message) : helperText}</FormHelperText>
           )}
         </FormControl>
       )}

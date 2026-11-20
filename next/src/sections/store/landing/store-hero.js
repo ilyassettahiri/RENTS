@@ -20,6 +20,8 @@ import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
+import { waLink } from 'src/utils/whatsapp';
+
 import styles from './store-hero.module.css';
 
 // Store banner, rebuilt as plain HTML + CSS (same look as the previous MUI banner).
@@ -101,11 +103,7 @@ export default function StoreHero({ StoreData }) {
   // wa.me needs the full international number, digits only (the old code built it but
   // then used the raw number).
   const handleWhatsApp = () => {
-    const international = phone.startsWith('+') ? phone : `+212${phone.replace(/^0/, '')}`;
-    const message = encodeURIComponent(
-      `Hello, I'm contacting you about your store on RENTS.ma : "${name}" - ${storeUrl}`
-    );
-    window.open(`https://wa.me/${international.replace(/\D/g, '')}?text=${message}`, '_blank');
+    window.open(waLink({ phone, lang: currentLang.value, kind: 'store', name, url: storeUrl }), '_blank');
   };
 
   const shareText = encodeURIComponent(`${name} - RENTS.ma`);

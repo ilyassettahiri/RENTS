@@ -19,15 +19,10 @@ import { fDate } from 'src/utils/format-time';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import Iconify from 'src/components/iconify';
 
+import { waNumber } from 'src/utils/whatsapp';
+
 import ThankYouInfo from './thank-you-info';
 
-// wa.me needs the international number, digits only (06... -> 2126...)
-const waNumber = (phone) => {
-  const d = String(phone || '').replace(/\D/g, '');
-  if (d.startsWith('00')) return d.slice(2);
-  if (/^0\d{9}$/.test(d)) return `212${d.slice(1)}`;
-  return d;
-};
 
 export default function ThankYouSummary({ reservation }) {
   const router = useRouter();
@@ -166,6 +161,8 @@ export default function ThankYouSummary({ reservation }) {
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
               {t('{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
                 name: attributes.seller.name || t('The rental provider'),
+                // React escapes text itself; i18next's escaping showed "Surf &amp; Ride"
+                interpolation: { escapeValue: false },
               })}
             </Typography>
             {attributes.seller.address && (
@@ -178,7 +175,8 @@ export default function ThankYouSummary({ reservation }) {
               <Button
                 variant="contained"
                 href={`https://wa.me/${waNumber(attributes.seller.phone)}?text=${encodeURIComponent(
-                  t('Hello, I just booked "{{title}}" on RENTS.ma (booking #{{id}}).', { title: attributes.title, id: reservation.id })
+                  // escapeValue false: titles with "&" were sent to the seller as "&amp;"
+                  t('Hello, I just booked "{{title}}" on RENTS.ma (booking #{{id}}).', { title: attributes.title, id: reservation.id, interpolation: { escapeValue: false } })
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

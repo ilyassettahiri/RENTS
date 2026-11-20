@@ -98,10 +98,12 @@ export default function DashboardPersonalView() {
       .email('Invalid email address')
       .max(255, 'Email address cannot exceed 255 characters'),
     phoneNumber: Yup.string()
+            // "00212 6…" is the same as "+212 6…": accept it.
+            .transform((value) => (typeof value === 'string' ? value.trim().replace(/^00(?=\d)/, '+') : value))
             .required('Phone number is required')
             .matches(
               /^\+[\d\s()-]{7,20}$/,
-              'Phone number must include country code (e.g., +49 1512 3456789)'
+              'Add your country code, e.g. +212 612 345 678'
             )
             .test('digit-count', 'Phone number must contain between 8 and 15 digits', (value) => {
               if (!value) return false;

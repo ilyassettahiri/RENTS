@@ -10,6 +10,8 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
+import { useTranslate } from 'src/locales/use-locales';
+import { waNumber } from 'src/utils/whatsapp';
 
 const STATUS_COLOR_MAP = {
   active: 'info',
@@ -25,25 +27,37 @@ const STATUS_COLOR_MAP = {
   pending: 'warning',
 };
 
-// wa.me needs the number in international form without "+" or spaces (06... -> 2126...)
-const waNumber = (phone) => {
-  const d = String(phone || '').replace(/\D/g, '');
-  if (d.startsWith('00')) return d.slice(2);
-  if (/^0\d{9}$/.test(d)) return `212${d.slice(1)}`;
-  return d;
+// Customer-facing labels for the stored values ("upcoming", "ondelivery"…), translated below.
+const STATUS_LABELS = {
+  pending: 'Pending',
+  upcoming: 'Upcoming',
+  starting_today: 'Starting today',
+  active: 'In progress',
+  ending_today: 'Ending today',
+  overdue: 'Overdue',
+  completed: 'Completed',
+  paid: 'Completed',
+  archived: 'Archived',
+  cancelled: 'Cancelled',
+  canceled: 'Cancelled',
+  rejected: 'Declined',
 };
+const PAYMENT_LABELS = { ondelivery: 'Pay at pickup', cash: 'Pay at pickup', creditcard: 'Card' };
 
-export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
+
+export function OrderDetailsInfo({ customer, seller, paymentMethod, status, listingTitle, reservationId }) {
   const statusKey = (status || 'pending').toLowerCase();
   const chipColor = STATUS_COLOR_MAP[statusKey] || 'default';
+  // Labels were English only on French pages
+  const { t } = useTranslate();
 
   const renderCustomer = (
     <>
-      <CardHeader title="Customer Details" />
+      <CardHeader title={t('Customer Details')} />
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Full Name
+            {t('Full Name')}
           </Box>
           <Typography variant="subtitle2">
             {customer?.first_name} {customer?.last_name}
@@ -52,14 +66,14 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
 
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Email
+            {t('Email')}
           </Box>
           {customer?.email || '-'}
         </Stack>
 
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Phone
+            {t('Phone')}
           </Box>
           {customer?.phone || '-'}
         </Stack>
@@ -67,7 +81,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
         {customer?.city && (
           <Stack direction="row" alignItems="center">
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-              City
+              {t('City')}
             </Box>
             {customer.city}
           </Stack>
@@ -80,19 +94,19 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
   // this page from the pickup reminder; it showed only the owner's name and a plain number)
   const renderSeller = (
     <>
-      <CardHeader title="Rental Provider" />
+      <CardHeader title={t('Rental Provider')} />
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Host / Agency
+            {t('Host / Agency')}
           </Box>
-          <Typography variant="subtitle2">{seller?.name || 'Partner Host'}</Typography>
+          <Typography variant="subtitle2">{seller?.name || t('Rental provider')}</Typography>
         </Stack>
 
         {seller?.phone && (
           <Stack direction="row" alignItems="center">
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-              Contact
+              {t('Contact')}
             </Box>
             <Box component="a" href={`tel:${seller.phone.replace(/\s/g, '')}`} sx={{ color: 'inherit' }}>
               {seller.phone}
@@ -103,7 +117,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
         {seller?.address && (
           <Stack direction="row" alignItems="flex-start">
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-              Pickup
+              {t('Pickup')}
             </Box>
             <Box
               component="a"
@@ -121,7 +135,15 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
           <Stack direction="row" spacing={1} sx={{ pt: 0.5 }}>
             <Box
               component="a"
-              href={`https://wa.me/${waNumber(seller.phone)}`}
+              // Opened an empty chat: say which booking it is about, in the customer's language.
+              href={`https://wa.me/${waNumber(seller.phone)}?text=${encodeURIComponent(
+                t('Hello, I am contacting you about my booking "{{title}}" on RENTS.ma (booking #{{id}}).', {
+                  title: listingTitle || '',
+                  id: reservationId || '',
+                  // titles with "&" were sent as "&amp;"
+                  interpolation: { escapeValue: false },
+                })
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, px: 1.5, py: 0.75, borderRadius: 1, bgcolor: '#25D366', color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}
@@ -133,7 +155,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
               href={`tel:${seller.phone.replace(/\s/g, '')}`}
               sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, px: 1.5, py: 0.75, borderRadius: 1, border: '1px solid', borderColor: 'divider', color: 'text.primary', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}
             >
-              <Iconify icon="solar:phone-bold" width={16} /> Call
+              <Iconify icon="solar:phone-bold" width={16} /> {t('Call')}
             </Box>
           </Stack>
         )}
@@ -144,10 +166,10 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
   const renderPayment = (
     <>
       <CardHeader
-        title="Payment & Status"
+        title={t('Payment & Status')}
         action={
           <Chip
-            label={status || 'pending'}
+            label={t(STATUS_LABELS[statusKey] || status || 'Pending')}
             color={chipColor}
             size="small"
             variant="soft"
@@ -158,11 +180,11 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status }) {
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            Method
+            {t('Method')}
           </Box>
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Iconify icon="carbon:credit-card" width={20} />
-            <Box sx={{ textTransform: 'capitalize' }}>{paymentMethod || 'Direct Payment'}</Box>
+            <Iconify icon="solar:wallet-money-bold-duotone" width={20} />
+            <Box>{t(PAYMENT_LABELS[String(paymentMethod || '').toLowerCase()] || paymentMethod || 'Pay at pickup')}</Box>
           </Stack>
         </Stack>
       </Stack>
@@ -198,5 +220,7 @@ OrderDetailsInfo.propTypes = {
     address: PropTypes.string,
   }),
   paymentMethod: PropTypes.string,
+  listingTitle: PropTypes.string,
+  reservationId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   status: PropTypes.string,
 };

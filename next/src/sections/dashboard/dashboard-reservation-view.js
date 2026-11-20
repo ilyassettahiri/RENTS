@@ -76,7 +76,7 @@ export default function DashboardReservationPage({ params }) {
   if (orderError || !reservationData) {
     return (
       <Typography variant="h6" color="error" sx={{ mt: 3, textAlign: 'center' }}>
-        Failed to load reservation details. Please try again.
+        {t('Failed to load reservation details. Please try again.')}
       </Typography>
     );
   }
@@ -126,6 +126,8 @@ export default function DashboardReservationPage({ params }) {
             seller={reservationData.seller}
             paymentMethod={reservationData.paymentMethod}
             status={reservationData.status}
+            listingTitle={reservationData.listing?.title}
+            reservationId={reservationData.id}
           />
 
           {/* Customers could not cancel at all (only the seller could) */}
