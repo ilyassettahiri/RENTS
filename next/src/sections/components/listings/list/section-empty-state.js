@@ -13,7 +13,7 @@ import { useTranslate } from 'src/locales/use-locales';
 
 // Shown on section pages (tours, activities, services) that have nothing listed yet. Before, the
 // page showed "0 results found" and nothing else: a dead end reached from the main menu.
-export default function SectionEmptyState({ title }) {
+export default function SectionEmptyState({ title, description }) {
   const { t, currentLang } = useTranslate();
   const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
 
@@ -31,7 +31,7 @@ export default function SectionEmptyState({ title }) {
         {title || t('Nothing listed here yet')}
       </Typography>
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
-        {t('Local partners are adding new offers. Meanwhile, these rentals are available now:')}
+        {description || t('Local partners are adding new offers. Meanwhile, these rentals are available now:')}
       </Typography>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
@@ -58,4 +58,5 @@ export default function SectionEmptyState({ title }) {
 
 SectionEmptyState.propTypes = {
   title: PropTypes.string,
+  description: PropTypes.string,
 };

@@ -23,6 +23,7 @@ import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import CrudService from "src/services/cruds-service";
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
@@ -43,6 +44,7 @@ import HomeHero from './home-hero';
 
 
 import ListingList from '../components/listings/list/listings-list';
+import SectionEmptyState from '../components/listings/list/section-empty-state';
 
 
 
@@ -356,9 +358,47 @@ export default function HomeViewCity({ listingData, params, heroTitle }) {
 
         <Stack sx={{ py: 4,   }}/>
 
-
+        {/* A search looked like the normal page (no "results for", no way back), and no match
+            showed an empty area. */}
+        {getsearchKeyword && (
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            flexWrap="wrap"
+            gap={1}
+            sx={{ mb: 4 }}
+          >
+            <Typography variant="h6" component="p">
+              {t('Results for "{{keyword}}"', { keyword: getsearchKeyword, interpolation: { escapeValue: false } })}
+              {!isLoading && homeData?.pagination?.total != null && (
+                <Typography component="span" variant="body2" sx={{ color: 'text.secondary', ml: 1 }}>
+                  · {homeData.pagination.total === 1
+                    ? t('1 rental')
+                    : t('{{count}} rentals', { count: homeData.pagination.total })}
+                </Typography>
+              )}
+            </Typography>
+            <Button
+              variant="outlined"
+              size="small"
+              onClick={() => router.push(`${paths.home}/${city}`)}
+              sx={{ textTransform: 'none' }}
+            >
+              {t('Clear search')}
+            </Button>
+          </Stack>
+        )}
 
         <ListingList tours={InitialListings} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+          emptyState={
+            getsearchKeyword ? (
+              <SectionEmptyState
+                title={t('No rentals match "{{keyword}}"', { keyword: getsearchKeyword, interpolation: { escapeValue: false } })}
+                description={t('Try another word, or choose one of these popular rentals:')}
+              />
+            ) : null
+          }
 
           pagination={homeData?.pagination}
           onPageChange={setCurrentPage}

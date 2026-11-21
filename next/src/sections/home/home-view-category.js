@@ -26,7 +26,9 @@ import Stack from '@mui/material/Stack';
 
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
+import Button from '@mui/material/Button';
 import { EmptyContent } from 'src/components/empty-content';
+import SectionEmptyState from 'src/sections/components/listings/list/section-empty-state';
 
 
 
@@ -331,7 +333,32 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
     <ProductFiltersResult filters={filters} totalResults={dataFiltered.length} />
   );
 
-  const renderNotFound = <EmptyContent filled sx={{ py: 10 }} />;
+  // Was "No data found" (English, also on French pages) with no way forward, whatever the cause.
+  let renderNotFound;
+  if (notFound) {
+    // Filters (price, rating) exclude every listing: offer to clear them
+    renderNotFound = (
+      <EmptyContent
+        filled
+        sx={{ py: 10 }}
+        title={t('No rentals match these filters')}
+        action={
+          <Button variant="contained" onClick={filters.onResetState} sx={{ mt: 2, textTransform: 'none' }}>
+            {t('Clear Filters')}
+          </Button>
+        }
+      />
+    );
+  } else if (getsearchKeyword) {
+    renderNotFound = (
+      <SectionEmptyState
+        title={t('No rentals match "{{keyword}}"', { keyword: getsearchKeyword, interpolation: { escapeValue: false } })}
+        description={t('Try another word, or choose one of these popular rentals:')}
+      />
+    );
+  } else {
+    renderNotFound = <SectionEmptyState />;
+  }
 
 
 

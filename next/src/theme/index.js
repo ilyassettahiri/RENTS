@@ -24,22 +24,26 @@ export default function ThemeProvider({ children }) {
 
   const presets = createPresets(settings.themeColorPresets);
 
+  // Always light: the pages' own CSS (cards, listing page, footer) is light-only, so dark mode
+  // gave white text on white backgrounds. Visitors who had switched it on are reset too.
+  const themeMode = 'light';
+
   const memoizedValue = useMemo(
     () => ({
       palette: {
-        ...palette(settings.themeMode),
+        ...palette(themeMode),
         ...presets.palette,
       },
       customShadows: {
-        ...customShadows(settings.themeMode),
+        ...customShadows(themeMode),
         ...presets.customShadows,
       },
       direction: settings.themeDirection,
-      shadows: shadows(settings.themeMode),
+      shadows: shadows(themeMode),
       shape: { borderRadius: 8 },
       typography,
     }),
-    [settings.themeMode, settings.themeDirection, presets.palette, presets.customShadows]
+    [themeMode, settings.themeDirection, presets.palette, presets.customShadows]
   );
 
   const theme = createTheme(memoizedValue);

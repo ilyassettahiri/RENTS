@@ -52,6 +52,8 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 // Cards render on the server so visitors and Google see the listings in the first HTML
 // (before, ssr:false sent only 8 grey placeholder boxes). Same as the homepage and category pages.
 import ListingList from 'src/sections/components/listings/list/listings-list';
+import Button from '@mui/material/Button';
+import SectionEmptyState from 'src/sections/components/listings/list/section-empty-state';
 
 
 const categories = [
@@ -105,7 +107,7 @@ export default function ToursListViewCity({ listingData, params, heroTitle }) {
   const router = useRouter();
 
 
-    const { currentLang } = useTranslate();
+    const { currentLang, t: translate } = useTranslate();
 
 
   const paths = getPaths(currentLang.value);
@@ -212,7 +214,21 @@ export default function ToursListViewCity({ listingData, params, heroTitle }) {
     <ProductFiltersResult filters={filters} totalResults={dataFiltered.length} />
   );
 
-  const renderNotFound = <EmptyContent filled sx={{ py: 10 }} />;
+  // "No data found" alone was a dead end: clear the filters, or suggest rentals when empty
+  const renderNotFound = notFound ? (
+    <EmptyContent
+      filled
+      sx={{ py: 10 }}
+      title="No rentals match these filters"
+      action={
+        <Button variant="contained" onClick={filters.onResetState} sx={{ mt: 2, textTransform: 'none' }}>
+          {translate('Clear Filters')}
+        </Button>
+      }
+    />
+  ) : (
+    <SectionEmptyState title={translate('No tours listed yet')} />
+  );
 
 
 

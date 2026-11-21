@@ -711,5 +711,13 @@
   "Card": "Carte",
   "Failed to load reservation details. Please try again.": "Impossible de charger la réservation. Veuillez réessayer.",
   "Hello, I am contacting you about my booking \"{{title}}\" on RENTS.ma (booking #{{id}}).": "Bonjour, je vous contacte au sujet de ma réservation « {{title}} » sur RENTS.ma (réservation n°{{id}}).",
-  "What are you looking for?": "Que cherchez-vous ?"
+  "What are you looking for?": "Que cherchez-vous ?",
+  "Results for \"{{keyword}}\"": "Résultats pour « {{keyword}} »",
+  "{{count}} rentals": "{{count}} locations",
+  "Clear search": "Effacer la recherche",
+  "No rentals match \"{{keyword}}\"": "Aucune location ne correspond à « {{keyword}} »",
+  "1 rental": "1 location",
+  "Try another word, or choose one of these popular rentals:": "Essayez un autre mot, ou choisissez l'une de ces locations populaires :",
+  "No rentals match these filters": "Aucune location ne correspond à ces filtres",
+  "No data found": "Aucun résultat"
 }

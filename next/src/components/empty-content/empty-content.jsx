@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import { alpha } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
@@ -18,6 +19,10 @@ export function EmptyContent({
   title = 'No data found',
   ...other
 }) {
+  // The default "No data found" was shown in English on French pages. Titles already translated by
+  // the caller are returned unchanged (no matching key).
+  const { t } = useTranslation();
+
   return (
     <Stack
       flexGrow={1}
@@ -50,7 +55,8 @@ export function EmptyContent({
       >
         <Box
           component="img"
-          alt="empty content"
+          // Decorative: the title says it ("empty content" was read out by screen readers)
+          alt=""
           src={imgUrl || `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/empty/ic-content.svg`}
           sx={{ width: 1, maxWidth: 120, ...slotProps?.img }}
         />
@@ -67,7 +73,7 @@ export function EmptyContent({
             ...slotProps?.title,
           }}
         >
-          {title}
+          {t(title)}
         </Typography>
       )}
 
@@ -82,7 +88,7 @@ export function EmptyContent({
             ...slotProps?.description,
           }}
         >
-          {description}
+          {typeof description === 'string' ? t(description) : description}
         </Typography>
       )}
 

@@ -16,8 +16,6 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemButton from '@mui/material/ListItemButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Switch from '@mui/material/Switch';
 import { alpha } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
@@ -25,7 +23,6 @@ import { paths as getPaths } from 'src/routes/paths';
 import { useRouter, useActiveLink } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { AuthContext } from 'src/context/AuthContextProvider';
-import { useSettingsContext } from 'src/components/settings/context';
 
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
@@ -41,7 +38,6 @@ export default function Nav({ open, onClose }) {
   const authContext = useContext(AuthContext);
   const router = useRouter();
   const queryClient = useQueryClient();
-  const settings = useSettingsContext();
 
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
@@ -238,41 +234,7 @@ export default function Nav({ open, onClose }) {
 
       <Divider sx={{ borderStyle: 'dashed', my: 1 }} />
 
-      {/* Dark/Light Theme Toggle */}
-      <Paper
-        elevation={0}
-        onClick={() => settings.onUpdate('themeMode', settings.themeMode === 'dark' ? 'light' : 'dark')}
-        sx={{
-          p: 1.5,
-          my: 1,
-          borderRadius: 2,
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
-          transition: 'all 0.2s ease-in-out',
-          '&:hover': {
-            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.14),
-          },
-        }}
-      >
-        <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Iconify
-            icon={settings.themeMode === 'dark' ? 'carbon:moon' : 'carbon:sun'}
-            width={20}
-            sx={{ color: settings.themeMode === 'dark' ? 'warning.main' : 'primary.main' }}
-          />
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
-            {settings.themeMode === 'dark' ? t('DarkMode') : t('LightMode')}
-          </Typography>
-        </Stack>
-        <Switch
-          size="small"
-          checked={settings.themeMode === 'dark'}
-          onChange={() => settings.onUpdate('themeMode', settings.themeMode === 'dark' ? 'light' : 'dark')}
-        />
-      </Paper>
+      {/* The dark/light switch was removed: dark mode made most pages unreadable */}
 
       {/* Logout */}
       <ListItemButton
