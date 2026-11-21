@@ -723,5 +723,8 @@
   "Invalid discount code.": "Code promo invalide.",
   "Discount code not applicable to this listing.": "Ce code promo ne s'applique pas à cette annonce.",
   "This code needs a minimum booking amount.": "Ce code nécessite un montant minimum de réservation.",
-  "This code could not be applied.": "Ce code n'a pas pu être appliqué."
+  "This code could not be applied.": "Ce code n'a pas pu être appliqué.",
+  "The pickup date is in the past. Please choose new dates.": "La date de prise en charge est passée. Veuillez choisir de nouvelles dates.",
+  "These dates are outside the period this listing can be rented.": "Ces dates sont en dehors de la période de location de cette annonce.",
+  "This listing is currently unavailable.": "Cette annonce n'est pas disponible pour le moment."
 }

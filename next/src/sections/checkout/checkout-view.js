@@ -252,6 +252,11 @@ export default function CheckoutView({ params }) {
       let message = t('Your booking could not be completed. Please check your details and try again.');
       if (error?.code === 'dates_unavailable') {
         message = t('These dates are no longer available for this listing. Please choose other dates.');
+      } else if (error?.code === 'listing_unavailable') {
+        // The seller paused the listing: said "check your details", as if the form were wrong
+        message = t('This listing is currently unavailable.');
+      } else if (error?.code === 'dates_invalid') {
+        message = t(error.message || 'These dates are no longer available for this listing. Please choose other dates.');
       } else if (error?.code === 'discount_invalid') {
         message = t(error.message || 'This code could not be applied.');
       }

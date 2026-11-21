@@ -489,6 +489,9 @@ class CrudService {
     };
 
     // Listing Review
+    // Can the signed-in user review this listing? (asked before opening the form)
+    getReviewEligibility = async (category, url) => HttpService.get(`reviews/${category}/${url}/eligibility`);
+
     createReview = async (payload,category, url) => {
       const endpoint = `reviews/${category}/${url}`;
       return HttpService.post(endpoint, payload);

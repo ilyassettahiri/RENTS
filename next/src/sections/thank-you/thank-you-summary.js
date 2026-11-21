@@ -84,7 +84,7 @@ export default function ThankYouSummary({ reservation }) {
                     {t('Pick-up Date')}
                   </Typography>
                   <Typography variant="subtitle2" fontWeight="bold">
-                    {fDate(attributes.reservationstart)}
+                    {fDate(attributes.reservationstart, undefined, lang)}
                   </Typography>
                 </Box>
               </Stack>
@@ -120,7 +120,7 @@ export default function ThankYouSummary({ reservation }) {
                     {t('Drop-off Date')}
                   </Typography>
                   <Typography variant="subtitle2" fontWeight="bold">
-                    {fDate(attributes.reservationsend)}
+                    {fDate(attributes.reservationsend, undefined, lang)}
                   </Typography>
                 </Box>
               </Stack>

@@ -21,6 +21,37 @@ class DetailListingFrontController extends JsonApiController
 {
 
 
+    /**
+     * Booking of this user for this listing that can still be reviewed (1 review per booking).
+     */
+    private function eligibleReservation(Listing $listing, $userId)
+    {
+        return Reservation::where('listing_id', $listing->id)
+            ->where('user_id', $userId)
+            ->whereIn('status', ['completed', 'paid', 'active'])
+            ->whereDoesntHave('review')
+            ->latest()
+            ->first();
+    }
+
+    /**
+     * Can the signed-in user review this listing? Asked before the form opens: people without a
+     * completed booking used to write a whole review and only then get refused.
+     */
+    public function reviewEligibility(Request $request, $category, $url)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['can_review' => false, 'reason' => 'login'], 401);
+        }
+
+        $listing = Listing::where('category', $category)->where('url', $url)->firstOrFail();
+
+        return response()->json([
+            'can_review' => (bool) $this->eligibleReservation($listing, $user->id),
+        ]);
+    }
+
     public function createReview(Request $request, $category, $url)
     {
         $user = Auth::user();
@@ -43,14 +74,8 @@ class DetailListingFrontController extends JsonApiController
             ->where('url', $url)
             ->firstOrFail();
 
-        // 4. Verify Completed Booking Eligibility
-        // Checks if user has a reservation for this listing that is finished and not yet reviewed
-        $eligibleReservation = Reservation::where('listing_id', $listing->id)
-            ->where('user_id', $user->id)
-            ->whereIn('status', ['completed', 'paid', 'active'])
-            ->whereDoesntHave('review') // Guarantees 1 review per reservation
-            ->latest()
-            ->first();
+        // 4. Verify Completed Booking Eligibility (same rule as reviewEligibility below)
+        $eligibleReservation = $this->eligibleReservation($listing, $user->id);
 
         if (!$eligibleReservation) {
             return response()->json([

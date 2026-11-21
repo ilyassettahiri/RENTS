@@ -106,9 +106,9 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
             sx={{ textTransform: 'capitalize' }}
           />
         </TableCell>
-        <TableCell onClick={handleRowClick}>{fDate(row.reservationstart)}</TableCell>
-        <TableCell onClick={handleRowClick}>{fDate(row.reservationsend)}</TableCell> {/* Display reservationsend as date */}
-        <TableCell onClick={handleRowClick}>{fDate(row.created_at)}</TableCell>
+        <TableCell onClick={handleRowClick}>{fDate(row.reservationstart, undefined, currentLang.value)}</TableCell>
+        <TableCell onClick={handleRowClick}>{fDate(row.reservationsend, undefined, currentLang.value)}</TableCell> {/* Display reservationsend as date */}
+        <TableCell onClick={handleRowClick}>{fDate(row.created_at, undefined, currentLang.value)}</TableCell>
 
         <TableCell align="right" padding="none">
           <IconButton onClick={handleOpen} aria-label="Open overflow-menu-vertical">

@@ -1,6 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
+import { useTranslate } from 'src/locales/use-locales';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Avatar from '@mui/material/Avatar';
@@ -8,6 +9,7 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 
 export default function ThankYouInfo({ reservation }) {
+  const { t } = useTranslate();
   if (!reservation?.attributes) return null;
 
   const { title, picture, category } = reservation.attributes;
@@ -30,7 +32,8 @@ export default function ThankYouInfo({ reservation }) {
         <Stack spacing={0.5} sx={{ minWidth: 0, flexGrow: 1 }}>
           <Box>
             <Chip
-              label={category || 'Rental'}
+              // Raw key ("MOTORCYCLES") on French pages: translate the category name
+              label={t(category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Rental')}
               size="small"
               variant="soft"
 

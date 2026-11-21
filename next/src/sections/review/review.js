@@ -5,6 +5,9 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import Alert from '@mui/material/Alert';
+import CrudService from 'src/services/cruds-service';
+import { useTranslate } from 'src/locales/use-locales';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useAuthDialog from 'src/hooks/use-authdialog';
@@ -24,6 +27,24 @@ export default function Review({ category, url, reviews, seller }) {
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const { isAuthenticated } = useContext(AuthContext);
   const sectionRef = useRef(null);
+  const { t } = useTranslate();
+  // Shown instead of the form to people who can't review yet (they used to write a whole review
+  // and only then get refused).
+  const [notEligible, setNotEligible] = useState(false);
+
+  const openIfEligible = useCallback(async () => {
+    try {
+      const response = await CrudService.getReviewEligibility(category, url);
+      if (response?.can_review === false) {
+        setNotEligible(true);
+        return;
+      }
+    } catch (err) {
+      // Check unavailable: open the form, the server still validates on submit.
+    }
+    setNotEligible(false);
+    formOpen.onTrue();
+  }, [category, url, formOpen]);
   const autoOpened = useRef(false);
 
   // Link from the "How was your rental?" email: .../listing#write-review scrolls to the reviews
@@ -33,7 +54,7 @@ export default function Review({ category, url, reviews, seller }) {
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (isAuthenticated && !autoOpened.current) {
       autoOpened.current = true;
-      formOpen.onTrue();
+      openIfEligible();
     }
   }, [isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -43,9 +64,9 @@ export default function Review({ category, url, reviews, seller }) {
 
   const handleOpenReview = useCallback(() => {
     requireAuth(() => {
-      formOpen.onTrue();
+      openIfEligible();
     });
-  }, [requireAuth, formOpen]);
+  }, [requireAuth, openIfEligible]);
 
   return (
     <Box component="section" id="reviews" ref={sectionRef} sx={{ mt: 15, scrollMarginTop: 96 }}>
@@ -72,6 +93,11 @@ export default function Review({ category, url, reviews, seller }) {
               reviewNumber={reviewList.length}
             />
 
+            {notEligible && (
+              <Alert severity="info" onClose={() => setNotEligible(false)} sx={{ mb: 3 }}>
+                {t('Only verified customers who have completed a booking for this item can leave a review.')}
+              </Alert>
+            )}
             <ReviewList reviews={reviewList} category={category} url={url} />
           </Grid>
         </Grid>

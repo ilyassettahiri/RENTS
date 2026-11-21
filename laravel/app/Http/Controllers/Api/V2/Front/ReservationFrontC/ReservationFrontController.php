@@ -328,7 +328,7 @@ class ReservationFrontController extends Controller
             'city'             => 'nullable|string|max:100',
             'fullAddress'      => 'required|string|max:255',
             'email'            => 'required|email|max:255',
-            'guests'           => 'required|integer',
+            'guests'           => 'required|integer|min:1|max:50', // was any integer (0, -3, 999…)
             'phoneNumber'      => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
             'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
@@ -352,6 +352,26 @@ class ReservationFrontController extends Controller
                 'message' => 'This listing is currently unavailable.',
                 'code'    => 'listing_unavailable',
             ], 409);
+        }
+
+        // 📅 Dates the calendar already prevents, checked here too (an old checkout tab could send
+        // a pickup in the past, which was saved and marked "active" at once). Before any user,
+        // customer or email is created.
+        $requestedStart = Carbon::parse($validatedData['reservationstart'])->toDateString();
+        $requestedEnd   = Carbon::parse($validatedData['reservationsend'])->toDateString();
+        if ($requestedStart < now()->toDateString()) {
+            return response()->json([
+                'message' => 'The pickup date is in the past. Please choose new dates.',
+                'code'    => 'dates_invalid',
+            ], 422);
+        }
+        $windowStart = $listing->startdate ? Carbon::parse($listing->startdate)->toDateString() : null;
+        $windowEnd   = $listing->enddate ? Carbon::parse($listing->enddate)->toDateString() : null;
+        if (($windowStart && $requestedStart < $windowStart) || ($windowEnd && $requestedEnd > $windowEnd)) {
+            return response()->json([
+                'message' => 'These dates are outside the period this listing can be rented.',
+                'code'    => 'dates_invalid',
+            ], 422);
         }
 
         // 🚫 Double-booking guard (quick check): refuse before creating any guest user, customer

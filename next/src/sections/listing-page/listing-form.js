@@ -114,9 +114,21 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
   }, []);
 
   // Numeric person handlers
+  // Persons were unlimited here ("+" bypassed the counter's maximum): a scooter could be booked
+  // for 30 people. Cap by the listing's own capacity, 2 on scooters/motorcycles, 20 otherwise.
+  const maxGuests = useMemo(() => {
+    const specs = attributes.specifications || {};
+    const capacity = [specs.seats, specs.passengers, specs.capacity]
+      .map((v) => parseInt(v, 10))
+      .find((n) => Number.isFinite(n) && n > 0);
+    if (capacity) return Math.min(capacity, 50);
+    if (['motorcycles', 'scooters'].includes(attributes.category)) return 2;
+    return 20;
+  }, [attributes.specifications, attributes.category]);
+
   const handleIncrementGuests = useCallback(() => {
-    setGuests((prev) => prev + 1);
-  }, []);
+    setGuests((prev) => Math.min(maxGuests, prev + 1));
+  }, [maxGuests]);
 
   const handleDecreaseGuests = useCallback(() => {
     setGuests((prev) => Math.max(1, prev - 1));
@@ -243,7 +255,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                   onIncrementGuests={handleIncrementGuests}
                   onChangeGuests={handleChangeGuests}
                   minGuests={1}
-                  maxGuests={20}
+                  maxGuests={maxGuests}
                 />
               </Box>
             </Box>
@@ -342,6 +354,7 @@ ListingForm.propTypes = {
       title: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
       category: PropTypes.string.isRequired,
+      specifications: PropTypes.object,
       url: PropTypes.string.isRequired,
       per: PropTypes.string.isRequired,
       startdate: PropTypes.string.isRequired,

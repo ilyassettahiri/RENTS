@@ -89,7 +89,7 @@ export function OrderDetailsItems({
             <Box sx={{ typography: 'body2', color: 'text.secondary', px: 2 }}>
               {reservationStart && reservationEnd ? (
                 <>
-                  {fDate(reservationStart)} ➔ {fDate(reservationEnd)}
+                  {fDate(reservationStart, undefined, lang)} ➔ {fDate(reservationEnd, undefined, lang)}
                 </>
               ) : (
                 '-'

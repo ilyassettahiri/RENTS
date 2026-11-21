@@ -136,7 +136,7 @@ export default function ThankYouView({ params }) {
           size="large"
           color="inherit"
           startIcon={<Iconify icon="solar:alt-arrow-left-bold" />}
-          sx={{ px: 4, borderRadius: 1.5 }}
+          sx={{ px: 4, borderRadius: 1.5, textTransform: 'none' }}
         >
           {t('Back Home')}
         </Button>
@@ -149,7 +149,7 @@ export default function ThankYouView({ params }) {
             size="large"
             color="primary"
             startIcon={<Iconify icon="solar:document-text-bold-duotone" />}
-            sx={{ px: 4, borderRadius: 1.5 }}
+            sx={{ px: 4, borderRadius: 1.5, textTransform: 'none' }}
           >
             {t('My Reservations')}
           </Button>
@@ -159,7 +159,7 @@ export default function ThankYouView({ params }) {
             size="large"
             color="primary"
             startIcon={<Iconify icon="solar:download-bold-duotone" />}
-            sx={{ px: 4, borderRadius: 1.5 }}
+            sx={{ px: 4, borderRadius: 1.5, textTransform: 'none' }}
           >
             {t('Download Voucher')}
           </Button>

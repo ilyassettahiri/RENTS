@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import 'dayjs/locale/fr'; // French month names when a page passes locale 'fr'
 import duration from 'dayjs/plugin/duration';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import isBetweenPlugin from 'dayjs/plugin/isBetween';
