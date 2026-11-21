@@ -70,6 +70,8 @@ const CheckoutSchema = Yup.object().shape({
 });
 
 const defaultValues = {
+  // filled by the summary when a promo code is accepted
+  discountCode: '',
   billingAddress: {
     firstName: '',
     lastName: '',
@@ -236,6 +238,9 @@ export default function CheckoutView({ params }) {
       }
 
       payload.append('guests', guests);
+      if (formData.discountCode) {
+        payload.append('discount_code', formData.discountCode);
+      }
 
       const response = await CrudService.createReservationFront(payload, category, url);
       const checkout_id = response.data.attributes.checkout_id;
@@ -244,11 +249,13 @@ export default function CheckoutView({ params }) {
       router.push(`${paths.travel.orderCompleted}/${checkout_id}`);
     } catch (error) {
       console.error('Checkout submission processing failure:', error);
-      setSubmitError(
-        error?.code === 'dates_unavailable'
-          ? t('These dates are no longer available for this listing. Please choose other dates.')
-          : t('Your booking could not be completed. Please check your details and try again.')
-      );
+      let message = t('Your booking could not be completed. Please check your details and try again.');
+      if (error?.code === 'dates_unavailable') {
+        message = t('These dates are no longer available for this listing. Please choose other dates.');
+      } else if (error?.code === 'discount_invalid') {
+        message = t(error.message || 'This code could not be applied.');
+      }
+      setSubmitError(message);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });

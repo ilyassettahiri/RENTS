@@ -719,5 +719,9 @@
   "1 rental": "1 location",
   "Try another word, or choose one of these popular rentals:": "Essayez un autre mot, ou choisissez l'une de ces locations populaires :",
   "No rentals match these filters": "Aucune location ne correspond à ces filtres",
-  "No data found": "Aucun résultat"
+  "No data found": "Aucun résultat",
+  "Invalid discount code.": "Code promo invalide.",
+  "Discount code not applicable to this listing.": "Ce code promo ne s'applique pas à cette annonce.",
+  "This code needs a minimum booking amount.": "Ce code nécessite un montant minimum de réservation.",
+  "This code could not be applied.": "Ce code n'a pas pu être appliqué."
 }

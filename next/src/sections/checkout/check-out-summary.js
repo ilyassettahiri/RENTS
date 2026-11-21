@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useFormContext } from 'react-hook-form';
 import PropTypes from 'prop-types';
 import CrudService from 'src/services/cruds-service';
 
@@ -21,6 +22,7 @@ import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 import { useTranslate } from 'src/locales/use-locales';
+import { formatMad } from 'src/utils/price-display';
 
 export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting, datesValid = true }) {
   const { t, currentLang } = useTranslate();
@@ -35,6 +37,18 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
 
   const [discountCode, setDiscountCode] = useState('');
   const [discountValue, setDiscountValue] = useState(0);
+  const [discountType, setDiscountType] = useState('percentage');
+  // The accepted code is kept in the checkout form so it is sent with the booking (it wasn't:
+  // the customer saw the reduced total and the booking was saved at full price).
+  const formContext = useFormContext();
+  let discountLabel = '-';
+  if (discountValue) {
+    discountLabel = discountType === 'fixed' ? `-${formatMad(discountValue, lang)}` : `-${discountValue}%`;
+  }
+  const setAppliedCode = useCallback(
+    (code) => formContext?.setValue?.('discountCode', code),
+    [formContext]
+  );
   const [error, setError] = useState(null);
 
   const [subtotal, setSubtotal] = useState(price || 0);
@@ -48,23 +62,35 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
 
     const calculatedSubtotal = price * days;
     setSubtotal(calculatedSubtotal);
-    setDiscountedPrice(calculatedSubtotal - (calculatedSubtotal * discountValue) / 100);
-  }, [departureDay, discountValue, price]);
+    // Same rule as the server: a percentage (max 100) or a fixed amount, never below 0
+    const discounted = discountType === 'fixed'
+      ? calculatedSubtotal - discountValue
+      : calculatedSubtotal * (1 - Math.min(Math.max(discountValue, 0), 100) / 100);
+    setDiscountedPrice(Math.max(0, Math.round(discounted * 100) / 100));
+  }, [departureDay, discountValue, discountType, price]);
 
   const applyDiscount = useCallback(async () => {
     const formData = new FormData();
-    formData.append('discount_code', discountCode);
+    const code = discountCode.trim();
+    if (!code) return;
+    formData.append('discount_code', code);
     formData.append('url', url);
+    formData.append('amount', String(subtotal || 0));
 
     try {
       const response = await CrudService.checkDiscountFront(formData);
-      setDiscountValue(response.discount_value || 0);
+      setDiscountValue(Number(response.discount_value) || 0);
+      setDiscountType(response.discount_type === 'fixed' ? 'fixed' : 'percentage');
+      setAppliedCode(code);
       setError(null);
     } catch (err) {
       setDiscountValue(0);
-      setError(err.response?.data?.error || 'An error occurred');
+      setAppliedCode('');
+      // The site's HTTP helper throws the response body ({ error }), not an axios error, so the
+      // reason was never shown ("An error occurred" for every refused code).
+      setError(t(err?.error || err?.response?.data?.error || 'This code could not be applied.'));
     }
-  }, [discountCode, url]);
+  }, [discountCode, url, subtotal, setAppliedCode, t]);
 
   if (!tour || !attributes) {
     return (
@@ -105,7 +131,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           {t('Discount')}
         </Typography>
         <Typography variant="subtitle2" sx={{ color: discountValue ? 'success.main' : 'text.primary' }}>
-          {discountValue ? `-${discountValue}%` : '-'}
+          {discountLabel}
         </Typography>
       </Stack>
 
@@ -124,7 +150,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           size="small"
           placeholder={t('Discount code / Coupon')}
           value={discountCode}
-          onChange={(e) => setDiscountCode(e.target.value)}
+          onChange={(e) => {
+            setDiscountCode(e.target.value);
+            // A changed code is no longer the applied one: back to the full price until "Apply"
+            if (discountValue) {
+              setDiscountValue(0);
+              setAppliedCode('');
+            }
+          }}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">

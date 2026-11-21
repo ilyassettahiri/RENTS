@@ -333,6 +333,7 @@ class ReservationFrontController extends Controller
             'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
             'reservationsend'  => 'required|date|after:reservationstart',
+            'discount_code'    => 'nullable|string|max:50',
         ]);
 
         // Found even when paused, so the customer gets a clear "unavailable" answer.
@@ -387,6 +388,17 @@ class ReservationFrontController extends Controller
         $rentalDays  = max(1, (int) ceil($rentalHours / 24));
 
         $totalPrice = $rentalDays * (float) $listing->price;
+
+        // Code applied at checkout: same rule as "Apply", so the saved total is the one shown.
+        $discountId = null;
+        if (!empty($validatedData['discount_code'])) {
+            [$discount, $discountError] = $this->resolveDiscount($validatedData['discount_code'], $listing, $totalPrice);
+            if (!$discount) {
+                return response()->json(['message' => $discountError, 'code' => 'discount_invalid'], 422);
+            }
+            $totalPrice = $this->applyDiscount($totalPrice, $discount);
+            $discountId = $discount->id;
+        }
 
         // 💳 3. Financial & Payment Status Rules
         $isOnlinePayment = in_array($validatedData['payment_method'], ['creditcard', 'cmi']);
@@ -453,6 +465,7 @@ class ReservationFrontController extends Controller
 
             'total'            => $totalPrice,
             'total_paid'       => $totalPaid,
+            'discount_id'      => $discountId,
 
             'reservationstart' => $start->format('Y-m-d H:i:s'),
             'reservationsend'   => $end->format('Y-m-d H:i:s'),
@@ -518,6 +531,7 @@ class ReservationFrontController extends Controller
         $validatedData = $request->validate([
             'discount_code' => 'required|string',
             'url'           => 'required|string',
+            'amount'        => 'nullable|numeric|min:0',
         ]);
 
         $listing = Listing::where('url', $validatedData['url'])->first();
@@ -526,22 +540,66 @@ class ReservationFrontController extends Controller
             return response()->json(['error' => 'Listing not found.'], 404);
         }
 
-        $discount = Discount::where('code', $validatedData['discount_code'])
-            ->where('seller_id', $listing->user_id)
-            ->first();
+        [$discount, $error] = $this->resolveDiscount(
+            $validatedData['discount_code'],
+            $listing,
+            isset($validatedData['amount']) ? (float) $validatedData['amount'] : null
+        );
 
         if (!$discount) {
-            return response()->json(['error' => 'Invalid discount code.'], 400);
-        }
-
-        if ($listing->discount_id && $listing->discount_id !== $discount->id) {
-            return response()->json(['error' => 'Discount code not applicable to this listing.'], 400);
+            return response()->json(['error' => $error], 400);
         }
 
         return response()->json([
             'discount_id'    => $discount->id,
             'discount_value' => (float) $discount->discountvalue,
+            'discount_type'  => $discount->type ?: 'percentage',
         ]);
+    }
+
+    /**
+     * One rule for "Apply" at checkout and for the saved booking. Before, the booking ignored the
+     * code (the customer saw a reduced total, the seller got the full price), and the check
+     * accepted inactive codes, codes meant for other listings, and treated fixed amounts as %.
+     *
+     * @return array{0: ?Discount, 1: ?string}
+     */
+    private function resolveDiscount(string $code, Listing $listing, ?float $amount = null): array
+    {
+        $discount = Discount::where('code', trim($code))
+            ->where('seller_id', $listing->user_id)
+            ->first();
+
+        if (!$discount || ($discount->status && $discount->status !== 'active')
+            || in_array($discount->admin_status, ['rejected', 'suspended'], true)) {
+            return [null, 'Invalid discount code.'];
+        }
+
+        // Codes for chosen listings link those listings (listings.discount_id); another listing's
+        // own code can't be replaced either.
+        $forChosenListings = in_array($discount->applies_to, ['product', 'specific_listings'], true);
+        if (($forChosenListings && (int) $listing->discount_id !== (int) $discount->id)
+            || ($listing->discount_id && (int) $listing->discount_id !== (int) $discount->id)) {
+            return [null, 'Discount code not applicable to this listing.'];
+        }
+
+        if ($discount->requirements === 'purchaseamount' && $discount->purchaseamount
+            && $amount !== null && $amount < (float) $discount->purchaseamount) {
+            return [null, 'This code needs a minimum booking amount.'];
+        }
+
+        return [$discount, null];
+    }
+
+    /** Total after the code: a percentage (capped at 100) or a fixed amount, never below 0. */
+    private function applyDiscount(float $total, Discount $discount): float
+    {
+        $value = (float) $discount->discountvalue;
+        $discounted = ($discount->type === 'fixed')
+            ? $total - $value
+            : $total * (1 - min(max($value, 0), 100) / 100);
+
+        return round(max(0, $discounted), 2);
     }
 
     /**
