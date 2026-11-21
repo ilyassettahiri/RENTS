@@ -7,7 +7,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import Tooltip from '@mui/material/Tooltip';
 import { alpha } from '@mui/material/styles';
 
 import Markdown from 'src/components/markdown';
@@ -169,7 +168,8 @@ function OverviewItem({ icon, label, text = '-' }) {
         <Box
           component="img"
           src={icon}
-          alt={label}
+          // Decorative: the translated label is right next to it (the English key was read out)
+          alt=""
           onError={(e) => {
             e.target.style.opacity = '0';
           }}
@@ -185,35 +185,32 @@ function OverviewItem({ icon, label, text = '-' }) {
       <Stack spacing={0.25} sx={{ minWidth: 0, flexGrow: 1, overflow: 'hidden' }}>
         <Typography
           variant="caption"
-          noWrap
           sx={{
             color: 'text.secondary',
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: 0.5,
+            lineHeight: 1.4,
             fontSize: { xs: '0.65rem', sm: '0.7rem' },
-            textOverflow: 'ellipsis',
-            overflow: 'hidden',
+            overflowWrap: 'anywhere',
           }}
         >
           {translatedLabel}
         </Typography>
 
-        <Tooltip title={translatedText} placement="top" arrow>
-          <Typography
-            variant="subtitle2"
-            noWrap
-            sx={{
-              fontWeight: 600,
-              color: 'text.primary',
-              fontSize: { xs: '0.825rem', sm: '0.925rem' },
-              textOverflow: 'ellipsis',
-              overflow: 'hidden',
-            }}
-          >
-            {translatedText}
-          </Typography>
-        </Tooltip>
+        {/* Full value, wrapped: lists like "2 casques inclus, Combinaison de pluie…" were cut
+            off, with the rest only in a hover tooltip (none on phones). */}
+        <Typography
+          variant="subtitle2"
+          sx={{
+            fontWeight: 600,
+            color: 'text.primary',
+            fontSize: { xs: '0.825rem', sm: '0.925rem' },
+            overflowWrap: 'anywhere',
+          }}
+        >
+          {translatedText}
+        </Typography>
       </Stack>
     </Stack>
   );

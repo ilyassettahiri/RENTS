@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -45,10 +45,8 @@ export async function generateMetadata({ params }) {
   const attributes = getAttributes(activityData);
   const activityTitle = attributes.title?.trim() || `Activité ${inCityFr(city)}`;
   const title = `${activityTitle} | RENTS.ma`;
-  const description = getDescription(
-    attributes,
-    `Réservez cette activité ${inCityFr(city)} auprès d'un partenaire local vérifié sur RENTS.ma.`
-  );
+  // French snippet unless the seller wrote in French (it showed the English text)
+  const description = frenchSnippet({ attributes, lead: `Activité ${inCityFr(city)}` });
   const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
   const pageUrl = `${SITE_URL}/fr/activities/${city}/${url}`;
   const enUrl = `${SITE_URL}/en/activities/${city}/${url}`;

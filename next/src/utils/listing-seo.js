@@ -75,8 +75,28 @@ export function inCityFr(slug = '') {
 
 // Rental unit in French: "Day" -> "jour", "Week" -> "semaine"…
 export function perFr(per = 'day') {
-  const units = { day: 'jour', night: 'nuit', week: 'semaine', month: 'mois', hour: 'heure', person: 'personne' };
+  const units = { day: 'jour', night: 'nuit', week: 'semaine', month: 'mois', hour: 'heure', person: 'personne', tour: 'visite', trip: 'sortie' };
   return units[String(per).toLowerCase()] || 'jour';
+}
+
+// Seller texts are mostly English, so French pages showed English search snippets.
+export function isLikelyFrench(text = '') {
+  const words = ` ${String(text).toLowerCase()} `;
+  const hits = [' le ', ' la ', ' les ', ' des ', ' et ', ' pour ', ' avec ', ' vous ', ' une ', ' du ']
+    .filter((w) => words.includes(w)).length;
+  return hits >= 3;
+}
+
+// French meta description: the seller's text when it reads as French, otherwise
+// "<lead> : 100 MAD / jour. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place."
+export function frenchSnippet({ attributes = {}, lead }) {
+  const seller = attributes.meta_description?.trim() || stripHtml(attributes.description || '');
+  if (seller && isLikelyFrench(seller)) return metaDescription(seller);
+  const price = Number(attributes.price);
+  const priceText = price > 0 ? ` : ${Math.round(price)} MAD / ${perFr(attributes.per)}` : '';
+  return metaDescription(
+    `${lead}${priceText}. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place.`
+  );
 }
 
 export function isKnownCity(city) {

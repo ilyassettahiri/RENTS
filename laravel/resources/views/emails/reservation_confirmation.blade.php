@@ -97,8 +97,8 @@
                 $fr = ($lang ?? 'en') === 'fr';
                 $tr = fn ($en, $frText) => $fr ? $frText : $en;
                 $paymentLabels = $fr
-                    ? ['ondelivery' => 'Paiement à la livraison / sur place', 'bank_transfer' => 'Virement bancaire', 'creditcard' => 'Carte', 'cmi' => 'Carte (CMI)']
-                    : ['ondelivery' => 'Pay on delivery / at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
+                    ? ['ondelivery' => 'Paiement au loueur, à la prise en charge', 'bank_transfer' => 'Virement bancaire', 'creditcard' => 'Carte', 'cmi' => 'Carte (CMI)']
+                    : ['ondelivery' => 'Pay the provider at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
                 $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             @endphp
             <h1>{{ $tr('Booking Confirmed!', 'Réservation confirmée !') }}</h1>
@@ -150,7 +150,7 @@
                     <td class="value">#{{ $reservation->id }}</td>
                 </tr>
                 <tr>
-                    <td class="label">{{ $tr('Vehicle / Listing', 'Véhicule / annonce') }}</td>
+                    <td class="label">{{ $tr('Rental', 'Location') }}</td>
                     <td class="value">{{ $listing->title ?? $listing->name ?? 'Listing' }}</td>
                 </tr>
                 <tr>

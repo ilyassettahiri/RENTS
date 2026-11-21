@@ -726,5 +726,7 @@
   "This code could not be applied.": "Ce code n'a pas pu être appliqué.",
   "The pickup date is in the past. Please choose new dates.": "La date de prise en charge est passée. Veuillez choisir de nouvelles dates.",
   "These dates are outside the period this listing can be rented.": "Ces dates sont en dehors de la période de location de cette annonce.",
-  "This listing is currently unavailable.": "Cette annonce n'est pas disponible pour le moment."
+  "This listing is currently unavailable.": "Cette annonce n'est pas disponible pour le moment.",
+  "Pay the provider": "Paiement au loueur",
+  "Nothing to pay online. You pay the provider at pickup or delivery, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez le loueur à la prise en charge ou à la livraison, en espèces ou comme convenu avec lui."
 }

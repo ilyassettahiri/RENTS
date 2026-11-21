@@ -15,6 +15,7 @@ import {
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
   metaDescription,
+  frenchSnippet,
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
@@ -69,10 +70,7 @@ export async function generateMetadata({ params }) {
 
   const listingTitle = attributes.title?.trim() || `Location de ${label} ${inCityFr(city)}`;
   const title = `${listingTitle} | RENTS.ma`;
-  const description = getDescription(
-    attributes,
-    `Location de ${label} ${inCityFr(city)} auprès d'un partenaire local vérifié sur RENTS.ma.`
-  );
+  const description = frenchSnippet({ attributes, lead: `Location de ${label} ${inCityFr(city)}` });
   const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;

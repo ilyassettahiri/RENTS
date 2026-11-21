@@ -173,7 +173,7 @@
                 <ul>
                     <li>{{ $tr("Bring a valid driver's license and ID or passport.", "Apportez un permis de conduire valide et une pièce d'identité ou un passeport.") }}</li>
                     <li>{{ $tr('Prepare the payment due (cash or as agreed with the provider).', 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).') }}</li>
-                    <li>{{ $tr('Check the vehicle and the fuel level before you leave.', 'Vérifiez le véhicule et le niveau de carburant avant de partir.') }}</li>
+                    <li>{{ $tr('Check your rental before you leave (and the fuel level for a vehicle).', 'Vérifiez votre location avant de partir (et le niveau de carburant pour un véhicule).') }}</li>
                 </ul>
             </div>
 

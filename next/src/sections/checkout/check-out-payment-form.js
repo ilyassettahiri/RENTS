@@ -19,9 +19,11 @@ import { useTranslate } from 'src/locales/use-locales';
 // ⚡ ORDER SWAPPED: Pay on Delivery is now first to make it the default selection path
 const PAYMENT_OPTIONS = [
   {
-    label: 'Pay on Delivery',
+    // Was "vehicle hand-over… or TPE/POS terminal": wrong for surf gear or storage, and most
+    // providers have no card terminal. Same wording as the booking box and the help centre.
+    label: 'Pay the provider',
     value: 'ondelivery',
-    description: 'Pay directly during vehicle hand-over using Cash, or portable TPE/POS terminal.',
+    description: 'Nothing to pay online. You pay the provider at pickup or delivery, in cash or as agreed with them.',
   },
   // {
   //   label: 'Pay Online',

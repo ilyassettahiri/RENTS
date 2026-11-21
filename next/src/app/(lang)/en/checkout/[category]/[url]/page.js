@@ -5,7 +5,8 @@ import PropTypes from 'prop-types';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Checkout',
+  // Nothing is paid online: name the step after what it does
+  title: 'Complete your booking',
 };
 
 const CheckoutPage = ({ params }) => <CheckoutView params={params} />;

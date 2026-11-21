@@ -105,7 +105,7 @@
             <div class="features">
                 <ul>
                     <li>🛵 {!! $tr('<strong>Book in a minute:</strong> choose your dates, nothing to pay online.', '<strong>Réservez en une minute :</strong> choisissez vos dates, rien à payer en ligne.') !!}</li>
-                    <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many providers bring the vehicle to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent le véhicule à votre hôtel ou riad.') !!}</li>
+                    <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many providers bring your rental to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent votre location à votre hôtel ou riad.') !!}</li>
                     <li>💬 {!! $tr('<strong>Talk to the provider:</strong> by WhatsApp or from your account, before and during the rental.', '<strong>Échangez avec le loueur :</strong> par WhatsApp ou depuis votre compte, avant et pendant la location.') !!}</li>
                 </ul>
             </div>
