@@ -329,7 +329,6 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('chat/createconversation', [MessageFrontController::class, 'createConversation']);
 
     // Checkout Transitions
-    Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount']);
     Route::get('customer/reservations', [ReservationFrontController::class, 'getCustomerReservations']);
 
     Route::get('customerreservation/{id}', [ReservationFrontController::class, 'getCustomerReservation']);
@@ -429,6 +428,9 @@ Route::prefix('v2')->middleware('public.listings')->group(function () {
 
     Route::get('checkoutdetails/{category}/{url}', [ReservationFrontController::class, 'getCheckoutDetails']);
     Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);
+    // Public like the booking above: guests can book, but "Apply" needed a login (401), so their
+    // promo codes were refused. Rate-limited so codes can't be guessed in bulk.
+    Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount'])->middleware('throttle:20,1');
 
     Route::get('services/{url}', [ServicePageController::class, 'getService']);
     Route::get('servicepic/{url}', [ServicePageController::class, 'getServicepic']);
