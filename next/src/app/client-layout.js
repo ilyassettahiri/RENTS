@@ -8,6 +8,7 @@ import 'src/global.css';
 import ThemeProvider from 'src/theme';
 import { I18nProvider } from 'src/locales/i18n-provider';
 import { AuthContextProvider } from 'src/context/AuthContextProvider';
+import { ListedCategoriesProvider } from 'src/context/listed-categories';
 
 import { SettingsProvider } from 'src/components/settings';
 
@@ -20,7 +21,7 @@ const DEFAULT_SETTINGS = {
   themeColorPresets: 'default',
 };
 
-export default function ClientLayout({ children, lang, initialAuthState }) {
+export default function ClientLayout({ children, lang, initialAuthState, listedCategories = null }) {
   // One QueryClient per browser session, created once.
   const queryClientRef = useRef();
   if (!queryClientRef.current) {
@@ -41,7 +42,9 @@ export default function ClientLayout({ children, lang, initialAuthState }) {
       <AuthContextProvider initialAuthState={initialAuthState}>
         <I18nProvider lang={lang}>
           <SettingsProvider defaultSettings={DEFAULT_SETTINGS}>
-            <ThemeProvider>{children}</ThemeProvider>
+            <ThemeProvider>
+              <ListedCategoriesProvider value={listedCategories}>{children}</ListedCategoriesProvider>
+            </ThemeProvider>
           </SettingsProvider>
         </I18nProvider>
       </AuthContextProvider>
@@ -53,4 +56,5 @@ ClientLayout.propTypes = {
   children: PropTypes.node,
   lang: PropTypes.oneOf(['en', 'fr']).isRequired,
   initialAuthState: PropTypes.bool.isRequired,
+  listedCategories: PropTypes.arrayOf(PropTypes.string),
 };

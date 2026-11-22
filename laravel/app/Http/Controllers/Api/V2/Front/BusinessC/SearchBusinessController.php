@@ -200,6 +200,21 @@ class SearchBusinessController extends JsonApiController
 
 
 
+    /**
+     * Number of public listings in a store and how many per category, e.g.
+     * ['listingsCount' => 123, 'listingCategories' => ['cars' => 37, 'motorcycles' => 34, ...]].
+     * Paused listings are left out by the public.listings middleware (HidePausedListings).
+     */
+    protected function listingSummary($business): array
+    {
+        $categories = $business->listing()->pluck('category')->filter()->countBy()->sortDesc();
+
+        return [
+            'listingsCount' => $categories->sum(),
+            'listingCategories' => $categories->all(),
+        ];
+    }
+
     public function getSearchBusinessListings(Request $request)
     {
 
@@ -278,6 +293,9 @@ class SearchBusinessController extends JsonApiController
 
                         'totalReviews' => $totalReviews,
                         'averageRating' => round($averageRating, 1),
+
+                        // What the store rents, for the store cards ("123 listings: cars, scooters...")
+                        ...$this->listingSummary($business),
 
 
                         'url' => $business->url,
@@ -373,6 +391,9 @@ class SearchBusinessController extends JsonApiController
 
                         'totalReviews' => $totalReviews,
                         'averageRating' => round($averageRating, 1),
+
+                        // What the store rents, for the store cards ("123 listings: cars, scooters...")
+                        ...$this->listingSummary($business),
 
 
                         'url' => $business->url,

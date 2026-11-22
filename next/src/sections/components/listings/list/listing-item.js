@@ -142,13 +142,14 @@ export default function ListingsItem({ tour }) {
     };
   }, [callOpen]);
 
-  const handleWhatsApp = useCallback(() => {
-    // wa.me needs the full international number, digits only.
-    window.open(
-      waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${listingHref}` }),
-      '_blank'
-    );
-  }, [phone, title, listingHref, currentLang.value]);
+  // A real link (was window.open in a click handler, which phones can block as a popup).
+  const whatsappHref = waLink({
+    phone,
+    lang: currentLang.value,
+    kind: 'listing',
+    name: title,
+    url: `https://rents.ma${listingHref}`,
+  });
 
   const firstPhoto = images[0]?.picturesmall;
 
@@ -261,14 +262,15 @@ export default function ListingsItem({ tour }) {
               <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={20} />
             </button>
 
-            <button
-              type="button"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.iconButton}
               aria-label={t('WhatsApp seller')}
-              onClick={handleWhatsApp}
             >
               <BundleIcon sprite icon="logos:whatsapp-icon" size={18} />
-            </button>
+            </a>
 
             {callOpen && (
               <div className={styles.callBox} role="dialog" aria-label={t('Call seller')}>

@@ -60,18 +60,26 @@ export const metadata = {
 };
 
 // Links to the main city and category pages, so Google can find them from the homepage.
+// `category`: left out while that category has no listings ("Excursions" led to an empty page).
 const POPULAR_LINKS = [
-  { label: 'Location de scooters à Tamraght', href: '/fr/tamraght/motorcycle-rentals' },
-  { label: 'Location de scooters à Taghazout', href: '/fr/taghazout/motorcycle-rentals' },
-  { label: 'Location de voitures à Agadir', href: '/fr/agadir/car-rentals' },
-  { label: 'Location de voitures à Tamraght', href: '/fr/tamraght/car-rentals' },
-  { label: 'Location de planches de surf', href: '/fr/morocco/surf-rentals' },
-  { label: 'Location de scooters et motos au Maroc', href: '/fr/morocco/motorcycle-rentals' },
-  { label: 'Location de voitures au Maroc', href: '/fr/morocco/car-rentals' },
-  { label: 'Consigne à bagages et planches, services', href: '/fr/services' },
-  { label: 'Activités', href: '/fr/activities' },
-  { label: 'Excursions', href: '/fr/tours' },
+  { label: 'Location de scooters à Tamraght', href: '/fr/tamraght/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Location de scooters à Taghazout', href: '/fr/taghazout/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Location de voitures à Agadir', href: '/fr/agadir/car-rentals', category: 'cars' },
+  { label: 'Location de voitures à Tamraght', href: '/fr/tamraght/car-rentals', category: 'cars' },
+  { label: 'Location de planches de surf', href: '/fr/morocco/surf-rentals', category: 'surf' },
+  { label: "Transferts aéroport d'Agadir", href: '/fr/morocco/airport-taxi-rentals', category: 'airport-taxis' },
+  { label: 'Location de scooters et motos au Maroc', href: '/fr/morocco/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Location de voitures au Maroc', href: '/fr/morocco/car-rentals', category: 'cars' },
+  { label: 'Consigne à bagages et planches, services', href: '/fr/services', category: 'services' },
+  { label: 'Activités', href: '/fr/activities', category: 'activities' },
+  { label: 'Excursions', href: '/fr/tours', category: 'tours' },
 ];
+
+// All links when the listed categories are unknown.
+const popularLinks = (listed) =>
+  Array.isArray(listed?.all) && listed.all.length
+    ? POPULAR_LINKS.filter((link) => listed.all.includes(link.category))
+    : POPULAR_LINKS;
 
 function formatPrice({ price, currency, per }) {
   const amount = Number(price);
@@ -180,7 +188,7 @@ export default async function HomePage() {
             '& a:hover': { textDecoration: 'underline' },
           }}
         >
-          {POPULAR_LINKS.map((link) => (
+          {popularLinks(listedCategories).map((link) => (
             <li key={link.href}>
               <Link href={link.href}>{link.label}</Link>
             </li>

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import { getListedCategories } from 'src/utils/listing-seo';
 import ClientLayout from 'src/app/client-layout';
 import ClientAnalytics from 'src/app/client-analytics';
 
@@ -124,7 +125,10 @@ const siteSchema = {
   ],
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Menu: leave out sections with no listings (cached for an hour; null = show everything)
+  const listedCategories = (await getListedCategories())?.all ?? null;
+
   // The login cookie is no longer read here. Reading it made every /en and /fr page render
   // fresh for each visit, so nothing could be cached. The browser reads the cookie instead
   // (AuthContextProvider): logged-in users see their account state a moment after load.
@@ -143,7 +147,7 @@ export default function RootLayout({ children }) {
 
         <ClientAnalytics />
 
-        <ClientLayout lang="en" initialAuthState={false}>
+        <ClientLayout lang="en" initialAuthState={false} listedCategories={listedCategories}>
           {children}
         </ClientLayout>
       </body>

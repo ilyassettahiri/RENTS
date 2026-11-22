@@ -62,18 +62,26 @@ export const metadata = {
 };
 
 // Links to the main city and category pages, so Google can find them from the homepage.
+// `category`: left out while that category has no listings ("Tours" led to an empty page).
 const POPULAR_LINKS = [
-  { label: 'Scooter rental in Tamraght', href: '/en/tamraght/motorcycle-rentals' },
-  { label: 'Scooter rental in Taghazout', href: '/en/taghazout/motorcycle-rentals' },
-  { label: 'Car rental in Agadir', href: '/en/agadir/car-rentals' },
-  { label: 'Car rental in Tamraght', href: '/en/tamraght/car-rentals' },
-  { label: 'Surfboard rentals', href: '/en/morocco/surf-rentals' },
-  { label: 'Scooter & motorcycle rentals in Morocco', href: '/en/morocco/motorcycle-rentals' },
-  { label: 'Car rentals in Morocco', href: '/en/morocco/car-rentals' },
-  { label: 'Luggage & surf storage and services', href: '/en/services' },
-  { label: 'Activities', href: '/en/activities' },
-  { label: 'Tours', href: '/en/tours' },
+  { label: 'Scooter rental in Tamraght', href: '/en/tamraght/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Scooter rental in Taghazout', href: '/en/taghazout/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Car rental in Agadir', href: '/en/agadir/car-rentals', category: 'cars' },
+  { label: 'Car rental in Tamraght', href: '/en/tamraght/car-rentals', category: 'cars' },
+  { label: 'Surfboard rentals', href: '/en/morocco/surf-rentals', category: 'surf' },
+  { label: 'Agadir airport transfers', href: '/en/morocco/airport-taxi-rentals', category: 'airport-taxis' },
+  { label: 'Scooter & motorcycle rentals in Morocco', href: '/en/morocco/motorcycle-rentals', category: 'motorcycles' },
+  { label: 'Car rentals in Morocco', href: '/en/morocco/car-rentals', category: 'cars' },
+  { label: 'Luggage & surf storage and services', href: '/en/services', category: 'services' },
+  { label: 'Activities', href: '/en/activities', category: 'activities' },
+  { label: 'Tours', href: '/en/tours', category: 'tours' },
 ];
+
+// All links when the listed categories are unknown.
+const popularLinks = (listed) =>
+  Array.isArray(listed?.all) && listed.all.length
+    ? POPULAR_LINKS.filter((link) => listed.all.includes(link.category))
+    : POPULAR_LINKS;
 
 // Same URL rules as listing cards (listing-item.js).
 function getListingUrl({ category, city, url }) {
@@ -200,7 +208,7 @@ export default async function HomePage() {
             '& a:hover': { textDecoration: 'underline' },
           }}
         >
-          {POPULAR_LINKS.map((link) => (
+          {popularLinks(listedCategories).map((link) => (
             <li key={link.href}>
               <Link href={link.href}>{link.label}</Link>
             </li>

@@ -734,5 +734,7 @@
   "The email could not be sent. Please try again in a few minutes.": "L'e-mail n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
   "Contact the provider on WhatsApp": "Contacter le loueur sur WhatsApp",
   "Show results ({{count}})": "Voir les résultats ({{count}})",
-  "No results: change the filters": "Aucun résultat : modifiez les filtres"
+  "No results: change the filters": "Aucun résultat : modifiez les filtres",
+  "1 listing": "1 annonce",
+  "{{count}} listings": "{{count}} annonces"
 }

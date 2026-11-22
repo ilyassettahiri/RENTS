@@ -25,6 +25,8 @@ import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
+import { waLink } from 'src/utils/whatsapp';
+import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -70,7 +72,17 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
     picture,
     created_at,
     url,
+    listingsCount,
+    listingCategories,
   } = attributes;
+
+  // "123 listings · Cars 37 · Motorcycles 34 · Scooters 23 · +4": what the store rents (the card
+  // only showed its description). Top 3 categories, then how many more.
+  const categoryEntries = Object.entries(
+    listingCategories && !Array.isArray(listingCategories) ? listingCategories : {}
+  );
+  const categoryLabel = (value) =>
+    t(STORE_CATEGORIES.find((c) => c.value === value)?.label || capitalizeFirstLetter(value));
 
   const router = useRouter();
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
@@ -199,6 +211,36 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
             <TextMaxLine line={2} variant="body2" sx={{ color: 'text.secondary' }}>
               <Markdown content={description} />
             </TextMaxLine>
+
+            {Number(listingsCount) > 0 && (
+              <Stack direction="row" flexWrap="wrap" useFlexGap spacing={0.75} sx={{ pt: 0.5 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 800, mr: 0.5 }}>
+                  {Number(listingsCount) === 1 ? t('1 listing') : t('{{count}} listings', { count: listingsCount })}
+                </Typography>
+                {categoryEntries.slice(0, 3).map(([value, count]) => (
+                  <Box
+                    key={value}
+                    component="span"
+                    sx={{
+                      px: 1,
+                      py: 0.25,
+                      borderRadius: 1,
+                      typography: 'caption',
+                      fontWeight: 600,
+                      bgcolor: alpha(theme.palette.primary.main, 0.08),
+                      color: 'primary.dark',
+                    }}
+                  >
+                    {categoryLabel(value)} {count}
+                  </Box>
+                ))}
+                {categoryEntries.length > 3 && (
+                  <Typography variant="caption" sx={{ color: 'text.secondary', alignSelf: 'center' }}>
+                    +{categoryEntries.length - 3}
+                  </Typography>
+                )}
+              </Stack>
+            )}
           </Stack>
 
           {/* Store Statistics Bar */}
@@ -276,17 +318,20 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 />
               </StyledIconButton>
 
+              {/* Shared WhatsApp helper: international digits-only number and the message in the
+                  visitor's language (it used the raw phone and an English message), as a real link */}
               <StyledIconButton
                 aria-label={t('WhatsApp store')}
-                onClick={() => {
-                  const formattedPhone = phone.startsWith('+')
-                    ? phone
-                    : `+212${phone.replace(/^0/, '')}`;
-                  const message = encodeURIComponent(
-                    `Hello, I'm contacting you about your store on RENTS.ma: "${name}" - https://rents.ma${paths.eCommerce.stores}/${url}`
-                  );
-                  window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-                }}
+                component="a"
+                href={waLink({
+                  phone,
+                  lang: currentLang.value,
+                  kind: 'store',
+                  name,
+                  url: `https://rents.ma${paths.eCommerce.stores}/${url}`,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Iconify icon="logos:whatsapp-icon" width={18} />
               </StyledIconButton>
@@ -347,6 +392,8 @@ BusinessItem.propTypes = {
       picture: PropTypes.string.isRequired,
       created_at: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
+      listingsCount: PropTypes.number,
+      listingCategories: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
     }).isRequired,
   }).isRequired,
   vertical: PropTypes.bool,

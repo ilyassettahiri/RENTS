@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { cookies } from 'next/headers';
 
+import { getListedCategories } from 'src/utils/listing-seo';
 import ClientLayout from 'src/app/client-layout';
 import ClientAnalytics from 'src/app/client-analytics';
 
@@ -127,7 +128,10 @@ const siteSchema = {
   ],
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Menu: leave out sections with no listings (cached for an hour; null = show everything)
+  const listedCategories = (await getListedCategories())?.all ?? null;
+
   const authToken = cookies().get('authToken')?.value;
   const initialAuthState = !!authToken;
 
@@ -144,7 +148,7 @@ export default function RootLayout({ children }) {
 
         <ClientAnalytics />
 
-        <ClientLayout lang="en" initialAuthState={initialAuthState}>
+        <ClientLayout lang="en" initialAuthState={initialAuthState} listedCategories={listedCategories}>
           {children}
         </ClientLayout>
       </body>

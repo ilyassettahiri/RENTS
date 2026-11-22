@@ -21,6 +21,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { useTranslate } from 'src/locales/use-locales';
 import { usePathname } from 'src/routes/hooks';
 import { AuthContext } from 'src/context/AuthContextProvider';
+import { useListedCategories } from 'src/context/listed-categories';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo/logo';
@@ -62,7 +63,8 @@ export default function Header({
   const offset = useOffSetTop();
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
-  const navigationData = navConfig(currentLang.value);
+  const listedCategories = useListedCategories();
+  const navigationData = navConfig(currentLang.value, listedCategories);
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
   const { emailVerified, userId, isAuthenticated, isLoading } = useContext(AuthContext);

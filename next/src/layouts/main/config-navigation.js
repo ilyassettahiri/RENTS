@@ -84,7 +84,9 @@ export const pageLinks = [
 
 ];
 
-export const navConfig = (lang = 'en') => {
+// `listed`: categories with listings (null = unknown, show every item). Items with a `category`
+// are left out when it has none: "Tours" led to an empty page from every page of the site.
+export const navConfig = (lang = 'en', listed = null) => {
   const langPaths = paths(lang);
 
   // Map pageLinks to include language prefix
@@ -96,23 +98,20 @@ export const navConfig = (lang = 'en') => {
     })),
   }));
 
-  return [
+  const items = [
     // The main rentals were missing from the menu (only activities, tours, services, stores).
-    { title: 'Scooters', path: `/${lang}/morocco/motorcycle-rentals` },
-    { title: 'Cars', path: `/${lang}/morocco/car-rentals` },
-    { title: 'Surf', path: `/${lang}/morocco/surf-rentals` },
-
-    { title: 'Activities', path: langPaths.activities.list },
-
-
-    { title: 'Tours', path: langPaths.tours.list },
-
-
-
-
-    { title: 'Services', path: langPaths.services.list },
+    { title: 'Scooters', path: `/${lang}/morocco/motorcycle-rentals`, category: ['motorcycles', 'scooters'] },
+    { title: 'Cars', path: `/${lang}/morocco/car-rentals`, category: ['cars'] },
+    { title: 'Surf', path: `/${lang}/morocco/surf-rentals`, category: ['surf'] },
+    { title: 'Activities', path: langPaths.activities.list, category: ['activities'] },
+    { title: 'Tours', path: langPaths.tours.list, category: ['tours'] },
+    { title: 'Services', path: langPaths.services.list, category: ['services'] },
     // { title: 'Jobs', path: langPaths.job.jobbs },
     { title: 'Stores', path: langPaths.stores.list },
-
   ];
+
+  const known = Array.isArray(listed) && listed.length > 0;
+  return items
+    .filter((item) => !known || !item.category || item.category.some((c) => listed.includes(c)))
+    .map(({ category, ...item }) => item);
 };

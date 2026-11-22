@@ -101,10 +101,8 @@ export default function StoreHero({ StoreData }) {
   }, [panel]);
 
   // wa.me needs the full international number, digits only (the old code built it but
-  // then used the raw number).
-  const handleWhatsApp = () => {
-    window.open(waLink({ phone, lang: currentLang.value, kind: 'store', name, url: storeUrl }), '_blank');
-  };
+  // then used the raw number). A real link: window.open could be blocked as a popup on phones.
+  const whatsappHref = waLink({ phone, lang: currentLang.value, kind: 'store', name, url: storeUrl });
 
   const shareText = encodeURIComponent(`${name} - RENTS.ma`);
   const shareUrl = encodeURIComponent(storeUrl);
@@ -196,15 +194,16 @@ export default function StoreHero({ StoreData }) {
                   <BundleIcon icon="solar:phone-calling-bold-duotone" size={22} />
                 </button>
 
-                <button
-                  type="button"
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`${styles.action} ${styles.whatsapp}`}
-                  onClick={handleWhatsApp}
-                  aria-label="WhatsApp"
+                  aria-label={t('WhatsApp store')}
                   title="WhatsApp"
                 >
                   <BundleIcon icon="ic:baseline-whatsapp" size={22} />
-                </button>
+                </a>
 
                 <button
                   type="button"
