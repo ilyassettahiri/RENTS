@@ -207,6 +207,36 @@ function serverKeyHeader() {
 //   ok=true  -> the API answered (200 with data, or 404 = "not found / no results")
 //   ok=false -> temporary problem (rate limit 429, server error 5xx, network): data is unknown
 // Next.js only caches 200 answers, so a temporary error is never stored.
+// Categories that have at least one published listing: { all: ['motorcycles', ...],
+// byCity: { tamraght: [...] } }. The home, city and category pages offered 12 categories, 7 of
+// them empty (villas, riads, boats...), each leading to "0 results". null when the index can't be
+// read: the pages then show every category, as before.
+export async function getListedCategories() {
+  const { data } = await fetchApi('/cancelleds', undefined, 3600);
+  const listings = data?.listings;
+  if (!Array.isArray(listings) || !listings.length) return null;
+  const all = new Set();
+  const byCity = {};
+  listings.forEach((item) => {
+    const category = item?.attributes?.category;
+    const city = String(item?.attributes?.city || '').trim().toLowerCase().replace(/\s+/g, '-');
+    if (!category) return;
+    all.add(category);
+    if (city) (byCity[city] = byCity[city] || new Set()).add(category);
+  });
+  return {
+    all: [...all],
+    byCity: Object.fromEntries(Object.entries(byCity).map(([city, set]) => [city, [...set]])),
+  };
+}
+
+// Keeps the categories that have listings (all of them when unknown). `keep` stays in the list
+// even if empty (the category of the page being viewed).
+export function onlyListedCategories(categories, listed, keep) {
+  if (!Array.isArray(listed) || !listed.length) return categories;
+  return categories.filter(({ value }) => listed.includes(value) || value === keep);
+}
+
 export async function fetchApi(path, authToken, revalidate = 3600) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   try {

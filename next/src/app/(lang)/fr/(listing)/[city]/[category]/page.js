@@ -18,8 +18,7 @@ import {
   listingImageUrl,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
-  PLURAL_TO_SINGULAR,
-} from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, getListedCategories } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -115,6 +114,8 @@ export default async function HomeCategoryPage({ params }) {
   }
 
   const { ok, data } = await getCategoryData(city, config.plural);
+  // Category buttons and search: only categories that have listings
+  const listedCategories = await getListedCategories();
   const total = getTotal(data);
 
   // Unknown cities with nothing listed get a 404 instead of an empty indexable page.
@@ -184,7 +185,7 @@ export default async function HomeCategoryPage({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeViewCategory
+      <HomeViewCategory listedCategories={listedCategories}
         listingData={data}
         params={params}
         category={config.plural}

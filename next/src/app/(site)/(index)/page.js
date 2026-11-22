@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 
-import { SITE_URL, fetchApi } from 'src/utils/listing-seo';
+import { SITE_URL, fetchApi, getListedCategories } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -40,10 +40,12 @@ async function getHomeData() {
 export default async function HomePage() {
   // On API errors the view gets null (the old "fallback" object had the wrong shape for HomeView).
   const homeData = await getHomeData();
+  // Category buttons and search: only categories that have listings
+  const listedCategories = await getListedCategories();
 
   return (
     <MainLayout headerOnDark>
-      <HomeView homeData={homeData} />
+      <HomeView listedCategories={listedCategories} homeData={homeData} />
     </MainLayout>
   );
 }

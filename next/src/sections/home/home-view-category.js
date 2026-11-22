@@ -1,6 +1,6 @@
 'use client';
 
-import { CATEGORIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr } from 'src/utils/listing-seo';
+import { CATEGORIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr, onlyListedCategories } from 'src/utils/listing-seo';
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
 
@@ -173,7 +173,10 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function HomeViewCategory({ listingData, params, category, heroTitle }) {
+export default function HomeViewCategory({ listingData, params, category, heroTitle, listedCategories }) {
+  // Search box: only categories with listings, plus the one being viewed
+  const searchBoxCategories = onlyListedCategories(categories, listedCategories?.all, category);
+
 
 
 
@@ -307,15 +310,43 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
 
 
-  // const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-  const dataFiltered = applyFilter({ inputData: InitialListings, filters, sortBy });
-
-
   const canReset =
 
     filters.state.rating !== '' ||
     filters.state.priceRange.start !== 0 || // Updated check
     filters.state.priceRange.end !== 0;   // Updated check
+
+  // The API sends 16 listings per page, and filters / sorting ran on the loaded page only: with
+  // 22 scooters, "price low to high" sorted the first 16 (the cheapest could be on page 2) and
+  // "max 100 MAD" searched 16 of 22. While a filter or a sort is on, load every page (categories
+  // are small: a few pages at most) and filter / sort them all, shown without server pagination.
+  const lastPage = homeData?.pagination?.lastPage || 1;
+  const filtering = canReset || sortBy !== 'newest';
+  const { data: allPagesData } = useQuery({
+    queryKey: ['searchhome-all', city, category, getsearchKeyword, isLoggedIn, lastPage],
+    enabled: filtering && lastPage > 1,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const pages = await Promise.all(
+        Array.from({ length: lastPage }, (_, index) =>
+          CrudService.getSearchCategory(city, category, getsearchKeyword, index + 1)
+        )
+      );
+      return {
+        data: pages.flatMap((page) => page?.data || []),
+        favorites: pages.flatMap((page) => (Array.isArray(page?.favorites) ? page.favorites : [])),
+      };
+    },
+  });
+  const allPages = filtering && lastPage > 1 ? allPagesData : null;
+
+  useEffect(() => {
+    if (allPagesData?.favorites?.length) {
+      setFavorites((previous) => [...new Set([...(previous || []), ...allPagesData.favorites])]);
+    }
+  }, [allPagesData]);
+
+  const dataFiltered = applyFilter({ inputData: allPages?.data || InitialListings, filters, sortBy });
 
     const notFound = !dataFiltered.length && canReset;
 
@@ -451,7 +482,7 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
                                 onCategoryClick={handleCategoryClick}
                                 onSearch={handleSearch}
-                                categories={categories}
+                                categories={searchBoxCategories}
                                 initialLocation={city}
                                 initialCategory={category}
                                 initialKeyword={getsearchKeyword}
@@ -554,7 +585,7 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
         <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
 
-          pagination={homeData?.pagination}
+          pagination={allPages ? undefined : homeData?.pagination}
           onPageChange={setCurrentPage}
         />
 
@@ -579,6 +610,10 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
 
 HomeViewCategory.propTypes = {
+  listedCategories: PropTypes.shape({
+    all: PropTypes.arrayOf(PropTypes.string),
+    byCity: PropTypes.object,
+  }),
   heroTitle: PropTypes.string,
 
     listingData: PropTypes.object.isRequired,

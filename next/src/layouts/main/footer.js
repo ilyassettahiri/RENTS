@@ -118,7 +118,7 @@ export default function Footer() {
                 <span className={styles.iconBox}>
                   <LocationIcon width={15} height={15} />
                 </span>
-                <p className={styles.address}>Tamraght, Agadir 80023, Morocco</p>
+                <p className={styles.address}>Tamraght, Agadir 80023, {lang === 'fr' ? 'Maroc' : 'Morocco'}</p>
               </div>
 
               <div className={styles.contactRow}>

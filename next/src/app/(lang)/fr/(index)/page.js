@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, slimListingsForCards } from 'src/utils/listing-seo';
+import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, slimListingsForCards, getListedCategories } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -97,6 +97,8 @@ async function getHomeData() {
 
 export default async function HomePage() {
   const homeData = await getHomeData();
+  // Category buttons and search: only categories that have listings
+  const listedCategories = await getListedCategories();
   const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
   const schema = {
@@ -146,7 +148,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeView
+      <HomeView listedCategories={listedCategories}
         heroTitle="Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir"
         homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 

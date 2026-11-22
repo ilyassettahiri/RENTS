@@ -16,8 +16,7 @@ import {
   fetchApiOrThrow,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
-  PLURAL_TO_SINGULAR,
-} from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, getListedCategories } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -126,6 +125,8 @@ export default async function HomeCityPage({ params }) {
   const { city } = params;
   const cityName = formatLabel(city);
   const { ok, data } = await getCityData(city);
+  // Category buttons and search: only categories that have listings
+  const listedCategories = await getListedCategories();
   const total = getTotal(data);
 
   // Made-up slugs (/en/xyz, /en/search…) get a 404 instead of an empty indexable page.
@@ -189,7 +190,7 @@ export default async function HomeCityPage({ params }) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <HomeViewCity
+      <HomeViewCity listedCategories={listedCategories}
         listingData={data}
         params={params}
         heroTitle={`Rentals in ${cityName}: Scooters, Cars & Surf Gear`}

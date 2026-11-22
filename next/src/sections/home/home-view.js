@@ -1,5 +1,6 @@
 'use client';
 
+import { onlyListedCategories } from 'src/utils/listing-seo';
 import { useState, useCallback, useContext, useMemo } from "react";
 import PropTypes from 'prop-types';
 
@@ -139,7 +140,10 @@ const seoCategoryMap = {
 
 
 
-export default function HomeView({ homeData, heroTitle }) {
+export default function HomeView({ homeData, heroTitle, listedCategories }) {
+  // Only categories with listings (7 of the 12 were empty and led to "0 results")
+  const shownCategories = onlyListedCategories(categories, listedCategories?.all);
+
 
 
 
@@ -267,7 +271,7 @@ export default function HomeView({ homeData, heroTitle }) {
 
 
 
-            <HomeHero tours={categories} categoryy="motorcycles" title={heroTitle} />
+            <HomeHero tours={shownCategories} categoryy="motorcycles" title={heroTitle} />
 
 
 
@@ -303,7 +307,7 @@ export default function HomeView({ homeData, heroTitle }) {
 
                     onCategoryClick={handleCategoryClick}
                     onSearch={handleSearch}
-                    categories={categories}
+                    categories={shownCategories}
                     keywordCategoryMap={rentalSuggestions(currentLang?.value)}
 
                   />
@@ -383,6 +387,10 @@ export default function HomeView({ homeData, heroTitle }) {
 
 
 HomeView.propTypes = {
+  listedCategories: PropTypes.shape({
+    all: PropTypes.arrayOf(PropTypes.string),
+    byCity: PropTypes.object,
+  }),
   heroTitle: PropTypes.string,
   homeData: PropTypes.shape({
     data: PropTypes.array,

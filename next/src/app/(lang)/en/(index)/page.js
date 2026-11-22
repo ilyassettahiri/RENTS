@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import MainLayout from 'src/layouts/main';
 
 import HomeView from 'src/sections/home/home-view';
-import { fetchApi, slimListingsForCards } from 'src/utils/listing-seo';
+import { fetchApi, slimListingsForCards, getListedCategories } from 'src/utils/listing-seo';
 
 const SITE_URL = 'https://rents.ma';
 const PAGE_URL = `${SITE_URL}/en`;
@@ -116,6 +116,8 @@ async function getHomeData() {
 
 export default async function HomePage() {
   const homeData = await getHomeData();
+  // Category buttons and search: only categories that have listings
+  const listedCategories = await getListedCategories();
   const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
   const pageSchema = {
@@ -162,7 +164,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(pageSchema) }}
       />
 
-      <HomeView
+      <HomeView listedCategories={listedCategories}
         heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
         homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
 

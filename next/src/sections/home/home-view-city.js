@@ -1,5 +1,6 @@
 'use client';
 
+import { onlyListedCategories } from 'src/utils/listing-seo';
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
 
@@ -145,7 +146,7 @@ const seoCategoryMap = {
 
 
 
-export default function HomeViewCity({ listingData, params, heroTitle }) {
+export default function HomeViewCity({ listingData, params, heroTitle, listedCategories }) {
 
 
 
@@ -164,6 +165,20 @@ export default function HomeViewCity({ listingData, params, heroTitle }) {
   const paths = getPaths(currentLang.value);
 
   const { city } = params;
+
+  // Category buttons: only those with listings in this city (all cities for "morocco").
+
+  // The search box can switch city, so it offers every category listed somewhere.
+
+  const cityCategories = onlyListedCategories(
+
+    categories,
+
+    (city !== 'morocco' && listedCategories?.byCity?.[city]) || listedCategories?.all
+
+  );
+
+  const searchBoxCategories = onlyListedCategories(categories, listedCategories?.all);
 
 
 
@@ -285,7 +300,7 @@ export default function HomeViewCity({ listingData, params, heroTitle }) {
 
 
             {/* Scooters lead (the main rentals); the villa cover and "Villas" tab came first before */}
-            <HomeHero tours={categories} categoryy="motorcycles" city={city} title={heroTitle} />
+            <HomeHero tours={cityCategories} categoryy="motorcycles" city={city} title={heroTitle} />
 
 
 
@@ -322,7 +337,7 @@ export default function HomeViewCity({ listingData, params, heroTitle }) {
 
                     onCategoryClick={handleCategoryClick}
                     onSearch={handleSearch}
-                    categories={categories}
+                    categories={searchBoxCategories}
                     initialLocation={city}
 
                     initialKeyword={getsearchKeyword}
@@ -424,6 +439,10 @@ export default function HomeViewCity({ listingData, params, heroTitle }) {
 
 
 HomeViewCity.propTypes = {
+  listedCategories: PropTypes.shape({
+    all: PropTypes.arrayOf(PropTypes.string),
+    byCity: PropTypes.object,
+  }),
   heroTitle: PropTypes.string,
   listingData: PropTypes.object.isRequired,
 

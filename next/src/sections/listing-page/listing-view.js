@@ -262,6 +262,7 @@ export default function ListingView({ params, listingData: serverData}) {
                     recentListingsEssaouira={notThisListing(listingData?.data?.attributes?.recentlistingsessaouira)}
                     recentListingsOuarzazate={notThisListing(listingData?.data?.attributes?.recentlistingsouarzazate)}
                     recentListingsImsouane={notThisListing(listingData?.data?.attributes?.recentlistingsimsouane)}
+                    preferredCity={listingData?.data?.attributes?.city || params?.city}
                   />
                 </LazyWhenVisible>
 
@@ -276,6 +277,7 @@ ListingView.propTypes = {
   params: PropTypes.shape({
     category: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
+    city: PropTypes.string,
   }).isRequired,
   listingData: PropTypes.object,
 

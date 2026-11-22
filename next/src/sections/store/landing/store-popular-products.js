@@ -23,6 +23,7 @@ export default function StorePopularProducts({
   recentListingsEssaouira = [],
   recentListingsOuarzazate = [],
   recentListingsImsouane = [],
+  preferredCity = '',
 }) {
   const { t } = useTranslation();
 
@@ -55,14 +56,16 @@ export default function StorePopularProducts({
   );
 
   // Filter and sort cities that have listings (highest count first)
-  const TABS = useMemo(
-    () =>
-      Object.entries(listingsMap)
+  const TABS = useMemo(() => {
+    const preferred = String(preferredCity || '').trim().toLowerCase();
+    const isPreferred = (city) => !!preferred && city.toLowerCase() === preferred;
+    return Object.entries(listingsMap)
         .filter(([, listings]) => listings && listings.length > 0)
         .sort(([, a], [, b]) => (b?.length || 0) - (a?.length || 0))
-        .map(([city]) => city),
-    [listingsMap]
-  );
+        .map(([city]) => city)
+        // The listing's own city first: a Tamraght listing opened on Agadir's suggestions.
+        .sort((a, b) => Number(isPreferred(b)) - Number(isPreferred(a)));
+  }, [listingsMap, preferredCity]);
 
   const [tab, setTab] = useState(TABS[0] || 'Marrakech');
 
@@ -98,7 +101,6 @@ export default function StorePopularProducts({
       >
         {TABS.map((city) => {
           const isSelected = tab === city;
-          const count = listingsMap[city]?.length || 0;
 
           return (
             <ButtonBase
@@ -131,25 +133,9 @@ export default function StorePopularProducts({
                 },
               }}
             >
-              <Stack direction="row" alignItems="center" spacing={1}>
-                <span>{city}</span>
-                <Box
-                  sx={{
-                    px: 0.8,
-                    py: 0.1,
-                    borderRadius: '10px',
-                    fontSize: '0.725rem',
-                    fontWeight: 700,
-                    bgcolor: (theme) =>
-                      isSelected
-                        ? alpha(theme.palette.common.white, 0.25)
-                        : alpha(theme.palette.text.primary, 0.08),
-                    color: isSelected ? 'common.white' : 'text.secondary',
-                  }}
-                >
-                  {count}
-                </Box>
-              </Stack>
+              {/* No count: it was the number of suggestions loaded (8 at most), read as the
+                  city's total ("Tamraght 8" for a city with dozens of listings) */}
+              <span>{city}</span>
             </ButtonBase>
           );
         })}
@@ -199,6 +185,7 @@ export default function StorePopularProducts({
 }
 
 StorePopularProducts.propTypes = {
+  preferredCity: PropTypes.string,
   recentListingsMarrakech: PropTypes.array,
   recentListingsAgadir: PropTypes.array,
   recentListingsCasablanca: PropTypes.array,
