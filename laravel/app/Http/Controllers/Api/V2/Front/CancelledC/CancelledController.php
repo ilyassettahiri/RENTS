@@ -227,7 +227,15 @@ class CancelledController extends JsonApiController
                 ],
             ]);
 
-        // 2. Fetch all stores with valid URL
+        // 2. Fetch all stores with valid URL. listings_updated_at = newest update among the store's
+        // listings: a store page changes when its listings do, and the sitemap only had the store
+        // record's own date (Scooters Tamraght: July, while listings were added in October).
+        $newestListingByStore = Listing::query()
+            ->whereNotNull('onlinestore_id')
+            ->groupBy('onlinestore_id')
+            ->selectRaw('onlinestore_id, MAX(updated_at) as newest')
+            ->pluck('newest', 'onlinestore_id');
+
         $stores = Onlinestore::query()
             ->whereNotNull('url')
             ->select(['id', 'url', 'updated_at'])
@@ -238,6 +246,9 @@ class CancelledController extends JsonApiController
                 'attributes' => [
                     'url' => $store->url,
                     'updated_at' => $store->updated_at?->toIso8601String(),
+                    'listings_updated_at' => isset($newestListingByStore[$store->id])
+                        ? \Illuminate\Support\Carbon::parse($newestListingByStore[$store->id])->toIso8601String()
+                        : null,
                 ],
             ]);
 

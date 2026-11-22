@@ -222,13 +222,21 @@ const config = {
       .map((item) => item?.attributes || item)
       .filter((s) => s?.url)
       .forEach((s) => {
-        paths.push(...withLanguages(`/store/${s.url}`, { changefreq: 'weekly', priority: 0.6, lastmod: lastmod(s.updated_at) }));
+        // Newest of the store record and its listings (the page lists them); the API sends
+        // listings_updated_at since the backend change, older APIs only updated_at.
+        const storeDate = newest([lastmod(s.updated_at), lastmod(s.listings_updated_at)]);
+        paths.push(...withLanguages(`/store/${s.url}`, { changefreq: 'weekly', priority: 0.6, lastmod: storeDate }));
       });
 
     // Home pages show the newest listings; the stores directory changes with the stores.
     // (They had no real date: the build time, removed with autoLastmod: false.)
     const newestListing = newest(listings.map((l) => lastmod(l.updated_at)));
-    const newestStore = newest((data.stores || []).map((st) => lastmod((st?.attributes || st)?.updated_at)));
+    const newestStore = newest(
+      (data.stores || []).flatMap((st) => {
+        const attrs = st?.attributes || st;
+        return [lastmod(attrs?.updated_at), lastmod(attrs?.listings_updated_at)];
+      })
+    );
     paths.forEach((p) => {
       if ((p.loc === '/en' || p.loc === '/fr') && newestListing) p.lastmod = newestListing;
       if ((p.loc === '/en/stores' || p.loc === '/fr/stores') && newestStore) p.lastmod = newestStore;
