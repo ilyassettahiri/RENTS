@@ -19,6 +19,7 @@ use App\Models\Reviewreply;
 
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 use App\Models\Onlinestore;
@@ -39,7 +40,7 @@ use App\Models\Discount;
 
 
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements MustVerifyEmail, HasLocalePreference
 {
     use HasApiTokens, HasRoles, Notifiable;
 
@@ -164,6 +165,15 @@ class User extends Authenticatable implements MustVerifyEmail
      * @param string $token
      * @return void
      */
+    /**
+     * Language of the emails Laravel sends to this account (notifications and the shared mail
+     * layout): French for French-speaking nationalities, like the booking emails.
+     */
+    public function preferredLocale(): string
+    {
+        return \App\Mail\ReviewRequestMail::languageFor($this->nationality);
+    }
+
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new ResetPasswordNotification($token));

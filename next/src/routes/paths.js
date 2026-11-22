@@ -72,7 +72,8 @@ export const paths = (lang = 'en') => ({
     reservation: `/${lang}/dashboard/reservation-detail`,
   },
 
-  verification: `/verification`,
+  // In the visitor's language (/verification was always English)
+  verification: `/${lang}/verification`,
   // Common
   maintenance: `/maintenance`,
   comingsoon: `/coming-soon`,

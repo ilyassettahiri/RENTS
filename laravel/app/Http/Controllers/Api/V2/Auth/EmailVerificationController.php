@@ -24,9 +24,10 @@ class EmailVerificationController extends Controller
 
         $isSeller = $user->hasRole('seller');
 
+        // Customers went to the English home page whatever their language
         $targetUrl = $isSeller
             ? 'https://accounts.rents.ma/dashboard'
-            : 'https://rents.ma/en';
+            : 'https://rents.ma/' . $user->preferredLocale();
 
         // 2. Process verification status and redirect
         if ($user->hasVerifiedEmail()) {

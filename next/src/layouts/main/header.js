@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
+import { useQueryClient } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
@@ -14,6 +15,7 @@ import Container from '@mui/material/Container';
 import Alert from '@mui/material/Alert';
 import IconButton from '@mui/material/IconButton';
 import Collapse from '@mui/material/Collapse';
+import Snackbar from '@mui/material/Snackbar';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
@@ -108,7 +110,25 @@ export default function Header({
     };
   }, [userId, isAuthenticated]);
 
-  const showVerificationAlert = !isLoading && !emailVerified && isAuthenticated;
+  // Arriving from the confirmation email (?verified=true|already): nothing was shown, and the
+  // cached profile kept the "email not verified" banner for up to 30 minutes.
+  const queryClient = useQueryClient();
+  const [justVerified, setJustVerified] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const verified = params.get('verified');
+    if (verified !== 'true' && verified !== 'already') return undefined;
+
+    setJustVerified(true);
+    queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+    params.delete('verified');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+    const timer = setTimeout(() => setJustVerified(false), 8000);
+    return () => clearTimeout(timer);
+  }, [queryClient]);
+
+  const showVerificationAlert = !isLoading && !emailVerified && isAuthenticated && !justVerified;
 
   const renderContent = (
     <Stack
@@ -209,6 +229,18 @@ export default function Header({
     <>
       {/* Floating Verification Banner. unmountOnExit: when hidden it is not in the HTML at all
           (before, "Your email is not verified" was in every page's HTML for guests and Google). */}
+      {/* Floating (the fixed header covered a bar placed above it) */}
+      <Snackbar
+        open={justVerified}
+        onClose={() => setJustVerified(false)}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        sx={{ top: { xs: 72, md: 88 } }}
+      >
+        <Alert severity="success" variant="filled" onClose={() => setJustVerified(false)} sx={{ fontWeight: 600 }}>
+          {t('Your email address is confirmed. Thank you!')}
+        </Alert>
+      </Snackbar>
+
       <Collapse in={showVerificationAlert} unmountOnExit>
         <Alert
           severity="warning"

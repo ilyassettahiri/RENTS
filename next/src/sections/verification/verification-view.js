@@ -9,10 +9,13 @@ import { useTranslation } from 'react-i18next';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import Alert from '@mui/material/Alert';
 
 export default function VerificationView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [canResend, setCanResend] = useState(true);
+  // Feedback after "Resend": nothing was shown on success, and a browser alert() in English on error
+  const [status, setStatus] = useState(null); // 'sent' | 'error' | null
 
   // ⚡ Ensure you pull user/loading state if your AuthContext has them
   const { emailVerified, loading } = useContext(AuthContext);
@@ -24,9 +27,10 @@ export default function VerificationView() {
 
     // ⚡ Strictly check that emailVerified is explicitly true
     if (emailVerified === true) {
-      router.push('/');
+      // Was '/', the English home: go to the home page in the visitor's language
+      router.push(i18n?.language?.startsWith('fr') ? '/fr' : '/en');
     }
-  }, [emailVerified, loading, router]);
+  }, [emailVerified, loading, router, i18n?.language]);
 
   const handleResendVerification = async () => {
     if (!canResend) return;
@@ -34,11 +38,12 @@ export default function VerificationView() {
     try {
       await AuthService.resendVerification();
 
+      setStatus('sent');
       setCanResend(false);
       setTimeout(() => setCanResend(true), 60000); // 1-minute cooldown
     } catch (error) {
       console.error(error);
-      alert('Failed to resend verification email. Please try again later.');
+      setStatus('error');
     }
   };
 
@@ -69,6 +74,17 @@ export default function VerificationView() {
       >
         {canResend ? t('Resend Verification Email') : t('Please wait...')}
       </Button>
+
+      {status === 'sent' && (
+        <Alert severity="success" sx={{ mt: 3, maxWidth: 560 }}>
+          {t('A new link has been sent. Check your inbox and your spam folder.')}
+        </Alert>
+      )}
+      {status === 'error' && (
+        <Alert severity="error" sx={{ mt: 3, maxWidth: 560 }}>
+          {t('The email could not be sent. Please try again in a few minutes.')}
+        </Alert>
+      )}
     </Container>
   );
 }

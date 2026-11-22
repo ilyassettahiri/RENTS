@@ -74,11 +74,24 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
+            // Was English only. Laravel sends it in the account's preferred language
+            // (User::preferredLocale), so follow the current locale.
+            $fr = app()->getLocale() === 'fr';
+            $tr = fn (string $en, string $frText) => $fr ? $frText : $en;
+
             return (new \Illuminate\Notifications\Messages\MailMessage)
-                ->subject('Verify Your Email Address')
-                ->line('Please click the button below to verify your email address.')
-                ->action('Verify Email', $url)
-                ->line('If you did not create this account, no further action is required.');
+                ->subject($tr('Confirm your email address', 'Confirmez votre adresse e-mail'))
+                ->greeting($tr('Welcome to RENTS.ma!', 'Bienvenue sur RENTS.ma !'))
+                ->line($tr(
+                    'Please confirm your email address to secure your account and receive your booking emails.',
+                    'Confirmez votre adresse e-mail pour sécuriser votre compte et recevoir les e-mails de vos réservations.'
+                ))
+                ->action($tr('Confirm my email', 'Confirmer mon e-mail'), $url)
+                ->line($tr(
+                    'If you did not create this account, you can ignore this email.',
+                    "Si vous n'avez pas créé ce compte, ignorez simplement cet e-mail."
+                ))
+                ->salutation($tr('The RENTS.ma team', "L'équipe RENTS.ma"));
         });
 
         //Passport::tokensExpireIn(now()->addDay());

@@ -170,6 +170,10 @@ function OverviewItem({ icon, label, text = '-' }) {
           src={icon}
           // Decorative: the translated label is right next to it (the English key was read out)
           alt=""
+          // Below the first screen: React preloaded all ~15 icons at high priority, competing
+          // with the main photo. Lazy = fetched only when scrolled near.
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             e.target.style.opacity = '0';
           }}
