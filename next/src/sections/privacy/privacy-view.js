@@ -250,7 +250,7 @@ export default function PrivacyView() {
                     >
                       <Iconify icon={section.icon} width={24} />
                     </Box>
-                    <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                    <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
                       {section.title}
                     </Typography>
                   </Stack>

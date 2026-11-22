@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, storeImageUrl, fetchApiOrThrow } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, storeImageUrl, fetchApiOrThrow, metaDescription } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -20,7 +20,8 @@ async function getArticleData(url) {
 function getDescription(attributes) {
   const meta = attributes.meta_description?.trim();
   if (meta) return meta;
-  return stripHtml(attributes.content).substring(0, 160).trim();
+  // Cut at a word with "…" (it was cut mid-word: "…Banana Point, Anchor Point, B")
+  return metaDescription(attributes.content);
 }
 
 export async function generateMetadata({ params }) {

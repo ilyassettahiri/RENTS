@@ -52,7 +52,7 @@ export default function Footer() {
         <div className={styles.columns}>
           {/* Social & payment methods */}
           <div className={styles.column}>
-            <h6 className={styles.heading}>{t('Connect with us') || 'Connect With Us'}</h6>
+            <h2 className={styles.heading}>{t('Connect with us') || 'Connect With Us'}</h2>
 
             <div className={styles.social}>
               {SOCIAL_LINKS.map((social) => (
@@ -85,7 +85,7 @@ export default function Footer() {
 
           {/* Popular rentals */}
           <div className={`${styles.column} ${styles.columnNarrow}`}>
-            <h6 className={styles.heading}>{t('Popular rentals')}</h6>
+            <h2 className={styles.heading}>{t('Popular rentals')}</h2>
             <nav className={styles.links} aria-label={t('Popular rentals')}>
               {rentalLinks.map((link) => (
                 <a key={link.href} href={link.href} className={styles.link}>
@@ -97,7 +97,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <div className={`${styles.column} ${styles.columnNarrow}`}>
-            <h6 className={styles.heading}>{t('Important links') || 'Important Links'}</h6>
+            <h2 className={styles.heading}>{t('Important links') || 'Important Links'}</h2>
             <nav className={styles.links}>
               {links.map((link) => (
                 <a key={link.href} href={link.href} className={styles.link}>
@@ -109,10 +109,10 @@ export default function Footer() {
 
           {/* Contact information */}
           <div className={`${styles.column} ${styles.columnWide}`}>
-            <h6 className={styles.heading}>{t('Contact Information') || 'Contact Information'}</h6>
+            <h2 className={styles.heading}>{t('Contact Information') || 'Contact Information'}</h2>
 
             <div className={styles.contact}>
-              <h6 className={styles.company}>RENTS S.A.R.L</h6>
+              <p className={styles.company}>RENTS S.A.R.L</p>
 
               <div className={`${styles.contactRow} ${styles.contactRowTop}`}>
                 <span className={styles.iconBox}>

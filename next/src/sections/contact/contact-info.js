@@ -49,7 +49,7 @@ export default function ContactInfo({ lang = 'en' }) {
           }}
         >
           <Stack spacing={3.5}>
-            <Typography variant="h4" sx={{ fontWeight: 800 }}>
+            <Typography variant="h4" component="h2" sx={{ fontWeight: 800 }}>
               {s.infoTitle}
             </Typography>
 

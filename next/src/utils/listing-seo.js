@@ -195,6 +195,9 @@ export function stripHtml(htmlText = '') {
   return String(htmlText)
     .replace(/<\/?[^>]+(>|$)/g, ' ')
     .replace(/\s+/g, ' ')
+    // Removed tags left "mobility ." / "word ," ("<strong>mobility</strong>."). Only before . , )
+    // so French spacing before : ; ! ? stays.
+    .replace(/ ([.,)])/g, '$1')
     .trim();
 }
 

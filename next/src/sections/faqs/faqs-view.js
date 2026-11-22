@@ -115,7 +115,7 @@ export default function FaqsView({ faqData, lang = 'en' }) {
                 bgcolor: 'background.paper',
               }}
             >
-              <Typography variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
+              <Typography variant="h4" component="h2" sx={{ fontWeight: 800, mb: 3 }}>
                 {searchQuery ? s.results(searchQuery) : topic}
               </Typography>
 

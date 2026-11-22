@@ -48,29 +48,43 @@ const TERMS_SECTIONS = [
           Rents.ma operates an online marketplace connecting independent rental providers (&quot;Hosts&quot;) with individuals seeking to rent vehicles, property, gear, or experiences (&quot;Renters&quot;).
         </Typography>
         <Typography variant="body2" color="text.secondary" paragraph>
-          Rents.ma is not a owner, operator, or direct provider of listed vehicles, real estate, or equipment, unless explicitly stated. Contracts for lease or usage are formed directly between the Host and the Renter.
+          Rents.ma is not an owner, operator, or direct provider of listed vehicles, real estate, or equipment, unless explicitly stated. Contracts for lease or usage are formed directly between the Host and the Renter.
         </Typography>
       </>
     ),
   },
   {
     id: 'bookings-payments',
-    title: '3. Bookings, Deposits & Fees',
+    title: '3. Bookings, Payment & Deposits',
     icon: 'solar:card-send-bold-duotone',
     content: (
       <>
         <Typography variant="body1" paragraph color="text.secondary">
-          All financial transactions on Rents.ma are processed securely in Moroccan Dirham (MAD).
+          Prices on Rents.ma are set by each rental provider and shown in Moroccan Dirham (MAD). Amounts shown in
+          other currencies (for example € or $) are approximate and for guidance only.
         </Typography>
         <Stack spacing={1.5} component="ul" sx={{ pl: 3, color: 'text.secondary', typography: 'body2' }}>
           <li>
-            <strong>Reservation Confirmation:</strong> A booking is considered confirmed once the host accepts the request and payment processing or authorization is completed.
+            <strong>Booking Confirmation:</strong> Your booking is confirmed once you submit it and receive a
+            confirmation email. The provider may cancel a booking they cannot honour; you will then be notified by
+            email (see section 4).
           </li>
           <li>
-            <strong>Security Deposits:</strong> Hosts may require a security deposit for vehicles or high-value rentals. Deposits are authorized at check-in/pickup and released upon undamaged return.
+            <strong>Price:</strong> The total shown before you book is the listing&apos;s price multiplied by the
+            number of rental days, or the price for one booking for listings priced per hour, trip or tour. Any
+            discount code accepted at checkout is included in that total.
           </li>
           <li>
-            <strong>Service Fees:</strong> Rents.ma charges transparent service fees to support platform operations, customer support, and insurance coverage verification.
+            <strong>Payment:</strong> Unless the checkout states otherwise, nothing is paid on Rents.ma. You pay the
+            provider directly at pickup or delivery, in cash or as agreed with them. Ask the provider for a receipt.
+          </li>
+          <li>
+            <strong>No Booking Fees:</strong> Rents.ma does not charge renters any booking or service fee.
+          </li>
+          <li>
+            <strong>Security Deposits:</strong> Some providers require a security deposit, for example for vehicles.
+            The amount and conditions are set by the provider and shown on the listing or given by them. The deposit
+            is agreed and settled directly between you and the provider; Rents.ma does not take or hold it.
           </li>
         </Stack>
       </>
@@ -78,22 +92,30 @@ const TERMS_SECTIONS = [
   },
   {
     id: 'cancellations',
-    title: '4. Cancellations & Modifications',
+    title: '4. Cancellations & Changes',
     icon: 'solar:restart-square-bold-duotone',
     content: (
       <>
-        <Typography variant="body1" paragraph color="text.secondary">
-          Cancellation policies vary depending on the category and host preferences set on each listing:
-        </Typography>
         <Stack spacing={1.5} component="ul" sx={{ pl: 3, color: 'text.secondary', typography: 'body2' }}>
           <li>
-            <strong>Flexible:</strong> Full refund up to 24 hours prior to the scheduled pickup or check-in time.
+            <strong>Free Cancellation:</strong> You can cancel free of charge from your account until 24 hours before
+            the scheduled start of the booking.
           </li>
           <li>
-            <strong>Moderate:</strong> Full refund up to 5 days before check-in; 50% refund thereafter.
+            <strong>Less Than 24 Hours Before:</strong> The booking can no longer be cancelled online. Contact the
+            provider directly; any conditions are agreed with them.
           </li>
           <li>
-            <strong>Host Cancellations:</strong> If a host cancels a confirmed reservation, the Renter receives a 100% full refund or rebooking credit.
+            <strong>Changes:</strong> To change dates or details, contact the provider. Where the change is not
+            possible, you can cancel (within the period above) and make a new booking.
+          </li>
+          <li>
+            <strong>Cancellation by the Provider:</strong> If a provider cancels your booking, you receive an email and
+            the booking shows as cancelled in your account. You can then book another listing.
+          </li>
+          <li>
+            <strong>Refunds:</strong> Since nothing is paid on Rents.ma in advance, there is normally nothing to
+            refund. If you paid a provider directly, any refund is a matter between you and that provider.
           </li>
         </Stack>
       </>
@@ -165,7 +187,7 @@ export default function TermconditionView() {
       >
         <Container maxWidth="md">
           <Chip
-            label="Updated July 2026"
+            label="Updated November 2026"
             size="small"
             sx={{
               mb: 2,
@@ -267,7 +289,7 @@ export default function TermconditionView() {
                     >
                       <Iconify icon={section.icon} width={24} />
                     </Box>
-                    <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                    <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
                       {section.title}
                     </Typography>
                   </Stack>

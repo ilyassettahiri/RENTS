@@ -42,7 +42,8 @@ export default function PostItem({ post }) {
       <Stack spacing={1}>
         <PostTimeBlock createdAt={attributes.created_at}  />
         <Link component={RouterLink} href={`${paths.travel.post}/${attributes.url}`} color="inherit">
-          <TextMaxLine variant="h5" persistent>
+          {/* h2 under the page's h1 "RENTS.ma Blog" (it was an h5, skipping levels) */}
+          <TextMaxLine variant="h5" component="h2" persistent>
             {attributes.title}
           </TextMaxLine>
         </Link>

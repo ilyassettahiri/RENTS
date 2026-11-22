@@ -23,6 +23,18 @@ import PostSidebar from './common/post-sidebar';
 import PostHero from './travel/post-hero';
 import PostSocialsShare from './common/post-socials-share';
 
+// Images pasted in articles had no alt text and loaded eagerly: give them the article title as
+// alt (escaped) and lazy loading, unless the author set their own.
+function withImageDefaults(content = '', title = '') {
+  const alt = String(title).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return String(content).replace(/<img\b([^>]*)>/gi, (tag, attrs) => {
+    let extra = '';
+    if (!/\salt\s*=/i.test(attrs)) extra += ` alt="${alt}"`;
+    if (!/\sloading\s*=/i.test(attrs)) extra += ' loading="lazy" decoding="async"';
+    return `<img${extra}${attrs}>`;
+  });
+}
+
 export default function ArticleView({ params, articleData }) {
 
 
@@ -68,7 +80,7 @@ export default function ArticleView({ params, articleData }) {
           }}>
             <Grid container >
               <Grid xs={12} md={12}>
-                <Markdown content={article.attributes.content}  />
+                <Markdown content={withImageDefaults(article.attributes.content, article.attributes.title)} />
                 <ArticleRentalCta title={article.attributes.title} tags={article.attributes.tag} />
                 <PostTags tags={article.attributes.tag} />
                 <PostSocialsShare />
