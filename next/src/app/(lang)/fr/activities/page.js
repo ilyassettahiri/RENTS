@@ -21,7 +21,7 @@ export const revalidate = 600;
 const PAGE_URL = `${SITE_URL}/fr/activities`;
 const TITLE = 'Que faire au Maroc : activités et expériences | RENTS.ma';
 const DESCRIPTION =
-  'Réservez des activités au Maroc avec des partenaires locaux vérifiés : cours de surf, quad, sandboarding, excursions à la journée et plus à Taghazout, Tamraght, Agadir et ailleurs.';
+  'Réservez des activités au Maroc avec des partenaires locaux vérifiés : sandboarding, balades à cheval, vols en montgolfière et autres sorties à Taghazout, Tamraght et Agadir.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 const metadata = {
@@ -141,8 +141,10 @@ export default async function ActivitiesPage() {
           À propos des activités au Maroc
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
-          Cours de surf, quad, sandboarding, excursions à la journée et plus, proposés par des partenaires locaux
-          vérifiés. Comparez les prix en MAD et réservez en ligne sur RENTS.ma.
+          {/* Only what is listed (it promised surf lessons and quad biking, which nobody offers yet) */}
+          Sandboarding dans les dunes, balades à cheval sur la plage, vols en montgolfière et autres sorties,
+          proposés par des partenaires locaux vérifiés. Comparez les prix en MAD et réservez en ligne, sans rien
+          payer d’avance.
         </Typography>
 
         {cities.length > 0 && (

@@ -407,6 +407,12 @@ class ReservationFrontController extends Controller
         $rentalHours = max(1, $start->diffInHours($end));
         $rentalDays  = max(1, (int) ceil($rentalHours / 24));
 
+        // Per hour / tour / trip: one booking, price counted once (a 200 MAD transfer was saved as
+        // 1,400 MAD when the visitor's 7-day scooter range was carried over).
+        if ($listing->isPerBooking()) {
+            $rentalDays = 1;
+        }
+
         $totalPrice = $rentalDays * (float) $listing->price;
 
         // Code applied at checkout: same rule as "Apply", so the saved total is the one shown.

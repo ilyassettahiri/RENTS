@@ -153,14 +153,18 @@
                     <td class="label">{{ $tr('Rental', 'Location') }}</td>
                     <td class="value">{{ $listing->title ?? $listing->name ?? 'Listing' }}</td>
                 </tr>
+                @php($oneDate = $listing && method_exists($listing, 'isPerBooking') && $listing->isPerBooking())
                 <tr>
-                    <td class="label">{{ $tr('Start Date', 'Début') }}</td>
+                    <td class="label">{{ $oneDate ? $tr('Date', 'Date') : $tr('Start Date', 'Début') }}</td>
                     <td class="value">{{ $dateFmt($reservation->reservationstart) }}</td>
                 </tr>
+                {{-- One-date bookings (transfers, rides) are stored as date -> next day: no end date --}}
+                @unless($oneDate)
                 <tr>
                     <td class="label">{{ $tr('End Date', 'Fin') }}</td>
                     <td class="value">{{ $dateFmt($reservation->reservationsend) }}</td>
                 </tr>
+                @endunless
                 <tr>
                     <td class="label">{{ $tr('Payment Method', 'Paiement') }}</td>
                     <td class="value">{{ $paymentLabels[$reservation->payment_method] ?? $reservation->payment_method }}</td>

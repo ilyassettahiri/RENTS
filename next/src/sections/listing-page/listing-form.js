@@ -14,6 +14,8 @@ import { alpha } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
+import { fDate } from 'src/utils/format-time';
+import { isPerBooking } from 'src/utils/price-display';
 
 import ProductPrice from 'src/sections/store/common/product-price';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
@@ -61,6 +63,10 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     reservations = [],
   } = attributes;
 
+  // Per hour / tour / trip: one date, price counted once (see isPerBooking)
+  const perBooking = isPerBooking(per);
+  const hourly = String(per).toLowerCase() === 'hour';
+
   // Memoize disabled date ranges
   const disabledDateRanges = useMemo(
     () =>
@@ -75,6 +81,8 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
   // visit only), unless they are in the past or already booked here. Separate keys from the
   // checkout ones, which are only written by "Book Now".
   useEffect(() => {
+    // A rental range from browsing scooters means nothing for a transfer or a ride.
+    if (perBooking) return;
     try {
       const savedStart = sessionStorage.getItem('browseStartDate');
       const savedEnd = sessionStorage.getItem('browseEndDate');
@@ -103,7 +111,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
       setStartDate(start);
       setEndDate(end);
       try {
-        if (start && end) {
+        if (start && end && !perBooking) {
           sessionStorage.setItem('browseStartDate', start);
           sessionStorage.setItem('browseEndDate', end);
         }
@@ -111,7 +119,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         // ignore: remembering dates is only a convenience
       }
     }
-  }, []);
+  }, [perBooking]);
 
   // Numeric person handlers
   // Persons were unlimited here ("+" bypassed the counter's maximum): a scooter could be booked
@@ -145,7 +153,10 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     return Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   }, [startDate, endDate]);
 
-  const totalPrice = useMemo(() => totalDays * price, [totalDays, price]);
+  const totalPrice = useMemo(
+    () => (perBooking ? price : totalDays * price),
+    [perBooking, totalDays, price]
+  );
 
   // The seller paused this listing (API "bookable": false): say so instead of the booking form.
   // The page itself stays reachable for old links and search engines.
@@ -207,11 +218,13 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                 color: 'text.secondary',
               }}
             >
-              {t('Select Dates') || 'Select Dates'}
+              {perBooking ? t('Choose a date') : t('Select Dates') || 'Select Dates'}
             </Typography>
             {needDates && (!startDate || !endDate || new Date(endDate) <= new Date(startDate)) && (
               <Typography variant="caption" sx={{ color: 'error.main', display: 'block', mb: 1, fontWeight: 600 }}>
-                {t('Choose your pickup and return dates to continue.')}
+                {perBooking
+                  ? t('Choose a date to continue.')
+                  : t('Choose your pickup and return dates to continue.')}
               </Typography>
             )}
             <FilterTime
@@ -220,6 +233,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               minDate={new Date(startdate)}
               maxDate={new Date(enddate)}
               disabledDateRanges={disabledDateRanges}
+              singleDate={perBooking}
               sx={{
                 borderRadius: 1.5,
                 bgcolor: 'background.paper',
@@ -275,10 +289,12 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
           >
             <Stack direction="row" justifyContent="space-between" alignItems="center">
               <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-                {t('TotalDays') || 'Duration'}
+                {perBooking ? t('Date') : t('TotalDays') || 'Duration'}
               </Typography>
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                {totalDays} {totalDays > 1 ? t('Days') || 'Days' : t('Day') || 'Day'}
+                {perBooking
+                  ? fDate(startDate, 'DD/MM/YYYY', currentLang.value)
+                  : `${totalDays} ${totalDays > 1 ? t('Days') || 'Days' : t('Day') || 'Day'}`}
               </Typography>
             </Stack>
 
@@ -287,8 +303,13 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                  {t('Total') || 'Total'}
+                  {hourly ? t('From') : t('Total') || 'Total'}
                 </Typography>
+                {hourly && (
+                  <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+                    {t('Price for 1 hour: agree the length with the provider.')}
+                  </Typography>
+                )}
 
               </Box>
 

@@ -52,7 +52,7 @@ export async function generateMetadata({ params }) {
   const total = getTotal(data);
 
   const title = `Que faire ${inCityFr(city)} : activités et expériences | RENTS.ma`;
-  const description = `Réservez des activités ${inCityFr(city)} avec des partenaires locaux vérifiés : cours de surf, excursions, aventures et plus. Prix en MAD sur RENTS.ma.`;
+  const description = `Réservez des activités ${inCityFr(city)} avec des partenaires locaux vérifiés : sorties, balades et expériences sur place. Prix en MAD, rien à payer en ligne.`;
   const pageUrl = `${SITE_URL}/fr/activities/${city}`;
   const enUrl = `${SITE_URL}/en/activities/${city}`;
 

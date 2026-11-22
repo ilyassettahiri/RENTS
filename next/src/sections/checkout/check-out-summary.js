@@ -22,7 +22,7 @@ import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad } from 'src/utils/price-display';
+import { formatMad, isPerBooking } from 'src/utils/price-display';
 
 export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting, datesValid = true }) {
   const { t, currentLang } = useTranslate();
@@ -30,6 +30,8 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
   const { attributes } = tour || {};
   const { title, price, picture, url, per, category, city } = attributes || {};
   const lang = currentLang?.value || 'en';
+  // Per hour / tour / trip: one date, price counted once (same rule as the listing form and the API)
+  const perBooking = isPerBooking(per);
   // back to the listing's booking box to pick dates (services have no category in the path)
   const listingHref = city && url
     ? `/${lang}/${city}/${category === 'services' ? '' : `${category}/`}${url}#booking-form`
@@ -60,14 +62,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
     const timeDiff = departureDay[1].getTime() - departureDay[0].getTime();
     const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) || 1;
 
-    const calculatedSubtotal = price * days;
+    const calculatedSubtotal = perBooking ? price : price * days;
     setSubtotal(calculatedSubtotal);
     // Same rule as the server: a percentage (max 100) or a fixed amount, never below 0
     const discounted = discountType === 'fixed'
       ? calculatedSubtotal - discountValue
       : calculatedSubtotal * (1 - Math.min(Math.max(discountValue, 0), 100) / 100);
     setDiscountedPrice(Math.max(0, Math.round(discounted * 100) / 100));
-  }, [departureDay, discountValue, discountType, price]);
+  }, [departureDay, discountValue, discountType, price, perBooking]);
 
   const applyDiscount = useCallback(async () => {
     const formData = new FormData();
@@ -103,14 +105,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
   }
 
   const formattedStartDate = departureDay?.[0]
-    ? new Date(departureDay[0]).toLocaleDateString(undefined, {
+    ? new Date(departureDay[0]).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
       })
     : '';
   const formattedEndDate = departureDay?.[1]
-    ? new Date(departureDay[1]).toLocaleDateString(undefined, {
+    ? new Date(departureDay[1]).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
@@ -227,11 +229,11 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
                 variant="caption"
                 sx={{ color: 'primary.main', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5 }}
               >
-                {t('Rental Dates')}
+                {perBooking ? t('Date') : t('Rental Dates')}
               </Typography>
               {datesValid ? (
                 <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
-                  {formattedStartDate} — {formattedEndDate}
+                  {perBooking ? formattedStartDate : `${formattedStartDate} — ${formattedEndDate}`}
                 </Typography>
               ) : (
                 <Typography
@@ -240,7 +242,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
                   variant="subtitle2"
                   sx={{ color: 'error.main', fontWeight: 700, mt: 0.5, display: 'block' }}
                 >
-                  {t('Choose your dates first')} →
+                  {perBooking ? t('Choose a date first') : t('Choose your dates first')} →
                 </Typography>
               )}
             </Box>

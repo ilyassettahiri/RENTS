@@ -24,6 +24,18 @@ class Listing extends Model
      */
     public const PUBLIC_STATUSES = ['active', 'rented'];
 
+    /**
+     * Prices per hour, tour or trip (horse rides, sandboarding trips, airport transfers) are for one
+     * booking on one date: counted once, not per day. The site sends such bookings as a one-day
+     * range (date -> next day). Same rule on the site: src/utils/price-display.js isPerBooking.
+     */
+    public const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
+
+    public function isPerBooking(): bool
+    {
+        return in_array(strtolower(trim((string) $this->per)), self::PER_BOOKING_UNITS, true);
+    }
+
     public function isPubliclyVisible(): bool
     {
         return in_array($this->status, self::PUBLIC_STATUSES, true);

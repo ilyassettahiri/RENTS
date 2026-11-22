@@ -20,6 +20,7 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import Iconify from 'src/components/iconify';
 
 import { waNumber } from 'src/utils/whatsapp';
+import { isPerBooking } from 'src/utils/price-display';
 
 import ThankYouInfo from './thank-you-info';
 
@@ -30,6 +31,8 @@ export default function ThankYouSummary({ reservation }) {
   const { isAuthenticated } = useContext(AuthContext);
   const { t, currentLang } = useTranslate();
   const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
+  // Transfers, rides and trips: one date (stored as date -> next day), no drop-off
+  const oneDate = isPerBooking(attributes?.listing?.per);
 
   const totalAmount = Number(attributes.total) || 0;
   const paidAmount = Number(attributes.total_paid) || 0;
@@ -81,7 +84,7 @@ export default function ThankYouSummary({ reservation }) {
                 </Box>
                 <Box>
                   <Typography variant="caption" color="text.secondary">
-                    {t('Pick-up Date')}
+                    {oneDate ? t('Date') : t('Pick-up Date')}
                   </Typography>
                   <Typography variant="subtitle2" fontWeight="bold">
                     {fDate(attributes.reservationstart, undefined, lang)}
@@ -98,7 +101,8 @@ export default function ThankYouSummary({ reservation }) {
                 }}
               />
 
-              {/* Drop-off */}
+              {/* Drop-off (none for one-date bookings: transfers, rides, trips) */}
+              {!oneDate && (
               <Stack direction="row" alignItems="center" spacing={2} sx={{ width: '100%' }}>
                 <Box
                   sx={{
@@ -124,6 +128,7 @@ export default function ThankYouSummary({ reservation }) {
                   </Typography>
                 </Box>
               </Stack>
+              )}
             </Stack>
           </Paper>
         </Box>
@@ -319,6 +324,7 @@ ThankYouSummary.propTypes = {
       payment_method: PropTypes.string.isRequired,
       reservationstart: PropTypes.string.isRequired,
       reservationsend: PropTypes.string.isRequired,
+      listing: PropTypes.shape({ per: PropTypes.string }),
       total: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       total_paid: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     }).isRequired,

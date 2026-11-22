@@ -119,14 +119,17 @@
                     <span class="label">Phone / WhatsApp:</span>
                     <span class="value">{{ $reservation->phone ?? 'N/A' }}</span>
                 </div>
+                @php($oneDate = optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
-                    <span class="label">Start Date:</span>
+                    <span class="label">{{ $oneDate ? 'Date:' : 'Start Date:' }}</span>
                     <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
                 </div>
+                @unless($oneDate)
                 <div class="details-row">
                     <span class="label">End Date:</span>
                     <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
                 </div>
+                @endunless
                 @if(isset($reservation->total))
                 <div class="details-row">
                     <span class="label">Total Amount:</span>

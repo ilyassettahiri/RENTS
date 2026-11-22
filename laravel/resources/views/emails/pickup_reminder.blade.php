@@ -150,10 +150,12 @@
                     <span class="label">{{ $tr('Pickup Date:', 'Prise en charge :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
+                @unless(optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
                     <span class="label">{{ $tr('Return Date:', 'Retour :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
+                @endunless
                 @if($due > 0)
                 <div class="details-row">
                     <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>

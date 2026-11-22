@@ -21,7 +21,7 @@ export const revalidate = 600;
 const PAGE_URL = `${SITE_URL}/en/activities`;
 const TITLE = 'Things to Do in Morocco: Activities & Experiences | RENTS.ma';
 const DESCRIPTION =
-  'Book activities in Morocco with verified local partners: surf lessons, quad biking, sandboarding, day trips and more in Taghazout, Tamraght, Agadir and beyond.';
+  'Book activities in Morocco with verified local partners: sandboarding, horse riding, hot-air balloon flights and other outings in Taghazout, Tamraght and Agadir.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 const metadata = {
@@ -141,8 +141,9 @@ export default async function ActivitiesPage() {
           About activities in Morocco
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
-          Surf lessons, quad biking, sandboarding, day trips and more, run by verified local partners. Compare prices in
-          MAD and book online on RENTS.ma.
+          {/* Only what is listed (it promised surf lessons and quad biking, which nobody offers yet) */}
+          Sandboarding in the dunes, horse riding on the beach, hot-air balloon flights and other outings, run by
+          verified local partners. Compare prices in MAD and book online, with nothing to pay upfront.
         </Typography>
 
         {cities.length > 0 && (

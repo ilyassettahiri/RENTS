@@ -52,7 +52,7 @@ export async function generateMetadata({ params }) {
   const total = getTotal(data);
 
   const title = `Things to Do in ${cityName}: Activities & Experiences | RENTS.ma`;
-  const description = `Book activities in ${cityName}, Morocco with verified local partners: surf lessons, tours, adventures and more. Compare prices in MAD on RENTS.ma.`;
+  const description = `Book activities in ${cityName}, Morocco with verified local partners: outings, rides and local experiences. Prices in MAD, nothing to pay online.`;
   const pageUrl = `${SITE_URL}/en/activities/${city}`;
 
   return {

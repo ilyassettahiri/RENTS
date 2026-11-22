@@ -40,3 +40,13 @@ export function formatGuide(amount, lang = 'en', currency = 'MAD') {
 export function priceUnit(label = '') {
   return String(label).toLocaleLowerCase();
 }
+
+// Prices per hour, tour or trip (horse rides, sandboarding trips, airport transfers) are for one
+// booking on one date, not per day: they were multiplied by the number of days like scooters,
+// so a 200 MAD airport transfer showed 1,400 MAD with a 7-day range carried over from browsing.
+// Same rule in the API (ReservationFrontController::PER_BOOKING_UNITS).
+const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
+
+export function isPerBooking(per = '') {
+  return PER_BOOKING_UNITS.includes(String(per).trim().toLowerCase());
+}

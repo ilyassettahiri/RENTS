@@ -24,6 +24,9 @@ export default function FilterTime({
   disabledDateRanges = [],
   sx,
   isMobile = false,
+  // One date only (prices per hour, tour or trip): the end is set to the next day, so bookings
+  // and availability keep working as a one-day range.
+  singleDate = false,
 }) {
   const theme = useTheme();
   const { t, i18n } = useTranslation();
@@ -61,6 +64,14 @@ export default function FilterTime({
     : null;
 
   const handleStartChange = (newStart) => {
+    if (singleDate) {
+      const nextDay = newStart
+        ? new Date(newStart.getFullYear(), newStart.getMonth(), newStart.getDate() + 1)
+        : null;
+      onChangeDepartureDay([newStart, nextDay]);
+      setOpenStart(false);
+      return;
+    }
     const updatedEnd = endDate && newStart && newStart >= endDate ? null : endDate;
     onChangeDepartureDay([newStart, updatedEnd]);
     setOpenStart(false);
@@ -187,10 +198,10 @@ export default function FilterTime({
           open={openStart}
           onOpen={() => setOpenStart(true)}
           onClose={() => setOpenStart(false)}
-          label={t('StartDate') || 'Check-in'}
+          label={singleDate ? t('Date') : t('StartDate') || 'Check-in'}
           // Tapping a day is enough (the mobile dialog also asked for "OK").
           closeOnSelect
-          localeText={{ toolbarTitle: t('Pickup date') }}
+          localeText={{ toolbarTitle: singleDate ? t('Date') : t('Pickup date') }}
           value={startDate}
           onChange={handleStartChange}
           minDate={minDate}
@@ -212,7 +223,7 @@ export default function FilterTime({
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
                 placeholder: t('DD/MM/YYYY'),
-                'aria-label': t('Pickup date'),
+                'aria-label': singleDate ? t('Date') : t('Pickup date'),
               },
               InputProps: {
                 disableUnderline: true,
@@ -243,6 +254,8 @@ export default function FilterTime({
           sx={{ flex: 1 }}
         />
 
+        {!singleDate && (
+          <>
         {/* SEPARATOR */}
         <Typography variant="body2" sx={{ color: 'text.disabled', px: 0.5 }}>
           –
@@ -307,12 +320,15 @@ export default function FilterTime({
           }}
           sx={{ flex: 1 }}
         />
+          </>
+        )}
       </Box>
     </LocalizationProvider>
   );
 }
 
 FilterTime.propTypes = {
+  singleDate: PropTypes.bool,
   departureDay: PropTypes.arrayOf(
     PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
   ).isRequired,

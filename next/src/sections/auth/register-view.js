@@ -152,7 +152,7 @@ export default function RegisterView() {
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        Already have an account?{' '}
+        {t('Already have an account?')}{' '}
         <Link
           component={RouterLink}
           href={paths.login}
@@ -326,7 +326,8 @@ export default function RegisterView() {
             >
               {t('Terms of Service')}
             </Link>{' '}
-            {t('and')}{' '}
+            {/* "and the": French needs "et la Politique..." ("and" alone gave "et Politique") */}
+            {t('and the')}{' '}
             <Link
               component={RouterLink}
               href={paths.travel.privacy}
