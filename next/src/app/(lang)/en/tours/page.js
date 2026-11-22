@@ -22,7 +22,8 @@ const PAGE_URL = `${SITE_URL}/en/tours`;
 const TITLE = 'Tours & Day Trips in Morocco | RENTS.ma';
 const DESCRIPTION =
   'Book guided tours and day trips in Morocco with verified local partners: Paradise Valley, desert trips, coastal excursions and more from Taghazout, Agadir and beyond.';
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/tours.jpg';
 
 const metadata = {
   title: TITLE,

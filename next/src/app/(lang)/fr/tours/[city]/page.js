@@ -36,7 +36,8 @@ export async function generateStaticParams() {
 
 // ----------------------------------------------------------------------
 
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/tours.jpg';
 
 async function getCityToursData(city) {
   return fetchApiOrThrow(`/searchtour/${city}?page=1`, undefined, 600);

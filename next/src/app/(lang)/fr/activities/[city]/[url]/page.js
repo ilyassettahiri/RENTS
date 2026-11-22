@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
   const title = frenchTitle(attributes.title, `Activité ${inCityFr(city)}`);
   // French snippet unless the seller wrote in French (it showed the English text)
   const description = frenchSnippet({ attributes, lead: `Activité ${inCityFr(city)}` });
-  const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
+  const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   const pageUrl = `${SITE_URL}/fr/activities/${city}/${url}`;
   const enUrl = `${SITE_URL}/en/activities/${city}/${url}`;
 

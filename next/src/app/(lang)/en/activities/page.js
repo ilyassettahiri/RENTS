@@ -22,7 +22,8 @@ const PAGE_URL = `${SITE_URL}/en/activities`;
 const TITLE = 'Things to Do in Morocco: Activities & Experiences | RENTS.ma';
 const DESCRIPTION =
   'Book activities in Morocco with verified local partners: sandboarding, horse riding, hot-air balloon flights and other outings in Taghazout, Tamraght and Agadir.';
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/activities.jpg';
 
 const metadata = {
   title: TITLE,

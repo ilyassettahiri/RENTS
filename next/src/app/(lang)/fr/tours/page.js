@@ -22,7 +22,8 @@ const PAGE_URL = `${SITE_URL}/fr/tours`;
 const TITLE = 'Excursions et visites guidées au Maroc | RENTS.ma';
 const DESCRIPTION =
   'Réservez des excursions et visites guidées au Maroc avec des partenaires locaux vérifiés : Paradise Valley, désert, côte et plus au départ de Taghazout, Agadir et ailleurs.';
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/tours.jpg';
 
 const metadata = {
   title: TITLE,

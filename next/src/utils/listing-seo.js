@@ -171,6 +171,21 @@ export function listingLargeImageUrl(picture) {
   return `${LISTING_LARGE_IMAGE_URL.replace(/\/$/, '')}/${String(picture).replace(/^\//, '')}`;
 }
 
+// Large twin of a small listing photo: ".../cars/x_abc123small.webp" -> listinglarge ".../cars/x_abc123.webp"
+// (checked on the CDN for real listings). null when the name doesn't follow that pattern.
+export function largeFromSmall(picture) {
+  const path = String(picture || '').replace(/^\//, '');
+  if (!/small\.webp$/.test(path) || /^https?:\/\//.test(path)) return null;
+  return listingLargeImageUrl(path.replace(/small\.webp$/, '.webp'));
+}
+
+// Image for link previews (WhatsApp, Facebook, X): the first gallery photo in the large size
+// (700px, ~130 KB), else the cover thumbnail. It used the 500px thumbnail, which gave small
+// previews; the extra-large size (~540 KB) is too heavy for WhatsApp previews.
+export function shareImageUrl(attributes = {}) {
+  return listingLargeImageUrl(attributes.images?.[0]?.picture) || listingImageUrl(attributes.picture);
+}
+
 export function listingImageUrl(picture) {
   if (!picture) return null;
   if (/^https?:\/\//.test(picture)) return picture;

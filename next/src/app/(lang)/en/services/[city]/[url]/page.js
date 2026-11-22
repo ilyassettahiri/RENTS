@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
     attributes,
     `Book this service in ${cityName}, Morocco from a verified local partner on RENTS.ma.`
   );
-  const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
+  const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   const pageUrl = `${SITE_URL}/en/services/${city}/${url}`;
 
   return {

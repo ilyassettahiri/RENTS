@@ -22,7 +22,8 @@ const PAGE_URL = `${SITE_URL}/fr/activities`;
 const TITLE = 'Que faire au Maroc : activités et expériences | RENTS.ma';
 const DESCRIPTION =
   'Réservez des activités au Maroc avec des partenaires locaux vérifiés : sandboarding, balades à cheval, vols en montgolfière et autres sorties à Taghazout, Tamraght et Agadir.';
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/activities.jpg';
 
 const metadata = {
   title: TITLE,

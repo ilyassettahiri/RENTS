@@ -12,7 +12,7 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
-  metaDescription, categoryHeading } from 'src/utils/listing-seo';
+  metaDescription, categoryHeading, shareImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
     attributes,
     `${label} for rent in ${cityName}, Morocco from a verified local partner on RENTS.ma.`
   );
-  const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
+  const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
   const pageUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${url}`;

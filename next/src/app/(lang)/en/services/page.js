@@ -21,7 +21,8 @@ const PAGE_URL = `${SITE_URL}/en/services`;
 const TITLE = 'Traveller Services in Morocco: Luggage & Surf Storage and More | RENTS.ma';
 const DESCRIPTION =
   'Book local services for your trip in Morocco: luggage and surfboard storage and more from verified partners in Tamraght, Taghazout, Agadir and beyond. Prices in MAD.';
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/services.jpg';
 
 const metadata = {
   title: TITLE,

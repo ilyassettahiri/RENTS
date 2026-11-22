@@ -19,8 +19,7 @@ import {
   storeImageUrl,
   fetchApiOrThrow,
   listingImageUrl,
-  metaDescription,
-} from 'src/utils/listing-seo';
+  metaDescription, largeFromSmall } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -73,7 +72,13 @@ export async function generateMetadata({ params }) {
     attributes,
     `${storeName} est un partenaire local vérifié sur RENTS.ma ${where}. Voir toutes ses locations, ses prix en MAD et ses avis.`
   );
-  const image = storeImageUrl(attributes.picture || attributes.profile) || FALLBACK_IMAGE;
+  // Link previews: the store's own photo is a 2000px / ~630 KB original, too heavy for WhatsApp
+  // previews; use its first listing's large photo (700px, ~130 KB) when there is one.
+  const firstListingPicture = (attributes.listings || [])[0]?.attributes?.picture;
+  const image =
+    largeFromSmall(firstListingPicture) ||
+    storeImageUrl(attributes.picture || attributes.profile) ||
+    FALLBACK_IMAGE;
   const pageUrl = `${SITE_URL}/fr/store/${url}`;
   const enUrl = `${SITE_URL}/en/store/${url}`;
 

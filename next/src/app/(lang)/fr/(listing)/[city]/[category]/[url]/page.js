@@ -16,7 +16,7 @@ import {
   PLURAL_TO_SINGULAR,
   metaDescription,
   frenchSnippet,
-  frenchTitle, categoryHeading } from 'src/utils/listing-seo';
+  frenchTitle, categoryHeading, shareImageUrl } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
   const listingTitle = attributes.title?.trim() || `${heading} ${inCityFr(city)}`;
   const title = frenchTitle(attributes.title, `${heading} ${inCityFr(city)}`);
   const description = frenchSnippet({ attributes, lead: `${heading} ${inCityFr(city)}` });
-  const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
+  const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
   const pageUrl = `${SITE_URL}/fr/${canonicalCity}/${category}/${url}`;

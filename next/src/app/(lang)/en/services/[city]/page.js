@@ -33,7 +33,8 @@ export async function generateStaticParams() {
 
 // ----------------------------------------------------------------------
 
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+// Section's own cover (it shared the scooter photo for every section)
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/services.jpg';
 
 async function getServicesData(city) {
   return fetchApiOrThrow(`/searchservice/${city}?page=1`, undefined, 600);
