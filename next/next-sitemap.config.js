@@ -112,13 +112,13 @@ const config = {
       ...withLanguages('', { changefreq: 'daily', priority: 1.0 }),
       ...withLanguages('/stores', { changefreq: 'weekly', priority: 0.6 }),
       // English-only pages at the site root.
-      ...['/blog', '/privacy-policy', '/terms-of-service'].map((loc) => ({
+      ...['/blog'].map((loc) => ({
         loc,
         changefreq: loc === '/blog' ? 'weekly' : 'monthly',
         priority: loc === '/blog' ? 0.6 : 0.3,
       })),
-      // Help centre, contact and about: /x (English) and /fr/x (French), linked to each other.
-      ...['/faqs', '/contact-us', '/about'].flatMap((page) =>
+      // Help centre, contact, about and legal pages: /x (English) and /fr/x (French), linked to each other.
+      ...['/faqs', '/contact-us', '/about', '/privacy-policy', '/terms-of-service'].flatMap((page) =>
         [page, `/fr${page}`].map((loc) => ({
           loc,
           changefreq: 'monthly',

@@ -32,8 +32,8 @@ export default function Footer() {
     { href: lang === 'fr' ? '/fr/contact-us' : '/contact-us', label: t('contactUs') || 'Contact Us' },
     { href: lang === 'fr' ? '/fr/faqs' : '/faqs', label: t('helpCenter') || 'Help Center' },
     { href: '/blog', label: t('blog') || 'Blog' },
-    { href: '/privacy-policy', label: t('privacyPolicy') || 'Privacy Policy' },
-    { href: '/terms-of-service', label: t('termsOfService') || 'Terms of Service' },
+    { href: lang === 'fr' ? '/fr/privacy-policy' : '/privacy-policy', label: t('privacyPolicy') || 'Privacy Policy' },
+    { href: lang === 'fr' ? '/fr/terms-of-service' : '/terms-of-service', label: t('termsOfService') || 'Terms of Service' },
   ];
 
   // Main rental pages, linked from every page (visitors and Google), in the visitor's language.

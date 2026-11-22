@@ -17,8 +17,9 @@ export const paths = (lang = 'en') => ({
     posts: `/blog`,
     post: `/post`,
     about: `/about`,
-    privacy: `/privacy-policy`,
-    termcondition: `/terms-of-service`,
+    // English at the root, French under /fr (translations published November 2026)
+    privacy: lang === 'fr' ? '/fr/privacy-policy' : '/privacy-policy',
+    termcondition: lang === 'fr' ? '/fr/terms-of-service' : '/terms-of-service',
     contact: `/contact-us`,
   },
 

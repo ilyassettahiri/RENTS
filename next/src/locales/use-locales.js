@@ -11,7 +11,7 @@ import { fallbackLng } from './config-locales';
 
 // ----------------------------------------------------------------------
 
-export const ROOT_BILINGUAL_PAGES = ['/faqs', '/contact-us', '/about'];
+export const ROOT_BILINGUAL_PAGES = ['/faqs', '/contact-us', '/about', '/privacy-policy', '/terms-of-service'];
 
 export function useTranslate(ns) {
 

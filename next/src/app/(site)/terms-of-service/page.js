@@ -20,8 +20,10 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  // French version at /fr/terms-of-service
   alternates: {
     canonical: PAGE_URL,
+    languages: { en: PAGE_URL, fr: 'https://rents.ma/fr/terms-of-service', 'x-default': PAGE_URL },
   },
 };
 
@@ -30,7 +32,7 @@ export default function TermconditionPage() {
   return (
     <MainLayout>
       {/* The visible H1 is the page title in TermconditionView */}
-      <TermconditionView termData={null} />
+      <TermconditionView lang="en" />
     </MainLayout>
   );
 }

@@ -34,6 +34,8 @@ import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
 import RHFTextField from 'src/components/hook-form/rhf-text-field';
 
+const SOCIAL_SIGN_IN = false;
+
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
@@ -367,13 +369,19 @@ export default function RegisterView() {
 
       {renderForm}
 
-      <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
-        <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
-          {t('OR CONTINUE WITH')}
-        </Typography>
-      </Divider>
+      {/* Hidden until Google / Facebook sign-in exists: the buttons had no action (tapping them did
+          nothing) and the API has no social sign-in. Set SOCIAL_SIGN_IN to true once it is built. */}
+      {SOCIAL_SIGN_IN && (
+        <>
+          <Divider sx={{ my: 3, borderStyle: 'dashed' }}>
+            <Typography variant="caption" sx={{ color: 'text.disabled', px: 1 }}>
+              {t('OR CONTINUE WITH')}
+            </Typography>
+          </Divider>
 
-      {renderSocials}
+          {renderSocials}
+        </>
+      )}
     </Paper>
   );
 }

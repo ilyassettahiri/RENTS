@@ -20,8 +20,10 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  // French version at /fr/privacy-policy
   alternates: {
     canonical: PAGE_URL,
+    languages: { en: PAGE_URL, fr: 'https://rents.ma/fr/privacy-policy', 'x-default': PAGE_URL },
   },
 };
 
@@ -29,7 +31,7 @@ export default function PrivacyPage() {
   return (
     <MainLayout>
       {/* The visible H1 is the page title in PrivacyView */}
-      <PrivacyView termData={null} />
+      <PrivacyView lang="en" />
     </MainLayout>
   );
 }

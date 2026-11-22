@@ -51,6 +51,18 @@
   height: 35px;
 }
 
+/* 45px tap areas on phones (the icons are 35px), without changing the look */
+.social a {
+  position: relative;
+  display: block;
+}
+
+.social a::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
 .payment {
   padding-top: 8px;
 }
