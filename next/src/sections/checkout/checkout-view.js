@@ -42,6 +42,8 @@ const CheckoutSchema = Yup.object().shape({
     // gender and city are optional (fewer fields at checkout; sellers don't need them)
     gender: Yup.string(),
     age: Yup.number()
+      // An empty field said "Age must be a valid number" instead of "Age is required"
+      .transform((value, original) => (original === '' || original === null ? undefined : value))
       .typeError('Age must be a valid number')
       .required('Age is required')
       .positive('Age must be positive')

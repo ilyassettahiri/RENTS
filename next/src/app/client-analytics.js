@@ -10,6 +10,10 @@ const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 // Only an ID shaped like "G-XXXXXXX" goes into the inline script.
 const isValidGaId = (id) => typeof id === 'string' && /^G-[A-Z0-9]+$/.test(id);
 
+// Only the live site reports to Google Analytics. Local and test copies of the site sent their
+// visits to the same property, mixed in with real traffic (seen from localhost:3002).
+const isLiveSite = () => /^(www\.)?rents\.ma$/.test(window.location.hostname);
+
 // How long to wait after the page has fully loaded before starting Google Analytics.
 const DELAY_AFTER_LOAD_MS = 3000;
 
@@ -28,7 +32,7 @@ export default function ClientAnalytics() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!isValidGaId(GA_ID)) return undefined;
+    if (!isValidGaId(GA_ID) || !isLiveSite()) return undefined;
 
     let timer;
     const start = () => setReady(true);

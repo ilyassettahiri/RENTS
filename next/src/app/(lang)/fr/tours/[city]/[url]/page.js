@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
   const attributes = getAttributes(tourData);
   const cityName = formatLabelFr(city);
   const tourTitle = attributes.title?.trim() || `Excursion depuis ${cityName}`;
-  const title = `${tourTitle} | RENTS.ma`;
+  const title = frenchTitle(attributes.title, `Excursion au départ de ${cityName}`);
   // French snippet unless the seller wrote in French (it showed the English text)
   const description = frenchSnippet({ attributes, lead: `Excursion au départ de ${cityName}` });
   const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;

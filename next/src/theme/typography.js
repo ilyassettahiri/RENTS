@@ -171,6 +171,8 @@ export const typography = {
     fontWeight: 700,
     lineHeight: 2.3,
     fontSize: pxToRem(14),
-    textTransform: 'capitalize',
+    // Labels as written. "capitalize" upper-cased every word of every button and tab:
+    // "Voir Mes Réservations Et Les Montants Dus", which French never does.
+    textTransform: 'none',
   },
 };

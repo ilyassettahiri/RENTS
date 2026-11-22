@@ -87,6 +87,20 @@ export function isLikelyFrench(text = '') {
   return hits >= 3;
 }
 
+// Titles are short, so isLikelyFrench (3 common words) misses them: look for French rental words.
+const FRENCH_TITLE = /(\blocation\b|\blouer\b|\bvoitures?\b|\bplanches?\b|\bmatériel\b|\bexcursions?\b|\bvisites?\b|\bsorties?\b|\bcours\b|\bjournée\b|\bavec\b|\bpour\b|\sà\s)/i;
+
+// French page title. Seller titles are mostly English, so French search results showed
+// "Car Rental with Surf Rack in Tamraght | RENTS.ma". Lead with the French category and city
+// (what French visitors search for) and keep the seller's title after it:
+// "Location de voitures à Tamraght – Car Rental with Surf Rack… | RENTS.ma".
+export function frenchTitle(sellerTitle = '', lead = '') {
+  const own = String(sellerTitle).trim();
+  if (!own) return `${lead} | RENTS.ma`;
+  if (!lead || FRENCH_TITLE.test(own)) return `${own} | RENTS.ma`;
+  return `${lead} – ${own} | RENTS.ma`;
+}
+
 // French meta description: the seller's text when it reads as French, otherwise
 // "<lead> : 100 MAD / jour. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place."
 export function frenchSnippet({ attributes = {}, lead }) {
