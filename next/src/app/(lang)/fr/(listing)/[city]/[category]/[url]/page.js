@@ -16,8 +16,7 @@ import {
   PLURAL_TO_SINGULAR,
   metaDescription,
   frenchSnippet,
-  frenchTitle,
-} from 'src/utils/listing-seo';
+  frenchTitle, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -50,8 +49,8 @@ async function getListingData(category, url) {
 function getCategoryInfo(category, city) {
   const singular = PLURAL_TO_SINGULAR[category];
   return singular
-    ? { label: CATEGORIES[singular].fr, path: categoryPath(city, singular, 'fr') }
-    : { label: formatLabel(category).toLowerCase(), path: null };
+    ? { label: CATEGORIES[singular].fr, heading: categoryHeading(CATEGORIES[singular], 'fr'), path: categoryPath(city, singular, 'fr') }
+    : { label: formatLabel(category).toLowerCase(), heading: `Location de ${formatLabel(category).toLowerCase()}`, path: null };
 }
 
 function getDescription(attributes, fallback) {
@@ -67,11 +66,11 @@ export async function generateMetadata({ params }) {
   if (!listingData) return {};
 
   const attributes = listingData.data.attributes || {};
-  const { label } = getCategoryInfo(category, city);
+  const { heading } = getCategoryInfo(category, city);
 
-  const listingTitle = attributes.title?.trim() || `Location de ${label} ${inCityFr(city)}`;
-  const title = frenchTitle(attributes.title, `Location de ${label} ${inCityFr(city)}`);
-  const description = frenchSnippet({ attributes, lead: `Location de ${label} ${inCityFr(city)}` });
+  const listingTitle = attributes.title?.trim() || `${heading} ${inCityFr(city)}`;
+  const title = frenchTitle(attributes.title, `${heading} ${inCityFr(city)}`);
+  const description = frenchSnippet({ attributes, lead: `${heading} ${inCityFr(city)}` });
   const image = listingImageUrl(attributes.picture) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
@@ -132,10 +131,10 @@ export default async function ListingPage({ params }) {
   }
 
   const cityName = formatLabelFr(city);
-  const { label, path: categoryPagePath } = getCategoryInfo(category, city);
+  const { heading, path: categoryPagePath } = getCategoryInfo(category, city);
   const pageUrl = `${SITE_URL}/fr/${city}/${category}/${url}`;
-  const listingTitle = attributes.title?.trim() || `Location de ${label} ${inCityFr(city)}`;
-  const description = getDescription(attributes, `Location de ${label} ${inCityFr(city)}.`);
+  const listingTitle = attributes.title?.trim() || `${heading} ${inCityFr(city)}`;
+  const description = getDescription(attributes, `${heading} ${inCityFr(city)}.`);
 
   // First: the small cover photo (attributes.picture). Then the full-size gallery photos.
   const images = [
@@ -157,6 +156,8 @@ export default async function ListingPage({ params }) {
   const reviewCount = Number(attributes.total_reviews) || reviews.length;
   const price = Number(attributes.price);
 
+  // UN/CEFACT code for the price unit; undefined for per-trip / per-tour prices
+  const unitCode = PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()];
   const product = {
     '@type': 'Product',
     '@id': `${pageUrl}/#product`,
@@ -165,7 +166,7 @@ export default async function ListingPage({ params }) {
     url: pageUrl,
     // data.id is the id inside its category table (a car and a scooter can both be 7): prefix it.
     sku: `${params.category}-${listingData.data.id}`,
-    category: `Location de ${label}`,
+    category: `${heading}`,
     image: images.length ? images : [FALLBACK_IMAGE],
     ...(price > 0 && {
       offers: {
@@ -174,14 +175,18 @@ export default async function ListingPage({ params }) {
         price: price.toFixed(2),
         priceCurrency: attributes.currency || 'MAD',
         availability: 'https://schema.org/InStock',
-        // The price is per day (or per hour/week/month), not for buying the item.
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: price.toFixed(2),
-          priceCurrency: attributes.currency || 'MAD',
-          unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY',
-          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY' },
-        },
+        // The price is per day (or per hour/week/month), not for buying the item. Prices per trip
+        // or tour (airport transfers, outings) have no time unit: plain price, instead of "per day"
+        // (a 300 MAD transfer was described as 300 MAD per day).
+        ...(unitCode && {
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: price.toFixed(2),
+            priceCurrency: attributes.currency || 'MAD',
+            unitCode,
+            referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode },
+          },
+        }),
         ...(seller && { seller }),
       },
     }),
@@ -212,7 +217,7 @@ export default async function ListingPage({ params }) {
     itemListElement: [
       { name: 'Accueil', item: `${SITE_URL}/fr` },
       { name: cityName, item: `${SITE_URL}/fr/${city}` },
-      ...(categoryPagePath ? [{ name: `Location de ${label}`, item: `${SITE_URL}${categoryPagePath}` }] : []),
+      ...(categoryPagePath ? [{ name: `${heading}`, item: `${SITE_URL}${categoryPagePath}` }] : []),
       { name: listingTitle, item: pageUrl },
     ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
   };

@@ -49,8 +49,14 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
             border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.08)}`,
           }}
         >
-          <Typography variant="h2" sx={{ fontWeight: 800, lineHeight: 1, color: 'text.primary' }}>
-            {ratingNumber.toFixed(1)}
+          {/* A score, not a heading (it was an h2 "0.0"). No reviews yet: "New", like the listing
+              cards, instead of a 0.0 that read as a bad rating. */}
+          <Typography
+            variant={reviewNumber > 0 ? 'h2' : 'h4'}
+            component="p"
+            sx={{ fontWeight: 800, lineHeight: 1, color: 'text.primary' }}
+          >
+            {reviewNumber > 0 ? ratingNumber.toFixed(1) : t('New')}
           </Typography>
 
           <Stack spacing={0.5}>
@@ -62,7 +68,9 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
             </Stack>
 
             <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-              {reviewNumber} {t('verified reviews') || 'verified reviews'}
+              {reviewNumber > 0
+                ? `${reviewNumber} ${t('verified reviews') || 'verified reviews'}`
+                : t('No reviews yet')}
             </Typography>
           </Stack>
         </Stack>

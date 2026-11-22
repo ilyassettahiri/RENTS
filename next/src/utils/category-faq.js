@@ -5,8 +5,65 @@
 
 const fmt = (n) => Math.round(Number(n) || 0).toLocaleString('fr-FR');
 
-export function categoryFaq({ lang, label, place, total, minPrice }) {
+// Airport transfers are priced per trip and need no licence or delivery: the rental FAQ said
+// "from 200 MAD per day", weekly rates, delivery and a driving licence.
+function transferFaq({ lang, place, minPrice }) {
+  const priceKnown = Number(minPrice) > 0;
+  if (lang === 'fr') {
+    return [
+      {
+        q: `Combien coûte un transfert aéroport ${place} ?`,
+        a: priceKnown
+          ? `Sur RENTS.ma, les transferts commencent à ${fmt(minPrice)} MAD le trajet ${place}. Chaque annonce indique le prix du trajet et ce qui est compris.`
+          : 'Chaque annonce indique le prix du trajet et ce qui est compris.',
+      },
+      {
+        q: 'Comment réserver et payer ?',
+        a: 'Choisissez la date sur l’annonce et envoyez votre réservation : rien à payer en ligne. Vous payez le prestataire le jour du trajet, en espèces ou comme convenu avec lui.',
+      },
+      {
+        q: 'Puis-je annuler ma réservation ?',
+        a: 'Oui, gratuitement jusqu’à 24 heures avant le trajet, depuis votre compte. Après, contactez directement le prestataire.',
+      },
+      {
+        q: 'Comment donner l’heure de mon vol ?',
+        a: 'Après la réservation, envoyez votre numéro de vol et votre heure d’arrivée ou de départ au prestataire sur WhatsApp : son contact est sur l’annonce et sur la page de confirmation.',
+      },
+      {
+        q: 'Puis-je emporter ma planche de surf ?',
+        a: 'Beaucoup de transferts acceptent les planches et les bagages volumineux. C’est précisé sur chaque annonce ; en cas de doute, demandez au prestataire avant de réserver.',
+      },
+    ];
+  }
+  return [
+    {
+      q: `How much does an airport transfer cost in ${place}?`,
+      a: priceKnown
+        ? `On RENTS.ma, transfers start at ${fmt(minPrice)} MAD per trip in ${place}. Each listing shows the price of the trip and what is included.`
+        : 'Each listing shows the price of the trip and what is included.',
+    },
+    {
+      q: 'How do I book and pay?',
+      a: 'Choose the date on the listing and send your booking: nothing is paid online. You pay the provider on the day of the trip, in cash or as agreed with them.',
+    },
+    {
+      q: 'Can I cancel my booking?',
+      a: 'Yes, free of charge until 24 hours before the trip, from your account. After that, contact the provider directly.',
+    },
+    {
+      q: 'How do I give my flight time?',
+      a: 'After booking, send your flight number and arrival or departure time to the provider on WhatsApp: their contact is on the listing and on the confirmation page.',
+    },
+    {
+      q: 'Can I bring my surfboard?',
+      a: 'Many transfers take surfboards and bulky luggage. Each listing says so; if in doubt, ask the provider before booking.',
+    },
+  ];
+}
+
+export function categoryFaq({ lang, label, place, total, minPrice, kind }) {
   if (!total) return [];
+  if (kind === 'transfer') return transferFaq({ lang, place, minPrice });
   const priceKnown = Number(minPrice) > 0;
 
   if (lang === 'fr') {

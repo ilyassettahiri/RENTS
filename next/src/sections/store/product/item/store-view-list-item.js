@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useState, useCallback, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
@@ -22,7 +23,6 @@ import { RouterLink } from 'src/routes/components';
 import Image from 'src/components/image';
 import useAuthDialog from 'src/hooks/use-authdialog';
 import CrudService from 'src/services/cruds-service';
-import LoginDialog from 'src/sections/auth/login-dialog';
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
 
@@ -37,6 +37,9 @@ import {
 } from 'src/components/carousell';
 
 import ProductRating from '../../common/product-rating';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 
 dayjs.extend(relativeTime);
@@ -188,6 +191,7 @@ export default function StoreViewListItem({ product, ...other }) {
             <ProductPrice
               price={product.attributes.price}
               per={product.attributes.per}
+              category={product.attributes.category}
               sx={{ typography: 'subtitle1', fontWeight: 800, color: 'primary.main' }}
             />
 
@@ -230,7 +234,7 @@ export default function StoreViewListItem({ product, ...other }) {
         </Stack>
       </Card>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </>
   );
 }

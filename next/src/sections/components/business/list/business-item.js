@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
@@ -32,8 +33,10 @@ import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
 import TextMaxLine from 'src/components/text-max-line';
-import LoginDialog from 'src/sections/auth/login-dialog';
 import Verified from 'src/sections/components/listings/list/verified';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 // ----------------------------------------------------------------------
 
@@ -372,7 +375,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
         </Popover>
       </Card>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </>
   );
 }

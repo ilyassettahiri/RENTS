@@ -36,7 +36,17 @@ export const CATEGORIES = {
   car: { plural: 'cars', label: 'Car', fr: 'voitures' },
   surf: { plural: 'surf', label: 'Surf Gear', fr: 'matériel de surf' },
   bicycle: { plural: 'bicycles', label: 'Bicycle', fr: 'vélos' },
-  'airport-taxi': { plural: 'airport-taxis', label: 'Airport Taxi', fr: 'taxis aéroport' },
+  // Not a rental: "Transferts aéroport" / "Airport transfers" in headings (it read "Location de
+  // taxis aéroport" and "Airport Taxi Rentals"), and its own FAQ (no licence, priced per trip).
+  'airport-taxi': {
+    plural: 'airport-taxis',
+    label: 'Airport Taxi',
+    fr: 'taxis aéroport',
+    frHeading: 'Transferts aéroport',
+    enHeading: 'Airport Transfers',
+    enPhrase: 'Airport transfers',
+    faqKind: 'transfer',
+  },
   transportation: { plural: 'transportation', label: 'Transportation', fr: 'transport' },
   boat: { plural: 'boats', label: 'Boat', fr: 'bateaux' },
   villa: { plural: 'villas', label: 'Villa', fr: 'villas' },
@@ -44,6 +54,14 @@ export const CATEGORIES = {
   riad: { plural: 'riads', label: 'Riad', fr: 'riads' },
   caravan: { plural: 'caravans', label: 'Caravan', fr: 'camping-cars' },
 };
+
+// Category heading: "Location de voitures" / "Car Rentals" ("Car rentals" with sentence = true),
+// or the category's own wording (airport transfers).
+export function categoryHeading(config = {}, lang = 'en', sentence = false) {
+  if (lang === 'fr') return config.frHeading || `Location de ${config.fr}`;
+  if (sentence) return config.enPhrase || `${config.label} rentals`;
+  return config.enHeading || `${config.label} Rentals`;
+}
 
 // "cars" -> "car"
 export const PLURAL_TO_SINGULAR = Object.fromEntries(
@@ -74,7 +92,11 @@ export function inCityFr(slug = '') {
 }
 
 // Rental unit in French: "Day" -> "jour", "Week" -> "semaine"…
-export function perFr(per = 'day') {
+export function perFr(per = 'day', category = '') {
+  // Airport taxis / transport per trip: "trajet" ("sortie" is an outing), as on the site's cards
+  if (String(per).toLowerCase() === 'trip' && ['airport-taxis', 'transportation'].includes(category)) {
+    return 'trajet';
+  }
   const units = { day: 'jour', night: 'nuit', week: 'semaine', month: 'mois', hour: 'heure', person: 'personne', tour: 'visite', trip: 'sortie' };
   return units[String(per).toLowerCase()] || 'jour';
 }
@@ -107,7 +129,7 @@ export function frenchSnippet({ attributes = {}, lead }) {
   const seller = attributes.meta_description?.trim() || stripHtml(attributes.description || '');
   if (seller && isLikelyFrench(seller)) return metaDescription(seller);
   const price = Number(attributes.price);
-  const priceText = price > 0 ? ` : ${Math.round(price)} MAD / ${perFr(attributes.per)}` : '';
+  const priceText = price > 0 ? ` : ${Math.round(price)} MAD / ${perFr(attributes.per, attributes.category)}` : '';
   return metaDescription(
     `${lead}${priceText}. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place.`
   );

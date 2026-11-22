@@ -27,7 +27,10 @@ import { RouterLink } from 'src/routes/components';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+// Direct imports: the hook-form index also pulls the slider, code and radio fields (+ yup) into
+// every page that shows a sign-in dialog or review form.
+import FormProvider from 'src/components/hook-form/form-provider';
+import RHFTextField from 'src/components/hook-form/rhf-text-field';
 
 // ----------------------------------------------------------------------
 

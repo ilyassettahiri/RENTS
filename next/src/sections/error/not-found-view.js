@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 
 import { usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-import { CATEGORIES, KNOWN_CITIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr } from 'src/utils/listing-seo';
+import { CATEGORIES, KNOWN_CITIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr, categoryHeading } from 'src/utils/listing-seo';
 import MainLayout from 'src/layouts/main';
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -43,8 +43,8 @@ function listingGone(pathname, lang) {
   if (!singular || !KNOWN_CITIES.includes(a)) return null;
   const what = (city) =>
     lang === 'fr'
-      ? `Location de ${CATEGORIES[singular].fr} ${where(city)}`
-      : `${CATEGORIES[singular].label} rentals ${where(city)}`;
+      ? `${categoryHeading(CATEGORIES[singular], 'fr')} ${where(city)}`
+      : `${categoryHeading(CATEGORIES[singular], 'en', true)} ${where(city)}`;
   return {
     label: what(a),
     href: `/${lang}/${a}/${singular}-rentals`,

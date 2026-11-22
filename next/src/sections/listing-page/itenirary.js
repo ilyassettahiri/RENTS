@@ -44,7 +44,7 @@ export default function Itenirary({ iteniraries, titleb }) {
   return (
     <Box sx={{ my: 5 }}>
       {titleb && (
-        <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+        <Typography variant="h4" component="h2" sx={{ mb: 3, fontWeight: 700 }}>
           {titleb}
         </Typography>
       )}

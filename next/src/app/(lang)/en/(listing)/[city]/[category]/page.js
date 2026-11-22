@@ -17,7 +17,7 @@ import {
   listingImageUrl,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
-  PLURAL_TO_SINGULAR, getListedCategories } from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, getListedCategories, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -57,12 +57,11 @@ export async function generateMetadata({ params }) {
   if (!config) return {};
 
   const cityName = formatLabel(city);
-  const {label} = config;
   const { ok, data } = await getCategoryData(city, config.plural);
   const total = getTotal(data);
 
-  const title = `${label} Rentals in ${cityName} | RENTS.ma`;
-  const description = `${label} rentals in ${cityName}, Morocco from verified local partners. Compare prices in MAD, check availability and book online on RENTS.ma.`;
+  const title = `${categoryHeading(config, 'en')} in ${cityName} | RENTS.ma`;
+  const description = `${categoryHeading(config, 'en', true)} in ${cityName}, Morocco from verified local partners. Compare prices in MAD, check availability and book online on RENTS.ma.`;
   const pageUrl = `${SITE_URL}${categoryPath(city, singular)}`;
   const image = categoryCoverUrl(config.plural);
 
@@ -78,7 +77,7 @@ export async function generateMetadata({ params }) {
       url: pageUrl,
       title,
       description,
-      images: [{ url: image, alt: `${label} rentals in ${cityName}` }],
+      images: [{ url: image, alt: `${categoryHeading(config, 'en', true)} in ${cityName}` }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -129,7 +128,7 @@ export default async function HomeCategoryPage({ params }) {
   const pageUrl = `${SITE_URL}${categoryPath(city, singular)}`;
   const listings = (data?.data || []).map((item) => item.attributes).filter((item) => item?.url);
   const minPrice = Math.min(...listings.map((l) => Number(l.price)).filter((n) => n > 0));
-  const faq = categoryFaq({ lang: 'en', label, place: cityName, total, minPrice: Number.isFinite(minPrice) ? minPrice : 0 });
+  const faq = categoryFaq({ lang: 'en', label, place: cityName, total, minPrice: Number.isFinite(minPrice) ? minPrice : 0, kind: config.faqKind });
 
   const schema = {
     '@context': 'https://schema.org',
@@ -138,7 +137,7 @@ export default async function HomeCategoryPage({ params }) {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}/#webpage`,
         url: pageUrl,
-        name: `${label} Rentals in ${cityName} | RENTS.ma`,
+        name: `${categoryHeading(config, 'en')} in ${cityName} | RENTS.ma`,
         inLanguage: 'en-US',
         isPartOf: { '@id': `${SITE_URL}/en/#website` },
         breadcrumb: { '@id': `${pageUrl}/#breadcrumb` },
@@ -150,7 +149,7 @@ export default async function HomeCategoryPage({ params }) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
           { '@type': 'ListItem', position: 2, name: cityName, item: `${SITE_URL}/en/${city}` },
-          { '@type': 'ListItem', position: 3, name: `${label} Rentals`, item: pageUrl },
+          { '@type': 'ListItem', position: 3, name: `${categoryHeading(config, 'en')}`, item: pageUrl },
         ],
       },
       ...(faq.length > 0 ? [faqSchema(faq, pageUrl, 'en')] : []),
@@ -159,7 +158,7 @@ export default async function HomeCategoryPage({ params }) {
             {
               '@type': 'ItemList',
               '@id': `${pageUrl}/#listings`,
-              name: `${label} rentals in ${cityName}`,
+              name: `${categoryHeading(config, 'en', true)} in ${cityName}`,
               numberOfItems: listings.length,
               itemListElement: listings.map((listing, index) => {
                 const image = listingImageUrl(listing.picture);
@@ -191,13 +190,13 @@ export default async function HomeCategoryPage({ params }) {
         listingData={data}
         params={params}
         category={config.plural}
-        heroTitle={`${label} Rentals in ${cityName}`}
+        heroTitle={`${categoryHeading(config, 'en')} in ${cityName}`}
       />
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
         <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
-          {label} rentals in {cityName}: what to know
+          {categoryHeading(config, 'en', true)} in {cityName}: what to know
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
           {total > 0

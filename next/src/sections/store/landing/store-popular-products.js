@@ -79,7 +79,7 @@ export default function StorePopularProducts({
     <Box sx={{ pb: { xs: 8, md: 10 }, mt: 6 }}>
       {/* Header Section */}
       <Stack spacing={1} sx={{ mb: 3 }}>
-        <Typography variant="h4" sx={{ fontWeight: 800 }}>
+        <Typography variant="h4" component="h2" sx={{ fontWeight: 800 }}>
           {t('PopularCities') || 'Explore Popular Cities'}
         </Typography>
 

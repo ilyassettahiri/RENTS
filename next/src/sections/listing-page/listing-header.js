@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
 import dayjs from 'dayjs';
@@ -33,7 +34,6 @@ import { useRouter } from 'src/routes/hooks';
 
 import TextMaxLine from 'src/components/text-max-line';
 import Verified from 'src/sections/components/listings/list/verified';
-import LoginDialog from 'src/sections/auth/login-dialog';
 
 import StoreIcon from 'src/assets/icons/StoreIcon';
 import ViewIcon from 'src/assets/icons/ViewIcon';
@@ -44,6 +44,9 @@ import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 import { waLink } from 'src/utils/whatsapp';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 dayjs.extend(relativeTime);
 
@@ -478,7 +481,7 @@ export default function ListingHeader({ tour, seller }) {
         </StyledActionButton>
       </Popover>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </Stack>
   );
 }

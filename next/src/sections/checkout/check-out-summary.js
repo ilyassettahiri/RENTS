@@ -208,7 +208,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           <TextMaxLine sx={{ typography: 'subtitle1', fontWeight: 700 }} line={1}>
             {capitalizeFirstLetter(title)}
           </TextMaxLine>
-          <ProductPrice price={price} per={per} sx={{ typography: 'caption' }} />
+          <ProductPrice price={price} per={per} category={category} sx={{ typography: 'caption' }} />
         </Stack>
       </Stack>
 

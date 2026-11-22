@@ -20,7 +20,10 @@ import FormHelperText from '@mui/material/FormHelperText';
 import Alert from '@mui/material/Alert';
 import { alpha } from '@mui/material/styles';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+// Direct imports: the hook-form index also pulls the slider, code and radio fields (+ yup) into
+// every page that shows a sign-in dialog or review form.
+import FormProvider from 'src/components/hook-form/form-provider';
+import RHFTextField from 'src/components/hook-form/rhf-text-field';
 import CrudService from 'src/services/cruds-service';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 

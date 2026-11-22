@@ -12,8 +12,7 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
-  metaDescription,
-} from 'src/utils/listing-seo';
+  metaDescription, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -46,8 +45,8 @@ async function getListingData(category, url) {
 function getCategoryInfo(category, city) {
   const singular = PLURAL_TO_SINGULAR[category];
   return singular
-    ? { label: CATEGORIES[singular].label, path: categoryPath(city, singular) }
-    : { label: formatLabel(category), path: null };
+    ? { label: CATEGORIES[singular].label, heading: categoryHeading(CATEGORIES[singular], 'en'), path: categoryPath(city, singular) }
+    : { label: formatLabel(category), heading: `${formatLabel(category)} Rentals`, path: null };
 }
 
 function getDescription(attributes, fallback) {
@@ -131,7 +130,7 @@ export default async function ListingPage({ params }) {
   }
 
   const cityName = formatLabel(city);
-  const { label, path: categoryPagePath } = getCategoryInfo(category, city);
+  const { label, heading, path: categoryPagePath } = getCategoryInfo(category, city);
   const pageUrl = `${SITE_URL}/en/${city}/${category}/${url}`;
   const listingTitle = attributes.title?.trim() || `${label} for rent in ${cityName}`;
   const description = getDescription(attributes, `${label} for rent in ${cityName}, Morocco.`);
@@ -157,6 +156,8 @@ export default async function ListingPage({ params }) {
 
   const price = Number(attributes.price);
 
+  // UN/CEFACT code for the price unit; undefined for per-trip / per-tour prices
+  const unitCode = PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()];
   const product = {
     '@type': 'Product',
     '@id': `${pageUrl}/#product`,
@@ -174,14 +175,18 @@ export default async function ListingPage({ params }) {
         price: price.toFixed(2),
         priceCurrency: attributes.currency || 'MAD',
         availability: 'https://schema.org/InStock',
-        // The price is per day (or per hour/week/month), not for buying the item.
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: price.toFixed(2),
-          priceCurrency: attributes.currency || 'MAD',
-          unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY',
-          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: PRICE_UNIT_CODES[String(attributes.per || 'Day').toLowerCase()] || 'DAY' },
-        },
+        // The price is per day (or per hour/week/month), not for buying the item. Prices per trip
+        // or tour (airport transfers, outings) have no time unit: plain price, instead of "per day"
+        // (a 300 MAD transfer was described as 300 MAD per day).
+        ...(unitCode && {
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: price.toFixed(2),
+            priceCurrency: attributes.currency || 'MAD',
+            unitCode,
+            referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode },
+          },
+        }),
         ...(seller && { seller }),
       },
     }),
@@ -212,7 +217,7 @@ export default async function ListingPage({ params }) {
     itemListElement: [
       { name: 'Home', item: `${SITE_URL}/en` },
       { name: cityName, item: `${SITE_URL}/en/${city}` },
-      ...(categoryPagePath ? [{ name: `${label} Rentals`, item: `${SITE_URL}${categoryPagePath}` }] : []),
+      ...(categoryPagePath ? [{ name: `${heading}`, item: `${SITE_URL}${categoryPagePath}` }] : []),
       { name: listingTitle, item: pageUrl },
     ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
   };

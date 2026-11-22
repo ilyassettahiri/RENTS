@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,10 +15,12 @@ import { alpha } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useAuthDialog from 'src/hooks/use-authdialog';
-import LoginDialog from 'src/sections/auth/login-dialog';
 import { fDate } from 'src/utils/format-time';
 import CrudService from 'src/services/cruds-service';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 const AVATAR_SIZE = 44;
 
@@ -327,7 +330,7 @@ export default function ReviewItem({
         )}
       </Stack>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </Box>
   );
 }

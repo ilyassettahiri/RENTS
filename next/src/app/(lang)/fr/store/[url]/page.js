@@ -276,7 +276,7 @@ export default async function StorePage({ params }) {
                   {Number(listing.price) > 0 && (
                     <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
                       {' '}
-                      · {Number(listing.price)} {listing.currency || 'MAD'} / {perFr(listing.per)}
+                      · {Number(listing.price)} {listing.currency || 'MAD'} / {perFr(listing.per, listing.category)}
                     </Typography>
                   )}
                 </li>

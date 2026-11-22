@@ -136,7 +136,9 @@ export default function ListingImage({ images, params }) {
                         pointerEvents: 'none',
                       }}
                     >
-                      <Typography variant="h4" color="white">
+                      {/* Decorative count (the photo underneath opens the gallery): was an h4, read
+                          out as a heading "+3" before the page title */}
+                      <Typography variant="h4" component="span" color="white" aria-hidden="true">
                         +{slides.length - 5}
                       </Typography>
                     </Box>

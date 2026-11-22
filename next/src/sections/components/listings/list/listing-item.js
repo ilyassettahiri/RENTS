@@ -9,7 +9,7 @@ import { RouterLink } from 'src/routes/components';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, formatGuide, priceUnit } from 'src/utils/price-display';
+import { formatMad, formatGuide, priceUnit, unitKey } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { CATEGORIES, PLURAL_TO_SINGULAR, inCityFr } from 'src/utils/listing-seo';
 
@@ -91,7 +91,7 @@ export default function ListingsItem({ tour }) {
     : `${title} - ${category} for rent in ${city} - RENTS.ma`;
 
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
-  const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(per || 'Day'))}`;
+  const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(unitKey(per, category)))}`;
   const priceGuide = formatGuide(price, currentLang.value);
 
   // ---- Photo slider: loaded on interest ----

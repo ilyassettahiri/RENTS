@@ -16,7 +16,7 @@ import {
   fetchApiOrThrow,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
-  PLURAL_TO_SINGULAR, getListedCategories } from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, getListedCategories, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -62,7 +62,7 @@ function getCityLinks(data, city, cityName) {
     const singular = PLURAL_TO_SINGULAR[category];
     if (singular) {
       links.push({
-        label: `${CATEGORIES[singular].label} rentals in ${cityName}`,
+        label: `${categoryHeading(CATEGORIES[singular], 'en', true)} in ${cityName}`,
         href: categoryPath(city, singular),
       });
     } else if (SECTION_LABELS[category]) {

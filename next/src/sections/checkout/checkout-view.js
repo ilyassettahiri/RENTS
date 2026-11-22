@@ -316,6 +316,23 @@ export default function CheckoutView({ params }) {
         px: { xs: '8px', lg: '50px' },
       }}
     >
+      {/* Page heading for screen readers (the checkout had none; the design shows numbered steps) */}
+      <Typography
+        component="h1"
+        sx={{
+          position: 'absolute',
+          width: '1px',
+          height: '1px',
+          p: 0,
+          m: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0 0 0 0)',
+          whiteSpace: 'nowrap',
+          border: 0,
+        }}
+      >
+        {t('Complete your booking')}
+      </Typography>
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Grid container spacing={{ xs: 4, md: 5 }}>
           <Grid xs={12} md={7}>

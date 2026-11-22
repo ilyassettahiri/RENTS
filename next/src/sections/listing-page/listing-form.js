@@ -192,7 +192,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
       {/* Rate Header */}
 
         <Box sx={{ mt: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <ProductPrice price={price} per={per} sx={{ typography: 'h2', fontWeight: 800 }} />
+          <ProductPrice price={price} per={per} category={category} sx={{ typography: 'h2', fontWeight: 800 }} />
         </Box>
 
 

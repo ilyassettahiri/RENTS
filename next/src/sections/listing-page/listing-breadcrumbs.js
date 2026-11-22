@@ -12,8 +12,7 @@ import {
   categoryPath,
   formatLabel,
   formatLabelFr,
-  PLURAL_TO_SINGULAR,
-} from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, categoryHeading } from 'src/utils/listing-seo';
 
 // Visible trail matching the BreadcrumbList Google gets (Home > City > Category rentals).
 // Before, phones had no way back to the category except the browser's back button.
@@ -47,7 +46,7 @@ export default function ListingBreadcrumbs({ city, category, section }) {
       ? [
           {
             href: categoryPath(city, singular, lang),
-            label: lang === 'fr' ? `Location de ${config.fr}` : `${config.label} Rentals`,
+            label: categoryHeading(config, lang),
           },
         ]
       : []),

@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,8 +14,10 @@ import { alpha } from '@mui/material/styles';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import ChevronDownIcon from 'src/assets/icons/ChevronDownIcon';
-import LoginDialog from 'src/sections/auth/login-dialog';
 import ReviewSummary from './review-summary';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 // ----------------------------------------------------------------------
 
@@ -56,7 +59,7 @@ export default function ReviewToolbar({
       >
         {/* Title & Count Badge */}
         <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Typography variant="h4" sx={{ fontWeight: 800 }}>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 800 }}>
             {t('Reviews')}
           </Typography>
 
@@ -136,7 +139,7 @@ export default function ReviewToolbar({
         <ReviewSummary reviews={reviews} reviewNumber={reviewNumber} />
       </Popover>
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </>
   );
 }

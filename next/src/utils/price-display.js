@@ -50,3 +50,15 @@ const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
 export function isPerBooking(per = '') {
   return PER_BOOKING_UNITS.includes(String(per).trim().toLowerCase());
 }
+
+// Translation key for a listing's price unit. Airport taxis and transport priced per "Trip" read
+// "/ trajet" (fr) or "/ transfer" (en): "trip" is "sortie" in French, which suits a sandboarding
+// outing but read "300 MAD / sortie" on an airport transfer.
+const TRANSFER_CATEGORIES = ['airport-taxis', 'transportation'];
+
+export function unitKey(per = 'Day', category = '') {
+  if (String(per).trim().toLowerCase() === 'trip' && TRANSFER_CATEGORIES.includes(category)) {
+    return 'Transfer';
+  }
+  return per || 'Day';
+}

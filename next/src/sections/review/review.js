@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useState, useCallback, useContext, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
@@ -11,13 +12,15 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useAuthDialog from 'src/hooks/use-authdialog';
-import LoginDialog from 'src/sections/auth/login-dialog';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ReviewList from './review-list';
 import ReviewToolbar from './review-toolbar';
 import ReviewNewForm from './review-new-form';
 import ReviewSummary from './review-summary';
+
+// Loaded when it opens (it brought the sign-in form code into every page load).
+const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 export default function Review({ category, url, reviews, seller }) {
   const [sort, setSort] = useState('latest');
@@ -110,7 +113,7 @@ export default function Review({ category, url, reviews, seller }) {
         url={url}
       />
 
-      <LoginDialog open={loginDialogOpen} onClose={handleLoginDialogClose} />
+      {loginDialogOpen && <LoginDialog open onClose={handleLoginDialogClose} />}
     </Box>
   );
 }

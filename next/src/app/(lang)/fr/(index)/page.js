@@ -81,10 +81,10 @@ const popularLinks = (listed) =>
     ? POPULAR_LINKS.filter((link) => listed.all.includes(link.category))
     : POPULAR_LINKS;
 
-function formatPrice({ price, currency, per }) {
+function formatPrice({ price, currency, per, category }) {
   const amount = Number(price);
   if (!amount) return '';
-  return `${amount} ${currency || 'MAD'} / ${perFr(per)}`;
+  return `${amount} ${currency || 'MAD'} / ${perFr(per, category)}`;
 }
 
 // Cached page: the HTML is built once and reused for every visitor for 10 minutes, then rebuilt

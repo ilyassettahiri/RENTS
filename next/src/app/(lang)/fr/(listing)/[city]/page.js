@@ -17,7 +17,7 @@ import {
   fetchApiOrThrow,
   categoryCoverUrl,
   EMPTY_PAGE_ROBOTS,
-  PLURAL_TO_SINGULAR, getListedCategories } from 'src/utils/listing-seo';
+  PLURAL_TO_SINGULAR, getListedCategories, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -63,7 +63,7 @@ function getCityLinks(data, city) {
     const singular = PLURAL_TO_SINGULAR[category];
     if (singular) {
       links.push({
-        label: `Location de ${CATEGORIES[singular].fr} ${inCityFr(city)}`,
+        label: `${categoryHeading(CATEGORIES[singular], 'fr')} ${inCityFr(city)}`,
         href: categoryPath(city, singular, 'fr'),
       });
     } else if (SECTION_LABELS[category]) {
