@@ -200,7 +200,7 @@ export default function DashboardWishlistView() {
 
   return (
     <Box sx={{ pb: 5 }}>
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+      <Typography variant="h4" component="h1" sx={{ mb: 3, fontWeight: 700 }}>
         {t('Wishlist')}
       </Typography>
 

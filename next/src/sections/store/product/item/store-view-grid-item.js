@@ -1,11 +1,7 @@
 'use client';
 
-import dayjs from 'dayjs';
-import 'dayjs/locale/en';
-import 'dayjs/locale/fr';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import relativeTime from 'dayjs/plugin/relativeTime';
 import { useState, useEffect, useCallback } from 'react';
 
 import { paths as getPaths } from 'src/routes/paths';
@@ -13,6 +9,7 @@ import { RouterLink } from 'src/routes/components';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import { useTranslate } from 'src/locales/use-locales';
+import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
 import { formatMad, formatGuide, priceUnit, unitKey } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
@@ -24,7 +21,6 @@ import styles from './store-view-grid-item.module.css';
 // A store page shows 24 of these: with MUI each card ran styled components, a star-rating
 // component, a photo slider and its own (always mounted) login dialog while the page started.
 
-dayjs.extend(relativeTime);
 
 // The login form is downloaded and mounted only when someone opens the dialog.
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
@@ -46,11 +42,6 @@ const ARROW_PREV =
   'M15.488 4.43a.75.75 0 0 1 .081 1.058L9.988 12l5.581 6.512a.75.75 0 1 1-1.138.976l-6-7a.75.75 0 0 1 0-.976l6-7a.75.75 0 0 1 1.057-.081';
 const ARROW_NEXT =
   'M8.512 4.43a.75.75 0 0 1 1.057.082l6 7a.75.75 0 0 1 0 .976l-6 7a.75.75 0 0 1-1.138-.976L14.012 12L8.431 5.488a.75.75 0 0 1 .08-1.057';
-const CLOCK_PATHS = [
-  'M244.5,0C109.3,0,0,109.3,0,244.5S109.3,489,244.5,489S489,379.8,489,244.5S379.8,0,244.5,0z M265.3,447.4V437 c0-11.4-9.4-20.8-20.8-20.8s-20.8,9.4-20.8,20.8v10.4c-95.8-9.8-172.3-86.3-182-182H51c11.4,0,20.8-9.4,20.8-20.8 s-9.4-20.8-20.8-20.8h-9.3c9.8-95.8,86.3-172.3,182-182V51c0,11.4,9.4,20.8,20.8,20.8s20.8-9.4,20.8-20.8v-9.3 c95.8,9.8,172.3,86.3,182,182H437c-11.4,0-20.8,9.4-20.8,20.8s9.4,20.8,20.8,20.8h10.4C437.6,361.1,361.1,437.6,265.3,447.4z',
-  'M244.5,124.9c-11.4,0-20.8,9.4-20.8,20.8v91.5L129,353.8c-7.3,9.4-5.2,21.8,3.1,29.1c11.6,8.5,23.9,2.1,28.1-3.1 l101-122.8c2.1-3.1,4.2-7.3,4.2-12.5v-98.8C265.3,134.2,256,124.9,244.5,124.9z',
-];
-
 const getHref = (category, city, url, paths) => {
   if (category === 'services') return `${paths.services.list}/${city}/${url}`;
   if (category === 'activities') return `${paths.activities.list}/${city}/${url}`;
@@ -126,12 +117,13 @@ export default function StoreViewGridItem({ product }) {
     per,
     averageRating,
     totalReviews,
-    created_at,
     images = [],
   } = product.attributes;
 
   const href = getHref(category, city, url, paths);
-  const formattedDuration = dayjs(created_at).locale(currentLang.value).fromNow();
+  // What it is ("Voitures", "Motos"…): stores mix categories. The card showed when the listing
+  // was posted ("il y a 2 mois"), which tells a traveller nothing and made listings look stale.
+  const categoryLabel = t(STORE_CATEGORIES.find((c) => c.value === category)?.label || capitalizeFirstLetter(category || ''));
 
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
   const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(unitKey(per, category)))}`;
@@ -255,12 +247,7 @@ export default function StoreViewGridItem({ product }) {
 
         <div className={styles.body}>
           <div className={styles.time}>
-            <svg width="13" height="24" viewBox="0 0 489 489" fill="#454F5B" aria-hidden="true" focusable="false">
-              {CLOCK_PATHS.map((d) => (
-                <path key={d.slice(0, 12)} d={d} />
-              ))}
-            </svg>
-            <span>{formattedDuration}</span>
+            <span>{categoryLabel}</span>
           </div>
 
           <RouterLink href={href} className={styles.titleLink}>

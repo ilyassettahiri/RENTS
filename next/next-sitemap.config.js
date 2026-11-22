@@ -73,6 +73,10 @@ function newest(dates) {
 const config = {
   siteUrl: SITE_URL,
   generateRobotsTxt: false, // public/robots.txt is maintained by hand
+  // No build-time date on pages without a real one (help centre, contact, about…): they showed
+  // the time of the last deploy, so they "changed" at every build and Google learns to ignore
+  // lastmod, including the real ones on listings, categories and stores.
+  autoLastmod: false,
   sitemapSize: 7000,
 
   // Every route is dynamic, so pages come from additionalPaths below. This only keeps
@@ -220,6 +224,15 @@ const config = {
       .forEach((s) => {
         paths.push(...withLanguages(`/store/${s.url}`, { changefreq: 'weekly', priority: 0.6, lastmod: lastmod(s.updated_at) }));
       });
+
+    // Home pages show the newest listings; the stores directory changes with the stores.
+    // (They had no real date: the build time, removed with autoLastmod: false.)
+    const newestListing = newest(listings.map((l) => lastmod(l.updated_at)));
+    const newestStore = newest((data.stores || []).map((st) => lastmod((st?.attributes || st)?.updated_at)));
+    paths.forEach((p) => {
+      if ((p.loc === '/en' || p.loc === '/fr') && newestListing) p.lastmod = newestListing;
+      if ((p.loc === '/en/stores' || p.loc === '/fr/stores') && newestStore) p.lastmod = newestStore;
+    });
 
     // Blog posts (English only, at the site root).
     (data.articles || [])

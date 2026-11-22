@@ -179,7 +179,17 @@ export default function PasswordResetView({ searchParams }) {
       {renderHead}
 
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+          {/* Hidden username so password managers save the new password with the right account */}
+          <input
+            type="email"
+            name="username"
+            autoComplete="username"
+            value={email || ''}
+            readOnly
+            hidden
+          />
         <Stack spacing={2.5}>
+
           {serverError && (
             <Alert severity="error" sx={{ borderRadius: 2, textAlign: 'left', width: 1 }}>
               {t(serverError)}

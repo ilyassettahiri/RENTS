@@ -30,7 +30,14 @@ import AuthService from 'src/services/auth-service';
 import CrudService from 'src/services/cruds-service';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
-const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
+// Empty first: gender is optional, and "Male" was preselected for everyone who never chose one,
+// so saving the form for any other change stored it. Labels are translated (they were English).
+const GENDER_OPTIONS = [
+  { value: '', label: 'Not specified' },
+  { value: 'Male', label: 'Male' },
+  { value: 'Female', label: 'Female' },
+  { value: 'Other', label: 'Other' },
+];
 const URL_PATTERN = /(https?:\/\/[^\s]+)/;
 
 export default function DashboardPersonalView() {
@@ -58,7 +65,7 @@ export default function DashboardPersonalView() {
         emailAddress: '',
         phoneNumber: '',
         birthday: null,
-        gender: 'Male',
+        gender: '',
         streetAddress: '',
         zipCode: '',
         city: '',
@@ -75,7 +82,7 @@ export default function DashboardPersonalView() {
       profile_image: attrs.profile_image || '',
       phoneNumber: attrs.phone_number || attrs.phone || '',
       birthday: attrs.birthday ? new Date(attrs.birthday) : null,
-      gender: attrs.gender || 'Male',
+      gender: attrs.gender || '',
       streetAddress: attrs.address || '',
       zipCode: attrs.zip || '',
       city: attrs.city || '',
@@ -112,7 +119,7 @@ export default function DashboardPersonalView() {
             }),
     // optional: customers could not save a phone change without a birthday and a full address
     birthday: Yup.mixed().nullable(),
-    gender: Yup.string().required('Gender is required').max(255),
+    gender: Yup.string().nullable().max(255),
     streetAddress: Yup.string()
       .max(255)
       .test('no-url', 'Street address cannot contain a URL', (val) => !URL_PATTERN.test(val || '')),
@@ -200,8 +207,8 @@ export default function DashboardPersonalView() {
           }}
         >
           <Box sx={{ mb: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>
-              {t('Personal')}
+            <Typography variant="h6" component="h1" sx={{ fontWeight: 700 }}>
+              {t('Personal information')}
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
@@ -223,10 +230,18 @@ export default function DashboardPersonalView() {
               display="grid"
               gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
             >
-              <RHFTextField name="firstName" label={t('FirstName')} />
-              <RHFTextField name="lastName" label={t('LastName')} />
-              <RHFTextField name="emailAddress" label={t('EmailAddress')} />
-              <RHFTextField name="phoneNumber" label={t('PhoneNumber')} />
+              {/* autocomplete + field types: browsers and password managers can fill the form, and
+                  phones show the email / number keyboard */}
+              <RHFTextField name="firstName" label={t('FirstName')} autoComplete="given-name" />
+              <RHFTextField name="lastName" label={t('LastName')} autoComplete="family-name" />
+              <RHFTextField
+                name="emailAddress"
+                label={t('EmailAddress')}
+                type="email"
+                autoComplete="email"
+                inputProps={{ autoCapitalize: 'none', spellCheck: false }}
+              />
+              <RHFTextField name="phoneNumber" label={t('PhoneNumber')} type="tel" autoComplete="tel" />
 
               <Controller
                 name="birthday"
@@ -248,15 +263,15 @@ export default function DashboardPersonalView() {
 
               <RHFSelect native name="gender" label={t('Gender')}>
                 {GENDER_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                  <option key={option.value || 'none'} value={option.value}>
+                    {t(option.label)}
                   </option>
                 ))}
               </RHFSelect>
 
-              <RHFTextField name="streetAddress" label={t('StreetAddress')} />
-              <RHFTextField name="zipCode" label={t('ZipCode')} />
-              <RHFTextField name="city" label={t('City')} />
+              <RHFTextField name="streetAddress" label={t('StreetAddress')} autoComplete="street-address" />
+              <RHFTextField name="zipCode" label={t('ZipCode')} autoComplete="postal-code" />
+              <RHFTextField name="city" label={t('City')} autoComplete="address-level2" />
             </Box>
 
             <Box sx={{ textAlign: 'right', mt: 4 }}>
@@ -286,7 +301,7 @@ export default function DashboardPersonalView() {
           }}
         >
           <Box sx={{ mb: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>
+            <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>
               {t('ChangePassword')}
             </Typography>
 
@@ -320,15 +335,26 @@ export default function DashboardPersonalView() {
             </Link>
           </Typography>
           <FormProvider methods={passwordMethods} onSubmit={onSubmitPassword}>
+              {/* Hidden username so password managers save the new password with the right account */}
+              <input
+                type="email"
+                name="username"
+                autoComplete="username"
+                value={userData?.emailAddress || ''}
+                readOnly
+                hidden
+              />
             <Stack spacing={2.5} sx={{ maxWidth: 600 }}>
+
               <RHFTextField
                 name="oldPassword"
                 label={t('OldPassword')}
+                autoComplete="current-password"
                 type={passwordShow.value ? 'text' : 'password'}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Show or hide the password')}>
                         <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                       </IconButton>
                     </InputAdornment>
@@ -339,11 +365,12 @@ export default function DashboardPersonalView() {
               <RHFTextField
                 name="newPassword"
                 label={t('NewPassword')}
+                autoComplete="new-password"
                 type={passwordShow.value ? 'text' : 'password'}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Show or hide the password')}>
                         <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                       </IconButton>
                     </InputAdornment>
@@ -354,11 +381,12 @@ export default function DashboardPersonalView() {
               <RHFTextField
                 name="confirmNewPassword"
                 label={t('ConfirmPassword')}
+                autoComplete="new-password"
                 type={passwordShow.value ? 'text' : 'password'}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label="Toggle password visibility">
+                      <IconButton onClick={passwordShow.onToggle} edge="end" aria-label={t('Show or hide the password')}>
                         <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
                       </IconButton>
                     </InputAdornment>

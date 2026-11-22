@@ -3,12 +3,9 @@
 import dynamic from 'next/dynamic';
 import { useState, useCallback, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/en';
-import 'dayjs/locale/fr';
 
 import { useTranslate } from 'src/locales/use-locales';
+import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
 import { alpha, useTheme } from '@mui/material/styles';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -26,7 +23,6 @@ import CrudService from 'src/services/cruds-service';
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
 
-import TimeIcon from 'src/assets/icons/TimeIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
@@ -42,7 +38,6 @@ import ProductRating from '../../common/product-rating';
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
 
 
-dayjs.extend(relativeTime);
 
 export default function StoreViewListItem({ product, ...other }) {
   const { t: translate } = useTranslate();
@@ -50,12 +45,11 @@ export default function StoreViewListItem({ product, ...other }) {
   const { currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
 
-  // Language set on this date only: the global dayjs.locale() leaked into other pages' dates.
-  const formattedDuration = dayjs(new Date(product.attributes.created_at))
-    .locale(currentLang.value)
-    .fromNow();
-
   const { id, category, url, is_favorited, city, title } = product.attributes;
+  // Category instead of the posting date ("il y a 2 mois" meant nothing to a traveller)
+  const categoryLabel = translate(
+    STORE_CATEGORIES.find((c) => c.value === category)?.label || category || ''
+  );
 
   const [favorite, setFavorite] = useState(!!is_favorited);
 
@@ -201,8 +195,7 @@ export default function StoreViewListItem({ product, ...other }) {
               spacing={0.5}
               sx={{ typography: 'caption', color: 'text.secondary', fontWeight: 500 }}
             >
-              <TimeIcon color={theme.palette.text.disabled} width={13} />
-              <Box component="span">{formattedDuration}</Box>
+              <Box component="span">{categoryLabel}</Box>
             </Stack>
           </Box>
 

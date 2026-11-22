@@ -98,7 +98,7 @@
   "Name": "Nom",
   "Emailaddress": "Adresse e-mail",
   "PersonalInfo": "Informations personnelles",
-  "Wishlist": "Liste de souhaits",
+  "Wishlist": "Mes favoris",
   "Messages": "Messages",
   "Reservations": "Réservations",
   "Payment": "Paiement",
@@ -748,5 +748,9 @@
   "From": "À partir de",
   "Price for 1 hour: agree the length with the provider.": "Prix pour 1 heure : la durée se convient avec le prestataire.",
   "Transfer": "trajet",
-  "Complete your booking": "Finaliser la réservation"
+  "Complete your booking": "Finaliser la réservation",
+  "Not specified": "Non précisé",
+  "Other": "Autre",
+  "Personal information": "Informations personnelles",
+  "Show or hide the password": "Afficher ou masquer le mot de passe"
 }
