@@ -114,12 +114,13 @@ export default async function BusinessListPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <BusinessListView />
+      {/* Visible hero title as the page's H1 (it was an h4, with the H1 at the bottom) */}
+      <BusinessListView heroTitle="Partenaires de location au Maroc" />
 
       {/* Server-rendered heading, intro and store links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Partenaires de location au Maroc
+        <Typography component="h2" variant="h4" sx={{ mb: 2 }}>
+          Nos partenaires de location
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
           Chaque boutique sur RENTS.ma est un partenaire local vérifié : loueurs de scooters et de voitures, surf

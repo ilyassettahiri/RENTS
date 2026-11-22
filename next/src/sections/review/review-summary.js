@@ -75,7 +75,8 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
           </Stack>
         </Stack>
 
-        {/* Progress Breakdown */}
+        {/* Progress Breakdown (left out with no reviews: a column of zeros under "No reviews yet") */}
+        {reviewNumber > 0 && (
         <Box>
           <Typography
             variant="caption"
@@ -94,6 +95,7 @@ export default function ReviewSummary({ reviewNumber, reviews }) {
 
           <ReviewProgress reviewDistribution={reviewDistribution} />
         </Box>
+        )}
       </Stack>
     </Card>
   );

@@ -104,6 +104,8 @@ export default function FilterGuests({
             width: 28,
             height: 28,
             p: 0,
+            // 44px tap area on phones without changing the look
+            '&::after': { content: '""', position: 'absolute', inset: -9 },
             border: '1px solid',
             borderColor: alpha(theme.palette.grey[500], 0.28),
             bgcolor: 'background.paper',
@@ -141,6 +143,8 @@ export default function FilterGuests({
             width: 28,
             height: 28,
             p: 0,
+            // 44px tap area on phones without changing the look
+            '&::after': { content: '""', position: 'absolute', inset: -9 },
             border: '1px solid',
             borderColor: alpha(theme.palette.grey[500], 0.28),
             bgcolor: 'background.paper',

@@ -65,6 +65,7 @@
 
 .heart {
   pointer-events: auto;
+  position: relative;
   width: 36px;
   height: 36px;
   border: 0;
@@ -82,6 +83,20 @@
 
 .heartOn {
   color: #ff5630;
+}
+
+/* Tap areas of at least 44px on phones (the buttons look 36px, the photo arrows 27px):
+   an invisible margin around them, so nothing moves or looks different. */
+.heart::after,
+.iconButton::after,
+.arrow::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.arrow::after {
+  inset: -9px;
 }
 
 .heart:focus-visible,
@@ -111,6 +126,7 @@
 }
 
 .arrow {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,6 +249,7 @@
 }
 
 .iconButton {
+  position: relative;
   width: 36px;
   height: 36px;
   border: 0;

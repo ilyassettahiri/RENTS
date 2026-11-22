@@ -211,7 +211,8 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
               </Stack>
             </Link>
 
-            <TextMaxLine line={2} variant="body2" sx={{ color: 'text.secondary' }}>
+            {/* div: the description is formatted HTML (paragraphs), invalid inside a <p> */}
+            <TextMaxLine line={2} variant="body2" component="div" sx={{ color: 'text.secondary' }}>
               <Markdown content={description} />
             </TextMaxLine>
 

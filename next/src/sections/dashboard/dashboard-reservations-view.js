@@ -288,7 +288,7 @@ export default function DashboardReservationsPage() {
     const lang = i18n?.language?.startsWith('fr') ? 'fr' : 'en';
     return (
       <Box sx={{ pb: 6 }}>
-        <Typography variant="h5" sx={{ fontWeight: 700, mb: 3 }}>
+        <Typography variant="h5" component="h1" sx={{ fontWeight: 700, mb: 3 }}>
           {t('Reservations')}
         </Typography>
         <Card
@@ -302,7 +302,7 @@ export default function DashboardReservationsPage() {
           }}
         >
           <Iconify icon="solar:calendar-mark-bold-duotone" width={56} sx={{ color: 'primary.main', mb: 2 }} />
-          <Typography variant="h6" sx={{ mb: 1 }}>
+          <Typography variant="h6" component="p" sx={{ mb: 1 }}>
             {t('No bookings yet')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, mx: 'auto', mb: 3 }}>
@@ -327,7 +327,7 @@ export default function DashboardReservationsPage() {
       <Box sx={{ pb: 6 }}>
         {/* Title Header */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+          <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>
             {t('Reservations')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>

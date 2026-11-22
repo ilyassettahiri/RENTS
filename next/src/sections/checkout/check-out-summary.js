@@ -193,7 +193,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.common.black, 0.06)}`,
       }}
     >
-      <Typography variant="h6" sx={{ fontWeight: 800, mb: 2.5 }}>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 800, mb: 2.5 }}>
         {t('Booking Summary')}
       </Typography>
 

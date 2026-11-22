@@ -277,6 +277,8 @@ export function ArrowButton({ sx, svgIcon, svgSize, options, variant, ...other }
       aria-label={arrowPrev ? t('Previous') : t('Next')}
       sx={{
         p: 1,
+        // Larger invisible tap area on phones (the arrows can be under 30px)
+        '&::after': { content: '""', position: 'absolute', inset: -9 },
         borderRadius: '50%',
         boxSizing: 'content-box',
         transition: (theme) =>

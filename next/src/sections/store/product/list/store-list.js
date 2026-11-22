@@ -71,7 +71,8 @@ export default function StoreList({ loading, viewMode, products }) {
             mb: 4,
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
-              gap: 0.5,
+              // no extra gap on phones: the 40px page buttons wrapped onto a second line
+              gap: { xs: 0, sm: 0.5 },
             },
             '& .MuiPaginationItem-root': {
               borderRadius: '10px',

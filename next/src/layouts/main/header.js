@@ -194,6 +194,8 @@ export default function Header({
           aria-label={t('Account')}
           sx={{
             p: 0.75,
+            // 44px tap area on phones without changing the look (the button is 34px)
+            '&::after': { content: '""', position: 'absolute', inset: -5 },
             borderRadius: '50%',
             color: 'inherit',
             transition: theme.transitions.create(['background-color', 'transform'], {

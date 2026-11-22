@@ -251,6 +251,7 @@ export default function ListingHeader({ tour, seller }) {
             sx={{
               width: 40,
               height: 40,
+              '&::after': { content: '""', position: 'absolute', inset: -3 },
               border: (theme) => `1px solid ${alpha(theme.palette.grey[500], 0.2)}`,
               bgcolor: 'background.paper',
               color: 'text.primary',
@@ -285,7 +286,8 @@ export default function ListingHeader({ tour, seller }) {
             icon={<FavoriteIcon color="black" width={20} />}
             checkedIcon={<FavoriteFilledIcon color="#FF5630" width={20} />}
             inputProps={{ 'aria-label': t('Mark as favorite') }}
-            sx={{ p: 0.5 }}
+            // Fills its 40px circle (taps on the circle's edge missed the 28px checkbox), 44px area
+            sx={{ p: 0.5, width: 1, height: 1, borderRadius: '50%', '&::after': { content: '""', position: 'absolute', inset: -3 } }}
           />
         </Box>
         </Stack>

@@ -66,13 +66,13 @@ export default function ListingSummary({ specifications, description, category }
 
       {/* Description / Overview Section */}
       {description && (
-        <Stack spacing={2}
-
-
-        >
-
-            <Markdown content={description} />
-
+        <Stack spacing={2}>
+          {/* Section heading like "Questions fréquentes": the seller's own h3 headings ("What's
+              included") came straight after the page title, with no h2 in between. */}
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
+            {t('Description')}
+          </Typography>
+          <Markdown content={description} />
         </Stack>
       )}
     </Stack>

@@ -61,7 +61,7 @@ export default function ReviewList({ reviews, category, url }) {
           border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
         }}
       >
-        <Typography variant="h6" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+        <Typography variant="h6" component="p" sx={{ color: 'text.secondary', fontWeight: 600 }}>
           {t('No reviews yet')}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.disabled', mt: 0.5 }}>

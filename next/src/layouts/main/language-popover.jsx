@@ -44,6 +44,8 @@ export default function LanguagePopover({ sx, ...other }) {
           ml: 2,
           width: 33,
           height: 33,
+          // 44px tap area on phones without changing the look
+          '&::after': { content: '""', position: 'absolute', inset: -6 },
           ...sx,
         }}
         {...other}

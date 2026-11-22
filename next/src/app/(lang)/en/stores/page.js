@@ -115,12 +115,13 @@ export default async function BusinessListPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      <BusinessListView />
+      {/* Visible hero title as the page's H1 (it was an h4, with the H1 at the bottom) */}
+      <BusinessListView heroTitle="Rental Partners in Morocco" />
 
       {/* Server-rendered heading, intro and store links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-          Rental Partners in Morocco
+        <Typography component="h2" variant="h4" sx={{ mb: 2 }}>
+          Our rental partners
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
           Every store on RENTS.ma is a verified local partner: scooter and car rental shops, surf stores, tour

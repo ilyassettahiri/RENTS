@@ -472,7 +472,7 @@ function StepLabel({ step, title }) {
       >
         {step}
       </Box>
-      <Typography variant="h6" sx={{ fontWeight: 800 }}>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
         {title}
       </Typography>
     </Stack>
