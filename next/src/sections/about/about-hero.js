@@ -7,8 +7,11 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-export default function AboutHero({ title }) {
+import { aboutStrings } from './about-strings';
+
+export default function AboutHero({ title, lang = 'en' }) {
   const theme = useTheme();
+  const s = aboutStrings(lang);
 
   return (
     <Card
@@ -28,17 +31,15 @@ export default function AboutHero({ title }) {
           variant="overline"
           sx={{ color: 'primary.main', fontWeight: 800, letterSpacing: 1.5 }}
         >
-          Morocco&apos;s Premier Rental Marketplace
+          {s.overline}
         </Typography>
 
         <Typography component="h1" variant="h2" sx={{ fontWeight: 800 }}>
-          {title || 'Connecting You to Quality Rentals Across Morocco'}
+          {title || s.title}
         </Typography>
 
         <Typography variant="body1" sx={{ color: 'text.secondary', fontSize: '1.1rem', lineHeight: 1.7 }}>
-          At <strong>Rents.ma</strong>, we are building Morocco&apos;s leading all-in-one rental ecosystem.
-          Whether you&apos;re looking for a vehicle, a coastal vacation apartment, specialized equipment,
-          or memorable local experiences, we make renting effortless, secure, and transparent.
+          {s.intro}
         </Typography>
       </Stack>
     </Card>
@@ -47,4 +48,5 @@ export default function AboutHero({ title }) {
 
 AboutHero.propTypes = {
   title: PropTypes.string,
+  lang: PropTypes.string,
 };

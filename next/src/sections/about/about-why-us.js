@@ -13,33 +13,19 @@ import { alpha, useTheme } from '@mui/material/styles';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
-export default function AboutWhyUs({ profilePicture }) {
+import { aboutStrings } from './about-strings';
+
+export default function AboutWhyUs({ profilePicture, lang = 'en' }) {
   const theme = useTheme();
 
-  const advantages = [
-    {
-      title: 'Trusted & Verified Listings',
-      description:
-        'All partners and hosts pass stringent verification to maintain a high level of reliability and customer satisfaction.',
-      icon: 'solar:shield-check-bold-duotone',
-    },
-    {
-      title: 'Seamless & Secure Booking',
-      description:
-        'Browse, compare rates, and reserve effortlessly through a modern, secure checkout flow.',
-      icon: 'solar:card-send-bold-duotone',
-    },
-    {
-      title: 'Deep Local Expertise',
-      description:
-        'Built in Morocco, for Morocco. We understand the unique needs of local renters and international travelers alike.',
-      icon: 'solar:map-arrow-square-bold-duotone',
-    },
-  ];
+  const s = aboutStrings(lang);
+  const icons = ['solar:shield-check-bold-duotone', 'solar:hand-money-bold-duotone', 'solar:map-arrow-square-bold-duotone'];
+  const advantages = s.why.map((item, index) => ({ ...item, icon: icons[index] }));
 
   const imageSrc = profilePicture
     ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/${profilePicture}`
-    : '/assets/images/about/why_us.jpg';
+    : // /assets/images/about/why_us.jpg did not exist (broken image on the live page)
+      'https://cdn.rents.ma/front/categoriescover/surf.jpg';
 
   return (
     <Card
@@ -55,7 +41,7 @@ export default function AboutWhyUs({ profilePicture }) {
       <Grid container spacing={4} alignItems="center">
         <Grid xs={12} md={6}>
           <Typography variant="h3" sx={{ fontWeight: 800, mb: 3 }}>
-            Why Choose Rents.ma?
+            {s.whyTitle}
           </Typography>
 
           <Stack spacing={3}>
@@ -91,7 +77,7 @@ export default function AboutWhyUs({ profilePicture }) {
         <Grid xs={12} md={6}>
           <Box sx={{ position: 'relative', borderRadius: 3, overflow: 'hidden' }}>
             <Image
-              alt="Why choose Rents.ma"
+              alt={s.imageAlt}
               src={imageSrc}
               ratio="4/3"
               sx={{ borderRadius: 3 }}
@@ -105,4 +91,5 @@ export default function AboutWhyUs({ profilePicture }) {
 
 AboutWhyUs.propTypes = {
   profilePicture: PropTypes.string,
+  lang: PropTypes.string,
 };

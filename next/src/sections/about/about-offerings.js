@@ -1,5 +1,7 @@
 'use client';
 
+import PropTypes from 'prop-types';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -8,39 +10,19 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
-export default function AboutOfferings() {
+import { aboutStrings } from './about-strings';
+
+export default function AboutOfferings({ lang = 'en' }) {
   const theme = useTheme();
 
-  const categories = [
-    {
-      title: 'Car & Vehicle Rentals',
-      description:
-        'Choose from compact city cars, SUVs for mountain trips, luxury sedans, or scooters across major Moroccan cities.',
-      icon: 'solar:automotive-bold-duotone',
-      color: theme.palette.primary.main,
-    },
-    {
-      title: 'Vacation Homes & Apartments',
-      description:
-        'Discover verified apartments, traditional riads, and beachside villas in Agadir, Marrakech, Casablanca, and beyond.',
-      icon: 'solar:home-smile-angle-bold-duotone',
-      color: theme.palette.info.main,
-    },
-    {
-      title: 'Equipment & Gear',
-      description:
-        'Rent specialized tools, surfboards, camping gear, and event equipment without the overhead of purchasing.',
-      icon: 'solar:box-minimalistic-bold-duotone',
-      color: theme.palette.warning.main,
-    },
-    {
-      title: 'Local Experiences',
-      description:
-        'Book authentic guided tours, desert excursions, water sports, and local activities directly from local hosts.',
-      icon: 'solar:compass-big-bold-duotone',
-      color: theme.palette.success.main,
-    },
+  const s = aboutStrings(lang);
+  const looks = [
+    { icon: 'solar:scooter-bold-duotone', color: theme.palette.primary.main },
+    { icon: 'solar:wheel-bold-duotone', color: theme.palette.info.main },
+    { icon: 'solar:swimming-bold-duotone', color: theme.palette.warning.main },
+    { icon: 'solar:compass-big-bold-duotone', color: theme.palette.success.main },
   ];
+  const categories = s.offers.map((offer, index) => ({ ...offer, ...looks[index] }));
 
   return (
     <Card
@@ -56,10 +38,10 @@ export default function AboutOfferings() {
     >
       <Stack spacing={1.5} sx={{ mb: 4, textAlign: 'center' }}>
         <Typography variant="h3" sx={{ fontWeight: 800 }}>
-          What We Offer
+          {s.offerTitle}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-          Everything you need for your journeys, stayovers, and daily projects.
+          {s.offerSubtitle}
         </Typography>
       </Stack>
 
@@ -106,3 +88,7 @@ export default function AboutOfferings() {
     </Card>
   );
 }
+
+AboutOfferings.propTypes = {
+  lang: PropTypes.string,
+};

@@ -1,5 +1,7 @@
 'use client';
 
+import PropTypes from 'prop-types';
+
 import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -12,6 +14,8 @@ import Iconify from 'src/components/iconify';
 import ContactMap from 'src/components/map';
 import SocialMediaIcons from 'src/layouts/main/SocialMediaIcons';
 
+import { contactStrings } from './contact-strings';
+
 const offices = {
   name: 'Rents.ma',
   attributes: {
@@ -22,8 +26,9 @@ const offices = {
   },
 };
 
-export default function ContactInfo() {
+export default function ContactInfo({ lang = 'en' }) {
   const theme = useTheme();
+  const s = contactStrings(lang);
 
   return (
     <Grid container spacing={4} alignItems="stretch">
@@ -45,7 +50,7 @@ export default function ContactInfo() {
         >
           <Stack spacing={3.5}>
             <Typography variant="h4" sx={{ fontWeight: 800 }}>
-              Contact Information
+              {s.infoTitle}
             </Typography>
 
             {/* Email */}
@@ -66,7 +71,7 @@ export default function ContactInfo() {
               </Stack>
               <Stack spacing={0.5}>
                 <Typography variant="subtitle2" color="text.secondary">
-                  Email
+                  {s.emailLabel}
                 </Typography>
                 <Link
                   underline="hover"
@@ -98,7 +103,7 @@ export default function ContactInfo() {
               </Stack>
               <Stack spacing={0.5}>
                 <Typography variant="subtitle2" color="text.secondary">
-                  Phone
+                  {s.phoneLabel}
                 </Typography>
                 {/* Was plain text: phones could not tap it to call */}
                 <Link
@@ -113,7 +118,7 @@ export default function ContactInfo() {
                 {/* WhatsApp is how most travellers here reach a business */}
                 <Button
                   component="a"
-                  href={`https://wa.me/212673044836?text=${encodeURIComponent('Hello RENTS.ma, I have a question about a rental.')}`}
+                  href={`https://wa.me/212673044836?text=${encodeURIComponent(s.whatsappText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="contained"
@@ -127,7 +132,7 @@ export default function ContactInfo() {
                     '&:hover': { bgcolor: '#1EBE5A' },
                   }}
                 >
-                  Chat on WhatsApp
+                  {s.whatsapp}
                 </Button>
               </Stack>
             </Stack>
@@ -150,10 +155,10 @@ export default function ContactInfo() {
               </Stack>
               <Stack spacing={0.5}>
                 <Typography variant="subtitle2" color="text.secondary">
-                  Office Address
+                  {s.addressLabel}
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.primary', lineHeight: 1.6 }}>
-                  Tamraght, Agadir 80023, Morocco
+                  {s.address}
                 </Typography>
               </Stack>
             </Stack>
@@ -162,7 +167,7 @@ export default function ContactInfo() {
           {/* Social Links */}
           <Stack spacing={1.5} sx={{ mt: 4, pt: 3, borderTop: `dashed 1px ${theme.palette.divider}` }}>
             <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
-              Connect with us
+              {s.connect}
             </Typography>
             <SocialMediaIcons />
           </Stack>
@@ -188,3 +193,7 @@ export default function ContactInfo() {
     </Grid>
   );
 }
+
+ContactInfo.propTypes = {
+  lang: PropTypes.string,
+};

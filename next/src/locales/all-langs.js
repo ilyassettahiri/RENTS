@@ -15,7 +15,7 @@ export const allLangs = [
   },
   {
     value: 'fr',
-    label: 'French',
+    label: 'Français', // each language in its own name, as language menus usually do
     countryCode: 'FR',
     adapterLocale: 'fr',
     numberFormat: { code: 'fr-Fr', currency: 'EUR' },

@@ -9,7 +9,7 @@ import AboutView from 'src/sections/about/about-view';
 const PAGE_URL = `${SITE_URL}/about`;
 const TITLE = 'About RENTS.ma – Scooter, Car & Surf Rentals from Tamraght';
 const DESCRIPTION =
-  'RENTS.ma is a Moroccan rental marketplace in Tamraght, connecting travellers with verified local partners for surf scooters, cars, surf gear and activities.';
+  'RENTS.ma connects travellers with local rental partners in Tamraght, Taghazout and Agadir: surf scooters, cars, surf gear and activities, paid to the provider at pickup.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {
@@ -30,9 +30,10 @@ export const metadata = {
     description: DESCRIPTION,
     images: [SHARE_IMAGE],
   },
-  // English only: the old hreflang pointed to /en/about and /fr/about, which don't exist.
+  // French version at /fr/about (there is no /en/about: English stays at /about).
   alternates: {
     canonical: PAGE_URL,
+    languages: { en: PAGE_URL, fr: `${SITE_URL}/fr/about`, 'x-default': PAGE_URL },
   },
 };
 
@@ -80,7 +81,7 @@ export default async function AboutPage() {
       />
 
       {/* The visible H1 is the hero title in AboutView (about-hero.js) */}
-      <AboutView aboutData={aboutData} />
+      <AboutView aboutData={aboutData} lang="en" />
     </MainLayout>
   );
 }

@@ -16,20 +16,23 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { useResponsive } from 'src/hooks/use-responsive';
 import Iconify from 'src/components/iconify';
 
-export default function SupportNav({ topic, data, onChangeTopic, open, onClose }) {
+import { faqStrings } from './faqs-strings';
+
+export default function SupportNav({ topic, data, onChangeTopic, open, onClose, lang = 'en' }) {
+  const s = faqStrings(lang);
   const theme = useTheme();
   const mdUp = useResponsive('up', 'md');
 
   const contactMethods = [
     {
-      title: 'Email Us',
+      title: s.emailUs,
       subtitle: 'contact@rents.ma',
       icon: 'solar:letter-bold-duotone',
       href: 'mailto:contact@rents.ma',
       color: theme.palette.primary.main,
     },
     {
-      title: 'Call Support',
+      title: s.callSupport,
       subtitle: '+212 673-044836',
       icon: 'solar:phone-calling-bold-duotone',
       href: 'tel:+212673044836',
@@ -50,7 +53,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
         }}
       >
         <Typography variant="overline" sx={{ px: 1.5, pt: 1, pb: 1, display: 'block', color: 'text.secondary' }}>
-          Categories
+          {s.categories}
         </Typography>
 
         <Tabs
@@ -99,10 +102,10 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
         }}
       >
         <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
-          Still need assistance?
+          {s.stillNeedHelp}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
-          Our support team is available to assist you with any inquiry.
+          {s.supportText}
         </Typography>
 
         <Stack spacing={1.5}>
@@ -167,6 +170,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose }
 
 SupportNav.propTypes = {
   data: PropTypes.array,
+  lang: PropTypes.string,
   onChangeTopic: PropTypes.func,
   onClose: PropTypes.func,
   open: PropTypes.bool,

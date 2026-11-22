@@ -1,0 +1,85 @@
+import { SITE_URL, toJsonLd, fetchApi } from 'src/utils/listing-seo';
+
+import MainLayout from 'src/layouts/main';
+
+import AboutView from 'src/sections/about/about-view';
+
+// ----------------------------------------------------------------------
+// French About page. The English one stays at /about (no /en prefix).
+
+const PAGE_URL = `${SITE_URL}/fr/about`;
+const EN_URL = `${SITE_URL}/about`;
+const TITLE = 'À propos de RENTS.ma – Location de scooters, voitures et surf à Tamraght';
+const DESCRIPTION =
+  'RENTS.ma met en relation les voyageurs avec des loueurs locaux à Tamraght, Taghazout et Agadir : scooters, voitures, matériel de surf et activités, payés au loueur à la prise en charge.';
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
+
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'RENTS.ma',
+    locale: 'fr_FR',
+    url: PAGE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: SHARE_IMAGE, alt: 'À propos de RENTS.ma' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: { en: EN_URL, fr: PAGE_URL, 'x-default': EN_URL },
+  },
+};
+
+async function getAboutData() {
+  const { data } = await fetchApi('/abouts', null, 86400);
+  return data;
+}
+
+export default async function AboutPageFr() {
+  const aboutData = await getAboutData();
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${SITE_URL}/fr/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
+          { '@type': 'ListItem', position: 2, name: 'À propos', item: PAGE_URL },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <MainLayout>
+      <script
+        type="application/ld+json"
+        id="about-page-ld"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+      />
+      <AboutView aboutData={aboutData} lang="fr" />
+    </MainLayout>
+  );
+}

@@ -52,7 +52,7 @@ export default function LanguagePopover({ sx, ...other }) {
           src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/icons/flags/${currentLang.countryCode}.webp`}
           ratio={{ xs: '6/4', md: '6/4' }}
           sx={{ borderRadius: 0.7 }}
-          alt={`${currentLang.value} language`}
+          alt="" // the button already has a "Language" label
         />
       </IconButton>
 
@@ -69,6 +69,7 @@ export default function LanguagePopover({ sx, ...other }) {
               key={option.value}
               selected={option.value === currentLang.value}
               onClick={() => handleChangeLang(option.value)}
+              lang={option.value}
             >
 
               {option.label}

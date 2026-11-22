@@ -30,9 +30,10 @@ export const metadata = {
     description: DESCRIPTION,
     images: [SHARE_IMAGE],
   },
-  // English only: the old hreflang pointed to /en/contact-us and /fr/contact-us, which don't exist.
+  // French version at /fr/contact-us (there is no /en/contact-us: English stays at /contact-us).
   alternates: {
     canonical: PAGE_URL,
+    languages: { en: PAGE_URL, fr: `${SITE_URL}/fr/contact-us`, 'x-default': PAGE_URL },
   },
 };
 
@@ -74,7 +75,7 @@ export default function ContactPage() {
       />
 
       {/* The visible H1 is the form title in ContactView (contact-form.js) */}
-      <ContactView />
+      <ContactView lang="en" />
     </MainLayout>
   );
 }

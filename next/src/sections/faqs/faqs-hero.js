@@ -11,7 +11,10 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
-export default function SupportHero({ searchQuery, onSearchChange }) {
+import { faqStrings } from './faqs-strings';
+
+export default function SupportHero({ searchQuery, onSearchChange, lang = 'en' }) {
+  const s = faqStrings(lang);
   const theme = useTheme();
 
   return (
@@ -28,22 +31,23 @@ export default function SupportHero({ searchQuery, onSearchChange }) {
     >
       <Stack spacing={2} alignItems="center" sx={{ position: 'relative', zIndex: 2, maxWidth: 680, mx: 'auto' }}>
         <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 800, letterSpacing: 1.5 }}>
-          Help Center & FAQs
+          {s.overline}
         </Typography>
 
         <Typography component="h1" variant="h2" sx={{ fontWeight: 800 }}>
-          How Can We Help You?
+          {s.title}
         </Typography>
 
         <Typography variant="body1" sx={{ color: 'grey.400', mb: 2 }}>
-          Find instant answers to common questions about rentals, bookings, hosting, and payments on Rents.ma.
+          {s.subtitle}
         </Typography>
 
         <TextField
           fullWidth
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search questions, keywords, or topics..."
+          placeholder={s.searchPlaceholder}
+          inputProps={{ 'aria-label': s.searchLabel }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -68,4 +72,5 @@ export default function SupportHero({ searchQuery, onSearchChange }) {
 SupportHero.propTypes = {
   searchQuery: PropTypes.string,
   onSearchChange: PropTypes.func.isRequired,
+  lang: PropTypes.string,
 };

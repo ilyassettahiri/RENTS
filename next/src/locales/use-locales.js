@@ -11,6 +11,8 @@ import { fallbackLng } from './config-locales';
 
 // ----------------------------------------------------------------------
 
+const ROOT_BILINGUAL_PAGES = ['/faqs', '/contact-us', '/about'];
+
 export function useTranslate(ns) {
 
   const { t, i18n } = useTranslation(ns);
@@ -26,10 +28,16 @@ export function useTranslate(ns) {
         await i18n.changeLanguage(newLang);
 
         // Swap the /en or /fr prefix and keep the query. English-only pages have no prefix
-        // (/blog, /faqs, /post/…, /contact-us): pathname.slice(3) turned /faqs into /frqs, a 404.
+        // (/blog, /post/…, /privacy-policy): pathname.slice(3) turned /faqs into /frqs, a 404.
         // Those pages stay put; only the menus and footer change language.
         const { pathname, search } = window.location;
-        if (/^\/(en|fr)(\/|$)/.test(pathname)) {
+        // Pages that are /x in English and /fr/x in French (there is no /en/x).
+        const page = pathname.replace(/\/$/, '');
+        const rootPage = ROOT_BILINGUAL_PAGES.find((p) => page === p || page === `/fr${p}`);
+        if (rootPage) {
+          const target = newLang === 'fr' ? `/fr${rootPage}` : rootPage;
+          if (target !== page) router.push(`${target}${search}`);
+        } else if (/^\/(en|fr)(\/|$)/.test(pathname)) {
           router.push(`/${newLang}${pathname.slice(3)}${search}`);
         }
 

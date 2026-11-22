@@ -31,9 +31,10 @@ export const metadata = {
     description: DESCRIPTION,
     images: [SHARE_IMAGE],
   },
-  // English only: the old hreflang pointed to /en/faqs and /fr/faqs, which don't exist.
+  // French version at /fr/faqs (there is no /en/faqs: English stays at /faqs).
   alternates: {
     canonical: PAGE_URL,
+    languages: { en: PAGE_URL, fr: `${SITE_URL}/fr/faqs`, 'x-default': PAGE_URL },
   },
 };
 
@@ -93,7 +94,7 @@ export default async function FaqsPage() {
       />
 
       {/* The visible H1 is the hero title in FaqsView (faqs-hero.js) */}
-      <FaqsView faqData={faqData} />
+      <FaqsView faqData={faqData} lang="en" />
     </MainLayout>
   );
 }

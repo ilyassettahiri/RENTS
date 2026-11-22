@@ -13,7 +13,10 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import Iconify from 'src/components/iconify';
 
-export default function SupportContent({ contents }) {
+import { faqStrings } from './faqs-strings';
+
+export default function SupportContent({ contents, lang = 'en' }) {
+  const s = faqStrings(lang);
   const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
 
@@ -29,10 +32,10 @@ export default function SupportContent({ contents }) {
       <Stack alignItems="center" justifyContent="center" sx={{ py: 8, textAlign: 'center' }}>
         <Iconify icon="solar:document-medicine-bold-duotone" width={56} sx={{ color: 'text.disabled', mb: 1.5 }} />
         <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-          No questions found
+          {s.noResults}
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          Try searching for a different term or select another category.
+          {s.noResultsText}
         </Typography>
       </Stack>
     );
@@ -108,4 +111,5 @@ export default function SupportContent({ contents }) {
 
 SupportContent.propTypes = {
   contents: PropTypes.array.isRequired,
+  lang: PropTypes.string,
 };

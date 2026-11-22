@@ -1,7 +1,8 @@
 'use client';
 
 import * as Yup from 'yup';
-import { useState } from 'react';
+import PropTypes from 'prop-types';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
@@ -16,26 +17,26 @@ import { alpha, useTheme } from '@mui/material/styles';
 import CrudService from 'src/services/cruds-service';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
+import { contactStrings } from './contact-strings';
+
 const urlPattern = /(https?:\/\/[^\s]+)/;
 
-const ElearningContactSchema = Yup.object().shape({
-  fullName: Yup.string()
-    .required('Full name is required')
-    .max(255, 'Full name cannot exceed 255 characters')
-    .test('no-url', 'Full name cannot contain a URL', (value) => !urlPattern.test(value)),
-  email: Yup.string()
-    .required('Email is required')
-    .email('That is not a valid email address')
-    .max(255, 'Email cannot exceed 255 characters'),
-  subject: Yup.string()
-    .required('Subject is required')
-    .max(255, 'Subject cannot exceed 255 characters')
-    .test('no-url', 'Subject cannot contain a URL', (value) => !urlPattern.test(value)),
-  message: Yup.string()
-    .required('Message is required')
-    .max(1000, 'Message cannot exceed 1000 characters')
-    .test('no-url', 'Message cannot contain a URL', (value) => !urlPattern.test(value)),
-});
+const contactSchema = (e) =>
+  Yup.object().shape({
+    fullName: Yup.string()
+      .required(e.fullNameRequired)
+      .max(255, e.fullNameMax)
+      .test('no-url', e.fullNameUrl, (value) => !urlPattern.test(value)),
+    email: Yup.string().required(e.emailRequired).email(e.emailInvalid).max(255, e.emailMax),
+    subject: Yup.string()
+      .required(e.subjectRequired)
+      .max(255, e.subjectMax)
+      .test('no-url', e.subjectUrl, (value) => !urlPattern.test(value)),
+    message: Yup.string()
+      .required(e.messageRequired)
+      .max(1000, e.messageMax)
+      .test('no-url', e.messageUrl, (value) => !urlPattern.test(value)),
+  });
 
 const defaultValues = {
   fullName: '',
@@ -44,14 +45,16 @@ const defaultValues = {
   message: '',
 };
 
-export default function ContactForm() {
+export default function ContactForm({ lang = 'en' }) {
   const theme = useTheme();
+  const s = contactStrings(lang);
+  const schema = useMemo(() => contactSchema(contactStrings(lang).errors), [lang]);
   const [successMessage, setSuccessMessage] = useState('');
   // a failed send used to show nothing (the visitor could think the message went through)
   const [errorMessage, setErrorMessage] = useState('');
 
   const methods = useForm({
-    resolver: yupResolver(ElearningContactSchema),
+    resolver: yupResolver(schema),
     defaultValues,
   });
 
@@ -78,13 +81,13 @@ export default function ContactForm() {
       setErrorMessage('');
       await CrudService.createContact(payload);
       reset();
-      setSuccessMessage('Thank you for reaching out! Your message has been sent successfully.');
+      setSuccessMessage(s.sent);
       setTimeout(() => setSuccessMessage(''), 8000);
     } catch (error) {
       const fieldError = error?.errors ? Object.values(error.errors).flat()[0] : null;
       setErrorMessage(
         fieldError?.detail || (typeof fieldError === 'string' ? fieldError : null) ||
-          'Your message could not be sent. Please try again in a moment.'
+          s.failed
       );
     }
   });
@@ -105,10 +108,10 @@ export default function ContactForm() {
         <Grid xs={12} md={10} lg={8}>
           <Stack spacing={1.5} sx={{ mb: 4, textAlign: 'center' }}>
             <Typography component="h1" variant="h3" sx={{ fontWeight: 800 }}>
-              Get in Touch with Us
+              {s.title}
             </Typography>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-              Have questions or feedback? We&apos;re here to help you move forward.
+              {s.subtitle}
             </Typography>
           </Stack>
 
@@ -133,25 +136,25 @@ export default function ContactForm() {
             <Stack spacing={2.5}>
               <Grid container spacing={2}>
                 <Grid xs={12} sm={6}>
-                  <RHFTextField name="fullName" label="Full Name" autoComplete="name" />
+                  <RHFTextField name="fullName" label={s.fullName} autoComplete="name" />
                 </Grid>
                 <Grid xs={12} sm={6}>
                   <RHFTextField
                     name="email"
-                    label="Email Address"
+                    label={s.email}
                     autoComplete="email"
                     inputProps={{ inputMode: 'email', autoCapitalize: 'none', spellCheck: false }}
                   />
                 </Grid>
               </Grid>
 
-              <RHFTextField name="subject" label="Subject" />
+              <RHFTextField name="subject" label={s.subject} />
 
               <RHFTextField
                 name="message"
                 multiline
                 rows={4}
-                label="Message"
+                label={s.message}
               />
 
               <LoadingButton
@@ -170,7 +173,7 @@ export default function ContactForm() {
                   boxShadow: (t) => t.customShadows?.primary || 'none',
                 }}
               >
-                Send Message
+                {s.send}
               </LoadingButton>
             </Stack>
           </FormProvider>
@@ -179,3 +182,7 @@ export default function ContactForm() {
     </Card>
   );
 }
+
+ContactForm.propTypes = {
+  lang: PropTypes.string,
+};

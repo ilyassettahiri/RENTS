@@ -83,3 +83,77 @@ export const DEFAULT_HELP_FAQS = {
     ),
   ],
 };
+
+// French version for /fr/faqs (same answers). The FAQs entered in the admin are in English, so
+// the French help centre always uses these.
+export const DEFAULT_HELP_FAQS_FR = {
+  faqsubjects: [
+    subject('booking', 'Réservation et paiement'),
+    subject('cancellation', 'Annulation'),
+    subject('pickup', 'Prise en charge et documents'),
+    subject('account', 'Compte et assistance'),
+    subject('partners', 'Pour les loueurs partenaires'),
+  ],
+  faqs: [
+    faq(
+      'book-how',
+      'booking',
+      'Comment réserver un scooter, une voiture ou une planche de surf ?',
+      "Ouvrez l'annonce, choisissez vos dates de prise en charge et de retour, appuyez sur Réserver puis renseignez vos coordonnées. Le loueur reçoit votre réservation et vous recevez un e-mail de confirmation."
+    ),
+    faq(
+      'pay-when',
+      'booking',
+      'Est-ce que je paie en ligne ?',
+      "Non. Rien n'est payé en ligne sur RENTS.ma. Vous payez le loueur à la prise en charge ou à la livraison, en espèces ou selon ce que vous convenez avec lui."
+    ),
+    faq(
+      'price',
+      'booking',
+      'Comment le prix est-il calculé ?',
+      "Chaque annonce indique son prix par jour (ou par semaine ou par mois si le loueur le propose). Le formulaire de réservation affiche le nombre de jours et le total avant de réserver."
+    ),
+    faq(
+      'cancel-free',
+      'cancellation',
+      'Puis-je annuler ma réservation ?',
+      "Oui, gratuitement jusqu'à 24 heures avant la prise en charge, depuis votre compte (rubrique Réservations). Ensuite, contactez directement le loueur."
+    ),
+    faq(
+      'cancel-provider',
+      'cancellation',
+      'Que se passe-t-il si le loueur annule ?',
+      'Vous recevez un e-mail et la réservation apparaît comme annulée dans votre compte. Vous pouvez alors réserver une autre annonce pour les mêmes dates.'
+    ),
+    faq(
+      'delivery',
+      'pickup',
+      'La location peut-elle être livrée à mon logement ?',
+      "Beaucoup de loueurs livrent à votre hôtel, riad ou location. Les conditions de livraison sont indiquées sur chaque annonce, et vous pouvez écrire au loueur sur WhatsApp avant de réserver."
+    ),
+    faq(
+      'documents',
+      'pickup',
+      'Quels documents dois-je fournir ?',
+      "En général une carte d'identité ou un passeport, et un permis de conduire pour les véhicules. Les conditions exactes (âge, permis, caution) sont indiquées sur chaque annonce."
+    ),
+    faq(
+      'guest',
+      'account',
+      "J'ai réservé sans compte. Comment voir ma réservation ?",
+      "Votre réservation est liée à votre e-mail. Utilisez « Créez votre mot de passe » sur la page de connexion avec cet e-mail, puis connectez-vous pour voir et gérer vos réservations."
+    ),
+    faq(
+      'contact',
+      'account',
+      'Comment contacter RENTS.ma ?',
+      "Écrivez à contact@rents.ma, appelez le +212 673-044836 ou envoyez-nous un message WhatsApp depuis la page Contact. Pour une réservation, vous pouvez aussi contacter le loueur directement depuis l'annonce."
+    ),
+    faq(
+      'list-rentals',
+      'partners',
+      'Je loue des scooters, des voitures ou du matériel de surf. Comment rejoindre RENTS.ma ?',
+      'Créez un compte vendeur sur accounts.rents.ma, ajoutez votre boutique et vos annonces avec photos et prix, puis gérez vos réservations depuis votre tableau de bord.'
+    ),
+  ],
+};

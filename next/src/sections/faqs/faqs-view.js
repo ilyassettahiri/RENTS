@@ -1,7 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -17,12 +17,14 @@ import Iconify from 'src/components/iconify';
 import SupportNav from './faqs-nav';
 import SupportHero from './faqs-hero';
 import SupportContent from './faqs-content';
+import { faqStrings } from './faqs-strings';
 
-export default function FaqsView({ faqData }) {
+export default function FaqsView({ faqData, lang = 'en' }) {
+  const s = faqStrings(lang);
   const theme = useTheme();
   const mobileOpen = useBoolean();
 
-  const [topic, setTopic] = useState('');
+  const [selectedTopic, setTopic] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
   const { topics, allFaqs } = useMemo(() => {
@@ -38,12 +40,9 @@ export default function FaqsView({ faqData }) {
     return { topics: topicsData, allFaqs: faqsData };
   }, [faqData]);
 
-  // Set default active tab
-  useEffect(() => {
-    if (topics.length > 0 && !topic) {
-      setTopic(topics[0]?.title);
-    }
-  }, [topics, topic]);
+  // First topic until one is picked. It used to be set in an effect, so the server HTML (what
+  // Google reads, and what shows before the page loads) said "No questions found".
+  const topic = selectedTopic || topics[0]?.title || '';
 
   const handleChangeTopic = useCallback((_, newValue) => {
     setTopic(newValue);
@@ -71,7 +70,7 @@ export default function FaqsView({ faqData }) {
 
   return (
     <Box sx={{ pb: { xs: 8, md: 12 },  }}>
-      <SupportHero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <SupportHero searchQuery={searchQuery} onSearchChange={setSearchQuery} lang={lang} />
 
       {/* Mobile Drawer Toggle Bar */}
       <Stack
@@ -87,9 +86,9 @@ export default function FaqsView({ faqData }) {
         }}
       >
         <Typography variant="subtitle2" color="text.secondary">
-          Topics: <strong>{topic}</strong>
+          {s.topics}: <strong>{topic}</strong>
         </Typography>
-        <IconButton onClick={mobileOpen.onTrue} aria-label="Open Topics Menu">
+        <IconButton onClick={mobileOpen.onTrue} aria-label={s.openTopics}>
           <Iconify icon="solar:hamburger-menu-bold-duotone" />
         </IconButton>
       </Stack>
@@ -102,6 +101,7 @@ export default function FaqsView({ faqData }) {
             open={mobileOpen.value}
             onChangeTopic={handleChangeTopic}
             onClose={mobileOpen.onFalse}
+            lang={lang}
           />
 
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -116,10 +116,10 @@ export default function FaqsView({ faqData }) {
               }}
             >
               <Typography variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
-                {searchQuery ? `Search Results for "${searchQuery}"` : topic}
+                {searchQuery ? s.results(searchQuery) : topic}
               </Typography>
 
-              <SupportContent contents={filteredFaqs} />
+              <SupportContent contents={filteredFaqs} lang={lang} />
             </Card>
           </Box>
         </Stack>
@@ -130,4 +130,5 @@ export default function FaqsView({ faqData }) {
 
 FaqsView.propTypes = {
   faqData: PropTypes.object,
+  lang: PropTypes.string,
 };

@@ -28,9 +28,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const links = [
-    { href: '/about', label: t('about') || 'About Us' },
-    { href: '/contact-us', label: t('contactUs') || 'Contact Us' },
-    { href: '/faqs', label: t('helpCenter') || 'Help Center' },
+    { href: lang === 'fr' ? '/fr/about' : '/about', label: t('about') || 'About Us' },
+    { href: lang === 'fr' ? '/fr/contact-us' : '/contact-us', label: t('contactUs') || 'Contact Us' },
+    { href: lang === 'fr' ? '/fr/faqs' : '/faqs', label: t('helpCenter') || 'Help Center' },
     { href: '/blog', label: t('blog') || 'Blog' },
     { href: '/privacy-policy', label: t('privacyPolicy') || 'Privacy Policy' },
     { href: '/terms-of-service', label: t('termsOfService') || 'Terms of Service' },

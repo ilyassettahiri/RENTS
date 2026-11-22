@@ -88,6 +88,7 @@ const config = {
     '/error/*',
     '/callback',
     '/verification',
+    '/*/verification',
     // Reported as static by Next.js but already listed by additionalPaths (with hreflang, and the
     // section hubs only when they have listings). The auto copies listed /en and /fr twice and kept
     // /en/tours and /fr/tours in the sitemap with no tour listed at all.
@@ -107,11 +108,24 @@ const config = {
       ...withLanguages('', { changefreq: 'daily', priority: 1.0 }),
       ...withLanguages('/stores', { changefreq: 'weekly', priority: 0.6 }),
       // English-only pages at the site root.
-      ...['/about', '/blog', '/contact-us', '/faqs', '/privacy-policy', '/terms-of-service'].map((loc) => ({
+      ...['/blog', '/privacy-policy', '/terms-of-service'].map((loc) => ({
         loc,
         changefreq: loc === '/blog' ? 'weekly' : 'monthly',
         priority: loc === '/blog' ? 0.6 : 0.3,
       })),
+      // Help centre, contact and about: /x (English) and /fr/x (French), linked to each other.
+      ...['/faqs', '/contact-us', '/about'].flatMap((page) =>
+        [page, `/fr${page}`].map((loc) => ({
+          loc,
+          changefreq: 'monthly',
+          priority: 0.3,
+          alternateRefs: [
+            { href: `${SITE_URL}${page}`, hreflang: 'en', hrefIsAbsolute: true },
+            { href: `${SITE_URL}/fr${page}`, hreflang: 'fr', hrefIsAbsolute: true },
+            { href: `${SITE_URL}${page}`, hreflang: 'x-default', hrefIsAbsolute: true },
+          ],
+        }))
+      ),
     ];
 
     let data;
