@@ -348,6 +348,7 @@ export default function ActivitiesListViewCity({ listingData, params, heroTitle 
                           onOpen={openFilters.onTrue}
                           onClose={openFilters.onFalse}
                           options={opts}
+                          resultCount={dataFiltered.length}
                         />
 
                       </Stack>

@@ -10,6 +10,7 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -49,7 +50,7 @@ const PRODUCT_SORT_OPTIONS = [
 ];
 
 export default function StoreView({ params, storeData: serverStoreData }) {
-  const { t, currentLang } = useTranslate();
+  const { t } = useTranslate();
 
   const mobileOpen = useBoolean();
   const { url } = params;
@@ -99,10 +100,27 @@ export default function StoreView({ params, storeData: serverStoreData }) {
     [extractedListings]
   );
 
-  // Prices are shown in USD (en) / EUR (fr) at 1 MAD = 0.1; the price filter uses the same unit.
-  const priceRate = currentLang.value === 'en' || currentLang.value === 'fr' ? 0.1 : 1;
+  // Cards show MAD first ("100 MAD ≈ 9 €"), so the price filter is in MAD too. It still compared
+  // prices x 0.1 (the old USD/EUR display): "max 150" kept listings up to 1,500 MAD.
+  const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy });
 
-  const dataFiltered = applyFilter({ inputData: extractedListings, filters, sortBy, priceRate });
+  // One-tap category chips above the listings (stores mix cars, scooters, surf, storage...;
+  // the category filter was hidden in the Filters drawer on phones). Only when there is a choice.
+  const categoryChips = useMemo(() => {
+    if (availableCategories.length < 2) return [];
+    const counts = extractedListings.reduce((acc, item) => {
+      const cat = item.attributes?.category;
+      if (cat) acc[cat] = (acc[cat] || 0) + 1;
+      return acc;
+    }, {});
+    return opts.categories
+      .filter(({ value }) => value === 'all' || counts[value])
+      .map(({ value, label }) => ({
+        value,
+        label: value === 'all' ? t('All') : t(label),
+        count: value === 'all' ? extractedListings.length : counts[value],
+      }));
+  }, [availableCategories, extractedListings, opts.categories, t]);
 
   const canReset =
     filters.state.rating !== '' ||
@@ -235,7 +253,32 @@ export default function StoreView({ params, storeData: serverStoreData }) {
             )}
 
             {/* Listings Grid/List */}
+            {categoryChips.length > 0 && (
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ mb: 3, overflowX: 'auto', pb: 0.5, '&::-webkit-scrollbar': { display: 'none' } }}
+              >
+                {categoryChips.map((chip) => {
+                  const selected = filters.state.category === chip.value;
+                  return (
+                    <Chip
+                      key={chip.value}
+                      label={`${chip.label} (${chip.count})`}
+                      onClick={() => filters.setState({ category: chip.value })}
+                      color={selected ? 'primary' : 'default'}
+                      variant={selected ? 'filled' : 'outlined'}
+                      aria-pressed={selected}
+                      sx={{ flexShrink: 0, fontWeight: 600 }}
+                    />
+                  );
+                })}
+              </Stack>
+            )}
+
             <StoreList
+              // back to page 1 when the category changes
+              key={filters.state.category}
               loading={memoizedStoreData.storeLoading}
               viewMode={viewMode}
               products={dataFiltered}
@@ -254,7 +297,7 @@ StoreView.propTypes = {
   }).isRequired,
 };
 
-function applyFilter({ inputData, filters, sortBy, priceRate = 1 }) {
+function applyFilter({ inputData, filters, sortBy }) {
   const { category, priceRange = { start: 0, end: 0 }, rating = '' } = filters.state;
 
   const min = priceRange.start;
@@ -285,8 +328,8 @@ function applyFilter({ inputData, filters, sortBy, priceRate = 1 }) {
   // Price Filter
   if (min !== 0 || max !== 0) {
     filtered = filtered.filter((product) => {
-      // Compare in the currency shown on the page (the raw price is in MAD).
-      const price = Number(product.attributes.price) * priceRate;
+      // In MAD, like the cards and the filter fields.
+      const price = Number(product.attributes.price);
       return (min === 0 || price >= min) && (max === 0 || price <= max);
     });
   }

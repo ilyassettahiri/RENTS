@@ -28,8 +28,9 @@ export default function ProductFilters({
   options,
   availableCategories,
 }) {
-  const { t, currentLang } = useTranslate();
-  const currencySymbol = currentLang.value === 'fr' ? '€' : '$';
+  const { t } = useTranslate();
+  // Prices are filtered in MAD, the currency shown first on the cards (was € / $).
+  const currencySymbol = 'MAD';
 
   const categories = options.categories.filter(
     ({ value }) =>

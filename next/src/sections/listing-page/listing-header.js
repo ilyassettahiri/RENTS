@@ -301,7 +301,8 @@ export default function ListingHeader({ tour, seller }) {
         <Stack direction="row" alignItems="center" spacing={2}>
           <Avatar
             variant="rounded"
-            alt={title}
+            // Store logo next to the store name: decorative (it repeated the listing title)
+            alt=""
             src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${profile_image}`}
             sx={{
               width: 56,
@@ -397,7 +398,7 @@ export default function ListingHeader({ tour, seller }) {
             onClick={handleOpenCall}
             aria-label={t('Call') || 'Call'}
             sx={{
-              // icon only on phones, so Book / Call / Live Chat fit on one line
+              // icon only on phones, so Book / Call / WhatsApp fit on one line
               flex: { xs: '0 0 56px', sm: 'initial' },
               minWidth: { xs: 56, sm: 120 },
               bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
@@ -413,15 +414,15 @@ export default function ListingHeader({ tour, seller }) {
           </StyledActionButton>
 
           {/* WhatsApp Button */}
+          {/* A real link (was window.open in a click handler): long-press / open in new tab work,
+              and mobile browsers don't block it as a popup. Labelled "WhatsApp" (was "Live Chat" /
+              "Discuter", which read like an on-site chat). */}
           <StyledActionButton
-            onClick={() => {
-              // wa.me needs the international number, digits only. It used the raw phone, so
-              // numbers saved as 06... opened WhatsApp on an invalid number.
-              window.open(
-                waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` }),
-                '_blank'
-              );
-            }}
+            component="a"
+            href={waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` })}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('Contact the provider on WhatsApp')}
             sx={{
               flex: { xs: 1, sm: 'initial' },
               minWidth: { sm: 140 },
@@ -435,7 +436,7 @@ export default function ListingHeader({ tour, seller }) {
             }}
           >
             <WhatsappIcon width={22} color="#FFFFFF" />
-            <Typography variant="button">{t('Live Chat')}</Typography>
+            <Typography variant="button">WhatsApp</Typography>
           </StyledActionButton>
         </Stack>
       </Stack>

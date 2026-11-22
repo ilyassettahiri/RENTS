@@ -28,7 +28,7 @@ import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FilterIcon from 'src/assets/icons/FilterIcon';
 
 
-export function ProductFilters({ open, onOpen, onClose, canReset, filters, options }) {
+export function ProductFilters({ open, onOpen, onClose, canReset, filters, options, resultCount }) {
   const marksLabel = [...Array(21)].map((_, index) => {
     const value = index * 10;
     const firstValue = index === 0 ? `$${value}` : `${value}`;
@@ -106,7 +106,9 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     <Block title={t('Price')}>
       <Box display="flex" flexDirection="column">
         <FilterPrice
-          filterPrice={{ start: filters.state.priceRange[0], end: filters.state.priceRange[1] }}
+          // priceRange is { start, end }: [0] / [1] were undefined, so the fields were uncontrolled
+          // and "Reset" cleared the filter but left the typed price showing
+          filterPrice={{ start: filters.state.priceRange.start, end: filters.state.priceRange.end }}
           onChangeStartPrice={handleFilterStartPrice}
           onChangeEndPrice={handleFilterEndPrice}
           sx={{ my: 2, alignSelf: 'center', width: '100%' }}
@@ -147,7 +149,7 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
                 return <StarFilledIcon key={idx} width={16} color={starColor} />;
               })}
             </Stack>
-            & Up
+            {t('& Up')}
           </Box>
         ))}
       </Box>
@@ -312,6 +314,17 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
 
           </Stack>
         </Scrollbar>
+
+        {/* Back to the results with the live count (closing was only the small x at the top) */}
+        {typeof resultCount === 'number' && (
+          <Box sx={{ p: 2, borderTop: (theme) => `1px solid ${theme.palette.divider}` }}>
+            <Button fullWidth size="large" variant="contained" onClick={onClose}>
+              {resultCount > 0
+                ? t('Show results ({{count}})', { count: resultCount })
+                : t('No results: change the filters')}
+            </Button>
+          </Box>
+        )}
       </Drawer>
     </>
   );
@@ -321,6 +334,7 @@ ProductFilters.propTypes = {
   open: PropTypes.bool.isRequired,
   onOpen: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
+  resultCount: PropTypes.number,
   canReset: PropTypes.bool.isRequired,
   filters: PropTypes.shape({
     state: PropTypes.shape({

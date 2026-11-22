@@ -23,8 +23,10 @@ export default function StoreList({ loading, viewMode, products }) {
     setPage(value);
   };
 
-  const paginatedProducts = products.slice((page - 1) * itemsPerPage, page * itemsPerPage);
   const totalPages = Math.ceil(products.length / itemsPerPage);
+  // A filter can leave fewer pages than the one open (page 5 of 1 showed an empty grid).
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+  const paginatedProducts = products.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
     <>
@@ -61,7 +63,7 @@ export default function StoreList({ loading, viewMode, products }) {
       {totalPages > 1 && (
         <Pagination
           count={totalPages}
-          page={page}
+          page={currentPage}
           onChange={handleChangePage}
           color="primary"
           sx={{

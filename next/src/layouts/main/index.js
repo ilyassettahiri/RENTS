@@ -15,6 +15,7 @@ import { IconSprite } from 'src/components/iconify/bundle-icon';
 import { HEADER } from '../config-layout';
 import Header from './header';
 import Footer from './footer';
+import LanguageSuggestion from './language-suggestion';
 
 export default function MainLayout({ children, headerOnDark = false, disabledSpacing = false, headerColor = 'white', sx, ...other }) {
   const navOpen = useBoolean();
@@ -60,6 +61,8 @@ export default function MainLayout({ children, headerOnDark = false, disabledSpa
       </Box>
 
       <Footer />
+
+      <LanguageSuggestion />
     </Box>
   );
 }

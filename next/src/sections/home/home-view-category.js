@@ -516,6 +516,7 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
                           onOpen={openFilters.onTrue}
                           onClose={openFilters.onFalse}
                           options={opts}
+                          resultCount={dataFiltered.length}
 
                         />
 

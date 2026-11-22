@@ -731,5 +731,8 @@
   "Nothing to pay online. You pay the provider at pickup or delivery, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez le loueur à la prise en charge ou à la livraison, en espèces ou comme convenu avec lui.",
   "Your email address is confirmed. Thank you!": "Votre adresse e-mail est confirmée. Merci !",
   "A new link has been sent. Check your inbox and your spam folder.": "Un nouveau lien a été envoyé. Vérifiez votre boîte de réception et vos courriers indésirables.",
-  "The email could not be sent. Please try again in a few minutes.": "L'e-mail n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes."
+  "The email could not be sent. Please try again in a few minutes.": "L'e-mail n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+  "Contact the provider on WhatsApp": "Contacter le loueur sur WhatsApp",
+  "Show results ({{count}})": "Voir les résultats ({{count}})",
+  "No results: change the filters": "Aucun résultat : modifiez les filtres"
 }
