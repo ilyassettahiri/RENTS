@@ -15,6 +15,8 @@ class PasswordResetSuccess extends Mailable
 
     public $user;
 
+    public string $lang;
+
     /**
      * Create a new message instance.
      *
@@ -23,6 +25,8 @@ class PasswordResetSuccess extends Mailable
     public function __construct($user)
     {
         $this->user = $user;
+        // French for French-speaking customers, like the booking emails (it was English only)
+        $this->lang = method_exists($user, 'preferredLocale') ? $user->preferredLocale() : 'en';
     }
 
     /**
@@ -33,7 +37,9 @@ class PasswordResetSuccess extends Mailable
     public function build()
     {
         return $this
-            ->subject('Password Successfully Reset')
+            ->subject($this->lang === 'fr'
+                ? 'Votre mot de passe a été modifié - RENTS.ma'
+                : 'Your password has been changed - RENTS.ma')
             ->view('emails.password_reset_success');
     }
 }
