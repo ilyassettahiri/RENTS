@@ -158,6 +158,7 @@ export default function ThankYouSummary({ reservation }) {
         {attributes.seller?.phone && (
           <Paper
             variant="outlined"
+            className="print-keep"
             sx={{ p: 2.5, borderRadius: 2, borderColor: (theme) => theme.palette.success.light }}
           >
             <Typography variant="subtitle1" sx={{ mb: 0.5 }}>
@@ -176,7 +177,14 @@ export default function ThankYouSummary({ reservation }) {
                 {attributes.seller.address}
               </Typography>
             )}
-            <Stack direction="row" spacing={1.5}>
+            {/* On a printed voucher the buttons are hidden: the number itself instead */}
+            {attributes.seller.phone && (
+              <Typography className="print-only" variant="body2" sx={{ display: 'none', mb: 1 }}>
+                <Iconify icon="solar:phone-bold" width={18} sx={{ verticalAlign: 'middle', mr: 0.5 }} />
+                {attributes.seller.phone}
+              </Typography>
+            )}
+            <Stack direction="row" spacing={1.5} className="no-print">
               <Button
                 variant="contained"
                 href={`https://wa.me/${waNumber(attributes.seller.phone)}?text=${encodeURIComponent(
@@ -263,6 +271,7 @@ export default function ThankYouSummary({ reservation }) {
         {/* Unauthenticated Banner */}
         {!isAuthenticated && (
           <Alert
+            className="no-print"
             severity="info"
             icon={<Iconify icon="solar:user-bold-duotone" width={28} />}
             action={

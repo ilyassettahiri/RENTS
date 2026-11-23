@@ -57,6 +57,14 @@ export default function ThankYouInfo({ reservation }) {
           >
             {title || 'Vehicle Rental'}
           </Typography>
+
+          {/* The booking number was nowhere on the page or the printed voucher, though it is what
+              the shop and support ask for. */}
+          {reservation.id && (
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {t('Booking #{{id}}', { id: reservation.id })}
+            </Typography>
+          )}
         </Stack>
       </Stack>
     </Box>
@@ -65,6 +73,7 @@ export default function ThankYouInfo({ reservation }) {
 
 ThankYouInfo.propTypes = {
   reservation: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
     attributes: PropTypes.shape({
       title: PropTypes.string,
       picture: PropTypes.string,

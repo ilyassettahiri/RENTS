@@ -20,9 +20,8 @@ const seoCategoryMap = {
 
 
 
-// Content-Security-Policy, for now in "report only" mode: browsers block nothing and only print
-// what the policy would block (in the console), so it can be checked page by page before it is
-// enforced. The site's own hosts (API, images) come from the NEXT_PUBLIC_* settings, so the same
+// Content-Security-Policy. It ran in "report only" mode first (browsers only printed what it
+// would block) and no page on rents.ma triggered it, so it is now enforced. The site's own hosts (API, images) come from the NEXT_PUBLIC_* settings, so the same
 // policy works locally and on rents.ma. Inline scripts stay allowed: Next.js adds inline scripts
 // to every page and cached pages can't carry a per-request nonce.
 const ownOrigins = [
@@ -89,8 +88,9 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // The site uses none of these: turn them off for every page and embedded script.
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
-          // Report-only for now (see contentSecurityPolicy above): nothing is blocked yet.
-          { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
+          // Enforced after a report-only period with no violations on rents.ma (see above).
+          // To go back to reporting only, rename the key to 'Content-Security-Policy-Report-Only'.
+          { key: 'Content-Security-Policy', value: contentSecurityPolicy },
         ],
       },
     ];

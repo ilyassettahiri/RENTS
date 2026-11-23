@@ -21,6 +21,16 @@ export const metadata = {
     url: PAGE_URL,
     title: TITLE,
     description: DESCRIPTION,
+    // This openGraph replaces the layout's, image included: links shared on WhatsApp or
+    // Facebook showed no picture (only the Twitter card had one).
+    images: [
+      {
+        url: 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg',
+        width: 1403,
+        height: 800,
+        alt: 'Scooter avec porte-planche à louer à Tamraght et Taghazout - RENTS.ma',
+      },
+    ],
   },
   alternates: {
     canonical: PAGE_URL,

@@ -11,6 +11,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Chip from '@mui/material/Chip';
+import GlobalStyles from '@mui/material/GlobalStyles';
 
 import { RouterLink } from 'src/routes/components';
 import { useTranslate } from 'src/locales/use-locales';
@@ -95,6 +96,26 @@ export default function ThankYouView({ params }) {
       }}
 
     >
+      {/* "Download Voucher" prints this page: on paper / PDF only the booking itself (the printout
+          also had the site header, footer, map and buttons). */}
+      <GlobalStyles
+        styles={{
+          '@media print': {
+            'header, footer, .no-print, .MuiSnackbar-root': { display: 'none !important' },
+            '.print-only': { display: 'block !important' },
+            body: { background: '#fff !important' },
+            // No "avoid page break" here: the whole summary is one card, which then jumped to
+            // page 2 and left page 1 almost empty.
+            '.MuiPaper-root': { boxShadow: 'none !important' },
+            // Small boxes stay in one piece (the shop's contact box was cut across two pages)
+            '.print-keep': { breakInside: 'avoid' },
+            // Fits on one A4 page
+            '@page': { size: 'A4', margin: '10mm' },
+            html: { zoom: 0.8 },
+          },
+        }}
+      />
+
       {/* 🎉 Modern Hero Confirmation Header (once the booking is loaded) */}
       <Stack
         spacing={2}
@@ -103,6 +124,7 @@ export default function ThankYouView({ params }) {
         sx={{ mb: 5, visibility: isLoading ? 'hidden' : 'visible' }}
       >
         <Box
+          className="no-print"
           sx={{
             width: 80,
             height: 80,
@@ -148,7 +170,7 @@ export default function ThankYouView({ params }) {
         )}
 
         {/* Right Column: Interactive Location Map Card */}
-        <Stack spacing={3}>
+        <Stack spacing={3} className="no-print">
 
           {thankyouData && (
 
@@ -164,6 +186,7 @@ export default function ThankYouView({ params }) {
 
       {/* Action Buttons */}
       <Stack
+        className="no-print"
         spacing={2}
         direction={{ xs: 'column', sm: 'row' }}
         justifyContent="center"
