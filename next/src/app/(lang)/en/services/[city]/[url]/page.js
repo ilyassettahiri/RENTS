@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug, citySlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -38,11 +38,15 @@ function getDescription(attributes, fallback) {
 }
 
 export async function generateMetadata({ params }) {
-  const { city, url } = params;
+  const { url } = params;
   const serviceData = await getServiceData(url);
   if (!serviceData) return {};
 
   const attributes = getAttributes(serviceData);
+  // The listing's real city, also when the address has another one (/en/services/xyz/<url>):
+  // canonical and links point to the real address. (This page used to redirect, but Next.js
+  // served that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
   const cityName = formatLabel(city);
   const serviceTitle = attributes.title?.trim() || `Service in ${cityName}`;
   const title = `${serviceTitle} | RENTS.ma`;
@@ -84,7 +88,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ServicePage({ params }) {
-  const { city, url } = params;
+  const { url } = params;
   const serviceData = await getServiceData(url);
 
   if (!serviceData) {
@@ -92,13 +96,10 @@ export default async function ServicePage({ params }) {
   }
 
   const attributes = getAttributes(serviceData);
-
-  // The same service under another city (/en/services/xyz/<url>) would be a duplicate page:
-  // send it to the real city.
-  const realCity = attributes.city?.toLowerCase();
-  if (realCity && realCity !== city) {
-    permanentRedirect(`/en/services/${realCity}/${url}`);
-  }
+  // The listing's real city, also when the address has another one (/en/services/xyz/<url>):
+  // canonical and links point to the real address. (This page used to redirect, but Next.js
+  // served that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
 
   const cityName = formatLabel(city);
   const slug = canonicalSlug(url, attributes.url);

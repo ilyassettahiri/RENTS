@@ -6,6 +6,31 @@ const KEEP_CASE_AFTER = new Set(['store', 'thank-you', 'auth', 'dashboard']);
 // Root pages whose address is fixed (article slugs under /post keep their case).
 const ROOT_PAGES = new Set(['faqs', 'contact-us', 'about', 'blog', 'privacy-policy', 'terms-of-service']);
 
+// Categories with their own section pages instead of /<lang>/<city>/<category>/<url>.
+const SECTIONS = new Set(['services', 'tours', 'activities']);
+
+// Old plural category addresses (/fr/tamraght/cars-rentals, /fr/tamraght/motorcycles) and their
+// real page (/fr/tamraght/car-rentals). Same list as CATEGORIES in src/utils/listing-seo.js
+// (plural -> singular, only where they differ): keep both in sync.
+const PLURAL_CATEGORY = {
+  motorcycles: 'motorcycle',
+  scooters: 'scooter',
+  cars: 'car',
+  bicycles: 'bicycle',
+  'airport-taxis': 'airport-taxi',
+  boats: 'boat',
+  villas: 'villa',
+  apartments: 'apartment',
+  riads: 'riad',
+  caravans: 'caravan',
+};
+
+// Fixed pages under /en and /fr: never a city (/fr/checkout/services/<url> is a real checkout).
+const FIXED_ROUTES = new Set([
+  'about', 'activities', 'auth', 'checkout', 'contact-us', 'dashboard', 'faqs', 'privacy-policy',
+  'services', 'store', 'stores', 'terms-of-service', 'thank-you', 'tours', 'verification',
+]);
+
 // Lowercase letters, but leave percent-encodings (%C3%A8) untouched.
 const lowerSegment = (segment) =>
   segment.replace(/%[0-9A-Fa-f]{2}|[A-Z]/g, (m) => (m.length === 3 ? m : m.toLowerCase()));
@@ -43,6 +68,27 @@ export function middleware(request) {
       const url = request.nextUrl.clone();
       url.pathname = parts.join('/');
       return NextResponse.redirect(url, 308);
+    }
+
+    // 0b. Redirects decided from the address alone. A service, tour, activity or excursion at the
+    //     rental-style address
+    //     (/fr/<city>/services/<url>) lives under its own section (/fr/services/<city>/<url>).
+    //     Done here, not in the page: Next.js 14 (still in 14.2) keeps a page's redirect in its cache and then
+    //     answers "308" without the address to go to (only the first visitor got the Location).
+    const [, , city, category, slug, extra] = parts;
+    if (city && category && !FIXED_ROUTES.has(city) && extra === undefined) {
+      let target = null;
+      const plural = category.replace(/-rentals$/, '');
+      if (category === 'excursions') target = `/${first}/tours/${city}`;
+      else if (SECTIONS.has(category) && slug) target = `/${first}/${category}/${city}/${slug}`;
+      // Category page only (no listing slug): the page did this redirect itself, and Next.js
+      // served it from cache without the address to go to.
+      else if (!slug && PLURAL_CATEGORY[plural]) target = `/${first}/${city}/${PLURAL_CATEGORY[plural]}-rentals`;
+      if (target) {
+        const url = request.nextUrl.clone();
+        url.pathname = target;
+        return NextResponse.redirect(url, 308);
+      }
     }
   }
 

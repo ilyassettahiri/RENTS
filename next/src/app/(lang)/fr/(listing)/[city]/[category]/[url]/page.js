@@ -16,7 +16,7 @@ import {
   PLURAL_TO_SINGULAR,
   metaDescription,
   frenchSnippet,
-  frenchTitle, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect } from 'src/utils/listing-seo';
+  frenchTitle, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect, citySlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -61,24 +61,26 @@ function getDescription(attributes, fallback) {
 }
 
 export async function generateMetadata({ params }) {
-  const { category, city, url } = params;
+  const { category, url } = params;
   // Services, tours, activities and excursions have their own pages (redirected below)
-  if (sectionListingRedirect({ category, city, url }, 'fr')) return {};
+  if (sectionListingRedirect({ category, city: params.city, url }, 'fr')) return {};
   const listingData = await getListingData(category, url);
   if (!listingData) return {};
 
   const attributes = listingData.data.attributes || {};
+  // The listing's real city, also when the address has another one: canonical and links
+  // point to the real address. (Wrong-city addresses used to redirect, but Next.js served
+  // that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
   const { heading } = getCategoryInfo(category, city);
 
   const listingTitle = attributes.title?.trim() || `${heading} ${inCityFr(city)}`;
   const title = frenchTitle(attributes.title, `${heading} ${inCityFr(city)}`);
   const description = frenchSnippet({ attributes, lead: `${heading} ${inCityFr(city)}` });
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  // Canonical always uses the listing's real city (wrong-city URLs redirect there).
-  const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
   const slug = canonicalSlug(url, attributes.url);
-  const pageUrl = `${SITE_URL}/fr/${canonicalCity}/${category}/${slug}`;
-  const enUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${slug}`;
+  const pageUrl = `${SITE_URL}/fr/${city}/${category}/${slug}`;
+  const enUrl = `${SITE_URL}/en/${city}/${category}/${slug}`;
 
   return {
     title,
@@ -110,10 +112,10 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-  const { category, url, city } = params;
+  const { category, url } = params;
   // A service, tour, activity or excursion at the rental-style address: send it to its own page
   // (before asking the rentals API, which crashed for these categories).
-  const sectionPath = sectionListingRedirect({ category, city, url }, 'fr');
+  const sectionPath = sectionListingRedirect({ category, city: params.city, url }, 'fr');
   if (sectionPath) permanentRedirect(sectionPath);
 
   const listingData = await getListingData(category, url);
@@ -123,20 +125,10 @@ export default async function ListingPage({ params }) {
   }
 
   const attributes = listingData.data.attributes || {};
-
-  // The same listing under another city (/fr/xyz/<category>/<url>) was a duplicate page with
-  // its own canonical: send it to the listing's real city, like activities, tours and services.
-  const realCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-');
-  if (realCity && realCity !== city) {
-    permanentRedirect(`/fr/${realCity}/${category}/${url}`);
-  }
-
-  // Same listing with different capitals (/RdFFF-1439) answered 200 with its own canonical: a
-  // duplicate for Google. Only a case difference redirects, so encoded/accented slugs are safe.
-  const realUrl = String(attributes.url || '');
-  if (realUrl && realUrl !== url && realUrl.toLowerCase() === String(url).toLowerCase()) {
-    permanentRedirect(`/fr/${realCity || city}/${category}/${realUrl}`);
-  }
+  // The listing's real city, also when the address has another one: canonical and links
+  // point to the real address. (Wrong-city addresses used to redirect, but Next.js served
+  // that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
 
   const cityName = formatLabelFr(city);
   const { heading, path: categoryPagePath } = getCategoryInfo(category, city);

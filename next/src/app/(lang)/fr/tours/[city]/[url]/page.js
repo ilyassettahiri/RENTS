@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug, citySlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -38,11 +38,15 @@ function getDescription(attributes, fallback) {
 }
 
 export async function generateMetadata({ params }) {
-  const { city, url } = params;
+  const { url } = params;
   const tourData = await getTourData(url);
   if (!tourData) return {};
 
   const attributes = getAttributes(tourData);
+  // The listing's real city, also when the address has another one (/fr/tours/xyz/<url>):
+  // canonical and links point to the real address. (This page used to redirect, but Next.js
+  // served that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
   const cityName = formatLabelFr(city);
   const tourTitle = attributes.title?.trim() || `Excursion depuis ${cityName}`;
   const title = frenchTitle(attributes.title, `Excursion au départ de ${cityName}`);
@@ -83,7 +87,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function TourPage({ params }) {
-  const { city, url } = params;
+  const { url } = params;
   const tourData = await getTourData(url);
 
   if (!tourData) {
@@ -91,12 +95,10 @@ export default async function TourPage({ params }) {
   }
 
   const attributes = getAttributes(tourData);
-
-  // The same tour under another city would be a duplicate page: send it to the real city.
-  const realCity = attributes.city?.toLowerCase();
-  if (realCity && realCity !== city) {
-    permanentRedirect(`/fr/tours/${realCity}/${url}`);
-  }
+  // The listing's real city, also when the address has another one (/fr/tours/xyz/<url>):
+  // canonical and links point to the real address. (This page used to redirect, but Next.js
+  // served that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
 
   const cityName = formatLabelFr(city);
   const slug = canonicalSlug(url, attributes.url);

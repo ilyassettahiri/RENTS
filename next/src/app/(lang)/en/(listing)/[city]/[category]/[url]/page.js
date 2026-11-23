@@ -12,7 +12,7 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
-  metaDescription, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect } from 'src/utils/listing-seo';
+  metaDescription, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect, citySlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -57,13 +57,17 @@ function getDescription(attributes, fallback) {
 }
 
 export async function generateMetadata({ params }) {
-  const { category, city, url } = params;
+  const { category, url } = params;
   // Services, tours, activities and excursions have their own pages (redirected below)
-  if (sectionListingRedirect({ category, city, url }, 'en')) return {};
+  if (sectionListingRedirect({ category, city: params.city, url }, 'en')) return {};
   const listingData = await getListingData(category, url);
   if (!listingData) return {};
 
   const attributes = listingData.data.attributes || {};
+  // The listing's real city, also when the address has another one: canonical and links
+  // point to the real address. (Wrong-city addresses used to redirect, but Next.js served
+  // that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
   const cityName = formatLabel(city);
   const { label } = getCategoryInfo(category, city);
 
@@ -74,10 +78,8 @@ export async function generateMetadata({ params }) {
     `${label} for rent in ${cityName}, Morocco from a verified local partner on RENTS.ma.`
   );
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  // Canonical always uses the listing's real city (wrong-city URLs redirect there).
-  const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
   const slug = canonicalSlug(url, attributes.url);
-  const pageUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${slug}`;
+  const pageUrl = `${SITE_URL}/en/${city}/${category}/${slug}`;
 
   return {
     title,
@@ -101,7 +103,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/${canonicalCity}/${category}/${slug}`,
+        fr: `${SITE_URL}/fr/${city}/${category}/${slug}`,
         'x-default': pageUrl,
       },
     },
@@ -109,10 +111,10 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ListingPage({ params }) {
-  const { category, url, city } = params;
+  const { category, url } = params;
   // A service, tour, activity or excursion at the rental-style address: send it to its own page
   // (before asking the rentals API, which crashed for these categories).
-  const sectionPath = sectionListingRedirect({ category, city, url }, 'en');
+  const sectionPath = sectionListingRedirect({ category, city: params.city, url }, 'en');
   if (sectionPath) permanentRedirect(sectionPath);
 
   const listingData = await getListingData(category, url);
@@ -122,20 +124,10 @@ export default async function ListingPage({ params }) {
   }
 
   const attributes = listingData.data.attributes || {};
-
-  // The same listing under another city (/en/xyz/<category>/<url>) was a duplicate page with
-  // its own canonical: send it to the listing's real city, like activities, tours and services.
-  const realCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-');
-  if (realCity && realCity !== city) {
-    permanentRedirect(`/en/${realCity}/${category}/${url}`);
-  }
-
-  // Same listing with different capitals (/RdFFF-1439) answered 200 with its own canonical: a
-  // duplicate for Google. Only a case difference redirects, so encoded/accented slugs are safe.
-  const realUrl = String(attributes.url || '');
-  if (realUrl && realUrl !== url && realUrl.toLowerCase() === String(url).toLowerCase()) {
-    permanentRedirect(`/en/${realCity || city}/${category}/${realUrl}`);
-  }
+  // The listing's real city, also when the address has another one: canonical and links
+  // point to the real address. (Wrong-city addresses used to redirect, but Next.js served
+  // that redirect from its cache without the address to go to.)
+  const city = citySlug(attributes.city) || params.city;
 
   const cityName = formatLabel(city);
   const { label, heading, path: categoryPagePath } = getCategoryInfo(category, city);

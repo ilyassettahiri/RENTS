@@ -161,6 +161,11 @@ export function sectionListingRedirect({ category, city, url }, lang = 'en') {
   return null;
 }
 
+// A listing's city as it appears in addresses: "Tamraght" -> "tamraght", "Sidi Ifni" -> "sidi-ifni".
+export function citySlug(name) {
+  return String(name || '').trim().toLowerCase().replace(/\s+/g, '-');
+}
+
 // Path of a listing page, same rules as the listing cards (listing-item.js).
 export function listingPath({ category, city, url }, lang = 'en') {
   if (SECTION_CATEGORIES.includes(category)) {
@@ -364,6 +369,5 @@ export function localizeAltText(alt = '', lang = 'en') {
   if (!match) return alt;
   const [, title, category, city] = match;
   const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
-  const citySlug = city.trim().toLowerCase().replace(/\s+/g, '-');
-  return `${title} - location de ${categoryFr} ${inCityFr(citySlug)} - RENTS.ma`;
+  return `${title} - location de ${categoryFr} ${inCityFr(citySlug(city))} - RENTS.ma`;
 }
