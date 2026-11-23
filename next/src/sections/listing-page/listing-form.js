@@ -16,6 +16,7 @@ import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { fDate } from 'src/utils/format-time';
 import { isPerBooking } from 'src/utils/price-display';
+import { LISTING_DATES_KEY } from 'src/utils/whatsapp';
 
 import ProductPrice from 'src/sections/store/common/product-price';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
@@ -102,6 +103,23 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     // Only on first render of this listing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The dates shown in this booking box, for the WhatsApp button of this page: its first message
+  // then says which days are asked about (see chosenListingDates in utils/whatsapp.js).
+  useEffect(() => {
+    try {
+      if (startDate && (endDate || perBooking)) {
+        sessionStorage.setItem(
+          LISTING_DATES_KEY,
+          JSON.stringify({ path: window.location.pathname, start: startDate, end: endDate, single: perBooking })
+        );
+      } else {
+        sessionStorage.removeItem(LISTING_DATES_KEY);
+      }
+    } catch (err) {
+      // storage unavailable: the message is sent without dates
+    }
+  }, [startDate, endDate, perBooking]);
 
   // Date range picker handler
   const handleChangeDepartureDay = useCallback((newValue) => {

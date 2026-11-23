@@ -18,13 +18,41 @@ import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
+import { useTranslate } from 'src/locales/use-locales';
 
-// Static Google Maps libraries array
-const LIBRARIES = ['places'];
+// No extra Google Maps libraries: "places" was loaded on every map but nothing uses it.
+const LIBRARIES = [];
+
+// Address -> { lat, lng }, remembered in the browser: the map called Google's (paid) geocoding
+// service on every view of every page with a map, for addresses that do not change.
+const GEOCODE_CACHE_KEY = 'rents-geocode-v1';
+
+function readGeocodeCache() {
+  try {
+    return JSON.parse(window.localStorage.getItem(GEOCODE_CACHE_KEY)) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveGeocode(address, position) {
+  try {
+    const cache = readGeocodeCache();
+    cache[address] = position;
+    // Keep the 50 most recent addresses
+    const entries = Object.entries(cache).slice(-50);
+    window.localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(Object.fromEntries(entries)));
+  } catch (error) {
+    // storage blocked or full: the map still works, it just looks the address up again
+  }
+}
 
 // ----------------------------------------------------------------------
 
 export default function Map({ offices, sx, ...other }) {
+  // The labels around the map ("Directions", "Open in Google Maps", ", Morocco") were English on
+  // the French pages (contact page and every listing page).
+  const { t } = useTranslate();
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: GOOGLE_MAP_API,
     libraries: LIBRARIES,
@@ -48,6 +76,15 @@ export default function Map({ offices, sx, ...other }) {
     let isMounted = true;
 
     if (isLoaded && fullAddress) {
+      const cached = readGeocodeCache()[fullAddress];
+      if (cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lng)) {
+        setCenterMap(cached);
+        setGeocoded(true);
+        return () => {
+          isMounted = false;
+        };
+      }
+
       const getLatLng = async () => {
         try {
           const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
@@ -59,6 +96,7 @@ export default function Map({ offices, sx, ...other }) {
 
           if (response.data?.status === 'OK' && isMounted) {
             const { lat, lng } = response.data.results[0].geometry.location;
+            saveGeocode(fullAddress, { lat, lng });
             setCenterMap({ lat, lng });
             setGeocoded(true);
           }
@@ -110,7 +148,7 @@ export default function Map({ offices, sx, ...other }) {
         }}
       >
         <Typography variant="subtitle2" color="text.secondary">
-          Unable to load map at this moment.
+          {t('Unable to load map at this moment.')}
         </Typography>
       </Box>
     );
@@ -179,7 +217,7 @@ export default function Map({ offices, sx, ...other }) {
                 {attributes.address || attributes.city}
               </Typography>
               <Typography variant="caption" noWrap sx={{ color: 'text.secondary', display: 'block' }}>
-                {attributes.city}, Morocco
+                {attributes.city}, {t('Morocco')}
               </Typography>
             </Box>
           </Stack>
@@ -201,7 +239,7 @@ export default function Map({ offices, sx, ...other }) {
               py: 0.75,
             }}
           >
-            Directions
+            {t('Directions')}
           </Button>
         </Paper>
       )}
@@ -224,7 +262,7 @@ export default function Map({ offices, sx, ...other }) {
 
         {tooltip && (
           <InfoWindow position={centerMap} onCloseClick={() => setTooltip(null)}>
-            <MapPopup offices={tooltip} directionsUrl={googleMapsDirectionsUrl} />
+            <MapPopup offices={tooltip} directionsUrl={googleMapsDirectionsUrl} t={t} />
           </InfoWindow>
         )}
       </GoogleMap>
@@ -239,7 +277,7 @@ Map.propTypes = {
 
 // ----------------------------------------------------------------------
 
-function MapPopup({ offices, directionsUrl }) {
+function MapPopup({ offices, directionsUrl, t }) {
   const attributes = offices?.attributes || {};
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || '';
 
@@ -248,7 +286,7 @@ function MapPopup({ offices, directionsUrl }) {
       {attributes.picture && (
         <Box sx={{ borderRadius: 1.5, overflow: 'hidden', mb: 1.25 }}>
           <Image
-            alt={attributes.address || 'Location'}
+            alt={attributes.address || t('Location')}
             src={`${imageBaseUrl}${attributes.picture}`}
             ratio="16/9"
           />
@@ -290,7 +328,7 @@ function MapPopup({ offices, directionsUrl }) {
           fullWidth
           sx={{ mt: 0.5, borderRadius: 1, fontSize: '0.7rem', py: 0.5 }}
         >
-          Open in Google Maps
+          {t('Open in Google Maps')}
         </Button>
       </Stack>
     </Box>
@@ -300,6 +338,7 @@ function MapPopup({ offices, directionsUrl }) {
 MapPopup.propTypes = {
   offices: PropTypes.object.isRequired,
   directionsUrl: PropTypes.string,
+  t: PropTypes.func,
 };
 
 // ----------------------------------------------------------------------

@@ -169,7 +169,7 @@ export default function Header({
           header links to Activités, Visites, Services and Boutiques were not in the HTML). */}
       <Stack flexGrow={1} alignItems="center" justifyContent="center" sx={{ height: 1 }}>
         <nav className={navStyles.nav}>
-          {navigationData.map((item) => {
+          {navigationData.filter((item) => !item.mobileOnly).map((item) => {
             const active = pathname === item.path || pathname?.startsWith(`${item.path}/`);
             return (
               <RouterLink

@@ -79,6 +79,8 @@ export default function RegisterView() {
 
     nationality: Yup.string().required('Nationality is required'),
     age: Yup.number()
+      // An empty field said "Age must be a number" instead of "Age is required" (as at checkout)
+      .transform((value, original) => (original === '' || original === null ? undefined : value))
       .typeError('Age must be a number')
       .required('Age is required')
       .integer('Age must be an integer')

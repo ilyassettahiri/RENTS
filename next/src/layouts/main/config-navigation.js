@@ -103,6 +103,14 @@ export const navConfig = (lang = 'en', listed = null) => {
     { title: 'Scooters', path: `/${lang}/morocco/motorcycle-rentals`, category: ['motorcycles', 'scooters'] },
     { title: 'Cars', path: `/${lang}/morocco/car-rentals`, category: ['cars'] },
     { title: 'Surf', path: `/${lang}/morocco/surf-rentals`, category: ['surf'] },
+    // Airport taxis are a main category on the homepage but were missing from the menu. Phone menu
+    // only (mobileOnly): the desktop header has no room left for "Taxis d'aéroport".
+    {
+      title: 'Airport Taxis',
+      path: `/${lang}/morocco/airport-taxi-rentals`,
+      category: ['airport-taxis'],
+      mobileOnly: true,
+    },
     { title: 'Activities', path: langPaths.activities.list, category: ['activities'] },
     { title: 'Tours', path: langPaths.tours.list, category: ['tours'] },
     { title: 'Services', path: langPaths.services.list, category: ['services'] },

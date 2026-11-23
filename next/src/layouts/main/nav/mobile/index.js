@@ -10,6 +10,8 @@ import { useTranslation } from 'react-i18next';
 import MenuIcon from 'src/assets/icons/MenuIcon';
 
 import List from '@mui/material/List';
+import Stack from '@mui/material/Stack';
+import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
@@ -31,6 +33,13 @@ export default function NavMobile({ data, open, onClose }) {
   const pathname = usePathname();
 
   const { t, i18n } = useTranslation();
+  const isFr = i18n?.language?.startsWith('fr');
+  const secondaryLinks = [
+    { href: isFr ? '/fr/faqs' : '/faqs', label: t('helpCenter') },
+    { href: isFr ? '/fr/contact-us' : '/contact-us', label: t('contactUs') },
+    { href: isFr ? '/fr/about' : '/about', label: t('about') },
+    { href: 'https://accounts.rents.ma/auth/register', label: t('Become a partner'), external: true },
+  ];
 
   const ownState = useBoolean();
   const controlled = typeof open === 'boolean';
@@ -117,6 +126,25 @@ export default function NavMobile({ data, open, onClose }) {
               <NavList key={list.title} data={list} onItemClick={mobileOpen.onFalse}/>
             ))}
           </List>
+
+          {/* Help and company pages: on phones they were only in the footer, at the very bottom
+              of long pages, and the menu below the 6 rentals links was empty. */}
+          <Divider sx={{ mx: 2.5, my: 2, borderStyle: 'dashed' }} />
+          <Stack component="nav" aria-label={t('helpCenter')} spacing={0.5} sx={{ px: 3 }}>
+            {secondaryLinks.map((link) => (
+              <Link
+                key={link.href}
+                component={link.external ? 'a' : RouterLink}
+                href={link.href}
+                onClick={mobileOpen.onFalse}
+                underline="none"
+                color="text.secondary"
+                sx={{ typography: 'body2', py: 1.25 }}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </Stack>
 
 
 

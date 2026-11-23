@@ -43,7 +43,7 @@ import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
-import { waLink } from 'src/utils/whatsapp';
+import { waLink, chosenListingDates } from 'src/utils/whatsapp';
 
 // Loaded when it opens (it brought the sign-in form code into every page load).
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
@@ -425,6 +425,20 @@ export default function ListingHeader({ tour, seller }) {
           <StyledActionButton
             component="a"
             href={waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` })}
+            // Adds the dates chosen in the booking box at the moment of the tap
+            onClick={(event) => {
+              const dates = chosenListingDates(window.location.pathname);
+              if (dates) {
+                event.currentTarget.href = waLink({
+                  phone,
+                  lang: currentLang.value,
+                  kind: 'listing',
+                  name: title,
+                  url: `https://rents.ma${getHref()}`,
+                  dates,
+                });
+              }
+            }}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('Contact the provider on WhatsApp')}
