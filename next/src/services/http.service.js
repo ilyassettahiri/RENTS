@@ -55,7 +55,14 @@ export class HttpService {
       const res = await this._axios.request(options);
       return res.data;
     } catch (error) {
-      throw error.response?.data || error;
+      const data = error.response?.data;
+      if (data && typeof data === 'object') {
+        // Keep the HTTP status with the server's message (hidden, so code that reads or lists
+        // the message is unchanged): needed to tell an expired session (401) from other errors.
+        Object.defineProperty(data, 'httpStatus', { value: error.response.status, enumerable: false });
+        throw data;
+      }
+      throw error;
     }
   }
 }

@@ -61,7 +61,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     }
   }, [isAuthenticated]);
 
-  const { data: profile, isLoading: isProfileLoading } = useQuery({
+  const { data: profile, isLoading: isProfileLoading, error: profileError } = useQuery({
     queryKey: ['user-profile', isAuthenticated],
     queryFn: async () => {
       const res = await AuthService.getProfile();
@@ -70,14 +70,27 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     enabled: isAuthenticated,
     staleTime: 10 * 60 * 1000,
     retry: false,
-    onError: (err) => {
-      console.error('Session validation rejected:', err);
-      Cookies.remove("authToken", { domain: '.rents.ma' });
-      setIsAuthenticated(false);
-      setUserRole(null);
-      window.location.href = `${localePrefix}/auth/login`;
-    }
   });
+
+  // Expired or revoked session. This was an onError option on the query above, which React
+  // Query 5 ignores: the handler never ran, so a guest whose session had expired stayed "signed
+  // in" and the account pages said "No reservations yet" (every request was refused).
+  useEffect(() => {
+    const status = profileError?.httpStatus;
+    if (status !== 401 && status !== 403) return; // network or server error: keep the session
+
+    Cookies.remove('authToken', { domain: '' });
+    Cookies.remove('authToken'); // cookie without domain (local setups)
+    setIsAuthenticated(false);
+    setUserRole(null);
+    queryClient.clear();
+
+    // Account pages: sign in again, then come back here. Public pages just show signed out.
+    const { pathname: current, search } = window.location;
+    if (/^\/(en|fr)\/dashboard(\/|$)/.test(current)) {
+      window.location.href = `${localePrefix || '/en'}/auth/login?redirect=${encodeURIComponent(`${current}${search}`)}`;
+    }
+  }, [profileError, localePrefix, queryClient]);
 
   const userId = profile?.id || null;
 
@@ -116,12 +129,12 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   });
 
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
     setIsAuthenticated(true);
   }, []);
 
   const logout = useCallback(() => {
-    Cookies.remove("authToken", { domain: '.rents.ma' });
+    Cookies.remove("authToken", { domain: '' });
     setIsAuthenticated(false);
     setUserRole(null);
     queryClient.clear();
