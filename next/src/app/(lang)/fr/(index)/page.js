@@ -170,6 +170,13 @@ export default async function HomePage() {
           des voitures, des planches de surf et une consigne à bagages auprès de partenaires locaux vérifiés, avec
           livraison à votre logement et paiement à la livraison.
         </Typography>
+        {/* For rental providers (no visible way to join the marketplace from the home page) */}
+        <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 820, mt: -3, mb: 5 }}>
+          Vous louez des scooters, des voitures ou du matériel de surf ?{' '}
+          <Box component="a" href="https://accounts.rents.ma/auth/register" sx={{ color: 'primary.main', fontWeight: 600 }}>
+            Devenir partenaire
+          </Box>
+        </Typography>
 
         <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
           Locations populaires

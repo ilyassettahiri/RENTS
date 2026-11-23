@@ -126,7 +126,7 @@ export default async function BusinessListPage() {
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
           Every store on RENTS.ma is a verified local partner: scooter and car rental shops, surf stores, tour
-          operators and service providers. Open a store to see all its rentals, prices in MAD and reviews.
+          operators and service providers. Visit a store to see all its rentals, prices in MAD and reviews.
         </Typography>
 
         {stores.length > 0 && (
@@ -161,6 +161,42 @@ export default async function BusinessListPage() {
             </Box>
           </>
         )}
+
+        {/* For rental providers: the site had no visible way to open a store */}
+        <Box
+          sx={{
+            mt: 6,
+            p: { xs: 3, md: 4 },
+            borderRadius: 3,
+            maxWidth: 820,
+            bgcolor: 'rgba(30, 144, 255, 0.06)',
+            border: '1px solid rgba(30, 144, 255, 0.2)',
+          }}
+        >
+          <Typography component="h2" variant="h6" sx={{ mb: 1 }}>
+            Do you rent out scooters, cars or surf gear?
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
+            Open your store on RENTS.ma: add your listings with photos and prices and receive bookings from travellers in Tamraght, Taghazout and Agadir.
+          </Typography>
+          <Box
+            component="a"
+            href="https://accounts.rents.ma/auth/register"
+            sx={{
+              display: 'inline-block',
+              px: 2.5,
+              py: 1.25,
+              borderRadius: 1.5,
+              bgcolor: 'primary.main',
+              color: 'common.white',
+              fontWeight: 700,
+              textDecoration: 'none',
+              '&:hover': { bgcolor: 'primary.dark' },
+            }}
+          >
+            Create a seller account
+          </Box>
+        </Box>
       </Container>
     </MainLayout>
   );

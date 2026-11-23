@@ -125,7 +125,7 @@ export default async function BusinessListPage() {
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
           Chaque boutique sur RENTS.ma est un partenaire local vérifié : loueurs de scooters et de voitures, surf
-          shops, organisateurs d&apos;excursions et prestataires de services. Ouvrez une boutique pour voir toutes ses
+          shops, organisateurs d&apos;excursions et prestataires de services. Consultez une boutique pour voir toutes ses
           locations, ses prix en MAD et ses avis.
         </Typography>
 
@@ -161,6 +161,42 @@ export default async function BusinessListPage() {
             </Box>
           </>
         )}
+
+        {/* For rental providers: the site had no visible way to open a store */}
+        <Box
+          sx={{
+            mt: 6,
+            p: { xs: 3, md: 4 },
+            borderRadius: 3,
+            maxWidth: 820,
+            bgcolor: 'rgba(30, 144, 255, 0.06)',
+            border: '1px solid rgba(30, 144, 255, 0.2)',
+          }}
+        >
+          <Typography component="h2" variant="h6" sx={{ mb: 1 }}>
+            Vous louez des scooters, des voitures ou du matériel de surf ?
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
+            Ouvrez votre boutique sur RENTS.ma : ajoutez vos annonces avec photos et prix, et recevez les réservations des voyageurs à Tamraght, Taghazout et Agadir.
+          </Typography>
+          <Box
+            component="a"
+            href="https://accounts.rents.ma/auth/register"
+            sx={{
+              display: 'inline-block',
+              px: 2.5,
+              py: 1.25,
+              borderRadius: 1.5,
+              bgcolor: 'primary.main',
+              color: 'common.white',
+              fontWeight: 700,
+              textDecoration: 'none',
+              '&:hover': { bgcolor: 'primary.dark' },
+            }}
+          >
+            Créer un compte loueur
+          </Box>
+        </Box>
       </Container>
     </MainLayout>
   );

@@ -190,6 +190,13 @@ export default async function HomePage() {
           cars, surfboards and luggage storage from verified local partners, with delivery to your stay
           and payment on delivery.
         </Typography>
+        {/* For rental providers (no visible way to join the marketplace from the home page) */}
+        <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 820, mt: -3, mb: 5 }}>
+          Do you rent out scooters, cars or surf gear?{' '}
+          <Box component="a" href="https://accounts.rents.ma/auth/register" sx={{ color: 'primary.main', fontWeight: 600 }}>
+            Become a partner
+          </Box>
+        </Typography>
 
         <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
           Popular rentals

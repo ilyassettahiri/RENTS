@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Accordion from '@mui/material/Accordion';
 import Typography from '@mui/material/Typography';
@@ -14,6 +15,30 @@ import { alpha, useTheme } from '@mui/material/styles';
 import Iconify from 'src/components/iconify';
 
 import { faqStrings } from './faqs-strings';
+
+// Email, phone, seller site and "Contact page" in answers become links (they were plain text, so
+// "How can I contact RENTS.ma?" and "How do I join?" gave addresses nobody could tap).
+const LINK_PATTERN = /(contact@rents\.ma|\+212 673-044836|accounts\.rents\.ma|Contact page|page Contact)/g;
+
+function linkify(text = '', lang = 'en') {
+  return String(text)
+    .split(LINK_PATTERN)
+    .map((part, index) => {
+      let href = null;
+      if (part === 'contact@rents.ma') href = 'mailto:contact@rents.ma';
+      else if (part === '+212 673-044836') href = 'tel:+212673044836';
+      else if (part === 'accounts.rents.ma') href = 'https://accounts.rents.ma/auth/register';
+      else if (part === 'Contact page' || part === 'page Contact') href = lang === 'fr' ? '/fr/contact-us' : '/contact-us';
+      return href ? (
+        // eslint-disable-next-line react/no-array-index-key
+        <Link key={index} href={href} underline="always" color="primary">
+          {part}
+        </Link>
+      ) : (
+        part
+      );
+    });
+}
 
 export default function SupportContent({ contents, lang = 'en' }) {
   const s = faqStrings(lang);
@@ -99,7 +124,7 @@ export default function SupportContent({ contents, lang = 'en' }) {
 
             <AccordionDetails sx={{ px: 2.5, pb: 2.5, pt: 0 }}>
               <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
-                {faq.attributes?.answer}
+                {linkify(faq.attributes?.answer, lang)}
               </Typography>
             </AccordionDetails>
           </Accordion>
