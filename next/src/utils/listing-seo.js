@@ -151,6 +151,16 @@ export function hasDetailPage(listing) {
   return Boolean(listing?.url && listing?.city) && !CATEGORIES_WITHOUT_PAGE.includes(listing?.category);
 }
 
+// Where a /<lang>/<city>/<category>/<url> address really lives when the category has its own
+// section (services, tours, activities), or null for rental categories. Excursions have no detail
+// page: the city's tours page, as on the listing cards. A real service opened at the rental-style
+// address crashed the page (500) instead of showing it.
+export function sectionListingRedirect({ category, city, url }, lang = 'en') {
+  if (category === 'excursions') return `/${lang}/tours/${city}`;
+  if (SECTION_CATEGORIES.includes(category)) return `/${lang}/${category}/${city}/${url}`;
+  return null;
+}
+
 // Path of a listing page, same rules as the listing cards (listing-item.js).
 export function listingPath({ category, city, url }, lang = 'en') {
   if (SECTION_CATEGORIES.includes(category)) {

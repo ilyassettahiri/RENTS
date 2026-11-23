@@ -16,7 +16,7 @@ import {
   PLURAL_TO_SINGULAR,
   metaDescription,
   frenchSnippet,
-  frenchTitle, categoryHeading, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
+  frenchTitle, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -62,6 +62,8 @@ function getDescription(attributes, fallback) {
 
 export async function generateMetadata({ params }) {
   const { category, city, url } = params;
+  // Services, tours, activities and excursions have their own pages (redirected below)
+  if (sectionListingRedirect({ category, city, url }, 'fr')) return {};
   const listingData = await getListingData(category, url);
   if (!listingData) return {};
 
@@ -109,6 +111,11 @@ export async function generateMetadata({ params }) {
 
 export default async function ListingPage({ params }) {
   const { category, url, city } = params;
+  // A service, tour, activity or excursion at the rental-style address: send it to its own page
+  // (before asking the rentals API, which crashed for these categories).
+  const sectionPath = sectionListingRedirect({ category, city, url }, 'fr');
+  if (sectionPath) permanentRedirect(sectionPath);
+
   const listingData = await getListingData(category, url);
 
   if (!listingData) {

@@ -38,6 +38,41 @@ export default function ThankYouView({ params }) {
     return thankyouData?.data || null;
   }, [thankyouData, thankyouError]);
 
+  // A wrong or incomplete link (or a removed booking) said "Reservation Confirmed!" above an
+  // empty summary. Now it says the booking was not found and where to find the real one.
+  if (!isLoading && !reservationData) {
+    return (
+      <Container maxWidth="sm" sx={{ py: { xs: 8, md: 12 }, textAlign: 'center' }}>
+        <Iconify icon="solar:document-text-bold-duotone" width={56} sx={{ color: 'text.disabled', mb: 2 }} />
+        <Typography variant="h4" component="h1" sx={{ mb: 1 }}>
+          {t('Booking not found')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
+          {t('This link may be wrong or incomplete. Your confirmation email has the right link, and your bookings are also in your account.')}
+        </Typography>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="center">
+          <Button
+            component={RouterLink}
+            href={isAuthenticated ? `/${lang}/dashboard/reservations` : `/${lang}/auth/login`}
+            variant="contained"
+            sx={{ textTransform: 'none' }}
+          >
+            {t('My Reservations')}
+          </Button>
+          <Button
+            component={RouterLink}
+            href={lang === 'fr' ? '/fr/contact-us' : '/contact-us'}
+            variant="outlined"
+            color="inherit"
+            sx={{ textTransform: 'none' }}
+          >
+            {t('contactUs')}
+          </Button>
+        </Stack>
+      </Container>
+    );
+  }
+
   return (
     <Container
 
@@ -60,8 +95,13 @@ export default function ThankYouView({ params }) {
       }}
 
     >
-      {/* 🎉 Modern Hero Confirmation Header */}
-      <Stack spacing={2} alignItems="center" textAlign="center" sx={{ mb: 5 }}>
+      {/* 🎉 Modern Hero Confirmation Header (once the booking is loaded) */}
+      <Stack
+        spacing={2}
+        alignItems="center"
+        textAlign="center"
+        sx={{ mb: 5, visibility: isLoading ? 'hidden' : 'visible' }}
+      >
         <Box
           sx={{
             width: 80,
@@ -155,6 +195,8 @@ export default function ThankYouView({ params }) {
           </Button>
         ) : (
           <Button
+            // Did nothing (no action). Opens the print dialog: print the voucher or save it as a PDF.
+            onClick={() => window.print()}
             variant="contained"
             size="large"
             color="primary"

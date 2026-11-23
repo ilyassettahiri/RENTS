@@ -221,6 +221,10 @@ class ListingFrontController extends JsonApiController
         $totalReviews = $reviewslistings->count();
         $averageRating = $totalReviews > 0 ? $reviewslistings->avg('rating') : 0;
 
+        // Categories without their own specifications below (services, activities, tours...)
+        // crashed with "Undefined variable $specifications" (HTTP 500).
+        $specifications = [];
+
 
 
 
