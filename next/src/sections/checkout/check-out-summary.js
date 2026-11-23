@@ -119,13 +119,22 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
       })
     : '';
 
+  // No total until the dates are chosen: it showed one day's price as "Total" (and kept an old
+  // total after the dates were cleared) next to "Choose your dates first".
+  const priceOrDash = (value, sx) =>
+    datesValid ? (
+      <ProductPriceSample price={value} sx={sx} />
+    ) : (
+      <Typography sx={{ ...sx, color: 'text.disabled' }}>—</Typography>
+    );
+
   const renderFinancials = (
     <Stack spacing={2} sx={{ pt: 2 }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {t('Subtotal')}
         </Typography>
-        <ProductPriceSample price={subtotal} sx={{ typography: 'subtitle2' }} />
+        {priceOrDash(subtotal, { typography: 'subtitle2' })}
       </Stack>
 
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -143,14 +152,14 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
           {t('Total')}
         </Typography>
-        <ProductPriceSample price={discountedPrice} sx={{ typography: 'h6', color: 'primary.main' }} />
+        {priceOrDash(discountedPrice, { typography: 'h6', color: 'primary.main' })}
       </Stack>
 
       <Box sx={{ pt: 1 }}>
         <TextField
           fullWidth
           size="small"
-          placeholder={t('Discount code / Coupon')}
+          placeholder={t('Discount code')} // "Discount code / Coupon" was cut off on phones
           value={discountCode}
           onChange={(e) => {
             setDiscountCode(e.target.value);

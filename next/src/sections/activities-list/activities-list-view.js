@@ -277,7 +277,7 @@ export default function ActivitiesListView({ listingData, heroTitle }) {
 
 
                 <ListingList tours={services} loading={isLoading}
-                emptyState={<SectionEmptyState title={t('No activities listed yet')} />}
+                emptyState={<SectionEmptyState title={t('No activities listed yet')} keyword={getsearchKeyword} allLabel={t('See all activities')} />}
 
                 pagination={initialData?.pagination}
                     onPageChange={setCurrentPage}

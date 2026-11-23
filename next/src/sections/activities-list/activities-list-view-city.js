@@ -236,7 +236,7 @@ export default function ActivitiesListViewCity({ listingData, params, heroTitle 
       }
     />
   ) : (
-    <SectionEmptyState title={translate('No activities listed yet')} />
+    <SectionEmptyState title={translate('No activities listed yet')} keyword={getsearchKeyword} allLabel={translate('See all activities')} />
   );
 
 

@@ -260,7 +260,7 @@ export default function ServicesListViewCity({ listingData, params, heroTitle })
       }
     />
   ) : (
-    <SectionEmptyState title={translate('No services listed yet')} />
+    <SectionEmptyState title={translate('No services listed yet')} keyword={getsearchKeyword} allLabel={translate('See all services')} />
   );
 
 

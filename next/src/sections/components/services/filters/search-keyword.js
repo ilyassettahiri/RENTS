@@ -10,6 +10,8 @@ import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
+import { suggestionHint, matchesSuggestion } from 'src/utils/search-suggestions';
+
 import SearchIcon from 'src/assets/icons/SearchIcon';
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -63,9 +65,9 @@ export default function SearchKeyword({
   const handleKeyDown = (event) => {
     if (event.key !== 'Enter' || event.nativeEvent?.isComposing || !onSubmit) return;
 
-    const typed = inputValue.trim().toLowerCase();
+    const typed = inputValue.trim();
     const hasMatchingSuggestion =
-      open && typed && Object.keys(keywordCategoryMap).some((k) => k.toLowerCase().includes(typed));
+      open && typed && Object.keys(keywordCategoryMap).some((k) => matchesSuggestion(k, typed));
     if (hasMatchingSuggestion) return; // let the Autocomplete select it (searches with its category)
 
     event.preventDefault();
@@ -77,9 +79,10 @@ export default function SearchKeyword({
   // Open the suggestions only when one matches what was typed. Every search box passes an empty
   // suggestion list, so typing "scooter" showed "No matches found" although there are many
   // scooters (pressing Search did find them); guests gave up there.
-  const typedLower = inputValue.trim().toLowerCase();
-  const hasSuggestion = Object.keys(keywordCategoryMap || {}).some(
-    (k) => !typedLower || k.toLowerCase().includes(typedLower)
+  // Accents are ignored and other words match too ("aeroport", "taxi", "quad").
+  const typedText = inputValue.trim();
+  const hasSuggestion = Object.keys(keywordCategoryMap || {}).some((k) =>
+    matchesSuggestion(k, typedText)
   );
 
   return (
@@ -92,9 +95,7 @@ export default function SearchKeyword({
       options={Object.keys(keywordCategoryMap)}
       // Always filter on what was typed. MUI shows every option while the typed text equals the
       // selected value (true here on every keystroke), so "surf" listed cars, villas and boats.
-      filterOptions={(options) =>
-        typedLower ? options.filter((option) => option.toLowerCase().includes(typedLower)) : options
-      }
+      filterOptions={(options) => options.filter((option) => matchesSuggestion(option, typedText))}
       getOptionLabel={(option) => option}
       value={searchKeyword}
       inputValue={inputValue}
@@ -178,7 +179,7 @@ export default function SearchKeyword({
               </Typography>
               {/* a readable hint instead of the raw category key ("cars") */}
               <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-                {t('See all rentals of this type')}
+                {t(suggestionHint(option))}
               </Typography>
             </Box>
           </Box>

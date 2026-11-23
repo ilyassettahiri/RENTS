@@ -227,7 +227,7 @@ export default function ToursListViewCity({ listingData, params, heroTitle }) {
       }
     />
   ) : (
-    <SectionEmptyState title={translate('No tours listed yet')} />
+    <SectionEmptyState title={translate('No tours listed yet')} keyword={getsearchKeyword} allLabel={translate('See all excursions')} />
   );
 
 

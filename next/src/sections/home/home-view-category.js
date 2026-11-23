@@ -51,7 +51,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 
 
 
-import { rentalSuggestions, isRentalSuggestion } from 'src/utils/search-suggestions';
+import { rentalSuggestions, isRentalSuggestion, sectionSearchHref } from 'src/utils/search-suggestions';
 import ListingList from '../components/listings/list/listings-list';
 
 
@@ -398,6 +398,17 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
+
+    // Activities, tours and luggage storage are their own pages (not rental categories)
+    const sectionHref = sectionSearchHref({
+      suggestion: searchKeyword,
+      location: searchLocation,
+      lang: currentLang.value,
+    });
+    if (sectionHref) {
+      router.push(sectionHref);
+      return;
+    }
 
     // Use "morocco" as the default if searchLocation is empty
     const location = searchLocation || "morocco";

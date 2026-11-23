@@ -11,9 +11,11 @@ import ArticleView from 'src/sections/blog/article-view';
 
 const FALLBACK_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
-// Cached for 1 month (articles rarely change).
+// Cached for 10 minutes, like the blog index and the rest of the site. It was 1 month: edits to a
+// post, and new posts in the "Recent Posts" list, took up to 30 days to appear (the cache also
+// survives rebuilds).
 async function getArticleData(url) {
-  const { data } = await fetchApiOrThrow(`/article/${url}`, null, 2592000);
+  const { data } = await fetchApiOrThrow(`/article/${url}`, null, 600);
   return data?.data?.article ? data : null;
 }
 

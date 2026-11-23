@@ -39,7 +39,7 @@ import { EmptyContent } from 'src/components/empty-content';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
-import { rentalSuggestions, isRentalSuggestion } from 'src/utils/search-suggestions';
+import { rentalSuggestions, isRentalSuggestion, sectionSearchHref } from 'src/utils/search-suggestions';
 import HomeHero from './home-hero';
 
 
@@ -265,6 +265,17 @@ export default function HomeViewCity({ listingData, params, heroTitle, listedCat
 
   const handleSearch = useCallback((routeparams) => {
     const { searchLocation, searchCategories, searchKeyword } = routeparams;
+
+    // Activities, tours and luggage storage are their own pages (not rental categories)
+    const sectionHref = sectionSearchHref({
+      suggestion: searchKeyword,
+      location: searchLocation,
+      lang: paths.home.slice(1),
+    });
+    if (sectionHref) {
+      router.push(sectionHref);
+      return;
+    }
 
     // Use "morocco" as the default if searchLocation is empty
     const location = searchLocation || "morocco";

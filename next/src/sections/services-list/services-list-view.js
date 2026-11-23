@@ -303,7 +303,7 @@ export default function ServicesListView({ listingData, heroTitle }) {
 
 
             <ListingList tours={services} loading={isLoading}
-                emptyState={<SectionEmptyState title={t('No services listed yet')} />}
+                emptyState={<SectionEmptyState title={t('No services listed yet')} keyword={getsearchKeyword} allLabel={t('See all services')} />}
 
                 pagination={initialData?.pagination}
                 onPageChange={setCurrentPage}
