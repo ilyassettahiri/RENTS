@@ -130,7 +130,9 @@ class ServicePageController extends JsonApiController
                         'type' => $listing->type,
                         'country' => $listing->country,
                         'zip' => $listing->zip,
-                        'url' => $url,
+                        // Stored address, not the requested one (the lookup ignores case, so "First-Store"
+                        // came back as the url and the page used it as its canonical)
+                        'url' => $listing->url ?? $url,
                         'created_at' => $listing->created_at,
 
 

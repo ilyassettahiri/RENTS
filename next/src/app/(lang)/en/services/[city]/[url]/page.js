@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -51,7 +51,8 @@ export async function generateMetadata({ params }) {
     `Book this service in ${cityName}, Morocco from a verified local partner on RENTS.ma.`
   );
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/en/services/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/services/${city}/${slug}`;
 
   return {
     title,
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/services/${city}/${url}`,
+        fr: `${SITE_URL}/fr/services/${city}/${slug}`,
         'x-default': pageUrl,
       },
     },
@@ -100,7 +101,8 @@ export default async function ServicePage({ params }) {
   }
 
   const cityName = formatLabel(city);
-  const pageUrl = `${SITE_URL}/en/services/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/services/${city}/${slug}`;
   const serviceTitle = attributes.title?.trim() || `Service in ${cityName}`;
   const description = getDescription(attributes, `Service in ${cityName}, Morocco.`);
 

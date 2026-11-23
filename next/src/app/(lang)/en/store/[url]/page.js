@@ -16,7 +16,7 @@ import {
   storeImageUrl,
   fetchApiOrThrow,
   listingImageUrl,
-  metaDescription, largeFromSmall } from 'src/utils/listing-seo';
+  metaDescription, largeFromSmall, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -76,7 +76,8 @@ export async function generateMetadata({ params }) {
     largeFromSmall(firstListingPicture) ||
     storeImageUrl(attributes.picture || attributes.profile) ||
     FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/en/store/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/store/${slug}`;
 
   return {
     title,
@@ -100,7 +101,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/store/${url}`,
+        fr: `${SITE_URL}/fr/store/${slug}`,
         'x-default': pageUrl,
       },
     },
@@ -142,7 +143,8 @@ export default async function StorePage({ params }) {
   const attributes = getAttributes(storeData);
   const storeName = getStoreName(attributes, url);
   const cityName = attributes.city ? formatLabel(attributes.city) : null;
-  const pageUrl = `${SITE_URL}/en/store/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/store/${slug}`;
   const fullDescription = stripHtml(attributes.description);
   const description = getDescription(attributes, `${storeName}, verified local partner on RENTS.ma.`);
   // Only listings that have a page (excursions have no detail route yet).

@@ -139,7 +139,9 @@ class StoreController extends JsonApiController
 
                         'country' => $store->country,
                         'zip' => $store->zip,
-                        'url' => $url,
+                        // Stored address, not the requested one (the lookup ignores case, so "First-Store"
+                        // came back as the url and the page used it as its canonical)
+                        'url' => $store->url ?? $url,
 
 
                         'created_at' => $store->created_at,

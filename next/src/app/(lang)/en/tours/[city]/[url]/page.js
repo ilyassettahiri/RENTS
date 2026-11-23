@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -51,7 +51,8 @@ export async function generateMetadata({ params }) {
     `Book this tour from ${cityName}, Morocco with a verified local partner on RENTS.ma.`
   );
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/en/tours/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/tours/${city}/${slug}`;
 
   return {
     title,
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/tours/${city}/${url}`,
+        fr: `${SITE_URL}/fr/tours/${city}/${slug}`,
         'x-default': pageUrl,
       },
     },
@@ -100,7 +101,8 @@ export default async function TourPage({ params }) {
   }
 
   const cityName = formatLabel(city);
-  const pageUrl = `${SITE_URL}/en/tours/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/tours/${city}/${slug}`;
   const tourTitle = attributes.title?.trim() || `Tour from ${cityName}`;
   const description = getDescription(attributes, `Tour from ${cityName}, Morocco.`);
 

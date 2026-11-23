@@ -16,7 +16,7 @@ import {
   PLURAL_TO_SINGULAR,
   metaDescription,
   frenchSnippet,
-  frenchTitle, categoryHeading, shareImageUrl } from 'src/utils/listing-seo';
+  frenchTitle, categoryHeading, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -74,8 +74,9 @@ export async function generateMetadata({ params }) {
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
-  const pageUrl = `${SITE_URL}/fr/${canonicalCity}/${category}/${url}`;
-  const enUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/${canonicalCity}/${category}/${slug}`;
+  const enUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${slug}`;
 
   return {
     title,
@@ -132,7 +133,8 @@ export default async function ListingPage({ params }) {
 
   const cityName = formatLabelFr(city);
   const { heading, path: categoryPagePath } = getCategoryInfo(category, city);
-  const pageUrl = `${SITE_URL}/fr/${city}/${category}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/${city}/${category}/${slug}`;
   const listingTitle = attributes.title?.trim() || `${heading} ${inCityFr(city)}`;
   const description = getDescription(attributes, `${heading} ${inCityFr(city)}.`);
 

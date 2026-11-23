@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -48,8 +48,9 @@ export async function generateMetadata({ params }) {
   // French snippet unless the seller wrote in French (it showed the English text)
   const description = frenchSnippet({ attributes, lead: `Activité ${inCityFr(city)}` });
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/fr/activities/${city}/${url}`;
-  const enUrl = `${SITE_URL}/en/activities/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/activities/${city}/${slug}`;
+  const enUrl = `${SITE_URL}/en/activities/${city}/${slug}`;
 
   return {
     title,
@@ -97,7 +98,8 @@ export default async function ActivitiePage({ params }) {
   }
 
   const cityName = formatLabelFr(city);
-  const pageUrl = `${SITE_URL}/fr/activities/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/activities/${city}/${slug}`;
   const activityTitle = attributes.title?.trim() || `Activité ${inCityFr(city)}`;
   const description = getDescription(attributes, `Activité ${inCityFr(city)}, Maroc.`);
 

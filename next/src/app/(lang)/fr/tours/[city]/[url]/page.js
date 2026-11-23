@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -49,8 +49,9 @@ export async function generateMetadata({ params }) {
   // French snippet unless the seller wrote in French (it showed the English text)
   const description = frenchSnippet({ attributes, lead: `Excursion au départ de ${cityName}` });
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/fr/tours/${city}/${url}`;
-  const enUrl = `${SITE_URL}/en/tours/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/tours/${city}/${slug}`;
+  const enUrl = `${SITE_URL}/en/tours/${city}/${slug}`;
 
   return {
     title,
@@ -98,7 +99,8 @@ export default async function TourPage({ params }) {
   }
 
   const cityName = formatLabelFr(city);
-  const pageUrl = `${SITE_URL}/fr/tours/${city}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/tours/${city}/${slug}`;
   const tourTitle = attributes.title?.trim() || `Excursion depuis ${cityName}`;
   const description = getDescription(attributes, `Excursion au départ de ${cityName}, Maroc.`);
 

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, storeImageUrl, fetchApiOrThrow, metaDescription } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, storeImageUrl, fetchApiOrThrow, metaDescription, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -35,7 +35,8 @@ export async function generateMetadata({ params }) {
   const description = getDescription(attributes) || 'Guides and tips for your trip to Morocco on the RENTS.ma blog.';
   // Article images use the same storage base as store images (NEXT_PUBLIC_IMAGE_BASE_URL).
   const image = storeImageUrl(attributes.thumb) || FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/post/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/post/${slug}`;
 
   return {
     title,
@@ -74,7 +75,8 @@ export default async function ArticlePage({ params }) {
   }
 
   const attributes = articleData.data.article.attributes || {};
-  const pageUrl = `${SITE_URL}/post/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/post/${slug}`;
   const headline = attributes.title?.trim() || 'RENTS.ma Blog';
   const image = storeImageUrl(attributes.thumb) || FALLBACK_IMAGE;
   const authorName = attributes.author?.name?.trim();

@@ -46,10 +46,14 @@ export const PRIVACY = {
                 'Technical data',
                 'IP address, browser and device information, and pages visited, collected by our hosting and security services and by Google Analytics (see section 4).',
               ],
+              [
+                'Rental providers (store owners)',
+                'When you open a store, its name, description, address, phone and photos, which are shown on your public store page, and your CIN or passport number, patente number and ICE number, which are never shown publicly.',
+              ],
             ],
           },
           {
-            p: 'We do not ask for identity documents (ID card or passport) on the site. A rental provider may ask to see them at pickup; that happens directly between you and them.',
+            p: 'Renters are not asked for identity documents (ID card or passport) on the site. A rental provider may ask to see them at pickup; that happens directly between you and them.',
           },
         ],
       },
@@ -68,6 +72,10 @@ export const PRIVACY = {
               ],
               ['Messages and reviews', 'To let you message rental providers and publish reviews.'],
               ['Security', 'To keep the site secure and prevent fraud and abuse.'],
+              [
+                'Partner verification',
+                'To check that rental providers are genuine local businesses, using the CIN or passport, patente and ICE numbers they provide.',
+              ],
               ['Statistics', 'To understand how the site is used and improve it (Google Analytics).'],
               ['Legal', 'To comply with Moroccan law and respond to lawful requests from the authorities.'],
             ],
@@ -94,6 +102,10 @@ export const PRIVACY = {
                 'Our website and database hosting, our email sending service, Cloudflare (security and delivery of the site), Pusher (real-time delivery of messages) and Google Analytics (visit statistics). They only process the data needed for their service.',
               ],
               ['Public reviews', 'Reviews you publish are visible on the site with your name.'],
+              [
+                'Public store pages',
+                "A store's name, description, address, phone and photos are visible to everyone. Identity and registration numbers (CIN or passport, patente, ICE) are only accessible to the store owner and the Rents.ma team.",
+              ],
               ['Legal requirements', 'When required by Moroccan judicial authorities or law enforcement.'],
             ],
           },
@@ -202,10 +214,14 @@ export const PRIVACY = {
                 'Données techniques',
                 "Adresse IP, informations sur le navigateur et l'appareil, et pages consultées, collectées par nos services d'hébergement et de sécurité et par Google Analytics (voir la section 4).",
               ],
+              [
+                'Loueurs (propriétaires de boutique)',
+                "Lors de l'ouverture d'une boutique, son nom, sa description, son adresse, son téléphone et ses photos, affichés sur votre page boutique publique, ainsi que votre numéro de CIN ou de passeport, votre numéro de patente et votre numéro ICE, qui ne sont jamais affichés publiquement.",
+              ],
             ],
           },
           {
-            p: "Nous ne demandons aucune pièce d'identité (carte d'identité ou passeport) sur le site. Un loueur peut vous demander de la présenter lors de la prise en charge ; cela se fait directement entre vous et lui.",
+            p: "Aucune pièce d'identité (carte d'identité ou passeport) n'est demandée aux locataires sur le site. Un loueur peut vous demander de la présenter lors de la prise en charge ; cela se fait directement entre vous et lui.",
           },
         ],
       },
@@ -224,6 +240,10 @@ export const PRIVACY = {
               ],
               ['Messages et avis', 'Vous permettre d’écrire aux loueurs et de publier des avis.'],
               ['Sécurité', 'Assurer la sécurité du site et prévenir la fraude et les abus.'],
+              [
+                'Vérification des partenaires',
+                "Vérifier que les loueurs sont de véritables entreprises locales, à l'aide des numéros de CIN ou de passeport, de patente et d'ICE qu'ils fournissent.",
+              ],
               ['Statistiques', "Comprendre l'utilisation du site et l'améliorer (Google Analytics)."],
               ['Obligations légales', 'Respecter la loi marocaine et répondre aux demandes légales des autorités.'],
             ],
@@ -250,6 +270,10 @@ export const PRIVACY = {
                 "L'hébergement du site et de la base de données, notre service d'envoi d'e-mails, Cloudflare (sécurité et diffusion du site), Pusher (acheminement des messages en temps réel) et Google Analytics (statistiques de visite). Ils ne traitent que les données nécessaires à leur service.",
               ],
               ['Avis publics', 'Les avis que vous publiez sont visibles sur le site avec votre nom.'],
+              [
+                'Pages boutique publiques',
+                "Le nom, la description, l'adresse, le téléphone et les photos d'une boutique sont visibles par tous. Les numéros d'identité et d'enregistrement (CIN ou passeport, patente, ICE) ne sont accessibles qu'au propriétaire de la boutique et à l'équipe Rents.ma.",
+              ],
               [
                 'Obligations légales',
                 "Lorsque les autorités judiciaires marocaines ou les forces de l'ordre l'exigent.",

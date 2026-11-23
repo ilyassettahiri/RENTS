@@ -171,6 +171,14 @@ export function listingLargeImageUrl(picture) {
   return `${LISTING_LARGE_IMAGE_URL.replace(/\/$/, '')}/${String(picture).replace(/^\//, '')}`;
 }
 
+// Slug for canonical / og:url / hreflang: the record's real url when the address only differs by
+// case (/fr/store/Scooters-Tamraght answered 200 with its own canonical, a duplicate for Google),
+// else the address as given (accented / encoded slugs are left alone).
+export function canonicalSlug(paramUrl = '', realUrl = '') {
+  const real = String(realUrl || '');
+  return real && real !== paramUrl && real.toLowerCase() === String(paramUrl).toLowerCase() ? real : paramUrl;
+}
+
 // Large twin of a small listing photo: ".../cars/x_abc123small.webp" -> listinglarge ".../cars/x_abc123.webp"
 // (checked on the CDN for real listings). null when the name doesn't follow that pattern.
 export function largeFromSmall(picture) {

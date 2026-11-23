@@ -12,7 +12,7 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
-  metaDescription, categoryHeading, shareImageUrl } from 'src/utils/listing-seo';
+  metaDescription, categoryHeading, shareImageUrl, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -74,7 +74,8 @@ export async function generateMetadata({ params }) {
   const image = shareImageUrl(attributes) || FALLBACK_IMAGE;
   // Canonical always uses the listing's real city (wrong-city URLs redirect there).
   const canonicalCity = String(attributes.city || '').trim().toLowerCase().replace(/\s+/g, '-') || city;
-  const pageUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/${canonicalCity}/${category}/${slug}`;
 
   return {
     title,
@@ -98,7 +99,7 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
       languages: {
         en: pageUrl,
-        fr: `${SITE_URL}/fr/${canonicalCity}/${category}/${url}`,
+        fr: `${SITE_URL}/fr/${canonicalCity}/${category}/${slug}`,
         'x-default': pageUrl,
       },
     },
@@ -131,7 +132,8 @@ export default async function ListingPage({ params }) {
 
   const cityName = formatLabel(city);
   const { label, heading, path: categoryPagePath } = getCategoryInfo(category, city);
-  const pageUrl = `${SITE_URL}/en/${city}/${category}/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/en/${city}/${category}/${slug}`;
   const listingTitle = attributes.title?.trim() || `${label} for rent in ${cityName}`;
   const description = getDescription(attributes, `${label} for rent in ${cityName}, Morocco.`);
 

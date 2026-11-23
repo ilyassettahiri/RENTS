@@ -19,7 +19,7 @@ import {
   storeImageUrl,
   fetchApiOrThrow,
   listingImageUrl,
-  metaDescription, largeFromSmall } from 'src/utils/listing-seo';
+  metaDescription, largeFromSmall, canonicalSlug } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -79,8 +79,9 @@ export async function generateMetadata({ params }) {
     largeFromSmall(firstListingPicture) ||
     storeImageUrl(attributes.picture || attributes.profile) ||
     FALLBACK_IMAGE;
-  const pageUrl = `${SITE_URL}/fr/store/${url}`;
-  const enUrl = `${SITE_URL}/en/store/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/store/${slug}`;
+  const enUrl = `${SITE_URL}/en/store/${slug}`;
 
   return {
     title,
@@ -146,7 +147,8 @@ export default async function StorePage({ params }) {
   const attributes = getAttributes(storeData);
   const storeName = getStoreName(attributes, url);
   const cityName = attributes.city ? formatLabelFr(attributes.city) : null;
-  const pageUrl = `${SITE_URL}/fr/store/${url}`;
+  const slug = canonicalSlug(url, attributes.url);
+  const pageUrl = `${SITE_URL}/fr/store/${slug}`;
   const fullDescription = stripHtml(attributes.description);
   const description = getDescription(attributes, `${storeName}, partenaire local vérifié sur RENTS.ma.`);
   // Only listings that have a page (excursions have no detail route yet).
