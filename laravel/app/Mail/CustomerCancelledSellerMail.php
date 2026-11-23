@@ -14,6 +14,7 @@ class CustomerCancelledSellerMail extends Mailable implements ShouldQueue
 
     public Reservation $reservation;
     public ?string $cancelReason;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -22,6 +23,9 @@ class CustomerCancelledSellerMail extends Mailable implements ShouldQueue
     {
         $this->reservation = $reservation;
         $this->cancelReason = $cancelReason;
+        // The store owner's language (see User::sellerLocale)
+        $owner = optional($reservation->listing)->user;
+        $this->lang = $owner ? $owner->sellerLocale() : 'fr';
     }
 
     /**
@@ -29,7 +33,11 @@ class CustomerCancelledSellerMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('❌ Booking Cancelled by Renter #' . $this->reservation->id . ' - Rents.ma')
+        $subject = $this->lang === 'fr'
+            ? '❌ Réservation n°' . $this->reservation->id . ' annulée par le client - Rents.ma'
+            : '❌ Booking Cancelled by Renter #' . $this->reservation->id . ' - Rents.ma';
+
+        return $this->subject($subject)
                     ->view('emails.customer_cancelled_seller');
     }
 }

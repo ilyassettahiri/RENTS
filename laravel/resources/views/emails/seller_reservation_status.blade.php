@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ ($lang ?? 'en') === 'fr' ? 'fr' : 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservation Status Update</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Mise à jour de la réservation' : 'Reservation Status Update' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -101,69 +101,76 @@
     </style>
 </head>
 <body>
+    @php
+        // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
+        $fr = ($lang ?? 'en') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+    @endphp
     <div class="container">
         <div class="header">
             <h1>RENTS</h1>
         </div>
         <div class="content">
             <span class="badge badge-{{ $status }}">
-                {{ str_replace('_', ' ', $status) }}
+                {{ $fr ? (['active' => 'en cours', 'ending_today' => 'retour aujourd\'hui', 'overdue' => 'en retard', 'completed' => 'terminée', 'upcoming' => 'à venir'][$status] ?? str_replace('_', ' ', $status)) : str_replace('_', ' ', $status) }}
             </span>
 
             @if($status === 'active')
-                <h2>Rental Started! 🛵</h2>
-                <p>Hello Host,</p>
-                <p>Booking <strong>#{{ $reservation->id }}</strong> for <strong>{{ $reservation->listing->title ?? 'your vehicle' }}</strong> is now marked as <strong>Active</strong>. The customer has picked up the vehicle.</p>
+                <h2>{{ $tr('Rental Started! 🛵', 'Location commencée ! 🛵') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('is now marked as', 'est maintenant') }} <strong>{{ $tr('Active', 'en cours') }}</strong>. {{ $tr('The customer has picked up the vehicle.', 'Le client a récupéré la location.') }}</p>
 
             @elseif($status === 'ending_today')
-                <h2>Return Scheduled Today ⌛</h2>
-                <p>Hello Host,</p>
-                <p>Reminder: Booking <strong>#{{ $reservation->id }}</strong> for <strong>{{ $reservation->listing->title ?? 'your vehicle' }}</strong> is scheduled to end today. Please inspect the vehicle upon return.</p>
+                <h2>{{ $tr('Return Scheduled Today ⌛', 'Retour prévu aujourd\'hui ⌛') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Reminder: Booking', 'Rappel : la réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('is scheduled to end today. Please inspect the vehicle upon return.', 'se termine aujourd\'hui. Pensez à vérifier la location à son retour.') }}</p>
 
             @elseif($status === 'overdue')
-                <h2>Vehicle Not Returned ⚠️</h2>
-                <p>Hello Host,</p>
-                <p>Booking <strong>#{{ $reservation->id }}</strong> for <strong>{{ $reservation->listing->title ?? 'your vehicle' }}</strong> was due back on <strong>{{ \App\Support\BookingTime::format($reservation->reservationsend, 'd/m/Y', ' H:i') }}</strong> and is not marked as returned.</p>
-                <p>Please contact the customer{{ $reservation->phone ? ' (' . $reservation->phone . ')' : '' }}. When the vehicle is back, open the booking in your dashboard and tap <strong>Complete</strong>. If you agreed on an extension, edit the booking's return date instead.</p>
-                <p><a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}">Open booking #{{ $reservation->id }}</a></p>
+                <h2>{{ $tr('Vehicle Not Returned ⚠️', 'Location non rendue ⚠️') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('was due back on', 'devait être rendue le') }} <strong>{{ \App\Support\BookingTime::format($reservation->reservationsend, 'd/m/Y', ' H:i') }}</strong> {{ $tr('and is not marked as returned.', 'et n\'est pas marquée comme rendue.') }}</p>
+                <p>{{ $tr('Please contact the customer', 'Contactez le client') }}{{ $reservation->phone ? ' (' . $reservation->phone . ')' : '' }}. {{ $tr('When the vehicle is back, open the booking in your dashboard and tap', 'Quand la location est rendue, ouvrez la réservation dans votre tableau de bord et appuyez sur') }} <strong>{{ $tr('Complete', 'Terminer') }}</strong>. {{ $tr('If you agreed on an extension, edit the booking\'s return date instead.', 'Si vous avez convenu d\'une prolongation, modifiez plutôt la date de retour de la réservation.') }}</p>
+                <p><a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}">{{ $tr('Open booking #', 'Ouvrir la réservation n°') }}{{ $reservation->id }}</a></p>
 
             @elseif($status === 'completed')
-                <h2>Rental Completed 🎉</h2>
-                <p>Hello Host,</p>
-                <p>Booking <strong>#{{ $reservation->id }}</strong> is successfully completed! Thank you for hosting on Rents.ma.</p>
+                <h2>{{ $tr('Rental Completed 🎉', 'Location terminée 🎉') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('is successfully completed! Thank you for hosting on Rents.ma.', 'est terminée ! Merci de proposer vos locations sur Rents.ma.') }}</p>
 
             @else
-                <h2>Booking Status Updated</h2>
-                <p>Hello Host,</p>
-                <p>The status for booking <strong>#{{ $reservation->id }}</strong> has been updated to <strong>{{ $status }}</strong>.</p>
+                <h2>{{ $tr('Booking Status Updated', 'Statut de la réservation mis à jour') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('The status for booking', 'Le statut de la réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('has been updated to', 'est maintenant') }} <strong>{{ $status }}</strong>.</p>
             @endif
 
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Customer Name:</span>
-                    <span class="value">{{ $reservation->name ?? 'Customer' }}</span>
+                    <span class="label">{{ $tr('Customer Name:', 'Nom du client :') }}</span>
+                    <span class="value">{{ $reservation->name ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Customer Phone:</span>
-                    <span class="value">{{ $reservation->phone ?? 'N/A' }}</span>
+                    <span class="label">{{ $tr('Customer Phone:', 'Téléphone du client :') }}</span>
+                    <span class="value">{{ $reservation->phone ?? $tr('N/A', 'Non renseigné') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Start Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
+                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">End Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
             </div>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">Open booking #{{ $reservation->id }}</a>
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">{{ $tr('Open booking #', 'Ouvrir la réservation n°') }}{{ $reservation->id }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

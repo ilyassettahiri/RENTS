@@ -35,16 +35,21 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
         return preg_match('/^(ma|fr|be|lu|mc|sn|ci|tn|dz|morocc|maroc|france|belg)/i', trim((string) $nationality)) ? 'fr' : 'en';
     }
 
-    // Public page of the listing: /{lang}/{city}/{category}/{url} (services and jobs have no category)
+    // Public page of the listing, same addresses as the site (src/utils/listing-seo.js listingPath):
+    //   rentals:                      /{lang}/{city}/{category}/{url}
+    //   services, activities, tours:  /{lang}/{category}/{city}/{url}
+    // Services were sent to /{lang}/{city}/{url}, which does not exist (404), so their guests could
+    // not leave a review. Excursions and jobs have no page: the home page, as before.
     public static function reviewUrl(Reservation $reservation, string $lang): string
     {
         $listing = $reservation->listing;
-        if (!$listing || !$listing->url || !$listing->city) {
+        $city = $listing ? strtolower(preg_replace('/\s+/', '-', trim((string) $listing->city))) : '';
+        if (!$listing || !$listing->url || $city === '' || in_array($listing->category, ['excursions', 'jobs'], true)) {
             return "https://rents.ma/{$lang}";
         }
-        $path = in_array($listing->category, ['services', 'jobs'], true)
-            ? "{$lang}/{$listing->city}/{$listing->url}"
-            : "{$lang}/{$listing->city}/{$listing->category}/{$listing->url}";
+        $path = in_array($listing->category, ['services', 'activities', 'tours'], true)
+            ? "{$lang}/{$listing->category}/{$city}/{$listing->url}"
+            : "{$lang}/{$city}/{$listing->category}/{$listing->url}";
 
         return "https://rents.ma/{$path}#write-review";
     }

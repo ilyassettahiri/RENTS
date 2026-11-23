@@ -13,6 +13,7 @@ class NewBookingSellerMail extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     public Reservation $reservation;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -20,6 +21,9 @@ class NewBookingSellerMail extends Mailable implements ShouldQueue
     public function __construct(Reservation $reservation)
     {
         $this->reservation = $reservation;
+        // The store owner's language (see User::sellerLocale)
+        $owner = optional($reservation->listing)->user;
+        $this->lang = $owner ? $owner->sellerLocale() : 'fr';
     }
 
     /**
@@ -27,7 +31,11 @@ class NewBookingSellerMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('🔔 New Booking Received #' . $this->reservation->id . ' - Rents.ma')
+        $subject = $this->lang === 'fr'
+            ? '🔔 Nouvelle réservation n°' . $this->reservation->id . ' - Rents.ma'
+            : '🔔 New Booking Received #' . $this->reservation->id . ' - Rents.ma';
+
+        return $this->subject($subject)
                     ->view('emails.new_booking_seller');
     }
 }

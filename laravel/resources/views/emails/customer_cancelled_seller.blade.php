@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ ($lang ?? 'en') === 'fr' ? 'fr' : 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Cancelled</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Réservation annulée' : 'Booking Cancelled' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -105,47 +105,54 @@
     </style>
 </head>
 <body>
+    @php
+        // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
+        $fr = ($lang ?? 'en') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+    @endphp
     <div class="container">
         <div class="header">
             <h1>RENTS</h1>
         </div>
         <div class="content">
-            <span class="badge-cancelled">Cancellation Notice</span>
-            <h2>Reservation #{{ $reservation->id }} has been cancelled</h2>
-            <p>Hello Host,</p>
-            <p>The customer <strong>{{ $reservation->name ?? 'Renter' }}</strong> has cancelled their reservation for: <strong>{{ $reservation->listing->title ?? 'Rental Listing' }}</strong>.</p>
+            <span class="badge-cancelled">{{ $tr('Cancellation Notice', 'Annulation') }}</span>
+            <h2>{{ $tr('Reservation #' . $reservation->id . ' has been cancelled', 'La réservation n°' . $reservation->id . ' a été annulée') }}</h2>
+            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ $reservation->name ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Reservation ID:</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Original Start Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
+                    <span class="label">{{ $tr('Original Start Date:', 'Début prévu :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Original End Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
+                    <span class="label">{{ $tr('Original End Date:', 'Fin prévue :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @if(!empty($cancelReason))
                 <div class="details-row">
-                    <span class="label">Reason Provided:</span>
+                    <span class="label">{{ $tr('Reason Provided:', 'Motif indiqué :') }}</span>
                     <span class="value">{{ $cancelReason }}</span>
                 </div>
                 @endif
             </div>
 
             <div class="info-alert">
-                💡 <strong>Calendar Unlocked:</strong> Your calendar dates for this listing have been freed up automatically so other customers can book them.
+                💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'Les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
             </div>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">View Reservation Details</a>
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">{{ $tr('View Reservation Details', 'Voir la réservation') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

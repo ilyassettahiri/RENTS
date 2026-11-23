@@ -174,6 +174,13 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
         return \App\Mail\ReviewRequestMail::languageFor($this->nationality);
     }
 
+    // Language of the emails to a store owner: from their nationality like customers, but French
+    // when none is set (every store operates in Morocco). Those emails were English only.
+    public function sellerLocale(): string
+    {
+        return trim((string) $this->nationality) === '' ? 'fr' : $this->preferredLocale();
+    }
+
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new ResetPasswordNotification($token));

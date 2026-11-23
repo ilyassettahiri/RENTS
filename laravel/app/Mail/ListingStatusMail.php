@@ -15,6 +15,7 @@ class ListingStatusMail extends Mailable implements ShouldQueue
     public Listing $listing;
     public string $status; // 'approved' or 'rejected'
     public ?string $reason;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -24,6 +25,9 @@ class ListingStatusMail extends Mailable implements ShouldQueue
         $this->listing = $listing;
         $this->status = strtolower($status);
         $this->reason = $reason;
+        // The store owner's language (see User::sellerLocale)
+        $owner = $listing->user;
+        $this->lang = $owner ? $owner->sellerLocale() : 'fr';
     }
 
     /**
@@ -31,11 +35,18 @@ class ListingStatusMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $title = $this->listing->title ?? 'Your Listing';
+        $fr = $this->lang === 'fr';
+        $title = $this->listing->title ?? ($fr ? 'Votre annonce' : 'Your Listing');
 
-        $subject = $this->status === 'active'
-            ? "🎉 Great News! Your listing \"{$title}\" is now Live - Rents.ma"
-            : "⚠️ Action Needed: Update requested for \"{$title}\" - Rents.ma";
+        if ($fr) {
+            $subject = $this->status === 'active'
+                ? "🎉 Bonne nouvelle ! Votre annonce \"{$title}\" est en ligne - Rents.ma"
+                : "⚠️ Action requise : modifications demandées pour \"{$title}\" - Rents.ma";
+        } else {
+            $subject = $this->status === 'active'
+                ? "🎉 Great News! Your listing \"{$title}\" is now Live - Rents.ma"
+                : "⚠️ Action Needed: Update requested for \"{$title}\" - Rents.ma";
+        }
 
         return $this->subject($subject)
                     ->view('emails.listing_status');

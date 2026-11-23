@@ -14,6 +14,7 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
 
     public Reservation $reservation;
     public string $status;
+    public string $lang;
 
     /**
      * Create a new message instance.
@@ -22,6 +23,9 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
     {
         $this->reservation = $reservation;
         $this->status = $status;
+        // The store owner's language (see User::sellerLocale)
+        $owner = optional($reservation->listing)->user;
+        $this->lang = $owner ? $owner->sellerLocale() : 'fr';
     }
 
     /**
@@ -29,15 +33,23 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $subjects = [
-            'active'       => '🛵 Rental Started - Booking #' . $this->reservation->id,
-            'ending_today' => '⏳ Rental Return Due Today - Booking #' . $this->reservation->id,
-            'completed'    => '🎉 Rental Completed - Booking #' . $this->reservation->id,
-            'upcoming'     => '📅 Upcoming Rental Confirmed - Booking #' . $this->reservation->id,
-            'overdue'      => '⚠️ Vehicle Not Returned - Booking #' . $this->reservation->id,
+        $id = $this->reservation->id;
+        $subjects = $this->lang === 'fr' ? [
+            'active'       => '🛵 Location commencée - Réservation n°' . $id,
+            'ending_today' => '⏳ Retour prévu aujourd\'hui - Réservation n°' . $id,
+            'completed'    => '🎉 Location terminée - Réservation n°' . $id,
+            'upcoming'     => '📅 Location à venir confirmée - Réservation n°' . $id,
+            'overdue'      => '⚠️ Location non rendue - Réservation n°' . $id,
+        ] : [
+            'active'       => '🛵 Rental Started - Booking #' . $id,
+            'ending_today' => '⏳ Rental Return Due Today - Booking #' . $id,
+            'completed'    => '🎉 Rental Completed - Booking #' . $id,
+            'upcoming'     => '📅 Upcoming Rental Confirmed - Booking #' . $id,
+            'overdue'      => '⚠️ Vehicle Not Returned - Booking #' . $id,
         ];
+        $fallback = $this->lang === 'fr' ? 'Mise à jour de la réservation n°' . $id : 'Booking Status Update #' . $id;
 
-        $subject = ($subjects[$this->status] ?? 'Booking Status Update #' . $this->reservation->id) . ' | Rents.ma';
+        $subject = ($subjects[$this->status] ?? $fallback) . ' | Rents.ma';
 
         return $this->subject($subject)
                     ->view('emails.seller_reservation_status');

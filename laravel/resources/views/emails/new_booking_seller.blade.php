@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ ($lang ?? 'en') === 'fr' ? 'fr' : 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Booking Request</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Nouvelle réservation' : 'New Booking Request' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -96,56 +96,63 @@
     </style>
 </head>
 <body>
+    @php
+        // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
+        $fr = ($lang ?? 'en') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+    @endphp
     <div class="container">
         <div class="header">
             <h1>RENTS</h1>
         </div>
         <div class="content">
-            <span class="badge-new">New Reservation</span>
-            <h2>You got a new booking! 🎉</h2>
-            <p>Hello Host,</p>
-            <p>A customer has just booked your listing: <strong>{{ $reservation->listing->title ?? 'Rental Listing' }}</strong>.</p>
+            <span class="badge-new">{{ $tr('New Reservation', 'Nouvelle réservation') }}</span>
+            <h2>{{ $tr('You got a new booking! 🎉', 'Vous avez une nouvelle réservation ! 🎉') }}</h2>
+            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+            <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Reservation ID:</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Renter Name:</span>
-                    <span class="value">{{ $reservation->name ?? 'Customer' }}</span>
+                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
+                    <span class="value">{{ $reservation->name ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Phone / WhatsApp:</span>
-                    <span class="value">{{ $reservation->phone ?? 'N/A' }}</span>
+                    <span class="label">{{ $tr('Phone / WhatsApp:', 'Téléphone / WhatsApp :') }}</span>
+                    <span class="value">{{ $reservation->phone ?? $tr('N/A', 'Non renseigné') }}</span>
                 </div>
                 @php($oneDate = optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
-                    <span class="label">{{ $oneDate ? 'Date:' : 'Start Date:' }}</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationstart) }}</span>
+                    <span class="label">{{ $oneDate ? $tr('Date:', 'Date :') : $tr('Start Date:', 'Début :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 @unless($oneDate)
                 <div class="details-row">
-                    <span class="label">End Date:</span>
-                    <span class="value">{{ \App\Support\BookingTime::format($reservation->reservationsend) }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
                 @if(isset($reservation->total))
                 <div class="details-row">
-                    <span class="label">Total Amount:</span>
-                    <span class="value">{{ number_format($reservation->total, 2) }} MAD</span>
+                    <span class="label">{{ $tr('Total Amount:', 'Montant total :') }}</span>
+                    <span class="value">{{ $money($reservation->total) }} MAD</span>
                 </div>
                 @endif
             </div>
 
-            <p>Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.</p>
+            <p>{{ $tr('Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.', 'Vérifiez la réservation et contactez le client si la prise en charge doit être organisée.') }}</p>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">Manage Booking</a>
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">{{ $tr('Manage Booking', 'Gérer la réservation') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

@@ -79,7 +79,7 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     const status = profileError?.httpStatus;
     if (status !== 401 && status !== 403) return; // network or server error: keep the session
 
-    Cookies.remove('authToken', { domain: '' });
+    Cookies.remove('authToken', { domain: '.rents.ma' });
     Cookies.remove('authToken'); // cookie without domain (local setups)
     setIsAuthenticated(false);
     setUserRole(null);
@@ -129,12 +129,12 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   });
 
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '' });
+    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
   }, []);
 
   const logout = useCallback(() => {
-    Cookies.remove("authToken", { domain: '' });
+    Cookies.remove("authToken", { domain: '.rents.ma' });
     setIsAuthenticated(false);
     setUserRole(null);
     queryClient.clear();

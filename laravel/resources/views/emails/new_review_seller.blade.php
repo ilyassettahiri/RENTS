@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ ($lang ?? 'en') === 'fr' ? 'fr' : 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Review Received</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Nouvel avis reçu' : 'New Review Received' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -112,15 +112,22 @@
     </style>
 </head>
 <body>
+    @php
+        // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
+        $fr = ($lang ?? 'en') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+    @endphp
     <div class="container">
         <div class="header">
             <h1>RENTS</h1>
         </div>
         <div class="content">
-            <span class="badge-review">New Customer Review</span>
-            <h2>You've got new feedback! ⭐</h2>
-            <p>Hello Host,</p>
-            <p>A customer has just left a review for your listing: <strong>{{ $review->listing->title ?? 'Rental Item' }}</strong>.</p>
+            <span class="badge-review">{{ $tr('New Customer Review', 'Nouvel avis client') }}</span>
+            <h2>{{ $tr('You\'ve got new feedback! ⭐', 'Vous avez reçu un nouvel avis ! ⭐') }}</h2>
+            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+            <p>{{ $tr('A customer has just left a review for your listing:', 'Un client vient de laisser un avis sur votre annonce :') }} <strong>{{ $review->listing->title ?? $tr('Rental Item', 'Votre annonce') }}</strong>.</p>
 
             <div class="stars">
                 @for ($i = 1; $i <= 5; $i++)
@@ -143,27 +150,27 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Renter Name:</span>
-                    <span class="value">{{ $review->user->name ?? $review->author_name ?? 'Verified Renter' }}</span>
+                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
+                    <span class="value">{{ $review->user->name ?? $review->author_name ?? $tr('Verified Renter', 'Client vérifié') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Listing:</span>
-                    <span class="value">{{ $review->listing->title ?? 'Listing' }}</span>
+                    <span class="label">{{ $tr('Listing:', 'Annonce :') }}</span>
+                    <span class="value">{{ $review->listing->title ?? $tr('Listing', 'Annonce') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Date:</span>
-                    <span class="value">{{ \Carbon\Carbon::parse($review->created_at)->format('M d, Y') }}</span>
+                    <span class="label">{{ $tr('Date:', 'Date :') }}</span>
+                    <span class="value">{{ $fr ? \Carbon\Carbon::parse($review->created_at)->locale('fr')->translatedFormat('j F Y') : \Carbon\Carbon::parse($review->created_at)->format('M d, Y') }}</span>
                 </div>
             </div>
 
-            <p>Maintaining high ratings increases your listing visibility and booking rates on Rents.ma!</p>
+            <p>{{ $tr('Maintaining high ratings increases your listing visibility and booking rates on Rents.ma!', 'De bonnes notes rendent votre annonce plus visible et vous apportent plus de réservations sur Rents.ma !') }}</p>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/review/detail-review/{{ $review->id }}" class="btn">View & Reply to Review</a>
+                <a href="https://accounts.rents.ma/review/detail-review/{{ $review->id }}" class="btn">{{ $tr('View & Reply to Review', 'Voir et répondre à l\'avis') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ ($lang ?? 'en') === 'fr' ? 'fr' : 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listing Status Update</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Statut de votre annonce' : 'Listing Status Update' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -126,25 +126,32 @@
     </style>
 </head>
 <body>
+    @php
+        // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
+        $fr = ($lang ?? 'en') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
+        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+    @endphp
     <div class="container">
         <div class="header">
             <h1>RENTS</h1>
         </div>
         <div class="content">
             @if($status === 'active')
-                <span class="badge-approved">✓ Listing Approved</span>
-                <h2>Your listing is now live! 🚀</h2>
-                <p>Hello Host,</p>
-                <p>Great news! Your listing <strong>"{{ $listing->title ?? 'Rental Item' }}"</strong> has passed admin review and is now published on <strong>Rents.ma</strong>.</p>
+                <span class="badge-approved">✓ {{ $tr('Listing Approved', 'Annonce approuvée') }}</span>
+                <h2>{{ $tr('Your listing is now live! 🚀', 'Votre annonce est en ligne ! 🚀') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Great news! Your listing', 'Bonne nouvelle ! Votre annonce') }} <strong>"{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}"</strong> {{ $tr('has passed admin review and is now published on', 'a été validée et est maintenant publiée sur') }} <strong>Rents.ma</strong>.</p>
             @else
-                <span class="badge-rejected">⚠️ Action Required</span>
-                <h2>Updates needed for your listing</h2>
-                <p>Hello Host,</p>
-                <p>Our moderation team reviewed your listing <strong>"{{ $listing->title ?? 'Rental Item' }}"</strong>, but we need a few updates before it can go live.</p>
+                <span class="badge-rejected">⚠️ {{ $tr('Action Required', 'Action requise') }}</span>
+                <h2>{{ $tr('Updates needed for your listing', 'Modifications nécessaires pour votre annonce') }}</h2>
+                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Our moderation team reviewed your listing', 'Notre équipe a examiné votre annonce') }} <strong>"{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}"</strong>{{ $tr(', but we need a few updates before it can go live.', ', mais quelques modifications sont nécessaires avant sa mise en ligne.') }}</p>
 
                 @if(!empty($reason))
                     <div class="reason-box">
-                        <strong>Reason from Review Team:</strong><br>
+                        <strong>{{ $tr('Reason from Review Team:', 'Motif de notre équipe :') }}</strong><br>
                         {{ $reason }}
                     </div>
                 @endif
@@ -152,31 +159,38 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">Listing Title:</span>
-                    <span class="value">{{ $listing->title ?? 'Rental Listing' }}</span>
+                    <span class="label">{{ $tr('Listing Title:', 'Titre :') }}</span>
+                    <span class="value">{{ $listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">Category:</span>
-                    <span class="value">{{ ucfirst($listing->category ?? 'General') }}</span>
+                    <span class="label">{{ $tr('Category:', 'Catégorie :') }}</span>
+                    <span class="value">{{ $fr ? ([
+                        'motorcycles' => 'Scooters et motos', 'scooters' => 'Scooters', 'cars' => 'Voitures',
+                        'surf' => 'Surf', 'bicycles' => 'Vélos', 'airport-taxis' => 'Taxis aéroport',
+                        'transportation' => 'Transport', 'boats' => 'Bateaux', 'villas' => 'Villas',
+                        'apartments' => 'Appartements', 'riads' => 'Riads', 'caravans' => 'Camping-cars',
+                        'activities' => 'Activités', 'services' => 'Services', 'tours' => 'Excursions',
+                        'excursions' => 'Excursions',
+                    ][$listing->category] ?? ucfirst($listing->category ?? 'Général')) : ucfirst($listing->category ?? 'General') }}</span>
                 </div>
                 @if(isset($listing->price))
                 <div class="details-row">
-                    <span class="label">Price per day:</span>
-                    <span class="value">{{ number_format($listing->price, 2) }} MAD</span>
+                    <span class="label">{{ $tr('Price per day:', 'Prix par jour :') }}</span>
+                    <span class="value">{{ $money($listing->price) }} MAD</span>
                 </div>
                 @endif
             </div>
 
             <div class="btn-wrapper">
                 @if($status === 'active')
-                    <a href="https://accounts.rents.ma/listing/all" class="btn-blue">View Public Listing</a>
+                    <a href="https://accounts.rents.ma/listing/all" class="btn-blue">{{ $tr('View Public Listing', 'Voir mes annonces') }}</a>
                 @else
-                    <a href="https://accounts.rents.ma/listing/all" class="btn-dark">Edit & Resubmit Listing</a>
+                    <a href="https://accounts.rents.ma/listing/all" class="btn-dark">{{ $tr('Edit & Resubmit Listing', 'Modifier et renvoyer l\'annonce') }}</a>
                 @endif
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>
