@@ -147,10 +147,12 @@ export default function StoreView({ params, storeData: serverStoreData }) {
         sx={{
           paddingLeft: {xs: '8px', lg: '50px' },
           paddingRight: {xs: '8px', lg: '50px' },
-          my:7,
+          // Phones: less space under the store card (the listings started ~120px below it).
+          my: { xs: 3, md: 7 },
         }}
       >
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={4}>
+        {/* On phones the filters open in a drawer, so the sidebar slot is empty: no gap for it. */}
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 0, md: 4 }}>
           {/* Filters Sidebar */}
           <Box sx={{ width: { xs: 1, md: 280 }, flexShrink: 0 }}>
             <ProductFilters
@@ -170,6 +172,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
               direction="row"
               alignItems="center"
               justifyContent="space-between"
+              spacing={1}
               sx={{
                 p: 1.5,
                 mb: 3,
@@ -179,7 +182,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
                 borderColor: (theme) => alpha(theme.palette.grey[500], 0.12),
               }}
             >
-              <Stack direction="row" alignItems="center" spacing={1.5}>
+              <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }} sx={{ flexShrink: 0 }}>
                 <Button
                   color="inherit"
                   variant="outlined"
@@ -208,7 +211,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
                     '& .MuiToggleButton-root': {
                       border: 'none',
                       borderRadius: '8px',
-                      px: 1.25,
+                      px: { xs: 0.75, sm: 1.25 },
                       py: 0.5,
                       color: 'text.secondary',
                       '&.Mui-selected': {

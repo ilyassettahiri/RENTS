@@ -28,6 +28,8 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
+import { datePickerLocale } from 'src/utils/date-picker-locale';
+
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import CrudService from 'src/services/cruds-service';
@@ -323,7 +325,7 @@ export default function DashboardReservationsPage() {
   }
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns}>
+    <LocalizationProvider dateAdapter={AdapterDateFns} {...datePickerLocale(i18n?.language)}>
       <Box sx={{ pb: 6 }}>
         {/* Title Header */}
         <Box sx={{ mb: 3 }}>

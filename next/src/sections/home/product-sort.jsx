@@ -22,7 +22,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
   const currentOption = sortOptions.find((option) => option.value === sort);
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
       <Typography
         variant="caption"
         sx={{
@@ -49,7 +49,9 @@ export function ProductSort({ sort, onSort, sortOptions }) {
         }
         sx={{
           py: 0.8,
-          px: 1.5,
+          px: { xs: 1, sm: 1.5 },
+          minWidth: 0,
+          whiteSpace: 'nowrap', // "Plus récents" wrapped onto two lines on phones
           borderRadius: '10px',
           bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
           border: '1px solid',
@@ -63,7 +65,10 @@ export function ProductSort({ sort, onSort, sortOptions }) {
           },
         }}
       >
-        <Box component="span" sx={{ color: 'text.primary' }}>
+        <Box
+          component="span"
+          sx={{ color: 'text.primary', overflow: 'hidden', textOverflow: 'ellipsis' }}
+        >
           {currentOption?.label ? t(currentOption.label) : t('Select')}
         </Box>
       </Button>

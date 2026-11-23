@@ -85,8 +85,9 @@ class ArticleController extends JsonApiController
             return response()->json(['error' => 'Article not found'], 404);
         }
 
-        // Fetch 5 recent articles with their authors and tags
-        $recentarticles = Article::orderBy('created_at', 'desc')->take(5)->with('author', 'blogtags')->get();
+        // Fetch 5 recent articles with their authors and tags (not the one being read)
+        $recentarticles = Article::where('id', '!=', $article->id)
+            ->orderBy('created_at', 'desc')->take(5)->with('author', 'blogtags')->get();
 
         // Fetch all blog categories
         $blogcategories = Blogcategory::all();

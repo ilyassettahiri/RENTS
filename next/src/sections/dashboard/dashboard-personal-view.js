@@ -24,6 +24,8 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
+import { datePickerLocale } from 'src/utils/date-picker-locale';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import Iconify from 'src/components/iconify';
 import AuthService from 'src/services/auth-service';
@@ -193,7 +195,7 @@ export default function DashboardPersonalView() {
   });
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns}>
+    <LocalizationProvider dateAdapter={AdapterDateFns} {...datePickerLocale(i18n?.language)}>
       <Stack spacing={4} sx={{ pb: 6 }}>
         {/* Section 1: Personal Details */}
         <Paper

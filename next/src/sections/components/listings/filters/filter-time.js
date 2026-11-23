@@ -8,11 +8,12 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import { inputBaseClasses } from '@mui/material/InputBase';
-
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { frFR } from '@mui/x-date-pickers/locales';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+
+import { datePickerLocale } from 'src/utils/date-picker-locale';
+
 
 // ----------------------------------------------------------------------
 
@@ -30,10 +31,8 @@ export default function FilterTime({
 }) {
   const theme = useTheme();
   const { t, i18n } = useTranslation();
-  // French screen-reader and toolbar texts for the picker ("Choose date" was English on /fr).
-  const pickerLocaleText = i18n?.language?.startsWith('fr')
-    ? frFR.components.MuiLocalizationProvider.defaultProps.localeText
-    : undefined;
+  // Calendar texts, month names and weekdays in the page language (see datePickerLocale).
+  const pickerLocale = datePickerLocale(i18n?.language);
   // Dates are shown day first (dd/MM/yyyy), like most visitors write them (Europe, Morocco): it
   // was MM/dd/yyyy for everyone, so "05/08" could be read as 8 May instead of 5 August.
 
@@ -171,7 +170,7 @@ export default function FilterTime({
   };
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns} localeText={pickerLocaleText}>
+    <LocalizationProvider dateAdapter={AdapterDateFns} {...pickerLocale}>
       <Box
         sx={{
           width: 1,

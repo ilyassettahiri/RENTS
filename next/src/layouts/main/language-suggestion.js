@@ -8,16 +8,22 @@ import Snackbar from '@mui/material/Snackbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
 import { ROOT_BILINGUAL_PAGES } from 'src/locales/use-locales';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 // Offers the same page in the visitor's browser language: a French browser on an English page
 // (rents.ma/, /en/..., /faqs...) or an English one on a French page. It never redirects (Google
-// and shared links keep the page they asked for); it only suggests, once, until dismissed.
+// and shared links keep the page they asked for); it only suggests. Closing it hides it for good;
+// otherwise it hides by itself after a few seconds or once the visitor scrolls, and shows at most
+// once per visit, so it never sits over the page or follows the visitor from page to page.
 
 const STORAGE_KEY = 'rents-lang-suggestion-dismissed';
+const SESSION_KEY = 'rents-lang-suggestion-shown';
 const SHOW_AFTER_MS = 1500;
+const HIDE_AFTER_MS = 10000;
+const HIDE_AFTER_SCROLL_PX = 300;
 
 // Not during booking, sign-in or in the account area, where a prompt would only distract.
 const SKIP = /^\/(en|fr)\/(checkout|auth|dashboard|thank-you|verification)(\/|$)/;
@@ -61,6 +67,7 @@ export default function LanguageSuggestion() {
   useEffect(() => {
     try {
       if (window.localStorage.getItem(STORAGE_KEY)) return undefined;
+      if (window.sessionStorage.getItem(SESSION_KEY)) return undefined;
     } catch (error) {
       // storage blocked: still suggest
     }
@@ -70,9 +77,27 @@ export default function LanguageSuggestion() {
     if (!page || !wanted || wanted === page.lang || !page.target[wanted]) return undefined;
 
     const href = `${page.target[wanted]}${window.location.search}`;
-    const timer = window.setTimeout(() => setSuggestion({ lang: wanted, href }), SHOW_AFTER_MS);
+    const timer = window.setTimeout(() => {
+      setSuggestion({ lang: wanted, href });
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, '1');
+      } catch (error) {
+        // storage blocked: may show again on the next page
+      }
+    }, SHOW_AFTER_MS);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Hide (for this visit only) once the visitor scrolls on: they are reading this page.
+  useEffect(() => {
+    if (!suggestion) return undefined;
+    const start = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - start) > HIDE_AFTER_SCROLL_PX) setSuggestion(null);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [suggestion]);
 
   const dismiss = () => {
     setSuggestion(null);
@@ -89,6 +114,10 @@ export default function LanguageSuggestion() {
   return (
     <Snackbar
       open
+      autoHideDuration={HIDE_AFTER_MS}
+      onClose={(event, reason) => {
+        if (reason === 'timeout') setSuggestion(null);
+      }}
       anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       sx={{ top: { xs: 72, md: 88 } }}
     >
