@@ -341,6 +341,9 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         {/* CTA Button */}
         <Button
           href={`${paths.travel.checkout}/${category}/${url}`}
+          // Checkout pages are "noindex": don't send Google there from every listing (one extra
+          // crawl per listing). robots.txt still allows them, so Google can see the noindex.
+          rel="nofollow"
           size="large"
           variant="contained"
           color="primary"

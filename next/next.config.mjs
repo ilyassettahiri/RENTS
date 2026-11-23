@@ -20,12 +20,81 @@ const seoCategoryMap = {
 
 
 
+// Content-Security-Policy, for now in "report only" mode: browsers block nothing and only print
+// what the policy would block (in the console), so it can be checked page by page before it is
+// enforced. The site's own hosts (API, images) come from the NEXT_PUBLIC_* settings, so the same
+// policy works locally and on rents.ma. Inline scripts stay allowed: Next.js adds inline scripts
+// to every page and cached pages can't carry a per-request nonce.
+const ownOrigins = [
+  process.env.NEXT_PUBLIC_API_URL,
+  process.env.NEXT_PUBLIC_SERVER_URL,
+  process.env.NEXT_PUBLIC_ASSET_URL,
+  process.env.NEXT_PUBLIC_IMAGE_BASE_URL,
+  process.env.NEXT_PUBLIC_IMAGE_BLOGCATEGORY,
+  process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL,
+  process.env.NEXT_PUBLIC_IMAGE_LISTING_LARGE,
+  process.env.NEXT_PUBLIC_IMAGE_LISTING_XLARGE,
+  process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL,
+  'https://cdn.rents.ma',
+]
+  .map((value) => {
+    try {
+      return new URL(value).origin;
+    } catch (error) {
+      return null; // empty or relative setting: same origin, already covered by 'self'
+    }
+  })
+  .filter((origin, index, list) => origin && list.indexOf(origin) === index)
+  .join(' ');
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Google Analytics, Google Maps, Cloudflare's visitor statistics
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://maps.googleapis.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maps.gstatic.com",
+  `img-src 'self' data: blob: ${ownOrigins} https://*.googleapis.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com`,
+  "font-src 'self' data: https://fonts.gstatic.com",
+  // API and images, Maps and its address lookups, icons (Iconify), Analytics, real-time messages (Pusher)
+  `connect-src 'self' ${ownOrigins} https://maps.googleapis.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.pusher.com wss://*.pusher.com`,
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+
 const nextConfig = {
   trailingSlash: false,
   // The site never uses next/image (plain <img> and the CDN), so the built-in image optimizer
   // (/_next/image) is switched off: several Next.js 14 security advisories (denial of service,
   // SVG handling) target that endpoint, which answered on the live site although nothing used it.
   images: { unoptimized: true },
+  // Don't advertise the framework ("x-powered-by: Next.js") to people probing for its known flaws.
+  poweredByHeader: false,
+
+  // Security headers on every page (there were none). No Content-Security-Policy yet: Google
+  // Analytics, Maps and Pusher need careful rules, so that is a separate change.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          // HTTPS only for a year (rents.ma itself; subdomains are not included).
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+          // Browsers must not guess file types (blocks some injected-script tricks).
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // Other sites can't show these pages in a frame (clickjacking on sign-in or checkout).
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // Full addresses stay on rents.ma; other sites only see "rents.ma" as the referrer.
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // The site uses none of these: turn them off for every page and embedded script.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+          // Report-only for now (see contentSecurityPolicy above): nothing is blocked yet.
+          { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
+        ],
+      },
+    ];
+  },
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
 
   modularizeImports: {
