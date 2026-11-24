@@ -14,6 +14,7 @@ use App\Models\Review;
 use App\Models\Favorite;
 use App\Models\Listingsimg;
 use App\Models\Reservation;
+use App\Models\Onlinestore;
 
 
 class Listing extends Model
@@ -41,6 +42,20 @@ class Listing extends Model
     public function openBookingsCount(): int
     {
         return Reservation::where('listing_id', $this->id)->whereIn('status', self::OPEN_BOOKING_STATUSES)->count();
+    }
+
+    /**
+     * The store a new booking of this listing belongs to: the listing's store when it is the
+     * owner's, else the owner's store, else none (null). Before, a listing without a store saved
+     * the owner's account ID as the store ID, which pointed to another store or to nothing.
+     */
+    public function bookingStoreId(): ?int
+    {
+        if ($this->onlinestore_id && Onlinestore::whereKey($this->onlinestore_id)->where('user_id', $this->user_id)->exists()) {
+            return (int) $this->onlinestore_id;
+        }
+        $own = Onlinestore::where('user_id', $this->user_id)->orderBy('id')->value('id');
+        return $own ? (int) $own : null;
     }
 
     /** Message shown when deletion is refused, or null when the listing can be deleted. */

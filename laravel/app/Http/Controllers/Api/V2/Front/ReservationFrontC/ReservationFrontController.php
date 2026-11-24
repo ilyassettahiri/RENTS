@@ -473,7 +473,7 @@ class ReservationFrontController extends Controller
             'customer_id'      => $customer->id,       // Vendor CRM profile
             'user_id'          => $user->id,           // Bound user ID (Guaranteed non-null)
             'listing_id'       => $listing->id,
-            'onlinestore_id'   => $listing->onlinestore_id ?? $sellerId,
+            'onlinestore_id'   => $listing->bookingStoreId(), // never the seller's account ID
 
             'checkout_id'      => $checkout_id,
             'first_name'       => $validatedData['firstName'],

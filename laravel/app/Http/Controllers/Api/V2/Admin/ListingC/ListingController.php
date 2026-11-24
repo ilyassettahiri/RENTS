@@ -232,7 +232,8 @@ class ListingController extends JsonApiController
 
         $userstore = Onlinestore::where('user_id', $user->id)->first();
 
-        $onlinestore_id = $userstore ? $userstore->id : 0;
+        // No store yet: empty (null), not 0. Creating the store links these listings to it.
+        $onlinestore_id = $userstore ? $userstore->id : null;
 
 
         // Validate the request
@@ -2187,7 +2188,8 @@ class ListingController extends JsonApiController
 
         $userstore = Onlinestore::where('user_id', $user->id)->first();
 
-        $onlinestore_id = $userstore ? $userstore->id : 0;
+        // No store yet: empty (null), not 0. Creating the store links these listings to it.
+        $onlinestore_id = $userstore ? $userstore->id : null;
 
 
 

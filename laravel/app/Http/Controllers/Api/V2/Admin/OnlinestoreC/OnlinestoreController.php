@@ -309,7 +309,14 @@ class OnlinestoreController extends JsonApiController
 
 
         // Update all listings of the user to have the onlinestore_id set to the newly created store's ID
-        Listing::where('user_id', $user->id)->update(['onlinestore_id' => $onlinestore->id]);
+        // (hidden listings too, so their old bookings and reviews stay with the right store)
+        Listing::withTrashed()->where('user_id', $user->id)->update(['onlinestore_id' => $onlinestore->id]);
+
+        // Bookings without a store (taken before the store existed, or whose store was deleted:
+        // the database empties the field then) belong to this store.
+        \App\Models\Reservation::where('seller_id', $user->id)
+            ->where(fn ($q) => $q->whereNull('onlinestore_id')->orWhere('onlinestore_id', 0))
+            ->update(['onlinestore_id' => $onlinestore->id]);
 
 
         // Return a JSON:API compliant response

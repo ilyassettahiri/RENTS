@@ -121,7 +121,7 @@ class SellerReservationController extends Controller
             'customer_id'      => $customer->id,
             'user_id'          => $user->id,
             'listing_id'       => $listing->id,
-            'onlinestore_id'   => $listing->onlinestore_id ?? $seller->id,
+            'onlinestore_id'   => $listing->bookingStoreId(), // never the seller's account ID
             'checkout_id'      => Str::random(30),
             'first_name'       => $data['first_name'],
             'last_name'        => $data['last_name'],
