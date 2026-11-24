@@ -34,6 +34,13 @@ class TeamController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
+        // Security: this lists every user of the platform (it is the admin user-management
+        // screen) and answered any signed-in account. Super-admins only.
+        $authUser = Auth::user();
+        if (!$authUser || !$authUser->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
         // Get all users with their roles
         $users = User::with('roles')->get();
 

@@ -18,9 +18,20 @@ class ReservationPolicy
         return $user->can('view reservations');
     }
 
-    public function view(User $user): Response|bool
+    public function view(User $user, ?Reservation $reservation = null): Response|bool
     {
-        return $user->can('view reservations');
+        // Security: only the permission was checked, which every seller has, so any seller (and
+        // the reservationupcomings / actives / endingtodays routes) could read any booking by ID:
+        // guest name, email and confirmation code. Now: super-admin, the store that owns the
+        // booking, or the guest who made it.
+        if ($this->isSuperAdmin($user)) {
+            return true;
+        }
+        if (!$reservation || !$user->can('view reservations')) {
+            return false;
+        }
+        return (int) $reservation->seller_id === (int) $user->id
+            || (int) $reservation->user_id === (int) $user->id;
     }
 
     public function create(User $user): Response|bool

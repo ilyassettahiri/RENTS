@@ -242,16 +242,20 @@ JsonApiRoute::server('v2')
         // Client Panel Private Views
         $server->resource('accountfronts', AccountFrontController::class);
         $server->resource('checkouts', CheckoutController::class);
-        $server->resource('completedfronts', CompletedFrontController::class);
-        $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class);
-        $server->resource('dashboardfronts', DashboardFrontController::class);
+        // $server->resource('completedfronts', CompletedFrontController::class); // off: see note below
+        // $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class); // off: see note below
+        // $server->resource('dashboardfronts', DashboardFrontController::class); // off: see note below
         $server->resource('favorites', FavoriteController::class);
         $server->resource('invoicefronts', InvoiceFrontController::class);
         $server->resource('messagefronts', MessageFrontController::class);
         $server->resource('paymentfronts', PaymentFrontController::class);
         $server->resource('reservationfronts', ReservationFrontController::class); // Fixed: ReservationFrontController instead of ReservationFront
         $server->resource('reviewfronts', ReviewFrontController::class);
-        $server->resource('upcomingfronts', UpcomingFrontController::class);
+        // $server->resource('upcomingfronts', UpcomingFrontController::class); // off: see note below
+        // Security: completedfronts, currentlyhostingfronts, dashboardfronts and upcomingfronts
+        // returned every booking / every customer of the platform (names, emails, phones,
+        // addresses, confirmation codes) to any signed-in account, including a new guest
+        // account. Neither the site nor the seller app calls them, so they are switched off.
     });
 
 /*
@@ -428,7 +432,9 @@ Route::prefix('v2')->middleware('public.listings')->group(function () {
     Route::get('blogsdata', [DetailBlogController::class, 'getblogsdata']);
 
     Route::get('checkoutdetails/{category}/{url}', [ReservationFrontController::class, 'getCheckoutDetails']);
-    Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation']);
+    // Rate-limited (see 'bookings' in RouteServiceProvider): without a limit a script could flood
+    // a store with fake bookings that block its calendar and fill its inbox.
+    Route::post('checkout/{category}/{url}', [ReservationFrontController::class, 'createReservation'])->middleware('throttle:bookings');
     // Public like the booking above: guests can book, but "Apply" needed a login (401), so their
     // promo codes were refused. Rate-limited so codes can't be guessed in bulk.
     Route::post('checkout/discount', [ReservationFrontController::class, 'checkDiscount'])->middleware('throttle:20,1');

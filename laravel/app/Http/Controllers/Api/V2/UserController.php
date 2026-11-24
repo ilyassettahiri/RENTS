@@ -37,9 +37,12 @@ class UserController extends JsonApiController
 
     public function index(JsonApiRoute $route, Store $store)
     {
-
-
-
+        // Security: this returned every user's name, email and phone to any signed-in account,
+        // including a newly registered guest. The list of all users is for super-admins only.
+        $authUser = Auth::user();
+        if (!$authUser || !$authUser->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
         $users = User::all();
 
@@ -112,6 +115,13 @@ class UserController extends JsonApiController
 
          // Get the user ID from the route parameters
          $userId = $route->parameter('user')->id;
+
+        // Security: any signed-in account could read any user's email and phone by changing the
+        // ID. Your own profile, or any profile for a super-admin.
+        $authUser = Auth::user();
+        if (!$authUser || ((int) $authUser->id !== (int) $userId && !$authUser->hasRole('super-admin'))) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
 
 

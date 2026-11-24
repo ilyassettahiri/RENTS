@@ -58,5 +58,16 @@ class RouteServiceProvider extends ServiceProvider
 
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+
+        // Creating bookings: generous for real guests, stops scripted floods of fake bookings.
+        // Cloudflare's CF-Connecting-IP is the visitor's address (the server itself only sees
+        // Cloudflare's), so visitors don't share one counter.
+        RateLimiter::for('bookings', function (Request $request) {
+            $visitor = (string) ($request->header('CF-Connecting-IP') ?: $request->ip());
+            return [
+                Limit::perMinute(10)->by('bookings-min:' . $visitor),
+                Limit::perHour(30)->by('bookings-hour:' . $visitor),
+            ];
+        });
     }
 }
