@@ -12,6 +12,10 @@ use LaravelJsonApi\Core\Responses\ErrorResponse;
 use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\WebpEncoder;
 use App\Enums\ItemStatus;
 
 use App\Events\MessageSent;
@@ -447,7 +451,8 @@ class MessageFrontController extends JsonApiController
         // Validate the request data
         $validatedData = $request->validate([
             'body' => 'required|string|max:5000',
-            'attachment' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg|max:2048', // Adjust as needed
+            // Photos only (5 MB). SVG was allowed: it can contain a script, see below.
+            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         // Retrieve the conversation by its ID
@@ -474,8 +479,13 @@ class MessageFrontController extends JsonApiController
 
         // Handle attachment if any
         if ($request->hasFile('attachment')) {
-            $file = $request->file('attachment');
-            $filePath = $file->store('attachments', 'public'); // Save the file in the public disk
+            // Security: the file was stored exactly as sent (SVG allowed) and served from the API's
+            // own domain, so an SVG with a script would have run as rents.ma when opened. Re-encoded
+            // to WebP like every other upload: whatever was hidden in the file is dropped.
+            $image = (new ImageManager(new Driver()))->read($request->file('attachment')->getRealPath());
+            $image->scaleDown(width: 1600);
+            $filePath = 'attachments/' . Str::random(40) . '.webp';
+            Storage::disk('public')->put($filePath, (string) $image->encode(new WebpEncoder(quality: 85)));
             $message->attachment_url = $filePath; // Save the file path in the database
         }
 

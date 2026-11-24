@@ -88,7 +88,7 @@ class UploadController extends Controller
     {
         // Validate the request
         $request->validate([
-            'attachment' => 'required|image|max:600000',
+            'attachment' => 'required|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         // Get the authenticated user
@@ -162,7 +162,7 @@ class UploadController extends Controller
 
 
             $request->validate([
-                'attachment' => 'required|image|max:6000',
+                'attachment' => 'required|mimes:jpg,jpeg,png,webp|max:10240',
             ]);
 
 
@@ -226,8 +226,8 @@ class UploadController extends Controller
 
         // Validate only if the fields are present in the request
         $request->validate([
-            'attachmentpicture' => 'nullable|image|max:6000', // Validate only if attachmentpicture is present
-            'attachmentprofile' => 'nullable|image|max:6000', // Validate only if attachmentprofile is present
+            'attachmentpicture' => 'nullable|mimes:jpg,jpeg,png,webp|max:10240', // Validate only if attachmentpicture is present
+            'attachmentprofile' => 'nullable|mimes:jpg,jpeg,png,webp|max:10240', // Validate only if attachmentprofile is present
         ]);
 
 
@@ -392,7 +392,7 @@ class UploadController extends Controller
 
                 // Validate the files. Ensure 'data.attributes.images' contains an array of files.
                 $request->validate([
-                    'data.attributes.images.*' => 'required|image|max:6000', // Validate each file in the array
+                    'data.attributes.images.*' => 'required|mimes:jpg,jpeg,png,webp|max:10240', // Validate each file in the array
                 ]);
 
 
@@ -425,21 +425,13 @@ class UploadController extends Controller
                         try {
 
 
-                            $imagelarge = $manager->read($file->getRealPath());
-
+                            // The photo is decoded once (it was decoded three times, ~48 MB each for a 12 MP phone
+                            // photo, which could exceed PHP's memory limit): shrink to the largest size, then copy that.
                             $imagexlarge = $manager->read($file->getRealPath());
-
-
-                            $imagesmall = $manager->read($file->getRealPath());
-
-
-
-
-                            $imagelarge->scaleDown(width: 700);
-
                             $imagexlarge->scaleDown(width: 1500);
-
-
+                            $imagelarge = clone $imagexlarge;
+                            $imagelarge->scaleDown(width: 700);
+                            $imagesmall = clone $imagexlarge;
                             $imagesmall->scaleDown(width: 500);
 
 

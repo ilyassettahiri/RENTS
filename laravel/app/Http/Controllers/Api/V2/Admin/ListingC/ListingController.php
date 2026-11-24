@@ -237,7 +237,7 @@ class ListingController extends JsonApiController
             'data.attributes.category' => 'required|string',
             'data.attributes.title' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.images.*' => 'sometimes|image|max:6000000', // Validate images if present
+            'data.attributes.images.*' => 'sometimes|mimes:jpg,jpeg,png,webp|max:10240', // Validate images if present
         ]);
 
 
@@ -264,21 +264,13 @@ class ListingController extends JsonApiController
                     try {
 
 
-                        $imagelarge = $manager->read($file->getRealPath());
-
+                        // The photo is decoded once (it was decoded three times, ~48 MB each for a 12 MP phone
+                        // photo, which could exceed PHP's memory limit): shrink to the largest size, then copy that.
                         $imagexlarge = $manager->read($file->getRealPath());
-
-
-                        $imagesmall = $manager->read($file->getRealPath());
-
-
-
-
-                        $imagelarge->scaleDown(width: 700);
-
                         $imagexlarge->scaleDown(width: 1500);
-
-
+                        $imagelarge = clone $imagexlarge;
+                        $imagelarge->scaleDown(width: 700);
+                        $imagesmall = clone $imagexlarge;
                         $imagesmall->scaleDown(width: 500);
 
 

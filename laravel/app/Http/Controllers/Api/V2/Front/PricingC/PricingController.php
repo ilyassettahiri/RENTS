@@ -88,7 +88,7 @@ class PricingController extends JsonApiController
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:2048', // Validate images if present
         ]);
 
         // Initialize an array to hold the image paths
@@ -158,7 +158,7 @@ class PricingController extends JsonApiController
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048', // Validate images if present
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:2048', // Validate images if present
         ]);
 
         $collection = Collection::findOrFail($route->resourceId());

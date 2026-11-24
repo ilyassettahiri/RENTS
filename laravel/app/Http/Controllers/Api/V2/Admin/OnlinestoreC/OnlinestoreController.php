@@ -122,8 +122,8 @@ class OnlinestoreController extends JsonApiController
             'data.attributes.name' => 'required|string',
             'data.attributes.email' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:6000000', // Validate images if present
-            'data.attributes.profil_picture' => 'sometimes|image|max:6000000', // Validate images if present
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:10240', // Validate images if present
+            'data.attributes.profil_picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:10240', // Validate images if present
 
             'data.attributes.patente_number'  => 'nullable|string|max:255',
             'data.attributes.cin_passport'    => 'nullable|string|max:255',

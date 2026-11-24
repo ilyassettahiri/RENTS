@@ -83,7 +83,7 @@ class CollectionController extends JsonApiController
         $request->validate([
             'data.attributes.name' => 'required|string|max:255',
             'data.attributes.description' => 'nullable|string',
-            'data.attributes.picture' => 'sometimes|image|max:25600',
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:10240',
             'data.attributes.secteur' => 'nullable|string',
             'data.attributes.currency' => 'nullable|string|max:10',
         ]);

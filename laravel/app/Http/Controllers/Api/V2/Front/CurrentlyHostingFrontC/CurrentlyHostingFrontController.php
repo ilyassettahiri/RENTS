@@ -135,7 +135,7 @@ public function index(JsonApiRoute $route, Store $store)
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048',
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $picturerelativePath = null;
@@ -185,7 +185,7 @@ public function index(JsonApiRoute $route, Store $store)
         $request->validate([
             'data.attributes.name' => 'required|string',
             'data.attributes.description' => 'required|string',
-            'data.attributes.picture' => 'sometimes|image|max:2048',
+            'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $collection = Collection::findOrFail($route->resourceId());
