@@ -245,7 +245,10 @@ JsonApiRoute::server('v2')
         // $server->resource('completedfronts', CompletedFrontController::class); // off: see note below
         // $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class); // off: see note below
         // $server->resource('dashboardfronts', DashboardFrontController::class); // off: see note below
-        $server->resource('favorites', FavoriteController::class);
+        // Off: FavoriteController has none of the JSON:API methods (show/store/update/destroy), so
+        // POST /favorites and GET|PATCH|DELETE /favorites/{id} always answered 500. The site and
+        // the store app use the plain routes below (favorite/{category}/{id} toggles, GET favorites).
+        // $server->resource('favorites', FavoriteController::class);
         $server->resource('invoicefronts', InvoiceFrontController::class);
         $server->resource('messagefronts', MessageFrontController::class);
         $server->resource('paymentfronts', PaymentFrontController::class);

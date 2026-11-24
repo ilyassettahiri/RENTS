@@ -43,7 +43,9 @@ class ListingSchema extends Schema
             Str::make('title')->sortable(),
             Str::make('url')->sortable(),
             Str::make('status')->sortable(),
-            BelongsTo::make('user')->serializeUsing(static fn (Relation $relation) => $relation->withoutSelfLink()),
+            // cannotEagerLoad: ?include=user handed any signed-in account the listing owner's name and
+            // account email (listings/{id} is readable by every account). No app uses this include.
+            BelongsTo::make('user')->cannotEagerLoad()->serializeUsing(static fn (Relation $relation) => $relation->withoutSelfLink()),
 
 
             DateTime::make('created_at')
