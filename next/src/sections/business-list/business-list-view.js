@@ -129,7 +129,7 @@ const PRODUCT_SORT_OPTIONS = [
 
 
 
-export default function BusinessListView({ heroTitle }) {
+export default function BusinessListView({ heroTitle, initialStores }) {
   const { t } = useTranslate();
 
   const mobileOpen = useBoolean();
@@ -167,6 +167,9 @@ export default function BusinessListView({ heroTitle }) {
   const { data: initialData, isLoading: isInitialLoading, error: initialError } = useQuery({
     queryKey: ['business' ,searchParamsState, currentPage],
     queryFn: () => CrudService.getSearchBusinessListings(searchParamsState, currentPage),
+    // First page without filters: the page already loaded it on the server (same request). Shown at
+    // once, so the server HTML says "2 résultats" and shows the stores instead of "0 résultats".
+    initialData: currentPage === 1 && Object.keys(searchParamsState).length === 0 ? initialStores || undefined : undefined,
     onError: (error) => {
       console.error('Failed to fetch initial business:', error);
     },
@@ -551,4 +554,5 @@ function applyFilter({ inputData, filters, sortBy, searchParams }) {
 
 BusinessListView.propTypes = {
   heroTitle: PropTypes.string,
+  initialStores: PropTypes.object,
 };

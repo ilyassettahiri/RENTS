@@ -117,7 +117,7 @@ export default async function BusinessListPage() {
       />
 
       {/* Visible hero title as the page's H1 (it was an h4, with the H1 at the bottom) */}
-      <BusinessListView heroTitle="Rental Partners in Morocco" />
+      <BusinessListView heroTitle="Rental Partners in Morocco" initialStores={storesData} />
 
       {/* Server-rendered heading, intro and store links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>

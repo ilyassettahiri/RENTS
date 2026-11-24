@@ -43,101 +43,53 @@ class BusinessController extends JsonApiController
 {
 
 
-    public function index(JsonApiRoute $route, Store $store)
+    /**
+     * GET /api/v2/business: the site's store list (/fr/stores, /en/stores), and the JSON:API
+     * resource "businesslists". It answered 500 on every call of the plain route: the function
+     * required a JSON:API route object, which only the JSON:API route provides. Both are optional
+     * now (the JSON:API route still passes them). Also removed: a favourites block that used an undefined variable (and could not
+     * run anyway, this public route doesn't know who is signed in), and a crash when a store's owner
+     * account is missing. Only approved stores are listed (HidePausedListings::STORE_SCOPE).
+     */
+    public function index(?JsonApiRoute $route = null, ?Store $store = null)
     {
-
-
-        $responseData = Cache::remember('activities_index_data', 60, function () {
-
-
-                $businesslist = Onlinestore::orderBy('created_at', 'desc')->get();
-
-
-
-
-
-
-                $businessData = $businesslist->map(function ($business) {
-                    $user = User::where('id', $business->user_id)->first();
-
-
-                    $storereviews = $business->review()->orderBy('created_at')->get();
-
-                    $totalReviews = $storereviews->count();
-                    $averageRating = $totalReviews > 0 ? $storereviews->avg('rating') : 0;
-
-
-                    return [
-                        'type' => 'business',
-                        'id' => $business->id,
-                        'attributes' => [
-                            'name' => $business->name,
-                            'description' => $business->description,
-                            'city' => $business->city,
-                            'id' => $business->id,
-                            'phone' => $business->phone,
-                            'category' => $business->type,
-
-
-                            'totalReviews' => $totalReviews,
-                            'averageRating' => round($averageRating, 1),
-
-
-                            'url' => $business->url,
-                            'created_at' => $business->created_at,
-                            'picture' => $business->picture,
-
-                            'profile' => $business->profile_picture,
-
-                            'seller' => [
-                                'name' => $user->name,
-                                'id' => $user->id,
-
-                                'profile_image' => $user->profile_image,
-                                'created_at' => $user->created_at->toIso8601String(),
-
-                            ],
-
-
-                        ],
-                    ];
-                });
-
+        $responseData = Cache::remember('business_index_data', 60, function () {
+            $stores = Onlinestore::with('user:id,name,profile_image,created_at')
+                ->withCount('review')
+                ->withAvg('review', 'rating')
+                ->orderByDesc('created_at')
+                ->get();
 
             return [
-                'data' => $businessData,
+                'data' => $stores->map(fn (Onlinestore $business) => [
+                    'type' => 'business',
+                    'id' => $business->id,
+                    'attributes' => [
+                        'name' => (string) $business->name,
+                        // the page filters with .includes() / .toLowerCase(): never null
+                        'description' => (string) $business->description,
+                        'city' => (string) $business->city,
+                        'id' => $business->id,
+                        'phone' => $business->phone,
+                        'category' => $business->type,
+                        'totalReviews' => (int) $business->review_count,
+                        'averageRating' => round((float) ($business->review_avg_rating ?? 0), 1),
+                        'url' => $business->url,
+                        'created_at' => $business->created_at,
+                        'picture' => $business->picture,
+                        'profile' => $business->profile_picture,
+                        'seller' => $business->user ? [
+                            'name' => $business->user->name,
+                            'id' => $business->user->id,
+                            'profile_image' => $business->user->profile_image,
+                            'created_at' => $business->user->created_at?->toIso8601String(),
+                        ] : null,
+                    ],
+                ])->values(),
             ];
         });
 
-
-
-
-
-        $authuser = Auth::user();
-
-
-        $favoriteIds = [];
-
-        if ($authuser) {
-            $favorites = Favoritestore::where('user_id', $authuser->id)->get();
-            $favoriteIds = $favorites->pluck('onlinestore_id')->toArray();
-
-            $responseData['favorites'] = $favoriteCategories;
-
-        }
-
-
-
-
-
-
         return response()->json($responseData);
-
-
-
-
-
-
     }
 
 }
