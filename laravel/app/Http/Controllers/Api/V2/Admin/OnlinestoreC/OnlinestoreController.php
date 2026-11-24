@@ -305,7 +305,21 @@ class OnlinestoreController extends JsonApiController
         $onlinestore->country        = $attrs['country'] ?? null;
         $onlinestore->zip            = $attrs['zip'] ?? null;
         $onlinestore->user_id        = $user->id;
+        // Phase 3A: a new company waits for approval (its listings stay off rents.ma until then).
+        // A super-admin's own store is approved at once and never needs a subscription.
+        if ($user->hasRole('super-admin')) {
+            $onlinestore->admin_status = Onlinestore::APPROVED;
+            $onlinestore->is_verified = true;
+            $onlinestore->approved_at = now();
+            $onlinestore->subscription_status = 'free';
+        } else {
+            $onlinestore->admin_status = Onlinestore::PENDING;
+        }
         $onlinestore->save();
+
+        if (!$onlinestore->isApproved()) {
+            $this->notifyApplication($onlinestore, false);
+        }
 
 
         // Update all listings of the user to have the onlinestore_id set to the newly created store's ID
@@ -457,8 +471,16 @@ class OnlinestoreController extends JsonApiController
         $onlinestore->country = $country;
         $onlinestore->zip = $zip;
         $onlinestore->description = $description;
-
+        // A rejected company that updates its details applies again.
+        $resubmitted = $onlinestore->admin_status === Onlinestore::REJECTED;
+        if ($resubmitted) {
+            $onlinestore->admin_status = Onlinestore::PENDING;
+        }
         $onlinestore->save();
+
+        if ($resubmitted) {
+            $this->notifyApplication($onlinestore, true);
+        }
 
 
 
@@ -571,4 +593,25 @@ class OnlinestoreController extends JsonApiController
 
 
 
+
+    /**
+     * Phase 3A: tell the super-admins a store waits for review, and (first time) tell the company
+     * its application was received. A mail problem never blocks saving the store.
+     */
+    private function notifyApplication(Onlinestore $store, bool $resubmitted): void
+    {
+        try {
+            foreach (User::role('super-admin')->get() as $admin) {
+                if ($admin->email) {
+                    \Illuminate\Support\Facades\Mail::to($admin->email)->send(new \App\Mail\StoreReviewMail($store, 'admin_new', $admin, $resubmitted));
+                }
+            }
+            $to = $store->email ?: optional($store->user)->email;
+            if (!$resubmitted && $to) {
+                \Illuminate\Support\Facades\Mail::to($to)->send(new \App\Mail\StoreReviewMail($store, 'received'));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Store application mail failed', ['store' => $store->id, 'error' => $e->getMessage()]);
+        }
+    }
 }

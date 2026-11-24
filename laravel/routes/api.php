@@ -289,6 +289,12 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('customers/{id}/status', [CustomerController::class, 'updateStatus']);
     Route::patch('reviews/{id}/status', [ReviewController::class, 'updateStatus']);
     Route::patch('stores/{id}/status', [OnlinestoreController::class, 'updateStatus']);
+
+    // Phase 3A: store approval (super-admin only, checked in the controller)
+    Route::get('admin/stores', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'index']);
+    Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);
+    Route::post('admin/stores/{id}/reject', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'reject']);
+    Route::post('admin/stores/{id}/suspend', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'suspend']);
     Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
 
     // Destructive Actions

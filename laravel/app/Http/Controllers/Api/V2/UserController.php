@@ -152,6 +152,8 @@ class UserController extends JsonApiController
 
             // Check if the user has an associated store
         $hasStore = $user->onlinestore()->exists();
+        // Phase 3A: approval / subscription state of the account's store (store app banner)
+        $ownStore = $hasStore ? $user->onlinestore()->first(['id', 'admin_status', 'rejection_reason', 'subscription_status', 'subscription_ends_at']) : null;
 
         // Prepare the roles data for inclusion
         $rolesIncluded = $user->roles->map(function ($role) {
@@ -192,6 +194,12 @@ class UserController extends JsonApiController
                     'created_at' => $user->created_at,
                     'updated_at' => $user->updated_at,
                     'has_store' => $hasStore,
+                    // store app: show the super-admin screens (store applications)
+                    'is_super_admin' => $user->hasRole('super-admin'),
+                    'store_status' => $ownStore?->admin_status,
+                    'store_rejection_reason' => $ownStore?->rejection_reason,
+                    'store_subscription_status' => $ownStore?->subscription_status,
+                    'store_subscription_ends_at' => $ownStore?->subscription_ends_at?->toIso8601String(),
                 ],
                 'relationships' => [
                     'roles' => [

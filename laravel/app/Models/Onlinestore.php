@@ -109,6 +109,29 @@ use App\Models\Velo  ;
 
 class Onlinestore extends Model
 {
+    /**
+     * Approval (admin_status): a new company's store starts "pending_review"; its listings stay off
+     * rents.ma until a super-admin approves it (HidePausedListings::STORE_SCOPE).
+     */
+    public const APPROVED = 'approved';
+    public const PENDING = 'pending_review';
+    public const REJECTED = 'rejected';
+    public const SUSPENDED = 'suspended';
+
+    /** Free month given at approval (subscription_status "trial"). */
+    public const TRIAL_DAYS = 30;
+
+    protected $casts = [
+        'approved_at' => 'datetime',
+        'subscription_ends_at' => 'datetime',
+        'is_verified' => 'boolean',
+    ];
+
+    public function isApproved(): bool
+    {
+        return $this->admin_status === self::APPROVED;
+    }
+
 
 
    protected $guarded = ['id', 'created_at', 'updated_at'];

@@ -81,7 +81,9 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
 
 
     public function onlinestore(): \Illuminate\Database\Eloquent\Relations\HasOne {
-        return $this->hasOne(Onlinestore::class);
+        // Always the account's own store, approved or not (public pages hide unapproved stores
+        // from store lists, not from a booking's or a listing's details).
+        return $this->hasOne(Onlinestore::class)->withoutGlobalScope(\App\Http\Middleware\HidePausedListings::STORE_SCOPE);
     }
 
 

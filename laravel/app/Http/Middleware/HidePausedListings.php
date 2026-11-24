@@ -3,9 +3,11 @@
 namespace App\Http\Middleware;
 
 use App\Models\Listing;
+use App\Models\Onlinestore;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * On public routes, hide listings a seller has paused (status not in Listing::PUBLIC_STATUSES)
@@ -16,15 +18,32 @@ use Illuminate\Http\Request;
  * A listing's own page and the checkout look the listing up with
  * withoutGlobalScope(HidePausedListings::SCOPE), so a paused listing's page still opens
  * (old links, Google) and says it is unavailable, and booking it is refused clearly.
+ *
+ * STORE_SCOPE (phase 3A): listings of a store that isn't approved yet (a new company waiting for
+ * review, or a rejected / suspended one) and the store itself are left out of public pages too.
+ * Listing pages keep this scope, so such a listing answers 404 rather than "unavailable": it was
+ * never public. Bookings still show their listing (Reservation::listing ignores both scopes).
  */
 class HidePausedListings
 {
     public const SCOPE = 'publicly_visible';
+    public const STORE_SCOPE = 'store_approved';
 
     public function handle(Request $request, Closure $next)
     {
         Listing::addGlobalScope(self::SCOPE, function (Builder $query) {
             $query->whereIn($query->getModel()->getTable() . '.status', Listing::PUBLIC_STATUSES);
+        });
+
+        Listing::addGlobalScope(self::STORE_SCOPE, function (Builder $query) {
+            $query->whereIn(
+                $query->getModel()->getTable() . '.onlinestore_id',
+                DB::table('onlinestores')->select('id')->where('admin_status', Onlinestore::APPROVED)
+            );
+        });
+
+        Onlinestore::addGlobalScope(self::STORE_SCOPE, function (Builder $query) {
+            $query->where($query->getModel()->getTable() . '.admin_status', Onlinestore::APPROVED);
         });
 
         return $next($request);

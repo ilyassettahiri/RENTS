@@ -29,7 +29,11 @@ class Reservation extends Model
     public function listing(): belongsTo {
 
         // withTrashed: a past booking keeps showing its listing after the listing is deleted.
-        return $this->belongsTo(Listing::class)->withTrashed();
+        // and ignores the public-page filters: a booking keeps showing its listing even when the
+        // listing is paused or its store is suspended (thank-you page, emails).
+        return $this->belongsTo(Listing::class)->withTrashed()
+            ->withoutGlobalScope(\App\Http\Middleware\HidePausedListings::SCOPE)
+            ->withoutGlobalScope(\App\Http\Middleware\HidePausedListings::STORE_SCOPE);
 
     }
 

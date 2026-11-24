@@ -76,7 +76,15 @@ class Listing extends Model
 
     public function isPubliclyVisible(): bool
     {
-        return in_array($this->status, self::PUBLIC_STATUSES, true);
+        return in_array($this->status, self::PUBLIC_STATUSES, true) && $this->storeIsApproved();
+    }
+
+    /** The listing's store is approved (a new company's listings wait for approval). */
+    public function storeIsApproved(): bool
+    {
+        return $this->onlinestore_id
+            && \Illuminate\Support\Facades\DB::table('onlinestores')->where('id', $this->onlinestore_id)
+                ->where('admin_status', Onlinestore::APPROVED)->exists();
     }
 
 

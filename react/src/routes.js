@@ -130,6 +130,8 @@ const Paymentsettings = lazyPage(() => import("admin/finance/payment-settings"))
   // Onlinestore
 const CreateStore = lazyPage(() => import("admin/store/create-store"));
 const DetailStore = lazyPage(() => import("admin/store/detail-store"));
+// Super-admin only (the sidebar hides it for others; the server refuses them too)
+const StoreApplications = lazyPage(() => import("admin/store/applications"));
 const Plan = lazyPage(() => import("admin/store/plan"));
 
 
@@ -589,6 +591,12 @@ const routes = [
         key: "detail-store",
         route: "/store/detail-store",
         component: <DetailStore />,
+      },
+      {
+        name: "Store applications",
+        key: "store-applications",
+        route: "/store/applications",
+        component: <StoreApplications />,
       },
       // {
       //   name: "Plan",

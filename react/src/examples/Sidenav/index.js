@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useLocation, NavLink } from "react-router-dom";
 import PropTypes from "prop-types";
 
@@ -21,7 +21,7 @@ import SidenavItem from "examples/Sidenav/SidenavItem";
 import SidenavRoot from "examples/Sidenav/SidenavRoot";
 
 // Soft UI Dashboard PRO React context
-import { useSoftUIController, setMiniSidenav } from "context";
+import { useSoftUIController, setMiniSidenav, AuthContext } from "context";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 const brand = `${imagePath}/logo-ct.png`;
@@ -39,6 +39,7 @@ function Sidenav({
   
   ...rest 
 }) {
+  const { user: authUser } = useContext(AuthContext);
   const { t } = useTranslation();
   const location = useLocation();
   const { pathname } = location;
@@ -102,6 +103,9 @@ function Sidenav({
     }
   };
   
+  // Super-admin screens (Store applications) are hidden for everyone else.
+  const isSuperAdmin = Boolean(authUser?.attributes?.is_super_admin);
+
   const filteredRoutes = routes.map((route) => {
     if (route.key === "store" && route.collapse) {
       return {
@@ -109,6 +113,7 @@ function Sidenav({
         collapse: route.collapse.filter((r) => {
           if (r.key === "create-store" && hasStore) return false;
           if (r.key === "detail-store" && !hasStore) return false;
+          if (r.key === "store-applications" && !isSuperAdmin) return false;
           return true;
         }),
       };

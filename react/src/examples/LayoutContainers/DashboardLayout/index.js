@@ -1,5 +1,8 @@
 import { useState, useEffect, useContext, useMemo } from "react";
 import { Outlet } from 'react-router-dom';
+import { useTranslation } from "react-i18next";
+import Alert from "@mui/material/Alert";
+import SoftTypography from "components/SoftTypography";
 import routes from "routes";
 
 import CrudService from "services/cruds-service";
@@ -16,6 +19,7 @@ function DashboardLayout() {
   const [controller] = useSoftUIController();
   const { miniSidenav } = controller;
   const authContext = useContext(AuthContext);
+  const { t } = useTranslation();
 
   // Consolidated Fleet Statistics State
   const [metrics, setMetrics] = useState({
@@ -97,6 +101,20 @@ function DashboardLayout() {
         reservationCompleted={metrics.reservationCompleted}
       />
       
+      {/* Phase 3A: the store's approval state (listings stay off rents.ma until approved) */}
+      {profileData?.attributes?.store_status && profileData.attributes.store_status !== "approved" && (
+        <Alert severity={profileData.attributes.store_status === "pending_review" ? "info" : "warning"} sx={{ mt: 2 }}>
+          <SoftTypography variant="button" color="dark" fontWeight="regular">
+            {profileData.attributes.store_status === "pending_review" &&
+              t("Your store is under review. You can already add your listings: they will appear on rents.ma as soon as we approve your store, usually within 24 hours.")}
+            {profileData.attributes.store_status === "rejected" &&
+              `${t("Your store needs changes before it can be approved.")} ${profileData.attributes.store_rejection_reason ? `${t("Reason:")} ${profileData.attributes.store_rejection_reason}. ` : ""}${t("Update your store details to apply again.")}`}
+            {profileData.attributes.store_status === "suspended" &&
+              `${t("Your store is suspended: your listings are not visible on rents.ma. Bookings already made are kept.")} ${profileData.attributes.store_rejection_reason ? `${t("Reason:")} ${profileData.attributes.store_rejection_reason}` : ""}`}
+          </SoftTypography>
+        </Alert>
+      )}
+
       <Outlet />
       
       <Footer />
