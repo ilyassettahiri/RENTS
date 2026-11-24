@@ -49,7 +49,21 @@ class TourController extends JsonApiController
 
 
 
-   public function index(JsonApiRoute $route, Store $store)
+   // Plain route GET /api/v2/<name>: it required a JSON:API route object, so every call answered
+
+
+
+
+
+
+   // 500. Optional now (a JSON:API route would still pass them).
+
+
+
+
+
+
+   public function index(?JsonApiRoute $route = null, ?Store $store = null)
     {
         $authuser = Auth::user();
 

@@ -51,7 +51,11 @@ class MessageFrontController extends JsonApiController
 
 
 
-    public function getConversations(JsonApiRoute $route, Store $store)
+    // GET /api/v2/chat/conversations (the site's chat screen). It answered 500 on every call: it
+    // required a JSON:API route object on a plain route. Also: no conversations returned
+    // "data": null (the site does data.map), and a conversation whose other account is gone
+    // crashed the whole list.
+    public function getConversations(?JsonApiRoute $route = null, ?Store $store = null)
     {
         $authuser = Auth::user();
 
@@ -65,9 +69,12 @@ class MessageFrontController extends JsonApiController
 
             if ($conversations->isEmpty()) {
                 return response()->json([
-                    'data' => null, // Return null when there are no conversations
+                    'data' => [], // empty list (was null, which broke the site's chat screen)
                 ]);
             }
+
+        // skip conversations whose other account no longer exists
+        $conversations = $conversations->filter(fn ($c) => ($c->sender_id === $authuser->id ? $c->getReceiver() : $c->getSender()) !== null);
 
         $conversationsData = $conversations->map(function ($conversation) use ($authuser) {
             // Check if the auth user is the sender or the receiver
@@ -143,7 +150,7 @@ class MessageFrontController extends JsonApiController
 
         // Ensure JSON:API compliance
         return response()->json([
-            'data' => $conversationsData,
+            'data' => $conversationsData->values(), // a list even after skipping some
         ]);
     }
 
