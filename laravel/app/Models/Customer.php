@@ -5,6 +5,7 @@ namespace App\Models;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -18,6 +19,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Customer extends Model
 {
+    // "Delete" hides a customer (deleted_at) so their bookings stay intact.
+    use SoftDeletes;
+
        protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
@@ -31,7 +35,7 @@ class Customer extends Model
    // ✅ Centralized Listing Link
     public function listing(): BelongsTo
     {
-        return $this->belongsTo(Listing::class);
+        return $this->belongsTo(Listing::class)->withTrashed();
     }
 
     public function scopeName(Builder $query, string $value): Builder

@@ -28,7 +28,8 @@ class Reservation extends Model
 
     public function listing(): belongsTo {
 
-        return $this->belongsTo(Listing::class);
+        // withTrashed: a past booking keeps showing its listing after the listing is deleted.
+        return $this->belongsTo(Listing::class)->withTrashed();
 
     }
 
@@ -76,7 +77,7 @@ class Reservation extends Model
     // The localized CRM customer record for that specific shop
     public function customer()
     {
-        return $this->belongsTo(Customer::class, 'customer_id');
+        return $this->belongsTo(Customer::class, 'customer_id')->withTrashed();
     }
 
 

@@ -56,7 +56,8 @@ class Review extends Model
    // ✅ Centralized Listing Link
     public function listing(): BelongsTo
     {
-        return $this->belongsTo(Listing::class);
+        // withTrashed: a review keeps showing its listing after the listing is deleted.
+        return $this->belongsTo(Listing::class)->withTrashed();
     }
 
     public function reservation(): BelongsTo {

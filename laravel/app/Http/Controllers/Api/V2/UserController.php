@@ -32,6 +32,23 @@ use App\Models\Onlinestore;
 
 class UserController extends JsonApiController
 {
+    /**
+     * JSON:API hook before DELETE /users/{id}. Super-admins skip policies (Gate::before), so the
+     * rule lives here: an account with bookings can't be deleted (the database refuses since phase 1,
+     * which used to surface as a server error). Deactivate it instead.
+     */
+    public function deleting(User $user, $request)
+    {
+        if (\App\Models\Reservation::where('user_id', $user->id)->orWhere('seller_id', $user->id)->exists()) {
+            return ErrorResponse::make(Error::fromArray([
+                'status' => '409',
+                'title' => 'Conflict',
+                'detail' => "This account has bookings and can't be deleted. Deactivate it instead.",
+            ]));
+        }
+        return null;
+    }
+
 
 
 

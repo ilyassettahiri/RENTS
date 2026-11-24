@@ -372,7 +372,6 @@
   "Your email is not verified. Please check your inbox.": "Votre e-mail n'est pas vérifié. Consultez votre boîte de réception.",
   "Verify now": "Vérifier maintenant",
   "Delete listings?": "Supprimer les annonces ?",
-  "Selected: {{count}}. They and their photos will be deleted for good. This cannot be undone.": "Sélection : {{count}}. Elles seront supprimées définitivement avec leurs photos. Action irréversible.",
   "Delete collections?": "Supprimer les collections ?",
   "Selected: {{count}}. The listings in them are kept. This cannot be undone.": "Sélection : {{count}}. Les annonces qu'elles contiennent sont conservées. Action irréversible.",
   "Delete discounts?": "Supprimer les réductions ?",
@@ -1039,5 +1038,8 @@
   "Enter an email or a phone number.": "Saisissez un e-mail ou un numéro de téléphone.",
   "Start with “{{title}}”: listings with several photos get far more bookings.": "Commencez par « {{title}} » : les annonces avec plusieurs photos reçoivent beaucoup plus de réservations.",
   "Add photos": "Ajouter des photos",
-  "Booking cancelled by the customer": "Réservation annulée par le client"
+  "Booking cancelled by the customer": "Réservation annulée par le client",
+  "Selected: {{count}}. They disappear from your store and rents.ma. Their past bookings and reviews are kept.": "Sélection : {{count}}. Elles disparaissent de votre boutique et de rents.ma. Leurs réservations passées et leurs avis sont conservés.",
+  "Selected: {{count}}. They leave your customer list. Their bookings are kept, and a customer who books again comes back.": "Sélection : {{count}}. Ils quittent votre liste de clients. Leurs réservations sont conservées, et un client qui réserve à nouveau réapparaît.",
+  "This listing has {{count}} upcoming or active bookings: cancel or complete them first, or pause the listing instead.": "Cette annonce a {{count}} réservation(s) à venir ou en cours : annulez-les ou terminez-les d'abord, ou mettez l'annonce en pause."
 }

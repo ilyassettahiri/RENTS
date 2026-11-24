@@ -106,7 +106,7 @@ function ListCustomer() {
     run: (id) => CrudService.deleteCustomer(id),
     queryKey: ['customers'],
     title: 'Delete customers?',
-    content: 'Selected: {{count}}. This cannot be undone.',
+    content: 'Selected: {{count}}. They leave your customer list. Their bookings are kept, and a customer who books again comes back.',
     confirmLabel: 'Delete',
     successText: 'Deleted: {{count}}',
     errorText: 'Could not delete: {{count}}',

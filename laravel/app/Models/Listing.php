@@ -5,6 +5,7 @@ namespace App\Models;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -17,6 +18,9 @@ use App\Models\Reservation;
 
 class Listing extends Model
 {
+    // "Delete" hides a listing (deleted_at) so its bookings and reviews keep their history.
+    use SoftDeletes;
+
     /**
      * Statuses shown on the public site and open for booking. Any other status (the
      * dashboard's "Pause" sets "inactive") hides the listing from public lists and refuses
@@ -30,6 +34,25 @@ class Listing extends Model
      * range (date -> next day). Same rule on the site: src/utils/price-display.js isPerBooking.
      */
     public const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
+
+    /** Booking statuses that still need the listing: it can't be deleted while one exists. */
+    public const OPEN_BOOKING_STATUSES = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
+
+    public function openBookingsCount(): int
+    {
+        return Reservation::where('listing_id', $this->id)->whereIn('status', self::OPEN_BOOKING_STATUSES)->count();
+    }
+
+    /** Message shown when deletion is refused, or null when the listing can be deleted. */
+    public function deleteBlockedReason(): ?string
+    {
+        $open = $this->openBookingsCount();
+        if ($open === 0) {
+            return null;
+        }
+        return "This listing has {$open} upcoming or active " . ($open === 1 ? 'booking' : 'bookings')
+            . ': cancel or complete ' . ($open === 1 ? 'it' : 'them') . ' first, or pause the listing instead.';
+    }
 
     public function isPerBooking(): bool
     {

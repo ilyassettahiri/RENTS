@@ -107,7 +107,7 @@ function ListListing() {
     run: (id) => CrudService.deleteListing(id),
     queryKey: ['listings'],
     title: 'Delete listings?',
-    content: 'Selected: {{count}}. They and their photos will be deleted for good. This cannot be undone.',
+    content: 'Selected: {{count}}. They disappear from your store and rents.ma. Their past bookings and reviews are kept.',
     confirmLabel: 'Delete',
     successText: 'Deleted: {{count}}',
     errorText: 'Could not delete: {{count}}',

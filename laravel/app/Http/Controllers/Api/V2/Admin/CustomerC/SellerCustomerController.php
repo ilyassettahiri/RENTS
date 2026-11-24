@@ -64,7 +64,9 @@ class SellerCustomerController extends Controller
         $key = $email ? ['seller_id' => $seller->id, 'email' => $email] : ['seller_id' => $seller->id, 'phone' => $data['phone']];
         $existed = Customer::where($key)->exists();
 
-        $customer = Customer::updateOrCreate(
+        // withTrashed + restore: a customer the store deleted (hidden) comes back on a new booking.
+        // Without it, a second row was inserted and the unique (user_id, seller_id) rule failed the request.
+        $customer = Customer::withTrashed()->updateOrCreate(
             $key,
             array_filter([
                 'user_id'     => $user->id,
@@ -77,6 +79,9 @@ class SellerCustomerController extends Controller
                 'status'      => 'active',
             ], fn ($v) => $v !== null)
         );
+        if ($customer->trashed()) {
+            $customer->restore();
+        }
 
         return response()->json([
             'data' => ['type' => 'customers', 'id' => (string) $customer->id, 'attributes' => ['existed' => $existed]],

@@ -97,7 +97,9 @@ class SellerReservationController extends Controller
 
         // The seller's customer record: by email, or by phone when there is none (so two
         // customers without email are not merged into one)
-        $customer = Customer::updateOrCreate(
+        // withTrashed + restore: a customer the store deleted (hidden) comes back on a new booking.
+        // Without it, a second row was inserted and the unique (user_id, seller_id) rule failed the request.
+        $customer = Customer::withTrashed()->updateOrCreate(
             $email ? ['seller_id' => $seller->id, 'email' => $email] : ['seller_id' => $seller->id, 'phone' => $data['phone']],
             array_filter([
                 'user_id'     => $user->id,
@@ -110,6 +112,9 @@ class SellerReservationController extends Controller
                 'status'      => 'active',
             ], fn ($v) => $v !== null)
         );
+        if ($customer->trashed()) {
+            $customer->restore();
+        }
 
         $reservationData = [
             'seller_id'        => $seller->id,

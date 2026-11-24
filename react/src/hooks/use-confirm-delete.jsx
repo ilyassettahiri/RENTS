@@ -50,7 +50,15 @@ export function useConfirmDelete({
     const failed = results.length - done;
 
     if (done) toast.success(t(successText, { count: done }));
-    if (failed) toast.error(t(errorText, { count: failed }));
+    if (failed) {
+      // The server says why it refused (e.g. a listing with upcoming bookings): show that reason.
+      const reason = results.find((r) => r.status === "rejected" && r.reason?.code)?.reason;
+      const why =
+        reason?.code === "open_bookings"
+          ? t("This listing has {{count}} upcoming or active bookings: cancel or complete them first, or pause the listing instead.", { count: reason.count })
+          : null;
+      toast.error(why ? `${t(errorText, { count: failed })}. ${why}` : t(errorText, { count: failed }));
+    }
 
     await queryClient.invalidateQueries({ queryKey });
     setBusy(false);

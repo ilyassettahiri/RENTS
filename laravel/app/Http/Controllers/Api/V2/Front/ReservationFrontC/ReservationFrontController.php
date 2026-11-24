@@ -438,7 +438,9 @@ class ReservationFrontController extends Controller
         $checkout_id = Str::random(30);
 
         // 👥 5. Synchronize or create customer profile bound to vendor workspace (seller_id)
-        $customer = Customer::updateOrCreate(
+        // withTrashed + restore: a customer the store deleted (hidden) comes back on a new booking.
+        // Without it, a second row was inserted and the unique (user_id, seller_id) rule failed the request.
+        $customer = Customer::withTrashed()->updateOrCreate(
             [
                 'seller_id' => $sellerId,
                 'email'     => $validatedData['email'],
@@ -461,6 +463,9 @@ class ReservationFrontController extends Controller
                 'gender'      => $validatedData['gender'] ?? null,
             ], fn ($v) => $v !== null && $v !== '')
         );
+        if ($customer->trashed()) {
+            $customer->restore();
+        }
 
         // 📝 6. Establish reservation record
         $reservationData = [

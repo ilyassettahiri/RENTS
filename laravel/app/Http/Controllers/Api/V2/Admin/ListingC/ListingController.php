@@ -200,9 +200,12 @@ class ListingController extends JsonApiController
         // Trim leading or trailing hyphens
         $url = trim($title, '-');
 
-        // Append a unique number to ensure uniqueness
-        $uniqueNumber = rand(1000, 9999);
-        $url .= '-' . $uniqueNumber;
+        // Append a number, retrying while the address is taken (hidden listings included: their
+        // address stays reserved, the database's unique rule would refuse it).
+        $base = $url;
+        do {
+            $url = $base . '-' . random_int(1000, 99999);
+        } while (Listing::withTrashed()->where('url', $url)->exists());
 
         return $url;
     }
@@ -3208,34 +3211,14 @@ class ListingController extends JsonApiController
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
-        // 2. Loop through and delete physical files from DigitalOcean Spaces using the new relation name
-        $images = $listing->listingsimg;
-        if ($images && $images->isNotEmpty()) {
-            foreach ($images as $image) {
-                if ($image->picture) {
-                    Storage::disk('spaces')->delete('storage/listinglarge/' . $image->picture);
-                }
-                if ($image->picturesmall) {
-                    Storage::disk('spaces')->delete('storage/listingsmall/' . $image->picturesmall);
-                }
-                if (isset($image->picturesxlarge) && $image->picturesxlarge) {
-                    Storage::disk('spaces')->delete('storage/listingxlarge/' . $image->picturesxlarge);
-                }
-            }
-
-            // 3. Purge image rows from your polymorphic/global media table
-            $listing->listingsimg()->delete();
+        // 2. Refuse while bookings still need it (the customer is coming or the vehicle is out).
+        if ($reason = $listing->deleteBlockedReason()) {
+            return response()->json(['message' => $reason, 'code' => 'open_bookings', 'count' => $listing->openBookingsCount()], 409);
         }
 
-        // 4. Delete related system data if applicable (e.g., reservations, reviews)
-        // If your database uses onDelete('cascade') migrations for these relationships, you can skip this step.
-        if (method_exists($listing, 'reservation')) {
-            $listing->reservation()->delete();
-        }
-        // all of the listing's reviews (review() only returns the published ones)
-        \App\Models\Review::where('listing_id', $listing->id)->delete();
-
-        // 5. Delete the main listing row itself
+        // 3. Hide the listing (soft delete). Its photos, bookings and reviews are kept on purpose:
+        //    past bookings, invoices, finance totals and reviews keep pointing to it. Before, this
+        //    erased every booking and review of the listing.
         $listing->delete();
 
         return response()->json(['message' => 'Listing deleted successfully'], 200);

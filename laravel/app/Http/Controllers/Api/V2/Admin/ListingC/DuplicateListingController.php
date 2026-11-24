@@ -108,7 +108,7 @@ class DuplicateListingController extends Controller
         $base = trim(preg_replace('/-+/', '-', preg_replace('/[^a-z0-9\p{L}]+/u', '-', mb_strtolower($title, 'UTF-8'))), '-') ?: 'listing';
         do {
             $url = $base . '-' . random_int(1000, 99999);
-        } while (Listing::where('url', $url)->exists());
+        } while (Listing::withTrashed()->where('url', $url)->exists()); // hidden listings keep their address
         return $url;
     }
 }

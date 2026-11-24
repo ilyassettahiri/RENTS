@@ -37,6 +37,13 @@ class ListingPolicy
     public function delete(User $user, ?Listing $listing = null): Response|bool
     {
         // Owner (or super-admin) only: see ChecksOwnership.
-        return $this->ownerOrAdmin($user, $listing, 'delete listings', ['user_id']);
+        if (!$this->ownerOrAdmin($user, $listing, 'delete listings', ['user_id'])) {
+            return false;
+        }
+        // Not while bookings still need it (same rule as ListingController::deleteListing).
+        if ($listing && ($reason = $listing->deleteBlockedReason())) {
+            return Response::denyWithStatus(409, $reason);
+        }
+        return true;
     }
 }

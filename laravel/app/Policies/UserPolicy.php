@@ -38,8 +38,16 @@ class UserPolicy
         return $user->can('edit users');
     }
 
-    public function delete(User $user): Response|bool
+    public function delete(User $user, ?User $model = null): Response|bool
     {
-        return $user->can('delete users');
+        if (!$user->can('delete users')) {
+            return false;
+        }
+        // Accounts with booking history can't be deleted (the database refuses too, since phase 1):
+        // the bookings, reviews and store's customer records would lose who they belong to.
+        if ($model && \App\Models\Reservation::where('user_id', $model->id)->orWhere('seller_id', $model->id)->exists()) {
+            return Response::denyWithStatus(409, 'This account has bookings and can\'t be deleted. Deactivate it instead.');
+        }
+        return true;
     }
 }
