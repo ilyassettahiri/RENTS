@@ -298,8 +298,36 @@ class ReservationController extends JsonApiController
         $status = $request->input('status');
         $previousStatus = $reservation->status;
 
-        $reservation->status = $status;
-        $reservation->save();
+        // Bringing back a canceled / rejected / completed booking (to upcoming, active...) takes
+        // its dates again: refuse if another booking of the listing took them meanwhile. Before,
+        // this could double-book a vehicle. Same lock and rule as checkout and manual bookings.
+        $blocking = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
+        $reopening = in_array($status, $blocking, true) && !in_array($previousStatus, $blocking, true);
+
+        $saved = \Illuminate\Support\Facades\DB::transaction(function () use ($reservation, $status, $reopening, $blocking) {
+            if ($reopening) {
+                \App\Models\Listing::withTrashed()->whereKey($reservation->listing_id)->lockForUpdate()->first();
+                $taken = Reservation::where('listing_id', $reservation->listing_id)
+                    ->where('id', '!=', $reservation->id)
+                    ->whereIn('status', $blocking)
+                    ->where('reservationstart', '<', Carbon::parse($reservation->reservationsend)->format('Y-m-d H:i:s'))
+                    ->where('reservationsend', '>', Carbon::parse($reservation->reservationstart)->format('Y-m-d H:i:s'))
+                    ->exists();
+                if ($taken) {
+                    return false;
+                }
+            }
+            $reservation->status = $status;
+            $reservation->save();
+            return true;
+        });
+
+        if (!$saved) {
+            return response()->json([
+                'message' => 'Another booking already has this listing for some of these dates, so this booking can\'t be reopened. Change its dates first.',
+                'code' => 'dates_unavailable',
+            ], 409);
+        }
 
         // Rental done: thank the customer and ask for a review (once: only when the status changes
         // to completed and the booking has no review yet). Queued; a mail problem never blocks

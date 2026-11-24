@@ -25,6 +25,7 @@ import Divider from "@mui/material/Divider";
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
 import { useTranslation } from 'react-i18next';
+import { toast } from "components/snackbar";
 import SoftTypography from "components/SoftTypography";
 
 // Soft UI Dashboard PRO React example components
@@ -96,6 +97,8 @@ function DetailUpcoming() {
       
     } catch (error) {
       console.error(`Error updating reservation status to ${newStatus}:`, error);
+      // e.g. reopening a booking whose dates another booking took meanwhile (server answers 409)
+      toast.error(error?.message ? t(error.message) : t("The status could not be changed. Please try again."));
     }
   };
 
