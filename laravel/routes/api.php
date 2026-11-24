@@ -295,6 +295,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);
     Route::post('admin/stores/{id}/reject', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'reject']);
     Route::post('admin/stores/{id}/suspend', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'suspend']);
+    // Phase 3B: subscription payment received (bank transfer / cash)
+    Route::post('admin/stores/{id}/payments', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'recordPayment']);
     Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
 
     // Destructive Actions

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api\V2\Admin\OnlinestoreC;
 
 use App\Http\Controllers\Controller;
 use App\Mail\StoreReviewMail;
+use App\Mail\SubscriptionMail;
+use App\Models\Payment;
 use App\Models\Onlinestore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +19,10 @@ use Illuminate\Support\Facades\Mail;
  *   POST admin/stores/{id}/reject   {reason}  rejected; the company can update and resubmit
  *   POST admin/stores/{id}/suspend  {reason}  suspended; listings hidden, bookings kept
  * Each decision emails the company in its language (StoreReviewMail).
+ *
+ * Phase 3B:
+ *   POST admin/stores/{id}/payments {amount, method, reference?, months}  record a payment
+ *        (bank transfer / cash); extends the paid month, emails the company (SubscriptionMail).
  */
 class StoreApprovalController extends Controller
 {
@@ -35,7 +41,8 @@ class StoreApprovalController extends Controller
         $statuses = [Onlinestore::PENDING, Onlinestore::APPROVED, Onlinestore::REJECTED, Onlinestore::SUSPENDED];
         $request->validate(['status' => 'nullable|in:' . implode(',', $statuses)]);
 
-        $stores = Onlinestore::with('user:id,name,first_name,last_name,email,phone_number,created_at')
+        $stores = Onlinestore::with(['user:id,name,first_name,last_name,email,phone_number,created_at',
+                'payments' => fn ($q) => $q->latest()->limit(50)])
             ->when($request->filled('status'), fn ($q) => $q->where('admin_status', $request->input('status')))
             // waiting applications first, then newest
             ->orderByRaw("admin_status = ? desc", [Onlinestore::PENDING])
@@ -68,6 +75,15 @@ class StoreApprovalController extends Controller
                     'approved_at' => $s->approved_at?->toIso8601String(),
                     'subscription_status' => $s->subscription_status,
                     'subscription_ends_at' => $s->subscription_ends_at?->toIso8601String(),
+                    'subscription_stage' => $s->subscriptionStage(),
+                    'hidden_from' => $s->subscription_status === Onlinestore::FREE ? null : $s->hiddenFrom()?->toIso8601String(),
+                    'payments' => $s->payments->take(5)->map(fn ($p) => [
+                        'id' => (string) $p->id,
+                        'amount' => (float) $p->amount,
+                        'method' => $p->payment_method,
+                        'reference' => $p->transaction_id,
+                        'created_at' => $p->created_at?->toIso8601String(),
+                    ])->values(),
                     'listings_count' => (int) ($listingCounts[$s->id] ?? 0),
                     'created_at' => $s->created_at?->toIso8601String(),
                     'owner' => $s->user ? [
@@ -98,7 +114,7 @@ class StoreApprovalController extends Controller
             $store->approved_at = now();
             if ($store->subscription_status !== 'free' || !$store->subscription_ends_at) {
                 $store->subscription_status = 'trial';
-                $store->subscription_ends_at = now()->addDays(Onlinestore::TRIAL_DAYS)->endOfDay();
+                $store->subscription_ends_at = now()->addDays((int) config('subscription.trial_days', Onlinestore::TRIAL_DAYS))->endOfDay();
             }
         }
         $store->save();
@@ -140,6 +156,77 @@ class StoreApprovalController extends Controller
             'admin_status' => $store->admin_status,
             'rejection_reason' => $store->rejection_reason,
         ]]]);
+    }
+
+    /**
+     * Record a subscription payment received by bank transfer or in cash. The paid month starts
+     * from the current end date when it is still ahead (paying early never loses days), else from
+     * today. Hidden listings come back at once (the public filters read the dates).
+     */
+    public function recordPayment(Request $request, $id)
+    {
+        if ($deny = $this->denyUnlessSuperAdmin($request)) {
+            return $deny;
+        }
+        $data = $request->validate([
+            'amount' => 'required|numeric|min:1|max:100000',
+            'method' => 'required|in:bank_transfer,cash',
+            'reference' => 'nullable|string|max:100|unique:payments,transaction_id',
+            'months' => 'required|integer|min:1|max:12',
+        ], [
+            'reference.unique' => 'A payment with this reference is already recorded.',
+        ]);
+        $store = Onlinestore::with('user')->findOrFail($id);
+
+        if ($store->subscription_status === Onlinestore::FREE) {
+            return response()->json(['message' => 'This store is free: it has no subscription to pay.'], 422);
+        }
+        if (!$store->isApproved() && $store->admin_status !== Onlinestore::SUSPENDED) {
+            return response()->json(['message' => 'Approve the store before recording a payment.'], 422);
+        }
+
+        $payment = DB::transaction(function () use ($store, $data, $request) {
+            $from = $store->subscription_ends_at && $store->subscription_ends_at->isFuture()
+                ? $store->subscription_ends_at->copy()
+                : now();
+            $store->subscription_ends_at = $from->addMonthsNoOverflow((int) $data['months'])->endOfDay();
+            $store->subscription_status = 'active';
+            $store->save();
+
+            $owner = $store->user;
+            return Payment::create([
+                'user_id' => $owner?->id ?? $request->user()->id, // the company paying
+                'seller_id' => null,                               // received by rents.ma
+                'onlinestore_id' => $store->id,
+                'transaction_id' => $data['reference'] ?? null,
+                'payment_method' => $data['method'],
+                'name' => $store->name,
+                'email' => $store->email ?: $owner?->email,
+                'amount' => $data['amount'],
+                'fee_amount' => 0,
+                'net_amount' => $data['amount'],
+                'currency' => 'MAD',
+                'status' => 'succeeded',
+                'admin_status' => 'approved',
+                'payable_type' => Onlinestore::class,
+                'payable_id' => $store->id,
+            ]);
+        });
+
+        $to = $store->email ?: optional($store->user)->email;
+        if ($to) {
+            try {
+                Mail::to($to)->send(new SubscriptionMail($store->fresh(), 'paid', $payment));
+            } catch (\Throwable $e) {
+                Log::warning('Subscription payment mail failed', ['store' => $store->id, 'error' => $e->getMessage()]);
+            }
+        }
+
+        return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => [
+            'subscription_status' => $store->subscription_status,
+            'subscription_ends_at' => $store->subscription_ends_at?->toIso8601String(),
+            'payment_id' => (string) $payment->id,
+        ]]], 201);
     }
 
     private function notifyStore(Onlinestore $store, string $event): void

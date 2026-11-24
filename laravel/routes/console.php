@@ -29,6 +29,11 @@ Schedule::command('reservations:process-statuses')
 
 Schedule::command('reservations:send-pickup-reminders')->dailyAt('08:00');
 
+// Phase 3B: subscription reminders (7 days / 1 day before), overdue and "listings hidden" emails,
+// each sent once (see App\Console\Commands\CheckSubscriptions).
+Schedule::command('subscriptions:check')->dailyAt('09:00')->withoutOverlapping()
+    ->appendOutputTo(storage_path('logs/subscriptions.log'));
+
 // Delete login tokens that expired more than a day ago (logins expire after 30 days, see
 // 'expiration' in config/sanctum.php; before, every login stayed valid forever).
 Schedule::command('sanctum:prune-expired --hours=24')->dailyAt('03:30');

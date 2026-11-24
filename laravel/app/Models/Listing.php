@@ -76,7 +76,15 @@ class Listing extends Model
 
     public function isPubliclyVisible(): bool
     {
-        return in_array($this->status, self::PUBLIC_STATUSES, true) && $this->storeIsApproved();
+        return in_array($this->status, self::PUBLIC_STATUSES, true) && $this->storeIsApproved() && $this->storeSubscriptionLive();
+    }
+
+    /** The store's subscription is paid (or free, or in its grace days): phase 3B. */
+    public function storeSubscriptionLive(): bool
+    {
+        return $this->onlinestore_id && Onlinestore::whereSubscriptionLive(
+            \Illuminate\Support\Facades\DB::table('onlinestores')->where('id', $this->onlinestore_id)
+        )->exists();
     }
 
     /** The listing's store is approved (a new company's listings wait for approval). */

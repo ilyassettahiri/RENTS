@@ -39,11 +39,13 @@ class UserController extends JsonApiController
      */
     public function deleting(User $user, $request)
     {
-        if (\App\Models\Reservation::where('user_id', $user->id)->orWhere('seller_id', $user->id)->exists()) {
+        // (and payments: their history is kept, the database refuses since phase 3B)
+        if (\App\Models\Reservation::where('user_id', $user->id)->orWhere('seller_id', $user->id)->exists()
+            || \App\Models\Payment::where('user_id', $user->id)->orWhere('seller_id', $user->id)->exists()) {
             return ErrorResponse::make(Error::fromArray([
                 'status' => '409',
                 'title' => 'Conflict',
-                'detail' => "This account has bookings and can't be deleted. Deactivate it instead.",
+                'detail' => "This account has bookings or payments and can't be deleted. Deactivate it instead.",
             ]));
         }
         return null;
@@ -154,6 +156,7 @@ class UserController extends JsonApiController
         $hasStore = $user->onlinestore()->exists();
         // Phase 3A: approval / subscription state of the account's store (store app banner)
         $ownStore = $hasStore ? $user->onlinestore()->first(['id', 'admin_status', 'rejection_reason', 'subscription_status', 'subscription_ends_at']) : null;
+        $paying = $ownStore && $ownStore->isApproved() && $ownStore->subscription_status !== \App\Models\Onlinestore::FREE;
 
         // Prepare the roles data for inclusion
         $rolesIncluded = $user->roles->map(function ($role) {
@@ -200,6 +203,11 @@ class UserController extends JsonApiController
                     'store_rejection_reason' => $ownStore?->rejection_reason,
                     'store_subscription_status' => $ownStore?->subscription_status,
                     'store_subscription_ends_at' => $ownStore?->subscription_ends_at?->toIso8601String(),
+                    // Phase 3B: where the store is in its month, for the store app banner
+                    'store_subscription_stage' => $paying ? $ownStore->subscriptionStage() : null,
+                    'store_hidden_from' => $paying ? $ownStore->hiddenFrom()?->toIso8601String() : null,
+                    'subscription_price' => $paying ? (int) config('subscription.price', 200) : null,
+                    'subscription_payment_instructions' => $paying ? config('subscription.payment_instructions.' . ($user->sellerLocale() === 'fr' ? 'fr' : 'en')) : null,
                 ],
                 'relationships' => [
                     'roles' => [

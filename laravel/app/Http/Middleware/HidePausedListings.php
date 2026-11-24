@@ -23,6 +23,11 @@ use Illuminate\Support\Facades\DB;
  * review, or a rejected / suspended one) and the store itself are left out of public pages too.
  * Listing pages keep this scope, so such a listing answers 404 rather than "unavailable": it was
  * never public. Bookings still show their listing (Reservation::listing ignores both scopes).
+ *
+ * Phase 3B: a store whose subscription ended more than the grace days ago is treated like a paused
+ * listing (SCOPE): left out of lists and searches, while its listing pages still open and say
+ * "unavailable" (better for Google than a 404 while the company renews). The store itself leaves
+ * the store lists until it pays.
  */
 class HidePausedListings
 {
@@ -32,7 +37,11 @@ class HidePausedListings
     public function handle(Request $request, Closure $next)
     {
         Listing::addGlobalScope(self::SCOPE, function (Builder $query) {
-            $query->whereIn($query->getModel()->getTable() . '.status', Listing::PUBLIC_STATUSES);
+            $query->whereIn($query->getModel()->getTable() . '.status', Listing::PUBLIC_STATUSES)
+                ->whereIn(
+                    $query->getModel()->getTable() . '.onlinestore_id',
+                    Onlinestore::whereSubscriptionLive(DB::table('onlinestores')->select('onlinestores.id'))
+                );
         });
 
         Listing::addGlobalScope(self::STORE_SCOPE, function (Builder $query) {
@@ -44,6 +53,7 @@ class HidePausedListings
 
         Onlinestore::addGlobalScope(self::STORE_SCOPE, function (Builder $query) {
             $query->where($query->getModel()->getTable() . '.admin_status', Onlinestore::APPROVED);
+            Onlinestore::whereSubscriptionLive($query, $query->getModel()->getTable());
         });
 
         return $next($request);

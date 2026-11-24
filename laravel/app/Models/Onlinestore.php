@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
 use App\Models\Listing;
+use App\Models\Payment;
 use App\Models\Favorite;
 
 use App\Models\Reservation;
@@ -124,12 +125,81 @@ class Onlinestore extends Model
     protected $casts = [
         'approved_at' => 'datetime',
         'subscription_ends_at' => 'datetime',
+        'subscription_notice_for' => 'datetime',
         'is_verified' => 'boolean',
     ];
 
     public function isApproved(): bool
     {
         return $this->admin_status === self::APPROVED;
+    }
+
+    // ---- Phase 3B: subscription (200 DH / month, recorded by the super-admin) ----
+
+    /** Stores that never pay (the owner's own stores). */
+    public const FREE = 'free';
+
+    public static function graceDays(): int
+    {
+        return (int) config('subscription.grace_days', 7);
+    }
+
+    /**
+     * Query condition: the store's listings may be online, subscription-wise. Free stores always;
+     * others until the end of the paid (or free) month plus the grace days. Based on the dates, so
+     * it is right even if the daily check didn't run.
+     */
+    public static function whereSubscriptionLive($query, string $table = 'onlinestores')
+    {
+        return $query->where(function ($q) use ($table) {
+            $q->where($table . '.subscription_status', self::FREE)
+              ->orWhere($table . '.subscription_ends_at', '>=', now()->subDays(self::graceDays()));
+        });
+    }
+
+    public function isSubscriptionLive(): bool
+    {
+        if ($this->subscription_status === self::FREE) {
+            return true;
+        }
+        return $this->subscription_ends_at && $this->subscription_ends_at->gte(now()->subDays(self::graceDays()));
+    }
+
+    /** When the listings get hidden if nothing is paid (end of the month + grace days). */
+    public function hiddenFrom(): ?\Illuminate\Support\Carbon
+    {
+        return $this->subscription_ends_at?->copy()->addDays(self::graceDays());
+    }
+
+    /**
+     * Where the store is in its paid month, for the daily check and the store app:
+     * none | remind_7 | remind_1 | overdue (ended, grace days) | hidden. Free stores: none.
+     */
+    public function subscriptionStage(): string
+    {
+        if ($this->subscription_status === self::FREE || !$this->subscription_ends_at || !$this->isApproved()) {
+            return 'none';
+        }
+        $end = $this->subscription_ends_at;
+        $now = now();
+        if ($now->gte($this->hiddenFrom())) {
+            return 'hidden';
+        }
+        if ($now->gte($end)) {
+            return 'overdue';
+        }
+        if ($now->gte($end->copy()->subDay())) {
+            return 'remind_1';
+        }
+        if ($now->gte($end->copy()->subDays(7))) {
+            return 'remind_7';
+        }
+        return 'none';
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 
 

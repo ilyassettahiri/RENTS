@@ -19,7 +19,7 @@ function DashboardLayout() {
   const [controller] = useSoftUIController();
   const { miniSidenav } = controller;
   const authContext = useContext(AuthContext);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Consolidated Fleet Statistics State
   const [metrics, setMetrics] = useState({
@@ -114,6 +114,38 @@ function DashboardLayout() {
           </SoftTypography>
         </Alert>
       )}
+
+      {/* Phase 3B: subscription (paying stores only; the server sends the stage) */}
+      {(() => {
+        const a = profileData?.attributes || {};
+        const stage = a.store_subscription_stage;
+        if (!stage || stage === "none" || a.store_status !== "approved") return null;
+        const locale = i18n.language === "fr" ? "fr-FR" : "en-GB";
+        const day = (iso) => (iso ? new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) : "");
+        const trial = a.store_subscription_status === "trial";
+        let text = "";
+        if (stage === "remind_7" || stage === "remind_1") {
+          text = trial
+            ? t("Your free month ends on {{date}}. To keep your listings online, pay your subscription ({{price}} DH / month).", { date: day(a.store_subscription_ends_at), price: a.subscription_price })
+            : t("Your subscription ends on {{date}}. To keep your listings online, renew it ({{price}} DH / month).", { date: day(a.store_subscription_ends_at), price: a.subscription_price });
+        } else if (stage === "overdue") {
+          text = t("Payment due: your listings will be hidden on rents.ma on {{date}} if we don't receive your payment ({{price}} DH / month).", { date: day(a.store_hidden_from), price: a.subscription_price });
+        } else if (stage === "hidden") {
+          text = t("Your listings are hidden on rents.ma because the subscription is unpaid. They come back online as soon as your payment is recorded ({{price}} DH / month). Bookings already made are kept.", { price: a.subscription_price });
+        }
+        return (
+          <Alert severity={stage === "hidden" ? "error" : stage === "overdue" ? "warning" : "info"} sx={{ mt: 2 }}>
+            <SoftTypography variant="button" color="dark" fontWeight="regular" display="block">
+              {text}
+            </SoftTypography>
+            {a.subscription_payment_instructions && (
+              <SoftTypography variant="caption" color="dark" display="block" mt={0.5}>
+                {t("How to pay:")} {a.subscription_payment_instructions}
+              </SoftTypography>
+            )}
+          </Alert>
+        );
+      })()}
 
       <Outlet />
       
