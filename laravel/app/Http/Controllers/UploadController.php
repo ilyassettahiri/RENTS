@@ -73,7 +73,9 @@ class UploadController extends Controller
     }
 
 
-    function generateUniqueFileNameListing($category, $extension = 'webp', $city )
+    // All three are always passed (PHP 8 warned on every request: an optional parameter before a
+    // required one; it becomes an error in a future PHP version).
+    function generateUniqueFileNameListing($category, $extension, $city)
     {
 
         $uniqueId = uniqid();
@@ -438,7 +440,7 @@ class UploadController extends Controller
 
 
 
-                            $fileNamelarge = $this->generateUniqueFileNameListing($category, $extension = 'webp', $city);
+                            $fileNamelarge = $this->generateUniqueFileNameListing($category, 'webp', $city);
 
                             $fileNamesmall = str_replace('.webp', 'small.webp', $fileNamelarge);
 

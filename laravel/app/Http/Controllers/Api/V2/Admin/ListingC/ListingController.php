@@ -212,7 +212,9 @@ class ListingController extends JsonApiController
 
 
 
-    function generateUniqueFileName($category, $extension = 'webp', $city )
+    // All three are always passed (PHP 8 warned on every request: an optional parameter before a
+    // required one; it becomes an error in a future PHP version).
+    function generateUniqueFileName($category, $extension, $city)
     {
 
         $uniqueId = uniqid();

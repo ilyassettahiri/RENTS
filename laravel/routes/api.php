@@ -378,7 +378,8 @@ JsonApiRoute::server('v2')
         $server->resource('abouts', AboutController::class)->only('index', 'show');
         $server->resource('articles', ArticleController::class)->only('index', 'show');
         $server->resource('blogs', BlogController::class)->only('index', 'show');
-        $server->resource('contacts', ContactController::class);
+        $server->resource('contacts', ContactController::class)
+            ->middleware(['store' => 'throttle:contact']); // contact form: see RateLimiter 'contact'
         $server->resource('faqs', FaqController::class)->only('index', 'show');
         $server->resource('cancelleds', CancelledController::class)->only('index', 'show');
 

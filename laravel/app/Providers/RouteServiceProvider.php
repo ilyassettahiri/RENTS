@@ -60,13 +60,24 @@ class RouteServiceProvider extends ServiceProvider
         });
 
         // Creating bookings: generous for real guests, stops scripted floods of fake bookings.
-        // Cloudflare's CF-Connecting-IP is the visitor's address (the server itself only sees
-        // Cloudflare's), so visitors don't share one counter.
+        // $request->ip() is the visitor's real address (TrustProxies trusts Cloudflare's ranges).
+        // It used to read the CF-Connecting-IP header directly, which a request sent straight to
+        // the server could fake to dodge the limit.
         RateLimiter::for('bookings', function (Request $request) {
-            $visitor = (string) ($request->header('CF-Connecting-IP') ?: $request->ip());
+            $visitor = (string) $request->ip();
             return [
                 Limit::perMinute(10)->by('bookings-min:' . $visitor),
                 Limit::perHour(30)->by('bookings-hour:' . $visitor),
+            ];
+        });
+
+        // Contact form: each message emails contact@rents.ma at once. It had no limit, so a script
+        // could send thousands (mail quota, the domain's email reputation).
+        RateLimiter::for('contact', function (Request $request) {
+            $visitor = (string) $request->ip();
+            return [
+                Limit::perMinute(3)->by('contact-min:' . $visitor),
+                Limit::perHour(10)->by('contact-hour:' . $visitor),
             ];
         });
     }
