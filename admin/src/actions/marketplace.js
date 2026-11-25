@@ -52,3 +52,50 @@ export const rejectStore = (id, reason) => post(endpoints.admin.reject(id), { re
 export const suspendStore = (id, reason) => post(endpoints.admin.suspend(id), { reason });
 export const recordStorePayment = (id, payment) => post(endpoints.admin.payment(id), payment);
 export const remindStore = (id) => post(endpoints.admin.remind(id));
+
+/** One page of an admin list (bookings, customers, reviews) with its filters. */
+export function useAdminList(path, params) {
+  const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();
+  const url = query ? `${path}?${query}` : path;
+  const { data, isLoading, error } = useSWR(url, fetcher, { ...swrOptions, keepPreviousData: true });
+
+  return useMemo(
+    () => ({ rows: data?.data || [], meta: data?.meta || {}, loading: isLoading, error }),
+    [data, isLoading, error]
+  );
+}
+
+export async function setReviewStatus(id, status) {
+  const res = await axios.patch(endpoints.admin.reviewStatus(id), { status });
+  await refreshAll();
+  return res.data;
+}
+
+// ---- Blog articles ----
+
+export const BLOG_IMAGE_BASE = 'https://cdn.rents.ma/storage'; // + thumb ("/blog/...webp")
+
+export function useAdminArticle(id) {
+  const { data, isLoading, error } = useSWR(id ? endpoints.admin.article(id) : null, fetcher, { revalidateOnFocus: false });
+  return useMemo(() => ({ article: data?.data || null, options: data?.meta || {}, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+/** Create (id empty) or update an article. `fields` may contain a File in `thumb`. */
+export async function saveArticle(id, fields) {
+  const form = new FormData();
+  Object.entries(fields).forEach(([key, value]) => {
+    if (value == null || value === '') return;
+    if (Array.isArray(value)) value.forEach((v) => form.append(`${key}[]`, v));
+    else form.append(key, value);
+  });
+  const res = await axios.post(id ? endpoints.admin.article(id) : endpoints.admin.articles, form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  await refreshAll();
+  return res.data;
+}
+
+export async function deleteArticle(id) {
+  await axios.delete(endpoints.admin.article(id));
+  await refreshAll();
+}

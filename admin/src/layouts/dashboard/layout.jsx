@@ -77,6 +77,12 @@ export function DashboardLayout({ sx, children, data }) {
               signIn: false,
               purchase: false,
               helpLink: false,
+              // Template demo widgets (fake teams, notifications, contacts) and the language
+              // switcher (the admin is in English) are not shown.
+              workspaces: false,
+              contacts: false,
+              notifications: false,
+              localization: false,
             }}
             slots={{
               topArea: (

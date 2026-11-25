@@ -56,17 +56,32 @@ export const navData = [
         icon: ICONS.product,
       },
       {
-        title: 'Users',
+        title: 'Bookings',
+        path: paths.dashboard.bookings,
+        icon: ICONS.order,
+      },
+      {
+        title: 'Customers',
+        path: paths.dashboard.customers,
+        icon: ICONS.user,
+      },
+      {
+        title: 'Reviews',
+        path: paths.dashboard.reviews,
+        icon: ICONS.label,
+      },
+      {
+        title: 'All accounts',
         path: paths.dashboard.user.list,
         icon: ICONS.user,
       },
       {
         title: 'Blog',
-        path: paths.dashboard.post.root,
+        path: paths.dashboard.articles,
         icon: ICONS.blog,
         children: [
-          { title: 'Articles', path: paths.dashboard.post.root },
-          { title: 'New article', path: paths.dashboard.post.new },
+          { title: 'Articles', path: paths.dashboard.articles },
+          { title: 'New article', path: paths.dashboard.articleNew },
         ],
       },
     ],

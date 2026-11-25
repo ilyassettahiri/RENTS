@@ -1,0 +1,108 @@
+<?php
+
+namespace Tests\Feature\Rents;
+
+use Illuminate\Support\Facades\DB;
+
+/** Admin dashboard lists (admin.rents.ma): bookings, customers and reviews of the whole marketplace. */
+class AdminListsTest extends RentsTestCase
+{
+    public function test_only_super_admins_read_the_lists(): void
+    {
+        $seller = $this->makeUser('seller');
+        foreach (['admin/bookings', 'admin/customers', 'admin/reviews'] as $uri) {
+            $this->api('GET', $uri)->assertUnauthorized();
+            $this->api('GET', $uri, [], $seller)->assertForbidden();
+        }
+        $this->api('PATCH', 'admin/reviews/1/status', ['status' => 'hidden'], $seller)->assertForbidden();
+    }
+
+    public function test_bookings_of_every_company_with_filters(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $storeA = $this->makeStore($this->makeUser('seller'), ['name' => 'Admin Test A']);
+        $storeB = $this->makeStore($this->makeUser('seller'), ['name' => 'Admin Test B']);
+        $guest = $this->makeUser('customer', ['name' => 'Zineb Testguest']);
+        $a = $this->makeBooking($this->makeListing($storeA), $guest, 'upcoming', now()->addDays(10), now()->addDays(12), ['name' => 'Zineb Testguest']);
+        $b = $this->makeBooking($this->makeListing($storeB), $guest, 'completed', now()->subDays(20), now()->subDays(18), ['name' => 'Zineb Testguest']);
+
+        $byStore = $this->api('GET', "admin/bookings?store={$storeA->id}", [], $admin)->assertOk()->json();
+        $this->assertSame([(string) $a], collect($byStore['data'])->pluck('id')->all());
+        $this->assertSame('Admin Test A', $byStore['data'][0]['store']['name']);
+
+        $completed = collect($this->api('GET', 'admin/bookings?status=completed&q=Testguest', [], $admin)->json('data'))->pluck('id');
+        $this->assertSame([(string) $b], $completed->all());
+
+        $future = collect($this->api('GET', 'admin/bookings?q=Testguest&from=' . now()->toDateString(), [], $admin)->json('data'))->pluck('id');
+        $this->assertSame([(string) $a], $future->all());
+
+        $this->api('GET', 'admin/bookings?status=nonsense', [], $admin)->assertStatus(422);
+    }
+
+    public function test_customers_with_their_bookings(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $guest = $this->makeUser('customer', ['name' => 'Customer Listtest']);
+        $listing = $this->makeListing($this->makeStore($this->makeUser('seller')));
+        $this->makeBooking($listing, $guest, 'completed', now()->subDays(9), now()->subDays(7), ['total' => 250]);
+        $this->makeBooking($listing, $guest, 'canceled', now()->addDays(9), now()->addDays(11), ['total' => 400]);
+
+        $row = collect($this->api('GET', 'admin/customers?q=Listtest', [], $admin)->assertOk()->json('data'))->firstWhere('id', (string) $guest->id);
+
+        $this->assertSame(2, $row['bookings']);
+        $this->assertEquals(250, $row['spent_completed'], 'only completed bookings count as spent');
+    }
+
+    public function test_reviews_can_be_hidden_and_shown_again(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $store = $this->makeStore($this->makeUser('seller'));
+        $listing = $this->makeListing($store);
+        $guest = $this->makeUser('customer');
+        $review = DB::table('reviews')->insertGetId([
+            'rating' => 1, 'description' => 'Abusive test review', 'status' => 'published', 'user_id' => $guest->id,
+            'reservation_id' => $this->makeBooking($listing, $guest, 'completed', now()->subDays(5), now()->subDays(3)),
+            'seller_id' => $listing->user_id, 'listing_id' => $listing->id, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $listed = collect($this->api('GET', "admin/reviews?store={$store->id}", [], $admin)->assertOk()->json('data'));
+        $this->assertSame('Abusive test review', $listed->firstWhere('id', (string) $review)['text']);
+
+        $this->api('PATCH', "admin/reviews/{$review}/status", ['status' => 'hidden'], $admin)->assertOk();
+        $this->assertSame('hidden', DB::table('reviews')->where('id', $review)->value('status'));
+        $this->api('GET', "stores/{$store->url}")->assertJsonPath('data.attributes.listings.0.attributes.totalReviews', 0);
+
+        $this->api('PATCH', "admin/reviews/{$review}/status", ['status' => 'published'], $admin)->assertOk();
+        $this->assertSame('published', DB::table('reviews')->where('id', $review)->value('status'));
+
+        $this->api('PATCH', "admin/reviews/{$review}/status", ['status' => 'deleted'], $admin)->assertStatus(422);
+        $this->api('PATCH', 'admin/reviews/999999999/status', ['status' => 'hidden'], $admin)->assertNotFound();
+    }
+
+    public function test_lists_are_paginated_with_a_fixed_number_of_queries(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $listing = $this->makeListing($this->makeStore($this->makeUser('seller')));
+        $count = function () use ($admin) {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->api('GET', 'admin/bookings', [], $admin)->assertOk();
+            $n = count(DB::getQueryLog());
+            DB::disableQueryLog();
+            return $n;
+        };
+
+        $count();
+        $this->makeBooking($listing, $this->makeUser('customer'), 'upcoming', now()->addDays(3), now()->addDays(4));
+        $first = $count();
+        foreach (range(1, 30) as $i) {
+            $this->makeBooking($listing, $this->makeUser('customer'), 'completed', now()->subDays(40 + $i), now()->subDays(39 + $i));
+        }
+        $this->assertSame($first, $count());
+
+        $meta = $this->api('GET', 'admin/bookings', [], $admin)->json('meta');
+        $this->assertSame(25, $meta['per_page']);
+        $this->assertGreaterThanOrEqual(31, $meta['total']);
+        $this->assertCount(25, $this->api('GET', 'admin/bookings', [], $admin)->json('data'));
+    }
+}

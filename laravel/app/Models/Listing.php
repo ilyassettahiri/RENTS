@@ -30,6 +30,13 @@ class Listing extends Model
     public const PUBLIC_STATUSES = ['active', 'rented'];
 
     /**
+     * Moderation by the rents.ma team (admin_status): a suspended listing stays off the site even
+     * if its company sets it active again; only an admin restores it. Other admin_status values
+     * (the column's default "pending_review"...) don't hide anything.
+     */
+    public const ADMIN_SUSPENDED = 'suspended';
+
+    /**
      * Prices per hour, tour or trip (horse rides, sandboarding trips, airport transfers) are for one
      * booking on one date: counted once, not per day. The site sends such bookings as a one-day
      * range (date -> next day). Same rule on the site: src/utils/price-display.js isPerBooking.
@@ -76,7 +83,8 @@ class Listing extends Model
 
     public function isPubliclyVisible(): bool
     {
-        return in_array($this->status, self::PUBLIC_STATUSES, true) && $this->storeIsApproved() && $this->storeSubscriptionLive();
+        return in_array($this->status, self::PUBLIC_STATUSES, true) && $this->admin_status !== self::ADMIN_SUSPENDED
+            && $this->storeIsApproved() && $this->storeSubscriptionLive();
     }
 
     /** The store's subscription is paid (or free, or in its grace days): phase 3B. */

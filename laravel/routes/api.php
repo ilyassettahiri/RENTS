@@ -305,6 +305,19 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Admin dashboard (admin.rents.ma): send a subscription reminder now, marketplace overview
     Route::post('admin/stores/{id}/remind', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'remind']);
     Route::get('admin/overview', [\App\Http\Controllers\Api\V2\Admin\AdminOverviewController::class, 'show']);
+    Route::get('admin/bookings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'bookings']);
+    Route::get('admin/customers', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'customers']);
+    Route::get('admin/reviews', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviews']);
+    Route::patch('admin/reviews/{id}/status', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviewStatus']);
+    Route::get('admin/listings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'listings']);
+    Route::patch('admin/listings/{id}/moderation', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'moderateListing']);
+    Route::get('admin/payments', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'payments']);
+    // Blog articles (admin dashboard)
+    Route::get('admin/articles', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'index']);
+    Route::get('admin/articles/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'show']);
+    Route::post('admin/articles', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'store']);
+    Route::post('admin/articles/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'update']);
+    Route::delete('admin/articles/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'destroy']);
     Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
 
     // Destructive Actions

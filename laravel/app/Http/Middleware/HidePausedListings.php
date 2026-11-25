@@ -37,7 +37,9 @@ class HidePausedListings
     public function handle(Request $request, Closure $next)
     {
         Listing::addGlobalScope(self::SCOPE, function (Builder $query) {
-            $query->whereIn($query->getModel()->getTable() . '.status', Listing::PUBLIC_STATUSES)
+            $table = $query->getModel()->getTable();
+            $query->where(fn ($q) => $q->whereNull($table . '.admin_status')->orWhere($table . '.admin_status', '!=', Listing::ADMIN_SUSPENDED))
+                ->whereIn($table . '.status', Listing::PUBLIC_STATUSES)
                 ->whereIn(
                     $query->getModel()->getTable() . '.onlinestore_id',
                     Onlinestore::whereSubscriptionLive(DB::table('onlinestores')->select('onlinestores.id'))

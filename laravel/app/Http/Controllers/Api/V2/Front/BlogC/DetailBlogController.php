@@ -118,6 +118,10 @@ class DetailBlogController extends JsonApiController
 
     public function createBlogCategory(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
 
 
@@ -214,6 +218,10 @@ class DetailBlogController extends JsonApiController
 
     public function createBlogTag(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
         // Validate the request data
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -233,6 +241,10 @@ class DetailBlogController extends JsonApiController
 
     public function createBlogAuthor(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
 
         Log::info('Request Data:', $request->all());
@@ -330,6 +342,10 @@ class DetailBlogController extends JsonApiController
 
     public function createPolicyPage(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
 
 
@@ -367,6 +383,10 @@ class DetailBlogController extends JsonApiController
 
     public function createGeneraleInfo(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
 
 
@@ -415,6 +435,10 @@ class DetailBlogController extends JsonApiController
 
     public function createAbout(Request $request)
     {
+        // Super-admins only (any signed-in account, even a new customer, could create these)
+        if (!$request->user() || !$request->user()->hasRole('super-admin')) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
             // Validate the request
             $validated = $request->validate([
