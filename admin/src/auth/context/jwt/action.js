@@ -29,11 +29,12 @@ export const signInWithPassword = async ({ email, password }) => {
       ? roles.includes('super-admin') || roles.includes('super admin')
       : roles === 'super-admin' || roles === 'super admin';
 
-    if (isSuperAdmin) {
-      await setSession(accessToken);
-    } else {
-      window.location.href = 'https://rents.ma/';
+    if (!isSuperAdmin) {
+      // Store and customer accounts can't use this dashboard: say so instead of silently
+      // sending them to rents.ma (no session is kept).
+      throw new Error('This dashboard is reserved for the rents.ma team.');
     }
+    await setSession(accessToken);
   } catch (error) {
     console.error('Error during sign in:', error);
     throw error;

@@ -26,6 +26,13 @@ const AuthProvider =
 
   JwtAuthProvider;
 
+// Private dashboard of the rents.ma team: a plain title and never indexed by search engines
+// (it showed the template's "Minimals UI" title).
+export const metadata = {
+  title: 'RENTS.ma admin', // pages add their own name ("Dashboard - RENTS.ma admin")
+  robots: { index: false, follow: false },
+};
+
 export const viewport = {
   width: 'device-width',
   initialScale: 1,

@@ -25,9 +25,22 @@ export function AuthProvider({ children }) {
         await setSession(accessToken);
 
         const res = await axios.get(endpoints.auth.me);
-        const userData = res.data?.user || res.data;
-
-        setState({ user: { ...userData, accessToken }, loading: false });
+        // GET /me answers JSON:API ({ data: { id, attributes } }). Only super-admins may use this
+        // dashboard: any other session (a store or customer account) is cleared, so a valid
+        // token alone is not enough after a reload. The API also refuses admin data to others.
+        const attributes = res.data?.data?.attributes || res.data?.user || {};
+        if (!attributes.is_super_admin) {
+          await setSession(null);
+          setState({ user: null, loading: false });
+          return;
+        }
+        const userData = {
+          ...attributes,
+          id: res.data?.data?.id ?? attributes.id,
+          displayName: attributes.name,
+          photoURL: attributes.profile_image,
+        };
+        setState({ user: { ...userData, role: 'super-admin', accessToken }, loading: false });
       } else {
         await setSession(null);
         setState({ user: null, loading: false });

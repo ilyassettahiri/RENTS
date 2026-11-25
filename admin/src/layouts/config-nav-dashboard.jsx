@@ -39,138 +39,31 @@ const ICONS = {
 
 // ----------------------------------------------------------------------
 
+// Only pages connected to the real rents.ma API. The template's demo pages (banking, chat,
+// invoices, demo details/edit screens...) are left out; more pages come step by step
+// (companies, bookings, reviews...).
 export const navData = [
-  /**
-   * Overview
-   */
   {
     subheader: 'Overview',
-    items: [
-
-
-
-      { title: 'Banking', path: paths.dashboard.general.banking, icon: ICONS.banking },
-
-    ],
+    items: [{ title: 'Dashboard', path: paths.dashboard.root, icon: ICONS.dashboard }],
   },
-  /**
-   * Management
-   */
   {
     subheader: 'Management',
     items: [
       {
-        title: 'User',
-        path: paths.dashboard.user.root,
+        title: 'Users',
+        path: paths.dashboard.user.list,
         icon: ICONS.user,
-        children: [
-          { title: 'Profile', path: paths.dashboard.user.root },
-
-          { title: 'List', path: paths.dashboard.user.list },
-          { title: 'Create', path: paths.dashboard.user.new },
-          { title: 'Edit', path: paths.dashboard.user.demo.edit },
-        ],
-      },
-      {
-        title: 'Listing',
-        path: paths.dashboard.product.root,
-        icon: ICONS.product,
-        children: [
-          { title: 'List', path: paths.dashboard.product.root },
-          { title: 'Details', path: paths.dashboard.product.demo.details },
-          { title: 'Create', path: paths.dashboard.product.new },
-          { title: 'Edit', path: paths.dashboard.product.demo.edit },
-        ],
-      },
-
-
-      {
-        title: 'Reservation',
-        path: paths.dashboard.order.root,
-        icon: ICONS.order,
-        children: [
-          { title: 'List', path: paths.dashboard.order.root },
-          { title: 'Details', path: paths.dashboard.order.demo.details },
-        ],
-      },
-
-
-
-      {
-        title: 'Customer',
-        path: paths.dashboard.customer.root,
-        icon: ICONS.product,
-        children: [
-          { title: 'List', path: paths.dashboard.customer.root },
-          { title: 'Details', path: paths.dashboard.customer.demo.details },
-          { title: 'Create', path: paths.dashboard.customer.new },
-          { title: 'Edit', path: paths.dashboard.customer.demo.edit },
-        ],
-      },
-
-
-
-      {
-        title: 'Review',
-        path: paths.dashboard.review.root,
-        icon: ICONS.product,
-        children: [
-          { title: 'List', path: paths.dashboard.review.root },
-          { title: 'Details', path: paths.dashboard.review.demo.details },
-          { title: 'Create', path: paths.dashboard.review.new },
-          { title: 'Edit', path: paths.dashboard.review.demo.edit },
-        ],
-      },
-
-
-      {
-        title: 'Store',
-        path: paths.dashboard.store.root,
-        icon: ICONS.product,
-        children: [
-          { title: 'List', path: paths.dashboard.store.root },
-          { title: 'Details', path: paths.dashboard.store.demo.details },
-          { title: 'Create', path: paths.dashboard.store.new },
-          { title: 'Edit', path: paths.dashboard.store.demo.edit },
-        ],
-      },
-
-
-
-
-
-      {
-        title: 'Invoice',
-        path: paths.dashboard.invoice.root,
-        icon: ICONS.invoice,
-        children: [
-          { title: 'List', path: paths.dashboard.invoice.root },
-          { title: 'Details', path: paths.dashboard.invoice.demo.details },
-          { title: 'Create', path: paths.dashboard.invoice.new },
-          { title: 'Edit', path: paths.dashboard.invoice.demo.edit },
-        ],
       },
       {
         title: 'Blog',
         path: paths.dashboard.post.root,
         icon: ICONS.blog,
         children: [
-          { title: 'List', path: paths.dashboard.post.root },
-          { title: 'Details', path: paths.dashboard.post.demo.details },
-          { title: 'Create', path: paths.dashboard.post.new },
-          { title: 'Edit', path: paths.dashboard.post.demo.edit },
+          { title: 'Articles', path: paths.dashboard.post.root },
+          { title: 'New article', path: paths.dashboard.post.new },
         ],
       },
-
-
-
-
-      { title: 'Chat', path: paths.dashboard.chat, icon: ICONS.chat },
-
     ],
   },
-  /**
-   * Item State
-   */
-
 ];
