@@ -27,6 +27,7 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay } from './status';
+import { ExportButton } from './export-button';
 
 // Subscription payments recorded on rents.ma (GET admin/payments), with the last 12 months.
 
@@ -46,12 +47,28 @@ export function PaymentsView() {
     <DashboardContent maxWidth="xl">
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }} flexWrap="wrap" gap={2}>
         <Typography variant="h4">Subscription payments</Typography>
-        <TextField select size="small" label="Company" value={store} onChange={(e) => { setStore(e.target.value); setPage(1); }} sx={{ minWidth: 220 }}>
-          <MenuItem value="">All companies</MenuItem>
-          {(meta.stores || []).map((s) => (
-            <MenuItem key={s.id} value={s.id}>{s.name}</MenuItem>
-          ))}
-        </TextField>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <TextField select size="small" label="Company" value={store} onChange={(e) => { setStore(e.target.value); setPage(1); }} sx={{ minWidth: 220 }}>
+            <MenuItem value="">All companies</MenuItem>
+            {(meta.stores || []).map((s) => (
+              <MenuItem key={s.id} value={s.id}>{s.name}</MenuItem>
+            ))}
+          </TextField>
+          <ExportButton
+            path={endpoints.admin.payments}
+            params={{ store }}
+            filename="rents-subscription-payments"
+            columns={[
+              { label: 'Date', value: (x) => x.date },
+              { label: 'Company', value: (x) => x.store.name },
+              { label: 'Amount', value: (x) => x.amount },
+              { label: 'Currency', value: (x) => x.currency },
+              { label: 'Method', value: (x) => x.method },
+              { label: 'Reference', value: (x) => x.reference },
+              { label: 'Status', value: (x) => x.status },
+            ]}
+          />
+        </Stack>
       </Stack>
 
       <Card sx={{ mb: 3 }}>

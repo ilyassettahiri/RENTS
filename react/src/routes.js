@@ -601,8 +601,10 @@ const routes = [
         component: <StoreSubscription />,
       },
       {
-        name: "Store applications",
+        // Super-admins only (see Sidenav): opens admin.rents.ma; old /store/applications links redirect there
+        name: "Admin dashboard",
         key: "store-applications",
+        href: "https://admin.rents.ma/dashboard/companies/",
         route: "/store/applications",
         component: <StoreApplications />,
       },

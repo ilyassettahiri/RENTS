@@ -11,8 +11,8 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import Autocomplete from '@mui/material/Autocomplete';
 import CircularProgress from '@mui/material/CircularProgress';
+import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -20,11 +20,13 @@ import { useRouter } from 'src/routes/hooks';
 import { endpoints } from 'src/utils/axios';
 
 import { DashboardContent } from 'src/layouts/dashboard';
-import { saveArticle, useAdminList, useAdminArticle, BLOG_IMAGE_BASE } from 'src/actions/marketplace';
+import { saveArticle, useAdminList, createBlogTag, useAdminArticle, BLOG_IMAGE_BASE } from 'src/actions/marketplace';
 
 import { Upload } from 'src/components/upload';
 import { Editor } from 'src/components/editor';
 import { toast } from 'src/components/snackbar';
+
+const filterTags = createFilterOptions();
 
 // Write or edit a blog article (POST admin/articles[/id]). Saving publishes it on
 // rents.ma/post/<address>. The address is set at creation and kept when editing.
@@ -55,7 +57,27 @@ export function ArticleFormView({ id }) {
   }, [article]);
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
-  const tagOptions = options?.tags || [];
+  const [newTags, setNewTags] = useState([]); // tags created on this page
+  const tagOptions = [...(options?.tags || []), ...newTags.filter((n) => !(options?.tags || []).some((t) => t.id === n.id))];
+
+  // Picking "Add …" creates the tag (POST blogs/tag), then selects it
+  const changeTags = async (e, value) => {
+    const typed = value.find((t) => t.inputValue);
+    if (!typed) {
+      setForm({ ...form, tags: value.map((t) => t.id) });
+      return;
+    }
+    const name = typed.inputValue.trim();
+    const existing = tagOptions.find((t) => t.name.toLowerCase() === name.toLowerCase());
+    try {
+      const tag = existing || (await createBlogTag(name));
+      if (!existing) setNewTags((list) => [...list, tag]);
+      setForm({ ...form, tags: [...new Set([...value.filter((t) => !t.inputValue).map((t) => t.id), tag.id])] });
+      if (!existing) toast.success(`Tag "${tag.name}" created`);
+    } catch (err) {
+      toast.error(err?.message || 'Could not create the tag');
+    }
+  };
 
   const submit = async () => {
     setSaving(true);
@@ -147,10 +169,19 @@ export function ArticleFormView({ id }) {
               <Autocomplete
                 multiple
                 options={tagOptions}
-                getOptionLabel={(t) => t.name}
+                getOptionLabel={(t) => t.label || t.name}
+                isOptionEqualToValue={(o, v) => o.id === v.id}
                 value={tagOptions.filter((t) => form.tags.includes(t.id))}
-                onChange={(e, value) => setForm({ ...form, tags: value.map((t) => t.id) })}
-                renderInput={(params) => <TextField {...params} label="Tags" />}
+                onChange={changeTags}
+                filterOptions={(opts, params) => {
+                  const filtered = filterTags(opts, params);
+                  const typed = params.inputValue.trim();
+                  if (typed && !opts.some((t) => t.name.toLowerCase() === typed.toLowerCase())) {
+                    filtered.push({ id: `new:${typed}`, inputValue: typed, name: typed, label: `Add "${typed}"` });
+                  }
+                  return filtered;
+                }}
+                renderInput={(params) => <TextField {...params} label="Tags" helperText="Type a new tag and pick Add to create it" />}
               />
               <Box>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>

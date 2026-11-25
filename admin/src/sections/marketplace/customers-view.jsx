@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
@@ -13,6 +14,8 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { useSearchParams } from 'src/routes/hooks';
+
 import { endpoints } from 'src/utils/axios';
 
 import { useAdminList } from 'src/actions/marketplace';
@@ -22,19 +25,45 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay } from './status';
+import { ExportButton } from './export-button';
 
 // Customer accounts of rents.ma (GET admin/customers) with their bookings.
 
 export function CustomersView() {
+  // ?q= from the header search (⌘K)
+  const searchParams = useSearchParams();
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const urlQ = searchParams.get('q') || '';
+  useEffect(() => {
+    // A new header search while this page is open
+    setQ(urlQ);
+    setPage(1);
+  }, [urlQ]);
   const { rows, meta, loading, error } = useAdminList(endpoints.admin.customers, { q, page });
 
   return (
     <DashboardContent maxWidth="xl">
-      <Typography variant="h4" sx={{ mb: 3 }}>
-        Customers
-      </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2} sx={{ mb: 3 }}>
+        <Typography variant="h4">Customers</Typography>
+        <ExportButton
+          path={endpoints.admin.customers}
+          params={{ q }}
+          filename="rents-customers"
+          columns={[
+            { label: 'Account', value: (u) => u.id },
+            { label: 'Name', value: (u) => u.name },
+            { label: 'Email', value: (u) => u.email },
+            { label: 'Phone', value: (u) => u.phone },
+            { label: 'Nationality', value: (u) => u.nationality },
+            { label: 'Joined', value: (u) => u.created_at },
+            { label: 'Email verified', value: (u) => (u.email_verified ? 'yes' : 'no') },
+            { label: 'Bookings', value: (u) => u.bookings },
+            { label: 'Last booking', value: (u) => u.last_booking_at },
+            { label: 'Spent on completed rentals (DH)', value: (u) => u.spent_completed },
+          ]}
+        />
+      </Stack>
 
       <Card>
         <TextField

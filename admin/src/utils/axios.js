@@ -53,6 +53,7 @@ export const endpoints = {
     payments: 'admin/payments',
     article: (id) => `admin/articles/${id}`,
     settings: 'admin/settings',
+    blogTag: 'blogs/tag',
   },
   chat: '/api/chat',
   kanban: '/api/kanban',

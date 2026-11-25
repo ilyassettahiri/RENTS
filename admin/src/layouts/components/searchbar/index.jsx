@@ -25,6 +25,8 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { SearchNotFound } from 'src/components/search-not-found';
 
+import { useMarketplaceSearch } from 'src/sections/marketplace/use-marketplace-search';
+
 import { ResultItem } from './result-item';
 import { groupItems, applyFilter, getAllItems } from './utils';
 
@@ -74,7 +76,22 @@ export function Searchbar({ data: navItems = [], sx, ...other }) {
     query: searchQuery,
   });
 
-  const notFound = searchQuery && !dataFiltered.length;
+  // rents.ma data (companies, bookings, customers, sellers, listings) from the admin API
+  const market = useMarketplaceSearch(searchQuery);
+
+  const notFound = searchQuery && !dataFiltered.length && !market.items.length && !market.loading && (market.active || searchQuery.trim().length < 2);
+
+  const renderMarket = () =>
+    market.items.map((item) => (
+      <Box component="li" key={`${item.group}${item.path}${item.title}`} sx={{ display: 'flex', listStyle: 'none' }}>
+        <ResultItem
+          title={parse(item.title, match(item.title, searchQuery))}
+          path={[{ text: item.subtitle || '', highlight: false }]}
+          groupLabel={item.group}
+          onClickItem={() => handleClick(item.path)}
+        />
+      </Box>
+    ));
 
   const renderItems = () => {
     const dataGroups = groupItems(dataFiltered);
@@ -164,7 +181,7 @@ export function Searchbar({ data: navItems = [], sx, ...other }) {
           <InputBase
             fullWidth
             autoFocus
-            placeholder="Search..."
+            placeholder="Search companies, bookings (#id), customers, listings..."
             value={searchQuery}
             onChange={handleSearch}
             startAdornment={
@@ -180,7 +197,11 @@ export function Searchbar({ data: navItems = [], sx, ...other }) {
         {notFound ? (
           <SearchNotFound query={searchQuery} sx={{ py: 15 }} />
         ) : (
-          <Scrollbar sx={{ px: 3, pb: 3, pt: 2, height: 400 }}>{renderItems()}</Scrollbar>
+          <Scrollbar sx={{ px: 3, pb: 3, pt: 2, height: 400 }}>
+            {market.items.length > 0 && <Box component="ul" sx={{ p: 0, m: 0 }}>{renderMarket()}</Box>}
+            {market.loading && !market.items.length && <Box sx={{ py: 2, color: 'text.secondary', typography: 'body2' }}>Searching rents.ma…</Box>}
+            {renderItems()}
+          </Scrollbar>
         )}
       </Dialog>
     </>

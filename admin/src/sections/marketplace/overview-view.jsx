@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
+import Link from '@mui/material/Link';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -153,7 +154,9 @@ export function MarketplaceOverviewView() {
                         const sub = subscriptionLabel({ ...row, admin_status: 'approved' });
                         return (
                           <TableRow key={row.id} hover>
-                            <TableCell>{row.name}</TableCell>
+                            <TableCell>
+                              <Link component={RouterLink} href={paths.dashboard.company(row.id)} color="inherit" underline="hover">{row.name || '—'}</Link>
+                            </TableCell>
                             <TableCell>
                               <Label color={sub.color}>{sub.label}</Label>
                             </TableCell>
@@ -198,7 +201,7 @@ export function MarketplaceOverviewView() {
                       return (
                         <TableRow key={row.id} hover>
                           <TableCell>
-                            <Typography variant="subtitle2">{row.name || '—'}</Typography>
+                            <Link component={RouterLink} href={paths.dashboard.company(row.id)} variant="subtitle2" color="inherit" underline="hover" sx={{ display: 'block' }}>{row.name || '—'}</Link>
                             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                               {row.city || ''}
                             </Typography>

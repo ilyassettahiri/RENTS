@@ -1043,6 +1043,7 @@
   "Selected: {{count}}. They leave your customer list. Their bookings are kept, and a customer who books again comes back.": "Sélection : {{count}}. Ils quittent votre liste de clients. Leurs réservations sont conservées, et un client qui réserve à nouveau réapparaît.",
   "This listing has {{count}} upcoming or active bookings: cancel or complete them first, or pause the listing instead.": "Cette annonce a {{count}} réservation(s) à venir ou en cours : annulez-les ou terminez-les d'abord, ou mettez l'annonce en pause.",
   "Store applications": "Demandes de boutiques",
+  "Admin dashboard": "Tableau de bord admin",
   "Waiting for review": "En attente de validation",
   "Approved": "Approuvée",
   "Suspended": "Suspendue",

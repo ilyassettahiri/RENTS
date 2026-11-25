@@ -39,6 +39,18 @@ class AdminListsTest extends RentsTestCase
         $this->api('GET', 'admin/bookings?status=nonsense', [], $admin)->assertStatus(422);
     }
 
+    public function test_older_bookings_without_a_store_id_belong_to_the_listing_store(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $store = $this->makeStore($this->makeUser('seller'), ['name' => 'Admin Test Old']);
+        $old = $this->makeBooking($this->makeListing($store), $this->makeUser('customer'), 'completed', now()->subDays(30), now()->subDays(28), ['onlinestore_id' => null]);
+
+        $rows = $this->api('GET', "admin/bookings?store={$store->id}", [], $admin)->assertOk()->json('data');
+
+        $this->assertSame([(string) $old], collect($rows)->pluck('id')->all());
+        $this->assertSame('Admin Test Old', $rows[0]['store']['name']);
+    }
+
     public function test_customers_with_their_bookings(): void
     {
         $admin = $this->makeUser('super-admin');

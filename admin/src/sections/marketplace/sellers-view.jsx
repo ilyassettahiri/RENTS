@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
 import Tabs from '@mui/material/Tabs';
 import Table from '@mui/material/Table';
 import Button from '@mui/material/Button';
@@ -16,6 +17,11 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useSearchParams } from 'src/routes/hooks';
+
 import { endpoints } from 'src/utils/axios';
 
 import { useAdminList } from 'src/actions/marketplace';
@@ -25,21 +31,50 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDay, APPROVAL, subscriptionLabel } from './status';
+import { ExportButton } from './export-button';
 
 // Store accounts of rents.ma (GET admin/sellers): their store, listings and bookings received.
 // Customers have their own page.
 
 export function SellersView() {
   const [store, setStore] = useState('');
+  // ?q= from the header search (⌘K)
+  const searchParams = useSearchParams();
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const urlQ = searchParams.get('q') || '';
+  useEffect(() => {
+    // A new header search while this page is open
+    setQ(urlQ);
+    setPage(1);
+  }, [urlQ]);
   const { rows, meta, loading, error } = useAdminList(endpoints.admin.sellers, { store, q, page });
 
   return (
     <DashboardContent maxWidth="xl">
-      <Typography variant="h4" sx={{ mb: 1 }}>
-        Sellers
-      </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2} sx={{ mb: 1 }}>
+        <Typography variant="h4">Sellers</Typography>
+        <ExportButton
+          path={endpoints.admin.sellers}
+          params={{ store, q }}
+          filename="rents-sellers"
+          columns={[
+            { label: 'Account', value: (u) => u.id },
+            { label: 'Name', value: (u) => u.name },
+            { label: 'Email', value: (u) => u.email },
+            { label: 'Phone', value: (u) => u.phone },
+            { label: 'Joined', value: (u) => u.created_at },
+            { label: 'Email verified', value: (u) => (u.email_verified ? 'yes' : 'no') },
+            { label: 'Store', value: (u) => u.store?.name },
+            { label: 'Approval', value: (u) => u.store?.admin_status },
+            { label: 'Subscription', value: (u) => u.store?.subscription_status },
+            { label: 'Subscription ends', value: (u) => u.store?.subscription_ends_at },
+            { label: 'Listings', value: (u) => u.listings.total },
+            { label: 'Active listings', value: (u) => u.listings.active },
+            { label: 'Bookings received', value: (u) => u.bookings_received },
+          ]}
+        />
+      </Stack>
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         Store accounts (companies). To approve a store or record a payment, use Companies.
       </Typography>
@@ -89,7 +124,7 @@ export function SellersView() {
                       <TableCell>{u.phone || '—'}</TableCell>
                       <TableCell>
                         {u.store ? (
-                          <Button size="small" color="inherit" sx={{ px: 0.5, minWidth: 0, textTransform: 'none' }} href={u.store.url ? `https://rents.ma/fr/store/${u.store.url}` : undefined} target="_blank" rel="noopener noreferrer">
+                          <Button size="small" color="inherit" sx={{ px: 0.5, minWidth: 0, textTransform: 'none' }} component={RouterLink} href={paths.dashboard.company(u.store.id)}>
                             {u.store.name || 'Unnamed store'}
                           </Button>
                         ) : (

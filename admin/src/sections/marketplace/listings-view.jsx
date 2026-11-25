@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
@@ -19,6 +19,8 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { useSearchParams } from 'src/routes/hooks';
+
 import { endpoints } from 'src/utils/axios';
 
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -30,6 +32,7 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { fDh } from './status';
+import { ExportButton } from './export-button';
 
 // Every listing on rents.ma (GET admin/listings). Suspend = off the site until restored, even if
 // the company sets it active again; the company is emailed the reason.
@@ -39,8 +42,16 @@ const STATUS_COLOR = { active: 'success', rented: 'info', inactive: 'default', d
 
 export function ListingsView() {
   const [moderation, setModeration] = useState('');
+  // ?q= from the header search (⌘K)
+  const searchParams = useSearchParams();
   const [filters, setFilters] = useState({ store: '', category: '', city: '', q: '' });
   const [page, setPage] = useState(1);
+  const urlQ = searchParams.get('q') || '';
+  useEffect(() => {
+    // A new header search while this page is open
+    setFilters((f) => ({ ...f, q: urlQ }));
+    setPage(1);
+  }, [urlQ]);
   const [suspendFor, setSuspendFor] = useState(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(null);
@@ -66,9 +77,28 @@ export function ListingsView() {
 
   return (
     <DashboardContent maxWidth="xl">
-      <Typography variant="h4" sx={{ mb: 3 }}>
-        Listings
-      </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2} sx={{ mb: 3 }}>
+        <Typography variant="h4">Listings</Typography>
+        <ExportButton
+          path={endpoints.admin.listings}
+          params={{ ...filters, moderation }}
+          filename="rents-listings"
+          columns={[
+            { label: 'Listing', value: (l) => l.id },
+            { label: 'Title', value: (l) => l.title },
+            { label: 'Company', value: (l) => l.store.name },
+            { label: 'Category', value: (l) => l.category },
+            { label: 'City', value: (l) => l.city },
+            { label: 'Price (DH)', value: (l) => l.price },
+            { label: 'Per', value: (l) => l.per },
+            { label: 'Status', value: (l) => l.status },
+            { label: 'Suspended by rents.ma', value: (l) => (l.suspended ? 'yes' : 'no') },
+            { label: 'Bookings', value: (l) => l.bookings },
+            { label: 'Created', value: (l) => l.created_at },
+            { label: 'Address', value: (l) => (l.url && l.city && l.category ? `https://rents.ma/fr/${l.city}/${l.category}/${l.url}` : '') },
+          ]}
+        />
+      </Stack>
 
       <Card>
         <Tabs value={moderation} onChange={(e, v) => { setModeration(v); setPage(1); }} sx={{ px: 2.5 }}>

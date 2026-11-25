@@ -51,6 +51,7 @@ export const paths = {
     root: ROOTS.DASHBOARD,
     // rents.ma companies (stores): approval, subscription, payments, reminders
     companies: `${ROOTS.DASHBOARD}/companies`,
+    company: (id) => `${ROOTS.DASHBOARD}/companies/${id}`,
     bookings: `${ROOTS.DASHBOARD}/bookings`,
     customers: `${ROOTS.DASHBOARD}/customers`,
     sellers: `${ROOTS.DASHBOARD}/sellers`,

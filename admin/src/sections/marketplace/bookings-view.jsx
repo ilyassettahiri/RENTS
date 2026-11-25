@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -15,6 +15,8 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { useSearchParams } from 'src/routes/hooks';
+
 import { endpoints } from 'src/utils/axios';
 
 import { useAdminList } from 'src/actions/marketplace';
@@ -24,6 +26,7 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay } from './status';
+import { ExportButton } from './export-button';
 
 // Every booking on rents.ma (GET admin/bookings), all companies, with filters.
 
@@ -42,8 +45,16 @@ const PAYMENT = { unpaid: 'Unpaid', deposit_paid: 'Deposit paid', paid: 'Paid', 
 const human = (s) => (s || '').replace(/_/g, ' ');
 
 export function BookingsView() {
+  // ?q= from the header search (⌘K)
+  const searchParams = useSearchParams();
   const [filters, setFilters] = useState({ store: '', status: '', from: '', to: '', q: '' });
   const [page, setPage] = useState(1);
+  const urlQ = searchParams.get('q') || '';
+  useEffect(() => {
+    // A new header search while this page is open
+    setFilters((f) => ({ ...f, q: urlQ }));
+    setPage(1);
+  }, [urlQ]);
   const { rows, meta, loading, error } = useAdminList(endpoints.admin.bookings, { ...filters, page });
   const set = (key) => (e) => {
     setFilters({ ...filters, [key]: e.target.value });
@@ -52,9 +63,31 @@ export function BookingsView() {
 
   return (
     <DashboardContent maxWidth="xl">
-      <Typography variant="h4" sx={{ mb: 3 }}>
-        Bookings
-      </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2} sx={{ mb: 3 }}>
+        <Typography variant="h4">Bookings</Typography>
+        <ExportButton
+          path={endpoints.admin.bookings}
+          params={filters}
+          filename="rents-bookings"
+          columns={[
+            { label: 'Booking', value: (b) => b.id },
+            { label: 'Booked on', value: (b) => b.created_at },
+            { label: 'Start', value: (b) => b.start },
+            { label: 'End', value: (b) => b.end },
+            { label: 'Status', value: (b) => b.status },
+            { label: 'Payment', value: (b) => b.payment_status },
+            { label: 'Total (DH)', value: (b) => b.total },
+            { label: 'Paid (DH)', value: (b) => b.total_paid },
+            { label: 'Customer', value: (b) => b.customer.name },
+            { label: 'Email', value: (b) => b.customer.email },
+            { label: 'Phone', value: (b) => b.customer.phone },
+            { label: 'Nationality', value: (b) => b.customer.nationality },
+            { label: 'Listing', value: (b) => b.listing.title },
+            { label: 'Category', value: (b) => b.listing.category },
+            { label: 'Company', value: (b) => b.store.name },
+          ]}
+        />
+      </Stack>
 
       <Card>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ p: 2.5 }}>

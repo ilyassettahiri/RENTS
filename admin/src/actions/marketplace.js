@@ -124,3 +124,11 @@ export async function saveSettings(values) {
   await refreshAll();
   return res.data;
 }
+
+/** New blog tag (POST blogs/tag, super-admins only). Returns { id, name }. */
+export async function createBlogTag(name) {
+  const res = await axios.post(endpoints.admin.blogTag, { name });
+  const tag = res.data?.data;
+  await refreshAll();
+  return { id: String(tag.id), name: tag.name };
+}

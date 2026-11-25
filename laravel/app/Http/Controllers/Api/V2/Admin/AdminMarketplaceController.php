@@ -59,8 +59,9 @@ class AdminMarketplaceController extends Controller
 
         $page = DB::table('reservations as r')
             ->leftJoin('listings as l', 'l.id', '=', 'r.listing_id')
-            ->leftJoin('onlinestores as s', 's.id', '=', 'r.onlinestore_id')
-            ->when($f['store'] ?? null, fn ($q, $v) => $q->where('r.onlinestore_id', $v))
+            // Older bookings have no store id: their store is the listing's
+            ->leftJoin('onlinestores as s', 's.id', '=', DB::raw('COALESCE(r.onlinestore_id, l.onlinestore_id)'))
+            ->when($f['store'] ?? null, fn ($q, $v) => $q->whereRaw('COALESCE(r.onlinestore_id, l.onlinestore_id) = ?', [(int) $v]))
             ->when($f['status'] ?? null, fn ($q, $v) => $q->where('r.status', $v))
             ->when($f['from'] ?? null, fn ($q, $v) => $q->where('r.reservationstart', '>=', $v))
             ->when($f['to'] ?? null, fn ($q, $v) => $q->where('r.reservationstart', '<', \Illuminate\Support\Carbon::parse($v)->addDay()))
