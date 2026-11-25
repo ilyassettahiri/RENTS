@@ -229,6 +229,38 @@ class StoreApprovalController extends Controller
         ]]], 201);
     }
 
+    /**
+     * POST admin/stores/{id}/remind: send the company its subscription reminder now (admin
+     * dashboard). Before the end: "your subscription ends on <date>"; after: the payment-due or
+     * listings-hidden email, matching where the store is.
+     */
+    public function remind(Request $request, $id)
+    {
+        if ($deny = $this->denyUnlessSuperAdmin($request)) {
+            return $deny;
+        }
+        $store = Onlinestore::with('user')->findOrFail($id);
+        if ($store->subscription_status === Onlinestore::FREE || !$store->subscription_ends_at) {
+            return response()->json(['message' => 'This store is free: it has no subscription to remind about.'], 422);
+        }
+        if (!$store->isApproved()) {
+            return response()->json(['message' => 'Only approved stores can be reminded.'], 422);
+        }
+        $to = $store->email ?: optional($store->user)->email;
+        if (!$to) {
+            return response()->json(['message' => 'This store has no email address.'], 422);
+        }
+
+        $stage = $store->subscriptionStage();
+        $event = in_array($stage, ['overdue', 'hidden'], true) ? $stage : 'remind';
+        Mail::to($to)->send(new SubscriptionMail($store, $event));
+
+        return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => [
+            'reminder' => $event,
+            'sent_to' => $to,
+        ]]]);
+    }
+
     private function notifyStore(Onlinestore $store, string $event): void
     {
         $to = $store->email ?: optional($store->user)->email;

@@ -33,6 +33,16 @@ export const fetcher = async (args) => {
 // ----------------------------------------------------------------------
 
 export const endpoints = {
+  // rents.ma admin dashboard (super-admin endpoints of the Laravel API)
+  admin: {
+    overview: 'admin/overview',
+    stores: 'admin/stores',
+    approve: (id) => `admin/stores/${id}/approve`,
+    reject: (id) => `admin/stores/${id}/reject`,
+    suspend: (id) => `admin/stores/${id}/suspend`,
+    payment: (id) => `admin/stores/${id}/payments`,
+    remind: (id) => `admin/stores/${id}/remind`,
+  },
   chat: '/api/chat',
   kanban: '/api/kanban',
   calendar: '/api/calendar',

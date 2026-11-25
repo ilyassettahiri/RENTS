@@ -51,6 +51,11 @@ export const navData = [
     subheader: 'Management',
     items: [
       {
+        title: 'Companies',
+        path: paths.dashboard.companies,
+        icon: ICONS.product,
+      },
+      {
         title: 'Users',
         path: paths.dashboard.user.list,
         icon: ICONS.user,

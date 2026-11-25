@@ -302,6 +302,9 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('admin/stores/{id}/suspend', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'suspend']);
     // Phase 3B: subscription payment received (bank transfer / cash)
     Route::post('admin/stores/{id}/payments', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'recordPayment']);
+    // Admin dashboard (admin.rents.ma): send a subscription reminder now, marketplace overview
+    Route::post('admin/stores/{id}/remind', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'remind']);
+    Route::get('admin/overview', [\App\Http\Controllers\Api\V2\Admin\AdminOverviewController::class, 'show']);
     Route::patch('becomeseller/{id}', [BecomeSellerController::class, 'updateSeller']);
 
     // Destructive Actions

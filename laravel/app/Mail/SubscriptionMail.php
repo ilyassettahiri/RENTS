@@ -12,6 +12,7 @@ use Illuminate\Queue\SerializesModels;
 /**
  * Phase 3B subscription emails to a company, in its language (User::sellerLocale):
  *   remind_7 / remind_1 -> 7 days and 1 day before the paid (or free) month ends
+ *   remind              -> sent by hand by the super-admin (admin dashboard), with the end date
  *   overdue             -> the month ended; listings stay online for the grace days
  *   hidden              -> grace days over; listings hidden until payment
  *   paid                -> payment recorded by the super-admin, with the new end date
@@ -43,6 +44,8 @@ class SubscriptionMail extends Mailable implements ShouldQueue
             'remind_7' => $fr ? ($trial ? "Votre mois offert se termine dans 7 jours - {$name}" : "Votre abonnement se termine dans 7 jours - {$name}")
                               : ($trial ? "Your free month ends in 7 days - {$name}" : "Your subscription ends in 7 days - {$name}"),
             'remind_1' => $fr ? "Dernier jour : renouvelez l'abonnement de {$name}" : "Last day: renew the subscription of {$name}",
+            // sent by hand from the admin dashboard, any time before the end
+            'remind' => $fr ? "Rappel : abonnement de {$name} - Rents.ma" : "Reminder: subscription of {$name} - Rents.ma",
             'overdue' => $fr ? "Paiement en attente pour {$name} - vos annonces restent en ligne quelques jours" : "Payment due for {$name} - your listings stay online a few more days",
             'hidden' => $fr ? "Vos annonces sont masquées sur Rents.ma - {$name}" : "Your listings are hidden on Rents.ma - {$name}",
             default => $fr ? "Paiement reçu, merci ! - {$name}" : "Payment received, thank you! - {$name}",

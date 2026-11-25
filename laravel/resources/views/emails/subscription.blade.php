@@ -138,7 +138,9 @@
                 <span class="badge-new">{{ $tr('Reminder', 'Rappel') }}</span>
                 <h2>{{ $event === 'remind_1'
                     ? $tr('Last day of your', 'Dernier jour de votre') . ' ' . ($trial ? $tr('free month', 'mois offert') : $tr('subscription', 'abonnement'))
-                    : ($trial ? $tr('Your free month ends in 7 days', 'Votre mois offert se termine dans 7 jours') : $tr('Your subscription ends in 7 days', 'Votre abonnement se termine dans 7 jours')) }}</h2>
+                    : ($event === 'remind'
+                        ? ($trial ? $tr('Your free month ends on', 'Votre mois offert se termine le') : $tr('Your subscription ends on', 'Votre abonnement se termine le')) . ' ' . $day($store->subscription_ends_at)
+                        : ($trial ? $tr('Your free month ends in 7 days', 'Votre mois offert se termine dans 7 jours') : $tr('Your subscription ends in 7 days', 'Votre abonnement se termine dans 7 jours'))) }}</h2>
             @endif
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
             <p>
