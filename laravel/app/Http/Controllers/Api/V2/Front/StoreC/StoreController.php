@@ -70,8 +70,13 @@ class StoreController extends JsonApiController
                 return response()->json(['error' => 'Store not found'], 404);
             }
 
-            $reservations = $store->reservation()->get();
-            $listings = $store->listing()->get();
+            // Photos and review counts in one query each (it ran 2 queries per listing: ~250 for
+            // a store with 123 listings).
+            $listings = $store->listing()
+                ->with(['listingsimg:id,listing_id,picturesmall'])
+                ->withCount('review')
+                ->withAvg('review', 'rating')
+                ->get();
 
             $seller = User::where('id', $store->user_id)->first();
 
@@ -145,12 +150,10 @@ class StoreController extends JsonApiController
 
 
                         'created_at' => $store->created_at,
-                        'reservations' => $reservations->map(function ($reservation) {
-                            return [
-                                'start' => $reservation->reservationstart,
-                                'end' => $reservation->reservationsend,
-                            ];
-                        }),
+                        // Was every booking date of the store (cancelled and past ones too), on a public
+                        // page: competitors could read a company's bookings. Nothing used it; kept
+                        // empty so the response shape doesn't change.
+                        'reservations' => [],
 
                         'storereviews' => $storereviews->map(function ($review) {
                             return [
@@ -175,16 +178,10 @@ class StoreController extends JsonApiController
                         'listings' => $listings->map(function ($listing) use ($favoriteListingIds) {
 
 
-                            $images = $listing->listingsimg->map(function ($image) {
-                                return [
-                                    'picturesmall' => $image->picturesmall,
-                                    'alttext' => $image->alttext,
-                                ];
-                            });
-
-                                $reviews = $listing->review()->orderBy('created_at')->get(); // Adjust this to use the appropriate relationship
-                                $totalReviews = $reviews->count();
-                                $averageRating = $totalReviews > 0 ? $reviews->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
+                            // Cards only read picturesmall (the long alt texts made big stores ~240 KB)
+                            $images = $listing->listingsimg->map(fn ($image) => ['picturesmall' => $image->picturesmall])->values();
+                            $totalReviews = (int) $listing->review_count;
+                            $averageRating = $totalReviews > 0 ? (float) $listing->review_avg_rating : 0; // 0 = no reviews yet
 
 
 
