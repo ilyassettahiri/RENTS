@@ -1105,5 +1105,22 @@
   "Payment due: your listings will be hidden on rents.ma on {{date}} if we don't receive your payment ({{price}} DH / month).": "Paiement en attente : vos annonces seront masquées sur rents.ma le {{date}} si nous ne recevons pas votre paiement ({{price}} DH / mois).",
   "Your listings are hidden on rents.ma because the subscription is unpaid. They come back online as soon as your payment is recorded ({{price}} DH / month). Bookings already made are kept.": "Vos annonces sont masquées sur rents.ma car l'abonnement n'est pas réglé. Elles reviennent en ligne dès l'enregistrement de votre paiement ({{price}} DH / mois). Les réservations déjà faites sont conservées.",
   "How to pay:": "Comment payer :",
-  "Another booking already has this listing for some of these dates, so this booking can't be reopened. Change its dates first.": "Une autre réservation occupe déjà cette annonce sur une partie de ces dates : cette réservation ne peut pas être rouverte. Modifiez d'abord ses dates."
+  "Another booking already has this listing for some of these dates, so this booking can't be reopened. Change its dates first.": "Une autre réservation occupe déjà cette annonce sur une partie de ces dates : cette réservation ne peut pas être rouverte. Modifiez d'abord ses dates.",
+  "Could not load your subscription.": "Impossible de charger votre abonnement.",
+  "Payment due": "Paiement en attente",
+  "Your store is free: there is nothing to pay.": "Votre boutique est gratuite : il n'y a rien à payer.",
+  "Your listings are hidden on rents.ma because the subscription is unpaid. They come back as soon as your payment is recorded.": "Vos annonces sont masquées sur rents.ma car l'abonnement n'est pas réglé. Elles reviennent dès l'enregistrement de votre paiement.",
+  "Your subscription has ended. Your listings stay online until {{date}}; pay before then to keep them visible.": "Votre abonnement est terminé. Vos annonces restent en ligne jusqu'au {{date}} : payez avant cette date pour qu'elles restent visibles.",
+  "You are in your free month, until {{date}}.": "Vous profitez de votre mois offert, jusqu'au {{date}}.",
+  "Your subscription is paid until {{date}}.": "Votre abonnement est payé jusqu'au {{date}}.",
+  "{{price}} DH / month": "{{price}} DH / mois",
+  "Free month until": "Mois offert jusqu'au",
+  "Paid until": "Payé jusqu'au",
+  "Listings on rents.ma": "Annonces sur rents.ma",
+  "Visible": "Visibles",
+  "You receive a reminder by email 7 days and 1 day before the end. If a payment is late, your listings stay online {{days}} more days.": "Vous recevez un rappel par e-mail 7 jours et 1 jour avant la fin. En cas de retard de paiement, vos annonces restent en ligne {{days}} jours de plus.",
+  "How to pay": "Comment payer",
+  "Once your payment is recorded, you receive a confirmation email and the new end date appears here.": "Une fois votre paiement enregistré, vous recevez un e-mail de confirmation et la nouvelle date de fin s'affiche ici.",
+  "Payment history": "Historique des paiements",
+  "No payment recorded yet.": "Aucun paiement enregistré pour l'instant."
 }

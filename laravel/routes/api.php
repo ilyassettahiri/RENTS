@@ -294,6 +294,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('stores/{id}/status', [OnlinestoreController::class, 'updateStatus']);
 
     // Phase 3A: store approval (super-admin only, checked in the controller)
+    // The signed-in company's own subscription (store app "Subscription" page)
+    Route::get('my-subscription', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\MySubscriptionController::class, 'show']);
     Route::get('admin/stores', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'index']);
     Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);
     Route::post('admin/stores/{id}/reject', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'reject']);

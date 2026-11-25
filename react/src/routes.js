@@ -132,6 +132,8 @@ const CreateStore = lazyPage(() => import("admin/store/create-store"));
 const DetailStore = lazyPage(() => import("admin/store/detail-store"));
 // Super-admin only (the sidebar hides it for others; the server refuses them too)
 const StoreApplications = lazyPage(() => import("admin/store/applications"));
+// The company's own subscription (status, paid until, how to pay, payment history)
+const StoreSubscription = lazyPage(() => import("admin/store/subscription"));
 const Plan = lazyPage(() => import("admin/store/plan"));
 
 
@@ -591,6 +593,12 @@ const routes = [
         key: "detail-store",
         route: "/store/detail-store",
         component: <DetailStore />,
+      },
+      {
+        name: "Subscription",
+        key: "store-subscription",
+        route: "/store/subscription",
+        component: <StoreSubscription />,
       },
       {
         name: "Store applications",

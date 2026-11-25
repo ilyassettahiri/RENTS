@@ -114,6 +114,7 @@ function Sidenav({
           if (r.key === "create-store" && hasStore) return false;
           if (r.key === "detail-store" && !hasStore) return false;
           if (r.key === "store-applications" && !isSuperAdmin) return false;
+          if (r.key === "store-subscription" && !hasStore) return false;
           return true;
         }),
       };
