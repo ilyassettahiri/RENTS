@@ -308,6 +308,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Admin dashboard (admin.rents.ma): send a subscription reminder now, marketplace overview
     Route::get('admin/settings', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'show']);
     Route::put('admin/settings', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'update']);
+    Route::post('admin/stores/{id}/message', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'message'])->middleware('throttle:5,1');
     Route::post('admin/stores/{id}/remind', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'remind']);
     Route::get('admin/overview', [\App\Http\Controllers\Api\V2\Admin\AdminOverviewController::class, 'show']);
     Route::get('admin/bookings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'bookings']);
@@ -319,6 +320,10 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('admin/listings/{id}/moderation', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'moderateListing']);
     Route::get('admin/payments', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'payments']);
     // Blog articles (admin dashboard)
+    Route::get('admin/blog-setup', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'index']);
+    Route::post('admin/blog-setup/{kind}', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'store'])->whereIn('kind', ['categories', 'authors', 'tags']);
+    Route::post('admin/blog-setup/{kind}/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'update'])->whereIn('kind', ['categories', 'authors', 'tags'])->whereNumber('id');
+    Route::delete('admin/blog-setup/{kind}/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'destroy'])->whereIn('kind', ['categories', 'authors', 'tags'])->whereNumber('id');
     Route::get('admin/articles', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'index']);
     Route::get('admin/articles/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'show']);
     Route::post('admin/articles', [\App\Http\Controllers\Api\V2\Admin\AdminArticleController::class, 'store']);

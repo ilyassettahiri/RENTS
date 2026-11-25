@@ -8,7 +8,7 @@ import { NextResponse } from 'next/server';
 
 // Real rents.ma admin pages. The template's demo pages inside /dashboard (banking, chat, product,
 // order, invoice, post, store, review, customer, user...) are not reachable either.
-const DASHBOARD_PAGES = ['articles', 'bookings', 'companies', 'customers', 'listings', 'payments', 'reviews', 'sellers', 'settings'];
+const DASHBOARD_PAGES = ['articles', 'blog-setup', 'bookings', 'companies', 'customers', 'listings', 'payments', 'reviews', 'sellers', 'settings'];
 const ALLOWED = [
   /^\/dashboard\/?$/,
   new RegExp(`^/dashboard/(${DASHBOARD_PAGES.join('|')})(/|$)`),

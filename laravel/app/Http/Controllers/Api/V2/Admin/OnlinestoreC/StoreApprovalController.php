@@ -261,6 +261,35 @@ class StoreApprovalController extends Controller
         ]]]);
     }
 
+    /** A message from the rents.ma team to the company (admin dashboard > company page). */
+    public function message(Request $request, $id)
+    {
+        if ($deny = $this->denyUnlessSuperAdmin($request)) {
+            return $deny;
+        }
+        $store = Onlinestore::with('user')->findOrFail($id);
+        $data = $request->validate([
+            'subject' => 'required|string|max:150',
+            'message' => 'required|string|max:5000',
+            'lang' => 'nullable|in:fr,en',
+        ]);
+        $to = $store->email ?: optional($store->user)->email;
+        if (!$to) {
+            return response()->json(['message' => 'This store has no email address.'], 422);
+        }
+
+        $clean = fn ($v) => trim(strip_tags($v));
+        $subject = $clean($data['subject']);
+        $text = $clean($data['message']);
+        if ($subject === '' || $text === '') {
+            return response()->json(['message' => 'The subject and the message cannot be empty.', 'errors' => ['message' => ['The message cannot be empty.']]], 422);
+        }
+        $lang = $data['lang'] ?? ($store->user ? $store->user->sellerLocale() : 'fr');
+        Mail::to($to)->send(new \App\Mail\CompanyMessageMail($store, $subject, $text, $lang === 'en' ? 'en' : 'fr'));
+
+        return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => ['sent_to' => $to]]]);
+    }
+
     private function notifyStore(Onlinestore $store, string $event): void
     {
         $to = $store->email ?: optional($store->user)->email;

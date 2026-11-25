@@ -33,6 +33,7 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { CompanyActions } from './company-actions';
+import { CompanyMessage } from './company-message';
 import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
 
 // One company (store) of rents.ma: details, owner, subscription, decisions, and its listings,
@@ -159,7 +160,10 @@ export function CompanyDetailView({ id }) {
             </Typography>
           </Stack>
         </Box>
-        <CompanyActions store={store} />
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center">
+          <CompanyActions store={store} />
+          <CompanyMessage store={store} />
+        </Stack>
       </Stack>
 
       <Grid container spacing={3} sx={{ mb: 3 }}>

@@ -234,19 +234,21 @@ class UserController extends JsonApiController
 
     public function update( JsonApiRoute $route, Store $store)
     {
-
-
-
-
            $userId = $route->parameter('user')->id;
 
+           // Security: any signed-in account could change any other account's email, name and phone
+           // by putting its ID in the address (then reset the password to take the account over).
+           // Your own profile only, or any profile for a super-admin. Same rule as show().
+           $authUser = Auth::user();
+           if (!$authUser || ((int) $authUser->id !== (int) $userId && !$authUser->hasRole('super-admin'))) {
+               return response()->json(['message' => 'Forbidden'], 403);
+           }
 
            $user = User::find($userId);
 
            if (!$user) {
                return response()->json(['error' => 'User not found'], 404);
            }
-
 
            $request = request();
 

@@ -153,7 +153,9 @@ class TeamController extends JsonApiController
             'data.attributes.picture' => 'sometimes|mimes:jpg,jpeg,png,webp|max:2048', // Validate images if present
         ]);
 
-        $collection = Collection::findOrFail($route->resourceId());
+        // Security: own collections only (it looked up any collection by its ID). The model was not
+        // imported, so this crashed before saving; the full class name fixes that too.
+        $collection = \App\Models\Collection::where('user_id', $user->id)->findOrFail($route->resourceId());
 
         // Handle image uploads
         if ($request->hasFile('data.attributes.picture')) {

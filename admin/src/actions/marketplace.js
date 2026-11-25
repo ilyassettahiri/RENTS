@@ -52,6 +52,8 @@ export const rejectStore = (id, reason) => post(endpoints.admin.reject(id), { re
 export const suspendStore = (id, reason) => post(endpoints.admin.suspend(id), { reason });
 export const recordStorePayment = (id, payment) => post(endpoints.admin.payment(id), payment);
 export const remindStore = (id) => post(endpoints.admin.remind(id));
+/** Email from the rents.ma team to a company: { subject, message, lang? } */
+export const messageStore = (id, body) => post(endpoints.admin.message(id), body);
 
 /** One page of an admin list (bookings, customers, reviews) with its filters. */
 export function useAdminList(path, params) {
@@ -131,4 +133,28 @@ export async function createBlogTag(name) {
   const tag = res.data?.data;
   await refreshAll();
   return { id: String(tag.id), name: tag.name };
+}
+
+// ----------------------------------------------------------------------
+// Blog setup: categories, authors, tags (GET/POST/DELETE admin/blog-setup)
+
+export function useBlogSetup() {
+  const { data, isLoading, error } = useSWR(endpoints.admin.blogSetup, fetcher, swrOptions);
+  return useMemo(() => ({ setup: data?.data || null, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+/** kind: categories | authors | tags. fields: { name, bio?, image? (File) } */
+export async function saveBlogItem(kind, id, fields) {
+  const form = new FormData();
+  Object.entries(fields).forEach(([k, v]) => {
+    if (v !== undefined && v !== null) form.append(k, v);
+  });
+  const res = await axios.post(endpoints.admin.blogSetupItem(kind, id), form, { headers: { 'Content-Type': 'multipart/form-data' } });
+  await refreshAll();
+  return res.data;
+}
+
+export async function deleteBlogItem(kind, id) {
+  await axios.delete(endpoints.admin.blogSetupItem(kind, id));
+  await refreshAll();
 }

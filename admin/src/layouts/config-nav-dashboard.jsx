@@ -92,6 +92,7 @@ export const navData = [
         children: [
           { title: 'Articles', path: paths.dashboard.articles },
           { title: 'New article', path: paths.dashboard.articleNew },
+          { title: 'Blog setup', path: paths.dashboard.blogSetup },
         ],
       },
       {

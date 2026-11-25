@@ -63,6 +63,8 @@ export const paths = {
     // subscription price, free month, grace days, how to pay
     settings: `${ROOTS.DASHBOARD}/settings`,
     articleNew: `${ROOTS.DASHBOARD}/articles/new`,
+    // blog categories, authors and tags
+    blogSetup: `${ROOTS.DASHBOARD}/blog-setup`,
     articleEdit: (id) => `${ROOTS.DASHBOARD}/articles/${id}/edit`,
 
     chat: `${ROOTS.DASHBOARD}/chat`,
