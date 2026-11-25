@@ -206,8 +206,8 @@ class UserController extends JsonApiController
                     // Phase 3B: where the store is in its month, for the store app banner
                     'store_subscription_stage' => $paying ? $ownStore->subscriptionStage() : null,
                     'store_hidden_from' => $paying ? $ownStore->hiddenFrom()?->toIso8601String() : null,
-                    'subscription_price' => $paying ? (int) config('subscription.price', 200) : null,
-                    'subscription_payment_instructions' => $paying ? config('subscription.payment_instructions.' . ($user->sellerLocale() === 'fr' ? 'fr' : 'en')) : null,
+                    'subscription_price' => $paying ? \App\Support\SubscriptionSettings::get()->price() : null,
+                    'subscription_payment_instructions' => $paying ? \App\Support\SubscriptionSettings::get()->paymentInstructions($user->sellerLocale()) : null,
                 ],
                 'relationships' => [
                     'roles' => [

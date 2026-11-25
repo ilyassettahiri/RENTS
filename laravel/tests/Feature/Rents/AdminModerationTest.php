@@ -80,11 +80,12 @@ class AdminModerationTest extends RentsTestCase
 
         $res = $this->api('GET', "admin/payments?store={$store->id}", [], $admin)->assertOk()->json();
         $this->assertSame(['MOD-TEST-2', 'MOD-TEST-1'], collect($res['data'])->pluck('reference')->all());
-        $this->assertEquals(600, $res['meta']['total']);
+        $this->assertEquals(600, $res['meta']['total_amount']);
+        $this->assertSame(2, $res['meta']['total'], 'number of payments');
         $this->assertCount(12, $res['meta']['months']);
         $this->assertEquals(600, collect($res['meta']['months'])->last()['amount']);
 
         $all = $this->api('GET', 'admin/payments', [], $admin)->json('meta');
-        $this->assertEquals($before['total'] + 600, $all['total']);
+        $this->assertEquals($before['total_amount'] + 600, $all['total_amount']);
     }
 }

@@ -105,4 +105,35 @@ class AdminListsTest extends RentsTestCase
         $this->assertGreaterThanOrEqual(31, $meta['total']);
         $this->assertCount(25, $this->api('GET', 'admin/bookings', [], $admin)->json('data'));
     }
+
+    public function test_sellers_with_their_store_listings_and_bookings(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $this->api('GET', 'admin/sellers', [], $this->makeUser('seller'))->assertForbidden();
+
+        $seller = $this->makeUser('seller', ['name' => 'Seller Listtest One']);
+        $store = $this->makeStore($seller, ['name' => 'Listtest Rentals']);
+        $active = $this->makeListing($store);
+        $this->makeListing($store, ['status' => 'inactive']);
+        $this->makeBooking($active, $this->makeUser('customer'), 'upcoming', now()->addDays(3), now()->addDays(5));
+        $noStore = $this->makeUser('seller', ['name' => 'Seller Listtest Two']);
+        $customer = $this->makeUser('customer', ['name' => 'Seller Listtest Customer']);
+
+        $res = $this->api('GET', 'admin/sellers?q=Listtest', [], $admin)->assertOk()->json();
+        $rows = collect($res['data'])->keyBy('id');
+
+        $this->assertSame('Listtest Rentals', $rows[(string) $seller->id]['store']['name']);
+        $this->assertSame(['total' => 2, 'active' => 1], $rows[(string) $seller->id]['listings']);
+        $this->assertSame(1, $rows[(string) $seller->id]['bookings_received']);
+        $this->assertNull($rows[(string) $noStore->id]['store']);
+        $this->assertFalse($rows->has((string) $customer->id), 'customers are not sellers');
+
+        $without = collect($this->api('GET', 'admin/sellers?store=without&q=Listtest', [], $admin)->json('data'))->pluck('id');
+        $this->assertSame([(string) $noStore->id], $without->all());
+        $this->assertGreaterThanOrEqual(1, $res['meta']['without_store']);
+
+        $customers = collect($this->api('GET', 'admin/customers?q=Listtest', [], $admin)->json('data'))->pluck('id');
+        $this->assertTrue($customers->contains((string) $customer->id));
+        $this->assertFalse($customers->contains((string) $seller->id), 'sellers are not in customers');
+    }
 }

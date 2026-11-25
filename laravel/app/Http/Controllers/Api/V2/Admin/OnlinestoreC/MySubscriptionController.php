@@ -34,9 +34,9 @@ class MySubscriptionController extends Controller
                 'stage' => $store->subscriptionStage(),                  // none | remind_7 | remind_1 | overdue | hidden
                 'hidden_from' => $free ? null : $store->hiddenFrom()?->toIso8601String(),
                 'listings_visible' => $store->isApproved() && $store->isSubscriptionLive(),
-                'price' => $free ? null : (int) config('subscription.price', 200),
+                'price' => $free ? null : \App\Support\SubscriptionSettings::get()->price(),
                 'grace_days' => Onlinestore::graceDays(),
-                'payment_instructions' => $free ? null : config("subscription.payment_instructions.$lang"),
+                'payment_instructions' => $free ? null : \App\Support\SubscriptionSettings::get()->paymentInstructions($lang),
                 'payments' => $store->payments()->latest()->get()->map(fn ($p) => [
                     'id' => (string) $p->id,
                     'amount' => (float) $p->amount,

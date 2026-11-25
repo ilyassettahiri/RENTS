@@ -114,7 +114,7 @@ class StoreApprovalController extends Controller
             $store->approved_at = now();
             if ($store->subscription_status !== 'free' || !$store->subscription_ends_at) {
                 $store->subscription_status = 'trial';
-                $store->subscription_ends_at = now()->addDays((int) config('subscription.trial_days', Onlinestore::TRIAL_DAYS))->endOfDay();
+                $store->subscription_ends_at = now()->addDays(\App\Support\SubscriptionSettings::get()->trialDays())->endOfDay();
             }
         }
         $store->save();

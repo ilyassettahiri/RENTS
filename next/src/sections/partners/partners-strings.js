@@ -1,15 +1,13 @@
 // Texts of the "Become a partner" page (/partners, /fr/partners).
 // DRAFT: to be approved by the owner before going live.
-// The price, the free month and the grace days must match laravel/config/subscription.php
-// (price 200, trial_days 30, grace_days 7): change both together.
+// The price, the free month and the grace days come from the API (admin.rents.ma > Settings,
+// see partners-terms.js); the values below are used only if the API can't be reached.
 
-const PRICE = 200;
-const TRIAL_DAYS = 30;
-const GRACE_DAYS = 7;
+export const DEFAULT_TERMS = { price: 200, trial_days: 30, grace_days: 7 };
 
 export const REGISTER_URL = 'https://accounts.rents.ma/auth/register';
 
-const strings = {
+const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_DAYS }) => ({
   en: {
     metaTitle: 'Become a partner – List your rentals on RENTS.ma',
     metaDescription: `Rental companies in Morocco: list your scooters, cars, surf gear, tours and activities on RENTS.ma and get bookings from travellers. ${PRICE} DH per month, first month free.`,
@@ -117,8 +115,8 @@ const strings = {
     finalTitle: 'Prêt à recevoir plus de réservations ?',
     finalText: 'Créez votre compte loueur maintenant : le premier mois est offert.',
   },
-};
+});
 
-export function partnersStrings(lang = 'en') {
-  return strings[lang === 'fr' ? 'fr' : 'en'];
+export function partnersStrings(lang = 'en', terms = DEFAULT_TERMS) {
+  return buildStrings({ ...DEFAULT_TERMS, ...terms })[lang === 'fr' ? 'fr' : 'en'];
 }

@@ -13,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        // Subscription terms (price, free month, grace days, how to pay), read once per request or job
+        $this->app->scoped(\App\Support\SubscriptionSettings::class);
     }
 
     /**

@@ -23,6 +23,7 @@ import {
   approveStore,
   suspendStore,
   useAdminStores,
+  useAdminSettings,
   recordStorePayment,
 } from 'src/actions/marketplace';
 
@@ -42,7 +43,8 @@ const TABS = [
   { value: 'suspended', label: 'Suspended' },
   { value: '', label: 'All' },
 ];
-const EMPTY_PAYMENT = { amount: '200', months: '1', method: 'bank_transfer', reference: '' };
+// Amount pre-filled with the monthly price (Settings) × months; it can still be changed
+const emptyPayment = (price) => ({ amount: String(price), months: '1', method: 'bank_transfer', reference: '' });
 
 function errorText(e, fallback) {
   const first = e?.errors && Object.values(e.errors)[0]?.[0];
@@ -71,7 +73,9 @@ export function CompaniesView() {
   const [reasonFor, setReasonFor] = useState(null); // { store, action: 'reject' | 'suspend' }
   const [reason, setReason] = useState('');
   const [payFor, setPayFor] = useState(null);
-  const [payment, setPayment] = useState(EMPTY_PAYMENT);
+  const { settings } = useAdminSettings();
+  const price = settings?.price || 200;
+  const [payment, setPayment] = useState(emptyPayment(price));
 
   const run = async (store, fn, done) => {
     setBusy(store.id);
@@ -189,7 +193,7 @@ export function CompaniesView() {
                     </Button>
                   )}
                   {['approved', 'suspended'].includes(a.admin_status) && paying && (
-                    <Button size="small" variant="contained" disabled={isBusy} onClick={() => { setPayment(EMPTY_PAYMENT); setPayFor(store); }}>
+                    <Button size="small" variant="contained" disabled={isBusy} onClick={() => { setPayment(emptyPayment(price)); setPayFor(store); }}>
                       Record payment
                     </Button>
                   )}
@@ -263,8 +267,13 @@ export function CompaniesView() {
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               The paid month is extended from its current end date (or from today if it has ended). The company receives a receipt by email.
             </Typography>
-            <TextField label="Amount (DH)" type="number" value={payment.amount} onChange={(e) => setPayment({ ...payment, amount: e.target.value })} />
-            <TextField label="Months" type="number" value={payment.months} onChange={(e) => setPayment({ ...payment, months: e.target.value })} inputProps={{ min: 1, max: 12 }} />
+            <TextField label="Amount (DH)" type="number" helperText={`Monthly price: ${price} DH (Settings)`} value={payment.amount} onChange={(e) => setPayment({ ...payment, amount: e.target.value })} />
+            <TextField label="Months" type="number" value={payment.months} onChange={(e) => {
+                const months = e.target.value;
+                // Follow the months while the amount is still the automatic one
+                const auto = String(price * (Number(payment.months) || 1));
+                setPayment({ ...payment, months, amount: payment.amount === auto && Number(months) >= 1 ? String(price * Number(months)) : payment.amount });
+              }} inputProps={{ min: 1, max: 12 }} />
             <TextField select label="Method" value={payment.method} onChange={(e) => setPayment({ ...payment, method: e.target.value })}>
               <MenuItem value="bank_transfer">Bank transfer</MenuItem>
               <MenuItem value="cash">Cash</MenuItem>

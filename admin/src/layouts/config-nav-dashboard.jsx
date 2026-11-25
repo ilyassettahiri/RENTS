@@ -2,8 +2,6 @@ import { paths } from 'src/routes/paths';
 
 import { CONFIG } from 'src/config-global';
 
-import { Label } from 'src/components/label';
-import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -56,24 +54,35 @@ export const navData = [
         icon: ICONS.product,
       },
       {
+        title: 'Listings',
+        path: paths.dashboard.listings,
+        icon: ICONS.product,
+      },
+      {
         title: 'Bookings',
         path: paths.dashboard.bookings,
         icon: ICONS.order,
       },
       {
-        title: 'Customers',
-        path: paths.dashboard.customers,
-        icon: ICONS.user,
+        title: 'Payments',
+        path: paths.dashboard.payments,
+        icon: ICONS.invoice,
       },
+
       {
         title: 'Reviews',
         path: paths.dashboard.reviews,
         icon: ICONS.label,
       },
       {
-        title: 'All accounts',
-        path: paths.dashboard.user.list,
+        // Sellers (store accounts) and customers apart
+        title: 'Accounts',
+        path: paths.dashboard.sellers,
         icon: ICONS.user,
+        children: [
+          { title: 'Sellers', path: paths.dashboard.sellers },
+          { title: 'Customers', path: paths.dashboard.customers },
+        ],
       },
       {
         title: 'Blog',
@@ -83,6 +92,11 @@ export const navData = [
           { title: 'Articles', path: paths.dashboard.articles },
           { title: 'New article', path: paths.dashboard.articleNew },
         ],
+      },
+      {
+        title: 'Settings',
+        path: paths.dashboard.settings,
+        icon: ICONS.parameter,
       },
     ],
   },

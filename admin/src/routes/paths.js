@@ -53,9 +53,14 @@ export const paths = {
     companies: `${ROOTS.DASHBOARD}/companies`,
     bookings: `${ROOTS.DASHBOARD}/bookings`,
     customers: `${ROOTS.DASHBOARD}/customers`,
+    sellers: `${ROOTS.DASHBOARD}/sellers`,
     reviews: `${ROOTS.DASHBOARD}/reviews`,
     // blog articles (rents.ma/post/...)
     articles: `${ROOTS.DASHBOARD}/articles`,
+    listings: `${ROOTS.DASHBOARD}/listings`,
+    payments: `${ROOTS.DASHBOARD}/payments`,
+    // subscription price, free month, grace days, how to pay
+    settings: `${ROOTS.DASHBOARD}/settings`,
     articleNew: `${ROOTS.DASHBOARD}/articles/new`,
     articleEdit: (id) => `${ROOTS.DASHBOARD}/articles/${id}/edit`,
 

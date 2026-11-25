@@ -104,8 +104,9 @@
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
         $day = fn ($v) => $v ? \Illuminate\Support\Carbon::parse($v)->locale($fr ? 'fr' : 'en')->translatedFormat('j F Y') : '';
         $name = $store->name ?: $tr('your store', 'votre boutique');
-        $price = (int) config('subscription.price', 200);
-        $howToPay = config('subscription.payment_instructions.' . ($fr ? 'fr' : 'en'));
+        $terms = \App\Support\SubscriptionSettings::get();
+        $price = $terms->price();
+        $howToPay = $terms->paymentInstructions($fr ? 'fr' : 'en');
         $trial = $store->subscription_status === 'trial';
         $hiddenFrom = $store->hiddenFrom();
     @endphp

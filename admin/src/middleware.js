@@ -6,7 +6,15 @@ import { NextResponse } from 'next/server';
 // Who may see the dashboard is checked by the AuthGuard (super-admin) and, for the data, by the
 // Laravel API on every request.
 
-const ALLOWED = [/^\/dashboard(\/|$)/, /^\/auth\/jwt\/sign-in(\/|$)/, /^\/error(\/|$)/];
+// Real rents.ma admin pages. The template's demo pages inside /dashboard (banking, chat, product,
+// order, invoice, post, store, review, customer, user...) are not reachable either.
+const DASHBOARD_PAGES = ['articles', 'bookings', 'companies', 'customers', 'listings', 'payments', 'reviews', 'sellers', 'settings'];
+const ALLOWED = [
+  /^\/dashboard\/?$/,
+  new RegExp(`^/dashboard/(${DASHBOARD_PAGES.join('|')})(/|$)`),
+  /^\/auth\/jwt\/sign-in(\/|$)/,
+  /^\/error(\/|$)/,
+];
 
 export function middleware(request) {
   const { pathname } = request.nextUrl;

@@ -4,41 +4,47 @@ import MainLayout from 'src/layouts/main';
 
 import PartnersView from 'src/sections/partners/partners-view';
 import { partnersStrings } from 'src/sections/partners/partners-strings';
+import { getSubscriptionTerms } from 'src/sections/partners/partners-terms';
 
 // ----------------------------------------------------------------------
 // "Become a partner" page for rental companies (French; the English one is at /partners).
 
-const s = partnersStrings('fr');
 const PAGE_URL = `${SITE_URL}/fr/partners`;
 const EN_URL = `${SITE_URL}/partners`;
 const FR_URL = `${SITE_URL}/fr/partners`;
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
-export const metadata = {
-  title: s.metaTitle,
-  description: s.metaDescription,
-  openGraph: {
-    type: 'website',
-    siteName: 'RENTS.ma',
-    locale: 'fr_FR',
-    url: PAGE_URL,
+// Price and free month come from the API (admin.rents.ma > Settings)
+export async function generateMetadata() {
+  const s = partnersStrings('fr', await getSubscriptionTerms());
+  return {
     title: s.metaTitle,
     description: s.metaDescription,
-    images: [{ url: SHARE_IMAGE, alt: s.metaTitle }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: s.metaTitle,
-    description: s.metaDescription,
-    images: [SHARE_IMAGE],
-  },
-  alternates: {
-    canonical: PAGE_URL,
-    languages: { en: EN_URL, fr: FR_URL, 'x-default': EN_URL },
-  },
-};
+    openGraph: {
+      type: 'website',
+      siteName: 'RENTS.ma',
+      locale: 'fr_FR',
+      url: PAGE_URL,
+      title: s.metaTitle,
+      description: s.metaDescription,
+      images: [{ url: SHARE_IMAGE, alt: s.metaTitle }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: s.metaTitle,
+      description: s.metaDescription,
+      images: [SHARE_IMAGE],
+    },
+    alternates: {
+      canonical: PAGE_URL,
+      languages: { en: EN_URL, fr: FR_URL, 'x-default': EN_URL },
+    },
+  };
+}
 
-export default function PartnersPageFr() {
+export default async function PartnersPageFr() {
+  const terms = await getSubscriptionTerms();
+  const s = partnersStrings('fr', terms);
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -71,7 +77,7 @@ export default function PartnersPageFr() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <PartnersView lang="fr" />
+      <PartnersView lang="fr" terms={terms} />
     </MainLayout>
   );
 }

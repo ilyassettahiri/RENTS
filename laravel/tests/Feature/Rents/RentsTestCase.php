@@ -188,6 +188,7 @@ abstract class RentsTestCase extends TestCase
     {
         Model::clearBootedModels();
         $this->app['auth']->forgetGuards();
+        $this->app->forgetScopedInstances();   // like a new request on the server (SubscriptionSettings...)
         if ($user) {
             Sanctum::actingAs($user, ['*']);
         }

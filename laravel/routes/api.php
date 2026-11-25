@@ -179,6 +179,9 @@ use App\Http\Controllers\Api\V2\Front\PricingC\PricingController;
 |--------------------------------------------------------------------------
 */
 Route::prefix('v2')->group(function () {
+    // Public: subscription price, free month and grace days (partner page)
+    Route::get('subscription-terms', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'terms']);
+
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('/login', LoginController::class)->name('login');
         Route::post('/loginseller', LoginSellerController::class)->name('loginseller');
@@ -303,10 +306,13 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Phase 3B: subscription payment received (bank transfer / cash)
     Route::post('admin/stores/{id}/payments', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'recordPayment']);
     // Admin dashboard (admin.rents.ma): send a subscription reminder now, marketplace overview
+    Route::get('admin/settings', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'show']);
+    Route::put('admin/settings', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'update']);
     Route::post('admin/stores/{id}/remind', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'remind']);
     Route::get('admin/overview', [\App\Http\Controllers\Api\V2\Admin\AdminOverviewController::class, 'show']);
     Route::get('admin/bookings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'bookings']);
     Route::get('admin/customers', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'customers']);
+    Route::get('admin/sellers', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'sellers']);
     Route::get('admin/reviews', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviews']);
     Route::patch('admin/reviews/{id}/status', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviewStatus']);
     Route::get('admin/listings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'listings']);

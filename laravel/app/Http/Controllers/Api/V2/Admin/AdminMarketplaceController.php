@@ -98,6 +98,77 @@ class AdminMarketplaceController extends Controller
         ]);
     }
 
+    /**
+     * GET admin/sellers ?q=&store=with|without&page=  store accounts (role seller): their store,
+     * listings, bookings received. "without": signed up but never created a store.
+     */
+    public function sellers(Request $request)
+    {
+        if ($deny = $this->denyUnlessSuperAdmin($request)) {
+            return $deny;
+        }
+        $f = $request->validate([
+            'q' => 'nullable|string|max:100',
+            'store' => 'nullable|in:with,without',
+            'page' => 'nullable|integer|min:1',
+        ]);
+
+        $listings = DB::table('listings')->whereNull('deleted_at')->groupBy('user_id')
+            ->selectRaw('user_id, count(*) as total, sum(case when status in (?, ?) then 1 else 0 end) as active', ['active', 'rented']);
+        $bookings = DB::table('reservations')->groupBy('seller_id')
+            ->selectRaw('seller_id, count(*) as total, max(created_at) as last_at');
+
+        $page = DB::table('users as u')
+            ->join('model_has_roles as mr', 'mr.model_id', '=', 'u.id')
+            ->join('roles', 'roles.id', '=', 'mr.role_id')
+            ->where('roles.name', 'seller')
+            ->leftJoin('onlinestores as s', 's.user_id', '=', 'u.id')
+            ->leftJoinSub($listings, 'l', 'l.user_id', '=', 'u.id')
+            ->leftJoinSub($bookings, 'b', 'b.seller_id', '=', 'u.id')
+            ->when(($f['store'] ?? null) === 'with', fn ($q) => $q->whereNotNull('s.id'))
+            ->when(($f['store'] ?? null) === 'without', fn ($q) => $q->whereNull('s.id'))
+            ->when($f['q'] ?? null, function ($q, $v) {
+                $like = '%' . $v . '%';
+                $q->where(fn ($w) => $w->where('u.name', 'like', $like)->orWhere('u.email', 'like', $like)
+                    ->orWhere('u.phone_number', 'like', $like)->orWhere('s.name', 'like', $like));
+            })
+            ->orderByDesc('u.created_at')
+            ->orderByDesc('u.id')
+            ->select('u.id', 'u.name', 'u.email', 'u.phone_number', 'u.created_at', 'u.email_verified_at',
+                's.id as store_id', 's.name as store_name', 's.url as store_url', 's.admin_status', 's.subscription_status', 's.subscription_ends_at',
+                DB::raw('coalesce(l.total, 0) as listings_total'), DB::raw('coalesce(l.active, 0) as listings_active'),
+                DB::raw('coalesce(b.total, 0) as bookings_total'), 'b.last_at as last_booking_at')
+            ->paginate(self::PER_PAGE);
+
+        return response()->json([
+            'data' => collect($page->items())->map(fn ($u) => [
+                'id' => (string) $u->id,
+                'name' => $u->name,
+                'email' => $u->email,
+                'phone' => $u->phone_number,
+                'created_at' => $u->created_at,
+                'email_verified' => (bool) $u->email_verified_at,
+                'store' => $u->store_id ? [
+                    'id' => (string) $u->store_id,
+                    'name' => $u->store_name,
+                    'url' => $u->store_url,
+                    'admin_status' => $u->admin_status,
+                    'subscription_status' => $u->subscription_status,
+                    'subscription_ends_at' => $u->subscription_ends_at,
+                ] : null,
+                'listings' => ['total' => (int) $u->listings_total, 'active' => (int) $u->listings_active],
+                'bookings_received' => (int) $u->bookings_total,
+                'last_booking_at' => $u->last_booking_at,
+            ])->values(),
+            'meta' => $this->meta($page) + [
+                'without_store' => DB::table('users as u')->join('model_has_roles as mr', 'mr.model_id', '=', 'u.id')
+                    ->join('roles', 'roles.id', '=', 'mr.role_id')->where('roles.name', 'seller')
+                    ->whereNotExists(fn ($q) => $q->select(DB::raw(1))->from('onlinestores')->whereColumn('onlinestores.user_id', 'u.id'))
+                    ->count(),
+            ],
+        ]);
+    }
+
     public function customers(Request $request)
     {
         if ($deny = $this->denyUnlessSuperAdmin($request)) {
@@ -333,7 +404,8 @@ class AdminMarketplaceController extends Controller
             ])->values(),
             'meta' => $this->meta($page) + [
                 'stores' => $this->stores(),
-                'total' => (float) $base()->where('p.status', 'succeeded')->sum('p.amount'),
+                // money ("total" is already the number of payments, from the pagination)
+                'total_amount' => (float) $base()->where('p.status', 'succeeded')->sum('p.amount'),
                 'months' => $months->values(),
             ],
         ]);

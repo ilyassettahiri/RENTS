@@ -45,9 +45,9 @@ Section.propTypes = {
   sx: PropTypes.object,
 };
 
-export default function PartnersView({ lang = 'en' }) {
+export default function PartnersView({ lang = 'en', terms }) {
   const theme = useTheme();
-  const s = partnersStrings(lang);
+  const s = partnersStrings(lang, terms);
   const benefitIcons = [
     { icon: 'solar:users-group-rounded-bold-duotone', color: theme.palette.primary.main },
     { icon: 'solar:shop-bold-duotone', color: theme.palette.info.main },
@@ -251,4 +251,5 @@ export default function PartnersView({ lang = 'en' }) {
 
 PartnersView.propTypes = {
   lang: PropTypes.string,
+  terms: PropTypes.object,
 };

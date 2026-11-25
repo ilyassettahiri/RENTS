@@ -141,7 +141,7 @@ class Onlinestore extends Model
 
     public static function graceDays(): int
     {
-        return (int) config('subscription.grace_days', 7);
+        return \App\Support\SubscriptionSettings::get()->graceDays();
     }
 
     /**

@@ -99,3 +99,28 @@ export async function deleteArticle(id) {
   await axios.delete(endpoints.admin.article(id));
   await refreshAll();
 }
+
+/** Suspend (with a reason, emailed to the company) or restore a listing. */
+export async function moderateListing(id, action, reason) {
+  const res = await axios.patch(endpoints.admin.moderate(id), { action, reason });
+  await refreshAll();
+  return res.data;
+}
+
+// ----------------------------------------------------------------------
+// Settings: subscription price, free month, grace days, how to pay
+
+export function useAdminSettings() {
+  const { data, isLoading, error } = useSWR(endpoints.admin.settings, fetcher, swrOptions);
+
+  return useMemo(
+    () => ({ settings: data?.data || null, lastChange: data?.meta?.last_change || null, settingsLoading: isLoading, settingsError: error }),
+    [data, isLoading, error]
+  );
+}
+
+export async function saveSettings(values) {
+  const res = await axios.put(endpoints.admin.settings, values);
+  await refreshAll();
+  return res.data;
+}
