@@ -34,8 +34,9 @@ export default function Footer() {
     { href: '/blog', label: t('blog') || 'Blog' },
     { href: lang === 'fr' ? '/fr/privacy-policy' : '/privacy-policy', label: t('privacyPolicy') || 'Privacy Policy' },
     { href: lang === 'fr' ? '/fr/terms-of-service' : '/terms-of-service', label: t('termsOfService') || 'Terms of Service' },
-    // Providers had no visible way to list their rentals (the only link was commented out)
-    { href: 'https://accounts.rents.ma/auth/register', label: t('Become a partner') },
+    // Providers had no visible way to list their rentals (the only link was commented out).
+    // Now the partner page (offer, price, approval), which links to the sign-up form.
+    { href: lang === 'fr' ? '/fr/partners' : '/partners', label: t('Become a partner') },
   ];
 
   // Main rental pages, linked from every page (visitors and Google), in the visitor's language.

@@ -60,7 +60,7 @@ const STRINGS = {
     partnerTitle: 'Do you rent out scooters, cars or surf gear?',
     partnerText:
       'Open your store on RENTS.ma: add your listings with photos and prices and receive bookings from travellers in Tamraght, Taghazout and Agadir.',
-    partnerCta: 'Create a seller account',
+    partnerCta: 'Become a partner',
   },
   fr: {
     overline: 'Locations à Tamraght, Taghazout et Agadir',
@@ -118,7 +118,7 @@ const STRINGS = {
     partnerTitle: 'Vous louez des scooters, des voitures ou du matériel de surf ?',
     partnerText:
       'Ouvrez votre boutique sur RENTS.ma : ajoutez vos annonces avec photos et prix, et recevez les réservations des voyageurs à Tamraght, Taghazout et Agadir.',
-    partnerCta: 'Créer un compte loueur',
+    partnerCta: 'Devenir partenaire',
   },
 };
 

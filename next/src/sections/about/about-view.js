@@ -52,7 +52,7 @@ export default function AboutView({ aboutData, lang = 'en' }) {
           <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 640, mx: 'auto', mb: 3 }}>
             {aboutStrings(lang).partnerText}
           </Typography>
-          <Button href="https://accounts.rents.ma/auth/register" variant="contained" size="large">
+          <Button href={lang === 'fr' ? '/fr/partners' : '/partners'} variant="contained" size="large">
             {aboutStrings(lang).partnerCta}
           </Button>
         </Box>

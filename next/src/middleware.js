@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 const KEEP_CASE_AFTER = new Set(['store', 'thank-you', 'auth', 'dashboard']);
 
 // Root pages whose address is fixed (article slugs under /post keep their case).
-const ROOT_PAGES = new Set(['faqs', 'contact-us', 'about', 'blog', 'privacy-policy', 'terms-of-service']);
+const ROOT_PAGES = new Set(['faqs', 'contact-us', 'about', 'blog', 'privacy-policy', 'terms-of-service', 'partners']);
 
 // Categories with their own section pages instead of /<lang>/<city>/<category>/<url>.
 const SECTIONS = new Set(['services', 'tours', 'activities']);
@@ -27,7 +27,7 @@ const PLURAL_CATEGORY = {
 
 // Fixed pages under /en and /fr: never a city (/fr/checkout/services/<url> is a real checkout).
 const FIXED_ROUTES = new Set([
-  'about', 'activities', 'auth', 'checkout', 'contact-us', 'dashboard', 'faqs', 'privacy-policy',
+  'about', 'activities', 'auth', 'checkout', 'contact-us', 'dashboard', 'faqs', 'partners', 'privacy-policy',
   'services', 'store', 'stores', 'terms-of-service', 'thank-you', 'tours', 'verification',
 ]);
 
