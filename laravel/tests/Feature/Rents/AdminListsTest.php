@@ -65,6 +65,21 @@ class AdminListsTest extends RentsTestCase
         $this->assertEquals(250, $row['spent_completed'], 'only completed bookings count as spent');
     }
 
+    public function test_bookings_of_one_customer_account_only(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $listing = $this->makeListing($this->makeStore($this->makeUser('seller')));
+        $guest = $this->makeUser('customer', ['email' => 'same-name-a@test.local']);
+        $other = $this->makeUser('customer', ['email' => 'same-name-ab@test.local']);
+        $mine = $this->makeBooking($listing, $guest, 'upcoming', now()->addDays(4), now()->addDays(6), ['email' => 'same-name-a@test.local']);
+        $this->makeBooking($listing, $other, 'upcoming', now()->addDays(8), now()->addDays(9), ['email' => 'same-name-ab@test.local']);
+
+        $ids = collect($this->api('GET', "admin/bookings?customer={$guest->id}", [], $admin)->assertOk()->json('data'))->pluck('id');
+
+        $this->assertSame([(string) $mine], $ids->all(), 'not the bookings of a similar email');
+        $this->api('GET', 'admin/bookings?customer=abc', [], $admin)->assertStatus(422);
+    }
+
     public function test_reviews_can_be_hidden_and_shown_again(): void
     {
         $admin = $this->makeUser('super-admin');

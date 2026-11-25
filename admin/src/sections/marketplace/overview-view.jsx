@@ -30,6 +30,7 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
+import { TrendsChart } from './trends-chart';
 
 // The rents.ma marketplace at a glance (GET admin/overview), for the super-admin.
 
@@ -130,6 +131,12 @@ export function MarketplaceOverviewView() {
         <Grid xs={12} sm={6} md={4}>
           <Stat title="Customers" value={d.accounts.customers} sub={`${d.accounts.customers_new_this_month} new this month · ${d.accounts.sellers} store accounts`} icon="solar:users-group-rounded-bold-duotone" color="warning" />
         </Grid>
+
+        {d.trends?.length > 0 && (
+          <Grid xs={12}>
+            <TrendsChart trends={d.trends} />
+          </Grid>
+        )}
 
         <Grid xs={12}>
           <Card>

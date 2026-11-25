@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Marketplace-wide lists for the admin dashboard (admin.rents.ma), super-admin only:
- *   GET   admin/bookings   ?store=&status=&from=&to=&q=&page=   all bookings, every company
+ *   GET   admin/bookings   ?store=&customer=&status=&from=&to=&q=&page=   all bookings, every company
  *   GET   admin/customers  ?q=&page=                            customer accounts + bookings
  *   GET   admin/reviews    ?status=&store=&page=                all reviews
  *   PATCH admin/reviews/{id}/status  {status: published|hidden} hide / show a review
@@ -50,6 +50,7 @@ class AdminMarketplaceController extends Controller
         }
         $f = $request->validate([
             'store' => 'nullable|integer',
+            'customer' => 'nullable|integer',   // customer account (users.id): their own bookings only
             'status' => 'nullable|in:' . implode(',', self::BOOKING_STATUSES),
             'from' => 'nullable|date',
             'to' => 'nullable|date',
@@ -62,6 +63,7 @@ class AdminMarketplaceController extends Controller
             // Older bookings have no store id: their store is the listing's
             ->leftJoin('onlinestores as s', 's.id', '=', DB::raw('COALESCE(r.onlinestore_id, l.onlinestore_id)'))
             ->when($f['store'] ?? null, fn ($q, $v) => $q->whereRaw('COALESCE(r.onlinestore_id, l.onlinestore_id) = ?', [(int) $v]))
+            ->when($f['customer'] ?? null, fn ($q, $v) => $q->where('r.user_id', $v))
             ->when($f['status'] ?? null, fn ($q, $v) => $q->where('r.status', $v))
             ->when($f['from'] ?? null, fn ($q, $v) => $q->where('r.reservationstart', '>=', $v))
             ->when($f['to'] ?? null, fn ($q, $v) => $q->where('r.reservationstart', '<', \Illuminate\Support\Carbon::parse($v)->addDay()))

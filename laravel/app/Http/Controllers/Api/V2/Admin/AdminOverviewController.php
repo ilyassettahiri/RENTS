@@ -94,7 +94,37 @@ class AdminOverviewController extends Controller
             ->join('users', 'users.id', '=', 'model_has_roles.model_id')
             ->where('roles.name', 'customer')->where('users.created_at', '>=', $monthStart)->count();
 
+        // Last 12 months, month by month (oldest first): bookings made, their value (canceled ones
+        // left out), new store applications, new customer accounts, subscription income.
+        // One grouped query each, whatever the amount of data.
+        $trendStart = $monthStart->copy()->subMonths(11);
+        $ym = fn ($column) => "DATE_FORMAT($column, '%Y-%m')";
+        $bookingsByMonth = DB::table('reservations')->where('created_at', '>=', $trendStart)
+            ->groupByRaw($ym('created_at'))
+            ->selectRaw($ym('created_at') . " as m, count(*) as n, sum(case when status <> 'canceled' then total else 0 end) as value")
+            ->get()->keyBy('m');
+        $companiesByMonth = DB::table('onlinestores')->where('created_at', '>=', $trendStart)
+            ->groupByRaw($ym('created_at'))->selectRaw($ym('created_at') . ' as m, count(*) as n')->pluck('n', 'm');
+        $customersByMonth = DB::table('model_has_roles')->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+            ->join('users', 'users.id', '=', 'model_has_roles.model_id')
+            ->where('roles.name', 'customer')->where('users.created_at', '>=', $trendStart)
+            ->groupByRaw($ym('users.created_at'))->selectRaw($ym('users.created_at') . ' as m, count(*) as n')->pluck('n', 'm');
+        $incomeByMonth = $payments($trendStart)->groupByRaw($ym('created_at'))
+            ->selectRaw($ym('created_at') . ' as m, sum(amount) as amount')->pluck('amount', 'm');
+        $trends = collect(range(0, 11))->map(function ($i) use ($trendStart, $bookingsByMonth, $companiesByMonth, $customersByMonth, $incomeByMonth) {
+            $key = $trendStart->copy()->addMonths($i)->format('Y-m');
+            return [
+                'month' => $key,
+                'bookings' => (int) ($bookingsByMonth[$key]->n ?? 0),
+                'booking_value' => (float) ($bookingsByMonth[$key]->value ?? 0),
+                'new_companies' => (int) ($companiesByMonth[$key] ?? 0),
+                'new_customers' => (int) ($customersByMonth[$key] ?? 0),
+                'income' => (float) ($incomeByMonth[$key] ?? 0),
+            ];
+        })->values();
+
         return response()->json(['data' => [
+            'trends' => $trends,
             'companies' => [
                 'total' => $stores->count(),
                 'pending_review' => (int) ($byApproval[Onlinestore::PENDING] ?? 0),

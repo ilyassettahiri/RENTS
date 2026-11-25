@@ -26,21 +26,27 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay } from './status';
 import { ExportButton } from './export-button';
+import { CustomerPanel } from './customer-panel';
 
-// Customer accounts of rents.ma (GET admin/customers) with their bookings.
+// Customer accounts of rents.ma (GET admin/customers) with their bookings. Click a customer to see
+// their details and bookings (customer-panel.jsx).
 
 export function CustomersView() {
   // ?q= from the header search (⌘K)
   const searchParams = useSearchParams();
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const [selectedId, setSelectedId] = useState(searchParams.get('open') || null);
   const urlQ = searchParams.get('q') || '';
   useEffect(() => {
     // A new header search while this page is open
     setQ(urlQ);
     setPage(1);
+    setSelectedId(searchParams.get('open') || null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlQ]);
   const { rows, meta, loading, error } = useAdminList(endpoints.admin.customers, { q, page });
+  const selected = rows.find((u) => u.id === selectedId) || null;
 
   return (
     <DashboardContent maxWidth="xl">
@@ -95,7 +101,7 @@ export function CustomersView() {
               </TableHead>
               <TableBody>
                 {rows.map((u) => (
-                  <TableRow key={u.id} hover>
+                  <TableRow key={u.id} hover onClick={() => setSelectedId(u.id)} sx={{ cursor: 'pointer' }}>
                     <TableCell>
                       <Typography variant="body2">{u.name || '—'}</Typography>
                       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -136,6 +142,8 @@ export function CustomersView() {
           onPageChange={(e, p) => setPage(p + 1)}
         />
       </Card>
+
+      <CustomerPanel customer={selected} onClose={() => setSelectedId(null)} />
     </DashboardContent>
   );
 }

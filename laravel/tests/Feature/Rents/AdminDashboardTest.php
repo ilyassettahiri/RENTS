@@ -53,6 +53,31 @@ class AdminDashboardTest extends RentsTestCase
         $this->assertSame(1, $row['bookings_this_month']);
     }
 
+    public function test_the_overview_has_twelve_months_of_trends(): void
+    {
+        $admin = $this->makeUser('super-admin');
+        $before = collect($this->api('GET', 'admin/overview', [], $admin)->assertOk()->json('data.trends'))->keyBy('month');
+
+        $store = $this->makeStore($this->makeUser('seller'));
+        $listing = $this->makeListing($store);
+        $this->makeBooking($listing, $this->makeUser('customer'), 'upcoming', now()->addDays(5), now()->addDays(7), ['total' => 300]);
+        $this->makeBooking($listing, $this->makeUser('customer'), 'canceled', now()->addDays(9), now()->addDays(10), ['total' => 999]);
+        $this->api('POST', "admin/stores/{$store->id}/payments", ['amount' => 200, 'method' => 'cash', 'months' => 1], $admin)->assertCreated();
+
+        $trends = $this->api('GET', 'admin/overview', [], $admin)->json('data.trends');
+        $this->assertCount(12, $trends);
+        $this->assertSame(now()->format('Y-m'), end($trends)['month'], 'last entry is this month');
+        $this->assertSame(now()->subMonths(11)->format('Y-m'), $trends[0]['month']);
+
+        $now = collect($trends)->keyBy('month')[now()->format('Y-m')];
+        $was = $before[now()->format('Y-m')];
+        $this->assertSame($was['bookings'] + 2, $now['bookings']);
+        $this->assertEquals($was['booking_value'] + 300, $now['booking_value'], 'canceled bookings are not counted in the value');
+        $this->assertSame($was['new_companies'] + 1, $now['new_companies']);
+        $this->assertSame($was['new_customers'] + 2, $now['new_customers']);
+        $this->assertEquals($was['income'] + 200, $now['income']);
+    }
+
     public function test_the_overview_uses_the_same_number_of_queries_whatever_the_companies(): void
     {
         $admin = $this->makeUser('super-admin');

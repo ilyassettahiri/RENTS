@@ -2,6 +2,7 @@ import { paths } from 'src/routes/paths';
 
 import { CONFIG } from 'src/config-global';
 
+import { Label } from 'src/components/label';
 import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -101,3 +102,16 @@ export const navData = [
     ],
   },
 ];
+
+// Menu with live counts: companies waiting for review show as a badge on "Companies".
+export function navDataWithCounts({ pendingCompanies = 0 } = {}) {
+  if (!pendingCompanies) return navData;
+  return navData.map((section) => ({
+    ...section,
+    items: section.items.map((item) =>
+      item.path === paths.dashboard.companies
+        ? { ...item, info: <Label color="warning">{pendingCompanies}</Label> }
+        : item
+    ),
+  }));
+}

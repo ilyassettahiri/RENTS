@@ -52,7 +52,7 @@ export function useMarketplaceSearch(query) {
       group: 'Customers',
       title: u.name || u.email,
       subtitle: [u.email, u.phone, `${u.bookings} bookings`].filter(Boolean).join(' · '),
-      path: withQ(paths.dashboard.customers, u.email || u.name),
+      path: `${withQ(paths.dashboard.customers, u.email || u.name)}&open=${u.id}`,
     }));
 
     const bookingItems = (bookings.data?.data || []).slice(0, LIMIT).map((b) => ({
