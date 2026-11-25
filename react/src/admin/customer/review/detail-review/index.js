@@ -19,7 +19,6 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import SoftBadge from "components/SoftBadge";
-import SoftSelect from "components/SoftSelect";
 import Image from "components/image";
 
 import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/CustomerDetailsToolbar";
@@ -29,8 +28,7 @@ import { toast } from "components/snackbar";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 import publicListingUrl from "utils/public-listing-url";
 
-// reviews.status only allows these three values (the old options approved / pending / spam were
-// refused by the database, and a failed save was only logged to the console).
+// reviews.status values. Only rents.ma changes them (admin.rents.ma > Reviews); here they are shown only.
 const STATUS_VALUES = ["published", "hidden", "archived"];
 
 export default function DetailReview() {
@@ -40,9 +38,6 @@ export default function DetailReview() {
 
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedStatus, setSelectedStatus] = useState("");
-  const [initialStatus, setInitialStatus] = useState("");
-  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
 
   // Public reply (shown under the review on the listing page). The endpoint existed but saved
   // invalid status values, so no reply could be posted from anywhere; the dashboard had no form.
@@ -71,10 +66,6 @@ export default function DetailReview() {
       const response = await CrudService.getReview(id);
       const root = response.data?.data || response.data;
       setData(root);
-
-      const status = root?.attributes?.status || "published";
-      setSelectedStatus(status);
-      setInitialStatus(status);
     } catch (error) {
       console.error("Error fetching review details:", error);
     } finally {
@@ -87,32 +78,6 @@ export default function DetailReview() {
       fetchReviewDetail();
     }
   }, [id, fetchReviewDetail]);
-
-  const handleStatusChange = (option) => {
-    setSelectedStatus(option.value);
-  };
-
-  const handleSaveStatus = async () => {
-    setIsUpdatingStatus(true);
-    try {
-      const payload = { status: selectedStatus };
-      await CrudService.updateReviewStatus(payload, id);
-
-      setData((prev) => ({
-        ...prev,
-        attributes: {
-          ...prev.attributes,
-          status: selectedStatus,
-        },
-      }));
-      setInitialStatus(selectedStatus);
-      toast.success(t("Review status saved."));
-    } catch (error) {
-      toast.error(error?.message ? t(error.message) : t("The status could not be saved. Please try again."));
-    } finally {
-      setIsUpdatingStatus(false);
-    }
-  };
 
   const getStatusBadgeColor = (status) => {
     switch ((status || "").toLowerCase()) {
@@ -378,39 +343,23 @@ export default function DetailReview() {
               </SoftBox>
             </Card>
 
-            {/* Review Status Control Card */}
+            {/* Visibility: read-only. Only rents.ma hides reviews (admin.rents.ma); the company replies. */}
             <Card sx={{ p: 2.5 }}>
               <SoftTypography variant="h6" fontWeight="bold">
                 {t("Visibility on rents.ma")}
               </SoftTypography>
-              <SoftTypography variant="caption" color="text" display="block" mb={1}>
-                {t("Published reviews show on your listing page and count in its rating. Hidden and archived reviews are only visible to you.")}
-              </SoftTypography>
-
-              <SoftBox mt={1}>
-                <SoftSelect
-                  value={{
-                    value: selectedStatus,
-                    label: statusOptions.find((o) => o.value === selectedStatus)?.label || selectedStatus,
-                  }}
-                  options={statusOptions}
-                  onChange={handleStatusChange}
+              <SoftBox mt={1} mb={1}>
+                <SoftBadge
+                  variant="contained"
+                  badgeContent={statusOptions.find((o) => o.value === (attrs.status || "published"))?.label || attrs.status}
+                  color={getStatusBadgeColor(attrs.status || "published")}
+                  size="xs"
+                  container
                 />
               </SoftBox>
-
-              {selectedStatus !== initialStatus && (
-                <SoftBox mt={2} display="flex" justifyContent="flex-end">
-                  <SoftButton
-                    onClick={handleSaveStatus}
-                    variant="gradient"
-                    color="info"
-                    size="small"
-                    disabled={isUpdatingStatus}
-                  >
-                    {isUpdatingStatus ? <CircularProgress size={16} color="white" /> : t("Save Changes")}
-                  </SoftButton>
-                </SoftBox>
-              )}
+              <SoftTypography variant="caption" color="text" display="block">
+                {t("Reviews are moderated by rents.ma so travellers can trust them. You can reply publicly below. If a review is abusive or false, contact the rents.ma team and we will look at it.")}
+              </SoftTypography>
             </Card>
           </Stack>
         </Grid>

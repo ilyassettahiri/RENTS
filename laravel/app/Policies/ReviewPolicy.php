@@ -23,20 +23,22 @@ class ReviewPolicy
         return $user->can('view reviews');
     }
 
+    // Reviews are written by customers after a completed booking (POST reviews/{category}/{url},
+    // which checks the booking) and moderated by rents.ma only (admin.rents.ma > Reviews).
+    // The reviewed company can reply, but not write, edit, hide or delete reviews: it could hide
+    // or rewrite its bad reviews. So the generic JSON:API create / update / delete are super-admin only.
     public function create(User $user): Response|bool
     {
-        return $user->can('create reviews');
+        return $this->isSuperAdmin($user);
     }
 
     public function update(User $user, ?Review $review = null): Response|bool
     {
-        // Owner (or super-admin) only: see ChecksOwnership.
-        return $this->ownerOrAdmin($user, $review, 'edit reviews', ['seller_id']);
+        return $this->isSuperAdmin($user);
     }
 
     public function delete(User $user, ?Review $review = null): Response|bool
     {
-        // Owner (or super-admin) only: see ChecksOwnership.
-        return $this->ownerOrAdmin($user, $review, 'delete reviews', ['seller_id']);
+        return $this->isSuperAdmin($user);
     }
 }

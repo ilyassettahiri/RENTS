@@ -158,7 +158,15 @@ class ReviewController extends JsonApiController
     {
         $user = Auth::user();
 
-        $review = Review::where('seller_id', $user->id)->findOrFail($id);
+        // Only rents.ma hides or archives reviews (admin.rents.ma > Reviews). A company could hide its
+        // bad reviews this way; it can reply instead, or ask rents.ma to hide an abusive one.
+        if (!$user || !$user->hasRole('super-admin')) {
+            return response()->json([
+                'message' => 'Only rents.ma can hide a review. If a review is abusive, contact the rents.ma team.',
+            ], 403);
+        }
+
+        $review = Review::findOrFail($id);
         $status = $request->input('status');
 
         // reviews.status is an enum of published / hidden / archived. The old list ('approved',
