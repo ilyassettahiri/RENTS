@@ -138,19 +138,44 @@ class ListingFrontController extends JsonApiController
 
 
 
-        private function getCityRecommendations($category, $cityName)
+        /** Cities shown in "listings in other cities" on a listing page (response key => city). */
+        private const RECOMMENDATION_CITIES = [
+            'recentlistingsmarrakech' => 'marrakech', 'recentlistingsagadir' => 'agadir',
+            'recentlistingscasablanca' => 'casablanca', 'recentlistingstanger' => 'tangier',
+            'recentlistingsrabat' => 'rabat', 'recentlistingstaghazout' => 'taghazout',
+            'recentlistingstamraght' => 'tamraght', 'recentlistingsessaouira' => 'essaouira',
+            'recentlistingsouarzazate' => 'ouarzazate', 'recentlistingsimsouane' => 'imsouane',
+        ];
+
+        /**
+         * The 8 newest listings of this category in each of those cities, keyed like the response.
+         * One query picks them (8 per city, newest first) instead of one or two queries per city
+         * (10 to 20 on every listing page). Same filters as before: the public-page scopes still
+         * apply (paused, unapproved or unpaid stores, deleted listings are left out).
+         */
+        private function getCityRecommendations($category): array
         {
-            $listings = Listing::with('review')
+            $ranked = Listing::query()
+                ->select('listings.id', 'listings.city')
+                ->selectRaw('ROW_NUMBER() OVER (PARTITION BY listings.city ORDER BY listings.created_at DESC, listings.id DESC) AS city_rank')
                 ->where('category', $category)
-                ->where('city', $cityName)
+                ->whereIn('city', array_values(self::RECOMMENDATION_CITIES));
+            $ids = \Illuminate\Support\Facades\DB::query()->fromSub($ranked, 'ranked')->where('city_rank', '<=', 8)->pluck('id');
+
+            $listings = $ids->isEmpty() ? collect() : Listing::query()
+                ->whereIn('id', $ids)
+                ->withCount('review')
+                ->withAvg('review', 'rating')
                 ->orderBy('created_at', 'desc')
-                ->take(8)
-                ->get();
+                ->orderBy('id', 'desc')
+                ->get()
+                ->groupBy('city');
 
-            return $listings->map(function ($recentlisting) use ($category) {
-                    $totalReviews = $recentlisting->review->count();
-                    $averageRating = $totalReviews > 0 ? $recentlisting->review->avg('rating') : 0; // 0 = no reviews yet (it used to fake a 5)
-
+            $result = [];
+            foreach (self::RECOMMENDATION_CITIES as $key => $city) {
+                $result[$key] = ($listings[$city] ?? collect())->map(function ($recentlisting) use ($category) {
+                    $totalReviews = (int) $recentlisting->review_count;
+                    $averageRating = $totalReviews > 0 ? (float) $recentlisting->review_avg_rating : 0; // 0 = no reviews yet
                     return [
                         'attributes' => [
                             'title'         => $recentlisting->title,
@@ -168,11 +193,10 @@ class ListingFrontController extends JsonApiController
                             'totalReviews'  => $totalReviews,
                         ],
                     ];
-                });
+                })->values();
+            }
+            return $result;
         }
-
-
-
 
     public function getListingsFront(Request $request, $category, $url)
     {
@@ -885,19 +909,12 @@ class ListingFrontController extends JsonApiController
                 // Geo-Targeted Recommendations Arrays powered by clean helper mapping
 
 
-                'recentlistingsmarrakech'  => $this->getCityRecommendations($category, 'marrakech'),
-                'recentlistingsagadir'     => $this->getCityRecommendations($category, 'agadir'),
-                'recentlistingscasablanca' => $this->getCityRecommendations($category, 'casablanca'),
-                'recentlistingstanger'     => $this->getCityRecommendations($category, 'tangier'),
-                'recentlistingsrabat'      => $this->getCityRecommendations($category, 'rabat'),
-                'recentlistingstaghazout'  => $this->getCityRecommendations($category, 'taghazout'),
-                'recentlistingstamraght'   => $this->getCityRecommendations($category, 'tamraght'),
-                'recentlistingsessaouira'  => $this->getCityRecommendations($category, 'essaouira'),
-                'recentlistingsouarzazate' => $this->getCityRecommendations($category, 'ouarzazate'),
-                'recentlistingsimsouane'   => $this->getCityRecommendations($category, 'imsouane'),
 
             ],
         ];
+
+        // "Listings in other cities" (10 lists, same keys as before), built with one query
+        $listingsData['attributes'] += $this->getCityRecommendations($category);
 
         $responseData = [
             'data' => $listingsData,
