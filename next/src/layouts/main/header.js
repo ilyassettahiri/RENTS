@@ -1,40 +1,42 @@
 'use client';
 
-import { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
-import { useQueryClient } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
+import { useQueryClient } from '@tanstack/react-query';
+import { useState, useEffect, useContext } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
+import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
-import Container from '@mui/material/Container';
-import Alert from '@mui/material/Alert';
-import IconButton from '@mui/material/IconButton';
 import Collapse from '@mui/material/Collapse';
 import Snackbar from '@mui/material/Snackbar';
+import Container from '@mui/material/Container';
+import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { useTranslate } from 'src/locales/use-locales';
 import { usePathname } from 'src/routes/hooks';
-import { AuthContext } from 'src/context/AuthContextProvider';
-import { useListedCategories } from 'src/context/listed-categories';
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
-import { bgBlur } from 'src/theme/css';
-import Logo from 'src/components/logo/logo';
-
-import UserIcon from 'src/assets/icons/UserIcon';
-import MenuIcon from 'src/assets/icons/MenuIcon';
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
+
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useOffSetTop } from 'src/hooks/use-off-set-top';
+
+import { bgBlur } from 'src/theme/css';
+import UserIcon from 'src/assets/icons/UserIcon';
+import MenuIcon from 'src/assets/icons/MenuIcon';
+import { useTranslate } from 'src/locales/use-locales';
+import { AuthContext } from 'src/context/AuthContextProvider';
+import { useListedCategories } from 'src/context/listed-categories';
+
+import Logo from 'src/components/logo/logo';
 
 import { HEADER } from '../config-layout';
-import { navConfig } from './config-navigation';
 import HeaderShadow from './header-shadow';
+import { navConfig } from './config-navigation';
 import navStyles from './header-nav.module.css';
 
 // The login form (yup + react-hook-form) is downloaded only when someone opens the dialog.
@@ -46,6 +48,7 @@ const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ss
 const NavMobile = dynamic(() => import('./nav/mobile'), { ssr: false });
 
 
+const CurrencyPopover = dynamic(() => import('./currency-popover'), { ssr: false });
 const LanguagePopover = dynamic(
   () => import('src/layouts/main/language-popover'),
   { ssr: false, loading: () => <Box sx={{ width: 36, height: 36 }} /> }
@@ -187,6 +190,7 @@ export default function Header({
 
       {/* Action Toolbar */}
       <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }}>
+        <CurrencyPopover />
         <LanguagePopover data-slot="localization" />
 
         <IconButton

@@ -2,7 +2,9 @@
 // in USD (en) or EUR (fr) at a fixed 0.10 rate, so "10 € / jour" was really 100 MAD in cash.
 // Now MAD comes first and the visitor's currency is a guide: "100 MAD (≈ 9 €)".
 //
-// Guide rates are fixed approximations (no live rates on the site): update them here if needed.
+// The guide amount on the site now follows the visitor's choice (€ £ $) with rates set in admin
+// Settings: see src/context/currency.js (useGuidePrice). formatGuide below is the old fixed version,
+// kept for anything that can't use the hook.
 const GUIDE = {
   en: { currency: 'USD', rate: 0.1, locale: 'en-US' },
   fr: { currency: 'EUR', rate: 0.092, locale: 'fr-FR' },

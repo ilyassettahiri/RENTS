@@ -91,4 +91,17 @@ class AdminSettingsTest extends RentsTestCase
         SubscriptionSettings::get()->save(['grace_days' => 7], $admin->id);
         $this->assertTrue($this->store($late)->isSubscriptionLive());
     }
+
+    public function test_guide_rates_are_public_and_set_in_settings(): void
+    {
+        $this->api('GET', 'currency-rates')->assertOk()->assertJsonPath('data.base', 'MAD')->assertJsonStructure(['data' => ['rates' => ['EUR', 'GBP', 'USD']]]);
+
+        $admin = $this->makeUser('super-admin');
+        $body = $this->api('GET', 'admin/settings', [], $admin)->json('data');
+        $this->api('PUT', 'admin/settings', array_merge($body, ['rates' => ['EUR' => 0.0935, 'GBP' => 0.08, 'USD' => 0.101]]), $admin)->assertOk();
+        $this->assertEquals(0.0935, $this->api('GET', 'currency-rates')->json('data.rates.EUR'));
+
+        $this->api('PUT', 'admin/settings', array_merge($body, ['rates' => ['EUR' => 9.2, 'GBP' => 0.08, 'USD' => 0.1]]), $admin)->assertStatus(422); // MAD per EUR by mistake
+        $this->api('PUT', 'admin/settings', array_merge($body, ['rates' => ['EUR' => 0.09]]), $admin)->assertStatus(422);
+    }
 }

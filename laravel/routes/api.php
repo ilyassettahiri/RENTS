@@ -180,6 +180,7 @@ use App\Http\Controllers\Api\V2\Front\PricingC\PricingController;
 */
 Route::prefix('v2')->group(function () {
     // Public: subscription price, free month and grace days (partner page)
+    Route::get('currency-rates', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'rates']);
     Route::get('subscription-terms', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'terms']);
 
     Route::middleware('throttle:10,1')->group(function () {

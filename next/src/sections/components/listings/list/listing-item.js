@@ -4,19 +4,21 @@ import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
-import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, formatGuide, priceUnit, unitKey } from 'src/utils/price-display';
-import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { CATEGORIES, PLURAL_TO_SINGULAR, inCityFr } from 'src/utils/listing-seo';
-
-import BundleIcon from 'src/components/iconify/bundle-icon';
-import CrudService from 'src/services/cruds-service';
 
 import { waLink } from 'src/utils/whatsapp';
+import { capitalizeFirstLetter } from 'src/utils/format-time';
+import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+import { inCityFr, CATEGORIES, PLURAL_TO_SINGULAR } from 'src/utils/listing-seo';
+
+import { useGuidePrice } from 'src/context/currency';
+import CrudService from 'src/services/cruds-service';
+import { useTranslate } from 'src/locales/use-locales';
+
+import BundleIcon from 'src/components/iconify/bundle-icon';
 
 import styles from './listing-item.module.css';
 
@@ -75,6 +77,8 @@ export default function ListingsItem({ tour }) {
   } = attributes;
 
   const { t, currentLang } = useTranslate();
+
+  const formatGuide = useGuidePrice(); // visitor's currency (€ £ $)
   const paths = getPaths(currentLang.value);
   const isFr = currentLang.value === 'fr';
 

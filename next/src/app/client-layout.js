@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import 'src/global.css';
 import ThemeProvider from 'src/theme';
+import { CurrencyProvider } from 'src/context/currency';
 import { I18nProvider } from 'src/locales/i18n-provider';
 import { AuthContextProvider } from 'src/context/AuthContextProvider';
 import { ListedCategoriesProvider } from 'src/context/listed-categories';
@@ -52,7 +53,9 @@ export default function ClientLayout({ children, lang, initialAuthState, listedC
         <I18nProvider lang={lang}>
           <SettingsProvider defaultSettings={DEFAULT_SETTINGS}>
             <ThemeProvider>
-              <ListedCategoriesProvider value={listedCategories}>{children}</ListedCategoriesProvider>
+              <ListedCategoriesProvider value={listedCategories}>
+                <CurrencyProvider>{children}</CurrencyProvider>
+              </ListedCategoriesProvider>
             </ThemeProvider>
           </SettingsProvider>
         </I18nProvider>

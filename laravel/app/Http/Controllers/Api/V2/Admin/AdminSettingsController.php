@@ -37,6 +37,11 @@ class AdminSettingsController extends Controller
             'payment_instructions.en' => 'required|string|max:2000',
             'daily_summary' => 'sometimes|boolean',
             'verification_reminders' => 'sometimes|boolean',
+            // Guide rates, 1 MAD in EUR / GBP / USD (between 0.01 and 1)
+            'rates' => 'sometimes|array',
+            'rates.EUR' => 'required_with:rates|numeric|min:0.01|max:1',
+            'rates.GBP' => 'required_with:rates|numeric|min:0.01|max:1',
+            'rates.USD' => 'required_with:rates|numeric|min:0.01|max:1',
         ]);
 
         // Plain text (shown in emails and the store app): no HTML
@@ -49,12 +54,20 @@ class AdminSettingsController extends Controller
             'payment_instructions_fr' => $text($data['payment_instructions']['fr']),
             'payment_instructions_en' => $text($data['payment_instructions']['en']),
         ] + (array_key_exists('daily_summary', $data) ? ['daily_summary' => (bool) $data['daily_summary']] : [])
-          + (array_key_exists('verification_reminders', $data) ? ['verification_reminders' => (bool) $data['verification_reminders']] : []), $request->user()->id);
+          + (array_key_exists('verification_reminders', $data) ? ['verification_reminders' => (bool) $data['verification_reminders']] : [])
+          + (isset($data['rates']) ? ['rate_eur' => (float) $data['rates']['EUR'], 'rate_gbp' => (float) $data['rates']['GBP'], 'rate_usd' => (float) $data['rates']['USD']] : []), $request->user()->id);
         \App\Support\Activity::log('settings.updated', ['subject_type' => 'settings', 'details' => [
             'price' => (int) $data['price'], 'trial_days' => (int) $data['trial_days'], 'grace_days' => (int) $data['grace_days'],
         ]]);
 
         return $this->respond();
+    }
+
+    /** Public: guide rates for prices on rents.ma (1 MAD in EUR, GBP, USD). */
+    public function rates()
+    {
+        return response()->json(['data' => ['base' => 'MAD', 'rates' => SubscriptionSettings::get()->rates()]])
+            ->header('Cache-Control', 'public, max-age=3600');
     }
 
     public function terms()

@@ -5,9 +5,11 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useTranslate } from 'src/locales/use-locales';
 
-import { formatMad, formatGuide, priceUnit, unitKey } from 'src/utils/price-display';
+import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+
+import { useGuidePrice } from 'src/context/currency';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -18,6 +20,10 @@ export default function ProductPrice({ price, per, category = '', priceSale = 0,
 
 
   const {t, currentLang } = useTranslate();
+
+
+
+  const formatGuide = useGuidePrice(); // visitor's currency (€ £ $)
 
 
   return (

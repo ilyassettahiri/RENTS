@@ -1,43 +1,28 @@
 "use client";
 
-import { useState, useCallback, useMemo, useEffect } from "react";
 import PropTypes from 'prop-types';
-
 import dynamic from 'next/dynamic';
-
-
-
 import { useTranslation } from 'react-i18next';
+import { useMemo, useEffect, useCallback } from "react";
+
 import Box from '@mui/material/Box';
-
-import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-
 import Divider from '@mui/material/Divider';
-
 import Container from '@mui/material/Container';
 
-
-
-
-
-
-
-
 import { useFreshDetail } from 'src/hooks/use-fresh-detail';
+
 import LazyWhenVisible from 'src/components/lazy-when-visible';
-import ListingHeader from './listing-header';
 
+import WhyRents from 'src/sections/components/why-rents/why-rents';
 
-
-import ListingImage from './listing-image';
-
-
-import ListingForm from './listing-form';
 // Description, specifications and FAQ render on the server: they were browser-only (ssr:false),
+import Qa from './qa';
+import ListingForm from './listing-form';
+import ListingImage from './listing-image';
+import ListingHeader from './listing-header';
 // so the listing's description, the most unique text on the page, was missing from the HTML.
 import ListingSummary from './listing-summary';
-import Qa from './qa';
 import ListingBreadcrumbs from './listing-breadcrumbs';
 
 
@@ -185,6 +170,7 @@ export default function ListingView({ params, listingData: serverData}) {
 
                     <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80 }}>
                       <ListingForm tour={listingData.data} />
+                      <WhyRents variant="compact" />
                     </Box>
 
                     <Box sx={{ gridArea: 'content', minWidth: 0 }}>

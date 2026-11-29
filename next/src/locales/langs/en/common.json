@@ -205,5 +205,19 @@
 
               "More Details": "More Details",
   "verifiedCompany": "Verified company",
-  "verifiedCompanyTooltip": "Verified company: RENTS.ma checked its commercial register, ICE, tax registration and manager ID."
+  "verifiedCompanyTooltip": "Verified company: RENTS.ma checked its commercial register, ICE, tax registration and manager ID.",
+  "currencyChoice": "Currency for approximate prices",
+  "currencyEUR": "Euro",
+  "currencyGBP": "Pound",
+  "currencyUSD": "Dollar",
+  "currencyNote": "Prices are in MAD and paid at pickup. The amount in your currency is approximate.",
+  "whyTitle": "Why book on RENTS.ma",
+  "whyVerifiedTitle": "Registered companies",
+  "whyVerifiedText": "Only registered rental companies can list, checked by RENTS.ma. Look for the Verified company badge.",
+  "whyCancelTitle": "Free cancellation",
+  "whyCancelText": "Cancel for free up to 24 hours before your rental starts.",
+  "whyPayTitle": "Pay at pickup",
+  "whyPayText": "Nothing to pay online: you pay the rental company directly, in dirhams.",
+  "whyFeesTitle": "No booking fees",
+  "whyFeesText": "The price you see is the company's price. RENTS.ma adds nothing."
 }

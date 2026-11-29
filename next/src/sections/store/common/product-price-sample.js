@@ -4,9 +4,11 @@
 import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
-import { useTranslate } from 'src/locales/use-locales';
 
-import { formatMad, formatGuide } from 'src/utils/price-display';
+import { formatMad } from 'src/utils/price-display';
+
+import { useGuidePrice } from 'src/context/currency';
+import { useTranslate } from 'src/locales/use-locales';
 
 // ----------------------------------------------------------------------
 
@@ -16,6 +18,9 @@ export default function ProductPriceSample({ price, priceSale = 0, fromCurrency 
 
 
   const {t, currentLang } = useTranslate();
+
+
+  const formatGuide = useGuidePrice(); // visitor's currency (€ £ $)
 
 
   return (

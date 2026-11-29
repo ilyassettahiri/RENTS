@@ -13,7 +13,10 @@ use Illuminate\Support\Facades\Log;
  */
 class SubscriptionSettings
 {
-    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en', 'daily_summary', 'verification_reminders'];
+    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en', 'daily_summary', 'verification_reminders', 'rate_eur', 'rate_gbp', 'rate_usd'];
+
+    /** Guide rates on rents.ma: how much 1 MAD is worth (prices are paid in MAD at pickup). */
+    public const RATE_DEFAULTS = ['EUR' => 0.092, 'GBP' => 0.079, 'USD' => 0.1];
 
     private ?array $saved = null;
 
@@ -49,6 +52,16 @@ class SubscriptionSettings
         return (bool) $this->value('verification_reminders', true);
     }
 
+    /** @return array{EUR: float, GBP: float, USD: float} */
+    public function rates(): array
+    {
+        $out = [];
+        foreach (self::RATE_DEFAULTS as $code => $default) {
+            $out[$code] = (float) $this->value('rate_' . strtolower($code), $default);
+        }
+        return $out;
+    }
+
     public function paymentInstructions(string $lang): string
     {
         $lang = $lang === 'fr' ? 'fr' : 'en';
@@ -66,6 +79,7 @@ class SubscriptionSettings
             'payment_instructions' => ['fr' => $this->paymentInstructions('fr'), 'en' => $this->paymentInstructions('en')],
             'daily_summary' => $this->dailySummary(),
             'verification_reminders' => $this->verificationReminders(),
+            'rates' => $this->rates(),
         ];
     }
 

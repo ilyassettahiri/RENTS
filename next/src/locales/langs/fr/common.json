@@ -769,5 +769,19 @@
   "Show or hide the password": "Afficher ou masquer le mot de passe",
   "Become a partner": "Devenir partenaire",
   "verifiedCompany": "Société vérifiée",
-  "verifiedCompanyTooltip": "Société vérifiée : RENTS.ma a contrôlé son registre de commerce, son ICE, sa taxe professionnelle et l'identité du gérant."
+  "verifiedCompanyTooltip": "Société vérifiée : RENTS.ma a contrôlé son registre de commerce, son ICE, sa taxe professionnelle et l'identité du gérant.",
+  "currencyChoice": "Devise des prix approximatifs",
+  "currencyEUR": "Euro",
+  "currencyGBP": "Livre sterling",
+  "currencyUSD": "Dollar",
+  "currencyNote": "Les prix sont en MAD et payés au loueur. Le montant dans votre devise est approximatif.",
+  "whyTitle": "Pourquoi réserver sur RENTS.ma",
+  "whyVerifiedTitle": "Sociétés enregistrées",
+  "whyVerifiedText": "Seules les sociétés de location enregistrées peuvent publier, contrôlées par RENTS.ma. Repérez le badge Société vérifiée.",
+  "whyCancelTitle": "Annulation gratuite",
+  "whyCancelText": "Annulation gratuite jusqu'à 24 heures avant le début de la location.",
+  "whyPayTitle": "Paiement sur place",
+  "whyPayText": "Rien à payer en ligne : vous payez directement la société de location, en dirhams.",
+  "whyFeesTitle": "Sans frais de réservation",
+  "whyFeesText": "Le prix affiché est celui de la société. RENTS.ma n'ajoute rien."
 }

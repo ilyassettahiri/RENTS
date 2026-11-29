@@ -37,6 +37,9 @@ function toForm(s) {
     en: s.payment_instructions.en || '',
     daily_summary: s.daily_summary !== false,
     verification_reminders: s.verification_reminders !== false,
+    eur: String(s.rates?.EUR ?? 0.092),
+    gbp: String(s.rates?.GBP ?? 0.079),
+    usd: String(s.rates?.USD ?? 0.1),
   };
 }
 
@@ -78,7 +81,8 @@ export function SettingsView() {
     form.fr.trim() &&
     form.en.trim() &&
     form.fr.length <= 2000 &&
-    form.en.length <= 2000;
+    form.en.length <= 2000 &&
+    ['eur', 'gbp', 'usd'].every((k) => Number(form[k]) >= 0.01 && Number(form[k]) <= 1);
   const changed = JSON.stringify(form) !== JSON.stringify(toForm(settings));
   const graceChanged = Number(form.grace_days) !== settings.grace_days;
 
@@ -92,6 +96,7 @@ export function SettingsView() {
         payment_instructions: { fr: form.fr, en: form.en },
         daily_summary: form.daily_summary,
         verification_reminders: form.verification_reminders,
+        rates: { EUR: Number(form.eur), GBP: Number(form.gbp), USD: Number(form.usd) },
       });
       toast.success('Settings saved');
       setConfirm(false);
@@ -139,6 +144,24 @@ export function SettingsView() {
         <Stack spacing={3} sx={{ p: 3 }}>
           <TextField label="French" multiline minRows={4} value={form.fr} onChange={set('fr')} error={!form.fr.trim() || form.fr.length > 2000} helperText={`${form.fr.length} / 2000`} />
           <TextField label="English" multiline minRows={4} value={form.en} onChange={set('en')} error={!form.en.trim() || form.en.length > 2000} helperText={`${form.en.length} / 2000`} />
+        </Stack>
+      </Card>
+
+      <Card sx={{ mb: 3 }}>
+        <CardHeader title="Guide prices for travellers" subheader="Prices are paid in MAD at pickup. rents.ma also shows an approximate amount in the traveller's currency (they choose €, £ or $). Enter what 1 MAD is worth." />
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ p: 3 }}>
+          {[['eur', 'Euro (€)'], ['gbp', 'Pound (£)'], ['usd', 'Dollar ($)']].map(([k, label]) => (
+            <TextField
+              key={k}
+              label={`1 MAD in ${label}`}
+              type="number"
+              value={form[k]}
+              onChange={set(k)}
+              error={!(Number(form[k]) >= 0.01 && Number(form[k]) <= 1)}
+              helperText={Number(form[k]) > 0 ? `100 MAD ≈ ${(Number(form[k]) * 100).toFixed(2)}` : 'e.g. 0.092'}
+              inputProps={{ step: 0.001, min: 0.01, max: 1 }}
+            />
+          ))}
         </Stack>
       </Card>
 

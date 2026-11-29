@@ -1,6 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -8,9 +9,12 @@ import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
-import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, formatGuide, priceUnit, unitKey } from 'src/utils/price-display';
 import { fDate } from 'src/utils/format-time';
+import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+
+import { useGuidePrice } from 'src/context/currency';
+import { useTranslate } from 'src/locales/use-locales';
+
 import Scrollbar from 'src/components/scrollbar';
 
 export function OrderDetailsItems({
@@ -21,6 +25,7 @@ export function OrderDetailsItems({
   reservationEnd,
 }) {
   const { t, currentLang } = useTranslate();
+  const formatGuide = useGuidePrice(); // visitor's currency (€ £ $)
   const lang = currentLang?.value;
   const currency = listing?.currency || 'MAD';
   // "$100 MAD" before: fCurrency without a currency used the page language's ($ or €).

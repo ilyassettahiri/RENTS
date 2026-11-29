@@ -1,34 +1,27 @@
 'use client';
 
-import { onlyListedCategories } from 'src/utils/listing-seo';
-import { useState, useCallback, useContext, useMemo } from "react";
 import PropTypes from 'prop-types';
-
-import { useTranslate } from 'src/locales/use-locales';
-
-import { AuthContext } from 'src/context/AuthContextProvider';
-import Typography from '@mui/material/Typography';
-
-import { useRouter } from 'src/routes/hooks';
-
-import { paths as getPaths } from 'src/routes/paths';
+import { useQuery } from '@tanstack/react-query';
+import { useMemo, useContext, useCallback } from "react";
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
-import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
+import Container from '@mui/material/Container';
 
+import { useRouter } from 'src/routes/hooks';
+import { paths as getPaths } from 'src/routes/paths';
 
-import { useQuery } from '@tanstack/react-query';
+import { onlyListedCategories } from 'src/utils/listing-seo';
+import { rentalSuggestions, sectionSearchHref, isRentalSuggestion } from 'src/utils/search-suggestions';
+
 import CrudService from 'src/services/cruds-service';
+import { useTranslate } from 'src/locales/use-locales';
+import { AuthContext } from 'src/context/AuthContextProvider';
+
+import WhyRents from 'src/sections/components/why-rents/why-rents';
+import ListingList from 'src/sections/components/listings/list/listings-list';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
-
-
-
-import ListingList from 'src/sections/components/listings/list/listings-list';
-
-import { rentalSuggestions, isRentalSuggestion, sectionSearchHref } from 'src/utils/search-suggestions';
 import HomeHero from './home-hero';
 
 
@@ -336,6 +329,9 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
         </Container>
       </Box>
+
+      {/* Why book on RENTS.ma: verified companies, free cancellation, pay at pickup, no fees */}
+      <WhyRents />
 
 
 
