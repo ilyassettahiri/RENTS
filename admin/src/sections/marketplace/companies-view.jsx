@@ -34,7 +34,17 @@ const TABS = [
   { value: 'rejected', label: 'Rejected' },
   { value: 'suspended', label: 'Suspended' },
   { value: '', label: 'All' },
+  // Verification views (filtered here from all companies)
+  { value: 'docs', label: 'Documents to review' },
+  { value: 'unverified', label: 'Approved, not verified' },
 ];
+
+const VIEWS = {
+  // at least one document waiting for rents.ma
+  docs: (a) => (a.verification?.to_review || 0) > 0,
+  // live before verification existed: documents still to collect
+  unverified: (a) => a.admin_status === 'approved' && a.verification && !a.verification.exempt && !a.verification.verified,
+};
 
 function Row({ label, value }) {
   return (
@@ -53,7 +63,11 @@ Row.propTypes = { label: PropTypes.string, value: PropTypes.node };
 
 export function CompaniesView() {
   const [tab, setTab] = useState('pending_review');
-  const { stores, pendingCount, storesLoading, storesError } = useAdminStores(tab);
+  const view = VIEWS[tab];
+  const { stores: tabStores, pendingCount, storesLoading, storesError } = useAdminStores(view ? '' : tab);
+  const { stores: allStores } = useAdminStores('');
+  const stores = view ? tabStores.filter((st) => view(st.attributes)) : tabStores;
+  const viewCount = (key) => allStores.filter((st) => VIEWS[key](st.attributes)).length;
   return (
     <DashboardContent maxWidth="xl">
       <Typography variant="h4" sx={{ mb: 1 }}>
@@ -63,12 +77,18 @@ export function CompaniesView() {
         A company&apos;s listings appear on rents.ma only once its store is approved. Every decision emails the company.
       </Typography>
 
-      <Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ mb: 3 }}>
+      <Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ mb: 3 }} variant="scrollable" scrollButtons="auto">
         {TABS.map((t) => (
           <Tab
             key={t.value || 'all'}
             value={t.value}
-            label={t.value === 'pending_review' && pendingCount ? `${t.label} (${pendingCount})` : t.label}
+            label={
+              t.value === 'pending_review' && pendingCount
+                ? `${t.label} (${pendingCount})`
+                : VIEWS[t.value] && viewCount(t.value)
+                  ? `${t.label} (${viewCount(t.value)})`
+                  : t.label
+            }
           />
         ))}
       </Tabs>
@@ -82,7 +102,7 @@ export function CompaniesView() {
       {!storesLoading && !storesError && stores.length === 0 && (
         <Card sx={{ p: 3 }}>
           <Typography sx={{ color: 'text.secondary' }}>
-            {tab === 'pending_review' ? 'No company is waiting for review.' : 'No company here.'}
+            {tab === 'pending_review' ? 'No company is waiting for review.' : tab === 'docs' ? 'No document is waiting for review.' : tab === 'unverified' ? 'Every approved company is verified.' : 'No company here.'}
           </Typography>
         </Card>
       )}

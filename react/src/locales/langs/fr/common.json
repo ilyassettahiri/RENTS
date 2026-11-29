@@ -1189,5 +1189,12 @@
   "RENTS.ma partner terms": "conditions partenaires de RENTS.ma",
   "Accept": "Accepter",
   "Please read and accept the RENTS.ma partner terms.": "Merci de lire et d'accepter les conditions partenaires de RENTS.ma.",
-  "Accept the terms": "Accepter les conditions"
+  "Accept the terms": "Accepter les conditions",
+  "Verify your company": "Vérifiez votre société",
+  "One of your documents was refused: upload a new one.": "Un de vos documents a été refusé : envoyez-en un nouveau.",
+  "Company details and 4 documents (commercial register, ICE, taxe professionnelle, manager's ID). Required to go live.": "Informations de la société et 4 documents (registre de commerce, ICE, taxe professionnelle, pièce d'identité du gérant). Obligatoire pour la mise en ligne.",
+  "Get approved by rents.ma": "Faites approuver votre boutique par rents.ma",
+  "We are checking your documents, usually within 24 hours.": "Nous vérifions vos documents, en général sous 24 heures.",
+  "Send your documents first: we check them, then approve your store.": "Envoyez d'abord vos documents : nous les vérifions, puis nous approuvons votre boutique.",
+  "See my verification": "Voir ma vérification"
 }

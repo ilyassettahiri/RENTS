@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -11,6 +11,7 @@ import SoftBox from "components/SoftBox";
 import SoftButton from "components/SoftButton";
 import SoftTypography from "components/SoftTypography";
 
+import { AuthContext } from "context";
 import CrudService from "services/cruds-service";
 import HttpService from "services/http.service";
 
@@ -31,6 +32,11 @@ export default function GettingStarted() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [dismissed, setDismissed] = useState(readDismissed);
+  // Verified businesses only: where the company's verification and approval stand (from /me;
+  // null for rents.ma's own stores, which need neither)
+  const me = useContext(AuthContext)?.user?.attributes || {};
+  const verification = me.store_verification;
+  const storeStatus = me.store_status;
 
   const enabled = !dismissed;
   const { data: storeData, isSuccess: storeOk } = useQuery({ queryKey: ["onlinestores"], queryFn: () => CrudService.getOnlinestores(), enabled });
@@ -66,6 +72,29 @@ export default function GettingStarted() {
       action: t("Open my store"),
       to: "/store/detail-store",
     },
+    ...(verification
+      ? [
+          {
+            key: "verify",
+            done: ["submitted", "verified"].includes(verification),
+            title: t("Verify your company"),
+            hint:
+              verification === "changes_requested"
+                ? t("One of your documents was refused: upload a new one.")
+                : t("Company details and 4 documents (commercial register, ICE, taxe professionnelle, manager's ID). Required to go live."),
+            action: t("Verify my company"),
+            to: "/store/verification",
+          },
+          {
+            key: "approved",
+            done: storeStatus === "approved" && verification === "verified",
+            title: t("Get approved by rents.ma"),
+            hint: verification === "submitted" ? t("We are checking your documents, usually within 24 hours.") : t("Send your documents first: we check them, then approve your store."),
+            action: t("See my verification"),
+            to: "/store/verification",
+          },
+        ]
+      : []),
     {
       key: "listing",
       done: listings.length > 0,

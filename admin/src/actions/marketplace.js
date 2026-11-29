@@ -211,6 +211,13 @@ export async function openDocument(id, path = endpoints.admin.documentFile(id)) 
   }
 }
 
+// Same file as openDocument, for the in-page preview: returns { url, type }. The caller revokes
+// the object URL (URL.revokeObjectURL) when the preview closes.
+export async function fetchDocumentUrl(id, path = endpoints.admin.documentFile(id)) {
+  const res = await axios.get(path, { responseType: 'blob' });
+  return { url: URL.createObjectURL(res.data), type: res.data?.type || '' };
+}
+
 // ----------------------------------------------------------------------
 // Payment receipts declared by companies (admin/payment-receipts)
 

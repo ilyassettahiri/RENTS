@@ -1,19 +1,23 @@
 'use client';
 
-import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
 import CircularProgress from '@mui/material/CircularProgress';
 
-import { openDocument, reviewDocument, useStoreVerification } from 'src/actions/marketplace';
+import { openDocument, reviewDocument, fetchDocumentUrl, useStoreVerification } from 'src/actions/marketplace';
 
 import { Label } from 'src/components/label';
 import { toast } from 'src/components/snackbar';
@@ -22,8 +26,8 @@ import { ConfirmDialog } from 'src/components/custom-dialog';
 import { fDay } from './status';
 
 // Verified businesses only (admin/stores/{id}/verification): the company's legal identity and
-// documents. Open each file (private, fetched with your token), approve it or refuse it with a
-// reason (the company is emailed). The store can be approved once every required document is.
+// documents. Preview each file inside the admin (private, fetched with your token; Previous/Next
+// move through them), approve it or refuse it with a reason (the company is emailed). The store can be approved once every required document is.
 
 export const VERIFY_STATE = {
   verified: { label: 'Verified business', color: 'success' },
@@ -47,11 +51,69 @@ function Row({ label, children }) {
 
 Row.propTypes = { label: PropTypes.string, children: PropTypes.node };
 
+// Shows one document inside the admin (PDF in a frame, image as a picture). The file is fetched
+// with the admin token as a blob; its temporary URL is freed when the document changes or closes.
+function DocumentPreview({ file }) {
+  const [state, setState] = useState({ loading: true });
+
+  useEffect(() => {
+    let url = null;
+    let cancelled = false;
+    setState({ loading: true });
+    fetchDocumentUrl(file.id)
+      .then((res) => {
+        ({ url } = res);
+        if (cancelled) URL.revokeObjectURL(url);
+        else setState({ loading: false, ...res });
+      })
+      .catch((e) => !cancelled && setState({ loading: false, error: e?.message || 'Could not load the document.' }));
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [file.id]);
+
+  const box = { height: { xs: '60vh', md: '70vh' }, bgcolor: 'background.neutral', borderRadius: 1, overflow: 'hidden' };
+
+  if (state.loading) {
+    return <Stack alignItems="center" justifyContent="center" sx={box}><CircularProgress size={28} /></Stack>;
+  }
+  if (state.error) {
+    return <Stack alignItems="center" justifyContent="center" sx={{ ...box, p: 3 }}><Typography color="error" variant="body2">{state.error}</Typography></Stack>;
+  }
+
+  const name = (file.name || '').toLowerCase();
+  const isImage = state.type.startsWith('image/') || /\.(jpe?g|png|webp|gif)$/.test(name);
+  const isPdf = state.type === 'application/pdf' || name.endsWith('.pdf');
+
+  if (isImage) {
+    return (
+      <Stack alignItems="center" justifyContent="center" sx={box}>
+        <Box component="img" src={state.url} alt={file.name} sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+      </Stack>
+    );
+  }
+  if (isPdf) {
+    return <Box component="iframe" src={state.url} title={file.name} sx={{ ...box, width: '100%', border: 0, display: 'block' }} />;
+  }
+  return (
+    <Stack alignItems="center" justifyContent="center" spacing={2} sx={{ ...box, p: 3 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>This file type can’t be shown here.</Typography>
+      <Button variant="outlined" color="inherit" href={state.url} download={file.name}>Download</Button>
+    </Stack>
+  );
+}
+
+DocumentPreview.propTypes = {
+  file: PropTypes.shape({ id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]), name: PropTypes.string }).isRequired,
+};
+
 export function VerificationPanel({ storeId }) {
   const { verification: v, loading, error } = useStoreVerification(storeId);
   const [refuse, setRefuse] = useState(null); // document being refused
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(null);
+  const [preview, setPreview] = useState(null); // type of the document being previewed
 
   const act = async (doc, status, why) => {
     setBusy(doc.id);
@@ -60,9 +122,11 @@ export function VerificationPanel({ storeId }) {
       toast.success(status === 'approved' ? 'Document approved.' : 'Document refused. The company was emailed.');
       setRefuse(null);
       setReason('');
+      return true;
     } catch (e) {
       const first = e?.errors && Object.values(e.errors)[0]?.[0];
       toast.error(first || e?.message || 'The action failed.');
+      return false;
     } finally {
       setBusy(null);
     }
@@ -80,6 +144,11 @@ export function VerificationPanel({ storeId }) {
   if (error || !v) return <Card sx={{ p: 3 }}><Typography color="error">Could not load the verification.</Typography></Card>;
 
   const s = VERIFY_STATE[v.state] || VERIFY_STATE.incomplete;
+
+  // Documents with a file, in the panel's order; the preview moves through them.
+  const withFiles = v.documents.filter((doc) => doc.file);
+  const at = withFiles.findIndex((doc) => doc.type === preview);
+  const shown = at >= 0 ? withFiles[at] : null;
   const d = v.details;
 
   return (
@@ -121,7 +190,7 @@ export function VerificationPanel({ storeId }) {
               {doc.file && (
                 <Stack direction="row" spacing={1} alignItems="center">
                   <Label color={DOC_COLOR[doc.file.status] || 'default'}>{doc.file.status}</Label>
-                  <Button size="small" variant="outlined" color="inherit" onClick={() => open(doc.file)}>View</Button>
+                  <Button size="small" variant="outlined" color="inherit" onClick={() => setPreview(doc.type)}>View</Button>
                   {doc.file.status !== 'approved' && (
                     <Button size="small" variant="contained" color="success" disabled={busy === doc.file.id} onClick={() => act(doc.file, 'approved')}>Approve</Button>
                   )}
@@ -134,6 +203,53 @@ export function VerificationPanel({ storeId }) {
           ))}
         </Stack>
       </Box>
+
+      <Dialog fullWidth maxWidth="md" open={Boolean(shown) && !refuse} onClose={() => setPreview(null)}>
+        {shown && (
+          <>
+            <DialogTitle sx={{ pb: 1 }}>
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                  {shown.label}
+                  <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }} noWrap>
+                    {at + 1} of {withFiles.length} · {shown.file.name}
+                    {shown.file.status === 'rejected' && shown.file.rejection_reason ? ` · refused: “${shown.file.rejection_reason}”` : ''}
+                  </Typography>
+                </Box>
+                <Label color={DOC_COLOR[shown.file.status] || 'default'}>{shown.file.status}</Label>
+              </Stack>
+            </DialogTitle>
+            <DialogContent sx={{ pb: 1 }}>
+              <DocumentPreview file={shown.file} />
+            </DialogContent>
+            <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
+              <Button color="inherit" disabled={at <= 0} onClick={() => setPreview(withFiles[at - 1].type)}>Previous</Button>
+              <Button color="inherit" disabled={at >= withFiles.length - 1} onClick={() => setPreview(withFiles[at + 1].type)}>Next</Button>
+              <Button color="inherit" onClick={() => open(shown.file)}>New tab</Button>
+              <Box sx={{ flexGrow: 1 }} />
+              {shown.file.status !== 'rejected' && (
+                <Button color="error" disabled={busy === shown.file.id} onClick={() => { setReason(''); setRefuse(shown); }}>Refuse</Button>
+              )}
+              {shown.file.status !== 'approved' && (
+                <Button
+                  variant="contained"
+                  color="success"
+                  disabled={busy === shown.file.id}
+                  onClick={async () => {
+                    if (!(await act(shown.file, 'approved'))) return;
+                    // Move on to the next document still to review, if any
+                    const next = withFiles.slice(at + 1).find((doc) => doc.file.status !== 'approved');
+                    if (next) setPreview(next.type);
+                  }}
+                >
+                  Approve
+                </Button>
+              )}
+              <Button variant="outlined" color="inherit" onClick={() => setPreview(null)}>Close</Button>
+            </DialogActions>
+          </>
+        )}
+      </Dialog>
 
       <ConfirmDialog
         open={Boolean(refuse)}
