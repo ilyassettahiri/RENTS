@@ -31,20 +31,21 @@ function when(iso) {
   return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
-export function ActivityList({ user, store, filters: showFilters = false, compact = false }) {
-  const [type, setType] = useState('');
+export function ActivityList({ user, store, type: fixedType, subject, filters: showFilters = false, compact = false }) {
+  const [chosenType, setType] = useState('');
+  const type = fixedType || chosenType;
   const [role, setRole] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [page, setPage] = useState(1);
   const reset = (fn) => (e) => { fn(e.target.value); setPage(1); };
-  const { rows, meta, loading, error } = useAdminList(endpoints.admin.activity, { user, store, type, role, from, to, page });
+  const { rows, meta, loading, error } = useAdminList(endpoints.admin.activity, { user, store, type, subject, role, from, to, page });
 
   return (
     <Box>
       {showFilters && (
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mb: 2 }}>
-          <TextField select size="small" label="What" value={type} onChange={reset(setType)} sx={{ minWidth: 170 }}>
+          <TextField select size="small" label="What" value={chosenType} onChange={reset(setType)} sx={{ minWidth: 170 }}>
             <MenuItem value="">Everything</MenuItem>
             {Object.entries(TYPE_LABEL).map(([k, v]) => (
               <MenuItem key={k} value={k}>{v}</MenuItem>
@@ -101,4 +102,4 @@ export function ActivityList({ user, store, filters: showFilters = false, compac
   );
 }
 
-ActivityList.propTypes = { user: PropTypes.string, store: PropTypes.string, filters: PropTypes.bool, compact: PropTypes.bool };
+ActivityList.propTypes = { user: PropTypes.string, store: PropTypes.string, type: PropTypes.string, subject: PropTypes.string, filters: PropTypes.bool, compact: PropTypes.bool };

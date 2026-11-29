@@ -60,6 +60,8 @@ export const paths = {
     articles: `${ROOTS.DASHBOARD}/articles`,
     listings: `${ROOTS.DASHBOARD}/listings`,
     payments: `${ROOTS.DASHBOARD}/payments`,
+    listing: (id) => `${ROOTS.DASHBOARD}/listings/${id}`,
+    booking: (id) => `${ROOTS.DASHBOARD}/bookings/${id}`,
     // subscription price, free month, grace days, how to pay
     settings: `${ROOTS.DASHBOARD}/settings`,
     // who did what on rents.ma

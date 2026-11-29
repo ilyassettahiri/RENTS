@@ -40,3 +40,6 @@ Schedule::command('sanctum:prune-expired --hours=24')->dailyAt('03:30');
 
 // Activity history (admin.rents.ma > Activity): keep 12 months
 Schedule::command('activity:prune')->dailyAt('03:45');
+
+// Morning summary email to the rents.ma team (switch in admin.rents.ma > Settings)
+Schedule::command('admin:daily-summary')->dailyAt('08:30')->withoutOverlapping();

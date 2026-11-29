@@ -311,12 +311,15 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::post('admin/stores/{id}/message', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'message'])->middleware('throttle:5,1');
     Route::post('admin/stores/{id}/remind', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'remind']);
     Route::get('admin/overview', [\App\Http\Controllers\Api\V2\Admin\AdminOverviewController::class, 'show']);
+    Route::get('admin/bookings/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminBookingController::class, 'show'])->whereNumber('id');
+    Route::patch('admin/bookings/{id}/status', [\App\Http\Controllers\Api\V2\Admin\AdminBookingController::class, 'status'])->whereNumber('id');
     Route::get('admin/bookings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'bookings']);
     Route::get('admin/customers', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'customers']);
     Route::get('admin/sellers', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'sellers']);
     Route::get('admin/reviews', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviews']);
     Route::patch('admin/reviews/{id}/status', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'reviewStatus']);
     Route::get('admin/listings', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'listings']);
+    Route::get('admin/listings/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'listing'])->whereNumber('id');
     Route::patch('admin/listings/{id}/moderation', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'moderateListing']);
     Route::get('admin/payments', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'payments']);
     // Blog articles (admin dashboard)

@@ -42,6 +42,7 @@ const T = {
   'booking.status_changed': (d) => `Booking${d?.listing ? ` for “${d.listing}”` : ''}: ${changesText(d)}`,
   'booking.updated': (d) => `Changed a booking (${changesText(d)})`,
   'booking.deleted': () => 'Deleted a booking',
+  'booking.status_changed_by_admin': (d) => `Booking ${changesText(d)} by rents.ma${d?.reason ? `: “${d.reason}”` : ''}`,
   'store.created': (d) => `Created store “${d?.name || ''}”`,
   'store.updated': (d) => `Edited store details (${changesText(d)})`,
   'store.approval_changed': (d) => `Store ${changesText(d)}${d?.reason ? `: “${d.reason}”` : ''}`,

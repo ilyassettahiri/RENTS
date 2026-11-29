@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\DB;
  *   ?user=<id>    things this account did, or that concern it (its bookings, its suspension...)
  *   ?store=<id>   everything about one company
  *   ?type=listing|booking|store|review|payment|account|article|settings
- *   ?role=super-admin|seller|customer|system   who did it
+ *   ?role=super-admin|seller|customer|system|guest   who did it
+ *   ?type=listing&subject=<id>   one record (a listing's own history)
  *   ?from=&to=    dates (YYYY-MM-DD)
  */
 class AdminActivityController extends Controller
@@ -30,6 +31,7 @@ class AdminActivityController extends Controller
             'role' => 'nullable|in:super-admin,seller,customer,system,guest',
             'from' => 'nullable|date',
             'to' => 'nullable|date',
+            'subject' => 'nullable|integer', // only with ?type=
             'page' => 'nullable|integer|min:1',
         ]);
 
@@ -41,6 +43,7 @@ class AdminActivityController extends Controller
             ->when($f['store'] ?? null, fn ($q, $v) => $q->where('a.store_id', $v))
             ->when($f['type'] ?? null, fn ($q, $v) => $q->where('a.action', 'like', $v . '.%'))
             ->when($f['role'] ?? null, fn ($q, $v) => $q->where('a.actor_role', $v))
+            ->when(($f['subject'] ?? null) && ($f['type'] ?? null), fn ($q) => $q->where('a.subject_type', $f['type'])->where('a.subject_id', $f['subject']))
             ->when($f['from'] ?? null, fn ($q, $v) => $q->where('a.created_at', '>=', $v))
             ->when($f['to'] ?? null, fn ($q, $v) => $q->where('a.created_at', '<', \Illuminate\Support\Carbon::parse($v)->addDay()))
             ->orderByDesc('a.created_at')

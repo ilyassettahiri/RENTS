@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Card from '@mui/material/Card';
+import Link from '@mui/material/Link';
 import Tabs from '@mui/material/Tabs';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
@@ -19,7 +20,9 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { paths } from 'src/routes/paths';
 import { useSearchParams } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
 
 import { endpoints } from 'src/utils/axios';
 
@@ -155,7 +158,7 @@ export function ListingsView() {
                           alt=""
                           sx={{ width: 64, height: 44, borderRadius: 1, objectFit: 'cover', bgcolor: 'background.neutral', flexShrink: 0 }}
                         />
-                        <Typography variant="subtitle2" sx={{ maxWidth: 320 }}>{l.title}</Typography>
+                        <Link component={RouterLink} href={paths.dashboard.listing(l.id)} variant="subtitle2" color="inherit" underline="hover" sx={{ maxWidth: 320, display: 'block' }}>{l.title}</Link>
                       </Stack>
                     </TableCell>
                     <TableCell>

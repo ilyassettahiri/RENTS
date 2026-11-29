@@ -61,7 +61,7 @@ function CustomerBookings({ id }) {
         <Box key={b.id} sx={{ p: 1.5, borderRadius: 1, border: (t) => `1px solid ${t.vars.palette.divider}` }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
             <Typography variant="subtitle2">
-              #{b.id} · {b.listing.title || '—'}
+              <Link component={RouterLink} href={paths.dashboard.booking(b.id)} color="inherit" underline="hover">#{b.id}</Link> · {b.listing.title || '—'}
             </Typography>
             <Label color={BOOKING_COLOR[b.status] || 'default'}>{b.status}</Label>
           </Stack>

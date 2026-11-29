@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Mail\AdminDailySummaryMail;
+use App\Models\Onlinestore;
+use App\Models\User;
+use App\Support\SubscriptionSettings;
+use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+
+/**
+ * Morning email to the rents.ma team (super-admins): what needs action now, what happened
+ * yesterday and anything suspicious. Not sent on a quiet day, nor when switched off in
+ * admin.rents.ma > Settings. Scheduled at 08:30 (routes/console.php).
+ */
+class AdminDailySummary extends Command
+{
+    protected $signature = 'admin:daily-summary {--date= : the day to summarise (YYYY-MM-DD), yesterday by default} {--dry-run : show the numbers, send nothing}';
+
+    protected $description = 'Email the daily summary of rents.ma to super-admins';
+
+    public function handle(): int
+    {
+        if (!SubscriptionSettings::get()->dailySummary() && !$this->option('dry-run')) {
+            $this->info('Daily summary is switched off in Settings.');
+            return self::SUCCESS;
+        }
+
+        $day = $this->option('date') ? Carbon::parse($this->option('date'))->startOfDay() : now()->subDay()->startOfDay();
+        $summary = self::build($day);
+
+        if ($this->option('dry-run')) {
+            $this->line(json_encode($summary, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            return self::SUCCESS;
+        }
+        if (!$summary['has_content']) {
+            $this->info('Quiet day: nothing to send.');
+            return self::SUCCESS;
+        }
+
+        $admins = User::role('super-admin')->whereNotNull('email')->get();
+        foreach ($admins as $admin) {
+            Mail::to($admin->email)->send(new AdminDailySummaryMail($summary, $admin->sellerLocale() === 'en' ? 'en' : 'fr'));
+        }
+        $this->info("Sent to {$admins->count()} super-admin(s).");
+        return self::SUCCESS;
+    }
+
+    /** Everything the email shows, for the day starting at $day. */
+    public static function build(Carbon $day): array
+    {
+        $from = $day->copy()->startOfDay();
+        $to = $day->copy()->endOfDay();
+        $between = fn ($q, $col = 'created_at') => $q->whereBetween($col, [$from, $to]);
+
+        // Needs action now
+        $pending = Onlinestore::withoutGlobalScopes()->where('admin_status', Onlinestore::PENDING)->orderBy('created_at')->get(['id', 'name', 'city', 'created_at']);
+        $paying = Onlinestore::withoutGlobalScopes()->where('admin_status', Onlinestore::APPROVED)
+            ->where('subscription_status', '!=', Onlinestore::FREE)->whereNotNull('subscription_ends_at')->get();
+        $ending = $overdue = $hidden = [];
+        foreach ($paying as $s) {
+            $stage = $s->subscriptionStage();
+            $row = ['id' => $s->id, 'name' => $s->name, 'ends_at' => $s->subscription_ends_at->toDateString()];
+            if ($stage === 'hidden') $hidden[] = $row;
+            elseif ($stage === 'overdue') $overdue[] = $row;
+            elseif ($s->subscription_ends_at->lte(now()->addDays(7))) $ending[] = $row;
+        }
+        $lowReviews = DB::table('reviews as r')->leftJoin('listings as l', 'l.id', '=', 'r.listing_id')->leftJoin('onlinestores as s', 's.id', '=', 'l.onlinestore_id')
+            ->whereBetween('r.created_at', [$from, $to])->where('r.rating', '<=', 2)
+            ->orderBy('r.created_at')->limit(10)->get(['r.id', 'r.rating', 'r.description', 'l.title as listing', 's.name as store'])
+            ->map(fn ($r) => ['id' => $r->id, 'rating' => (int) $r->rating, 'text' => mb_strimwidth((string) $r->description, 0, 140, '…'), 'listing' => $r->listing, 'store' => $r->store])->all();
+
+        // Yesterday
+        $bookings = $between(DB::table('reservations'));
+        $roleCount = fn ($role) => DB::table('users as u')->join('model_has_roles as mr', 'mr.model_id', '=', 'u.id')->join('roles', 'roles.id', '=', 'mr.role_id')
+            ->where('roles.name', $role)->whereBetween('u.created_at', [$from, $to])->count();
+        $payments = $between(DB::table('payments'))->where('payable_type', Onlinestore::class)->where('status', 'succeeded');
+
+        $yesterday = [
+            'bookings' => (clone $bookings)->count(),
+            'booking_value' => (float) (clone $bookings)->where('status', '!=', 'canceled')->sum('total'),
+            'cancellations' => $between(DB::table('reservations'), 'updated_at')->where('status', 'canceled')->count(),
+            'new_customers' => $roleCount('customer'),
+            'new_sellers' => $roleCount('seller'),
+            'new_listings' => $between(DB::table('listings'))->whereNull('deleted_at')->count(),
+            'payments' => (clone $payments)->count(),
+            'payments_amount' => (float) (clone $payments)->sum('amount'),
+        ];
+
+        // Security (from the activity history)
+        $failed = DB::table('activity_log as a')->leftJoin('users as u', 'u.id', '=', 'a.target_user_id')
+            ->where('a.action', 'account.sign_in_failed')->whereBetween('a.created_at', [$from, $to])
+            ->groupBy('a.target_user_id', 'u.name', 'u.email')->havingRaw('count(*) >= 5')
+            ->selectRaw('a.target_user_id as id, u.name, u.email, count(*) as attempts, count(distinct a.ip) as ips')
+            ->orderByDesc('attempts')->limit(10)->get()
+            ->map(fn ($r) => ['id' => $r->id, 'name' => $r->name, 'email' => $r->email, 'attempts' => (int) $r->attempts, 'ips' => (int) $r->ips])->all();
+        $blocked = DB::table('activity_log')->where('action', 'account.sign_in_blocked')->whereBetween('created_at', [$from, $to])->count();
+
+        $action = [
+            'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),
+            'ending' => $ending, 'overdue' => $overdue, 'hidden' => $hidden, 'low_reviews' => $lowReviews,
+        ];
+        $hasContent = collect($action)->contains(fn ($v) => count($v) > 0)
+            || collect($yesterday)->contains(fn ($v) => $v > 0)
+            || $failed || $blocked > 0;
+
+        return [
+            'day' => $from->toDateString(),
+            'action' => $action,
+            'yesterday' => $yesterday,
+            'security' => ['failed' => $failed, 'blocked' => $blocked],
+            'has_content' => $hasContent,
+        ];
+    }
+}

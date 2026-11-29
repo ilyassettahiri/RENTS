@@ -348,6 +348,63 @@ class AdminMarketplaceController extends Controller
      * Suspend: off rents.ma until restored (the company can't undo it); the company is emailed the
      * reason. Restore: back to normal (public again if the company has it active).
      */
+    /**
+     * GET admin/listings/{id}: one listing in full, for moderation, even when it is suspended,
+     * paused or deleted (the public page no longer shows those). Photos, text, prices, contact,
+     * questions and policies, its company and owner, bookings by status and its reviews.
+     */
+    public function listing(Request $request, $id)
+    {
+        if ($deny = $this->denyUnlessSuperAdmin($request)) {
+            return $deny;
+        }
+        $l = \App\Models\Listing::withoutGlobalScopes()->withTrashed()->findOrFail($id);
+        $store = $l->onlinestore_id ? Onlinestore::withoutGlobalScopes()->find($l->onlinestore_id, ['id', 'name', 'url', 'admin_status']) : null;
+        $owner = $l->user_id ? \App\Models\User::find($l->user_id, ['id', 'name', 'email', 'status']) : null;
+        $photos = DB::table('listingsimgs')->where('listing_id', $l->id)->orderBy('id')->get(['id', 'picture', 'picturesmall', 'alttext'])
+            ->map(fn ($p) => ['id' => (string) $p->id, 'picture' => $p->picture, 'small' => $p->picturesmall, 'alt' => $p->alttext])->values();
+        $bookings = DB::table('reservations')->where('listing_id', $l->id)->groupBy('status')->selectRaw('status, count(*) n')->pluck('n', 'status');
+        $reviews = DB::table('reviews')->where('listing_id', $l->id)->orderByDesc('created_at')->limit(20)
+            ->get(['id', 'rating', 'description', 'status', 'name', 'created_at'])
+            ->map(fn ($r) => ['id' => (string) $r->id, 'rating' => (int) $r->rating, 'text' => $r->description, 'status' => $r->status, 'author' => $r->name, 'created_at' => $r->created_at])->values();
+        $qa = collect(['a', 'b', 'c'])->map(fn ($k) => ['q' => $l->{'question' . $k}, 'a' => $l->{'answer' . $k}])->filter(fn ($x) => $x['q'] || $x['a'])->values();
+        $policies = collect(['a', 'b', 'c', 'd'])->map(fn ($k) => $l->{'policie' . $k})->filter()->values();
+
+        return response()->json(['data' => [
+            'id' => (string) $l->id,
+            'title' => $l->title,
+            'url' => $l->url,
+            'category' => $l->category,
+            'city' => $l->city,
+            'address' => $l->address,
+            'zip' => $l->zip,
+            'description' => $l->description,
+            'meta_description' => $l->meta_description,
+            'price' => (float) $l->price,
+            'per' => $l->per ?: 'day',
+            'currency' => $l->currency ?: 'MAD',
+            'adults_price' => $l->adults_price !== null ? (float) $l->adults_price : null,
+            'children_price' => $l->children_price !== null ? (float) $l->children_price : null,
+            'phone' => $l->phone,
+            'available_from' => $l->startdate,
+            'available_until' => $l->enddate,
+            'status' => $l->status,
+            'suspended' => $l->admin_status === \App\Models\Listing::ADMIN_SUSPENDED,
+            'online' => !$l->trashed() && $l->isPubliclyVisible(),
+            'deleted_at' => $l->deleted_at?->toIso8601String(),
+            'created_at' => $l->created_at?->toIso8601String(),
+            'updated_at' => $l->updated_at?->toIso8601String(),
+            'picture' => $l->picture,
+            'photos' => $photos,
+            'questions' => $qa,
+            'policies' => $policies,
+            'store' => $store ? ['id' => (string) $store->id, 'name' => $store->name, 'url' => $store->url, 'approved' => $store->admin_status === Onlinestore::APPROVED] : null,
+            'owner' => $owner ? ['id' => (string) $owner->id, 'name' => $owner->name, 'email' => $owner->email, 'blocked' => $owner->isBlocked()] : null,
+            'bookings' => ['total' => (int) $bookings->sum(), 'by_status' => $bookings],
+            'reviews' => $reviews,
+        ]]);
+    }
+
     public function moderateListing(Request $request, $id)
     {
         if ($deny = $this->denyUnlessSuperAdmin($request)) {

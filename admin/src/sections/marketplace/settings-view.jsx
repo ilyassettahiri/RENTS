@@ -2,14 +2,17 @@
 
 import { useState, useEffect } from 'react';
 
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Alert from '@mui/material/Alert';
+import Switch from '@mui/material/Switch';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import CircularProgress from '@mui/material/CircularProgress';
 
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -32,6 +35,7 @@ function toForm(s) {
     grace_days: String(s.grace_days),
     fr: s.payment_instructions.fr || '',
     en: s.payment_instructions.en || '',
+    daily_summary: s.daily_summary !== false,
   };
 }
 
@@ -85,6 +89,7 @@ export function SettingsView() {
         trial_days: Number(form.trial_days),
         grace_days: Number(form.grace_days),
         payment_instructions: { fr: form.fr, en: form.en },
+        daily_summary: form.daily_summary,
       });
       toast.success('Settings saved');
       setConfirm(false);
@@ -133,6 +138,19 @@ export function SettingsView() {
           <TextField label="French" multiline minRows={4} value={form.fr} onChange={set('fr')} error={!form.fr.trim() || form.fr.length > 2000} helperText={`${form.fr.length} / 2000`} />
           <TextField label="English" multiline minRows={4} value={form.en} onChange={set('en')} error={!form.en.trim() || form.en.length > 2000} helperText={`${form.en.length} / 2000`} />
         </Stack>
+      </Card>
+
+      <Card sx={{ mb: 3 }}>
+        <CardHeader title="Notifications" />
+        <Box sx={{ p: 3, pt: 2 }}>
+          <FormControlLabel
+            control={<Switch checked={form.daily_summary} onChange={(e) => setForm({ ...form, daily_summary: e.target.checked })} />}
+            label="Daily summary email"
+          />
+          <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
+            Every morning at 08:30, to the rents.ma team: companies waiting for review, unpaid subscriptions, bad reviews, yesterday&apos;s bookings and sign-ups, and suspicious sign-ins. Not sent on a quiet day.
+          </Typography>
+        </Box>
       </Card>
 
       <Stack direction="row" spacing={2} justifyContent="flex-end">

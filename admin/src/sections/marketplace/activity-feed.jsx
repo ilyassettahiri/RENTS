@@ -59,7 +59,7 @@ export function ActivityFeed() {
         key: `b${b.id}`, date: b.created_at, icon: 'solar:calendar-mark-bold-duotone', color: 'secondary',
         title: `Booking #${b.id} · ${b.customer.name || 'Guest'}`,
         sub: [b.listing.title, b.store.name, fDh(b.total)].filter(Boolean).join(' · '),
-        path: withQ(paths.dashboard.bookings, b.id),
+        path: paths.dashboard.booking(b.id),
       })),
       ...reviews.map((r) => ({
         key: `r${r.id}`, date: r.created_at, icon: 'solar:star-bold-duotone', color: r.rating <= 2 ? 'error' : 'warning',
@@ -89,7 +89,7 @@ export function ActivityFeed() {
         key: `l${l.id}`, date: l.created_at, icon: 'solar:scooter-bold-duotone', color: 'info',
         title: `New listing · ${l.title || 'Untitled'}`,
         sub: [l.store.name, l.category, l.city].filter(Boolean).join(' · '),
-        path: withQ(paths.dashboard.listings, l.title || ''),
+        path: paths.dashboard.listing(l.id),
       })),
     ];
     return all.filter((i) => i.date).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, LIMIT);

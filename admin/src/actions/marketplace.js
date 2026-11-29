@@ -161,3 +161,22 @@ export async function deleteBlogItem(kind, id) {
   await axios.delete(endpoints.admin.blogSetupItem(kind, id));
   await refreshAll();
 }
+
+/** One listing in full (GET admin/listings/{id}), for moderation. */
+export function useAdminListing(id) {
+  const { data, isLoading, error } = useSWR(id ? endpoints.admin.listing(id) : null, fetcher, swrOptions);
+  return useMemo(() => ({ listing: data?.data || null, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+/** One booking (GET admin/bookings/{id}). */
+export function useAdminBooking(id) {
+  const { data, isLoading, error } = useSWR(id ? endpoints.admin.booking(id) : null, fetcher, swrOptions);
+  return useMemo(() => ({ booking: data?.data || null, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+/** Change a booking's status as rents.ma: { status, reason?, notify? } */
+export async function setBookingStatus(id, body) {
+  const res = await axios.patch(endpoints.admin.bookingStatus(id), body);
+  await refreshAll();
+  return res.data;
+}

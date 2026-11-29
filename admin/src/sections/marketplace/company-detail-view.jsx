@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Card from '@mui/material/Card';
+import Link from '@mui/material/Link';
 import Tabs from '@mui/material/Tabs';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
@@ -241,13 +242,9 @@ export function CompanyDetailView({ id }) {
             render={(l) => (
               <>
                 <TableCell>
-                  {l.url && l.city && l.category ? (
-                    <Button size="small" color="inherit" sx={{ px: 0.5, minWidth: 0, textTransform: 'none', textAlign: 'left' }} href={`https://rents.ma/fr/${l.city}/${l.category}/${l.url}`} target="_blank" rel="noopener noreferrer">
-                      {l.title || 'Untitled'}
-                    </Button>
-                  ) : (
-                    l.title || 'Untitled'
-                  )}
+                  <Button size="small" color="inherit" sx={{ px: 0.5, minWidth: 0, textTransform: 'none', textAlign: 'left' }} component={RouterLink} href={paths.dashboard.listing(l.id)}>
+                    {l.title || 'Untitled'}
+                  </Button>
                 </TableCell>
                 <TableCell>{l.category || '—'}</TableCell>
                 <TableCell>{l.city || '—'}</TableCell>
@@ -270,7 +267,7 @@ export function CompanyDetailView({ id }) {
             columns={[{ label: '#' }, { label: 'Customer' }, { label: 'Listing' }, { label: 'Dates' }, { label: 'Status' }, { label: 'Total', align: 'right' }]}
             render={(b) => (
               <>
-                <TableCell>{b.id}</TableCell>
+                <TableCell><Link component={RouterLink} href={paths.dashboard.booking(b.id)} underline="hover">#{b.id}</Link></TableCell>
                 <TableCell>
                   <Typography variant="body2">{b.customer.name || '—'}</Typography>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>{b.customer.phone || b.customer.email}</Typography>

@@ -59,14 +59,14 @@ export function useMarketplaceSearch(query) {
       group: 'Bookings',
       title: `#${b.id} · ${b.customer.name || 'Guest'}`,
       subtitle: [b.listing.title, b.store.name, b.status].filter(Boolean).join(' · '),
-      path: withQ(paths.dashboard.bookings, b.id),
+      path: paths.dashboard.booking(b.id),
     }));
 
     const listingItems = (listings.data?.data || []).slice(0, LIMIT).map((l) => ({
       group: 'Listings',
       title: l.title || 'Untitled',
       subtitle: [l.store.name, l.category, l.city].filter(Boolean).join(' · '),
-      path: withQ(paths.dashboard.listings, l.title || ''),
+      path: paths.dashboard.listing(l.id),
     }));
 
     return [...companies, ...bookingItems, ...customerItems, ...sellerItems, ...listingItems];

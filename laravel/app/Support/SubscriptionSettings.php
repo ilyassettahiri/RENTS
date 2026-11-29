@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
  */
 class SubscriptionSettings
 {
-    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en'];
+    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en', 'daily_summary'];
 
     private ?array $saved = null;
 
@@ -37,6 +37,12 @@ class SubscriptionSettings
         return (int) $this->value('grace_days', config('subscription.grace_days', 7));
     }
 
+    /** Daily summary email to super-admins (admin:daily-summary). On unless switched off in Settings. */
+    public function dailySummary(): bool
+    {
+        return (bool) $this->value('daily_summary', true);
+    }
+
     public function paymentInstructions(string $lang): string
     {
         $lang = $lang === 'fr' ? 'fr' : 'en';
@@ -52,6 +58,7 @@ class SubscriptionSettings
             'trial_days' => $this->trialDays(),
             'grace_days' => $this->graceDays(),
             'payment_instructions' => ['fr' => $this->paymentInstructions('fr'), 'en' => $this->paymentInstructions('en')],
+            'daily_summary' => $this->dailySummary(),
         ];
     }
 

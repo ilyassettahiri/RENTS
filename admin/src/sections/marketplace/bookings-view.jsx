@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 
 import Card from '@mui/material/Card';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import MenuItem from '@mui/material/MenuItem';
@@ -15,6 +16,8 @@ import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
 import { useSearchParams } from 'src/routes/hooks';
 
 import { endpoints } from 'src/utils/axios';
@@ -133,7 +136,7 @@ export function BookingsView() {
               <TableBody>
                 {rows.map((b) => (
                   <TableRow key={b.id} hover>
-                    <TableCell>{b.id}</TableCell>
+                    <TableCell><Link component={RouterLink} href={paths.dashboard.booking(b.id)} underline="hover">#{b.id}</Link></TableCell>
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(b.created_at)}</TableCell>
                     <TableCell>{b.store.name || '—'}</TableCell>
                     <TableCell sx={{ maxWidth: 240 }}>

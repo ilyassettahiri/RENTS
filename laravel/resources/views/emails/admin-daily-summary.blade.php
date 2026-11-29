@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="{{ ($lang ?? 'fr') === 'fr' ? 'fr' : 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rents.ma</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header {
+            background-color: #1e90ff;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .header h1 span {
+            color: #2563eb;
+        }
+        .content {
+            padding: 35px 30px;
+        }
+        .badge-new {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .details-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .details-row:last-child {
+            margin-bottom: 0;
+        }
+        .label {
+            color: #64748b;
+            font-weight: 500;
+        }
+        .value {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .btn-wrapper {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+        .btn {
+            background-color: #2563eb;
+            color: #ffffff !important;
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 15px;
+        }
+        .footer {
+            background-color: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb;
+        }
+        .badge-ok { display:inline-block; background:#dcfce7; color:#15803d; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:bold; margin-bottom:20px; }
+        .badge-bad { display:inline-block; background:#fef2f2; color:#dc2626; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:bold; margin-bottom:20px; }
+        .reason-box { background:#fef2f2; border-left:4px solid #dc2626; border-radius:0 8px 8px 0; padding:16px 20px; margin:20px 0; color:#991b1b; font-size:14px; line-height:1.5; }
+            .section { margin: 24px 0 8px; font-size: 16px; font-weight: 700; color: #0f172a; }
+        .item { font-size: 14px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
+        .item a { color: #2563eb; text-decoration: none; }
+        .muted { color: #64748b; font-size: 13px; }
+        .stats td { padding: 6px 10px 6px 0; font-size: 14px; }
+        .stats td.v { font-weight: 700; text-align: right; }
+    </style>
+</head>
+<body>
+    @php
+        $fr = ($lang ?? 'fr') === 'fr';
+        $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        $a = $summary['action']; $y = $summary['yesterday']; $sec = $summary['security'];
+        $admin = 'https://admin.rents.ma/dashboard';
+        $dh = fn ($v) => number_format((float) $v, 0, ',', ' ') . ' DH';
+    @endphp
+    <div class="container">
+        <div class="header"><h1>RENTS</h1></div>
+        <div class="content">
+            <h2 style="margin-top:0;">{{ $tr('Daily summary', 'Résumé du jour') }}</h2>
+            <p class="muted">{{ \Illuminate\Support\Carbon::parse($summary['day'])->locale($fr ? 'fr' : 'en')->translatedFormat('l j F Y') }}</p>
+
+            @if(count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']))
+            <div class="section">{{ $tr('Needs action', 'À traiter') }}</div>
+            @foreach($a['pending'] as $s)
+                <div class="item">{{ $tr('Waiting for review:', 'En attente de validation :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $s['city'] }} · {{ $tr('since', 'depuis le') }} {{ $s['since'] }}</span></div>
+            @endforeach
+            @foreach($a['hidden'] as $s)
+                <div class="item">{{ $tr('Unpaid, listings hidden:', 'Impayé, annonces masquées :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
+            @endforeach
+            @foreach($a['overdue'] as $s)
+                <div class="item">{{ $tr('Payment due:', 'Paiement en retard :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
+            @endforeach
+            @foreach($a['ending'] as $s)
+                <div class="item">{{ $tr('Ends soon:', 'Se termine bientôt :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $s['ends_at'] }}</span></div>
+            @endforeach
+            @foreach($a['low_reviews'] as $r)
+                <div class="item">{{ str_repeat('★', $r['rating']) }} {{ $tr('review on', 'avis sur') }} <a href="{{ $admin }}/reviews/">{{ $r['listing'] ?: $tr('a listing', 'une annonce') }}</a> <span class="muted">{{ $r['store'] }}</span><br><span class="muted">“{{ $r['text'] }}”</span></div>
+            @endforeach
+            @endif
+
+            <div class="section">{{ $tr('Yesterday on rents.ma', 'Hier sur rents.ma') }}</div>
+            <table class="stats">
+                <tr><td>{{ $tr('New bookings', 'Nouvelles réservations') }}</td><td class="v"><a href="{{ $admin }}/bookings/">{{ $y['bookings'] }}</a> · {{ $dh($y['booking_value']) }}</td></tr>
+                <tr><td>{{ $tr('Cancellations', 'Annulations') }}</td><td class="v">{{ $y['cancellations'] }}</td></tr>
+                <tr><td>{{ $tr('New customers', 'Nouveaux clients') }}</td><td class="v"><a href="{{ $admin }}/customers/">{{ $y['new_customers'] }}</a></td></tr>
+                <tr><td>{{ $tr('New store accounts', 'Nouveaux comptes loueurs') }}</td><td class="v"><a href="{{ $admin }}/sellers/">{{ $y['new_sellers'] }}</a></td></tr>
+                <tr><td>{{ $tr('New listings', 'Nouvelles annonces') }}</td><td class="v"><a href="{{ $admin }}/listings/">{{ $y['new_listings'] }}</a></td></tr>
+                <tr><td>{{ $tr('Subscription payments', 'Paiements d\'abonnement') }}</td><td class="v"><a href="{{ $admin }}/payments/">{{ $y['payments'] }}</a> · {{ $dh($y['payments_amount']) }}</td></tr>
+            </table>
+
+            @if(count($sec['failed']) || $sec['blocked'])
+            <div class="section">{{ $tr('Security', 'Sécurité') }}</div>
+            @foreach($sec['failed'] as $f)
+                <div class="item">{{ $f['attempts'] }} {{ $tr('failed sign-ins on', 'connexions échouées sur') }} {{ $f['name'] ?: $f['email'] }} <span class="muted">({{ $f['ips'] }} IP)</span></div>
+            @endforeach
+            @if($sec['blocked'])
+                <div class="item">{{ $sec['blocked'] }} {{ $tr('sign-in attempts by suspended accounts', 'tentatives de connexion de comptes suspendus') }}</div>
+            @endif
+            <p class="muted"><a href="{{ $admin }}/activity/">{{ $tr('See the activity', "Voir l'activité") }}</a></p>
+            @endif
+
+            <div class="btn-wrapper"><a href="{{ $admin }}/" class="btn">{{ $tr('Open the dashboard', 'Ouvrir le tableau de bord') }}</a></div>
+        </div>
+        <div class="footer">
+            <p>{{ $tr('Switch this email off in Settings on admin.rents.ma.', 'Désactivez cet e-mail dans Paramètres sur admin.rents.ma.') }}</p>
+        </div>
+    </div>
+</body>
+</html>
