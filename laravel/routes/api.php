@@ -299,6 +299,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Phase 3A: store approval (super-admin only, checked in the controller)
     // The signed-in company's own subscription (store app "Subscription" page)
     // Verified businesses only: the company's documents (partner portal) and their review (admin)
+    Route::get('my-terms', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\PartnerTermsController::class, 'show']);
+    Route::post('my-terms/accept', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\PartnerTermsController::class, 'accept'])->middleware('throttle:10,1');
     Route::get('my-verification', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'show']);
     Route::put('my-verification', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'update']);
     Route::post('my-verification/documents', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'upload'])->middleware('throttle:30,1');

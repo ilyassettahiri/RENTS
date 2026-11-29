@@ -13,7 +13,6 @@ import PropTypes from 'prop-types'; // Import PropTypes
 import { paths as getPaths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales/use-locales';
 
-import Verified from 'src/sections/components/listings/list/verified';
 
 import { useRouter } from 'src/routes/hooks';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -97,7 +96,7 @@ export function ChatNavItem({ selected, collapse, conversation, onCloseMobile, o
                   <Typography noWrap component="span" variant="subtitle2">
                     {name}
                   </Typography>
-                  <Verified />
+                  {/* no badge: chat has no verification data */}
                 </Box>
               }
 

@@ -8,19 +8,20 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useTranslate } from 'src/locales/use-locales';
+
+import { waLink } from 'src/utils/whatsapp';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
 import CrudService from 'src/services/cruds-service';
-import BundleIcon from 'src/components/iconify/bundle-icon';
-import Verified from 'src/sections/components/listings/list/verified';
-
+import { useTranslate } from 'src/locales/use-locales';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
 
-import { waLink } from 'src/utils/whatsapp';
+import BundleIcon from 'src/components/iconify/bundle-icon';
+
+import Verified from 'src/sections/components/listings/list/verified';
 
 import styles from './store-hero.module.css';
 
@@ -52,6 +53,7 @@ export default function StoreHero({ StoreData }) {
     url,
     total_reviews,
     profile,
+    verified,
   } = StoreData.attributes;
 
   const year = dayjs(created_at).format('YYYY');
@@ -156,7 +158,7 @@ export default function StoreHero({ StoreData }) {
                   <div className={styles.nameRow}>
                     {/* The visible store name is the page H1 (the server section below uses an H2) */}
                     <h1 className={styles.name}>{capitalizeFirstLetter(name)}</h1>
-                    <Verified />
+                    {verified && <Verified />}
                   </div>
                   <div className={styles.meta}>
                     <span className={styles.since}>
@@ -307,6 +309,7 @@ StoreHero.propTypes = {
   StoreData: PropTypes.shape({
     attributes: PropTypes.shape({
       name: PropTypes.string,
+      verified: PropTypes.bool,
       city: PropTypes.string,
       phone: PropTypes.string,
       average_rating: PropTypes.number,

@@ -6,6 +6,8 @@ import PropTypes from "prop-types";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Divider from "@mui/material/Divider";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -118,9 +120,14 @@ DocumentRow.propTypes = {
 };
 
 function StoreVerification() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const { data, isLoading, isError } = useQuery({ queryKey: ["myVerification"], queryFn: () => HttpService.get("my-verification") });
+  const { data: termsData } = useQuery({ queryKey: ["myTerms"], queryFn: () => HttpService.get("my-terms") });
+  const terms = termsData?.data;
+  const termsNeeded = Boolean(terms?.required && !terms?.accepted_at);
+  const [agree, setAgree] = useState(false);
+  const [accepting, setAccepting] = useState(false);
   const v = data?.data;
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
@@ -144,6 +151,19 @@ function StoreVerification() {
       toast.error(errorText(e, t));
     } finally {
       setSaving(false);
+    }
+  };
+
+  const acceptTerms = async () => {
+    setAccepting(true);
+    try {
+      await HttpService.post("my-terms/accept", { version: terms.version });
+      toast.success(t("Thank you: the partner terms are accepted."));
+      queryClient.invalidateQueries({ queryKey: ["myTerms"] });
+    } catch (e) {
+      toast.error(errorText(e, t));
+    } finally {
+      setAccepting(false);
     }
   };
 
@@ -254,6 +274,35 @@ function StoreVerification() {
         </SoftBox>
       </Card>
 
+      {terms?.required && (
+        <Card sx={{ mb: 3 }}>
+          <SoftBox p={3}>
+            <SoftTypography variant="h6" mb={0.5}>{t("Partner terms")}</SoftTypography>
+            {terms.accepted_at ? (
+              <SoftTypography variant="button" color="text" fontWeight="regular">
+                {t("You accepted the partner terms (version {{version}}).", { version: terms.version })}{" "}
+                <a href={i18n.language === "fr" ? terms.url_fr : terms.url_en} target="_blank" rel="noopener noreferrer">{t("Read them")}</a>
+              </SoftTypography>
+            ) : (
+              <SoftBox display="flex" alignItems="center" justifyContent="space-between" gap={2} flexWrap="wrap">
+                <FormControlLabel
+                  control={<Checkbox checked={agree} onChange={(e) => setAgree(e.target.checked)} />}
+                  label={
+                    <SoftTypography variant="button" fontWeight="regular">
+                      {t("I have read and I accept the")}{" "}
+                      <a href={i18n.language === "fr" ? terms.url_fr : terms.url_en} target="_blank" rel="noopener noreferrer">{t("RENTS.ma partner terms")}</a>
+                    </SoftTypography>
+                  }
+                />
+                <SoftButton variant="gradient" color="info" size="small" disabled={!agree || accepting} onClick={acceptTerms}>
+                  {accepting ? <CircularProgress size={14} color="inherit" /> : t("Accept")}
+                </SoftButton>
+              </SoftBox>
+            )}
+          </SoftBox>
+        </Card>
+      )}
+
       <Card>
         <SoftBox p={3} display="flex" justifyContent="space-between" alignItems="center" gap={2} flexWrap="wrap">
           <SoftBox>
@@ -269,7 +318,7 @@ function StoreVerification() {
             </SoftTypography>
           </SoftBox>
           {!["verified", "submitted"].includes(v.state) && (
-            <SoftButton variant="gradient" color="success" disabled={sending || v.state !== "ready"} onClick={submit}>
+            <SoftButton variant="gradient" color="success" disabled={sending || v.state !== "ready" || termsNeeded} onClick={submit}>
               {sending ? <CircularProgress size={14} color="inherit" /> : t("Send to rents.ma")}
             </SoftButton>
           )}

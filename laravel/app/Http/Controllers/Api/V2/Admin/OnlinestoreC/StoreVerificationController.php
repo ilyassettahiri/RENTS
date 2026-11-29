@@ -134,6 +134,9 @@ class StoreVerificationController extends Controller
         if (!$store) {
             return response()->json(['message' => 'Create your store first.'], 404);
         }
+        if (\App\Support\PartnerTerms::needsAcceptance($request->user())) {
+            return response()->json(['message' => 'Accept the partner terms before sending your application.', 'errors' => ['terms' => ['Accept the partner terms first.']]], 422);
+        }
         $state = StoreVerification::state($store);
         if ($state['missing_fields'] || $state['missing_documents'] || $state['rejected_documents']) {
             return response()->json(['message' => 'Your application is not complete yet.', 'errors' => ['application' => ['Fill in every field and upload every required document.']]] + $state, 422);

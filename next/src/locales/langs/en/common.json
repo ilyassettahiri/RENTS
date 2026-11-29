@@ -203,13 +203,7 @@
               "Service": "Service",
               "Facilities": "Facilities",
 
-              "More Details": "More Details"
-
-
-
-
-
-
-
-
+              "More Details": "More Details",
+  "verifiedCompany": "Verified company",
+  "verifiedCompanyTooltip": "Verified company: RENTS.ma checked its commercial register, ICE, tax registration and manager ID."
 }

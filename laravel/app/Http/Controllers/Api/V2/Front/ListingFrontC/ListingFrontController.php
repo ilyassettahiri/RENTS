@@ -856,6 +856,8 @@ class ListingFrontController extends JsonApiController
                     'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
                     'created_at'    => $user ? $user->created_at->toIso8601String() : null,
                     'url'           => $userStore ? $userStore->url : null,
+                    // "Verified company" badge: rents.ma checked its company documents
+                    'verified'      => \App\Support\StoreVerification::isVerified($userStore),
                 ],
 
                 'total_reviews'  => $totalReviews,

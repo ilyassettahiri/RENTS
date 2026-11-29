@@ -1,13 +1,14 @@
 // Legal pages content, English and French (approved texts, November 2026).
 // Each section: { id, title, icon, blocks }, block = { p: 'text' } or { ul: [[label, text], ...] }.
-// The privacy policy describes what the site really does (checked in the code): no ID documents,
-// no payments, no SMS, no location tracking, no promotional emails.
+// The privacy policy describes what the site really does (checked in the code). Updated December 2026:
+// partner verification documents, subscription receipts and the activity history are now covered;
+// no card payments, no SMS, no location tracking, no promotional emails.
 
 const CONTACT_LINE = 'contact@rents.ma';
 
 export const PRIVACY = {
   en: {
-    updated: 'Updated November 2026',
+    updated: 'Updated December 2026',
     title: 'Privacy Policy',
     intro:
       'At Rents.ma, protecting your personal data is fundamental to how we run our rental marketplace in Morocco. This policy explains what we collect, why, who we share it with and your rights.',
@@ -19,7 +20,7 @@ export const PRIVACY = {
         icon: 'solar:buildings-bold-duotone',
         blocks: [
           {
-            p: `The data controller is RENTS S.A.R.L, Tamraght, Agadir 80023, Morocco (${CONTACT_LINE}, +212 673-044836).`,
+            p: `The data controller is RENTS SARL AU, Tamraght, Agadir 80023, Morocco (${CONTACT_LINE}, +212 673-044836).`,
           },
         ],
       },
@@ -44,11 +45,11 @@ export const PRIVACY = {
               ],
               [
                 'Technical data',
-                'IP address, browser and device information, and pages visited, collected by our hosting and security services and by Google Analytics (see section 4).',
+                'IP address, browser and device information, and pages visited, collected by our hosting and security services and by Google Analytics (see section 4). We also keep a history of important actions on accounts (sign-ins, including failed attempts, with the IP address; changes to listings, bookings and stores), to protect accounts and investigate abuse.',
               ],
               [
                 'Rental providers (store owners)',
-                'When you open a store, its name, description, address, phone and photos, which are shown on your public store page, and your CIN or passport number, patente number and ICE number, which are never shown publicly.',
+                "When you open a store: its name, description, address, phone and photos, which are shown on your public store page. To verify your company: its legal name and legal form, commercial register, ICE and taxe professionnelle numbers, the manager's name and CIN or passport number, and the documents you upload (commercial register extract, ICE and taxe professionnelle certificates, the manager's ID card or passport, and optionally a car rental authorization or insurance certificate). For your subscription: the payments you declare and the transfer receipts you upload. None of these numbers or documents is ever shown publicly.",
               ],
             ],
           },
@@ -71,17 +72,17 @@ export const PRIVACY = {
                 'To send emails about your account and bookings: welcome, booking confirmation, pickup reminder, cancellation, password reset, and a request to review your rental after it ends.',
               ],
               ['Messages and reviews', 'To let you message rental providers and publish reviews.'],
-              ['Security', 'To keep the site secure and prevent fraud and abuse.'],
+              ['Security', 'To keep the site secure and prevent fraud and abuse, including through the history of account actions described in section 2.'],
               [
                 'Partner verification',
-                'To check that rental providers are genuine local businesses, using the CIN or passport, patente and ICE numbers they provide.',
+                'To check that rental providers are registered companies, using the details and documents they provide. Only verified companies are published, with a "Verified company" badge.',
               ],
               ['Statistics', 'To understand how the site is used and improve it (Google Analytics).'],
               ['Legal', 'To comply with Moroccan law and respond to lawful requests from the authorities.'],
             ],
           },
           {
-            p: 'We do not send promotional emails. Nothing is paid on Rents.ma, so we do not process card or bank payments.',
+            p: 'We do not send promotional emails. Travellers pay nothing on Rents.ma: rentals are paid directly to the rental provider. Rental companies pay their Rents.ma subscription by bank transfer or in cash; we keep a record of these payments and the receipts they send, but we do not process card payments.',
           },
         ],
       },
@@ -99,12 +100,12 @@ export const PRIVACY = {
               ],
               [
                 'Service providers working for us',
-                'Our website and database hosting, our email sending service, Cloudflare (security and delivery of the site), Pusher (real-time delivery of messages) and Google Analytics (visit statistics). They only process the data needed for their service.',
+                'Our website and database hosting, our file storage (DigitalOcean Spaces: photos, and partner documents and receipts stored privately), our email sending service, Cloudflare (security and delivery of the site), Pusher (real-time delivery of messages) and Google Analytics (visit statistics). They only process the data needed for their service.',
               ],
               ['Public reviews', 'Reviews you publish are visible on the site with your name.'],
               [
                 'Public store pages',
-                "A store's name, description, address, phone and photos are visible to everyone. Identity and registration numbers (CIN or passport, patente, ICE) are only accessible to the store owner and the Rents.ma team.",
+                "A store's name, description, address, phone and photos are visible to everyone, with a \"Verified company\" badge once its documents are approved. Its identity and registration numbers, verification documents and payment receipts are only accessible to the store owner and the Rents.ma team.",
               ],
               ['Legal requirements', 'When required by Moroccan judicial authorities or law enforcement.'],
             ],
@@ -143,7 +144,7 @@ export const PRIVACY = {
             p: 'All connections to the site are encrypted (HTTPS), passwords are stored encrypted, and access to personal data is limited to what each person or service needs.',
           },
           {
-            p: 'We keep your account data while your account is open, and booking records for as long as needed for the booking and for our legal and accounting obligations. You can ask us to delete your account at any time (see section 7).',
+            p: "We keep your account data while your account is open, and booking records for as long as needed for the booking and for our legal and accounting obligations. Rental companies' verification documents are kept for as long as the partnership lasts, then for the time required by law; subscription payments and receipts for our accounting obligations. The history of account actions is deleted after 12 months. You can ask us to delete your account at any time (see section 7).",
           },
         ],
       },
@@ -175,7 +176,7 @@ export const PRIVACY = {
     ],
   },
   fr: {
-    updated: 'Mise à jour : novembre 2026',
+    updated: 'Mise à jour : décembre 2026',
     title: 'Politique de confidentialité',
     intro:
       'Chez Rents.ma, la protection de vos données personnelles est au cœur du fonctionnement de notre plateforme de location au Maroc. Cette politique explique quelles données nous collectons, pourquoi, avec qui nous les partageons et quels sont vos droits.',
@@ -187,7 +188,7 @@ export const PRIVACY = {
         icon: 'solar:buildings-bold-duotone',
         blocks: [
           {
-            p: `Le responsable du traitement est RENTS S.A.R.L, Tamraght, Agadir 80023, Maroc (${CONTACT_LINE}, +212 673-044836).`,
+            p: `Le responsable du traitement est RENTS SARL AU, Tamraght, Agadir 80023, Maroc (${CONTACT_LINE}, +212 673-044836).`,
           },
         ],
       },
@@ -212,11 +213,11 @@ export const PRIVACY = {
               ],
               [
                 'Données techniques',
-                "Adresse IP, informations sur le navigateur et l'appareil, et pages consultées, collectées par nos services d'hébergement et de sécurité et par Google Analytics (voir la section 4).",
+                "Adresse IP, informations sur le navigateur et l'appareil, et pages consultées, collectées par nos services d'hébergement et de sécurité et par Google Analytics (voir la section 4). Nous conservons aussi un historique des actions importantes sur les comptes (connexions, y compris les tentatives échouées, avec l'adresse IP ; modifications des annonces, réservations et boutiques), pour protéger les comptes et enquêter sur les abus.",
               ],
               [
                 'Loueurs (propriétaires de boutique)',
-                "Lors de l'ouverture d'une boutique, son nom, sa description, son adresse, son téléphone et ses photos, affichés sur votre page boutique publique, ainsi que votre numéro de CIN ou de passeport, votre numéro de patente et votre numéro ICE, qui ne sont jamais affichés publiquement.",
+                "Lors de l'ouverture d'une boutique : son nom, sa description, son adresse, son téléphone et ses photos, affichés sur votre page boutique publique. Pour vérifier votre société : sa raison sociale et sa forme juridique, ses numéros de registre de commerce, d'ICE et de taxe professionnelle, le nom et le numéro de CIN ou de passeport du gérant, et les documents que vous envoyez (extrait du registre de commerce, attestations ICE et de taxe professionnelle, CIN ou passeport du gérant, et éventuellement l'autorisation de location de voitures ou l'attestation d'assurance). Pour votre abonnement : les paiements que vous déclarez et les justificatifs de virement que vous envoyez. Aucun de ces numéros ni documents n'est jamais affiché publiquement.",
               ],
             ],
           },
@@ -239,17 +240,17 @@ export const PRIVACY = {
                 "Vous envoyer des e-mails liés à votre compte et à vos réservations : bienvenue, confirmation de réservation, rappel de prise en charge, annulation, réinitialisation du mot de passe, et une demande d'avis après la location.",
               ],
               ['Messages et avis', 'Vous permettre d’écrire aux loueurs et de publier des avis.'],
-              ['Sécurité', 'Assurer la sécurité du site et prévenir la fraude et les abus.'],
+              ['Sécurité', "Assurer la sécurité du site et prévenir la fraude et les abus, notamment grâce à l'historique des actions sur les comptes décrit à la section 2."],
               [
                 'Vérification des partenaires',
-                "Vérifier que les loueurs sont de véritables entreprises locales, à l'aide des numéros de CIN ou de passeport, de patente et d'ICE qu'ils fournissent.",
+                "Vérifier que les loueurs sont des sociétés enregistrées, à l'aide des informations et documents qu'ils fournissent. Seules les sociétés vérifiées sont publiées, avec le badge « Société vérifiée ».",
               ],
               ['Statistiques', "Comprendre l'utilisation du site et l'améliorer (Google Analytics)."],
               ['Obligations légales', 'Respecter la loi marocaine et répondre aux demandes légales des autorités.'],
             ],
           },
           {
-            p: "Nous n'envoyons pas d'e-mails promotionnels. Rien n'est payé sur Rents.ma : nous ne traitons aucun paiement par carte ou virement.",
+            p: "Nous n'envoyons pas d'e-mails promotionnels. Les voyageurs ne paient rien sur Rents.ma : les locations sont payées directement au loueur. Les sociétés de location paient leur abonnement Rents.ma par virement ou en espèces ; nous conservons la trace de ces paiements et les justificatifs envoyés, mais nous ne traitons aucun paiement par carte.",
           },
         ],
       },
@@ -267,12 +268,12 @@ export const PRIVACY = {
               ],
               [
                 'Prestataires travaillant pour nous',
-                "L'hébergement du site et de la base de données, notre service d'envoi d'e-mails, Cloudflare (sécurité et diffusion du site), Pusher (acheminement des messages en temps réel) et Google Analytics (statistiques de visite). Ils ne traitent que les données nécessaires à leur service.",
+                "L'hébergement du site et de la base de données, notre stockage de fichiers (DigitalOcean Spaces : photos, et documents et justificatifs des loueurs stockés de manière privée), notre service d'envoi d'e-mails, Cloudflare (sécurité et diffusion du site), Pusher (acheminement des messages en temps réel) et Google Analytics (statistiques de visite). Ils ne traitent que les données nécessaires à leur service.",
               ],
               ['Avis publics', 'Les avis que vous publiez sont visibles sur le site avec votre nom.'],
               [
                 'Pages boutique publiques',
-                "Le nom, la description, l'adresse, le téléphone et les photos d'une boutique sont visibles par tous. Les numéros d'identité et d'enregistrement (CIN ou passeport, patente, ICE) ne sont accessibles qu'au propriétaire de la boutique et à l'équipe Rents.ma.",
+                "Le nom, la description, l'adresse, le téléphone et les photos d'une boutique sont visibles par tous, avec le badge « Société vérifiée » une fois ses documents approuvés. Ses numéros d'identité et d'enregistrement, ses documents de vérification et ses justificatifs de paiement ne sont accessibles qu'au propriétaire de la boutique et à l'équipe Rents.ma.",
               ],
               [
                 'Obligations légales',
@@ -317,7 +318,7 @@ export const PRIVACY = {
             p: "Toutes les connexions au site sont chiffrées (HTTPS), les mots de passe sont stockés chiffrés et l'accès aux données personnelles est limité à ce dont chaque personne ou service a besoin.",
           },
           {
-            p: "Nous conservons les données de votre compte tant qu'il est ouvert, et les données de réservation aussi longtemps que nécessaire pour la réservation et pour nos obligations légales et comptables. Vous pouvez demander la suppression de votre compte à tout moment (voir la section 7).",
+            p: "Nous conservons les données de votre compte tant qu'il est ouvert, et les données de réservation aussi longtemps que nécessaire pour la réservation et pour nos obligations légales et comptables. Les documents de vérification des sociétés de location sont conservés pendant la durée du partenariat, puis le temps exigé par la loi ; les paiements d'abonnement et leurs justificatifs, pour nos obligations comptables. L'historique des actions sur les comptes est supprimé après 12 mois. Vous pouvez demander la suppression de votre compte à tout moment (voir la section 7).",
           },
         ],
       },
@@ -352,7 +353,7 @@ export const PRIVACY = {
 
 export const TERMS = {
   en: {
-    updated: 'Updated November 2026',
+    updated: 'Updated December 2026',
     title: 'Terms of Service',
     intro:
       'Please read these terms carefully before using Rents.ma. They outline your rights, legal responsibilities, and rules for renting across Morocco.',
@@ -490,14 +491,14 @@ export const TERMS = {
             p: 'These Terms are governed by and construed in accordance with the laws of the Kingdom of Morocco.',
           },
           {
-            p: 'Any disputes arising out of or in connection with the use of Rents.ma services shall fall under the exclusive jurisdiction of the competent courts in Casablanca, Morocco.',
+            p: 'Any disputes arising out of or in connection with the use of Rents.ma services shall fall under the exclusive jurisdiction of the competent courts in Agadir, Morocco.',
           },
         ],
       },
     ],
   },
   fr: {
-    updated: 'Mise à jour : novembre 2026',
+    updated: 'Mise à jour : décembre 2026',
     title: "Conditions d'utilisation",
     intro:
       'Veuillez lire attentivement ces conditions avant d’utiliser Rents.ma. Elles précisent vos droits, vos responsabilités et les règles de location au Maroc.',
@@ -638,7 +639,7 @@ export const TERMS = {
             p: 'Les présentes conditions sont régies par le droit du Royaume du Maroc et interprétées conformément à celui-ci.',
           },
           {
-            p: "Tout litige né de l'utilisation des services de Rents.ma ou en lien avec celle-ci relève de la compétence exclusive des tribunaux compétents de Casablanca, Maroc.",
+            p: "Tout litige né de l'utilisation des services de Rents.ma ou en lien avec celle-ci relève de la compétence exclusive des tribunaux compétents d'Agadir, Maroc.",
           },
         ],
       },

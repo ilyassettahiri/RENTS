@@ -209,6 +209,9 @@ class UserController extends JsonApiController
                     'subscription_price' => $paying ? \App\Support\SubscriptionSettings::get()->price() : null,
                     'subscription_payment_instructions' => $paying ? \App\Support\SubscriptionSettings::get()->paymentInstructions($user->sellerLocale()) : null,
                     // Verified businesses only: incomplete | ready | submitted | changes_requested | verified (null: no store or free store)
+                    // Partner terms: true while the current version still has to be accepted
+                    'partner_terms_needed' => $ownStore && !\App\Support\StoreVerification::exempt($ownStore) && \App\Support\PartnerTerms::needsAcceptance($user),
+                    'partner_terms_version' => \App\Support\PartnerTerms::version(),
                     'store_verification' => $ownStore && !\App\Support\StoreVerification::exempt($ownStore) ? \App\Support\StoreVerification::state($ownStore)['state'] : null,
                 ],
                 'relationships' => [

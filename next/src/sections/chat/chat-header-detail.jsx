@@ -15,7 +15,6 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
-import Verified from 'src/sections/components/listings/list/verified';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fToNow } from 'src/utils/format-time';
@@ -65,7 +64,7 @@ export function ChatHeaderDetail({ collapseNav, participants, loading }) {
             <Typography noWrap component="span" variant="subtitle2">
               {singleParticipant?.name}
             </Typography>
-            <Verified />
+            {/* no badge: chat has no verification data */}
           </Box>
         }
         secondary={

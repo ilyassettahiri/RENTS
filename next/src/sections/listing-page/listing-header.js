@@ -1,49 +1,50 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect } from 'react';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/en';
 import 'dayjs/locale/fr';
+import dayjs from 'dayjs';
+import dynamic from 'next/dynamic';
+import PropTypes from 'prop-types';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import { useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-
 import Avatar from '@mui/material/Avatar';
+import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
+import Tooltip from '@mui/material/Tooltip';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import BundleIcon from 'src/components/iconify/bundle-icon';
 import Typography from '@mui/material/Typography';
-import CardActionArea from '@mui/material/CardActionArea';
 import { alpha, styled } from '@mui/material/styles';
+import CardActionArea from '@mui/material/CardActionArea';
 
-import { useTranslate } from 'src/locales/use-locales';
-import useAuthDialog from 'src/hooks/use-authdialog';
-import CrudService from 'src/services/cruds-service';
-import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { fShortenNumber } from 'src/utils/format-number';
-import { paths as getPaths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
 import { useRouter } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
 
-import TextMaxLine from 'src/components/text-max-line';
-import Verified from 'src/sections/components/listings/list/verified';
+import useAuthDialog from 'src/hooks/use-authdialog';
+
+import { fShortenNumber } from 'src/utils/format-number';
+import { capitalizeFirstLetter } from 'src/utils/format-time';
+import { waLink, chosenListingDates } from 'src/utils/whatsapp';
 
 import StoreIcon from 'src/assets/icons/StoreIcon';
-import ViewIcon from 'src/assets/icons/ViewIcon';
-import LocationIcon from 'src/assets/icons/LocationIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import CrudService from 'src/services/cruds-service';
+import { useTranslate } from 'src/locales/use-locales';
+import LocationIcon from 'src/assets/icons/LocationIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
-import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
+import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
 import FavoriteFilledIcon from 'src/assets/icons/FavoriteFilledIcon';
-import { waLink, chosenListingDates } from 'src/utils/whatsapp';
+
+import TextMaxLine from 'src/components/text-max-line';
+import BundleIcon from 'src/components/iconify/bundle-icon';
+
+import Verified from 'src/sections/components/listings/list/verified';
 
 // Loaded when it opens (it brought the sign-in form code into every page load).
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
@@ -92,6 +93,7 @@ export default function ListingHeader({ tour, seller }) {
     id: sellerId,
     url: sellerUrl,
     created_at: sellerCreated_at,
+    verified: sellerVerified,
   } = seller;
 
   const [favorite, setFavorite] = useState(is_favorited);
@@ -335,7 +337,7 @@ export default function ListingHeader({ tour, seller }) {
                   {capitalizeFirstLetter(name)}
                 </TextMaxLine>
               )}
-              <Verified />
+              {sellerVerified && <Verified />}
             </Box>
 
             {sellerUrl ? (
@@ -519,6 +521,7 @@ ListingHeader.propTypes = {
   }).isRequired,
   seller: PropTypes.shape({
     profile_image: PropTypes.string,
+    verified: PropTypes.bool,
     name: PropTypes.string,
     id: PropTypes.number,
     sellerId: PropTypes.number,

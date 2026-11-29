@@ -95,6 +95,9 @@ export function VerificationPanel({ storeId }) {
         <Row label="RC number">{d.rc_number ? `${d.rc_number}${d.rc_city ? ` (${d.rc_city})` : ''}` : null}</Row>
         <Row label="ICE">{d.ice}</Row>
         <Row label="Taxe professionnelle">{d.tp_number}</Row>
+        {v.terms?.version && (
+          <Row label="Partner terms">{v.terms.accepted_at ? `Accepted ${fDay(v.terms.accepted_at)} (version ${v.terms.version})` : null}</Row>
+        )}
         <Row label="Manager">{d.manager_name ? `${d.manager_name}${d.manager_id_number ? ` · ID ${d.manager_id_number}` : ''}` : null}</Row>
 
         <Divider sx={{ my: 2, borderStyle: 'dashed' }} />

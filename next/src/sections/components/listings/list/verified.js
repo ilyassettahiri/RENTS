@@ -1,11 +1,24 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import Box from '@mui/material/Box';
 
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+
+import { useTranslate } from 'src/locales/use-locales';
+
+// "Verified company": shown only when the API says rents.ma checked the company's documents
+// (commercial register, ICE, taxe professionnelle, manager's ID). It used to appear next to
+// every store. Hover or tap explains it.
 export default function Verified({ size = 13, color = '#3897F0', bgColor = '#FFF' }) {
+  const { t } = useTranslate();
   return (
+    <Tooltip title={t('verifiedCompanyTooltip')} enterTouchDelay={0} arrow>
     <Box
+      component="span"
+      role="img"
+      aria-label={t('verifiedCompany')}
+      tabIndex={0}
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -41,6 +54,7 @@ export default function Verified({ size = 13, color = '#3897F0', bgColor = '#FFF
         />
       </svg>
     </Box>
+    </Tooltip>
   );
 }
 

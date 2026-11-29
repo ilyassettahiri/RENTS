@@ -1,9 +1,9 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -18,22 +18,25 @@ import CardActionArea from '@mui/material/CardActionArea';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
 import { useRouter } from 'src/routes/hooks';
-import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+
+import { waLink } from 'src/utils/whatsapp';
+import { fShortenNumber } from 'src/utils/format-number';
+import { capitalizeFirstLetter } from 'src/utils/format-time';
+
 import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
-import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { fShortenNumber } from 'src/utils/format-number';
-import { waLink } from 'src/utils/whatsapp';
-import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
 import TextMaxLine from 'src/components/text-max-line';
+
 import Verified from 'src/sections/components/listings/list/verified';
+import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
 
 // Loaded when it opens (it brought the sign-in form code into every page load).
 const LoginDialog = dynamic(() => import('src/sections/auth/login-dialog'), { ssr: false });
@@ -207,7 +210,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
                 >
                   {capitalizeFirstLetter(name)}
                 </TextMaxLine>
-                <Verified />
+                {business?.attributes?.verified && <Verified />}
               </Stack>
             </Link>
 
@@ -385,6 +388,7 @@ BusinessItem.propTypes = {
   business: PropTypes.shape({
     attributes: PropTypes.shape({
       name: PropTypes.string.isRequired,
+      verified: PropTypes.bool,
       description: PropTypes.string.isRequired,
       profile: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,

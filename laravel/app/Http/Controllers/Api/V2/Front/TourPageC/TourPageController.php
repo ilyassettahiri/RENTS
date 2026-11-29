@@ -234,6 +234,7 @@ class TourPageController extends JsonApiController
                     'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
                     'created_at' => $user ? $user->created_at->toIso8601String() : null,
                     'url' => $userStore ? $userStore->url : null,
+                    'verified' => \App\Support\StoreVerification::isVerified($userStore), // "Verified company" badge
                 ],
 
                 'total_reviews' => $totalReviews,

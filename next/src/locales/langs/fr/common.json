@@ -767,5 +767,7 @@
   "Other": "Autre",
   "Personal information": "Informations personnelles",
   "Show or hide the password": "Afficher ou masquer le mot de passe",
-  "Become a partner": "Devenir partenaire"
+  "Become a partner": "Devenir partenaire",
+  "verifiedCompany": "Société vérifiée",
+  "verifiedCompanyTooltip": "Société vérifiée : RENTS.ma a contrôlé son registre de commerce, son ICE, sa taxe professionnelle et l'identité du gérant."
 }

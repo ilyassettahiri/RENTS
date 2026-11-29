@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types'; // Import PropTypes
 import TextMaxLine from 'src/components/text-max-line';
 import Box from '@mui/material/Box';
-import Verified from 'src/sections/components/listings/list/verified';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { Iconify } from 'src/components/iconifyy';
@@ -28,7 +27,7 @@ export function ChatRoomSingle({ participant }) {
                           <TextMaxLine variant="subtitle1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {participant?.name}
                           </TextMaxLine>
-                          <Verified />
+                          {/* no badge: chat has no verification data */}
                 </Box>
 
 

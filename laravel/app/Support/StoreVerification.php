@@ -39,6 +39,18 @@ class StoreVerification
         return $store->subscription_status === Onlinestore::FREE;
     }
 
+    /**
+     * Shown to travellers as "Verified company": rents.ma checked its documents. rents.ma's own
+     * free stores count as verified (they are rents.ma itself).
+     */
+    public static function isVerified(?Onlinestore $store): bool
+    {
+        if (!$store) {
+            return false;
+        }
+        return self::exempt($store) || StoreBusiness::where('onlinestore_id', $store->id)->whereNotNull('verified_at')->exists();
+    }
+
     public static function business(Onlinestore $store): StoreBusiness
     {
         return StoreBusiness::firstOrNew(['onlinestore_id' => $store->id]);
@@ -123,6 +135,11 @@ class StoreVerification
             ])->values(),
             'submitted_at' => $b->submitted_at?->toIso8601String(),
             'verified_at' => $b->verified_at?->toIso8601String(),
+            // Partner terms accepted by the store owner (null while acceptance is off)
+            'terms' => [
+                'version' => PartnerTerms::version(),
+                'accepted_at' => PartnerTerms::acceptedAt($store->user_id ? \App\Models\User::find($store->user_id) : null),
+            ],
         ] + self::state($store);
     }
 }

@@ -101,6 +101,16 @@ function DashboardLayout() {
         reservationCompleted={metrics.reservationCompleted}
       />
       
+      {/* Partner terms: a version to accept (new partners, or after a significant change) */}
+      {profileData?.attributes?.partner_terms_needed && (
+        <Alert severity="info" sx={{ mt: 2 }}>
+          <SoftTypography variant="button" color="dark" fontWeight="regular">
+            {t("Please read and accept the RENTS.ma partner terms.")}{" "}
+            <NavLink to="/store/verification" style={{ fontWeight: 600 }}>{t("Accept the terms")}</NavLink>
+          </SoftTypography>
+        </Alert>
+      )}
+
       {/* Verified businesses only: documents to send before the store can be approved */}
       {profileData?.attributes?.store_verification && profileData.attributes.store_verification !== "verified" && (
         <Alert severity={profileData.attributes.store_verification === "changes_requested" ? "error" : profileData.attributes.store_verification === "submitted" ? "info" : "warning"} sx={{ mt: 2 }}>

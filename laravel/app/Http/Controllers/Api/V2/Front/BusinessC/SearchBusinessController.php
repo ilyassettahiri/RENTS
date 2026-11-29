@@ -284,6 +284,7 @@ class SearchBusinessController extends JsonApiController
                     'id' => $business->id,
                     'attributes' => [
                         'name' => $business->name,
+                        'verified' => \App\Support\StoreVerification::isVerified($business), // "Verified company" badge
                         'description' => $business->description,
                         'city' => $business->city,
                         'id' => $business->id,
@@ -382,6 +383,7 @@ class SearchBusinessController extends JsonApiController
                     'id' => $business->id,
                     'attributes' => [
                         'name' => $business->name,
+                        'verified' => \App\Support\StoreVerification::isVerified($business), // "Verified company" badge
                         'description' => $business->description,
                         'city' => $business->city,
                         'id' => $business->id,

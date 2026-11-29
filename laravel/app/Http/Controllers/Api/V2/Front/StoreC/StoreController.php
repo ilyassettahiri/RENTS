@@ -124,6 +124,8 @@ class StoreController extends JsonApiController
 
 
                         'is_favorited' => $isStoreFavorited,
+                        // "Verified company" badge: rents.ma checked its company documents
+                        'verified' => \App\Support\StoreVerification::isVerified($store),
 
                         'picture' => $store->picture,
 

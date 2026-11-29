@@ -11,7 +11,6 @@ import DialogContent from '@mui/material/DialogContent';
 import PropTypes from 'prop-types'; // Import PropTypes
 import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconifyy';
-import Verified from 'src/sections/components/listings/list/verified';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +40,7 @@ export function ChatRoomParticipantDialog({ participant, open, onClose }) {
                     <TextMaxLine variant="subtitle1" line={1} sx={{ flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {participant.name}
                     </TextMaxLine>
-                    <Verified />
+                    {/* no badge: chat has no verification data */}
           </Box>
 
 

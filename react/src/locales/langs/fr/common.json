@@ -1180,5 +1180,14 @@
   "Attach a receipt (optional)": "Joindre un reçu (facultatif)",
   "Your store must be approved before you pay the subscription.": "Votre boutique doit être approuvée avant de payer l'abonnement.",
   "Your declared payments": "Vos paiements déclarés",
-  "month(s)": "mois"
+  "month(s)": "mois",
+  "Thank you: the partner terms are accepted.": "Merci : les conditions partenaires sont acceptées.",
+  "Partner terms": "Conditions partenaires",
+  "You accepted the partner terms (version {{version}}).": "Vous avez accepté les conditions partenaires (version {{version}}).",
+  "Read them": "Les lire",
+  "I have read and I accept the": "J'ai lu et j'accepte les",
+  "RENTS.ma partner terms": "conditions partenaires de RENTS.ma",
+  "Accept": "Accepter",
+  "Please read and accept the RENTS.ma partner terms.": "Merci de lire et d'accepter les conditions partenaires de RENTS.ma.",
+  "Accept the terms": "Accepter les conditions"
 }
