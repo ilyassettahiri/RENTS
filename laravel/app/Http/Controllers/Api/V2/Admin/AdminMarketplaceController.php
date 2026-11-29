@@ -137,7 +137,7 @@ class AdminMarketplaceController extends Controller
             })
             ->orderByDesc('u.created_at')
             ->orderByDesc('u.id')
-            ->select('u.id', 'u.name', 'u.email', 'u.phone_number', 'u.created_at', 'u.email_verified_at',
+            ->select('u.id', 'u.name', 'u.email', 'u.phone_number', 'u.created_at', 'u.email_verified_at', 'u.status', 'u.last_login_at',
                 's.id as store_id', 's.name as store_name', 's.url as store_url', 's.admin_status', 's.subscription_status', 's.subscription_ends_at',
                 DB::raw('coalesce(l.total, 0) as listings_total'), DB::raw('coalesce(l.active, 0) as listings_active'),
                 DB::raw('coalesce(b.total, 0) as bookings_total'), 'b.last_at as last_booking_at')
@@ -151,6 +151,10 @@ class AdminMarketplaceController extends Controller
                 'phone' => $u->phone_number,
                 'created_at' => $u->created_at,
                 'email_verified' => (bool) $u->email_verified_at,
+                // Account status (suspended / banned = blocked) and last sign-in
+                'blocked' => in_array($u->status, \App\Models\User::BLOCKED_STATUSES, true),
+                'status' => $u->status,
+                'last_login_at' => $u->last_login_at,
                 'store' => $u->store_id ? [
                     'id' => (string) $u->store_id,
                     'name' => $u->store_name,
@@ -192,7 +196,7 @@ class AdminMarketplaceController extends Controller
                 $q->where(fn ($w) => $w->where('u.name', 'like', $like)->orWhere('u.email', 'like', $like)->orWhere('u.phone_number', 'like', $like));
             })
             ->orderByDesc('u.created_at')
-            ->select('u.id', 'u.name', 'u.email', 'u.phone_number', 'u.nationality', 'u.created_at', 'u.email_verified_at',
+            ->select('u.id', 'u.name', 'u.email', 'u.phone_number', 'u.nationality', 'u.created_at', 'u.email_verified_at', 'u.status', 'u.last_login_at',
                 DB::raw('coalesce(b.bookings, 0) as bookings'), 'b.last_booking_at', DB::raw('coalesce(b.spent, 0) as spent'))
             ->paginate(self::PER_PAGE);
 
@@ -205,6 +209,10 @@ class AdminMarketplaceController extends Controller
                 'nationality' => $u->nationality,
                 'created_at' => $u->created_at,
                 'email_verified' => (bool) $u->email_verified_at,
+                // Account status (suspended / banned = blocked) and last sign-in
+                'blocked' => in_array($u->status, \App\Models\User::BLOCKED_STATUSES, true),
+                'status' => $u->status,
+                'last_login_at' => $u->last_login_at,
                 'bookings' => (int) $u->bookings,
                 'last_booking_at' => $u->last_booking_at,
                 'spent_completed' => (float) $u->spent,
@@ -257,10 +265,17 @@ class AdminMarketplaceController extends Controller
             return $deny;
         }
         $data = $request->validate(['status' => 'required|in:published,hidden']);
+        $before = DB::table('reviews')->where('id', $id)->first(['status', 'listing_id', 'onlinestore_id', 'user_id']);
         $updated = DB::table('reviews')->where('id', $id)->update(['status' => $data['status'], 'updated_at' => now()]);
-        if (!$updated && !DB::table('reviews')->where('id', $id)->exists()) {
+        if (!$updated && !$before) {
             return response()->json(['message' => 'Review not found'], 404);
         }
+
+        \App\Support\Activity::log('review.status_changed', [
+            'subject_type' => 'review', 'subject_id' => (int) $id, 'target_user_id' => $before?->user_id,
+            'store_id' => $before ? ($before->onlinestore_id ?: DB::table('listings')->where('id', $before->listing_id)->value('onlinestore_id')) : null,
+            'details' => ['values' => ['status' => [$before?->status, $data['status']]], 'by' => 'rents.ma'],
+        ]);
 
         return response()->json(['data' => ['type' => 'reviews', 'id' => (string) $id, 'attributes' => ['status' => $data['status']]]]);
     }
@@ -346,7 +361,11 @@ class AdminMarketplaceController extends Controller
 
         $suspend = $data['action'] === 'suspend';
         $listing->admin_status = $suspend ? \App\Models\Listing::ADMIN_SUSPENDED : 'approved';
-        $listing->save();
+        \App\Support\Activity::quietly(fn () => $listing->save());
+        \App\Support\Activity::log($suspend ? 'listing.suspended_by_admin' : 'listing.restored_by_admin', [
+            'subject_type' => 'listing', 'subject_id' => $listing->id, 'store_id' => $listing->onlinestore_id, 'target_user_id' => $listing->user_id,
+            'details' => ['title' => $listing->title] + ($suspend ? ['reason' => trim($data['reason'])] : []),
+        ]);
 
         $to = optional($listing->user)->email;
         if ($to) {

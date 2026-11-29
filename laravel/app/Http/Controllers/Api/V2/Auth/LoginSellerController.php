@@ -36,6 +36,15 @@ class LoginSellerController extends Controller
         }
 
 
+        // Suspended / banned by rents.ma (admin dashboard): no sign-in
+        if ($user->isBlocked()) {
+            return response()->json([
+                'message' => 'This account is suspended. Please contact the rents.ma team.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+        $user->recordLogin($request->ip());
+        \App\Support\Activity::log('account.signed_in', ['subject_type' => 'user', 'subject_id' => $user->id, 'target_user_id' => $user->id], $user);
+
         $token = $user->createToken(\App\Support\DeviceName::fromUserAgent($request->userAgent()))->plainTextToken; // device name shown in Settings > Sessions
 
         // 4. Retrieve roles assigned to the user matching Spatie's method layout

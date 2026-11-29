@@ -96,6 +96,11 @@ export const navData = [
         ],
       },
       {
+        title: 'Activity',
+        path: paths.dashboard.activity,
+        icon: ICONS.label,
+      },
+      {
         title: 'Settings',
         path: paths.dashboard.settings,
         icon: ICONS.parameter,

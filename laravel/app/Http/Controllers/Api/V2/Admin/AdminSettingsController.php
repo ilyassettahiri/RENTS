@@ -47,6 +47,9 @@ class AdminSettingsController extends Controller
             'payment_instructions_fr' => $text($data['payment_instructions']['fr']),
             'payment_instructions_en' => $text($data['payment_instructions']['en']),
         ], $request->user()->id);
+        \App\Support\Activity::log('settings.updated', ['subject_type' => 'settings', 'details' => [
+            'price' => (int) $data['price'], 'trial_days' => (int) $data['trial_days'], 'grace_days' => (int) $data['grace_days'],
+        ]]);
 
         return $this->respond();
     }

@@ -37,3 +37,6 @@ Schedule::command('subscriptions:check')->dailyAt('09:00')->withoutOverlapping()
 // Delete login tokens that expired more than a day ago (logins expire after 30 days, see
 // 'expiration' in config/sanctum.php; before, every login stayed valid forever).
 Schedule::command('sanctum:prune-expired --hours=24')->dailyAt('03:30');
+
+// Activity history (admin.rents.ma > Activity): keep 12 months
+Schedule::command('activity:prune')->dailyAt('03:45');

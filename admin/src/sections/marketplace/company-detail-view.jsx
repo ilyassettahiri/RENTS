@@ -33,7 +33,9 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { CompanyActions } from './company-actions';
+import { ActivityList } from './activity-list';
 import { CompanyMessage } from './company-message';
+import { AccountControl } from './account-control';
 import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
 
 // One company (store) of rents.ma: details, owner, subscription, decisions, and its listings,
@@ -190,6 +192,13 @@ export function CompanyDetailView({ id }) {
               <Row label="Email" value={a.owner?.email} />
               <Row label="Phone" value={a.owner?.phone} />
               <Row label="Account since" value={a.owner ? fDay(a.owner.since) : null} />
+              <Row label="Last sign-in" value={a.owner?.last_login_at ? fDay(a.owner.last_login_at) : 'Not recorded yet'} />
+              <Row label="Account" value={a.owner ? (a.owner.blocked ? <Label color="error">Suspended</Label> : <Label color="success">Active</Label>) : null} />
+              {a.owner && (
+                <Box sx={{ mt: 1.5 }}>
+                  <AccountControl user={{ id: a.owner.id, name: a.owner.name, email: a.owner.email, blocked: a.owner.blocked }} isSeller />
+                </Box>
+              )}
             </Box>
           </Card>
         </Grid>
@@ -220,6 +229,7 @@ export function CompanyDetailView({ id }) {
           <Tab value="bookings" label="Bookings" />
           <Tab value="payments" label="Payments" />
           <Tab value="reviews" label="Reviews" />
+          <Tab value="activity" label="Activity" />
         </Tabs>
 
         {tab === 'listings' && (
@@ -309,6 +319,11 @@ export function CompanyDetailView({ id }) {
               </>
             )}
           />
+        )}
+        {tab === 'activity' && (
+          <Box sx={{ p: 2.5 }}>
+            <ActivityList store={store.id} filters />
+          </Box>
         )}
       </Card>
       <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>

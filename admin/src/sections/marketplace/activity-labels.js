@@ -1,0 +1,75 @@
+// Plain-English sentences for the activity history (GET admin/activity).
+
+import { fDh } from './status';
+
+const FIELD = {
+  status: 'status', admin_status: 'approval', subscription_status: 'subscription', subscription_ends_at: 'paid until',
+  payment_status: 'payment', price: 'price', total: 'total', reservationstart: 'start', reservationsend: 'end', rating: 'rating',
+};
+
+const val = (v) => (v === null || v === undefined || v === '' ? '—' : String(v));
+
+/** "status: active → inactive, price: 100 → 150" plus the other changed fields by name. */
+export function changesText(details) {
+  if (!details) return '';
+  const parts = Object.entries(details.values || {}).map(([k, [a, b]]) => `${FIELD[k] || k}: ${val(a)} → ${val(b)}`);
+  const others = (details.fields || []).filter((f) => !(details.values || {})[f]);
+  if (others.length) parts.push(`changed ${others.join(', ')}`);
+  if (details.private_fields_changed) parts.push('private details changed');
+  return parts.join(' · ');
+}
+
+const T = {
+  'account.created': () => 'Created an account',
+  'account.signed_in': () => 'Signed in',
+  'account.updated': (d) => `Updated their profile (${changesText(d)})`,
+  'account.email_changed': () => 'Changed the account email',
+  'account.password_changed': () => 'Changed the password',
+  'account.status_changed': (d) => `Account ${changesText(d)}`,
+  'account.suspended': (d) => `Suspended the account${d?.reason ? `: “${d.reason}”` : ''}`,
+  'account.reactivated': () => 'Reactivated the account',
+  'account.deleted': () => 'Deleted the account',
+  'listing.created': (d) => `Created listing “${d?.title || ''}”`,
+  'listing.updated': (d) => `Edited listing “${d?.title || ''}” (${changesText(d)})`,
+  'listing.status_changed': (d) => `Listing “${d?.title || ''}”: ${changesText(d)}`,
+  'listing.moderated': (d) => `Listing “${d?.title || ''}”: ${changesText(d)}`,
+  'listing.suspended_by_admin': (d) => `Suspended listing “${d?.title || ''}”${d?.reason ? `: “${d.reason}”` : ''}`,
+  'listing.restored_by_admin': (d) => `Put listing “${d?.title || ''}” back online`,
+  'listing.deleted': (d) => `Deleted listing “${d?.title || ''}”`,
+  'booking.created': (d) => `New booking${d?.listing ? ` for “${d.listing}”` : ''}${d?.total ? ` · ${fDh(d.total)}` : ''}${d?.start ? ` · ${d.start} → ${d.end}` : ''}`,
+  'booking.status_changed': (d) => `Booking${d?.listing ? ` for “${d.listing}”` : ''}: ${changesText(d)}`,
+  'booking.updated': (d) => `Changed a booking (${changesText(d)})`,
+  'booking.deleted': () => 'Deleted a booking',
+  'store.created': (d) => `Created store “${d?.name || ''}”`,
+  'store.updated': (d) => `Edited store details (${changesText(d)})`,
+  'store.approval_changed': (d) => `Store ${changesText(d)}${d?.reason ? `: “${d.reason}”` : ''}`,
+  'store.subscription_changed': (d) => `Subscription ${changesText(d)}`,
+  'store.reminder_sent': (d) => `Sent a subscription reminder (${d?.email || ''})`,
+  'store.message_sent': (d) => `Emailed the company: “${d?.subject || ''}”`,
+  'store.deleted': (d) => `Deleted store “${d?.name || ''}”`,
+  'review.created': (d) => `Posted a ${'★'.repeat(d?.rating || 0)} review${d?.listing ? ` on “${d.listing}”` : ''}`,
+  'review.status_changed': (d) => `Review ${changesText(d)}`,
+  'review.updated': (d) => `Edited a review (${changesText(d)})`,
+  'review.deleted': () => 'Deleted a review',
+  'payment.recorded': (d) => `Recorded a payment of ${fDh(d?.amount)} (${d?.method === 'cash' ? 'cash' : 'bank transfer'})`,
+  'article.created': (d) => `Published article “${d?.title || ''}”`,
+  'article.updated': (d) => `Edited article “${d?.title || ''}”`,
+  'article.deleted': (d) => `Deleted article “${d?.title || ''}”`,
+  'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
+};
+
+export function describe(row) {
+  const fn = T[row.action];
+  return fn ? fn(row.details || {}) : row.action;
+}
+
+export const ROLE = {
+  'super-admin': { label: 'rents.ma', color: 'primary' },
+  seller: { label: 'Seller', color: 'info' },
+  customer: { label: 'Customer', color: 'secondary' },
+  system: { label: 'System', color: 'default' },
+};
+
+export const TYPE_LABEL = {
+  listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', account: 'Accounts', article: 'Articles', settings: 'Settings',
+};

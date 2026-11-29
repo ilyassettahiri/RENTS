@@ -24,6 +24,8 @@ import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
 import { fDh, fDay } from './status';
+import { ActivityList } from './activity-list';
+import { AccountControl } from './account-control';
 
 // One customer account: contact details and every booking made with this account
 // (GET admin/bookings?customer=<id>), opened from the Customers page.
@@ -106,12 +108,23 @@ export function CustomerPanel({ customer, onClose }) {
           <Row label="Bookings">{String(customer.bookings)}</Row>
           <Row label="Last booking">{customer.last_booking_at ? fDay(customer.last_booking_at) : null}</Row>
           <Row label="Completed rentals">{fDh(customer.spent_completed)}</Row>
+          <Row label="Last sign-in">{customer.last_login_at ? fDay(customer.last_login_at) : 'Not recorded yet'}</Row>
+          <Row label="Account">{customer.blocked ? <Label color="error">Suspended</Label> : <Label color="success">Active</Label>}</Row>
+          <Box sx={{ mt: 1.5 }}>
+            <AccountControl user={customer} />
+          </Box>
 
           <Divider sx={{ my: 2.5, borderStyle: 'dashed' }} />
           <Typography variant="subtitle1" sx={{ mb: 1.5 }}>
             Bookings
           </Typography>
           <CustomerBookings id={customer.id} />
+
+          <Divider sx={{ my: 2.5, borderStyle: 'dashed' }} />
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Activity
+          </Typography>
+          <ActivityList user={customer.id} compact />
         </Box>
       )}
     </Drawer>

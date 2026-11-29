@@ -29,8 +29,9 @@ import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
-import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
 import { TrendsChart } from './trends-chart';
+import { ActivityFeed } from './activity-feed';
+import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
 
 // The rents.ma marketplace at a glance (GET admin/overview), for the super-admin.
 
@@ -133,10 +134,13 @@ export function MarketplaceOverviewView() {
         </Grid>
 
         {d.trends?.length > 0 && (
-          <Grid xs={12}>
+          <Grid xs={12} lg={8}>
             <TrendsChart trends={d.trends} />
           </Grid>
         )}
+        <Grid xs={12} lg={d.trends?.length > 0 ? 4 : 12}>
+          <ActivityFeed />
+        </Grid>
 
         <Grid xs={12}>
           <Card>

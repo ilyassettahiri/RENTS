@@ -97,7 +97,7 @@ export function SellersView() {
 
         <TableContainer>
           <Scrollbar>
-            <Table size="small" sx={{ minWidth: 1050 }}>
+            <Table size="small" sx={{ minWidth: 1150 }}>
               <TableHead>
                 <TableRow>
                   <TableCell>Seller</TableCell>
@@ -108,6 +108,7 @@ export function SellersView() {
                   <TableCell align="right">Listings (active)</TableCell>
                   <TableCell align="right">Bookings received</TableCell>
                   <TableCell>Joined</TableCell>
+                  <TableCell>Last sign-in</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -119,6 +120,7 @@ export function SellersView() {
                       <TableCell>
                         <Typography variant="body2">{u.name || '—'}</Typography>
                         <Typography variant="caption" sx={{ color: 'text.secondary' }}>{u.email}</Typography>
+                        {u.blocked && <Label color="error" sx={{ ml: 1 }}>Suspended</Label>}
                         {!u.email_verified && <Label color="warning" sx={{ ml: 1 }}>Email not verified</Label>}
                       </TableCell>
                       <TableCell>{u.phone || '—'}</TableCell>
@@ -138,12 +140,13 @@ export function SellersView() {
                       </TableCell>
                       <TableCell align="right">{u.bookings_received}</TableCell>
                       <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(u.created_at)}</TableCell>
+                      <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(u.last_login_at)}</TableCell>
                     </TableRow>
                   );
                 })}
                 {!loading && rows.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={8} sx={{ py: 4, textAlign: 'center', color: 'text.secondary' }}>No seller found.</TableCell>
+                    <TableCell colSpan={9} sx={{ py: 4, textAlign: 'center', color: 'text.secondary' }}>No seller found.</TableCell>
                   </TableRow>
                 )}
               </TableBody>

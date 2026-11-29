@@ -320,6 +320,9 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::patch('admin/listings/{id}/moderation', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'moderateListing']);
     Route::get('admin/payments', [\App\Http\Controllers\Api\V2\Admin\AdminMarketplaceController::class, 'payments']);
     // Blog articles (admin dashboard)
+    Route::get('admin/activity', [\App\Http\Controllers\Api\V2\Admin\AdminActivityController::class, 'index']);
+    Route::post('admin/users/{id}/suspend', [\App\Http\Controllers\Api\V2\Admin\AdminAccountController::class, 'suspend'])->whereNumber('id');
+    Route::post('admin/users/{id}/reactivate', [\App\Http\Controllers\Api\V2\Admin\AdminAccountController::class, 'reactivate'])->whereNumber('id');
     Route::get('admin/blog-setup', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'index']);
     Route::post('admin/blog-setup/{kind}', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'store'])->whereIn('kind', ['categories', 'authors', 'tags']);
     Route::post('admin/blog-setup/{kind}/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminBlogSetupController::class, 'update'])->whereIn('kind', ['categories', 'authors', 'tags'])->whereNumber('id');

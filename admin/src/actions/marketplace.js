@@ -54,6 +54,9 @@ export const recordStorePayment = (id, payment) => post(endpoints.admin.payment(
 export const remindStore = (id) => post(endpoints.admin.remind(id));
 /** Email from the rents.ma team to a company: { subject, message, lang? } */
 export const messageStore = (id, body) => post(endpoints.admin.message(id), body);
+/** Block / unblock a customer or seller account: suspend { reason, notify }, reactivate { notify } */
+export const suspendUser = (id, body) => post(endpoints.admin.suspendUser(id), body);
+export const reactivateUser = (id, body) => post(endpoints.admin.reactivateUser(id), body);
 
 /** One page of an admin list (bookings, customers, reviews) with its filters. */
 export function useAdminList(path, params) {

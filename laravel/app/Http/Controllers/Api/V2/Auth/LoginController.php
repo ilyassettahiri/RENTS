@@ -29,6 +29,15 @@ class LoginController extends Controller
             ], Response::HTTP_BAD_REQUEST);
         }
 
+        // Suspended / banned by rents.ma (admin dashboard): no sign-in
+        if ($user->isBlocked()) {
+            return response()->json([
+                'message' => 'This account is suspended. Please contact the rents.ma team.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+        $user->recordLogin($request->ip());
+        \App\Support\Activity::log('account.signed_in', ['subject_type' => 'user', 'subject_id' => $user->id, 'target_user_id' => $user->id], $user);
+
         // 3. Issue Sanctum plain text token
         $token = $user->createToken(\App\Support\DeviceName::fromUserAgent($request->userAgent()))->plainTextToken; // device name shown in Settings > Sessions
 

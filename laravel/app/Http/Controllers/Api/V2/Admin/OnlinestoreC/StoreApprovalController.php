@@ -41,7 +41,7 @@ class StoreApprovalController extends Controller
         $statuses = [Onlinestore::PENDING, Onlinestore::APPROVED, Onlinestore::REJECTED, Onlinestore::SUSPENDED];
         $request->validate(['status' => 'nullable|in:' . implode(',', $statuses)]);
 
-        $stores = Onlinestore::with(['user:id,name,first_name,last_name,email,phone_number,created_at',
+        $stores = Onlinestore::with(['user:id,name,first_name,last_name,email,phone_number,created_at,status,last_login_at',
                 'payments' => fn ($q) => $q->latest()->limit(50)])
             ->when($request->filled('status'), fn ($q) => $q->where('admin_status', $request->input('status')))
             // waiting applications first, then newest
@@ -92,6 +92,8 @@ class StoreApprovalController extends Controller
                         'email' => $s->user->email,
                         'phone' => $s->user->phone_number,
                         'since' => $s->user->created_at?->toIso8601String(),
+                        'blocked' => $s->user->isBlocked(),
+                        'last_login_at' => $s->user->last_login_at?->toIso8601String(),
                     ] : null,
                 ],
             ])->values(),
@@ -254,6 +256,7 @@ class StoreApprovalController extends Controller
         $stage = $store->subscriptionStage();
         $event = in_array($stage, ['overdue', 'hidden'], true) ? $stage : 'remind';
         Mail::to($to)->send(new SubscriptionMail($store, $event));
+        \App\Support\Activity::log('store.reminder_sent', ['subject_type' => 'store', 'subject_id' => $store->id, 'store_id' => $store->id, 'target_user_id' => $store->user_id, 'details' => ['email' => $event, 'to' => $to]]);
 
         return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => [
             'reminder' => $event,
@@ -286,6 +289,8 @@ class StoreApprovalController extends Controller
         }
         $lang = $data['lang'] ?? ($store->user ? $store->user->sellerLocale() : 'fr');
         Mail::to($to)->send(new \App\Mail\CompanyMessageMail($store, $subject, $text, $lang === 'en' ? 'en' : 'fr'));
+        // The subject only: message text is not kept in the history
+        \App\Support\Activity::log('store.message_sent', ['subject_type' => 'store', 'subject_id' => $store->id, 'store_id' => $store->id, 'target_user_id' => $store->user_id, 'details' => ['subject' => $subject, 'to' => $to]]);
 
         return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => ['sent_to' => $to]]]);
     }

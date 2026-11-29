@@ -94,6 +94,7 @@ export function CustomersView() {
                   <TableCell>Phone</TableCell>
                   <TableCell>Nationality</TableCell>
                   <TableCell>Joined</TableCell>
+                  <TableCell>Last sign-in</TableCell>
                   <TableCell align="right">Bookings</TableCell>
                   <TableCell>Last booking</TableCell>
                   <TableCell align="right">Completed rentals</TableCell>
@@ -107,6 +108,11 @@ export function CustomersView() {
                       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         {u.email}
                       </Typography>
+                      {u.blocked && (
+                        <Label color="error" sx={{ ml: 1 }}>
+                          Suspended
+                        </Label>
+                      )}
                       {!u.email_verified && (
                         <Label color="warning" sx={{ ml: 1 }}>
                           Email not verified
@@ -116,6 +122,7 @@ export function CustomersView() {
                     <TableCell>{u.phone || '—'}</TableCell>
                     <TableCell>{u.nationality || '—'}</TableCell>
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(u.created_at)}</TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(u.last_login_at)}</TableCell>
                     <TableCell align="right">{u.bookings}</TableCell>
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDay(u.last_booking_at)}</TableCell>
                     <TableCell align="right">{fDh(u.spent_completed)}</TableCell>
@@ -123,7 +130,7 @@ export function CustomersView() {
                 ))}
                 {!loading && rows.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={7} sx={{ py: 4, textAlign: 'center', color: 'text.secondary' }}>
+                    <TableCell colSpan={8} sx={{ py: 4, textAlign: 'center', color: 'text.secondary' }}>
                       No customer found.
                     </TableCell>
                   </TableRow>

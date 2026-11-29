@@ -55,7 +55,22 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
 
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
     ];
+
+    /** Account statuses that block sign-in and every signed-in request (admin.rents.ma > suspend). */
+    public const BLOCKED_STATUSES = ['suspended', 'banned'];
+
+    public function isBlocked(): bool
+    {
+        return in_array($this->status, self::BLOCKED_STATUSES, true);
+    }
+
+    /** Called after a successful sign-in: when and from where (shown in the admin dashboard). */
+    public function recordLogin(?string $ip): void
+    {
+        $this->forceFill(['last_login_at' => now(), 'last_login_ip' => $ip])->saveQuietly();
+    }
 
 
 

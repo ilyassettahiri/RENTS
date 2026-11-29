@@ -62,6 +62,8 @@ export const paths = {
     payments: `${ROOTS.DASHBOARD}/payments`,
     // subscription price, free month, grace days, how to pay
     settings: `${ROOTS.DASHBOARD}/settings`,
+    // who did what on rents.ma
+    activity: `${ROOTS.DASHBOARD}/activity`,
     articleNew: `${ROOTS.DASHBOARD}/articles/new`,
     // blog categories, authors and tags
     blogSetup: `${ROOTS.DASHBOARD}/blog-setup`,
