@@ -81,7 +81,9 @@ class TourPageController extends JsonApiController
             $listingsData = [
 
 
-                'type' => $listing,
+                // Security: this was the whole record ($listing), which put the owner's private data (CIN /
+                // passport, patente, email, phone...) on a public page. A plain type name is enough.
+                'type' => 'tours',
                 'id' => $listing->id,
                 'attributes' => [
 

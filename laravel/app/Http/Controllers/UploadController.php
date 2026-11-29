@@ -392,9 +392,12 @@ class UploadController extends Controller
 
 
 
-                // Validate the files. Ensure 'data.attributes.images' contains an array of files.
+                // Security: the store app sends the photos as attachment[], but the old rule checked
+                // data.attributes.images.*, which is never sent, so any file was stored in the public
+                // folder (HTML and SVG pages with scripts included). Photos only, checked by content.
                 $request->validate([
-                    'data.attributes.images.*' => 'required|mimes:jpg,jpeg,png,webp|max:10240', // Validate each file in the array
+                    'attachment' => 'required|array|max:30',
+                    'attachment.*' => 'file|image|mimes:jpg,jpeg,png,webp|max:10240',
                 ]);
 
 

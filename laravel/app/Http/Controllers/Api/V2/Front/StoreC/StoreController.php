@@ -108,7 +108,9 @@ class StoreController extends JsonApiController
             $listingsData = [
 
 
-                    'type' => $store,
+                    // Security: this was the whole record ($store), which put the owner's private data (CIN /
+                    // passport, patente, email, phone...) on a public page. A plain type name is enough.
+                    'type' => 'stores',
                     'id' => $store->id,
                     'attributes' => [
                         'name' => $store->name,
