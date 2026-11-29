@@ -208,6 +208,8 @@ class UserController extends JsonApiController
                     'store_hidden_from' => $paying ? $ownStore->hiddenFrom()?->toIso8601String() : null,
                     'subscription_price' => $paying ? \App\Support\SubscriptionSettings::get()->price() : null,
                     'subscription_payment_instructions' => $paying ? \App\Support\SubscriptionSettings::get()->paymentInstructions($user->sellerLocale()) : null,
+                    // Verified businesses only: incomplete | ready | submitted | changes_requested | verified (null: no store or free store)
+                    'store_verification' => $ownStore && !\App\Support\StoreVerification::exempt($ownStore) ? \App\Support\StoreVerification::state($ownStore)['state'] : null,
                 ],
                 'relationships' => [
                     'roles' => [

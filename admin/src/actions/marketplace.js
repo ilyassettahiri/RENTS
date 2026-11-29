@@ -180,3 +180,33 @@ export async function setBookingStatus(id, body) {
   await refreshAll();
   return res.data;
 }
+
+// ----------------------------------------------------------------------
+// Company verification: legal identity and documents
+
+export function useStoreVerification(storeId) {
+  const { data, isLoading, error, mutate: reload } = useSWR(storeId ? endpoints.admin.verification(storeId) : null, fetcher, swrOptions);
+  return useMemo(() => ({ verification: data?.data || null, loading: isLoading, error, reload }), [data, isLoading, error, reload]);
+}
+
+/** Approve or refuse one document: { status: 'approved' | 'rejected', reason? } */
+export async function reviewDocument(id, body) {
+  const res = await axios.patch(endpoints.admin.reviewDocument(id), body);
+  await refreshAll();
+  return res.data;
+}
+
+/** Open a private document in a new tab (fetched with the admin's token, never a public link). */
+export async function openDocument(id) {
+  const tab = window.open('', '_blank');
+  try {
+    const res = await axios.get(endpoints.admin.documentFile(id), { responseType: 'blob' });
+    const url = URL.createObjectURL(res.data);
+    if (tab) tab.location.href = url;
+    else window.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    if (tab) tab.close();
+    throw e;
+  }
+}

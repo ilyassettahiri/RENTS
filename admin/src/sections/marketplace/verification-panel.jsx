@@ -1,0 +1,155 @@
+'use client';
+
+import { useState } from 'react';
+import PropTypes from 'prop-types';
+
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
+import TextField from '@mui/material/TextField';
+import CardHeader from '@mui/material/CardHeader';
+import Typography from '@mui/material/Typography';
+import CircularProgress from '@mui/material/CircularProgress';
+
+import { openDocument, reviewDocument, useStoreVerification } from 'src/actions/marketplace';
+
+import { Label } from 'src/components/label';
+import { toast } from 'src/components/snackbar';
+import { ConfirmDialog } from 'src/components/custom-dialog';
+
+import { fDay } from './status';
+
+// Verified businesses only (admin/stores/{id}/verification): the company's legal identity and
+// documents. Open each file (private, fetched with your token), approve it or refuse it with a
+// reason (the company is emailed). The store can be approved once every required document is.
+
+export const VERIFY_STATE = {
+  verified: { label: 'Verified business', color: 'success' },
+  submitted: { label: 'Documents to review', color: 'warning' },
+  ready: { label: 'Complete, not sent yet', color: 'info' },
+  changes_requested: { label: 'Waiting for new documents', color: 'error' },
+  incomplete: { label: 'Application incomplete', color: 'default' },
+};
+
+const DOC_COLOR = { approved: 'success', rejected: 'error', pending: 'warning' };
+const FORM = { SARL: 'SARL', SARL_AU: 'SARL AU', SA: 'SA', SNC: 'SNC', SCS: 'SCS', BRANCH: 'Branch of a company' };
+
+function Row({ label, children }) {
+  return (
+    <Stack direction="row" spacing={1} sx={{ py: 0.5 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', minWidth: 150 }}>{label}</Typography>
+      <Typography component="div" variant="body2" sx={{ wordBreak: 'break-word' }}>{children || <Box component="span" sx={{ color: 'error.main' }}>missing</Box>}</Typography>
+    </Stack>
+  );
+}
+
+Row.propTypes = { label: PropTypes.string, children: PropTypes.node };
+
+export function VerificationPanel({ storeId }) {
+  const { verification: v, loading, error } = useStoreVerification(storeId);
+  const [refuse, setRefuse] = useState(null); // document being refused
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(null);
+
+  const act = async (doc, status, why) => {
+    setBusy(doc.id);
+    try {
+      await reviewDocument(doc.id, { status, ...(why ? { reason: why } : {}) });
+      toast.success(status === 'approved' ? 'Document approved.' : 'Document refused. The company was emailed.');
+      setRefuse(null);
+      setReason('');
+    } catch (e) {
+      const first = e?.errors && Object.values(e.errors)[0]?.[0];
+      toast.error(first || e?.message || 'The action failed.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const open = async (doc) => {
+    try {
+      await openDocument(doc.id);
+    } catch (e) {
+      toast.error(e?.message || 'Could not open the document.');
+    }
+  };
+
+  if (loading) return <Card sx={{ p: 3 }}><CircularProgress size={24} /></Card>;
+  if (error || !v) return <Card sx={{ p: 3 }}><Typography color="error">Could not load the verification.</Typography></Card>;
+
+  const s = VERIFY_STATE[v.state] || VERIFY_STATE.incomplete;
+  const d = v.details;
+
+  return (
+    <Card>
+      <CardHeader
+        title="Company verification"
+        subheader={v.exempt ? 'Free store of rents.ma: no documents needed.' : v.submitted_at ? `Sent ${fDay(v.submitted_at)}${v.verified_at ? ` · verified ${fDay(v.verified_at)}` : ''}` : 'Not sent by the company yet'}
+        action={<Label color={v.exempt ? 'default' : s.color}>{v.exempt ? 'Exempt' : s.label}</Label>}
+      />
+      <Box sx={{ p: 3, pt: 2 }}>
+        <Row label="Legal name">{d.legal_name}</Row>
+        <Row label="Legal form">{FORM[d.legal_form] || d.legal_form}</Row>
+        <Row label="RC number">{d.rc_number ? `${d.rc_number}${d.rc_city ? ` (${d.rc_city})` : ''}` : null}</Row>
+        <Row label="ICE">{d.ice}</Row>
+        <Row label="Taxe professionnelle">{d.tp_number}</Row>
+        <Row label="Manager">{d.manager_name ? `${d.manager_name}${d.manager_id_number ? ` · ID ${d.manager_id_number}` : ''}` : null}</Row>
+
+        <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
+        <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
+          {v.documents.map((doc) => (
+            <Stack key={doc.type} direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'center' }} sx={{ py: 1.25 }}>
+              <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                <Typography variant="subtitle2">
+                  {doc.label}
+                  {!doc.required && <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 1 }}>optional</Typography>}
+                </Typography>
+                {doc.file ? (
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    {doc.file.name} · {Math.round((doc.file.size || 0) / 1024)} KB · uploaded {fDay(doc.file.uploaded_at)}
+                    {doc.file.status === 'rejected' && doc.file.rejection_reason ? ` · refused: “${doc.file.rejection_reason}”` : ''}
+                  </Typography>
+                ) : (
+                  <Typography variant="caption" sx={{ color: doc.required ? 'error.main' : 'text.disabled' }}>Not uploaded</Typography>
+                )}
+              </Box>
+              {doc.file && (
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Label color={DOC_COLOR[doc.file.status] || 'default'}>{doc.file.status}</Label>
+                  <Button size="small" variant="outlined" color="inherit" onClick={() => open(doc.file)}>View</Button>
+                  {doc.file.status !== 'approved' && (
+                    <Button size="small" variant="contained" color="success" disabled={busy === doc.file.id} onClick={() => act(doc.file, 'approved')}>Approve</Button>
+                  )}
+                  {doc.file.status !== 'rejected' && (
+                    <Button size="small" color="error" disabled={busy === doc.file.id} onClick={() => { setReason(''); setRefuse(doc); }}>Refuse</Button>
+                  )}
+                </Stack>
+              )}
+            </Stack>
+          ))}
+        </Stack>
+      </Box>
+
+      <ConfirmDialog
+        open={Boolean(refuse)}
+        onClose={() => !busy && setRefuse(null)}
+        title={refuse ? `Refuse “${refuse.label}”?` : ''}
+        content={
+          <Stack spacing={2} sx={{ pt: 1 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>The company receives this reason by email and is asked to upload a new document.</Typography>
+            <TextField autoFocus multiline minRows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. The extract is older than 3 months." inputProps={{ maxLength: 1000 }} />
+          </Stack>
+        }
+        action={
+          <Button variant="contained" color="error" disabled={Boolean(busy) || reason.trim().length < 5} onClick={() => act(refuse.file, 'rejected', reason.trim())}>
+            Refuse
+          </Button>
+        }
+      />
+    </Card>
+  );
+}
+
+VerificationPanel.propTypes = { storeId: PropTypes.string.isRequired };

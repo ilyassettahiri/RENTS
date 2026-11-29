@@ -80,7 +80,7 @@ class AdminSettingsTest extends RentsTestCase
         $this->api('PUT', 'admin/settings', $this->body(), $admin)->assertOk();
 
         // Free month: next approval gets 14 days
-        $pending = $this->makeStore($this->makeUser('seller'), ['admin_status' => Onlinestore::PENDING, 'approved_at' => null, 'subscription_ends_at' => null]);
+        $pending = $this->makeVerified($this->makeStore($this->makeUser('seller'), ['admin_status' => Onlinestore::PENDING, 'approved_at' => null, 'subscription_ends_at' => null]));
         $this->api('POST', "admin/stores/{$pending->id}/approve", [], $admin)->assertOk();
         $this->assertTrue($this->store($pending)->subscription_ends_at->isSameDay(now()->addDays(14)));
 

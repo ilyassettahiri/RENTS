@@ -298,6 +298,15 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
 
     // Phase 3A: store approval (super-admin only, checked in the controller)
     // The signed-in company's own subscription (store app "Subscription" page)
+    // Verified businesses only: the company's documents (partner portal) and their review (admin)
+    Route::get('my-verification', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'show']);
+    Route::put('my-verification', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'update']);
+    Route::post('my-verification/documents', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'upload'])->middleware('throttle:30,1');
+    Route::delete('my-verification/documents/{id}', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'destroy'])->whereNumber('id');
+    Route::post('my-verification/submit', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'submit']);
+    Route::get('store-documents/{id}/file', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'file'])->whereNumber('id');
+    Route::get('admin/stores/{id}/verification', [\App\Http\Controllers\Api\V2\Admin\AdminVerificationController::class, 'show'])->whereNumber('id');
+    Route::patch('admin/store-documents/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminVerificationController::class, 'review'])->whereNumber('id');
     Route::get('my-subscription', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\MySubscriptionController::class, 'show']);
     Route::get('admin/stores', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'index']);
     Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);

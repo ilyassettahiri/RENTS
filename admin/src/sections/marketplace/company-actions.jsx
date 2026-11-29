@@ -64,7 +64,15 @@ export function CompanyActions({ store, showStoreLink = true }) {
     <>
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         {a.admin_status !== 'approved' && (
-          <Button size="small" variant="contained" color="success" disabled={busy} onClick={() => run(() => approveStore(store.id), `${name} is approved. The company was emailed.`)}>
+          <Button
+            size="small"
+            variant="contained"
+            color="success"
+            // Verified businesses only: a new store needs its documents approved first
+            disabled={busy || (!a.approved_at && a.verification && !a.verification.exempt && !a.verification.verified)}
+            title={!a.approved_at && a.verification && !a.verification.exempt && !a.verification.verified ? 'Approve the company documents first' : undefined}
+            onClick={() => run(() => approveStore(store.id), `${name} is approved. The company was emailed.`)}
+          >
             {a.admin_status === 'suspended' ? 'Reinstate' : 'Approve'}
           </Button>
         )}

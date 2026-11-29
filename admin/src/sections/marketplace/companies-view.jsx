@@ -109,6 +109,13 @@ export function CompaniesView() {
                   <Stack spacing={0.5} alignItems="flex-end">
                     <Label color={approval.color}>{approval.label}</Label>
                     {a.admin_status === 'approved' && <Label color={sub.color}>{sub.label}</Label>}
+                    {a.verification && !a.verification.exempt && (
+                      <Label color={a.verification.verified ? 'success' : a.verification.rejected ? 'error' : a.verification.to_review ? 'warning' : 'default'}>
+                        {a.verification.verified
+                          ? 'Verified business'
+                          : `Documents ${a.verification.approved}/${a.verification.required} approved${a.verification.to_review ? ` · ${a.verification.to_review} to review` : ''}`}
+                      </Label>
+                    )}
                   </Stack>
                 </Stack>
 

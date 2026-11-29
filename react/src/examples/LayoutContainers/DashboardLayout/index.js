@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext, useMemo } from "react";
-import { Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 import Alert from "@mui/material/Alert";
 import SoftTypography from "components/SoftTypography";
@@ -101,8 +101,24 @@ function DashboardLayout() {
         reservationCompleted={metrics.reservationCompleted}
       />
       
+      {/* Verified businesses only: documents to send before the store can be approved */}
+      {profileData?.attributes?.store_verification && profileData.attributes.store_verification !== "verified" && (
+        <Alert severity={profileData.attributes.store_verification === "changes_requested" ? "error" : profileData.attributes.store_verification === "submitted" ? "info" : "warning"} sx={{ mt: 2 }}>
+          <SoftTypography variant="button" color="dark" fontWeight="regular">
+            {profileData.attributes.store_verification === "submitted"
+              ? t("Thank you: we are checking your company documents, usually within 24 hours. You can already add your listings.")
+              : profileData.attributes.store_verification === "changes_requested"
+                ? t("One of your company documents was refused. Please upload a new one.")
+                : t("RENTS.ma only works with registered companies. Send your company details and documents so we can approve your store.")}{" "}
+            {profileData.attributes.store_verification !== "submitted" && (
+              <NavLink to="/store/verification" style={{ fontWeight: 600 }}>{t("Verify my company")}</NavLink>
+            )}
+          </SoftTypography>
+        </Alert>
+      )}
+
       {/* Phase 3A: the store's approval state (listings stay off rents.ma until approved) */}
-      {profileData?.attributes?.store_status && profileData.attributes.store_status !== "approved" && (
+      {profileData?.attributes?.store_status && profileData.attributes.store_status !== "approved" && !(profileData.attributes.store_status === "pending_review" && profileData.attributes.store_verification && profileData.attributes.store_verification !== "verified") && (
         <Alert severity={profileData.attributes.store_status === "pending_review" ? "info" : "warning"} sx={{ mt: 2 }}>
           <SoftTypography variant="button" color="dark" fontWeight="regular">
             {profileData.attributes.store_status === "pending_review" &&

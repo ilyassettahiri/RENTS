@@ -7,6 +7,11 @@ const FIELD = {
   payment_status: 'payment', price: 'price', total: 'total', reservationstart: 'start', reservationsend: 'end', rating: 'rating',
 };
 
+export const DOC_LABEL = {
+  rc: 'Commercial register extract', ice: 'ICE certificate', tp: 'Taxe professionnelle', manager_id: "Manager's ID",
+  transport_authorization: 'Car rental authorization', insurance: 'Insurance certificate',
+};
+
 const val = (v) => (v === null || v === undefined || v === '' ? '—' : String(v));
 
 /** "status: active → inactive, price: 100 → 150" plus the other changed fields by name. */
@@ -58,6 +63,11 @@ const T = {
   'article.created': (d) => `Published article “${d?.title || ''}”`,
   'article.updated': (d) => `Edited article “${d?.title || ''}”`,
   'article.deleted': (d) => `Deleted article “${d?.title || ''}”`,
+  'verification.details_saved': (d) => `Saved company details (${d?.legal_name || ''}, ${d?.legal_form || ''})`,
+  'verification.document_uploaded': (d) => `Uploaded a document: ${DOC_LABEL[d?.document] || d?.document}${d?.replaced ? ' (replacing the previous one)' : ''}`,
+  'verification.document_approved': (d) => `Approved document: ${DOC_LABEL[d?.document] || d?.document}`,
+  'verification.document_rejected': (d) => `Refused document: ${DOC_LABEL[d?.document] || d?.document}${d?.reason ? `: “${d.reason}”` : ''}`,
+  'verification.submitted': () => 'Sent the company application for review',
   'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
 };
 
@@ -75,5 +85,5 @@ export const ROLE = {
 };
 
 export const TYPE_LABEL = {
-  listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', account: 'Accounts', article: 'Articles', settings: 'Settings',
+  verification: 'Verification', listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', account: 'Accounts', article: 'Articles', settings: 'Settings',
 };

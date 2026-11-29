@@ -54,6 +54,27 @@ class StoreApprovalController extends Controller
             ->selectRaw('onlinestore_id, count(*) as total')
             ->groupBy('onlinestore_id')->pluck('total', 'onlinestore_id');
 
+        // Verification summary per store, in two queries whatever the number of stores
+        $required = array_keys(array_filter(\App\Support\StoreVerification::DOCUMENTS, fn ($d) => $d['required']));
+        $docsByStore = DB::table('store_documents')->whereIn('onlinestore_id', $stores->pluck('id'))->orderByDesc('id')->get(['onlinestore_id', 'type', 'status'])
+            ->groupBy('onlinestore_id')->map(fn ($rows) => $rows->unique('type')->pluck('status', 'type'));
+        $businessByStore = DB::table('store_business')->whereIn('onlinestore_id', $stores->pluck('id'))->get(['onlinestore_id', 'submitted_at', 'verified_at', 'legal_name'])->keyBy('onlinestore_id');
+        $verification = function (Onlinestore $s) use ($required, $docsByStore, $businessByStore) {
+            $docs = $docsByStore[$s->id] ?? collect();
+            $b = $businessByStore[$s->id] ?? null;
+            $approved = collect($required)->filter(fn ($t) => ($docs[$t] ?? null) === 'approved')->count();
+            $uploaded = collect($required)->filter(fn ($t) => isset($docs[$t]))->count();
+            $rejected = $docs->filter(fn ($st) => $st === 'rejected')->count();
+            return [
+                'exempt' => \App\Support\StoreVerification::exempt($s),
+                'verified' => (bool) $b?->verified_at,
+                'submitted' => (bool) $b?->submitted_at,
+                'legal_name' => $b?->legal_name,
+                'required' => count($required), 'uploaded' => $uploaded, 'approved' => $approved, 'rejected' => $rejected,
+                'to_review' => $docs->filter(fn ($st) => $st === 'pending')->count(),
+            ];
+        };
+
         return response()->json([
             'data' => $stores->map(fn (Onlinestore $s) => [
                 'type' => 'stores',
@@ -85,6 +106,7 @@ class StoreApprovalController extends Controller
                         'created_at' => $p->created_at?->toIso8601String(),
                     ])->values(),
                     'listings_count' => (int) ($listingCounts[$s->id] ?? 0),
+                    'verification' => $verification($s),
                     'created_at' => $s->created_at?->toIso8601String(),
                     'owner' => $s->user ? [
                         'id' => (string) $s->user->id,
@@ -105,6 +127,18 @@ class StoreApprovalController extends Controller
     {
         if ($deny = $this->denyUnlessSuperAdmin($request)) {
             return $deny;
+        }
+        // Verified businesses only: the required documents must be approved first (the owner's own
+        // free stores are exempt, and so are stores approved before this rule, when reinstated)
+        $candidate = Onlinestore::withoutGlobalScopes()->find($id);
+        if ($candidate && !$candidate->approved_at && !\App\Support\StoreVerification::exempt($candidate)) {
+            $v = \App\Support\StoreVerification::state($candidate);
+            if ($v['state'] !== 'verified') {
+                return response()->json([
+                    'message' => 'Approve the company documents first: this store is not verified yet.',
+                    'errors' => ['verification' => ['Missing or not approved: ' . implode(', ', array_merge($v['missing_fields'], $v['missing_documents'], $v['rejected_documents'])) ?: 'documents to review']],
+                ] + $v, 422);
+            }
         }
         $store = Onlinestore::findOrFail($id);
 

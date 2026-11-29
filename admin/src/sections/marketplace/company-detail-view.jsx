@@ -35,6 +35,7 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { CompanyActions } from './company-actions';
 import { ActivityList } from './activity-list';
+import { VerificationPanel } from './verification-panel';
 import { CompanyMessage } from './company-message';
 import { AccountControl } from './account-control';
 import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
@@ -223,6 +224,10 @@ export function CompanyDetailView({ id }) {
           </Card>
         </Grid>
       </Grid>
+
+      <Box sx={{ mb: 3 }}>
+        <VerificationPanel storeId={store.id} />
+      </Box>
 
       <Card>
         <Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ px: 2.5 }} variant="scrollable">

@@ -134,6 +134,7 @@ const DetailStore = lazyPage(() => import("admin/store/detail-store"));
 const StoreApplications = lazyPage(() => import("admin/store/applications"));
 // The company's own subscription (status, paid until, how to pay, payment history)
 const StoreSubscription = lazyPage(() => import("admin/store/subscription"));
+const StoreVerification = lazyPage(() => import("admin/store/verification"));
 const Plan = lazyPage(() => import("admin/store/plan"));
 
 
@@ -593,6 +594,13 @@ const routes = [
         key: "detail-store",
         route: "/store/detail-store",
         component: <DetailStore />,
+      },
+      {
+        // Verified businesses only: company details and documents
+        name: "Verification",
+        key: "store-verification",
+        route: "/store/verification",
+        component: <StoreVerification />,
       },
       {
         name: "Subscription",

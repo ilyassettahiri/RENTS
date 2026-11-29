@@ -96,6 +96,20 @@ abstract class RentsTestCase extends TestCase
         return Onlinestore::withoutGlobalScopes()->find($id);
     }
 
+    /** Give a store a complete, approved verification (legal identity + required documents). */
+    protected function makeVerified(Onlinestore $store): Onlinestore
+    {
+        DB::table('store_business')->updateOrInsert(['onlinestore_id' => $store->id], [
+            'legal_name' => 'Test SARL', 'legal_form' => 'SARL', 'rc_number' => 'RC-' . $store->id, 'manager_name' => 'Test Manager',
+            'submitted_at' => now(), 'verified_at' => now(), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('onlinestores')->where('id', $store->id)->update(['legal_document' => '001234567000089', 'patente_number' => 'TP-1', 'cin_passport' => 'AB123456']);
+        foreach (array_keys(array_filter(\App\Support\StoreVerification::DOCUMENTS, fn ($d) => $d['required'])) as $type) {
+            DB::table('store_documents')->insert(['onlinestore_id' => $store->id, 'type' => $type, 'path' => "private/test/$type.pdf", 'status' => 'approved', 'created_at' => now(), 'updated_at' => now()]);
+        }
+        return Onlinestore::withoutGlobalScopes()->find($store->id);
+    }
+
     protected function makeListing(Onlinestore $store, array $attributes = []): Listing
     {
         $listableType = DB::table('listings')->value('listable_type') ?: 'App\\Models\\Moto';

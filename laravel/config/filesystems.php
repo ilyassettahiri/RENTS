@@ -28,6 +28,10 @@ return [
     |
     */
 
+    // Company documents for verification (StoreVerification): stored as private objects, only
+    // streamed through the API to the store's owner and super-admins.
+    'documents_disk' => env('DOCUMENTS_DISK', 'spaces'),
+
     'disks' => [
 
 
