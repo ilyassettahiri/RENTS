@@ -109,7 +109,13 @@ class AdminDailySummary extends Command
             ->selectRaw('s.id, s.name, count(*) as documents, min(d.created_at) as since')->orderBy('since')->limit(20)->get()
             ->map(fn ($r) => ['id' => $r->id, 'name' => $r->name, 'documents' => (int) $r->documents, 'since' => substr((string) $r->since, 0, 10)])->all();
 
+        // Problems reported by travellers, still open
+        $reports = DB::table('reports as r')->leftJoin('onlinestores as s', 's.id', '=', 'r.onlinestore_id')
+            ->where('r.status', 'open')->orderBy('r.created_at')->limit(20)->get(['r.id', 'r.reason', 'r.created_at', 's.id as store_id', 's.name'])
+            ->map(fn ($r) => ['id' => $r->id, 'store_id' => $r->store_id, 'name' => $r->name, 'reason' => $r->reason, 'since' => substr((string) $r->created_at, 0, 10)])->all();
+
         $action = [
+            'reports' => $reports,
             'documents' => $toReview,
             'receipts' => $receipts,
             'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),

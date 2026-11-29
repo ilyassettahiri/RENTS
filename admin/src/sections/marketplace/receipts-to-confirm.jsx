@@ -6,26 +6,31 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Dialog from '@mui/material/Dialog';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { useReceipts, openReceipt, rejectReceipt, confirmReceipt } from 'src/actions/marketplace';
+import { useReceipts, openReceipt, rejectReceipt, confirmReceipt, fetchReceiptUrl } from 'src/actions/marketplace';
 
 import { Label } from 'src/components/label';
 import { toast } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { fDh, fDay } from './status';
+import { FilePreview } from './file-preview';
 
 // Payments declared by companies, waiting for rents.ma (admin/payment-receipts). Check the money
 // arrived, then Confirm (records the payment, extends the month, emails the receipt) or Refuse
-// with a reason (the company is emailed).
+// with a reason (the company is emailed). The receipt opens in a preview window next to the amounts.
 
 export function ReceiptsToConfirm() {
   const { receipts, loading } = useReceipts('pending');
@@ -35,6 +40,7 @@ export function ReceiptsToConfirm() {
   const [refuseFor, setRefuseFor] = useState(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const [previewId, setPreviewId] = useState(null); // receipt shown in the preview window
 
   if (loading || receipts.length === 0) return null;
 
@@ -54,13 +60,19 @@ export function ReceiptsToConfirm() {
     }
   };
 
-  const view = async (r) => {
+  const newTab = async (r) => {
     try {
       await openReceipt(r.id);
     } catch (e) {
       toast.error('Could not open the receipt.');
     }
   };
+
+  const startConfirm = (r) => { setAmount(String(r.amount)); setMonths(String(r.months)); setConfirmFor(r); };
+  const startRefuse = (r) => { setReason(''); setRefuseFor(r); };
+
+  // Closes by itself once the receipt is confirmed or refused (it leaves the pending list).
+  const shown = receipts.find((r) => r.id === previewId) || null;
 
   return (
     <Card sx={{ mb: 3, border: (t) => `1px solid ${t.vars.palette.warning.main}` }}>
@@ -81,14 +93,38 @@ export function ReceiptsToConfirm() {
                 </Typography>
               </Box>
               <Stack direction="row" spacing={1}>
-                {r.has_file && <Button size="small" variant="outlined" color="inherit" onClick={() => view(r)}>View receipt</Button>}
-                <Button size="small" variant="contained" color="success" onClick={() => { setAmount(String(r.amount)); setMonths(String(r.months)); setConfirmFor(r); }}>Confirm</Button>
-                <Button size="small" color="error" onClick={() => { setReason(''); setRefuseFor(r); }}>Refuse</Button>
+                {r.has_file && <Button size="small" variant="outlined" color="inherit" onClick={() => setPreviewId(r.id)}>View receipt</Button>}
+                <Button size="small" variant="contained" color="success" onClick={() => startConfirm(r)}>Confirm</Button>
+                <Button size="small" color="error" onClick={() => startRefuse(r)}>Refuse</Button>
               </Stack>
             </Stack>
           );
         })}
       </Stack>
+
+      <Dialog fullWidth maxWidth="md" open={Boolean(shown) && !confirmFor && !refuseFor} onClose={() => setPreviewId(null)}>
+        {shown && (
+          <>
+            <DialogTitle sx={{ pb: 1 }}>
+              {shown.store?.name || 'Company'} · {fDh(shown.amount)} for {shown.months} month{shown.months > 1 ? 's' : ''}
+              {Math.round(shown.amount) !== Math.round(shown.expected_amount) && <Label color="warning" sx={{ ml: 1 }}>Expected {fDh(shown.expected_amount)}</Label>}
+              <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
+                {shown.method === 'cash' ? 'Cash' : 'Bank transfer'}{shown.reference ? ` · ref. ${shown.reference}` : ''}{shown.paid_on ? ` · paid ${fDay(shown.paid_on)}` : ''} · declared {fDay(shown.created_at)}
+              </Typography>
+            </DialogTitle>
+            <DialogContent sx={{ pb: 1 }}>
+              <FilePreview id={shown.id} load={fetchReceiptUrl} />
+            </DialogContent>
+            <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
+              <Button color="inherit" onClick={() => newTab(shown)}>New tab</Button>
+              <Box sx={{ flexGrow: 1 }} />
+              <Button color="error" onClick={() => startRefuse(shown)}>Refuse</Button>
+              <Button variant="contained" color="success" onClick={() => startConfirm(shown)}>Confirm</Button>
+              <Button variant="outlined" color="inherit" onClick={() => setPreviewId(null)}>Close</Button>
+            </DialogActions>
+          </>
+        )}
+      </Dialog>
 
       <ConfirmDialog
         open={Boolean(confirmFor)}

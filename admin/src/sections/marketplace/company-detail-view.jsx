@@ -33,11 +33,12 @@ import { useAdminList, useAdminStores } from 'src/actions/marketplace';
 import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 
-import { CompanyActions } from './company-actions';
+import { ReportsList } from './reports-list';
 import { ActivityList } from './activity-list';
-import { VerificationPanel } from './verification-panel';
+import { CompanyActions } from './company-actions';
 import { CompanyMessage } from './company-message';
 import { AccountControl } from './account-control';
+import { VerificationPanel } from './verification-panel';
 import { fDh, fDay, APPROVAL, subscriptionLabel } from './status';
 
 // One company (store) of rents.ma: details, owner, subscription, decisions, and its listings,
@@ -228,6 +229,11 @@ export function CompanyDetailView({ id }) {
       <Box sx={{ mb: 3 }}>
         <VerificationPanel storeId={store.id} />
       </Box>
+
+      <Card sx={{ mb: 3 }}>
+        <CardHeader title="Reports from travellers" subheader="Problems reported about this company or its listings, open and resolved." />
+        <ReportsList status="all" store={store.id} showStore={false} emptyText="No reports about this company." />
+      </Card>
 
       <Card>
         <Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ px: 2.5 }} variant="scrollable">

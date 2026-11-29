@@ -76,6 +76,11 @@ export const navData = [
         icon: ICONS.label,
       },
       {
+        title: 'Reports',
+        path: paths.dashboard.reports,
+        icon: ICONS.disabled,
+      },
+      {
         // Sellers (store accounts) and customers apart
         title: 'Accounts',
         path: paths.dashboard.sellers,
@@ -109,15 +114,20 @@ export const navData = [
   },
 ];
 
-// Menu with live counts: companies waiting for review show as a badge on "Companies".
-export function navDataWithCounts({ pendingCompanies = 0, pendingReceipts = 0 } = {}) {
-  if (!pendingCompanies && !pendingReceipts) return navData;
+// Menu with live counts: companies waiting for review, payments to confirm and open reports
+// show as a badge on their menu item.
+export function navDataWithCounts({ pendingCompanies = 0, pendingReceipts = 0, openReports = 0 } = {}) {
+  const counts = {
+    [paths.dashboard.companies]: { n: pendingCompanies, color: 'warning' },
+    [paths.dashboard.payments]: { n: pendingReceipts, color: 'warning' },
+    [paths.dashboard.reports]: { n: openReports, color: 'error' },
+  };
+  if (!Object.values(counts).some((c) => c.n)) return navData;
   return navData.map((section) => ({
     ...section,
-    items: section.items.map((item) =>
-      (item.path === paths.dashboard.companies && pendingCompanies) || (item.path === paths.dashboard.payments && pendingReceipts)
-        ? { ...item, info: <Label color="warning">{item.path === paths.dashboard.payments ? pendingReceipts : pendingCompanies}</Label> }
-        : item
-    ),
+    items: section.items.map((item) => {
+      const c = counts[item.path];
+      return c?.n ? { ...item, info: <Label color={c.color}>{c.n}</Label> } : item;
+    }),
   }));
 }

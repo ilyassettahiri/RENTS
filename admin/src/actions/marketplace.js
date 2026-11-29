@@ -219,6 +219,21 @@ export async function fetchDocumentUrl(id, path = endpoints.admin.documentFile(i
 }
 
 // ----------------------------------------------------------------------
+// Problems reported by travellers (admin/reports)
+
+export function useReports({ status = 'open', store = '' } = {}) {
+  const key = `${endpoints.admin.reports}?status=${status}${store ? `&store=${store}` : ''}`;
+  const { data, isLoading, error } = useSWR(key, fetcher, swrOptions);
+  return useMemo(() => ({ reports: data?.data || [], open: data?.meta?.open ?? 0, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+export async function updateReport(id, body) {
+  const res = await axios.patch(endpoints.admin.report(id), body);
+  await refreshAll();
+  return res.data;
+}
+
+// ----------------------------------------------------------------------
 // Payment receipts declared by companies (admin/payment-receipts)
 
 export function useReceipts(status = 'pending') {
@@ -227,6 +242,7 @@ export function useReceipts(status = 'pending') {
 }
 
 export const openReceipt = (id) => openDocument(id, endpoints.admin.receiptFile(id));
+export const fetchReceiptUrl = (id) => fetchDocumentUrl(id, endpoints.admin.receiptFile(id));
 
 export async function confirmReceipt(id, body = {}) {
   const res = await axios.post(endpoints.admin.confirmReceipt(id), body);

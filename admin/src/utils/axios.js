@@ -62,6 +62,8 @@ export const endpoints = {
     confirmReceipt: (id) => `admin/payment-receipts/${id}/confirm`,
     rejectReceipt: (id) => `admin/payment-receipts/${id}/reject`,
     receiptFile: (id) => `payment-receipts/${id}/file`,
+    reports: 'admin/reports',
+    report: (id) => `admin/reports/${id}`,
     bookingStatus: (id) => `admin/bookings/${id}/status`,
     payments: 'admin/payments',
     article: (id) => `admin/articles/${id}`,

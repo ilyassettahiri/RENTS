@@ -1,7 +1,7 @@
 'use client';
 
+import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -24,6 +24,7 @@ import { toast } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { fDay } from './status';
+import { FilePreview } from './file-preview';
 
 // Verified businesses only (admin/stores/{id}/verification): the company's legal identity and
 // documents. Preview each file inside the admin (private, fetched with your token; Previous/Next
@@ -50,63 +51,6 @@ function Row({ label, children }) {
 }
 
 Row.propTypes = { label: PropTypes.string, children: PropTypes.node };
-
-// Shows one document inside the admin (PDF in a frame, image as a picture). The file is fetched
-// with the admin token as a blob; its temporary URL is freed when the document changes or closes.
-function DocumentPreview({ file }) {
-  const [state, setState] = useState({ loading: true });
-
-  useEffect(() => {
-    let url = null;
-    let cancelled = false;
-    setState({ loading: true });
-    fetchDocumentUrl(file.id)
-      .then((res) => {
-        ({ url } = res);
-        if (cancelled) URL.revokeObjectURL(url);
-        else setState({ loading: false, ...res });
-      })
-      .catch((e) => !cancelled && setState({ loading: false, error: e?.message || 'Could not load the document.' }));
-    return () => {
-      cancelled = true;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [file.id]);
-
-  const box = { height: { xs: '60vh', md: '70vh' }, bgcolor: 'background.neutral', borderRadius: 1, overflow: 'hidden' };
-
-  if (state.loading) {
-    return <Stack alignItems="center" justifyContent="center" sx={box}><CircularProgress size={28} /></Stack>;
-  }
-  if (state.error) {
-    return <Stack alignItems="center" justifyContent="center" sx={{ ...box, p: 3 }}><Typography color="error" variant="body2">{state.error}</Typography></Stack>;
-  }
-
-  const name = (file.name || '').toLowerCase();
-  const isImage = state.type.startsWith('image/') || /\.(jpe?g|png|webp|gif)$/.test(name);
-  const isPdf = state.type === 'application/pdf' || name.endsWith('.pdf');
-
-  if (isImage) {
-    return (
-      <Stack alignItems="center" justifyContent="center" sx={box}>
-        <Box component="img" src={state.url} alt={file.name} sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
-      </Stack>
-    );
-  }
-  if (isPdf) {
-    return <Box component="iframe" src={state.url} title={file.name} sx={{ ...box, width: '100%', border: 0, display: 'block' }} />;
-  }
-  return (
-    <Stack alignItems="center" justifyContent="center" spacing={2} sx={{ ...box, p: 3 }}>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>This file type can’t be shown here.</Typography>
-      <Button variant="outlined" color="inherit" href={state.url} download={file.name}>Download</Button>
-    </Stack>
-  );
-}
-
-DocumentPreview.propTypes = {
-  file: PropTypes.shape({ id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]), name: PropTypes.string }).isRequired,
-};
 
 export function VerificationPanel({ storeId }) {
   const { verification: v, loading, error } = useStoreVerification(storeId);
@@ -220,7 +164,7 @@ export function VerificationPanel({ storeId }) {
               </Stack>
             </DialogTitle>
             <DialogContent sx={{ pb: 1 }}>
-              <DocumentPreview file={shown.file} />
+              <FilePreview id={shown.file.id} name={shown.file.name} load={fetchDocumentUrl} />
             </DialogContent>
             <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
               <Button color="inherit" disabled={at <= 0} onClick={() => setPreview(withFiles[at - 1].type)}>Previous</Button>

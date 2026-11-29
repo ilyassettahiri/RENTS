@@ -12,6 +12,12 @@ export const DOC_LABEL = {
   transport_authorization: 'Car rental authorization', insurance: 'Insurance certificate',
 };
 
+// Reasons a traveller can give when reporting a problem (POST reports)
+export const REPORT_REASON = {
+  not_as_described: 'Not as described', no_show: "Company didn't show up", different_price: 'Different price asked',
+  safety: 'Safety problem', scam: 'Suspected scam', other: 'Other',
+};
+
 const val = (v) => (v === null || v === undefined || v === '' ? '—' : String(v));
 
 /** "status: active → inactive, price: 100 → 150" plus the other changed fields by name. */
@@ -48,6 +54,9 @@ const T = {
   'booking.updated': (d) => `Changed a booking (${changesText(d)})`,
   'booking.deleted': () => 'Deleted a booking',
   'booking.status_changed_by_admin': (d) => `Booking ${changesText(d)} by rents.ma${d?.reason ? `: “${d.reason}”` : ''}`,
+  'report.created': (d) => `Reported a problem: ${REPORT_REASON[d?.reason] || d?.reason || ''}`,
+  'report.resolved': () => 'Marked a report as resolved',
+  'report.reopened': () => 'Reopened a report',
   'store.created': (d) => `Created store “${d?.name || ''}”`,
   'store.updated': (d) => `Edited store details (${changesText(d)})`,
   'store.approval_changed': (d) => `Store ${changesText(d)}${d?.reason ? `: “${d.reason}”` : ''}`,
@@ -90,5 +99,5 @@ export const ROLE = {
 };
 
 export const TYPE_LABEL = {
-  verification: 'Verification', listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', account: 'Accounts', article: 'Articles', settings: 'Settings',
+  verification: 'Verification', listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', report: 'Reports', account: 'Accounts', article: 'Articles', settings: 'Settings',
 };

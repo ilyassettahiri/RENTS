@@ -80,5 +80,14 @@ class RouteServiceProvider extends ServiceProvider
                 Limit::perHour(10)->by('contact-hour:' . $visitor),
             ];
         });
+
+        // "Report a problem": each report emails contact@rents.ma, so the same kind of limit
+        RateLimiter::for('report', function (Request $request) {
+            $visitor = (string) $request->ip();
+            return [
+                Limit::perMinute(3)->by('report-min:' . $visitor),
+                Limit::perDay(10)->by('report-day:' . $visitor),
+            ];
+        });
     }
 }

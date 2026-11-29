@@ -15,6 +15,7 @@ import { useFreshDetail } from 'src/hooks/use-fresh-detail';
 import LazyWhenVisible from 'src/components/lazy-when-visible';
 
 import WhyRents from 'src/sections/components/why-rents/why-rents';
+import { ReportLink } from 'src/sections/components/report/report-dialog';
 
 // Description, specifications and FAQ render on the server: they were browser-only (ssr:false),
 import Qa from './qa';
@@ -171,6 +172,16 @@ export default function ListingView({ params, listingData: serverData}) {
                     <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80 }}>
                       <ListingForm tour={listingData.data} />
                       <WhyRents variant="compact" />
+                      {listingData?.data?.id && (
+                        <Box sx={{ mt: 1, textAlign: 'center' }}>
+                          <ReportLink
+                            target={{ listing_id: listingData.data.id }}
+                            source="listing"
+                            title={listingData?.data?.attributes?.title}
+                            label={t('reportListing')}
+                          />
+                        </Box>
+                      )}
                     </Box>
 
                     <Box sx={{ gridArea: 'content', minWidth: 0 }}>

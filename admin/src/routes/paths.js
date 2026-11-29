@@ -66,6 +66,8 @@ export const paths = {
     settings: `${ROOTS.DASHBOARD}/settings`,
     // who did what on rents.ma
     activity: `${ROOTS.DASHBOARD}/activity`,
+    // problems reported by travellers
+    reports: `${ROOTS.DASHBOARD}/reports`,
     articleNew: `${ROOTS.DASHBOARD}/articles/new`,
     // blog categories, authors and tags
     blogSetup: `${ROOTS.DASHBOARD}/blog-setup`,

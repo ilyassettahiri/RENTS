@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  */
 class AdminActivityController extends Controller
 {
-    private const TYPES = ['listing', 'booking', 'store', 'review', 'payment', 'account', 'article', 'settings', 'verification'];
+    private const TYPES = ['listing', 'booking', 'store', 'review', 'payment', 'account', 'article', 'settings', 'verification', 'report'];
 
     public function index(Request $request)
     {

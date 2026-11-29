@@ -182,6 +182,8 @@ Route::prefix('v2')->group(function () {
     // Public: subscription price, free month and grace days (partner page)
     Route::get('currency-rates', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'rates']);
     Route::get('subscription-terms', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'terms']);
+    // Public: "Report a problem" about a company or listing (guests and accounts; RateLimiter 'report')
+    Route::post('reports', [\App\Http\Controllers\Api\V2\Front\ReportC\ReportController::class, 'store'])->middleware('throttle:report');
 
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('/login', LoginController::class)->name('login');
@@ -317,6 +319,8 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::get('admin/payment-receipts', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'index']);
     Route::post('admin/payment-receipts/{id}/confirm', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'confirm'])->whereNumber('id');
     Route::post('admin/payment-receipts/{id}/reject', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'reject'])->whereNumber('id');
+    Route::get('admin/reports', [\App\Http\Controllers\Api\V2\Admin\AdminReportController::class, 'index']);
+    Route::patch('admin/reports/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminReportController::class, 'update'])->whereNumber('id');
     Route::get('my-subscription', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\MySubscriptionController::class, 'show']);
     Route::get('admin/stores', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'index']);
     Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);

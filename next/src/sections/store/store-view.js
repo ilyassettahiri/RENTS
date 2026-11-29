@@ -33,6 +33,8 @@ import StoreList from 'src/sections/store/product/list/store-list';
 import StoreHeroSkeleton from 'src/sections/store/landing/store-hero-skeleton';
 import { useTranslate } from 'src/locales/use-locales';
 
+import { ReportLink } from 'src/sections/components/report/report-dialog';
+
 import StoreHero from './landing/store-hero';
 
 // ----------------------------------------------------------------------
@@ -288,6 +290,17 @@ export default function StoreView({ params, storeData: serverStoreData }) {
             />
           </Box>
         </Stack>
+
+        {storeData?.data?.id && (
+          <Box sx={{ mt: 4, textAlign: 'center' }}>
+            <ReportLink
+              target={{ store_id: storeData.data.id }}
+              source="store"
+              title={storeData?.data?.attributes?.name}
+              label={t('reportCompany')}
+            />
+          </Box>
+        )}
       </Container>
     </>
   );

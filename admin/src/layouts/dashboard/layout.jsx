@@ -11,7 +11,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { allLangs } from 'src/locales';
 import { _contacts, _notifications } from 'src/_mock';
 import { varAlpha, stylesMode } from 'src/theme/styles';
-import { useReceipts, useAdminStores } from 'src/actions/marketplace';
+import { useReports, useReceipts, useAdminStores } from 'src/actions/marketplace';
 
 import { bulletColor } from 'src/components/nav-section';
 import { useSettingsContext } from 'src/components/settings';
@@ -43,9 +43,10 @@ export function DashboardLayout({ sx, children, data }) {
   // Companies waiting for review: a badge in the menu (refreshed after every decision)
   const { pendingCount } = useAdminStores('pending_review');
   const { pending: pendingReceipts } = useReceipts('pending');
+  const { open: openReports } = useReports();
   const navData = useMemo(
-    () => data?.nav ?? navDataWithCounts({ pendingCompanies: pendingCount, pendingReceipts }),
-    [data?.nav, pendingCount, pendingReceipts]
+    () => data?.nav ?? navDataWithCounts({ pendingCompanies: pendingCount, pendingReceipts, openReports }),
+    [data?.nav, pendingCount, pendingReceipts, openReports]
   );
 
   const isNavMini = settings.navLayout === 'mini';
