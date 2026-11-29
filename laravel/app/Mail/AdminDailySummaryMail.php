@@ -19,7 +19,7 @@ class AdminDailySummaryMail extends Mailable implements ShouldQueue
     public function build()
     {
         $fr = $this->lang === 'fr';
-        $n = count($this->summary['action']['pending']) + count($this->summary['action']['overdue']) + count($this->summary['action']['hidden']) + count($this->summary['action']['low_reviews']);
+        $n = count($this->summary['action']['receipts'] ?? []) + count($this->summary['action']['pending']) + count($this->summary['action']['overdue']) + count($this->summary['action']['hidden']) + count($this->summary['action']['low_reviews']);
         $day = \Illuminate\Support\Carbon::parse($this->summary['day'])->locale($fr ? 'fr' : 'en')->translatedFormat('j F');
         $subject = $fr ? "Rents.ma - résumé du {$day}" : "Rents.ma - summary for {$day}";
         if ($n > 0) {

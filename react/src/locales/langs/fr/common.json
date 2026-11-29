@@ -1168,5 +1168,17 @@
   "Thank you: we are checking your company documents, usually within 24 hours. You can already add your listings.": "Merci : nous vérifions les documents de votre société, en général sous 24 heures. Vous pouvez déjà ajouter vos annonces.",
   "One of your company documents was refused. Please upload a new one.": "Un des documents de votre société a été refusé. Merci d'en envoyer un nouveau.",
   "RENTS.ma only works with registered companies. Send your company details and documents so we can approve your store.": "RENTS.ma travaille uniquement avec des sociétés enregistrées. Envoyez les informations et les documents de votre société pour que nous puissions approuver votre boutique.",
-  "Verify my company": "Vérifier ma société"
+  "Verify my company": "Vérifier ma société",
+  "Waiting for confirmation": "En attente de confirmation",
+  "Confirmed": "Confirmé",
+  "Thank you. rents.ma will confirm your payment once it is received.": "Merci. rents.ma confirmera votre paiement dès sa réception.",
+  "I've paid": "J'ai payé",
+  "After your bank transfer, send us the receipt here. We confirm it once the money arrives and your paid month is extended.": "Après votre virement, envoyez-nous le justificatif ici. Nous le confirmons dès réception et votre mois payé est prolongé.",
+  "Paid on": "Payé le",
+  "Transfer reference (optional)": "Référence du virement (facultatif)",
+  "Attach the transfer receipt": "Joindre le justificatif de virement",
+  "Attach a receipt (optional)": "Joindre un reçu (facultatif)",
+  "Your store must be approved before you pay the subscription.": "Votre boutique doit être approuvée avant de payer l'abonnement.",
+  "Your declared payments": "Vos paiements déclarés",
+  "month(s)": "mois"
 }

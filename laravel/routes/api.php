@@ -307,6 +307,13 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::get('store-documents/{id}/file', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreVerificationController::class, 'file'])->whereNumber('id');
     Route::get('admin/stores/{id}/verification', [\App\Http\Controllers\Api\V2\Admin\AdminVerificationController::class, 'show'])->whereNumber('id');
     Route::patch('admin/store-documents/{id}', [\App\Http\Controllers\Api\V2\Admin\AdminVerificationController::class, 'review'])->whereNumber('id');
+    // Payment receipts: declared by the company, confirmed by rents.ma
+    Route::get('my-subscription/receipts', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\PaymentReceiptController::class, 'index']);
+    Route::post('my-subscription/receipts', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\PaymentReceiptController::class, 'store'])->middleware('throttle:10,1');
+    Route::get('payment-receipts/{id}/file', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\PaymentReceiptController::class, 'file'])->whereNumber('id');
+    Route::get('admin/payment-receipts', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'index']);
+    Route::post('admin/payment-receipts/{id}/confirm', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'confirm'])->whereNumber('id');
+    Route::post('admin/payment-receipts/{id}/reject', [\App\Http\Controllers\Api\V2\Admin\AdminPaymentReceiptController::class, 'reject'])->whereNumber('id');
     Route::get('my-subscription', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\MySubscriptionController::class, 'show']);
     Route::get('admin/stores', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'index']);
     Route::post('admin/stores/{id}/approve', [\App\Http\Controllers\Api\V2\Admin\OnlinestoreC\StoreApprovalController::class, 'approve']);

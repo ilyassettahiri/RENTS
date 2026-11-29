@@ -10,6 +10,7 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
 import HttpService from "services/http.service";
+import DeclarePayment from "./declare-payment";
 
 // The company's own subscription (GET my-subscription): status, paid until, price, how to pay,
 // and the payments recorded by rents.ma. Free stores (the owner's) only see "Free".
@@ -121,6 +122,12 @@ function StoreSubscription() {
                 </SoftTypography>
               </SoftBox>
             </Card>
+          </Grid>
+        )}
+
+        {!free && (
+          <Grid item xs={12}>
+            <DeclarePayment price={a.price} canPay={["approved", "suspended"].includes(a.admin_status)} />
           </Grid>
         )}
 

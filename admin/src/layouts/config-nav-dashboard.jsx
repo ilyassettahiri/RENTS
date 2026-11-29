@@ -110,13 +110,13 @@ export const navData = [
 ];
 
 // Menu with live counts: companies waiting for review show as a badge on "Companies".
-export function navDataWithCounts({ pendingCompanies = 0 } = {}) {
-  if (!pendingCompanies) return navData;
+export function navDataWithCounts({ pendingCompanies = 0, pendingReceipts = 0 } = {}) {
+  if (!pendingCompanies && !pendingReceipts) return navData;
   return navData.map((section) => ({
     ...section,
     items: section.items.map((item) =>
-      item.path === paths.dashboard.companies
-        ? { ...item, info: <Label color="warning">{pendingCompanies}</Label> }
+      (item.path === paths.dashboard.companies && pendingCompanies) || (item.path === paths.dashboard.payments && pendingReceipts)
+        ? { ...item, info: <Label color="warning">{item.path === paths.dashboard.payments ? pendingReceipts : pendingCompanies}</Label> }
         : item
     ),
   }));

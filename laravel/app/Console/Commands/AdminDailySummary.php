@@ -99,7 +99,12 @@ class AdminDailySummary extends Command
             ->map(fn ($r) => ['id' => $r->id, 'name' => $r->name, 'email' => $r->email, 'attempts' => (int) $r->attempts, 'ips' => (int) $r->ips])->all();
         $blocked = DB::table('activity_log')->where('action', 'account.sign_in_blocked')->whereBetween('created_at', [$from, $to])->count();
 
+        $receipts = DB::table('payment_receipts as r')->leftJoin('onlinestores as s', 's.id', '=', 'r.onlinestore_id')
+            ->where('r.status', 'pending')->orderBy('r.created_at')->limit(20)->get(['r.id', 'r.amount', 'r.months', 's.id as store_id', 's.name'])
+            ->map(fn ($r) => ['id' => $r->id, 'store_id' => $r->store_id, 'name' => $r->name, 'amount' => (float) $r->amount, 'months' => (int) $r->months])->all();
+
         $action = [
+            'receipts' => $receipts,
             'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),
             'ending' => $ending, 'overdue' => $overdue, 'hidden' => $hidden, 'low_reviews' => $lowReviews,
         ];

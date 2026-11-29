@@ -221,42 +221,7 @@ class StoreApprovalController extends Controller
             return response()->json(['message' => 'Approve the store before recording a payment.'], 422);
         }
 
-        $payment = DB::transaction(function () use ($store, $data, $request) {
-            $from = $store->subscription_ends_at && $store->subscription_ends_at->isFuture()
-                ? $store->subscription_ends_at->copy()
-                : now();
-            $store->subscription_ends_at = $from->addMonthsNoOverflow((int) $data['months'])->endOfDay();
-            $store->subscription_status = 'active';
-            $store->save();
-
-            $owner = $store->user;
-            return Payment::create([
-                'user_id' => $owner?->id ?? $request->user()->id, // the company paying
-                'seller_id' => null,                               // received by rents.ma
-                'onlinestore_id' => $store->id,
-                'transaction_id' => $data['reference'] ?? null,
-                'payment_method' => $data['method'],
-                'name' => $store->name,
-                'email' => $store->email ?: $owner?->email,
-                'amount' => $data['amount'],
-                'fee_amount' => 0,
-                'net_amount' => $data['amount'],
-                'currency' => 'MAD',
-                'status' => 'succeeded',
-                'admin_status' => 'approved',
-                'payable_type' => Onlinestore::class,
-                'payable_id' => $store->id,
-            ]);
-        });
-
-        $to = $store->email ?: optional($store->user)->email;
-        if ($to) {
-            try {
-                Mail::to($to)->send(new SubscriptionMail($store->fresh(), 'paid', $payment));
-            } catch (\Throwable $e) {
-                Log::warning('Subscription payment mail failed', ['store' => $store->id, 'error' => $e->getMessage()]);
-            }
-        }
+        $payment = \App\Support\SubscriptionPayments::record($store, $data, $request->user());
 
         return response()->json(['data' => ['type' => 'stores', 'id' => (string) $store->id, 'attributes' => [
             'subscription_status' => $store->subscription_status,

@@ -28,6 +28,7 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { fDh, fDay } from './status';
 import { ExportButton } from './export-button';
+import { ReceiptsToConfirm } from './receipts-to-confirm';
 
 // Subscription payments recorded on rents.ma (GET admin/payments), with the last 12 months.
 
@@ -70,6 +71,8 @@ export function PaymentsView() {
           />
         </Stack>
       </Stack>
+
+      <ReceiptsToConfirm />
 
       <Card sx={{ mb: 3 }}>
         <CardHeader title={`Last 12 months · ${fDh(months.reduce((t, m) => t + m.amount, 0))}`} subheader={`All time: ${fDh(meta.total_amount)}`} />

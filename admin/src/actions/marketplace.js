@@ -197,10 +197,10 @@ export async function reviewDocument(id, body) {
 }
 
 /** Open a private document in a new tab (fetched with the admin's token, never a public link). */
-export async function openDocument(id) {
+export async function openDocument(id, path = endpoints.admin.documentFile(id)) {
   const tab = window.open('', '_blank');
   try {
-    const res = await axios.get(endpoints.admin.documentFile(id), { responseType: 'blob' });
+    const res = await axios.get(path, { responseType: 'blob' });
     const url = URL.createObjectURL(res.data);
     if (tab) tab.location.href = url;
     else window.location.href = url;
@@ -209,4 +209,26 @@ export async function openDocument(id) {
     if (tab) tab.close();
     throw e;
   }
+}
+
+// ----------------------------------------------------------------------
+// Payment receipts declared by companies (admin/payment-receipts)
+
+export function useReceipts(status = 'pending') {
+  const { data, isLoading, error } = useSWR(`${endpoints.admin.receipts}?status=${status}`, fetcher, swrOptions);
+  return useMemo(() => ({ receipts: data?.data || [], pending: data?.meta?.pending ?? 0, loading: isLoading, error }), [data, isLoading, error]);
+}
+
+export const openReceipt = (id) => openDocument(id, endpoints.admin.receiptFile(id));
+
+export async function confirmReceipt(id, body = {}) {
+  const res = await axios.post(endpoints.admin.confirmReceipt(id), body);
+  await refreshAll();
+  return res.data;
+}
+
+export async function rejectReceipt(id, reason) {
+  const res = await axios.post(endpoints.admin.rejectReceipt(id), { reason });
+  await refreshAll();
+  return res.data;
 }
