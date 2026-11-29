@@ -95,4 +95,16 @@ class AdminDailySummaryTest extends RentsTestCase
         $body = $this->api('GET', 'admin/settings', [], $admin)->json('data');
         $this->api('PUT', 'admin/settings', array_merge($body, ['daily_summary' => false]), $admin)->assertOk()->assertJsonPath('data.daily_summary', false);
     }
+
+    public function test_documents_waiting_for_review_are_listed(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'), ['name' => 'Summary Docs Store', 'admin_status' => Onlinestore::PENDING, 'approved_at' => null]);
+        DB::table('store_documents')->insert(['onlinestore_id' => $store->id, 'type' => 'rc', 'path' => 'private/x.pdf', 'status' => 'pending', 'created_at' => now(), 'updated_at' => now()]);
+
+        $s = AdminDailySummary::build($this->quietDay());
+
+        $row = collect($s['action']['documents'])->firstWhere('id', $store->id);
+        $this->assertSame(1, $row['documents']);
+        $this->assertTrue($s['has_content']);
+    }
 }

@@ -49,10 +49,11 @@ class StoreApprovalTest extends RentsTestCase
     public function test_approval_starts_the_free_month_and_makes_listings_public(): void
     {
         $admin = $this->makeUser('super-admin');
-        $store = $this->makeStore($this->makeUser('seller'), [
+        // A new company store reads "free" until approved (column default); its documents are approved
+        $store = $this->makeVerified($this->makeStore($this->makeUser('seller'), [
             'admin_status' => Onlinestore::PENDING, 'approved_at' => null,
             'subscription_status' => 'free', 'subscription_ends_at' => null,
-        ]);
+        ]));
         $listing = $this->makeListing($store);
 
         $this->api('POST', "admin/stores/{$store->id}/approve", [], $admin)->assertOk();

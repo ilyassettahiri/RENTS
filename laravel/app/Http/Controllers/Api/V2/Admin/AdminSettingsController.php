@@ -36,6 +36,7 @@ class AdminSettingsController extends Controller
             'payment_instructions.fr' => 'required|string|max:2000',
             'payment_instructions.en' => 'required|string|max:2000',
             'daily_summary' => 'sometimes|boolean',
+            'verification_reminders' => 'sometimes|boolean',
         ]);
 
         // Plain text (shown in emails and the store app): no HTML
@@ -47,7 +48,8 @@ class AdminSettingsController extends Controller
             'grace_days' => (int) $data['grace_days'],
             'payment_instructions_fr' => $text($data['payment_instructions']['fr']),
             'payment_instructions_en' => $text($data['payment_instructions']['en']),
-        ] + (array_key_exists('daily_summary', $data) ? ['daily_summary' => (bool) $data['daily_summary']] : []), $request->user()->id);
+        ] + (array_key_exists('daily_summary', $data) ? ['daily_summary' => (bool) $data['daily_summary']] : [])
+          + (array_key_exists('verification_reminders', $data) ? ['verification_reminders' => (bool) $data['verification_reminders']] : []), $request->user()->id);
         \App\Support\Activity::log('settings.updated', ['subject_type' => 'settings', 'details' => [
             'price' => (int) $data['price'], 'trial_days' => (int) $data['trial_days'], 'grace_days' => (int) $data['grace_days'],
         ]]);

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
  */
 class SubscriptionSettings
 {
-    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en', 'daily_summary'];
+    public const KEYS = ['price', 'trial_days', 'grace_days', 'payment_instructions_fr', 'payment_instructions_en', 'daily_summary', 'verification_reminders'];
 
     private ?array $saved = null;
 
@@ -43,6 +43,12 @@ class SubscriptionSettings
         return (bool) $this->value('daily_summary', true);
     }
 
+    /** Automatic reminders to companies that haven't finished verification (verification:remind). */
+    public function verificationReminders(): bool
+    {
+        return (bool) $this->value('verification_reminders', true);
+    }
+
     public function paymentInstructions(string $lang): string
     {
         $lang = $lang === 'fr' ? 'fr' : 'en';
@@ -59,6 +65,7 @@ class SubscriptionSettings
             'grace_days' => $this->graceDays(),
             'payment_instructions' => ['fr' => $this->paymentInstructions('fr'), 'en' => $this->paymentInstructions('en')],
             'daily_summary' => $this->dailySummary(),
+            'verification_reminders' => $this->verificationReminders(),
         ];
     }
 

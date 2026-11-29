@@ -71,6 +71,7 @@ const T = {
   'verification.document_approved': (d) => `Approved document: ${DOC_LABEL[d?.document] || d?.document}`,
   'verification.document_rejected': (d) => `Refused document: ${DOC_LABEL[d?.document] || d?.document}${d?.reason ? `: “${d.reason}”` : ''}`,
   'verification.submitted': () => 'Sent the company application for review',
+  'verification.reminder_sent': (d) => `Reminder sent: ${d?.missing || 0} item(s) missing in the verification`,
   'verification.terms_accepted': (d) => `Accepted the partner terms (version ${d?.version || ''})`,
   'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
 };

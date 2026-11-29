@@ -144,7 +144,15 @@ class StoreVerificationTest extends RentsTestCase
         $id = DB::table('store_documents')->where('onlinestore_id', $store->id)->value('id');
         $this->api('PATCH', "admin/store-documents/{$id}", ['status' => 'approved'], $seller)->assertForbidden();
 
-        $owner = $this->makeStore($this->makeUser('seller'), ['admin_status' => Onlinestore::PENDING, 'approved_at' => null, 'subscription_status' => Onlinestore::FREE, 'subscription_ends_at' => null]);
-        $this->api('POST', "admin/stores/{$owner->id}/approve", [], $this->makeUser('super-admin'))->assertOk();
+        $admin = $this->makeUser('super-admin');
+        // rents.ma's own stores: free and already approved
+        $owner = $this->makeStore($this->makeUser('seller'), ['subscription_status' => Onlinestore::FREE, 'subscription_ends_at' => null]);
+        $this->assertTrue($this->api('GET', "admin/stores/{$owner->id}/verification", [], $admin)->json('data.exempt'));
+
+        // A new company store also reads "free" (column default) while it waits: NOT exempt
+        $newCompany = $this->makeUser('seller');
+        $pending = $this->makeStore($newCompany, ['admin_status' => Onlinestore::PENDING, 'approved_at' => null, 'subscription_status' => Onlinestore::FREE, 'subscription_ends_at' => null]);
+        $this->assertFalse($this->api('GET', 'my-verification', [], $newCompany)->json('data.exempt'));
+        $this->api('POST', "admin/stores/{$pending->id}/approve", [], $admin)->assertStatus(422);
     }
 }

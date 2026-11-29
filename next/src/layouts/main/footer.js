@@ -115,7 +115,7 @@ export default function Footer() {
             <h2 className={styles.heading}>{t('Contact Information') || 'Contact Information'}</h2>
 
             <div className={styles.contact}>
-              <p className={styles.company}>RENTS S.A.R.L</p>
+              <p className={styles.company}>RENTS SARL AU</p>
 
               <div className={`${styles.contactRow} ${styles.contactRowTop}`}>
                 <span className={styles.iconBox}>
@@ -149,7 +149,7 @@ export default function Footer() {
         <hr className={styles.divider} />
 
         <p className={styles.copyright}>
-          © {currentYear} RENTS S.A.R.L. {t('allRightsReserved') || 'All rights reserved.'}
+          © {currentYear} RENTS SARL AU. {t('allRightsReserved') || 'All rights reserved.'}
         </p>
       </div>
     </footer>

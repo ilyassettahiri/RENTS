@@ -34,9 +34,14 @@ class StoreVerification
         return config('filesystems.documents_disk', 'spaces');
     }
 
+    /**
+     * rents.ma's own stores: free AND already approved (they are approved when created). A new
+     * company store also reads "free" while it waits for review (the column's default), so a
+     * store that was never approved is never exempt: it must send its documents.
+     */
     public static function exempt(Onlinestore $store): bool
     {
-        return $store->subscription_status === Onlinestore::FREE;
+        return $store->subscription_status === Onlinestore::FREE && $store->approved_at !== null;
     }
 
     /**

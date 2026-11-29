@@ -103,7 +103,14 @@ class AdminDailySummary extends Command
             ->where('r.status', 'pending')->orderBy('r.created_at')->limit(20)->get(['r.id', 'r.amount', 'r.months', 's.id as store_id', 's.name'])
             ->map(fn ($r) => ['id' => $r->id, 'store_id' => $r->store_id, 'name' => $r->name, 'amount' => (float) $r->amount, 'months' => (int) $r->months])->all();
 
+        // Companies whose documents wait for review (at least one document still pending)
+        $toReview = DB::table('store_documents as d')->join('onlinestores as s', 's.id', '=', 'd.onlinestore_id')
+            ->where('d.status', 'pending')->groupBy('s.id', 's.name')
+            ->selectRaw('s.id, s.name, count(*) as documents, min(d.created_at) as since')->orderBy('since')->limit(20)->get()
+            ->map(fn ($r) => ['id' => $r->id, 'name' => $r->name, 'documents' => (int) $r->documents, 'since' => substr((string) $r->since, 0, 10)])->all();
+
         $action = [
+            'documents' => $toReview,
             'receipts' => $receipts,
             'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),
             'ending' => $ending, 'overdue' => $overdue, 'hidden' => $hidden, 'low_reviews' => $lowReviews,

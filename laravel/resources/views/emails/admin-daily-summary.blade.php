@@ -118,8 +118,11 @@
             <h2 style="margin-top:0;">{{ $tr('Daily summary', 'Résumé du jour') }}</h2>
             <p class="muted">{{ \Illuminate\Support\Carbon::parse($summary['day'])->locale($fr ? 'fr' : 'en')->translatedFormat('l j F Y') }}</p>
 
-            @if(count($a['receipts'] ?? []) || count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']))
+            @if(count($a['documents'] ?? []) || count($a['receipts'] ?? []) || count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']))
             <div class="section">{{ $tr('Needs action', 'À traiter') }}</div>
+            @foreach($a['documents'] ?? [] as $d)
+                <div class="item">{{ $tr('Documents to review:', 'Documents à vérifier :') }} <a href="{{ $admin }}/companies/{{ $d['id'] }}/">{{ $d['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $d['documents'] }} {{ $tr('document(s)', 'document(s)') }} · {{ $tr('since', 'depuis le') }} {{ $d['since'] }}</span></div>
+            @endforeach
             @foreach($a['receipts'] ?? [] as $r)
                 <div class="item">{{ $tr('Payment to confirm:', 'Paiement à confirmer :') }} <a href="{{ $admin }}/payments/">{{ $r['name'] }}</a> <span class="muted">{{ $dh($r['amount']) }} · {{ $r['months'] }} {{ $tr('month(s)', 'mois') }}</span></div>
             @endforeach

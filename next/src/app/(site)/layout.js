@@ -78,7 +78,7 @@ const siteSchema = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: 'RENTS.ma',
-      legalName: 'RENTS S.A.R.L',
+      legalName: 'RENTS SARL AU',
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',

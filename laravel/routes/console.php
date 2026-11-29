@@ -43,3 +43,6 @@ Schedule::command('activity:prune')->dailyAt('03:45');
 
 // Morning summary email to the rents.ma team (switch in admin.rents.ma > Settings)
 Schedule::command('admin:daily-summary')->dailyAt('08:30')->withoutOverlapping();
+
+// Reminders to companies that haven't finished their verification (switch in admin Settings)
+Schedule::command('verification:remind')->dailyAt('10:00')->withoutOverlapping();

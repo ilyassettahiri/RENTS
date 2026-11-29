@@ -36,6 +36,7 @@ function toForm(s) {
     fr: s.payment_instructions.fr || '',
     en: s.payment_instructions.en || '',
     daily_summary: s.daily_summary !== false,
+    verification_reminders: s.verification_reminders !== false,
   };
 }
 
@@ -90,6 +91,7 @@ export function SettingsView() {
         grace_days: Number(form.grace_days),
         payment_instructions: { fr: form.fr, en: form.en },
         daily_summary: form.daily_summary,
+        verification_reminders: form.verification_reminders,
       });
       toast.success('Settings saved');
       setConfirm(false);
@@ -149,6 +151,14 @@ export function SettingsView() {
           />
           <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
             Every morning at 08:30, to the rents.ma team: companies waiting for review, unpaid subscriptions, bad reviews, yesterday&apos;s bookings and sign-ups, and suspicious sign-ins. Not sent on a quiet day.
+          </Typography>
+          <FormControlLabel
+            sx={{ mt: 2 }}
+            control={<Switch checked={form.verification_reminders} onChange={(e) => setForm({ ...form, verification_reminders: e.target.checked })} />}
+            label="Verification reminders to companies"
+          />
+          <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
+            Companies that haven&apos;t finished their verification get a reminder 2, 5 and 10 days after their last change (3 at most), listing what is missing. Not sent to companies waiting for your review.
           </Typography>
         </Box>
       </Card>
