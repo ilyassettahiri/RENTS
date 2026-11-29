@@ -93,6 +93,11 @@ const config = {
     '/callback',
     '/verification',
     '/*/verification',
+    // Partner terms: 404 until the blanks in src/sections/legal/partner-terms-content.js are
+    // filled. Remove these three lines once the terms are published.
+    '/partners/terms',
+    '/fr/partners/terms',
+    '/en/partners/terms',
     // Reported as static by Next.js but already listed by additionalPaths (with hreflang, and the
     // section hubs only when they have listings). The auto copies listed /en and /fr twice and kept
     // /en/tours and /fr/tours in the sitemap with no tour listed at all.
