@@ -55,6 +55,7 @@ export function ActivityList({ user, store, filters: showFilters = false, compac
             <MenuItem value="customer">Customers</MenuItem>
             <MenuItem value="seller">Sellers</MenuItem>
             <MenuItem value="super-admin">rents.ma team</MenuItem>
+            <MenuItem value="guest">Sign-in attempts</MenuItem>
             <MenuItem value="system">System / guests</MenuItem>
           </TextField>
           <TextField size="small" type="date" label="From" value={from} onChange={reset(setFrom)} InputLabelProps={{ shrink: true }} />
@@ -79,7 +80,7 @@ export function ActivityList({ user, store, filters: showFilters = false, compac
                 <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
                   <Label color={role_.color}>{role_.label}</Label>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    {r.actor.name || (r.actor.role === 'system' ? 'Automatic or guest' : '—')}
+                    {r.actor.name || ({ system: 'Automatic or guest', guest: 'Someone not signed in' }[r.actor.role] || '—')}
                     {r.target && r.target.id !== r.actor.id ? ` · about ${r.target.name || `account #${r.target.id}`}` : ''}
                   </Typography>
                   {r.store && !store && (

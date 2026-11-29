@@ -27,7 +27,7 @@ class AdminActivityController extends Controller
             'user' => 'nullable|integer',
             'store' => 'nullable|integer',
             'type' => 'nullable|in:' . implode(',', self::TYPES),
-            'role' => 'nullable|in:super-admin,seller,customer,system',
+            'role' => 'nullable|in:super-admin,seller,customer,system,guest',
             'from' => 'nullable|date',
             'to' => 'nullable|date',
             'page' => 'nullable|integer|min:1',

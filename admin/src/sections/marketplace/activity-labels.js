@@ -22,6 +22,8 @@ export function changesText(details) {
 const T = {
   'account.created': () => 'Created an account',
   'account.signed_in': () => 'Signed in',
+  'account.sign_in_failed': () => 'Failed sign-in (wrong password)',
+  'account.sign_in_blocked': () => 'Tried to sign in while suspended',
   'account.updated': (d) => `Updated their profile (${changesText(d)})`,
   'account.email_changed': () => 'Changed the account email',
   'account.password_changed': () => 'Changed the password',
@@ -68,6 +70,7 @@ export const ROLE = {
   seller: { label: 'Seller', color: 'info' },
   customer: { label: 'Customer', color: 'secondary' },
   system: { label: 'System', color: 'default' },
+  guest: { label: 'Not signed in', color: 'warning' },
 };
 
 export const TYPE_LABEL = {

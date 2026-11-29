@@ -24,6 +24,11 @@ class LoginController extends Controller
 
         // 2. Verify user exists and credentials are correct
         if (!$user || !Hash::check($request->password, $user->password)) {
+            // Wrong password on an existing account (unknown emails are refused earlier): kept in the
+            // activity history with the IP, so repeated attempts on an account can be seen
+            if ($user) {
+                \App\Support\Activity::log('account.sign_in_failed', ['subject_type' => 'user', 'subject_id' => $user->id, 'target_user_id' => $user->id, 'actor_role' => 'guest']);
+            }
             return response()->json([
                 'message' => 'Invalid email or password credentials.'
             ], Response::HTTP_BAD_REQUEST);
@@ -31,6 +36,7 @@ class LoginController extends Controller
 
         // Suspended / banned by rents.ma (admin dashboard): no sign-in
         if ($user->isBlocked()) {
+            \App\Support\Activity::log('account.sign_in_blocked', ['subject_type' => 'user', 'subject_id' => $user->id, 'target_user_id' => $user->id, 'actor_role' => 'guest']);
             return response()->json([
                 'message' => 'This account is suspended. Please contact the rents.ma team.',
             ], Response::HTTP_FORBIDDEN);

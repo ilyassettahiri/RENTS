@@ -39,6 +39,27 @@ class ActivityLogTest extends RentsTestCase
         $this->assertNotNull($row->ip);
     }
 
+    public function test_failed_and_blocked_sign_ins_are_recorded(): void
+    {
+        $user = $this->makeUser('seller', ['email' => 'activity-failed@test.local']);
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/v2/loginseller', ['email' => 'activity-failed@test.local', 'password' => 'wrong'])->assertStatus(400);
+        $row = $this->last('account.sign_in_failed', ['target_user_id' => $user->id]);
+        $this->assertNotNull($row);
+        $this->assertSame('guest', $row->actor_role);
+        $this->assertNull($row->user_id);
+        $this->assertNotNull($row->ip);
+        $this->assertStringNotContainsString('wrong', (string) $row->details, 'the tried password is never kept');
+
+        DB::table('users')->where('id', $user->id)->update(['status' => 'suspended']);
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/v2/login', ['email' => 'activity-failed@test.local', 'password' => 'x'])->assertForbidden();
+        $this->assertNotNull($this->last('account.sign_in_blocked', ['target_user_id' => $user->id]));
+
+        $guests = collect($this->api('GET', 'admin/activity?role=guest&user=' . $user->id, [], $this->makeUser('super-admin'))->assertOk()->json('data'));
+        $this->assertEqualsCanonicalizing(['account.sign_in_failed', 'account.sign_in_blocked'], $guests->pluck('action')->unique()->values()->all());
+    }
+
     public function test_listing_and_booking_changes_are_recorded_with_who_and_what(): void
     {
         $seller = $this->makeUser('seller');

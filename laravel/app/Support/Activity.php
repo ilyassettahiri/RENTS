@@ -46,7 +46,7 @@ class Activity
             }
             ActivityLog::create([
                 'user_id' => $actor?->id,
-                'actor_role' => $role ?? ($actor ? null : 'system'),
+                'actor_role' => $attributes['actor_role'] ?? $role ?? ($actor ? null : 'system'),
                 'action' => $action,
                 'subject_type' => $attributes['subject_type'] ?? null,
                 'subject_id' => $attributes['subject_id'] ?? null,
