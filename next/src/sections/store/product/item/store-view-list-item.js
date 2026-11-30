@@ -19,7 +19,7 @@ import { paths as getPaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import Image from 'src/components/image';
 import useAuthDialog from 'src/hooks/use-authdialog';
-import CrudService from 'src/services/cruds-service';
+import { useFavorite } from 'src/context/favorites';
 import TextMaxLine from 'src/components/text-max-line';
 import ProductPrice from 'src/sections/store/common/product-price';
 
@@ -51,7 +51,7 @@ export default function StoreViewListItem({ product, ...other }) {
     STORE_CATEGORIES.find((c) => c.value === category)?.label || category || ''
   );
 
-  const [favorite, setFavorite] = useState(!!is_favorited);
+  const { favorite, toggle: toggleFavorite } = useFavorite('listing', id, category, is_favorited);
 
   const getHref = () => {
     if (category === 'services') {
@@ -72,22 +72,8 @@ export default function StoreViewListItem({ product, ...other }) {
 
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        setFavorite((prev) => !prev);
-        const response = await CrudService.createFavorite(category, id);
-        setFavorite(!!response.favorite);
-      } catch (error) {
-        setFavorite((prev) => !prev);
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, id]);
+  const handleChangeFavorite = useCallback(() => requireAuth(toggleFavorite), [requireAuth, toggleFavorite]);
 
-  useEffect(() => {
-    setFavorite(!!is_favorited);
-  }, [is_favorited]);
 
   return (
     <>

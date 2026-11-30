@@ -8,6 +8,7 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useFavorite } from 'src/context/favorites';
 
 import { waLink } from 'src/utils/whatsapp';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
@@ -15,7 +16,6 @@ import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
 import { inCityFr, CATEGORIES, PLURAL_TO_SINGULAR } from 'src/utils/listing-seo';
 
 import { useGuidePrice } from 'src/context/currency';
-import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 
 import BundleIcon from 'src/components/iconify/bundle-icon';
@@ -107,25 +107,11 @@ export default function ListingsItem({ tour }) {
   const photoCount = Math.max(images.length, 1);
 
   // ---- Favourite ----
-  const [favorite, setFavorite] = useState(!!is_favorited);
+  // Shared favourites of the signed-in traveller (src/context/favorites.js)
+  const { favorite, toggle: toggleFavorite } = useFavorite('listing', id, category, is_favorited);
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  useEffect(() => {
-    setFavorite(!!is_favorited);
-  }, [is_favorited]);
-
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        setFavorite((prev) => !prev);
-        const response = await CrudService.createFavorite(category, id);
-        setFavorite(!!response.favorite);
-      } catch (error) {
-        setFavorite((prev) => !prev);
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, id]);
+  const handleChangeFavorite = useCallback(() => requireAuth(toggleFavorite), [requireAuth, toggleFavorite]);
 
   // ---- Call box ----
   const [callOpen, setCallOpen] = useState(false);

@@ -3,7 +3,7 @@
 import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -22,12 +22,12 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useFavorite } from 'src/context/favorites';
 
 import { waLink } from 'src/utils/whatsapp';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
-import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 
 import Image from 'src/components/image';
@@ -93,8 +93,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
   const router = useRouter();
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  const isFavorite = favorites.includes(id);
-  const [favorite, setFavorite] = useState(isFavorite);
+  const { favorite, toggle: toggleFavorite } = useFavorite('store', id, null, favorites.includes(id));
   const [opencall, setOpencall] = useState(null);
 
   const year = dayjs(created_at).format('YYYY');
@@ -107,21 +106,14 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
     setOpencall(null);
   }, []);
 
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        const response = await CrudService.createFavoriteStore(id);
-        setFavorite(response.favorite);
-        onFavoriteToggle(id, response.favorite);
-      } catch (error) {
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, id, onFavoriteToggle]);
+  const handleChangeFavorite = useCallback(
+    () => requireAuth(async () => {
+      await toggleFavorite();
+      onFavoriteToggle?.(id, !favorite);
+    }),
+    [requireAuth, toggleFavorite, onFavoriteToggle, id, favorite]
+  );
 
-  useEffect(() => {
-    setFavorite(isFavorite);
-  }, [isFavorite]);
 
   return (
     <>

@@ -28,7 +28,6 @@ class FavoriteController extends Controller
             ->where('user_id', $authuser->id)
             ->get();
 
-        $favoriteIds = $favorites->pluck('listing_id')->toArray();
 
         $favoritelistingsData = $favorites->map(function ($favorite) {
             $listing = $favorite->listing;
@@ -74,6 +73,8 @@ class FavoriteController extends Controller
                 ],
             ];
         })->filter()->values();
+        // Only listings that are online (the route's public.listings scope leaves the others out)
+        $favoriteIds = $favoritelistingsData->pluck('attributes.id')->all();
 
         return response()->json([
             'data'      => $favoritelistingsData,
@@ -136,7 +137,6 @@ class FavoriteController extends Controller
             ->where('user_id', $authuser->id)
             ->get();
 
-        $favoriteIds = $favorites->pluck('onlinestore_id')->filter()->values()->toArray();
 
         $favoritelistingsData = $favorites->map(function ($favorite) {
             $onlineStore = $favorite->onlinestore;
@@ -160,6 +160,8 @@ class FavoriteController extends Controller
                 ],
             ];
         })->filter()->values();
+        // Only stores that are online (the route's public.listings scope: approved, subscription live)
+        $favoriteIds = $favoritelistingsData->pluck('attributes.id')->all();
 
         return response()->json([
             'data'      => $favoritelistingsData,

@@ -21,6 +21,7 @@ import Itenirary from 'src/sections/listing-page/itenirary';
 
 
 import ListingForm from 'src/sections/listing-page/listing-form';
+import BookingTrust from 'src/sections/components/why-rents/booking-trust';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
 import ListingBreadcrumbs from 'src/sections/listing-page/listing-breadcrumbs';
@@ -228,6 +229,7 @@ export default function ServicePageView({ params, serviceData: serverData}) {
 
                       <Box sx={{ display: { xs: 'block', md: 'none' }, my: 10 }}>
                         <ListingForm tour={serviceData.data} />
+                        <BookingTrust tour={serviceData.data} />
                       </Box>
 
 
@@ -269,6 +271,7 @@ export default function ServicePageView({ params, serviceData: serverData}) {
                     {/* RIGHT SIDEBAR COLUMN (Form shown ONLY on Desktop) */}
                     <Grid item xs={12} md={5} lg={4} sx={{ display: { xs: 'none', md: 'block' } }}>
                       <ListingForm tour={serviceData.data} />
+                        <BookingTrust tour={serviceData.data} />
                     </Grid>
 
 

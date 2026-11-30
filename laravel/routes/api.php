@@ -396,8 +396,11 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Favorites Mechanics
     Route::post('favorite/{category}/{id}', [FavoriteController::class, 'createFavorite']);
     Route::post('favoritestore/{id}', [FavoriteController::class, 'createFavoriteStore']);
-    Route::get('/favorites', [FavoriteController::class, 'getFavorites']);
-    Route::get('/favoritestores', [FavoriteController::class, 'getFavoritestore']);
+    // The Wishlist lists only what is online (same rule as search and store pages): a listing of a
+    // suspended, unpaid or unapproved company, or a paused listing, left a link that opened a 404.
+    // The favourite itself is kept and shows again when the listing is back online.
+    Route::get('/favorites', [FavoriteController::class, 'getFavorites'])->middleware('public.listings');
+    Route::get('/favoritestores', [FavoriteController::class, 'getFavoritestore'])->middleware('public.listings');
 
     // Real-Time Chat Engine
     Route::get('chat/conversations', [MessageFrontController::class, 'getConversations']);

@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -26,6 +26,7 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useFavorite } from 'src/context/favorites';
 
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
@@ -33,7 +34,6 @@ import { waLink, chosenListingDates } from 'src/utils/whatsapp';
 
 import StoreIcon from 'src/assets/icons/StoreIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
-import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
@@ -96,7 +96,7 @@ export default function ListingHeader({ tour, seller }) {
     verified: sellerVerified,
   } = seller;
 
-  const [favorite, setFavorite] = useState(is_favorited);
+  const { favorite, toggle: toggleFavorite } = useFavorite('listing', id, category, is_favorited);
   const [opencall, setOpencall] = useState(null);
 
   const { t, currentLang } = useTranslate();
@@ -147,22 +147,8 @@ export default function ListingHeader({ tour, seller }) {
     }
   }, [title, t]);
 
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        setFavorite((prev) => !prev);
-        const response = await CrudService.createFavorite(category, id);
-        setFavorite(!!response.favorite);
-      } catch (error) {
-        setFavorite((prev) => !prev);
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, id]);
+  const handleChangeFavorite = useCallback(() => requireAuth(toggleFavorite), [requireAuth, toggleFavorite]);
 
-  useEffect(() => {
-    setFavorite(is_favorited);
-  }, [is_favorited]);
 
   return (
     <Stack spacing={3} sx={{ pb: 1 }}>

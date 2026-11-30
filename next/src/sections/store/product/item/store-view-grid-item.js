@@ -2,18 +2,18 @@
 
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useFavorite } from 'src/context/favorites';
 
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
 
 import { useGuidePrice } from 'src/context/currency';
-import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { STORE_CATEGORIES } from 'src/sections/business-list/storeFilters';
@@ -143,25 +143,10 @@ export default function StoreViewGridItem({ product }) {
   const firstPhoto = images[0]?.picturesmall;
 
   // ---- Favourite ----
-  const [favorite, setFavorite] = useState(!!is_favorited);
+  const { favorite, toggle: toggleFavorite } = useFavorite('listing', id, category, is_favorited);
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  useEffect(() => {
-    setFavorite(!!is_favorited);
-  }, [is_favorited]);
-
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        setFavorite((prev) => !prev);
-        const response = await CrudService.createFavorite(category, id);
-        setFavorite(!!response.favorite);
-      } catch (error) {
-        setFavorite((prev) => !prev);
-        console.error('Failed to update favorite:', error);
-      }
-    });
-  }, [requireAuth, category, id]);
+  const handleChangeFavorite = useCallback(() => requireAuth(toggleFavorite), [requireAuth, toggleFavorite]);
 
   return (
     <>

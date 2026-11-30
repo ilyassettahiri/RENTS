@@ -8,12 +8,12 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
+import { useFavorite } from 'src/context/favorites';
 
 import { waLink } from 'src/utils/whatsapp';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
-import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
@@ -61,25 +61,10 @@ export default function StoreHero({ StoreData }) {
   const ratingLabel = Number.isInteger(average_rating) ? `${average_rating}.0` : average_rating;
 
   // ---- Favourite ----
-  const [isFavorited, setIsFavorited] = useState(!!is_favorited);
+  const { favorite: isFavorited, toggle: toggleFavorite } = useFavorite('store', id, null, is_favorited);
   const { requireAuth, loginDialogOpen, handleLoginDialogClose } = useAuthDialog();
 
-  useEffect(() => {
-    setIsFavorited(!!is_favorited);
-  }, [is_favorited]);
-
-  const handleChangeFavorite = useCallback(() => {
-    requireAuth(async () => {
-      try {
-        setIsFavorited((prev) => !prev);
-        const response = await CrudService.createFavoriteStore(id);
-        setIsFavorited(!!response.favorite);
-      } catch (error) {
-        setIsFavorited((prev) => !prev);
-        console.error('Failed to update store favorite:', error);
-      }
-    });
-  }, [requireAuth, id]);
+  const handleChangeFavorite = useCallback(() => requireAuth(toggleFavorite), [requireAuth, toggleFavorite]);
 
   // ---- Panels (phone number, location, share): one open at a time ----
   const [panel, setPanel] = useState(null);
