@@ -81,6 +81,23 @@ class PopularityTest extends RentsTestCase
         }
     }
 
+    public function test_activities_tours_and_services_list_the_most_saved_first(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'));
+        foreach (['activities' => ['activitie/search', 'searchactivitie/tamraght'], 'tours' => ['tour/search', 'searchtour/tamraght'], 'services' => ['service/search', 'searchservice/tamraght']] as $category => $endpoints) {
+            $older = $this->makeListing($store, ['category' => $category, 'city' => 'Tamraght', 'created_at' => now()->subMonth()]);
+            $newer = $this->makeListing($store, ['category' => $category, 'city' => 'Tamraght']);
+            $this->save($older, 2);
+            foreach ($endpoints as $endpoint) {
+                Cache::flush();
+                $data = collect($this->api('GET', "{$endpoint}?page=1")->assertOk()->json('data'));
+                $ids = $data->pluck('id')->map(fn ($id) => (int) $id)->all();
+                $this->assertLessThan(array_search($newer->id, $ids), array_search($older->id, $ids), "{$endpoint}: most saved first");
+                $this->assertSame(2, $data->first(fn ($l) => (int) $l['id'] === $older->id)['attributes']['saves']);
+            }
+        }
+    }
+
     public function test_an_offline_listing_is_not_featured(): void
     {
         $store = $this->makeStore($this->makeUser('seller'));

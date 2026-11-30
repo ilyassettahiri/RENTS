@@ -51,7 +51,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 
 // Cards render on the server so visitors and Google see the listings in the first HTML
 // (before, ssr:false sent only 8 grey placeholder boxes). Same as the homepage and category pages.
-import ListingList from 'src/sections/components/listings/list/listings-list';
+import FilteredListings from 'src/sections/components/listings/filtered-listings';
 import Button from '@mui/material/Button';
 import SectionEmptyState from 'src/sections/components/listings/list/section-empty-state';
 
@@ -357,57 +357,16 @@ export default function ServicesListViewCity({ listingData, params, heroTitle })
 
 
 
-                        <Stack direction="row" justifyContent="space-between" sx={{ py: 5  }}>
-                          {/* left side: filter button + counts */}
-                          <Stack direction="row" alignItems="center" spacing={2}>
-                            <ProductFilters
-                              filters={filters}
-                              canReset={canReset}
-                              open={openFilters.value}
-                              onOpen={openFilters.onTrue}
-                              onClose={openFilters.onFalse}
-                              options={opts}
-                              resultCount={dataFiltered.length}
-                            />
-
-                          </Stack>
-
-                          {/* right side: sort dropdown */}
-                          <Stack alignItems="flex-end" spacing={2}>
-                            <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-                          </Stack>
-                        </Stack>
-
-
-
-
-
-
-                    <Stack direction="row" justifyContent="space-between" >
-                      <Stack spacing={2.5} sx={{ mb: 2 }}>
-                        {canReset && renderResults}
-                      </Stack>
-
-
-                    </Stack>
-
-
-
-
-                    {!isLoading  && (notFound || productsEmpty) && renderNotFound}
-
-
-
-
-
-
-
-
-                  <ListingList tours={dataFiltered} loading={isLoading}
-
-                  pagination={initialData?.pagination}
-                      onPageChange={setCurrentPage}
-                  />
+                        {/* Filters, sort and list: same as the stores page (filtered-listings.js) */}
+                        <FilteredListings
+                          listings={services}
+                          loading={isLoading}
+                          pagination={initialData?.pagination}
+                          onPageChange={setCurrentPage}
+                          fetchPage={(page) => CrudService.getSearchServiceCity(city, getsearchKeyword, page)}
+                          queryKey={['services', city, getsearchKeyword, isLoggedIn]}
+                          emptyState={<SectionEmptyState title={translate('No services listed yet')} keyword={getsearchKeyword} allLabel={translate('See all services')} />}
+                        />
                 </Container>
 
     </>

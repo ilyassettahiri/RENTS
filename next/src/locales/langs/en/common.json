@@ -256,5 +256,8 @@
   "Only my saved listings": "Only my saved listings",
   "Top rated": "Top rated",
   "{{count}} rentals_one": "{{count}} rental",
-  "{{count}} rentals_other": "{{count}} rentals"
+  "{{count}} rentals_other": "{{count}} rentals",
+  "{{count}} results_one": "{{count}} result",
+  "{{count}} results_other": "{{count}} results",
+  "No results match these filters": "No results match these filters"
 }

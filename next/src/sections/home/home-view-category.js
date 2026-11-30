@@ -619,7 +619,7 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
                       {t('Filters')}
                     </Button>
                     <Typography variant="body2" sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'block' } }} noWrap>
-                      {t('{{count}} rentals', { count: dataFiltered.length })}
+                      {t('{{count}} rentals', { count: filtering ? dataFiltered.length : homeData?.pagination?.total ?? dataFiltered.length })}
                     </Typography>
                   </Stack>
 

@@ -137,7 +137,7 @@ class SearchTourController extends JsonApiController
                 $listingsData = $this->executeTourSearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $cacheKey = "search_tours_guest_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v2_guest_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
                     $totalCount = 0;
@@ -181,7 +181,7 @@ class SearchTourController extends JsonApiController
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
                 $safeCity = strtolower($city);
-                $cacheKey = "search_tours_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v2_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
                     $totalCount = 0;
@@ -228,7 +228,15 @@ class SearchTourController extends JsonApiController
                 });
             }
 
-            $query->orderBy('created_at', 'desc');
+            // Most saved by verified travellers first (App\Support\Popularity), then the newest
+
+            $query->select('listings.*', \DB::raw('coalesce(saves.saves, 0) as saves'))
+
+                ->leftJoinSub(\App\Support\Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+
+                ->orderByDesc('saves')
+
+                ->orderBy('listings.created_at', 'desc');
 
             $totalCount = $query->count();
 
@@ -257,6 +265,7 @@ class SearchTourController extends JsonApiController
                         'phone'         => $listing->phone,
                         'averageRating' => round($averageRating, 1),
                         'totalReviews' => $totalReviews,
+                        'saves' => (int) ($listing->saves ?? 0), // travellers who saved it (App\Support\Popularity)
                         'type'          => $listing->type,
                         'category'      => 'tours',
                         'url'           => $listing->url,

@@ -141,7 +141,7 @@ public function getSearchServiceListings(Request $request)
         // 2. If it's a guest, generate a unique cache key based on their search terms and page number
         // Clean up the string to ensure it's safe for cache keys
         $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-        $cacheKey = "search_services_guest_kw_{$safeKeyword}_page_{$page}";
+        $cacheKey = "search_services_v2_guest_kw_{$safeKeyword}_page_{$page}";
 
         // Cache the entire formatted payload data structure for 5-10 minutes (300-600 seconds)
         $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
@@ -191,7 +191,7 @@ public function getSearchServiceCity(Request $request, $city)
     } else {
         $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
         $safeCity = strtolower($city);
-        $cacheKey = "search_services_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+        $cacheKey = "search_services_v2_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
         $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
             $totalCount = 0;
@@ -238,7 +238,15 @@ protected function executeSearchQuery($searchKeyword, $page, $perPage, array $fa
         });
     }
 
-    $query->orderBy('created_at', 'desc');
+    // Most saved by verified travellers first (App\Support\Popularity), then the newest
+
+    $query->select('listings.*', \DB::raw('coalesce(saves.saves, 0) as saves'))
+
+        ->leftJoinSub(\App\Support\Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+
+        ->orderByDesc('saves')
+
+        ->orderBy('listings.created_at', 'desc');
 
     // Get total count before slicing for manual pagination support in arrays
     $totalCount = $query->count();
@@ -269,6 +277,7 @@ protected function executeSearchQuery($searchKeyword, $page, $perPage, array $fa
                 'phone'         => $listing->phone,
                 'averageRating' => round($averageRating, 1),
                 'totalReviews' => $totalReviews,
+                'saves' => (int) ($listing->saves ?? 0), // travellers who saved it (App\Support\Popularity)
                 'type'          => $listing->type,
                 'category'      => 'services',
                 'url'           => $listing->url,

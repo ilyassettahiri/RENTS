@@ -29,7 +29,7 @@ import ServicesHero from 'src/sections/services-list/services-hero';
 
 // Cards render on the server so visitors and Google see the listings in the first HTML
 // (before, ssr:false sent only 8 grey placeholder boxes). Same as the homepage and category pages.
-import ListingList from 'src/sections/components/listings/list/listings-list';
+import FilteredListings from 'src/sections/components/listings/filtered-listings';
 import SectionEmptyState from 'src/sections/components/listings/list/section-empty-state';
 
 
@@ -276,12 +276,16 @@ export default function ActivitiesListView({ listingData, heroTitle }) {
 
 
 
-                <ListingList tours={services} loading={isLoading}
-                emptyState={<SectionEmptyState title={t('No activities listed yet')} keyword={getsearchKeyword} allLabel={t('See all activities')} />}
-
+                <FilteredListings
+                listings={services}
+                loading={isLoading}
                 pagination={initialData?.pagination}
-                    onPageChange={setCurrentPage}
-                />
+                onPageChange={setCurrentPage}
+                fetchPage={(page) => CrudService.getSearchActivitieListings(getsearchKeyword, page)}
+                queryKey={['activities', getsearchKeyword, isLoggedIn]}
+                showCity
+                emptyState={<SectionEmptyState title={t('No activities listed yet')} keyword={getsearchKeyword} allLabel={t('See all activities')} />}
+              />
               </Container>
 
 
