@@ -278,10 +278,11 @@ export default function ThankYouSummary({ reservation }) {
               // The booking already created an account under this email: sign in (back to this
               // booking) or set a password. "Register" failed with "email already taken", the
               // links were always /en and used a returnTo parameter the login page ignores.
-              <Stack direction="row" spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center">
                 <Button
                   color="inherit"
                   size="small"
+                  sx={{ whiteSpace: 'nowrap' }}
                   onClick={() =>
                     router.push(
                       `/${lang}/auth/login?redirect=${encodeURIComponent(`/${lang}/dashboard/reservation-detail/${reservation.id}`)}`
@@ -294,13 +295,16 @@ export default function ThankYouSummary({ reservation }) {
                   color="primary"
                   variant="contained"
                   size="small"
+                  // nowrap: the label overflowed its button in two lines
+                  sx={{ whiteSpace: 'nowrap' }}
                   onClick={() => router.push(`/${lang}/auth/forgot-password`)}
                 >
                   {t('Set your password')}
                 </Button>
               </Stack>
             }
-            sx={{ borderRadius: 2, py: 1 }}
+            // Narrow screens: the buttons go under the text instead of squeezing it
+            sx={{ borderRadius: 2, py: 1, flexWrap: 'wrap', '& .MuiAlert-action': { alignItems: 'center', ml: 'auto', pl: 1 } }}
           >
             <Typography variant="subtitle2" fontWeight="bold">
               {t('Track your reservation')}

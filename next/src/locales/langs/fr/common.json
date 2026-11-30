@@ -841,5 +841,12 @@
   "reviewInviteInvalidText": "Il a peut-être expiré (les liens durent 60 jours). Vous pouvez toujours donner votre avis depuis la page de l'annonce après connexion.",
   "reviewInviteNotYetTitle": "Pas encore",
   "reviewInviteNotYetText": "Vous pourrez donner votre avis une fois votre location commencée.",
-  "reviewInviteFailed": "Votre avis n'a pas pu être envoyé. Réessayez."
+  "reviewInviteFailed": "Votre avis n'a pas pu être envoyé. Réessayez.",
+  "recentlyViewedTitle": "Vus récemment",
+  "recentlyViewedClear": "Effacer",
+  "calendarAdd": "Ajouter au calendrier",
+  "calendarIcs": "Apple / Outlook (.ics)",
+  "calendarBooking": "Réservation RENTS.ma",
+  "calendarCompany": "Loueur",
+  "calendarPayAtPickup": "Paiement au loueur lors de la prise en charge."
 }

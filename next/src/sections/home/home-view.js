@@ -24,6 +24,7 @@ import ListingList from 'src/sections/components/listings/list/listings-list';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
 import HomeHero from './home-hero';
+import RecentlyViewed from './recently-viewed';
 
 
 // Cards render on the server so visitors and Google see the listings in the first HTML
@@ -357,6 +358,9 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
 
               <Stack sx={{ py: 4,   }}/>
+
+              {/* The visitor's recently viewed listings (their browser only) */}
+              <RecentlyViewed />
 
               {/* Most saved by travellers (GET home "popular"): shown once there are at least 4,
                   so a near-empty row never appears */}

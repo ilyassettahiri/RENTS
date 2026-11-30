@@ -22,6 +22,7 @@ import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ThankYouSummarySkeleton from 'src/sections/thank-you/thank-you-summary-skeleton';
 import ThankYouSummary from './thank-you-summary';
+import AddToCalendar from './add-to-calendar';
 
 export default function ThankYouView({ params }) {
   const { checkout_id } = params;
@@ -203,6 +204,19 @@ export default function ThankYouView({ params }) {
         >
           {t('Back Home')}
         </Button>
+
+        {/* Pickup to return in the traveller's calendar (Google / Apple / Outlook) */}
+        {reservationData?.attributes && (
+          <AddToCalendar
+            bookingId={reservationData.id}
+            title={reservationData.attributes.title}
+            start={reservationData.attributes.reservationstart}
+            end={reservationData.attributes.reservationsend}
+            company={reservationData.attributes.seller?.name}
+            phone={reservationData.attributes.seller?.phone}
+            address={reservationData.attributes.seller?.address}
+          />
+        )}
 
         {isAuthenticated ? (
           <Button

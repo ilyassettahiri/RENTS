@@ -277,5 +277,12 @@
   "reviewInviteInvalidText": "It may have expired (links last 60 days). You can still review from the listing page after signing in.",
   "reviewInviteNotYetTitle": "Not yet",
   "reviewInviteNotYetText": "You can review this booking once your rental has started.",
-  "reviewInviteFailed": "Your review could not be sent. Please try again."
+  "reviewInviteFailed": "Your review could not be sent. Please try again.",
+  "recentlyViewedTitle": "Recently viewed",
+  "recentlyViewedClear": "Clear",
+  "calendarAdd": "Add to calendar",
+  "calendarIcs": "Apple / Outlook (.ics)",
+  "calendarBooking": "RENTS.ma booking",
+  "calendarCompany": "Rental company",
+  "calendarPayAtPickup": "Pay the company at pickup."
 }

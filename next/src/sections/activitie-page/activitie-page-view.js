@@ -22,6 +22,7 @@ import Itenirary from 'src/sections/listing-page/itenirary';
 
 
 import ListingForm from 'src/sections/listing-page/listing-form';
+import { rememberListing } from 'src/utils/recently-viewed';
 import BookingTrust from 'src/sections/components/why-rents/booking-trust';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
@@ -83,6 +84,19 @@ export default function ActivitiePageView({ params, serviceData: serverData}) {
 
 
   const { t } = useTranslation();
+
+
+
+  // "Recently viewed" on the home page (this browser only)
+
+
+  useEffect(() => {
+
+
+    if (serviceData?.data?.id) rememberListing(serviceData.data);
+
+
+  }, [serviceData]);
 
 
   const [favorites, setFavorites] = useState(serviceData?.favorites || []);

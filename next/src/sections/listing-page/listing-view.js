@@ -11,6 +11,7 @@ import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 
 import { useFreshDetail } from 'src/hooks/use-fresh-detail';
+import { rememberListing } from 'src/utils/recently-viewed';
 
 import LazyWhenVisible from 'src/components/lazy-when-visible';
 
@@ -60,6 +61,11 @@ export default function ListingView({ params, listingData: serverData}) {
   const { category, url } = params;
 
   const { t } = useTranslation();
+
+  // "Recently viewed" on the home page (this browser only)
+  useEffect(() => {
+    if (serverData?.data?.id) rememberListing(serverData.data);
+  }, [serverData]);
 
   // Link from the "How was your rental?" email (#write-review): the reviews load only when
   // scrolled near, so scroll to their placeholder first; once loaded, the review section opens
