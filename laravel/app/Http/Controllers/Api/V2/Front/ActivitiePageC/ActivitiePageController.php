@@ -101,6 +101,8 @@ class ActivitiePageController extends JsonApiController
                 'picture' => $listing->picture,
                 'id' => $listing->id,
                 'is_favorited' => in_array($listing->id, $favoriteIds),
+                // travellers who saved it (App\Support\Popularity): "Saved by N travellers"
+                'saves' => \App\Support\Popularity::savesFor($listing->id),
 
                 'meta_description'    => $listing->meta_description,
 

@@ -19,6 +19,13 @@ class Popularity
         return self::counted(DB::table('favorites as f'), 'f.listing_id');
     }
 
+    /** Travellers who saved one listing (listing page: "Saved by N travellers"). */
+    public static function savesFor($listingId): int
+    {
+        // first() keeps the count column (value('saves') replaced the select and lost it)
+        return (int) (self::listingSaves()->where('f.listing_id', $listingId)->first()?->saves ?? 0);
+    }
+
     /** onlinestore_id, saves */
     public static function storeSaves()
     {

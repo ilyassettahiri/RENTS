@@ -119,14 +119,14 @@ export default function Footer() {
 
               <div className={`${styles.contactRow} ${styles.contactRowTop}`}>
                 <span className={styles.iconBox}>
-                  <LocationIcon width={15} height={15} />
+                  <LocationIcon width={15} height={15} color="#4da3ff" />
                 </span>
                 <p className={styles.address}>Tamraght, Agadir 80023, {lang === 'fr' ? 'Maroc' : 'Morocco'}</p>
               </div>
 
               <div className={styles.contactRow}>
                 <span className={styles.iconBox}>
-                  <PhoneIcon width={14} height={14} />
+                  <PhoneIcon width={14} height={14} color="#4da3ff" />
                 </span>
                 <a href="tel:+212673044836" className={styles.contactLink}>
                   +212 673-044836
@@ -135,7 +135,7 @@ export default function Footer() {
 
               <div className={styles.contactRow}>
                 <span className={styles.iconBox}>
-                  <EmailIcon width={14} height={14} />
+                  <EmailIcon width={14} height={14} color="#4da3ff" />
                 </span>
                 {/* Was href="tel:…" (tapping the email started a phone call) */}
                 <a href="mailto:contact@rents.ma" className={styles.contactLink}>

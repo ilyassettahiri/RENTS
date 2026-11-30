@@ -84,6 +84,7 @@ export default function ListingHeader({ tour, seller }) {
     category,
     url,
     is_favorited,
+    saves,
     id,
   } = attributes;
 
@@ -228,6 +229,26 @@ export default function ListingHeader({ tour, seller }) {
               )}
 
           </Stack>
+
+          {/* Social proof: travellers who saved it (verified travellers only, see the API) */}
+          {Number(saves) >= 2 && (
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={0.5}
+              sx={{
+                px: 1.5,
+                py: 0.75,
+                borderRadius: '20px',
+                bgcolor: (theme) => alpha(theme.palette.error.main, 0.06),
+              }}
+            >
+              <BundleIcon icon="solar:heart-bold" size={16} style={{ color: '#FF5630' }} />
+              <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                {t('savedByCount', { count: Number(saves) })}
+              </Typography>
+            </Stack>
+          )}
         </Stack>
 
         <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
@@ -500,6 +521,7 @@ ListingHeader.propTypes = {
       id: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
+      saves: PropTypes.number,
       created_at: PropTypes.string.isRequired,
       average_rating: PropTypes.number.isRequired,
       total_reviews: PropTypes.number.isRequired,

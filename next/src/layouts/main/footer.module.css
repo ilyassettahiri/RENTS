@@ -1,12 +1,13 @@
-/* Site footer. Plain CSS (no MUI/emotion) with the same look as the previous MUI footer:
-   values measured from the rendered MUI version (phone sizes first, desktop from 900px). */
+/* Site footer. Plain CSS (no MUI/emotion), phone sizes first, desktop from 900px.
+   Black (2026-11-30): near-black background, white headings, light grey text, blue accents.
+   Text colours keep at least 4.5:1 contrast on the background (WCAG AA). */
 
 .footer {
   margin-top: 64px;
   padding: 40px 0 80px; /* extra bottom space for the mobile call / WhatsApp bar */
   overflow: hidden;
-  background: rgba(69, 79, 91, 0.05);
-  border-top: 1px solid rgba(69, 79, 91, 0.12);
+  background: #0b0d10;
+  color: #c4cbd5;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
 }
@@ -35,14 +36,15 @@
   font-size: 16px;
   font-weight: 800;
   line-height: 2.3;
-  color: #212b36;
+  color: #ffffff;
 }
 
 /* Social icons */
 .social {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .social img {
@@ -51,10 +53,19 @@
   height: 35px;
 }
 
-/* 45px tap areas on phones (the icons are 35px), without changing the look */
+/* Each icon on a soft light round backing: the black X icon was invisible on the black footer.
+   The backing also gives a 45px tap area on phones (icons are 35px). */
 .social a {
   position: relative;
   display: block;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.2s ease-in-out;
+}
+
+.social a:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .social a::after {
@@ -75,7 +86,7 @@
   line-height: 18px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #454f5b;
+  color: #9aa4b2;
 }
 
 .paymentImg {
@@ -83,7 +94,11 @@
   width: 100%;
   max-width: 200px;
   height: auto;
-  opacity: 0.9;
+  /* White card so the dark logos (VISA) stay visible on the black footer */
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
 }
 
 /* Links */
@@ -98,13 +113,13 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 28px;
-  color: #454f5b;
+  color: #c4cbd5;
   text-decoration: none;
   transition: all 0.2s ease-in-out;
 }
 
 .link:hover {
-  color: #1e90ff;
+  color: #ffffff;
   transform: translateX(4px);
 }
 
@@ -120,7 +135,7 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 32.2px;
-  color: #212b36;
+  color: #ffffff;
 }
 
 .contactRow {
@@ -141,15 +156,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #1e90ff;
-  background: rgba(30, 144, 255, 0.03);
+  color: #4da3ff;
+  background: rgba(77, 163, 255, 0.12);
 }
 
 .address {
   margin: 0;
   font-size: 14px;
   line-height: 21px;
-  color: #454f5b;
+  color: #c4cbd5;
   word-break: break-word;
 }
 
@@ -157,18 +172,18 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 21px;
-  color: #454f5b;
+  color: #c4cbd5;
   text-decoration: none;
 }
 
 .contactLink:hover {
-  color: #1e90ff;
+  color: #ffffff;
 }
 
 .divider {
   margin: 28px 0;
   border: 0;
-  border-bottom: 1px dashed rgba(69, 79, 91, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .copyright {
@@ -177,7 +192,14 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #454f5b;
+  color: #9aa4b2;
+}
+
+/* Keyboard focus visible on the dark background */
+.footer a:focus-visible {
+  outline: 2px solid #4da3ff;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 @media (min-width: 600px) {

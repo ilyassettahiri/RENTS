@@ -111,6 +111,23 @@ class PopularityTest extends RentsTestCase
         $this->assertSame(2, $data->first(fn ($l) => (int) $l['id'] === $older->id)['attributes']['saves']);
     }
 
+    public function test_listing_pages_show_how_many_travellers_saved_them(): void
+    {
+        $seller = $this->makeUser('seller');
+        $store = $this->makeStore($seller);
+        $listing = $this->makeListing($store, ['category' => 'motorcycles']);
+        $activity = $this->makeListing($store, ['category' => 'activities']);
+        $this->save($listing, 3);
+        $this->save($activity, 2);
+        // Not counted: unverified traveller, the listing's own company
+        foreach ([$this->makeUser('customer'), $seller] as $user) {
+            $this->api('POST', "favorite/{$listing->category}/{$listing->id}", [], $user)->assertJson(['favorite' => true]);
+        }
+
+        $this->api('GET', "listings/{$listing->category}/{$listing->url}")->assertOk()->assertJsonPath('data.attributes.saves', 3);
+        $this->api('GET', "activities/{$activity->url}")->assertOk()->assertJsonPath('data.attributes.saves', 2);
+    }
+
     public function test_an_offline_listing_is_not_featured(): void
     {
         $store = $this->makeStore($this->makeUser('seller'));

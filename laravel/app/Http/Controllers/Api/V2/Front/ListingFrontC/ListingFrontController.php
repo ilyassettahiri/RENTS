@@ -788,6 +788,8 @@ class ListingFrontController extends JsonApiController
                 'url'         => $listingcategory->url ?? $url,
 
                 'is_favorited'  => in_array($listingcategory->id, $favoriteIds),
+                // travellers who saved it (App\Support\Popularity): "Saved by N travellers"
+                'saves' => \App\Support\Popularity::savesFor($listingcategory->id),
 
                 // QA fields
                 'questiona'   => $listingcategory->questiona,
