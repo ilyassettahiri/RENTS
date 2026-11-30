@@ -1,6 +1,6 @@
 'use client';
 
-import { CATEGORIES, PLURAL_TO_SINGULAR, formatLabel, inCityFr, onlyListedCategories } from 'src/utils/listing-seo';
+import { CATEGORIES, PLURAL_TO_SINGULAR, citySlug, formatLabel, inCityFr, onlyListedCategories } from 'src/utils/listing-seo';
 import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 
 
@@ -41,7 +41,9 @@ import {
 
 import { ProductSort } from 'src/sections/home/product-sort';
 
-import { ProductFilters } from 'src/sections/home/product-filters';
+import SidebarFilters from 'src/sections/store/product/filters/product-filters';
+import { useSavedListingIds } from 'src/context/favorites';
+import Iconify from 'src/components/iconify';
 
 import { ProductFiltersResult } from 'src/sections/home/product-filters-result';
 
@@ -159,12 +161,15 @@ const seoCategoryMap = {
 
 
 
+// Same sort menu as the stores page. "Most saved" (default) is the API's own order: listings
+// saved by most travellers first, then the newest. ("Featured" sorted by a field the API never
+// sent, totalSold, so it did nothing.)
 const PRODUCT_SORT_OPTIONS = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'featured', label: 'Featured' },
-
-  { value: 'priceDesc', label: 'Price: High - Low' },
+  { value: 'popular', label: 'Most saved' },
+  { value: 'rating', label: 'Top rated' },
   { value: 'priceAsc', label: 'Price: Low - High' },
+  { value: 'priceDesc', label: 'Price: High - Low' },
+  { value: 'newest', label: 'Newest' },
 ];
 
 
@@ -210,6 +215,8 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
     const initialState = {
       ...defaultState,
       ...(stateOverrides[category] || {}),
+      city: '', // Morocco pages: one city
+      saved: false, // only the traveller's saved listings
     };
     const filters = useSetState(initialState);
 
@@ -304,24 +311,47 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
 
   const openFilters = useBoolean();
 
-  const [sortBy, setSortBy] = useState('newest');
+  const [sortBy, setSortBy] = useState('popular');
+  const savedIds = useSavedListingIds();
+
+  // Sidebar (same as the stores page): city on Morocco pages, price, rating, and "My saved" for
+  // signed-in travellers. Cities: those with listings in this category.
+  const cityOptions = useMemo(
+    () =>
+      Object.entries(listedCategories?.byCity || {})
+        .filter(([, cats]) => (cats || []).includes(category))
+        .map(([slug]) => ({ value: slug, label: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [listedCategories, category]
+  );
+  const sidebarOptions = {
+    filters: [
+      ...(city === 'morocco' && cityOptions.length > 1 ? ['city'] : []),
+      'price',
+      'ratings',
+      ...(isLoggedIn ? ['saved'] : []),
+    ],
+    ratings: opts.ratings || ['up4Star', 'up3Star', 'up2Star', 'up1Star'],
+    cities: cityOptions,
+  };
 
 
 
 
 
   const canReset =
-
     filters.state.rating !== '' ||
-    filters.state.priceRange.start !== 0 || // Updated check
-    filters.state.priceRange.end !== 0;   // Updated check
+    filters.state.priceRange.start !== 0 ||
+    filters.state.priceRange.end !== 0 ||
+    filters.state.city !== '' ||
+    !!filters.state.saved;
 
   // The API sends 16 listings per page, and filters / sorting ran on the loaded page only: with
   // 22 scooters, "price low to high" sorted the first 16 (the cheapest could be on page 2) and
   // "max 100 MAD" searched 16 of 22. While a filter or a sort is on, load every page (categories
   // are small: a few pages at most) and filter / sort them all, shown without server pagination.
   const lastPage = homeData?.pagination?.lastPage || 1;
-  const filtering = canReset || sortBy !== 'newest';
+  const filtering = canReset || sortBy !== 'popular';
   const { data: allPagesData } = useQuery({
     queryKey: ['searchhome-all', city, category, getsearchKeyword, isLoggedIn, lastPage],
     enabled: filtering && lastPage > 1,
@@ -346,7 +376,7 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
     }
   }, [allPagesData]);
 
-  const dataFiltered = applyFilter({ inputData: allPages?.data || InitialListings, filters, sortBy });
+  const dataFiltered = applyFilter({ inputData: allPages?.data || InitialListings, filters, sortBy, savedIds });
 
     const notFound = !dataFiltered.length && canReset;
 
@@ -543,62 +573,69 @@ export default function HomeViewCategory({ listingData, params, category, heroTi
       >
 
 
-            {city !== 'morocco' ? (
+            {/* Filters and sort, same layout as the stores page: sidebar on desktop, a
+                "Filters" button and drawer on phones. Shown on every category page (they were
+                hidden on the Morocco pages). */}
+            <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 0, md: 4 }} sx={{ py: { xs: 3, md: 5 } }}>
+              <Box sx={{ width: { xs: 1, md: 280 }, flexShrink: 0 }}>
+                <SidebarFilters
+                  filters={filters}
+                  canReset={canReset}
+                  open={openFilters.value}
+                  onClose={openFilters.onFalse}
+                  options={sidebarOptions}
+                />
+              </Box>
 
-
-              <>
-
-                <Stack direction="row" justifyContent="space-between" sx={{ py: 5 }}>
-
-                      <Stack direction="row" alignItems="center" spacing={2}>
-                        <ProductFilters
-                          filters={filters}
-                          canReset={canReset}
-                          open={openFilters.value}
-                          onOpen={openFilters.onTrue}
-                          onClose={openFilters.onFalse}
-                          options={opts}
-                          resultCount={dataFiltered.length}
-
-                        />
-
-                      </Stack>
-
-
-                      <Stack alignItems="flex-end" spacing={2}>
-                        <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
-                      </Stack>
-                </Stack>
-
-
-                <Stack direction="row" justifyContent="space-between" >
-                  <Stack spacing={2.5} sx={{ mb: 2 }}>
-                    {canReset && renderResults}
+              <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  spacing={1}
+                  sx={{
+                    p: 1.5,
+                    mb: 3,
+                    borderRadius: '16px',
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
+                    border: '1px solid',
+                    borderColor: (theme) => alpha(theme.palette.grey[500], 0.12),
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" spacing={1.5} sx={{ minWidth: 0 }}>
+                    <Button
+                      color="inherit"
+                      variant="outlined"
+                      startIcon={<Iconify icon="solar:filter-bold-duotone" width={18} />}
+                      onClick={openFilters.onTrue}
+                      sx={{
+                        display: { md: 'none' },
+                        borderRadius: '10px',
+                        borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
+                        fontWeight: 600,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {t('Filters')}
+                    </Button>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'block' } }} noWrap>
+                      {t('{{count}} rentals', { count: dataFiltered.length })}
+                    </Typography>
                   </Stack>
 
-
+                  <ProductSort sort={sortBy} onSort={handleSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
                 </Stack>
 
-                {!isLoading  && (notFound || productsEmpty) && renderNotFound}
-              </>
+                {canReset && <Box sx={{ mb: 3 }}>{renderResults}</Box>}
 
-              ) : (
-                <Stack sx={{ py: 4 }} />
-            )}
+                {!isLoading && (notFound || productsEmpty) && renderNotFound}
 
-
-
-
-
-
-
-
-
-        <ListingList tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
-
-          pagination={allPages ? undefined : homeData?.pagination}
-          onPageChange={setCurrentPage}
-        />
+                <ListingList withSidebar tours={dataFiltered} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+                  pagination={allPages ? undefined : homeData?.pagination}
+                  onPageChange={setCurrentPage}
+                />
+              </Box>
+            </Stack>
 
 
         <Stack sx={{ my: 5 }} />
@@ -642,13 +679,15 @@ HomeViewCategory.propTypes = {
 
 
 
-function applyFilter({ inputData, filters, sortBy }) {
+function applyFilter({ inputData, filters, sortBy, savedIds = [] }) {
 
 
   const {
     // general filters
     priceRange = { start: 0, end: 0 },
     rating     = '',
+    city: cityFilter = '',
+    saved      = false,
     // cars-specific filters
     model       = '',
     transmission = '',
@@ -664,9 +703,31 @@ function applyFilter({ inputData, filters, sortBy }) {
 
 
 
-  // Sort by
-  if (sortBy === 'featured') {
-    inputData = orderBy(inputData, ['totalSold'], ['desc']);
+  // Sort by ("popular" = the API's order: most saved, then newest)
+  if (sortBy === 'popular') {
+    inputData = orderBy(
+      inputData,
+      [(item) => Number(item.attributes.saves) || 0, (item) => new Date(item.attributes.created_at)],
+      ['desc', 'desc']
+    );
+  }
+
+  if (sortBy === 'rating') {
+    inputData = orderBy(
+      inputData,
+      [(item) => Number(item.attributes.averageRating) || 0, (item) => Number(item.attributes.totalReviews) || 0],
+      ['desc', 'desc']
+    );
+  }
+
+  // City (Morocco pages)
+  if (cityFilter) {
+    inputData = inputData.filter((item) => citySlug(item.attributes.city) === cityFilter);
+  }
+
+  // Only the signed-in traveller's saved listings
+  if (saved) {
+    inputData = inputData.filter((item) => savedIds.includes(String(item.id)));
   }
 
   if (sortBy === 'newest') {
@@ -737,7 +798,9 @@ function applyFilter({ inputData, filters, sortBy }) {
         if (value === 'up2Star') return 2;
         return 1;
       };
-      return product.totalRatings > convertRating(rating);
+      // "4 & up" = an average of 4 stars or more (it read product.totalRatings, which doesn't
+      // exist, so any rating filter hid every listing)
+      return Number(product.attributes?.averageRating) >= convertRating(rating);
     });
   }
 

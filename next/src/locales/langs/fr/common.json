@@ -813,5 +813,12 @@
   "homePopularText": "Les locations et activités que les voyageurs enregistrent le plus sur RENTS.ma.",
   "savedByCount_one": "Enregistré par {{count}} voyageur",
   "savedByCount_other": "Enregistré par {{count}} voyageurs",
-  "Most saved": "Les plus enregistrés"
+  "Most saved": "Les plus enregistrés",
+  "Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.": "Merci d'avoir réservé avec RENTS.ma. Voici le récapitulatif de votre réservation ; nous vous l'avons aussi envoyé par e-mail.",
+  "All cities": "Toutes les villes",
+  "My saved": "Mes enregistrés",
+  "Only my saved listings": "Seulement mes annonces enregistrées",
+  "Top rated": "Les mieux notés",
+  "{{count}} rentals_one": "{{count}} location",
+  "{{count}} rentals_other": "{{count}} locations"
 }

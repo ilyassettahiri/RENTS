@@ -145,7 +145,7 @@ export default function ThankYouView({ params }) {
             {t('Reservation Confirmed!')}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            {t('Thank you for booking with RENTS.ma. We have sent your summary details below.')}
+            {t('Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.')}
           </Typography>
         </Box>
 

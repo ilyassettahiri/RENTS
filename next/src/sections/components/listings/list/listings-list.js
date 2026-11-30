@@ -16,6 +16,8 @@ export default function ListingList({ tours, loading,
   pagination,
   onPageChange,
   columns = 4,
+  // Next to a filter sidebar (category pages): fewer, wider columns until the screen is wide
+  withSidebar = false,
   // Optional message when the list is empty (pages without their own empty state).
   emptyState = null }) {
 
@@ -40,11 +42,13 @@ export default function ListingList({ tours, loading,
           columnGap: { xs: 3, md: 3 },
           display: 'grid',
           rowGap: { xs: 8, md: 8 },
-          gridTemplateColumns: {
-            xs: 'repeat(1, 1fr)',
-            sm: 'repeat(2, 1fr)',
-            md: `repeat(${columns}, 1fr)`,
-          },
+          gridTemplateColumns: withSidebar
+            ? { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)', xl: 'repeat(4, 1fr)' }
+            : {
+                xs: 'repeat(1, 1fr)',
+                sm: 'repeat(2, 1fr)',
+                md: `repeat(${columns}, 1fr)`,
+              },
         }}
       >
         {(loading ? [...Array(ITEMS_PER_PAGE)] : tours).map((tour, index) =>
@@ -97,4 +101,5 @@ ListingList.propTypes = {
   emptyState: PropTypes.node,
 
   columns: PropTypes.number,
+  withSidebar: PropTypes.bool,
 };

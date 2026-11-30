@@ -72,6 +72,12 @@ export function FavoritesProvider({ children }) {
 
 FavoritesProvider.propTypes = { children: PropTypes.node };
 
+/** Ids of the listings the signed-in traveller saved (strings); empty for guests. */
+export function useSavedListingIds() {
+  const ctx = useContext(FavoritesContext);
+  return ctx?.ids?.listings || [];
+}
+
 /**
  * One heart: whether it is filled, and toggle() to add / remove it (call it inside requireAuth so
  * guests are asked to sign in). `initial` (the page data's is_favorited) is only used until the

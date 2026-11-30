@@ -65,6 +65,22 @@ class PopularityTest extends RentsTestCase
         $this->assertSame($c->id, $grid[1]);
     }
 
+    public function test_category_pages_list_the_most_saved_first_with_their_save_count(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'));
+        $older = $this->makeListing($store, ['category' => 'motorcycles', 'city' => 'Tamraght', 'created_at' => now()->subMonth()]);
+        $newer = $this->makeListing($store, ['category' => 'motorcycles', 'city' => 'Tamraght']);
+        $this->save($older, 2);
+
+        foreach (['morocco', 'tamraght'] as $city) {
+            Cache::flush();
+            $data = collect($this->api('GET', "search/{$city}/motorcycles?page=1")->assertOk()->json('data'));
+            $ids = $data->pluck('id')->map(fn ($id) => (int) $id)->all();
+            $this->assertLessThan(array_search($newer->id, $ids), array_search($older->id, $ids), "{$city}: most saved first");
+            $this->assertSame(2, $data->first(fn ($l) => (int) $l['id'] === $older->id)['attributes']['saves']);
+        }
+    }
+
     public function test_an_offline_listing_is_not_featured(): void
     {
         $store = $this->makeStore($this->makeUser('seller'));

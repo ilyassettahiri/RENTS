@@ -249,5 +249,12 @@
   "homePopularText": "The rentals and activities travellers save most on RENTS.ma.",
   "savedByCount_one": "Saved by {{count}} traveller",
   "savedByCount_other": "Saved by {{count}} travellers",
-  "Most saved": "Most saved"
+  "Most saved": "Most saved",
+  "Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.": "Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.",
+  "All cities": "All cities",
+  "My saved": "My saved",
+  "Only my saved listings": "Only my saved listings",
+  "Top rated": "Top rated",
+  "{{count}} rentals_one": "{{count}} rental",
+  "{{count}} rentals_other": "{{count}} rentals"
 }

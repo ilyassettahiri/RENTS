@@ -279,7 +279,7 @@ class SearchController extends JsonApiController
             $searchKeyword = trim((string) $request->query('searchKeyword', ''));
             $safeKeyword = $searchKeyword !== '' ? md5($searchKeyword) : 'all';
 
-            $cacheKey = "search_category_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_category_v2_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
 
             // 1. Fetch base results out of cache
             $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page, $searchKeyword) {
@@ -297,7 +297,12 @@ class SearchController extends JsonApiController
                     });
                 }
 
-                $query->orderBy('created_at', 'desc');
+                // Most saved by verified travellers first (App\Support\Popularity), then the newest. The
+                // site's "Most saved" sort (the default) is this order; other sorts load every page.
+                $query->select('listings.*', \DB::raw('coalesce(saves.saves, 0) as saves'))
+                    ->leftJoinSub(\App\Support\Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+                    ->orderByDesc('saves')
+                    ->orderBy('listings.created_at', 'desc');
                 $listings = $query->paginate($perPage, ['*'], 'page', $page);
 
                 $listingsData = $listings->map(function ($listing) {
@@ -361,6 +366,8 @@ class SearchController extends JsonApiController
                     'phone'         => $listing->phone,
                     'averageRating' => round($averageRating, 1),
                     'totalReviews' => $totalReviews,
+                    // travellers who saved it (App\Support\Popularity); 0 where the query doesn't count them
+                    'saves'         => (int) ($listing->saves ?? 0),
                     'category'      => $listing->category,
                     'url'           => $listing->url,
                     'created_at'    => $listing->created_at,

@@ -32,7 +32,7 @@ export default function ProductFilters({
   // Prices are filtered in MAD, the currency shown first on the cards (was € / $).
   const currencySymbol = 'MAD';
 
-  const categories = options.categories.filter(
+  const categories = (options.categories || []).filter(
     ({ value }) =>
       value !== 'all' && (!availableCategories || availableCategories.includes(value))
   );
@@ -98,6 +98,42 @@ export default function ProductFilters({
             value={priceRange.end === 0 ? '' : priceRange.end}
             onChange={setPrice('end')}
           />
+        </div>
+      </Block>
+    ),
+
+    // City (category pages for all of Morocco): options.cities = [{ value: slug, label }]
+    city: (
+      <Block title={t('City')} icon="solar:map-point-wave-bold-duotone">
+        <select
+          className={styles.select}
+          value={filters.state.city || ''}
+          onChange={(event) => filters.setState({ city: event.target.value })}
+          aria-label={t('City')}
+        >
+          <option value="">{t('All cities')}</option>
+          {(options.cities || []).map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </Block>
+    ),
+
+    // Only the listings the signed-in traveller saved (category pages)
+    saved: (
+      <Block title={t('My saved')} icon="solar:heart-bold">
+        <div className={styles.ratings}>
+          <button
+            type="button"
+            className={`${styles.ratingRow} ${filters.state.saved ? styles.ratingRowOn : ''}`}
+            aria-pressed={!!filters.state.saved}
+            onClick={() => filters.setState({ saved: !filters.state.saved })}
+          >
+            <span className={styles.ratingCaption}>{t('Only my saved listings')}</span>
+            {filters.state.saved && <BundleIcon icon="solar:check-circle-bold" size={16} className={styles.check} />}
+          </button>
         </div>
       </Block>
     ),
@@ -198,9 +234,11 @@ ProductFilters.propTypes = {
   canReset: PropTypes.bool.isRequired,
   filters: PropTypes.shape({
     state: PropTypes.shape({
-      category: PropTypes.string.isRequired,
-      priceRange: PropTypes.shape({ start: PropTypes.number, end: PropTypes.number }).isRequired,
+      category: PropTypes.string,
+      priceRange: PropTypes.shape({ start: PropTypes.number, end: PropTypes.number }),
       rating: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      city: PropTypes.string,
+      saved: PropTypes.bool,
     }).isRequired,
     setState: PropTypes.func.isRequired,
     onResetState: PropTypes.func.isRequired,
@@ -209,7 +247,8 @@ ProductFilters.propTypes = {
     filters: PropTypes.arrayOf(PropTypes.string).isRequired,
     categories: PropTypes.arrayOf(
       PropTypes.shape({ value: PropTypes.string.isRequired, label: PropTypes.string.isRequired })
-    ).isRequired,
+    ),
+    cities: PropTypes.arrayOf(PropTypes.shape({ value: PropTypes.string, label: PropTypes.string })),
     ratings: PropTypes.arrayOf(PropTypes.string).isRequired,
   }).isRequired,
   // Categories present in this store; when given, only those are offered.
