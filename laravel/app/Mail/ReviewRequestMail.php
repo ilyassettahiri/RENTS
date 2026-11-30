@@ -10,7 +10,7 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Sent to the customer once, when the seller marks the booking completed: thanks them and links
- * to the listing's review form. Customers could only leave a review if they found the listing
+ * to a one-tap review page for the booking (App\Support\ReviewInvite; was the listing's form). Customers could only leave a review if they found the listing
  * page themselves (or the seller sent the WhatsApp "Thank you" message).
  */
 class ReviewRequestMail extends Mailable implements ShouldQueue
@@ -25,7 +25,9 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
     {
         $this->reservation = $reservation;
         $this->lang = self::languageFor($reservation->nationality);
-        $this->reviewUrl = self::reviewUrl($reservation, $this->lang);
+        // One-tap link: a review page for this booking that needs no sign-in (guests' accounts have a
+        // password they never saw, so the listing page's sign-in-first form got no reviews)
+        $this->reviewUrl = \App\Support\ReviewInvite::url($reservation, $this->lang);
     }
 
     // French for Moroccan, French, Belgian... customers; English otherwise (same rule as the

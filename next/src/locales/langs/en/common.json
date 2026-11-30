@@ -260,5 +260,22 @@
   "{{count}} results_one": "{{count}} result",
   "{{count}} results_other": "{{count}} results",
   "No results match these filters": "No results match these filters",
-  "Excursions": "Excursions"
+  "Excursions": "Excursions",
+  "reviewInviteTitle": "How was your rental?",
+  "reviewInviteTitleName": "How was your rental, {{name}}?",
+  "reviewInviteIntro": "Your review helps other travellers choose, and helps good local companies grow.",
+  "reviewInviteRating": "Your rating",
+  "reviewInviteComment": "Your review",
+  "reviewInviteCommentHint": "What did you like? How was the vehicle, the pickup, the team?",
+  "reviewInviteSend": "Publish my review",
+  "reviewInvitePublic": "Your first name and initial are shown with your review.",
+  "reviewInviteThanksTitle": "Thank you for your review!",
+  "reviewInviteThanksText": "It is now published on RENTS.ma.",
+  "reviewInviteAlready": "This booking already has a review. Thank you!",
+  "reviewInviteSeeListing": "See the listing",
+  "reviewInviteInvalidTitle": "This link doesn't work",
+  "reviewInviteInvalidText": "It may have expired (links last 60 days). You can still review from the listing page after signing in.",
+  "reviewInviteNotYetTitle": "Not yet",
+  "reviewInviteNotYetText": "You can review this booking once your rental has started.",
+  "reviewInviteFailed": "Your review could not be sent. Please try again."
 }

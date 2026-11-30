@@ -182,6 +182,9 @@ Route::prefix('v2')->group(function () {
     // Public: subscription price, free month and grace days (partner page)
     Route::get('currency-rates', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'rates']);
     Route::get('subscription-terms', [\App\Http\Controllers\Api\V2\Admin\AdminSettingsController::class, 'terms']);
+    // Public: one-tap review page from the review email (signed link, no sign-in; App\Support\ReviewInvite)
+    Route::get('review-invite/{id}', [\App\Http\Controllers\Api\V2\Front\ReviewInviteC\ReviewInviteController::class, 'show'])->whereNumber('id')->middleware('throttle:30,1');
+    Route::post('review-invite/{id}', [\App\Http\Controllers\Api\V2\Front\ReviewInviteC\ReviewInviteController::class, 'store'])->whereNumber('id')->middleware('throttle:10,1');
     // Public: "Report a problem" about a company or listing (guests and accounts; RateLimiter 'report')
     Route::post('reports', [\App\Http\Controllers\Api\V2\Front\ReportC\ReportController::class, 'store'])->middleware('throttle:report');
 
