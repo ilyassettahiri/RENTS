@@ -23,7 +23,7 @@ import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { DashboardContent } from 'src/layouts/dashboard';
-import { useMarketplaceOverview } from 'src/actions/marketplace';
+import { useReports, useReceipts, useAdminStores, useMarketplaceOverview } from 'src/actions/marketplace';
 
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
@@ -78,6 +78,64 @@ Stat.propTypes = {
   color: PropTypes.string,
 };
 
+// What the team must do now, each a click away: documents, payments, reports, new companies.
+function TodoStrip({ pendingCompanies }) {
+  const { open: openReports } = useReports();
+  const { pending: pendingReceipts } = useReceipts('pending');
+  const { stores } = useAdminStores('');
+  const docs = stores.filter((st) => (st.attributes?.verification?.to_review || 0) > 0).length;
+
+  const items = [
+    { n: openReports, label: 'Open reports', sub: 'from travellers', href: paths.dashboard.reports, icon: 'solar:danger-triangle-bold-duotone', color: 'error' },
+    { n: docs, label: 'Documents to review', sub: docs === 1 ? 'company' : 'companies', href: `${paths.dashboard.companies}?tab=docs`, icon: 'solar:document-text-bold-duotone', color: 'warning' },
+    { n: pendingReceipts, label: 'Payments to confirm', sub: 'receipts sent by companies', href: paths.dashboard.payments, icon: 'solar:wallet-money-bold-duotone', color: 'info' },
+    { n: pendingCompanies, label: 'Companies waiting', sub: 'for your approval', href: `${paths.dashboard.companies}?tab=pending_review`, icon: 'solar:shop-bold-duotone', color: 'primary' },
+  ];
+  const total = items.reduce((sum, it) => sum + (it.n || 0), 0);
+
+  return (
+    <Card sx={{ p: 2.5, mb: 3 }}>
+      <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: total ? 2 : 0 }}>
+        <Iconify icon={total ? 'solar:checklist-minimalistic-bold-duotone' : 'solar:check-circle-bold-duotone'} width={22} sx={{ color: total ? 'text.primary' : 'success.main' }} />
+        <Typography variant="subtitle1">{total ? `To do (${total})` : 'All clear: nothing waiting for you.'}</Typography>
+      </Stack>
+      {total > 0 && (
+        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' } }}>
+          {items.map((it) => (
+            <Box
+              key={it.label}
+              component={RouterLink}
+              href={it.href}
+              sx={{
+                p: 2,
+                gap: 1.5,
+                display: 'flex',
+                alignItems: 'center',
+                borderRadius: 1.5,
+                color: 'inherit',
+                textDecoration: 'none',
+                opacity: it.n ? 1 : 0.55,
+                border: (theme) => `1px solid ${it.n ? alpha(theme.palette[it.color].main, 0.4) : theme.palette.divider}`,
+                bgcolor: (theme) => (it.n ? alpha(theme.palette[it.color].main, 0.06) : 'transparent'),
+                '&:hover': { bgcolor: (theme) => alpha(theme.palette[it.color].main, 0.12) },
+              }}
+            >
+              <Iconify icon={it.icon} width={28} sx={{ color: it.n ? `${it.color}.main` : 'text.disabled', flexShrink: 0 }} />
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="h5" component="div">{it.n || 0}</Typography>
+                <Typography variant="subtitle2" noWrap>{it.label}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>{it.sub}</Typography>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      )}
+    </Card>
+  );
+}
+
+TodoStrip.propTypes = { pendingCompanies: PropTypes.number };
+
 export function MarketplaceOverviewView() {
   const { overview: d, overviewLoading, overviewError } = useMarketplaceOverview();
 
@@ -109,6 +167,8 @@ export function MarketplaceOverviewView() {
           Companies{c.pending_review ? ` (${c.pending_review} waiting)` : ''}
         </Button>
       </Stack>
+
+      <TodoStrip pendingCompanies={c.pending_review || 0} />
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>

@@ -16,6 +16,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+import { useSearchParams } from 'src/routes/hooks';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 import { useAdminStores } from 'src/actions/marketplace';
@@ -62,7 +63,10 @@ function Row({ label, value }) {
 Row.propTypes = { label: PropTypes.string, value: PropTypes.node };
 
 export function CompaniesView() {
-  const [tab, setTab] = useState('pending_review');
+  // ?tab=docs etc. opens a tab directly (links from the overview's "To do")
+  const searchParams = useSearchParams();
+  const urlTab = searchParams.get('tab');
+  const [tab, setTab] = useState(TABS.some((t) => t.value === urlTab) ? urlTab : 'pending_review');
   const view = VIEWS[tab];
   const { stores: tabStores, pendingCount, storesLoading, storesError } = useAdminStores(view ? '' : tab);
   const { stores: allStores } = useAdminStores('');
