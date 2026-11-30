@@ -899,5 +899,15 @@
   "homePartnerEyebrow": "Pour les sociétés de location",
   "homePartnerTitle": "Vous êtes une société de location au Maroc ?",
   "homePartnerText": "Proposez vos scooters, voitures, matériel de surf ou activités sur RENTS.ma et touchez les voyageurs internationaux. Sociétés enregistrées uniquement : 200 DH par mois, premier mois offert.",
-  "homePartnerButton": "Devenir partenaire"
+  "homePartnerButton": "Devenir partenaire",
+  "trustStripLabel": "Pourquoi réserver sur RENTS.ma",
+  "trustVerifiedShort": "Vérifiée par RENTS.ma avant publication",
+  "trustCancelShort": "Jusqu'à 24 heures avant la prise en charge",
+  "trustPayShort": "Rien à payer en ligne",
+  "trustFeesShort": "Le prix du loueur, sans supplément",
+  "companyCardTitle": "Votre société de location",
+  "companyVerified": "Société vérifiée",
+  "companySince": "Sur RENTS.ma depuis {{year}}",
+  "companySeeListings": "Voir la société",
+  "companyVerifiedExplain": "C'est une société enregistrée : RENTS.ma a vérifié ses documents officiels (registre de commerce, numéros fiscaux et pièce d'identité du gérant) avant sa mise en ligne."
 }

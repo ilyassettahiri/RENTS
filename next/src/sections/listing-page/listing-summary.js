@@ -69,7 +69,7 @@ export default function ListingSummary({ specifications, description, category }
         <Stack spacing={2}>
           {/* Section heading like "Questions fréquentes": the seller's own h3 headings ("What's
               included") came straight after the page title, with no h2 in between. */}
-          <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 700, fontSize: { xs: 20, md: 24 } }}>
             {t('Description')}
           </Typography>
           <Markdown content={description} />
@@ -149,11 +149,14 @@ function OverviewItem({ icon, label, text = '-' }) {
       alignItems="center"
       spacing={{ xs: 1.25, sm: 2 }}
       sx={{
-        py: { xs: 1.5, sm: 2 },
+        py: { xs: 1.25, sm: 1.5 },
+        px: { xs: 1.25, sm: 1.5 },
         width: '100%',
         boxSizing: 'border-box',
+        // Soft tiles (the icons floated on white)
         borderRadius: 2,
-        bgcolor: 'background.paper',
+        bgcolor: 'background.neutral',
+        border: '1px solid transparent',
         minWidth: 0, // Prevents flex children from stretching parent box
         transition: 'all 0.2s ease-in-out',
         '&:hover': {
@@ -165,6 +168,7 @@ function OverviewItem({ icon, label, text = '-' }) {
     >
       {/* Icon Container with Rigid Dimensions */}
 
+        <Box sx={{ width: { xs: 44, sm: 52 }, height: { xs: 44, sm: 52 }, flexShrink: 0, borderRadius: 1.5, bgcolor: 'background.paper', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Box
           component="img"
           src={icon}
@@ -178,11 +182,12 @@ function OverviewItem({ icon, label, text = '-' }) {
             e.target.style.opacity = '0';
           }}
           sx={{
-            width: { xs: 42, sm: 55 },
-            height: { xs: 42, sm: 55 },
+            width: { xs: 28, sm: 32 },
+            height: { xs: 28, sm: 32 },
             objectFit: 'contain',
           }}
         />
+        </Box>
 
 
       {/* Text Container with Rigid Ellipsis Truncation */}
@@ -210,6 +215,7 @@ function OverviewItem({ icon, label, text = '-' }) {
             fontWeight: 600,
             color: 'text.primary',
             fontSize: { xs: '0.825rem', sm: '0.925rem' },
+            lineHeight: 1.35,
             overflowWrap: 'anywhere',
           }}
         >

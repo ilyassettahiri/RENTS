@@ -22,6 +22,8 @@ import Itenirary from 'src/sections/listing-page/itenirary';
 import ListingForm from 'src/sections/listing-page/listing-form';
 import { rememberListing } from 'src/utils/recently-viewed';
 import BookingTrust from 'src/sections/components/why-rents/booking-trust';
+import TrustStrip from 'src/sections/listing-page/trust-strip';
+import CompanyCard from 'src/sections/listing-page/company-card';
 
 import ListingHeader from 'src/sections/listing-page/listing-header';
 import ListingBreadcrumbs from 'src/sections/listing-page/listing-breadcrumbs';
@@ -159,7 +161,8 @@ export default function TourPageView({ params, serviceData: serverData}) {
         <Container
           maxWidth={false}
           sx={{
-            overflow: 'hidden',
+            // clip, not hidden: hidden made the booking box unable to stay in view (sticky)
+            overflow: 'clip',
             paddingLeft: {xs: '8px', lg: '50px' },
             paddingRight: {xs: '8px', lg: '50px' },
             position: 'relative',
@@ -243,11 +246,23 @@ export default function TourPageView({ params, serviceData: serverData}) {
 
 
 
+                      <TrustStrip />
+
+
+
+
+
                       <ListingSummary
                         specifications={memoizedserviceData.specifications}
                         description={memoizedserviceData.description}
                         category="tours"
                       />
+
+
+
+
+
+                      <CompanyCard seller={memoizedserviceData.seller} />
 
 
 
@@ -274,8 +289,11 @@ export default function TourPageView({ params, serviceData: serverData}) {
 
                     {/* RIGHT SIDEBAR COLUMN (Form shown ONLY on Desktop) */}
                     <Grid item xs={12} md={5} lg={4} sx={{ display: { xs: 'none', md: 'block' } }}>
-                      <ListingForm tour={serviceData.data} />
+                      {/* Stays in view while the guest reads the page */}
+                      <Box sx={{ position: 'sticky', top: 96 }}>
+                        <ListingForm tour={serviceData.data} />
                         <BookingTrust tour={serviceData.data} />
+                      </Box>
                     </Grid>
 
 

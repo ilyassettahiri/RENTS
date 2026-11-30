@@ -15,11 +15,12 @@ import { rememberListing } from 'src/utils/recently-viewed';
 
 import LazyWhenVisible from 'src/components/lazy-when-visible';
 
-import WhyRents from 'src/sections/components/why-rents/why-rents';
 import { ReportLink } from 'src/sections/components/report/report-dialog';
 
 // Description, specifications and FAQ render on the server: they were browser-only (ssr:false),
 import Qa from './qa';
+import TrustStrip from './trust-strip';
+import CompanyCard from './company-card';
 import ListingForm from './listing-form';
 import ListingImage from './listing-image';
 import ListingHeader from './listing-header';
@@ -124,7 +125,8 @@ export default function ListingView({ params, listingData: serverData}) {
         <Container
           maxWidth={false}
           sx={{
-            overflow: 'hidden',
+            // clip, not hidden: hidden made the booking box unable to stay in view (sticky)
+            overflow: 'clip',
             paddingLeft: {xs: '8px', lg: '50px' },
             paddingRight: {xs: '8px', lg: '50px' },
             position: 'relative',
@@ -175,9 +177,9 @@ export default function ListingView({ params, listingData: serverData}) {
                       <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
                     </Box>
 
-                    <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80 }}>
+                    {/* Desktop: the booking box stays in view while the guest reads the page */}
+                    <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80, position: { md: 'sticky' }, top: { md: 96 } }}>
                       <ListingForm tour={listingData.data} />
-                      <WhyRents variant="compact" />
                       {listingData?.data?.id && (
                         <Box sx={{ mt: 1, textAlign: 'center' }}>
                           <ReportLink
@@ -191,11 +193,15 @@ export default function ListingView({ params, listingData: serverData}) {
                     </Box>
 
                     <Box sx={{ gridArea: 'content', minWidth: 0 }}>
+                      <TrustStrip />
+
                       <ListingSummary
                         specifications={memoizedListingData.specifications}
                         description={memoizedListingData.description}
                         category={category}
                       />
+
+                      <CompanyCard seller={memoizedListingData.seller} />
 
                       <Qa qas={listingData.data} />
                     </Box>

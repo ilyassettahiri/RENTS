@@ -48,7 +48,7 @@ export default function Qa({ qas }) {
       {/* Q&A Section */}
       {qaPairs.length > 0 && (
         <Stack spacing={2.5} sx={{ mt: 10 }}>
-          <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 700, fontSize: { xs: 20, md: 24 } }}>
             {t('Frequently Asked Questions')}
           </Typography>
 
@@ -145,7 +145,7 @@ export default function Qa({ qas }) {
       {/* Policies Section */}
       {policies.length > 0 && (
         <Stack spacing={2.5} >
-          <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 700, fontSize: { xs: 20, md: 24 } }}>
             {t('Rental Policies')}
           </Typography>
 
