@@ -1,5 +1,7 @@
 'use client';
 
+import { rentalSuggestions, sectionSearchCategories, sectionPageSearchHref } from 'src/utils/search-suggestions';
+import { useListedCategories } from 'src/context/listed-categories';
 import { useContext, useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
@@ -34,64 +36,9 @@ import SectionEmptyState from 'src/sections/components/listings/list/section-emp
 
 
 
-const categories = [
-  { value: 'plumbing', label: 'Plumbing' },
-  { value: 'electrical-repairs', label: 'Electrical Repairs' },
-  { value: 'cleaning', label: 'Cleaning Services' },
-  { value: 'carpentry', label: 'Carpentry' },
-  { value: 'painting', label: 'Painting Services' },
-  { value: 'roofing', label: 'Roofing' },
-  { value: 'landscaping', label: 'Landscaping' },
-  { value: 'home-renovation', label: 'Home Renovation' },
-  { value: 'air-conditioning', label: 'Air Conditioning Services' },
-  { value: 'pest-control', label: 'Pest Control' },
-  { value: 'handyman', label: 'Handyman Services' },
-  { value: 'moving-services', label: 'Moving Services' },
-  { value: 'furniture-assembly', label: 'Furniture Assembly' },
-  { value: 'appliance-repair', label: 'Appliance Repair' },
-  { value: 'gardening', label: 'Gardening' },
-  { value: 'security-services', label: 'Security Services' },
-  { value: 'interior-design', label: 'Interior Design' },
-  { value: 'home-inspection', label: 'Home Inspection' },
-  { value: 'window-cleaning', label: 'Window Cleaning' },
-  { value: 'flooring', label: 'Flooring Installation' },
-  { value: 'event-planning', label: 'Event Planning' },
-  { value: 'wedding-planning', label: 'Wedding Planning' },
-  { value: 'catering', label: 'Catering' },
-  { value: 'personal-training', label: 'Personal Training' },
-  { value: 'massage-therapy', label: 'Massage Therapy' },
-  { value: 'beauty-services', label: 'Beauty Services' },
-  { value: 'childcare', label: 'Childcare' },
-  { value: 'elderly-care', label: 'Elderly Care' },
-  { value: 'dog-walking', label: 'Dog Walking' },
-  { value: 'pet-grooming', label: 'Pet Grooming' },
-  { value: 'auto-repair', label: 'Auto Repair' },
-  { value: 'car-wash', label: 'Car Wash' },
-  { value: 'taxi-services', label: 'Taxi Services' },
-  { value: 'tutoring', label: 'Tutoring' },
-  { value: 'language-classes', label: 'Language Classes' },
-  { value: 'music-lessons', label: 'Music Lessons' },
-
-  { value: 'videography', label: 'Videography' },
-  { value: 'graphic-design', label: 'Graphic Design' },
-  { value: 'web-development', label: 'Web Development' },
-  { value: 'seo-services', label: 'SEO Services' },
-  { value: 'digital-marketing', label: 'Digital Marketing' },
-  { value: 'content-writing', label: 'Content Writing' },
-  { value: 'translation', label: 'Translation Services' },
-  { value: 'legal-consulting', label: 'Legal Consulting' },
-  { value: 'financial-planning', label: 'Financial Planning' },
-  { value: 'tax-preparation', label: 'Tax Preparation' },
-  { value: 'insurance-services', label: 'Insurance Services' },
-  { value: 'travel-agency', label: 'Travel Agency' }
-];
 
 
 
-const keywordCategoryMap = {
-
-
-};
 
 
 export default function ServicesListView({ listingData, heroTitle }) {
@@ -162,24 +109,14 @@ export default function ServicesListView({ listingData, heroTitle }) {
 
 
 
+  // Search box: real sections and rental types (utils/search-suggestions.js); the template's
+  // cuisine / home-service lists led to pages that don't exist
+  const listedCategories = useListedCategories();
+  const categories = useMemo(() => sectionSearchCategories(t, listedCategories), [t, listedCategories]);
+  const keywordCategoryMap = rentalSuggestions(currentLang.value);
   const handleSearch = useCallback((routeparams) => {
-    const { searchLocation, searchCategories, searchKeyword } = routeparams;
-
-    // Use "morocco" as the default if searchLocation is empty
-    const location = searchLocation || "morocco";
-
-    // Construct the base URL path
-    let newPath = `${paths.services.list}/${location}`;
-    if (searchCategories) {
-      newPath += `/${searchCategories}`;
-    }
-
-    // Only add the searchKeyword if it's provided
-    const searchQuery = searchKeyword ? `?searchKeyword=${searchKeyword}` : '';
-
-    // Navigate to the new URL with router.push
-    router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.services.list]);
+    router.push(sectionPageSearchHref({ ...routeparams, lang: currentLang.value, currentSection: 'services' }));
+  }, [router, currentLang.value]);
 
 
 

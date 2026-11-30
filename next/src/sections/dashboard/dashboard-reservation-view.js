@@ -25,6 +25,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { OrderDetailsInfo } from 'src/sections/reservation-detail/order-details-info';
 import { OrderDetailsItems } from 'src/sections/reservation-detail/order-details-item';
 import { ReportLink } from 'src/sections/components/report/report-dialog';
+import AddToCalendar from 'src/sections/thank-you/add-to-calendar';
 
 export default function DashboardReservationPage({ params }) {
   const { id } = params;
@@ -141,6 +142,21 @@ export default function DashboardReservationPage({ params }) {
             <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>
               {t('Less than 24 hours before pickup: to change or cancel, contact the rental provider.')}
             </Typography>
+          )}
+
+          {/* Pickup to return in the traveller's calendar, not for cancelled bookings */}
+          {!['canceled', 'cancelled', 'rejected'].includes(String(reservationData.status).toLowerCase()) && (
+            <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
+              <AddToCalendar
+                bookingId={reservationData.id}
+                title={reservationData.listing?.title}
+                start={reservationData.reservationStart}
+                end={reservationData.reservationEnd}
+                company={reservationData.seller?.name}
+                phone={reservationData.seller?.phone}
+                address={reservationData.seller?.address}
+              />
+            </Box>
           )}
 
           {/* A problem with the company (no-show, other price asked...): tell the RENTS.ma team.

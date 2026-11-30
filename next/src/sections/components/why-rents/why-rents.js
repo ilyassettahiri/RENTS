@@ -53,7 +53,7 @@ export default function WhyRents({ variant = 'full', sx }) {
         {ITEMS.map((it) => (
           <Stack key={it.title} spacing={1.5} sx={{ p: 3, borderRadius: 2, bgcolor: 'background.neutral', textAlign: { xs: 'left', md: 'center' }, alignItems: { xs: 'flex-start', md: 'center' } }}>
             <Iconify icon={it.icon} width={36} sx={{ color: 'primary.main' }} />
-            <Typography variant="h6">{t(it.title)}</Typography>
+            <Typography component="h3" variant="h6">{t(it.title)}</Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t(it.text)}</Typography>
           </Stack>
         ))}

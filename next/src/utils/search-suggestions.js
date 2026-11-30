@@ -123,3 +123,57 @@ const SECTION_HINTS = {
 export function suggestionHint(label) {
   return SECTION_HINTS[EN[label] || FR[label]] || 'See all rentals of this type';
 }
+
+// ----------------------------------------------------------------------
+// Search box on the Activities, Tours and Services pages. Their "Category" lists were left over
+// from the template (restaurant cuisines, home services such as plumbing) and led to addresses
+// that don't exist (/en/activities/morocco/italian: 404). They now offer the site's real sections
+// and rental types (those with listings), like the home page, and lead to pages that exist.
+
+const SECTION_OPTIONS = [
+  { value: 'activities', label: 'Activities' },
+  { value: 'tours', label: 'Tours' },
+  { value: 'services', label: 'Services' },
+];
+const RENTAL_OPTIONS = [
+  { value: 'motorcycles', label: 'Motorcycles' },
+  { value: 'cars', label: 'Cars' },
+  { value: 'surf', label: 'Surf' },
+  { value: 'bicycles', label: 'Bicycles' },
+  { value: 'boats', label: 'Boats' },
+  { value: 'villas', label: 'Villas' },
+  { value: 'apartments', label: 'Apartments' },
+  { value: 'riads', label: 'Riads' },
+  { value: 'transportation', label: 'Transportation' },
+  { value: 'airport-taxis', label: 'Airport Taxis' },
+  { value: 'caravans', label: 'Caravans' },
+];
+const RENTAL_SINGULAR = {
+  motorcycles: 'motorcycle', cars: 'car', surf: 'surf', bicycles: 'bicycle', boats: 'boat', villas: 'villa',
+  apartments: 'apartment', riads: 'riad', transportation: 'transportation', 'airport-taxis': 'airport-taxi',
+  caravans: 'caravan',
+};
+
+/** Options for the "Category" field: sections first, then rental types; only those with listings. */
+export function sectionSearchCategories(t, listed) {
+  const has = (value) => !Array.isArray(listed) || !listed.length || listed.includes(value);
+  return [...SECTION_OPTIONS, ...RENTAL_OPTIONS].filter(({ value }) => has(value)).map(({ value, label }) => ({ value, label: t(label) }));
+}
+
+/**
+ * Where the search box goes from a section page (currentSection: 'activities' | 'tours' |
+ * 'services'): a picked section or rental type, else the current section; in the chosen city.
+ */
+export function sectionPageSearchHref({ searchLocation, searchCategories, searchKeyword, lang, currentSection }) {
+  const location = searchLocation || 'morocco';
+  const fromSuggestion = sectionSearchHref({ suggestion: searchKeyword, location, lang });
+  if (fromSuggestion) return fromSuggestion;
+
+  const words = searchKeyword && !isRentalSuggestion(searchKeyword) ? `?searchKeyword=${encodeURIComponent(searchKeyword)}` : '';
+  const suggested = EN[searchKeyword] || FR[searchKeyword];
+  const category = searchCategories || (suggested && !suggested.startsWith('section:') ? suggested : '');
+
+  if (RENTAL_SINGULAR[category]) return `/${lang}/${location}/${RENTAL_SINGULAR[category]}-rentals${words}`;
+  const section = SECTION_OPTIONS.some((o) => o.value === category) ? category : currentSection;
+  return `/${lang}/${section}${location !== 'morocco' ? `/${location}` : ''}${words}`;
+}

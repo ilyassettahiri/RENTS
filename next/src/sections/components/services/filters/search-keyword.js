@@ -123,6 +123,8 @@ export default function SearchKeyword({
         <TextField
           {...params}
           hiddenLabel
+          // No visible label (placeholder only): give screen readers the field's name
+          inputProps={{ ...params.inputProps, 'aria-label': placeholder }}
           // The phone search sheet opened with nothing focused: visitors had to tap the field again.
           autoFocus={autoFocus}
           placeholder={placeholder}

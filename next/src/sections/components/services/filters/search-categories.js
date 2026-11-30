@@ -60,6 +60,8 @@ export default function SearchCategories({
         <TextField
           {...params}
           hiddenLabel
+          // No visible label (placeholder only): give screen readers the field's name
+          inputProps={{ ...params.inputProps, 'aria-label': placeholder }}
           placeholder={placeholder}
           variant="standard"
           InputProps={{

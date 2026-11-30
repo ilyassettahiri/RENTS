@@ -1,5 +1,7 @@
 'use client';
 
+import { rentalSuggestions, sectionSearchCategories, sectionPageSearchHref } from 'src/utils/search-suggestions';
+import { useListedCategories } from 'src/context/listed-categories';
 import { useContext, useState, useEffect, useCallback, useMemo  } from 'react';
 import Container from '@mui/material/Container';
 import PropTypes from 'prop-types';
@@ -34,35 +36,10 @@ import SectionEmptyState from 'src/sections/components/listings/list/section-emp
 
 
 
-const categories = [
-  { value: 'moroccan', label: 'Moroccan' },
-
-  { value: 'italian', label: 'Italian' },
-  { value: 'chinese', label: 'Chinese' },
-  { value: 'japanese', label: 'Japanese' },
-  { value: 'indian', label: 'Indian' },
-  { value: 'mexican', label: 'Mexican' },
-  { value: 'american', label: 'American' },
-  { value: 'thai', label: 'Thai' },
-  { value: 'french', label: 'French' },
-  { value: 'mediterranean', label: 'Mediterranean' },
-  { value: 'steakhouse', label: 'Steakhouse' },
-  { value: 'vegetarian', label: 'Vegetarian' },
-  { value: 'vegan', label: 'Vegan' },
-  { value: 'dessert', label: 'Dessert' },
-  { value: 'cafe', label: 'Cafe' },
-  { value: 'bar', label: 'Bar' },
-  { value: 'pub', label: 'Pub' },
-  { value: 'fast-food', label: 'Fast Food' },
-];
 
 
 
 
-const keywordCategoryMap = {
-
-
-};
 
 
 export default function ToursListView({ listingData, heroTitle }) {
@@ -132,24 +109,14 @@ export default function ToursListView({ listingData, heroTitle }) {
 
 
 
+  // Search box: real sections and rental types (utils/search-suggestions.js); the template's
+  // cuisine / home-service lists led to pages that don't exist
+  const listedCategories = useListedCategories();
+  const categories = useMemo(() => sectionSearchCategories(t, listedCategories), [t, listedCategories]);
+  const keywordCategoryMap = rentalSuggestions(currentLang.value);
   const handleSearch = useCallback((routeparams) => {
-    const { searchLocation, searchCategories, searchKeyword } = routeparams;
-
-    // Use "morocco" as the default if searchLocation is empty
-    const location = searchLocation || "morocco";
-
-    // Construct the base URL path
-    let newPath = `${paths.tours.list}/${location}`;
-    if (searchCategories) {
-      newPath += `/${searchCategories}`;
-    }
-
-    // Only add the searchKeyword if it's provided
-    const searchQuery = searchKeyword ? `?searchKeyword=${searchKeyword}` : '';
-
-    // Navigate to the new URL with router.push
-    router.push(`${newPath}${searchQuery}`);
-  }, [router, paths.tours.list]);
+    router.push(sectionPageSearchHref({ ...routeparams, lang: currentLang.value, currentSection: 'tours' }));
+  }, [router, currentLang.value]);
 
 
 

@@ -160,6 +160,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
           fullWidth
           size="small"
           placeholder={t('Discount code')} // "Discount code / Coupon" was cut off on phones
+          inputProps={{ 'aria-label': t('Discount code') }}
           value={discountCode}
           onChange={(e) => {
             setDiscountCode(e.target.value);
