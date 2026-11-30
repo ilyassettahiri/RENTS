@@ -44,7 +44,7 @@ import HomeHero from './home-hero';
 
 
 
-import ListingList from '../components/listings/list/listings-list';
+import FilteredListings from '../components/listings/filtered-listings';
 import SectionEmptyState from '../components/listings/list/section-empty-state';
 
 
@@ -416,7 +416,13 @@ export default function HomeViewCity({ listingData, params, heroTitle, listedCat
           </Stack>
         )}
 
-        <ListingList tours={InitialListings} loading={isLoading} favorites={favorites} onFavoriteToggle={handleFavoriteToggle}
+        {/* Filters (category, price, rating, my saved), sort and list: same as the stores page */}
+        <FilteredListings
+          listings={InitialListings}
+          loading={isLoading}
+          fetchPage={(page) => CrudService.getSearchCity(city, getsearchKeyword, page)}
+          queryKey={['searchcity-filters', city, getsearchKeyword, isLoggedIn]}
+          showCategory
           emptyState={
             getsearchKeyword ? (
               <SectionEmptyState

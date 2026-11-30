@@ -2,7 +2,7 @@
 
 import PropTypes from 'prop-types';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState, useContext, useCallback } from 'react';
+import { useRef, useMemo, useState, useEffect, useContext, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -43,7 +43,58 @@ export const SORT_OPTIONS = [
 ];
 
 const RATING_CUTOFF = { up4Star: 4, up3Star: 3, up2Star: 2, up1Star: 1 };
-const INITIAL = { priceRange: { start: 0, end: 0 }, rating: '', city: '', saved: false };
+const INITIAL = { priceRange: { start: 0, end: 0 }, rating: '', city: '', saved: false, category: 'all' };
+
+// Category names shown in the "Category" filter (city pages list every kind of rental)
+const CATEGORY_LABEL = {
+  motorcycles: 'Motorcycles', scooters: 'Scooters', cars: 'Cars', surf: 'Surf', bicycles: 'Bicycles',
+  boats: 'Boats', villas: 'Villas', apartments: 'Apartments', riads: 'Riads', caravans: 'Caravans',
+  transportation: 'Transportation', 'airport-taxis': 'Airport Taxis', activities: 'Activities',
+  tours: 'Tours', excursions: 'Excursions', services: 'Services',
+};
+
+// Filters and sort live in the page address (?sort=priceAsc&max=150&rating=4&city=agadir...), so
+// the Back button after opening a listing brings them back and a filtered view can be shared.
+// Written with history.replaceState (no Next.js navigation, no new history entry), read once on
+// arrival; other parameters (searchKeyword) are kept.
+const URL_KEYS = ['sort', 'min', 'max', 'rating', 'city', 'category', 'saved'];
+const RATING_TO_URL = { up4Star: '4', up3Star: '3', up2Star: '2', up1Star: '1' };
+const URL_TO_RATING = { 4: 'up4Star', 3: 'up3Star', 2: 'up2Star', 1: 'up1Star' };
+
+function readUrl() {
+  if (typeof window === 'undefined') return null;
+  const q = new URLSearchParams(window.location.search);
+  if (!URL_KEYS.some((key) => q.has(key))) return null;
+  const sort = q.get('sort');
+  return {
+    sortBy: SORT_OPTIONS.some((o) => o.value === sort) ? sort : 'popular',
+    state: {
+      priceRange: { start: Math.max(0, Number(q.get('min')) || 0), end: Math.max(0, Number(q.get('max')) || 0) },
+      rating: URL_TO_RATING[q.get('rating')] || '',
+      city: q.get('city') || '',
+      category: q.get('category') || 'all',
+      saved: q.get('saved') === '1',
+    },
+  };
+}
+
+function writeUrl(state, sortBy) {
+  if (typeof window === 'undefined') return;
+  const q = new URLSearchParams(window.location.search);
+  URL_KEYS.forEach((key) => q.delete(key));
+  if (sortBy && sortBy !== 'popular') q.set('sort', sortBy);
+  if (state.priceRange?.start) q.set('min', String(state.priceRange.start));
+  if (state.priceRange?.end) q.set('max', String(state.priceRange.end));
+  if (state.rating) q.set('rating', RATING_TO_URL[state.rating] || '');
+  if (state.city) q.set('city', state.city);
+  if (state.category && state.category !== 'all') q.set('category', state.category);
+  if (state.saved) q.set('saved', '1');
+  const search = q.toString();
+  const url = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
+  if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+    window.history.replaceState(window.history.state, '', url);
+  }
+}
 
 const num = (v) => Number(v) || 0;
 const time = (v) => new Date(v || 0).getTime() || 0;
@@ -54,9 +105,10 @@ const by = (pick, dir = -1) => (a, b) => {
 };
 
 export function applyListingFilters(items, state, sortBy, savedIds = []) {
-  const { priceRange = { start: 0, end: 0 }, rating, city, saved } = state;
+  const { priceRange = { start: 0, end: 0 }, rating, city, saved, category = 'all' } = state;
   let out = items.slice();
 
+  if (category && category !== 'all') out = out.filter((item) => item.attributes?.category === category);
   if (city) out = out.filter((item) => citySlug(item.attributes?.city) === city);
   if (priceRange.start || priceRange.end) {
     out = out.filter((item) => {
@@ -87,6 +139,8 @@ export default function FilteredListings({
   fetchPage,
   queryKey,
   showCity = false,
+  showCategory = false,
+  cityOptions = null,
   emptyState = null,
 }) {
   const { t } = useTranslate();
@@ -96,8 +150,26 @@ export default function FilteredListings({
   const drawer = useBoolean();
   const [sortBy, setSortBy] = useState('popular');
 
+  // Restore from the address once on arrival (server HTML uses the defaults), then keep it in sync
+  const restored = useRef(false);
+  useEffect(() => {
+    const fromUrl = readUrl();
+    if (fromUrl) {
+      filters.setState(fromUrl.state);
+      setSortBy(fromUrl.sortBy);
+    }
+    restored.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const { state } = filters;
-  const canReset = !!(state.rating || state.city || state.saved || state.priceRange.start || state.priceRange.end);
+
+  useEffect(() => {
+    if (restored.current) writeUrl(state, sortBy);
+  }, [state, sortBy]);
+  const canReset = !!(
+    state.rating || state.city || state.saved || state.priceRange.start || state.priceRange.end || (state.category && state.category !== 'all')
+  );
   const filtering = canReset || sortBy !== 'popular';
   const lastPage = pagination?.lastPage || 1;
 
@@ -112,7 +184,7 @@ export default function FilteredListings({
   });
   const source = filtering && lastPage > 1 && allPages ? allPages : listings;
 
-  const cities = useMemo(() => {
+  const derivedCities = useMemo(() => {
     const seen = new Map();
     source.forEach((item) => {
       const name = item.attributes?.city;
@@ -120,13 +192,30 @@ export default function FilteredListings({
     });
     return [...seen].map(([value, label]) => ({ value, label })).sort((x, y) => x.label.localeCompare(y.label));
   }, [source]);
+  // The page may know every city in advance (rental category pages); else the ones loaded
+  const cities = cityOptions || derivedCities;
+
+  const categories = useMemo(
+    () =>
+      [...new Set(source.map((item) => item.attributes?.category).filter(Boolean))]
+        .map((value) => ({ value, label: CATEGORY_LABEL[value] || value.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) }))
+        .sort((x, y) => x.label.localeCompare(y.label)),
+    [source]
+  );
 
   const items = useMemo(() => applyListingFilters(source, state, sortBy, savedIds), [source, state, sortBy, savedIds]);
 
   const options = {
-    filters: [...(showCity && cities.length > 1 ? ['city'] : []), 'price', 'ratings', ...(isAuthenticated ? ['saved'] : [])],
+    filters: [
+      ...(showCategory && categories.length > 1 ? ['category'] : []),
+      ...(showCity && cities.length > 1 ? ['city'] : []),
+      'price',
+      'ratings',
+      ...(isAuthenticated ? ['saved'] : []),
+    ],
     ratings: ['up4Star', 'up3Star', 'up2Star', 'up1Star'],
     cities,
+    categories,
   };
 
   const count = filtering ? items.length : pagination?.total ?? items.length;
@@ -210,5 +299,7 @@ FilteredListings.propTypes = {
   fetchPage: PropTypes.func.isRequired,
   queryKey: PropTypes.array.isRequired,
   showCity: PropTypes.bool,
+  showCategory: PropTypes.bool,
+  cityOptions: PropTypes.arrayOf(PropTypes.shape({ value: PropTypes.string, label: PropTypes.string })),
   emptyState: PropTypes.node,
 };

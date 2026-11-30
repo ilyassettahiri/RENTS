@@ -240,7 +240,11 @@ class SearchController extends JsonApiController
 
             // Filter out internal non-rental structural areas
             $query->whereNotIn('category', ['services', 'jobs', 'restaurants']);
-            $query->orderBy('created_at', 'desc');
+            // Most saved by verified travellers first (App\Support\Popularity), then the newest
+            $query->select('listings.*', \DB::raw('coalesce(saves.saves, 0) as saves'))
+                ->leftJoinSub(\App\Support\Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+                ->orderByDesc('saves')
+                ->orderBy('listings.created_at', 'desc');
 
             $listings = $query->paginate($perPage, ['*'], 'page', $page);
 

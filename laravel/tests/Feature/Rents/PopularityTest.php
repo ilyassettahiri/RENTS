@@ -98,6 +98,19 @@ class PopularityTest extends RentsTestCase
         }
     }
 
+    public function test_city_pages_list_the_most_saved_first(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'));
+        $older = $this->makeListing($store, ['category' => 'cars', 'city' => 'Tamraght', 'created_at' => now()->subMonth()]);
+        $newer = $this->makeListing($store, ['category' => 'motorcycles', 'city' => 'Tamraght']);
+        $this->save($older, 2);
+
+        $data = collect($this->api('GET', 'search/Tamraght?page=1')->assertOk()->json('data'));
+        $ids = $data->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $this->assertLessThan(array_search($newer->id, $ids), array_search($older->id, $ids));
+        $this->assertSame(2, $data->first(fn ($l) => (int) $l['id'] === $older->id)['attributes']['saves']);
+    }
+
     public function test_an_offline_listing_is_not_featured(): void
     {
         $store = $this->makeStore($this->makeUser('seller'));

@@ -259,5 +259,6 @@
   "{{count}} rentals_other": "{{count}} rentals",
   "{{count}} results_one": "{{count}} result",
   "{{count}} results_other": "{{count}} results",
-  "No results match these filters": "No results match these filters"
+  "No results match these filters": "No results match these filters",
+  "Excursions": "Excursions"
 }
