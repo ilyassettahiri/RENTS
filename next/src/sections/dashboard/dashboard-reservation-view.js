@@ -24,6 +24,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
 import { OrderDetailsInfo } from 'src/sections/reservation-detail/order-details-info';
 import { OrderDetailsItems } from 'src/sections/reservation-detail/order-details-item';
+import { ReportLink } from 'src/sections/components/report/report-dialog';
 
 export default function DashboardReservationPage({ params }) {
   const { id } = params;
@@ -140,6 +141,19 @@ export default function DashboardReservationPage({ params }) {
             <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>
               {t('Less than 24 hours before pickup: to change or cancel, contact the rental provider.')}
             </Typography>
+          )}
+
+          {/* A problem with the company (no-show, other price asked...): tell the RENTS.ma team.
+              The booking number is sent too; the server links it only if it is this traveller's booking. */}
+          {reservationData.listing?.id && (
+            <Box sx={{ mt: 2, textAlign: 'center' }}>
+              <ReportLink
+                target={{ listing_id: reservationData.listing.id, reservation_id: reservationData.id }}
+                source="listing"
+                title={reservationData.seller?.name || reservationData.listing?.title}
+                label={t('reportBooking')}
+              />
+            </Box>
           )}
         </Grid>
       </Grid>

@@ -243,5 +243,6 @@
   "reportThanksText": "The RENTS.ma team reads every report and may contact you by email.",
   "reportClose": "Close",
   "reportFailed": "The report could not be sent. Please try again, or write to contact@rents.ma.",
-  "reportTooMany": "Too many reports sent. Please try again later, or write to contact@rents.ma."
+  "reportTooMany": "Too many reports sent. Please try again later, or write to contact@rents.ma.",
+  "reportBooking": "Report a problem with this booking"
 }

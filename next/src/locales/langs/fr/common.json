@@ -807,5 +807,6 @@
   "reportThanksText": "L'équipe RENTS.ma lit chaque signalement et pourra vous contacter par e-mail.",
   "reportClose": "Fermer",
   "reportFailed": "Le signalement n'a pas pu être envoyé. Réessayez, ou écrivez à contact@rents.ma.",
-  "reportTooMany": "Trop de signalements envoyés. Réessayez plus tard, ou écrivez à contact@rents.ma."
+  "reportTooMany": "Trop de signalements envoyés. Réessayez plus tard, ou écrivez à contact@rents.ma.",
+  "reportBooking": "Signaler un problème avec cette réservation"
 }

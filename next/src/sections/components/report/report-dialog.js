@@ -139,11 +139,13 @@ export function ReportDialog({ open, onClose, target, source, title }) {
 ReportDialog.propTypes = {
   open: PropTypes.bool,
   onClose: PropTypes.func,
-  // One of: { listing_id }, { store_id }, { company_user_id }
+  // One of: { listing_id }, { store_id }, { company_user_id }, plus reservation_id on a booking page
   target: PropTypes.shape({
     listing_id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     store_id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     company_user_id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    // optional, from the traveller's booking page
+    reservation_id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   }).isRequired,
   source: PropTypes.oneOf(['listing', 'store', 'chat']),
   title: PropTypes.string,

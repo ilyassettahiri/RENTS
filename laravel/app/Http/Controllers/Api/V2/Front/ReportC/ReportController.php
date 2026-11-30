@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
 /**
  * "Report a problem" on rents.ma (listing page, company page, chat). Open to guests (email
  * required) and signed-in accounts; limited per visitor (RateLimiter 'report').
- *   POST reports {reason, message, listing_id? | store_id? | company_user_id?, email?, name?, source?, lang?}
+ *   POST reports {reason, message, listing_id? | store_id? | company_user_id?, reservation_id?, email?, name?, source?, lang?}
  * (company_user_id: the company owner's account, which is what the chat knows.)
  * The team is emailed at contact@rents.ma and sees it in admin.rents.ma > Reports. The company
  * is not told automatically: the team decides what to do.
@@ -39,6 +39,7 @@ class ReportController extends Controller
             'listing_id' => 'nullable|integer|required_without_all:store_id,company_user_id',
             'store_id' => 'nullable|integer|required_without_all:listing_id,company_user_id',
             'company_user_id' => 'nullable|integer',
+            'reservation_id' => 'nullable|integer',
             'email' => [$user ? 'nullable' : 'required', 'email', 'max:191'],
             'name' => 'nullable|string|max:120',
             'source' => 'nullable|in:listing,store,chat',
@@ -53,10 +54,23 @@ class ReportController extends Controller
             return response()->json(['message' => 'This company or listing was not found.', 'errors' => ['store_id' => ['Not found.']]], 422);
         }
 
-        // Link the reporter's most recent booking with this company, so the team has the context
-        $reservationId = $user ? DB::table('reservations')->where('onlinestore_id', $store->id)
-            ->where(fn ($q) => $q->where('user_id', $user->id)->orWhere('customer_id', $user->id))
-            ->orderByDesc('reservationstart')->value('id') : null;
+        // Link the reporter's booking with this company, so the team has the context. Only the
+        // traveller's own bookings (same rule as their booking page: their account or their email,
+        // not a booking of their own store). The booking page sends its number; otherwise the most
+        // recent one with this company. Older bookings have no onlinestore_id, so the company is
+        // also found through the booked listing.
+        $reservationId = null;
+        if ($user) {
+            $own = fn () => DB::table('reservations')
+                ->where(fn ($q) => $q->where('seller_id', '!=', $user->id)->orWhereNull('seller_id'))
+                ->where(fn ($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email));
+            $withStore = fn ($q) => $q->where('onlinestore_id', $store->id)
+                ->orWhereIn('listing_id', DB::table('listings')->where('onlinestore_id', $store->id)->select('id'));
+            if (!empty($data['reservation_id'])) {
+                $reservationId = $own()->where('id', $data['reservation_id'])->where($withStore)->value('id');
+            }
+            $reservationId ??= $own()->where($withStore)->orderByDesc('reservationstart')->value('id');
+        }
 
         $report = Report::create([
             'onlinestore_id' => $store->id,

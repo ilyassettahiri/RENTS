@@ -48,6 +48,35 @@ class ReportTest extends RentsTestCase
         $this->assertSame('chat', $report->source);
     }
 
+    public function test_the_booking_page_links_its_own_booking_even_an_old_one_without_store(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'));
+        $listing = $this->makeListing($store);
+        $customer = $this->makeUser('customer');
+        $older = $this->makeBooking($listing, $customer, 'completed', now()->subDays(20), now()->subDays(18));
+        $latest = $this->makeBooking($listing, $customer, 'completed', now()->subDays(3), now()->subDay());
+        DB::table('reservations')->whereIn('id', [$older, $latest])->update(['onlinestore_id' => null]); // booked before the column existed
+
+        // The booking page sends its number: that booking, not the latest one
+        $this->api('POST', 'reports', $this->body(['listing_id' => $listing->id, 'reservation_id' => $older]), $customer)->assertStatus(201);
+        $this->assertSame((int) $older, (int) Report::where('reporter_id', $customer->id)->latest('id')->value('reservation_id'));
+
+        // Without a number: the latest booking with this company, found through the listing
+        $this->api('POST', 'reports', $this->body(['store_id' => $store->id]), $customer)->assertStatus(201);
+        $this->assertSame((int) $latest, (int) Report::where('reporter_id', $customer->id)->latest('id')->value('reservation_id'));
+    }
+
+    public function test_someone_elses_booking_number_is_not_linked(): void
+    {
+        $store = $this->makeStore($this->makeUser('seller'));
+        $listing = $this->makeListing($store);
+        $other = $this->makeBooking($listing, $this->makeUser('customer'), 'completed', now()->subDays(3), now()->subDay());
+        $customer = $this->makeUser('customer');
+
+        $this->api('POST', 'reports', $this->body(['listing_id' => $listing->id, 'reservation_id' => $other]), $customer)->assertStatus(201);
+        $this->assertNull(Report::where('reporter_id', $customer->id)->value('reservation_id'));
+    }
+
     public function test_the_chat_reports_the_company_of_the_person_you_talk_to(): void
     {
         $seller = $this->makeUser('seller');
