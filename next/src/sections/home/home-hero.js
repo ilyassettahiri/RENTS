@@ -41,7 +41,7 @@ const reorderTours = (tours, categoryy) => {
 
 
 
-export default function HomeHero({ tours, categoryy, city = 'morocco', title }) {
+export default function HomeHero({ tours, categoryy, city = 'morocco', title, subtitle }) {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { handleCategoryClick } = useContext(AuthContext);
@@ -141,7 +141,28 @@ export default function HomeHero({ tours, categoryy, city = 'morocco', title }) 
                   {title}
                 </Typography>
               )}
+              {/* What RENTS.ma is, in one line, under the headline */}
+              {subtitle && (
+                <Typography
+                  sx={{
+                    color: 'rgba(255,255,255,0.92)',
+                    textAlign: 'center',
+                    fontWeight: 500,
+                    fontSize: { xs: 14, md: 18 },
+                    lineHeight: 1.5,
+                    maxWidth: 760,
+                    mx: 'auto',
+                    px: 2,
+                    textShadow: '0 1px 8px rgba(0,0,0,0.5)',
+                  }}
+                >
+                  {subtitle}
+                </Typography>
+              )}
 
+              {/* Category icons: not on the redesigned home page (it has a subtitle and "Explore by
+                  category" tiles below), where they crowded the search bar */}
+              {!subtitle && (
               <Box
                 sx={{
                   display: { xs: 'none', md: 'block' },
@@ -173,9 +194,11 @@ export default function HomeHero({ tours, categoryy, city = 'morocco', title }) 
 
 
               </Box>
+              )}
 
 
               {/* For xs screens */}
+              {!subtitle && (
               <Box
                 sx={{
                   display: { xs: 'flex', md: 'none' }, // Show only on xs
@@ -205,6 +228,7 @@ export default function HomeHero({ tours, categoryy, city = 'morocco', title }) 
                   </Box>
                 ))}
               </Box>
+              )}
 
 
           </Stack>
@@ -219,6 +243,7 @@ HomeHero.propTypes = {
   categoryy: PropTypes.string.isRequired,
   city: PropTypes.string,
   title: PropTypes.string,
+  subtitle: PropTypes.string,
 
 
 };

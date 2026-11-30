@@ -9,6 +9,7 @@ import MainLayout from 'src/layouts/main';
 
 import HomeView from 'src/sections/home/home-view';
 import { fetchApi, slimListingsForCards, getListedCategories } from 'src/utils/listing-seo';
+import { getHomeSections } from 'src/utils/home-data';
 
 const SITE_URL = 'https://rents.ma';
 const PAGE_URL = `${SITE_URL}/en`;
@@ -91,15 +92,7 @@ function getListingUrl({ category, city, url }) {
   return `/en/${city}/${category}/${url}`;
 }
 
-function formatCity(city = '') {
-  return city.charAt(0).toUpperCase() + city.slice(1);
-}
 
-function formatPrice({ price, currency, per }) {
-  const amount = Number(price);
-  if (!amount) return '';
-  return `${amount} ${currency || 'MAD'}${per ? ` / ${String(per).toLowerCase()}` : ''}`;
-}
 
 // Escape "<" so listing titles can never close the JSON-LD <script> tag.
 function toJsonLd(data) {
@@ -126,6 +119,8 @@ export default async function HomePage() {
   const homeData = await getHomeData();
   // Category buttons and search: only categories that have listings
   const listedCategories = await getListedCategories();
+  // New home sections: a few listings per category and the marketplace's key numbers
+  const sections = await getHomeSections(listedCategories);
   const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
   const pageSchema = {
@@ -174,6 +169,8 @@ export default async function HomePage() {
 
       <HomeView listedCategories={listedCategories}
         heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
+        heroSubtitle="Morocco's marketplace for verified rental companies. Compare scooters, cars, surf gear and activities, book for free and pay the company at pickup."
+        sections={sections}
         homeData={homeData ? { data: slimListingsForCards(homeData.data), popular: slimListingsForCards(homeData.popular || []) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
@@ -182,21 +179,6 @@ export default async function HomePage() {
         maxWidth={false}
         sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}
       >
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
-          Why rent with RENTS.ma
-        </Typography>
-        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
-          RENTS.ma is a Moroccan rental marketplace based in Tamraght. Book scooters with surf racks,
-          cars, surfboards and luggage storage from verified local partners, with delivery to your stay
-          and payment on delivery.
-        </Typography>
-        {/* For rental providers (no visible way to join the marketplace from the home page) */}
-        <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 820, mt: -3, mb: 5 }}>
-          Do you rent out scooters, cars or surf gear?{' '}
-          <Box component="a" href="https://accounts.rents.ma/auth/register" sx={{ color: 'primary.main', fontWeight: 600 }}>
-            Become a partner
-          </Box>
-        </Typography>
 
         <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
           Popular rentals
@@ -221,38 +203,6 @@ export default async function HomePage() {
             </li>
           ))}
         </Box>
-
-        {listings.length > 0 && (
-          <>
-            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
-              Featured rentals
-            </Typography>
-            <Box
-              component="ul"
-              sx={{
-                m: 0,
-                p: 0,
-                listStyle: 'none',
-                display: 'grid',
-                gap: 1.5,
-                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
-                '& a': { color: 'text.primary', textDecoration: 'none' },
-                '& a:hover': { textDecoration: 'underline' },
-              }}
-            >
-              {listings.map((listing) => (
-                <li key={listing.id ?? listing.url}>
-                  <Link href={getListingUrl(listing)}>{listing.title}</Link>
-                  <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
-                    {' '}
-                    · {formatCity(listing.city)}
-                    {formatPrice(listing) && ` · ${formatPrice(listing)}`}
-                  </Typography>
-                </li>
-              ))}
-            </Box>
-          </>
-        )}
       </Container>
     </MainLayout>
   );

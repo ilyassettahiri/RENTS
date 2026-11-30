@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 
 import { SITE_URL, fetchApi, getListedCategories } from 'src/utils/listing-seo';
+import { getHomeSections } from 'src/utils/home-data';
 
 import MainLayout from 'src/layouts/main';
 
@@ -42,10 +43,17 @@ export default async function HomePage() {
   const homeData = await getHomeData();
   // Category buttons and search: only categories that have listings
   const listedCategories = await getListedCategories();
+  const sections = await getHomeSections(listedCategories);
 
   return (
     <MainLayout headerOnDark>
-      <HomeView listedCategories={listedCategories} homeData={homeData} />
+      <HomeView
+        listedCategories={listedCategories}
+        homeData={homeData}
+        sections={sections}
+        heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
+        heroSubtitle="Morocco's marketplace for verified rental companies. Compare scooters, cars, surf gear and activities, book for free and pay the company at pickup."
+      />
     </MainLayout>
   );
 }

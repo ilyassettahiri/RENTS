@@ -18,6 +18,8 @@ export default function ListingList({ tours, loading,
   columns = 4,
   // Next to a filter sidebar (category pages): fewer, wider columns until the screen is wide
   withSidebar = false,
+  // Home page rows: no 160px space under the grid (the page spaces its sections itself)
+  compact = false,
   // Optional message when the list is empty (pages without their own empty state).
   emptyState = null }) {
 
@@ -80,7 +82,7 @@ export default function ListingList({ tours, loading,
           }}
         />
       )}
-      <Box sx={{my: 10,}}/>
+      {!compact && <Box sx={{ my: 10 }} />}
 
 
     </>
@@ -102,4 +104,5 @@ ListingList.propTypes = {
 
   columns: PropTypes.number,
   withSidebar: PropTypes.bool,
+  compact: PropTypes.bool,
 };

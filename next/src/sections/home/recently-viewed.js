@@ -27,9 +27,9 @@ export default function RecentlyViewed() {
   if (!items.length) return null;
 
   return (
-    <Box component="section" sx={{ mb: 6 }} aria-label={t('recentlyViewedTitle')}>
+    <Box component="section" aria-label={t('recentlyViewedTitle')}>
       <Stack direction="row" alignItems="baseline" justifyContent="space-between" spacing={2} sx={{ mb: 3 }}>
-        <Typography component="h2" variant="h4">{t('recentlyViewedTitle')}</Typography>
+        <Typography component="h2" variant="h3" sx={{ fontSize: { xs: 26, md: 34 }, lineHeight: 1.2 }}>{t('recentlyViewedTitle')}</Typography>
         <Button
           size="small"
           color="inherit"
@@ -42,7 +42,7 @@ export default function RecentlyViewed() {
           {t('recentlyViewedClear')}
         </Button>
       </Stack>
-      <ListingList tours={items} loading={false} />
+      <ListingList compact tours={items} loading={false} />
     </Box>
   );
 }

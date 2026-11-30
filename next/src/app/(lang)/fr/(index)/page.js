@@ -5,10 +5,11 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { perFr, SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, slimListingsForCards, getListedCategories } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, fetchApi, listingPath, listingImageUrl, slimListingsForCards, getListedCategories } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
+import { getHomeSections } from 'src/utils/home-data';
 import HomeView from 'src/sections/home/home-view';
 
 // ----------------------------------------------------------------------
@@ -81,11 +82,6 @@ const popularLinks = (listed) =>
     ? POPULAR_LINKS.filter((link) => listed.all.includes(link.category))
     : POPULAR_LINKS;
 
-function formatPrice({ price, currency, per, category }) {
-  const amount = Number(price);
-  if (!amount) return '';
-  return `${amount} ${currency || 'MAD'} / ${perFr(per, category)}`;
-}
 
 // Cached page: the HTML is built once and reused for every visitor for 10 minutes, then rebuilt
 // in the background. Public data only (no login cookie), so the cached page is the same for
@@ -107,6 +103,8 @@ export default async function HomePage() {
   const homeData = await getHomeData();
   // Category buttons and search: only categories that have listings
   const listedCategories = await getListedCategories();
+  // New home sections: a few listings per category and the marketplace's key numbers
+  const sections = await getHomeSections(listedCategories);
   const listings = (homeData?.data || []).map((item) => item.attributes).filter((item) => item?.url);
 
   const schema = {
@@ -158,25 +156,12 @@ export default async function HomePage() {
 
       <HomeView listedCategories={listedCategories}
         heroTitle="Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir"
+        heroSubtitle="La place de marché marocaine des loueurs vérifiés. Comparez scooters, voitures, matériel de surf et activités, réservez gratuitement et payez le loueur sur place."
+        sections={sections}
         homeData={homeData ? { data: slimListingsForCards(homeData.data), popular: slimListingsForCards(homeData.popular || []) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
-          Pourquoi louer avec RENTS.ma
-        </Typography>
-        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 5 }}>
-          RENTS.ma est une plateforme marocaine de location basée à Tamraght. Réservez des scooters avec porte-planche,
-          des voitures, des planches de surf et une consigne à bagages auprès de partenaires locaux vérifiés, avec
-          livraison à votre logement et paiement à la livraison.
-        </Typography>
-        {/* For rental providers (no visible way to join the marketplace from the home page) */}
-        <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 820, mt: -3, mb: 5 }}>
-          Vous louez des scooters, des voitures ou du matériel de surf ?{' '}
-          <Box component="a" href="https://accounts.rents.ma/auth/register" sx={{ color: 'primary.main', fontWeight: 600 }}>
-            Devenir partenaire
-          </Box>
-        </Typography>
 
         <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
           Locations populaires
@@ -201,38 +186,6 @@ export default async function HomePage() {
             </li>
           ))}
         </Box>
-
-        {listings.length > 0 && (
-          <>
-            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
-              Locations à la une
-            </Typography>
-            <Box
-              component="ul"
-              sx={{
-                m: 0,
-                p: 0,
-                listStyle: 'none',
-                display: 'grid',
-                gap: 1.5,
-                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
-                '& a': { color: 'text.primary', textDecoration: 'none' },
-                '& a:hover': { textDecoration: 'underline' },
-              }}
-            >
-              {listings.map((listing) => (
-                <li key={listing.id ?? listing.url}>
-                  <Link href={listingPath(listing, 'fr')}>{listing.title}</Link>
-                  <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
-                    {' '}
-                    · {formatLabel(listing.city)}
-                    {formatPrice(listing) && ` · ${formatPrice(listing)}`}
-                  </Typography>
-                </li>
-              ))}
-            </Box>
-          </>
-        )}
       </Container>
     </MainLayout>
   );

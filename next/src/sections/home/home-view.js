@@ -19,12 +19,18 @@ import CrudService from 'src/services/cruds-service';
 import { useTranslate } from 'src/locales/use-locales';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
-import WhyRents from 'src/sections/components/why-rents/why-rents';
 import ListingList from 'src/sections/components/listings/list/listings-list';
 import ServiceSearch from 'src/sections/components/services/filters/services-search';
 
 import HomeHero from './home-hero';
 import RecentlyViewed from './recently-viewed';
+import HomeStats from './landing/home-stats';
+import HomeIntro from './landing/home-intro';
+import HomeCategories from './landing/home-categories';
+import HomeListingRow from './landing/home-listing-row';
+import HomeHowItWorks from './landing/home-how-it-works';
+import HomeDestinations from './landing/home-destinations';
+import HomePartnerCta from './landing/home-partner-cta';
 
 
 // Cards render on the server so visitors and Google see the listings in the first HTML
@@ -135,7 +141,7 @@ const seoCategoryMap = {
 
 
 
-export default function HomeView({ homeData, heroTitle, listedCategories }) {
+export default function HomeView({ homeData, heroTitle, heroSubtitle, listedCategories, sections }) {
   // Only categories with listings (7 of the 12 were empty and led to "0 results")
   const shownCategories = onlyListedCategories(categories, listedCategories?.all);
 
@@ -223,6 +229,10 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
   } = memoizedHomeData;
 
+  // Scooters row: from the home sections, else the home API's scooters (older API / API problem)
+  const motorcycleRow = sections?.rows?.motorcycles?.length ? sections.rows.motorcycles : velos.slice(0, 4);
+
+
 
 
 
@@ -279,7 +289,7 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
 
 
-            <HomeHero tours={shownCategories} categoryy="motorcycles" title={heroTitle} />
+            <HomeHero tours={shownCategories} categoryy="motorcycles" title={heroTitle} subtitle={heroSubtitle} />
 
 
 
@@ -334,66 +344,70 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
         </Container>
       </Box>
 
-      {/* Why book on RENTS.ma: verified companies, free cancellation, pay at pickup, no fees */}
-      <WhyRents />
+      {/* Redesigned home (2026-11-30): what RENTS.ma is, how it works and a few listings per
+          category, not only a grid of listings. Data from src/utils/home-data.js. */}
+      <Container
+        maxWidth={false}
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          mt: { xs: -9, md: -4 },
+          px: { xs: '16px', lg: '50px' },
+          pb: { xs: 6, md: 10 },
+          backgroundColor: 'white',
+          borderRadius: '20px',
+        }}
+      >
+        <Stack spacing={{ xs: 7, md: 10 }} sx={{ pt: { xs: 4, md: 6 } }}>
+          <HomeStats stats={sections?.stats} />
 
+          <HomeIntro />
 
+          <HomeCategories listed={listedCategories?.all} />
 
+          {/* The visitor's recently viewed listings (their browser only) */}
+          <RecentlyViewed />
 
+          <HomeListingRow
+            title={t('homeRowMotorcycles')}
+            text={t('homeRowMotorcyclesText')}
+            items={motorcycleRow}
+            href={`${paths.home}/morocco/motorcycle-rentals`}
+            seeAll={sections?.totals?.motorcycles ? t('homeSeeAllCount', { count: sections.totals.motorcycles }) : t('homeSeeAll')}
+          />
+          <HomeListingRow
+            title={t('homeRowCars')}
+            text={t('homeRowCarsText')}
+            items={sections?.rows?.cars}
+            href={`${paths.home}/morocco/car-rentals`}
+            seeAll={sections?.totals?.cars ? t('homeSeeAllCount', { count: sections.totals.cars }) : t('homeSeeAll')}
+          />
+          <HomeListingRow
+            title={t('homeRowActivities')}
+            text={t('homeRowActivitiesText')}
+            items={sections?.rows?.activities}
+            href={`${paths.home}/activities`}
+            seeAll={sections?.totals?.activities ? t('homeSeeAllCount', { count: sections.totals.activities }) : t('homeSeeAll')}
+          />
 
-            <Container
-              maxWidth={false}
-              sx={{
-                position: 'relative',
-                zIndex: 1,
-                borderRadius: '20px',
+          {/* Most saved by travellers (GET home "popular"): shown once there are at least 4 */}
+          {popular.length >= 4 && (
+            <HomeListingRow
+              title={t('homePopularTitle')}
+              text={t('homePopularText')}
+              items={popular}
+              href={`${paths.home}/morocco/motorcycle-rentals`}
+              seeAll={t('homeSeeAll')}
+            />
+          )}
 
-                mt: { xs: -9, md: -4 },
+          <HomeHowItWorks />
 
-                paddingLeft: {xs: '8px', lg: '50px' },
-                paddingRight: {xs: '8px', lg: '50px' },
-                backgroundColor: 'white',
-              }}
-            >
+          <HomeDestinations byCity={listedCategories?.byCity} />
 
-
-              <Stack sx={{ py: 4,   }}/>
-
-              {/* The visitor's recently viewed listings (their browser only) */}
-              <RecentlyViewed />
-
-              {/* Most saved by travellers (GET home "popular"): shown once there are at least 4,
-                  so a near-empty row never appears */}
-              {popular.length >= 4 && (
-                <Box component="section" sx={{ mb: 6 }}>
-                  <Typography component="h2" variant="h4" sx={{ mb: 0.5 }}>{t('homePopularTitle')}</Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>{t('homePopularText')}</Typography>
-                  <ListingList tours={popular} loading={false} />
-                </Box>
-              )}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-              <ListingList tours={velos}  loading={false} />
-
-
-
-
-
-
-            </Container>
+          <HomePartnerCta />
+        </Stack>
+      </Container>
 
 
 
@@ -416,6 +430,8 @@ HomeView.propTypes = {
     byCity: PropTypes.object,
   }),
   heroTitle: PropTypes.string,
+  heroSubtitle: PropTypes.string,
+  sections: PropTypes.shape({ rows: PropTypes.object, totals: PropTypes.object, stats: PropTypes.object }),
   homeData: PropTypes.shape({
     data: PropTypes.array,
     popular: PropTypes.array,
