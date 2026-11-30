@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
@@ -18,6 +19,7 @@ import {
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import HomeHowItWorks from 'src/sections/home/landing/home-how-it-works';
 
 import ServicesListViewCity from 'src/sections/services-list/services-list-view-city';
 
@@ -159,7 +161,12 @@ export default async function ServicesPageCity({ params }) {
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+        {/* How booking works, before the details (same three steps as the home page) */}
+        <Box sx={{ mb: { xs: 8, md: 10 } }}>
+          <HomeHowItWorks />
+        </Box>
+
+        <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
           À propos des services {inCityFr(city)}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>

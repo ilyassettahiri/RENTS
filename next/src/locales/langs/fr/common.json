@@ -909,5 +909,12 @@
   "companyVerified": "Société vérifiée",
   "companySince": "Sur RENTS.ma depuis {{year}}",
   "companySeeListings": "Voir la société",
-  "companyVerifiedExplain": "C'est une société enregistrée : RENTS.ma a vérifié ses documents officiels (registre de commerce, numéros fiscaux et pièce d'identité du gérant) avant sa mise en ligne."
+  "companyVerifiedExplain": "C'est une société enregistrée : RENTS.ma a vérifié ses documents officiels (registre de commerce, numéros fiscaux et pièce d'identité du gérant) avant sa mise en ligne.",
+  "heroOffersLine_one": "{{count}} offre de sociétés locales vérifiées",
+  "heroOffersLine_other": "{{count}} offres de sociétés locales vérifiées",
+  "heroStoresLine_one": "{{count}} société de location vérifiée",
+  "heroStoresLine_other": "{{count}} sociétés de location vérifiées",
+  "heroChipVerified": "Sociétés vérifiées",
+  "heroChipPay": "Paiement sur place",
+  "heroChipCancel": "Annulation gratuite"
 }

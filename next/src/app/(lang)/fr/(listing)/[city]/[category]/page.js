@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { notFound, permanentRedirect } from 'next/navigation';
 
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
@@ -21,6 +22,8 @@ import {
   PLURAL_TO_SINGULAR, getListedCategories, categoryHeading } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import HomeHowItWorks from 'src/sections/home/landing/home-how-it-works';
+import FaqAccordion from 'src/components/faq-accordion/faq-accordion';
 
 import HomeViewCategory from 'src/sections/home/home-view-category';
 import { categoryFaq, faqSchema } from 'src/utils/category-faq';
@@ -194,12 +197,17 @@ export default async function HomeCategoryPage({ params }) {
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+        {/* How booking works, before the details (same three steps as the home page) */}
+        <Box sx={{ mb: { xs: 8, md: 10 } }}>
+          <HomeHowItWorks />
+        </Box>
+
+        <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
           {categoryHeading(config, 'fr')} {inCityFr(city)} : ce qu&apos;il faut savoir
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
           {total > 0
-            ? `${total} location${total === 1 ? '' : 's'} de ${config.fr} disponible${total === 1 ? '' : 's'} ${inCityFr(city)} auprès de partenaires locaux vérifiés. Comparez les prix en MAD, réservez en ligne et payez à la livraison.`
+            ? `${total} location${total === 1 ? '' : 's'} de ${config.fr} disponible${total === 1 ? '' : 's'} ${inCityFr(city)} auprès de partenaires locaux vérifiés. Comparez les prix en MAD, réservez en ligne et payez le loueur sur place.`
             : `Aucune location de ${config.fr} n'est encore disponible ${inCityFr(city)}.`}
         </Typography>
         <Typography variant="body2" sx={{ '& a': { color: 'text.primary', fontWeight: 600 } }}>
@@ -208,17 +216,10 @@ export default async function HomeCategoryPage({ params }) {
 
         {faq.length > 0 && (
           <Container disableGutters maxWidth={false} sx={{ mt: 6, maxWidth: 820, mx: 0 }}>
-            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
               Questions sur la location de {config.fr} {inCityFr(city)}
             </Typography>
-            {faq.map((item) => (
-              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
-                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
-                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
-                  {item.a}
-                </Typography>
-              </details>
-            ))}
+            <FaqAccordion items={faq} />
           </Container>
         )}
       </Container>

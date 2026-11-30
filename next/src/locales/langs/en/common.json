@@ -345,5 +345,12 @@
   "companyVerified": "Verified company",
   "companySince": "On RENTS.ma since {{year}}",
   "companySeeListings": "See the company",
-  "companyVerifiedExplain": "This is a registered company: RENTS.ma checked its official documents (commercial register, tax numbers and manager's ID) before it could list."
+  "companyVerifiedExplain": "This is a registered company: RENTS.ma checked its official documents (commercial register, tax numbers and manager's ID) before it could list.",
+  "heroOffersLine_one": "{{count}} offer from verified local companies",
+  "heroOffersLine_other": "{{count}} offers from verified local companies",
+  "heroStoresLine_one": "{{count}} verified rental company",
+  "heroStoresLine_other": "{{count}} verified rental companies",
+  "heroChipVerified": "Verified companies",
+  "heroChipPay": "Pay at pickup",
+  "heroChipCancel": "Free cancellation"
 }

@@ -19,6 +19,8 @@ import {
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import HomeHowItWorks from 'src/sections/home/landing/home-how-it-works';
+import FaqAccordion from 'src/components/faq-accordion/faq-accordion';
 import { experienceFaq, faqSchema } from 'src/utils/category-faq';
 
 import ToursListViewCity from 'src/sections/tours-list/tours-list-view-city';
@@ -166,7 +168,12 @@ export default async function ToursPageCity({ params }) {
 
       {/* Server-rendered heading and intro for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+        {/* How booking works, before the details (same three steps as the home page) */}
+        <Box sx={{ mb: { xs: 8, md: 10 } }}>
+          <HomeHowItWorks />
+        </Box>
+
+        <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
           À propos des excursions depuis {cityName}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 2 }}>
@@ -183,17 +190,10 @@ export default async function ToursPageCity({ params }) {
         </Typography>
         {faq.length > 0 && (
           <Box sx={{ mt: 6, maxWidth: 820 }}>
-            <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+            <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
               Questions sur les excursions {inCityFr(city)}
             </Typography>
-            {faq.map((item) => (
-              <details key={item.q} style={{ borderTop: '1px solid rgba(145,158,171,0.24)', padding: '14px 0' }}>
-                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{item.q}</summary>
-                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
-                  {item.a}
-                </Typography>
-              </details>
-            ))}
+            <FaqAccordion items={faq} />
           </Box>
         )}
       </Container>

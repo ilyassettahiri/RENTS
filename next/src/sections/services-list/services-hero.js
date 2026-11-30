@@ -1,15 +1,18 @@
 'use client';
 
 
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import PropTypes from 'prop-types';
 
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+
 import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/image';
 import { useTranslate } from 'src/locales/use-locales';
+
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 
 
 
@@ -80,28 +83,27 @@ export default function ServicesHero({ categoryy, htitle, h1Title, resultsCount,
               </Typography>
 
 
-                    <Typography variant="bodyh5" component="p" sx={{ color: 'common.white', mt: 1,
-                      position: 'relative',
-                      width: '100%',
-                      textAlign: 'center',
-
-                    }}>
-                      {resultsCount !== totalCount ? (
-                        <>
-
-
-                          {resultsCount} {t('of')} {totalCount} {t('results found')}
-
-                        </>
-                      ) : (
-                        <>
-
-
-                          {totalCount} {t('results found')}
-
-                        </>
-                      )}
+                    {/* Who the offers come from, and three promises (the count is in the results bar
+                        below; "45 results found" repeated it) */}
+                    <Typography component="p" sx={{ color: 'rgba(255,255,255,0.92)', mt: 1.5, textAlign: 'center', fontWeight: 500, fontSize: { xs: 14, md: 17 }, textShadow: '0 1px 8px rgba(0,0,0,0.45)' }}>
+                      {categoryy === 'stores'
+                        ? t('heroStoresLine', { count: Number(totalCount) || 0 })
+                        : t('heroOffersLine', { count: Number(totalCount) || 0 })}
                     </Typography>
+                    <Stack direction="row" spacing={1} justifyContent="center" flexWrap="wrap" useFlexGap sx={{ mt: 2, px: 1 }}>
+                      {['heroChipVerified', 'heroChipPay', 'heroChipCancel'].map((key) => (
+                        <Stack
+                          key={key}
+                          direction="row"
+                          spacing={0.75}
+                          alignItems="center"
+                          sx={{ px: 1.5, py: 0.75, borderRadius: 5, bgcolor: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', backdropFilter: 'blur(8px)' }}
+                        >
+                          <Iconify icon="solar:check-circle-bold" width={16} sx={{ color: '#7CFFB2' }} />
+                          <Typography sx={{ color: 'common.white', fontSize: { xs: 12, md: 13 }, fontWeight: 600 }}>{t(key)}</Typography>
+                        </Stack>
+                      ))}
+                    </Stack>
 
 
           </Stack>

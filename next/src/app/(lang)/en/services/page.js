@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { SITE_URL, toJsonLd, fetchApi, formatLabel, listingPath, listingImageUrl, EMPTY_PAGE_ROBOTS } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
+import HomeHowItWorks from 'src/sections/home/landing/home-how-it-works';
 
 import ServicesView from 'src/sections/services-list/services-list-view';
 
@@ -131,7 +132,12 @@ export default async function ServicesPage() {
 
       {/* Server-rendered heading, intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
-        <Typography component="h2" variant="h5" sx={{ mb: 2 }}>
+        {/* How booking works, before the details (same three steps as the home page) */}
+        <Box sx={{ mb: { xs: 8, md: 10 } }}>
+          <HomeHowItWorks />
+        </Box>
+
+        <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
           About traveller services in Morocco
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: cities.length ? 4 : 0 }}>
