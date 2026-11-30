@@ -218,8 +218,13 @@ JsonApiRoute::server('v2')
         $server->resource('discounts', DiscountController::class);
         $server->resource('collections', CollectionController::class);
         $server->resource('onlinestores', OnlinestoreController::class);
-        $server->resource('drafts', DraftController::class);
-        $server->resource('boosteds', BoostedController::class);
+        // Security (2026-11-30): the template's create / edit actions of these resources all wrote
+        // to the "collections" table: any signed-in account could edit anyone's collection (and
+        // delete its picture) or upload images without limit. No app writes through them, so
+        // ->readOnly() keeps reading as before and refuses create / edit / delete. Teams keep
+        // their edit (the store app uses it) but not the template create.
+        $server->resource('drafts', DraftController::class)->readOnly();
+        $server->resource('boosteds', BoostedController::class)->readOnly();
 
         // Booking Pipelines (Seller/Admin Engine)
         $server->resource('reservations', ReservationController::class);
@@ -233,21 +238,21 @@ JsonApiRoute::server('v2')
         $server->resource('analytics', AnalyticsController::class);
 
         // Core Finances & Platform Utilities
-        $server->resource('accounts', AccountController::class);
-        $server->resource('finances', FinanceController::class);
-        $server->resource('invoices', InvoiceController::class);
-        $server->resource('payments', PaymentController::class);
-        $server->resource('plans', PlanController::class);
-        $server->resource('securities', SecurityController::class);
-        $server->resource('teams', TeamController::class);
-        $server->resource('trackings', TrackingController::class);
-        $server->resource('helps', HelpController::class);
+        $server->resource('accounts', AccountController::class)->readOnly();
+        $server->resource('finances', FinanceController::class)->readOnly();
+        $server->resource('invoices', InvoiceController::class)->readOnly();
+        $server->resource('payments', PaymentController::class)->readOnly();
+        $server->resource('plans', PlanController::class)->readOnly();
+        $server->resource('securities', SecurityController::class)->readOnly();
+        $server->resource('teams', TeamController::class)->except('store');
+        $server->resource('trackings', TrackingController::class)->readOnly();
+        $server->resource('helps', HelpController::class)->readOnly();
 
 
 
         // Client Panel Private Views
-        $server->resource('accountfronts', AccountFrontController::class);
-        $server->resource('checkouts', CheckoutController::class);
+        $server->resource('accountfronts', AccountFrontController::class)->readOnly();
+        $server->resource('checkouts', CheckoutController::class)->readOnly();
         // $server->resource('completedfronts', CompletedFrontController::class); // off: see note below
         // $server->resource('currentlyhostingfronts', CurrentlyHostingFrontController::class); // off: see note below
         // $server->resource('dashboardfronts', DashboardFrontController::class); // off: see note below
@@ -255,11 +260,11 @@ JsonApiRoute::server('v2')
         // POST /favorites and GET|PATCH|DELETE /favorites/{id} always answered 500. The site and
         // the store app use the plain routes below (favorite/{category}/{id} toggles, GET favorites).
         // $server->resource('favorites', FavoriteController::class);
-        $server->resource('invoicefronts', InvoiceFrontController::class);
+        $server->resource('invoicefronts', InvoiceFrontController::class)->readOnly();
         $server->resource('messagefronts', MessageFrontController::class);
-        $server->resource('paymentfronts', PaymentFrontController::class);
+        $server->resource('paymentfronts', PaymentFrontController::class)->readOnly();
         $server->resource('reservationfronts', ReservationFrontController::class); // Fixed: ReservationFrontController instead of ReservationFront
-        $server->resource('reviewfronts', ReviewFrontController::class);
+        $server->resource('reviewfronts', ReviewFrontController::class)->readOnly();
         // $server->resource('upcomingfronts', UpcomingFrontController::class); // off: see note below
         // Security: completedfronts, currentlyhostingfronts, dashboardfronts and upcomingfronts
         // returned every booking / every customer of the platform (names, emails, phones,
