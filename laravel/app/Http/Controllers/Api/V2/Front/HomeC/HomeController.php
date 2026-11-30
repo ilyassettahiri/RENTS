@@ -8,9 +8,46 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use App\Models\Listing;
 use App\Models\Favorite;
+use App\Support\Popularity;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
+    /**
+     * "Most saved by travellers" (home page): listings saved by at least POPULAR_MIN_SAVES
+     * travellers, most saved first, at most POPULAR_SIZE. The row shows on the site only when
+     * there are at least 4 of them (home-view.js). The main grid also puts the most saved first.
+     */
+    public const POPULAR_MIN_SAVES = 2;
+    public const POPULAR_SIZE = 8;
+
+    /** Home grid: newest scooters / motorcycles, the most saved first. */
+    protected function gridListings()
+    {
+        return Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+            ->leftJoinSub(Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+            ->where('listings.category', 'motorcycles')
+            ->orderByRaw('coalesce(saves.saves, 0) desc')
+            ->orderBy('listings.created_at', 'desc')
+            ->select('listings.*', DB::raw('coalesce(saves.saves, 0) as saves'))
+            ->take(16)
+            ->get();
+    }
+
+    /** "Most saved by travellers": every category that has a page (excursions have none). */
+    protected function popularListings()
+    {
+        return Listing::with(['user.onlinestore', 'review', 'listingsimg'])
+            ->joinSub(Popularity::listingSaves(), 'saves', 'saves.id', '=', 'listings.id')
+            ->where('saves.saves', '>=', self::POPULAR_MIN_SAVES)
+            ->where('listings.category', '!=', 'excursions')
+            ->orderByDesc('saves.saves')
+            ->orderBy('listings.created_at', 'desc')
+            ->select('listings.*', 'saves.saves')
+            ->take(self::POPULAR_SIZE)
+            ->get();
+    }
+
     /**
      * Handle the public home page feed.
      *
@@ -28,28 +65,19 @@ class HomeController extends Controller
                 ->pluck('listing_id')
                 ->toArray();
 
-            $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
-                ->where('category', 'motorcycles')
-                ->orderBy('created_at', 'desc')
-                ->take(16)
-                ->get();
-
-            $listingsData = $this->mapListingsData($listings, $favoriteIds);
+            $listingsData = $this->mapListingsData($this->gridListings(), $favoriteIds);
+            $popularData = $this->mapListingsData($this->popularListings(), $favoriteIds);
         } else {
             // Shared cache for guests (where is_favorited is always false)
-            $listingsData = Cache::remember('home_page_data_guest', 60, function () {
-                $listings = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
-                    ->where('category', 'motorcycles')
-                    ->orderBy('created_at', 'desc')
-                    ->take(16)
-                    ->get();
-
-                return $this->mapListingsData($listings, []);
-            });
+            [$listingsData, $popularData] = Cache::remember('home_page_data_guest_v2', 60, fn () => [
+                $this->mapListingsData($this->gridListings(), []),
+                $this->mapListingsData($this->popularListings(), []),
+            ]);
         }
 
         return response()->json([
             'data' => $listingsData,
+            'popular' => $popularData,
         ]);
     }
 
@@ -79,6 +107,8 @@ class HomeController extends Controller
                     'created_at'    => $listing->created_at,
                     'averageRating' => round($averageRating, 1),
                     'is_favorited'  => in_array($listing->id, $favoriteIds),
+                    // travellers who saved it (App\Support\Popularity)
+                    'saves'         => (int) ($listing->saves ?? 0),
                     'images' => $listing->listingsimg->map(function ($image) {
                         return [
                             'picturesmall' => $image->picturesmall,

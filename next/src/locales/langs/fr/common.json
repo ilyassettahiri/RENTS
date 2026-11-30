@@ -808,5 +808,10 @@
   "reportClose": "Fermer",
   "reportFailed": "Le signalement n'a pas pu être envoyé. Réessayez, ou écrivez à contact@rents.ma.",
   "reportTooMany": "Trop de signalements envoyés. Réessayez plus tard, ou écrivez à contact@rents.ma.",
-  "reportBooking": "Signaler un problème avec cette réservation"
+  "reportBooking": "Signaler un problème avec cette réservation",
+  "homePopularTitle": "Les plus enregistrés par les voyageurs",
+  "homePopularText": "Les locations et activités que les voyageurs enregistrent le plus sur RENTS.ma.",
+  "savedByCount_one": "Enregistré par {{count}} voyageur",
+  "savedByCount_other": "Enregistré par {{count}} voyageurs",
+  "Most saved": "Les plus enregistrés"
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V2\Front\BusinessC;
 
+use Illuminate\Support\Facades\DB;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -260,7 +262,11 @@ class SearchBusinessController extends JsonApiController
                 $query->where('city', 'like', '%' . $request->input('searchLocation') . '%');
             }
 
-            $query->orderBy('created_at', 'desc');
+            // Most saved by travellers first (App\Support\Popularity), then the newest
+            $query->select('onlinestores.*', DB::raw('coalesce(saves.saves, 0) as saves'))
+                ->leftJoinSub(\App\Support\Popularity::storeSaves(), 'saves', 'saves.id', '=', 'onlinestores.id')
+                ->orderByDesc('saves')
+                ->orderBy('onlinestores.created_at', 'desc');
 
             $businesslist = $query->paginate($perPage, ['*'], 'page', $page);
 
@@ -293,6 +299,7 @@ class SearchBusinessController extends JsonApiController
 
 
                         'totalReviews' => $totalReviews,
+                        'saves' => (int) ($business->saves ?? 0),
                         'averageRating' => round($averageRating, 1),
 
                         // What the store rents, for the store cards ("123 listings: cars, scooters...")
@@ -361,7 +368,11 @@ class SearchBusinessController extends JsonApiController
                 $query->where('name', 'like', '%' . $request->input('searchKeyword') . '%');
             }
 
-            $query->orderBy('created_at', 'desc');
+            // Most saved by travellers first (App\Support\Popularity), then the newest
+            $query->select('onlinestores.*', DB::raw('coalesce(saves.saves, 0) as saves'))
+                ->leftJoinSub(\App\Support\Popularity::storeSaves(), 'saves', 'saves.id', '=', 'onlinestores.id')
+                ->orderByDesc('saves')
+                ->orderBy('onlinestores.created_at', 'desc');
 
             $businesslist = $query->paginate($perPage, ['*'], 'page', $page);
 
@@ -392,6 +403,7 @@ class SearchBusinessController extends JsonApiController
 
 
                         'totalReviews' => $totalReviews,
+                        'saves' => (int) ($business->saves ?? 0),
                         'averageRating' => round($averageRating, 1),
 
                         // What the store rents, for the store cards ("123 listings: cars, scooters...")

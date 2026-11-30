@@ -67,6 +67,7 @@ export default function ListingsItem({ tour }) {
     phone,
     per,
     is_favorited,
+    saves,
     price,
     averageRating,
     totalReviews,
@@ -232,6 +233,14 @@ export default function ListingsItem({ tour }) {
           )}
         </div>
 
+        {/* Social proof: travellers who saved it (only sent where ranking uses it, e.g. home page) */}
+        {Number(saves) >= 2 && (
+          <span className={styles.savesLabel}>
+            <BundleIcon sprite icon="solar:heart-bold" size={14} className={styles.savesIcon} />
+            {t('savedByCount', { count: Number(saves) })}
+          </span>
+        )}
+
         <hr className={styles.divider} />
 
         {/* Location & contact */}
@@ -290,6 +299,7 @@ ListingsItem.propTypes = {
       totalReviews: PropTypes.number,
       per: PropTypes.string,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
+      saves: PropTypes.number,
       created_at: PropTypes.string,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,

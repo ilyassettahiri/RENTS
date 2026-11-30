@@ -174,7 +174,7 @@ export default async function HomePage() {
 
       <HomeView listedCategories={listedCategories}
         heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
-        homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
+        homeData={homeData ? { data: slimListingsForCards(homeData.data), popular: slimListingsForCards(homeData.popular || []) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container

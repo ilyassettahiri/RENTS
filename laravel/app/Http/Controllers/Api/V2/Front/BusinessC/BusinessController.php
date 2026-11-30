@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V2\Front\BusinessC;
 
+use Illuminate\Support\Facades\DB;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -54,10 +56,15 @@ class BusinessController extends JsonApiController
     public function index(?JsonApiRoute $route = null, ?Store $store = null)
     {
         $responseData = Cache::remember('business_index_data', 60, function () {
+            // Most saved by travellers first (App\Support\Popularity), then the newest
+            // (select first: withCount / withAvg add their columns to it)
             $stores = Onlinestore::with('user:id,name,profile_image,created_at')
+                ->select('onlinestores.*', DB::raw('coalesce(saves.saves, 0) as saves'))
+                ->leftJoinSub(\App\Support\Popularity::storeSaves(), 'saves', 'saves.id', '=', 'onlinestores.id')
                 ->withCount('review')
                 ->withAvg('review', 'rating')
-                ->orderByDesc('created_at')
+                ->orderByDesc('saves')
+                ->orderByDesc('onlinestores.created_at')
                 ->get();
 
             return [
@@ -73,6 +80,8 @@ class BusinessController extends JsonApiController
                         'phone' => $business->phone,
                         'category' => $business->type,
                         'totalReviews' => (int) $business->review_count,
+                        // travellers who saved this company (App\Support\Popularity)
+                        'saves' => (int) ($business->saves ?? 0),
                         'averageRating' => round((float) ($business->review_avg_rating ?? 0), 1),
                         'url' => $business->url,
                         'created_at' => $business->created_at,

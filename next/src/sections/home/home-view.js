@@ -7,6 +7,7 @@ import { useMemo, useContext, useCallback } from "react";
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths as getPaths } from 'src/routes/paths';
@@ -186,7 +187,7 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
 
   const memoizedHomeData = useMemo(() => {
-    if (isAuthenticated && userHomeData?.data) return { velos: userHomeData.data };
+    if (isAuthenticated && userHomeData?.data) return { velos: userHomeData.data, popular: userHomeData.popular || [] };
     if (!homeData) return {};
 
     const attributes = homeData.data || [];
@@ -198,6 +199,7 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
 
      velos: homeData.data || [],
+     popular: homeData.popular || [],
 
 
 
@@ -212,6 +214,7 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
 
     velos = [],
+    popular = [],
 
 
 
@@ -355,6 +358,16 @@ export default function HomeView({ homeData, heroTitle, listedCategories }) {
 
               <Stack sx={{ py: 4,   }}/>
 
+              {/* Most saved by travellers (GET home "popular"): shown once there are at least 4,
+                  so a near-empty row never appears */}
+              {popular.length >= 4 && (
+                <Box component="section" sx={{ mb: 6 }}>
+                  <Typography component="h2" variant="h4" sx={{ mb: 0.5 }}>{t('homePopularTitle')}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>{t('homePopularText')}</Typography>
+                  <ListingList tours={popular} loading={false} />
+                </Box>
+              )}
+
 
 
 
@@ -401,6 +414,7 @@ HomeView.propTypes = {
   heroTitle: PropTypes.string,
   homeData: PropTypes.shape({
     data: PropTypes.array,
+    popular: PropTypes.array,
 
 
   }),

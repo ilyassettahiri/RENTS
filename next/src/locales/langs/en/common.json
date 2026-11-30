@@ -244,5 +244,10 @@
   "reportClose": "Close",
   "reportFailed": "The report could not be sent. Please try again, or write to contact@rents.ma.",
   "reportTooMany": "Too many reports sent. Please try again later, or write to contact@rents.ma.",
-  "reportBooking": "Report a problem with this booking"
+  "reportBooking": "Report a problem with this booking",
+  "homePopularTitle": "Most saved by travellers",
+  "homePopularText": "The rentals and activities travellers save most on RENTS.ma.",
+  "savedByCount_one": "Saved by {{count}} traveller",
+  "savedByCount_other": "Saved by {{count}} travellers",
+  "Most saved": "Most saved"
 }

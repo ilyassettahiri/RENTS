@@ -347,7 +347,7 @@ export const EMPTY_PAGE_ROBOTS = { index: false, follow: true };
 // and nothing else: category pages filter and sort on more fields (fuel, seats, date…).
 const CARD_FIELDS = [
   'title', 'price', 'currency', 'per', 'city', 'id', 'phone', 'category', 'url',
-  'averageRating', 'totalReviews', 'is_favorited',
+  'averageRating', 'totalReviews', 'is_favorited', 'saves',
 ];
 
 export function slimListingsForCards(items = []) {

@@ -117,9 +117,11 @@ const VIEW_OPTIONS = [
 
 
 
+// "Most saved" (default): companies travellers save most first (API attribute saves), then the
+// newest. It replaced "Featured", which sorted by a field the API never sent (totalSold).
 const PRODUCT_SORT_OPTIONS = [
+  { value: 'popular', label: 'Most saved' },
   { value: 'newest', label: 'Newest' },
-  { value: 'featured', label: 'Featured' },
 
 
 ];
@@ -227,7 +229,7 @@ export default function BusinessListView({ heroTitle, initialStores }) {
 
 
 
-  const [sortBy, setSortBy] = useState('newest');
+  const [sortBy, setSortBy] = useState('popular');
 
 
 
@@ -499,8 +501,12 @@ function applyFilter({ inputData, filters, sortBy, searchParams }) {
 
 
   // Sort by
-  if (sortBy === 'featured') {
-    inputData = orderBy(inputData, ['totalSold'], ['desc']);
+  if (sortBy === 'popular') {
+    inputData = orderBy(
+      inputData,
+      [(item) => Number(item.attributes?.saves) || 0, (item) => new Date(item.attributes?.created_at)],
+      ['desc', 'desc']
+    );
   }
 
   if (sortBy === 'newest') {

@@ -158,7 +158,7 @@ export default async function HomePage() {
 
       <HomeView listedCategories={listedCategories}
         heroTitle="Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir"
-        homeData={homeData ? { data: slimListingsForCards(homeData.data) } : null} />
+        homeData={homeData ? { data: slimListingsForCards(homeData.data), popular: slimListingsForCards(homeData.popular || []) } : null} />
 
       {/* Server-rendered intro and links for visitors and search engines */}
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>

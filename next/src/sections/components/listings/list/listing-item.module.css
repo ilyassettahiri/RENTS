@@ -309,3 +309,19 @@
   font-size: 12px;
   opacity: 0.8;
 }
+
+/* "Saved by 12 travellers" under the title (home page ranking) */
+.savesLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #637381;
+}
+
+.savesIcon {
+  color: #ff5630;
+}
