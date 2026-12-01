@@ -104,7 +104,7 @@ export default function Review({ category, url, reviews, seller }) {
                 {t('Only verified customers who have completed a booking for this item can leave a review.')}
               </Alert>
             )}
-            <ReviewList reviews={reviewList} category={category} url={url} />
+            <ReviewList reviews={reviewList} category={category} url={url} sellerId={seller?.id} />
           </Grid>
         </Grid>
       </Container>
@@ -126,6 +126,7 @@ Review.propTypes = {
   url: PropTypes.string.isRequired,
   reviews: PropTypes.array.isRequired,
   seller: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
     name: PropTypes.string,
     profile_image: PropTypes.string,
     created_at: PropTypes.string,

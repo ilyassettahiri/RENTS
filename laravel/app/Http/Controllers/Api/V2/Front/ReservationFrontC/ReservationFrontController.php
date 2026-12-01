@@ -340,7 +340,9 @@ class ReservationFrontController extends Controller
             'email'            => 'required|email|max:255',
             'guests'           => 'required|integer|min:1|max:50', // was any integer (0, -3, 999…)
             'phoneNumber'      => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
-            'payment_method'   => 'required|string|in:creditcard,cmi,ondelivery,bank_transfer',
+            // No online payment on rents.ma: the customer pays the company at pickup. "creditcard" and
+            // "cmi" were accepted and saved the booking as paid although nothing was charged.
+            'payment_method'   => 'required|string|in:ondelivery,bank_transfer',
             'reservationstart' => 'required|date',
             'reservationsend'  => 'required|date|after:reservationstart',
             'discount_code'    => 'nullable|string|max:50',
@@ -437,9 +439,9 @@ class ReservationFrontController extends Controller
         }
 
         // 💳 3. Financial & Payment Status Rules
-        $isOnlinePayment = in_array($validatedData['payment_method'], ['creditcard', 'cmi']);
-        $totalPaid       = $isOnlinePayment ? $totalPrice : 0.00;
-        $paymentStatus   = $isOnlinePayment ? 'paid' : 'unpaid';
+        // Always unpaid at booking: the company records the payment when it collects it.
+        $totalPaid     = 0.00;
+        $paymentStatus = 'unpaid';
 
         // 🚦 4. Operational Status Rules
         // New bookings default to 'pending' for agency review (or 'upcoming' if paid online)

@@ -47,4 +47,27 @@ class ReviewModerationTest extends RentsTestCase
         $this->api('PATCH', "reviews/{$id}/status", ['status' => 'published'], $admin)->assertOk();
         $this->assertSame('published', DB::table('reviews')->where('id', $id)->value('status'));
     }
+
+    /** The company replies under its store name, never the account holder's personal name. */
+    public function test_company_replies_show_the_store_name(): void
+    {
+        $seller = $this->makeUser('seller', ['name' => 'Private Person Name']);
+        $store = $this->makeStore($seller, ['name' => 'Atlas Scooters Co']);
+        $listing = $this->makeListing($store);
+        $guest = $this->makeUser('customer', ['name' => 'Anna Traveller']);
+        $id = $this->review($seller, $listing, $guest);
+
+        $this->api('POST', "reviews/{$listing->category}/{$listing->url}/reviews/{$id}/reply", ['message' => 'Thank you!'], $seller)
+            ->assertCreated()->assertJsonPath('data.attributes.name', 'Atlas Scooters Co');
+        $this->assertSame('Atlas Scooters Co', DB::table('reviewreplies')->where('review_id', $id)->value('name'));
+
+        // A reply saved before the fix (personal name) and the reviewer's own reply
+        DB::table('reviewreplies')->insert([
+            ['review_id' => $id, 'user_id' => $seller->id, 'message' => 'Old reply', 'name' => 'Private Person Name', 'email' => 'x@test.local', 'status' => 'published', 'created_at' => now(), 'updated_at' => now()],
+            ['review_id' => $id, 'user_id' => $guest->id, 'message' => 'Guest reply', 'name' => 'Anna Traveller', 'email' => 'y@test.local', 'status' => 'published', 'created_at' => now(), 'updated_at' => now()],
+        ]);
+        $replies = collect($this->api('GET', "listings/{$listing->category}/{$listing->url}")->assertOk()->json('data.attributes.reviewslistings.0.replies'));
+        $this->assertSame(['Atlas Scooters Co', 'Atlas Scooters Co', 'Anna Traveller'], $replies->pluck('name')->all());
+        $this->assertNotContains('Private Person Name', $replies->pluck('name')->all());
+    }
 }

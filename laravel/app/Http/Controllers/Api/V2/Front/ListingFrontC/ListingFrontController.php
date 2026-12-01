@@ -830,12 +830,12 @@ class ListingFrontController extends JsonApiController
                         'profile_image' => $reviewUser ? $reviewUser->profile_image : null,
                         'created_at'    => $review->created_at->toIso8601String(),
 
-                        'replies' => $review->reviewreply->map(function ($reply) {
+                        'replies' => $review->reviewreply->map(function ($reply) use ($review) {
                             $replyUser = User::find($reply->user_id);
                             return [
                                 'id'            => $reply->id,
-                                'name'          => $reply->name,
-                                'picture'       => $reply->picture,
+                                'name'          => \App\Support\ReplyAuthor::name($reply, $review), // the company's name for its own replies
+                                'picture'       => \App\Support\ReplyAuthor::picture($reply, $review),
                                 'profile_image' => $replyUser ? $replyUser->profile_image : null,
                                 'message'       => $reply->message,
                                 'created_at'    => $reply->created_at->toIso8601String(),

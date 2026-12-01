@@ -39,6 +39,7 @@ export default function ReviewItem({
   url,
   onLike,
   onNewReply,
+  canReply = false,
 }) {
   const replyOpen = useBoolean();
   const [replyMessage, setReplyMessage] = useState('');
@@ -213,6 +214,7 @@ export default function ReviewItem({
               👍 {t('Helpful')} ({helpfulCount})
             </Button>
 
+            {canReply && (
             <Button
               size="small"
               onClick={handleToggleReply}
@@ -234,6 +236,7 @@ export default function ReviewItem({
             >
               💬 {t('Reply')}
             </Button>
+            )}
           </Stack>
         )}
 
@@ -336,6 +339,7 @@ export default function ReviewItem({
 }
 
 ReviewItem.propTypes = {
+  canReply: PropTypes.bool,
   id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   name: PropTypes.string.isRequired,
   hasReply: PropTypes.bool,

@@ -1,7 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -10,11 +10,17 @@ import { alpha } from '@mui/material/styles';
 import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales/use-locales';
 
+import { AuthContext } from 'src/context/AuthContextProvider';
+
 import ReviewItem from './review-item';
 
 // ----------------------------------------------------------------------
 
-export default function ReviewList({ reviews, category, url }) {
+export default function ReviewList({ reviews, category, url, sellerId }) {
+  // Only the company that owns the listing can reply: travellers saw "Reply", signed in, wrote a
+  // reply and were then refused ("Only the provider can reply").
+  const { userId } = useContext(AuthContext);
+  const canReply = Boolean(userId && sellerId && String(userId) === String(sellerId));
   const { t } = useTranslate();
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -90,6 +96,7 @@ export default function ReviewList({ reviews, category, url }) {
           url={url}
           onLike={handleLikeUpdate}
           onNewReply={handleNewReply}
+          canReply={canReply}
         />
       ))}
 
@@ -117,6 +124,7 @@ export default function ReviewList({ reviews, category, url }) {
 }
 
 ReviewList.propTypes = {
+  sellerId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   reviews: PropTypes.array.isRequired,
   category: PropTypes.string.isRequired,
   url: PropTypes.string.isRequired,

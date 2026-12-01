@@ -180,11 +180,11 @@ class ServicePageController extends JsonApiController
                         'helpful' => $review->like,
                         'created_at' => $review->created_at->toIso8601String(),
 
-                        'replies' => $review->reviewreply->map(function ($reply) {
+                        'replies' => $review->reviewreply->map(function ($reply) use ($review) {
                             return [
                                 'id' => $reply->id,
-                                'name' => $reply->name,
-                                'picture' => $reply->picture,
+                                'name' => \App\Support\ReplyAuthor::name($reply, $review), // the company's name for its own replies
+                                'picture' => \App\Support\ReplyAuthor::picture($reply, $review),
                                 'message' => $reply->message,
                                 'created_at' => $reply->created_at->toIso8601String(),
                             ];

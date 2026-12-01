@@ -61,4 +61,23 @@ class DoubleBookingTest extends RentsTestCase
         $this->api('PATCH', "reservations/{$cancelled}/status", ['status' => 'upcoming'], $seller)->assertOk();
         $this->assertSame('upcoming', DB::table('reservations')->where('id', $cancelled)->value('status'));
     }
+
+    /** No online payment on rents.ma: a booking can never be saved as paid at checkout. */
+    public function test_checkout_never_saves_a_booking_as_paid(): void
+    {
+        $listing = $this->makeListing($this->makeStore($this->makeUser('seller')));
+        $url = "checkout/{$listing->category}/{$listing->url}";
+
+        foreach (['creditcard', 'cmi'] as $method) {
+            $this->api('POST', $url, $this->checkoutBody(now()->addDays(50), now()->addDays(52), ['payment_method' => $method]))
+                ->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        }
+        $this->assertSame(0, DB::table('reservations')->where('listing_id', $listing->id)->count());
+
+        $this->api('POST', $url, $this->checkoutBody(now()->addDays(50), now()->addDays(52)))
+            ->assertOk()->assertJsonPath('data.attributes.payment_status', 'unpaid');
+        $booking = DB::table('reservations')->where('listing_id', $listing->id)->first();
+        $this->assertSame('unpaid', $booking->payment_status);
+        $this->assertEquals(0, (float) $booking->total_paid);
+    }
 }

@@ -163,13 +163,21 @@ class DetailListingFrontController extends JsonApiController
             'message' => 'required|string|max:255',
         ]);
 
+        $isOwner = ($sellerId && (int) $sellerId === (int) $user->id)
+            || ($review->listing && (int) $review->listing->user_id === (int) $user->id);
+        $replyStore = $isOwner
+            ? \App\Models\Onlinestore::withoutGlobalScopes()->where('user_id', $user->id)->first(['id', 'name', 'profile_picture'])
+            : null;
+
         $reviewReply = Reviewreply::create([
             'review_id'    => $review->id,
             'user_id'      => $user->id,
             'message'      => $validatedData['message'],
-            'name'         => $user->name,
+            // The listing's company replies under its store name and logo (it showed the owner's
+            // personal name)
+            'name'         => $replyStore?->name ?: $user->name,
             'email'        => $user->email,
-            'picture'      => $user->profile_image ?? $user->picture ?? null,
+            'picture'      => $replyStore?->profile_picture ?: ($user->profile_image ?? $user->picture ?? null),
             // reviewreplies allows published / approved ('active' / 'accepted' were refused: every
             // reply failed)
             'status'       => 'published',
@@ -183,7 +191,7 @@ class DetailListingFrontController extends JsonApiController
                 'attributes' => [
                     'id'         => $reviewReply->id,
                     'review_id'  => (string) $review->id,
-                    'name'       => $user->name,
+                    'name'       => $reviewReply->name,
                     'message'    => $reviewReply->message,
                     'picture'    => $reviewReply->picture,
                     'created_at' => $reviewReply->created_at ? $reviewReply->created_at->toIso8601String() : null,
