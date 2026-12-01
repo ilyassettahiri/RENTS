@@ -9,7 +9,8 @@ export const defaultSettings = {
   direction: 'ltr',
   contrast: 'default',
   navLayout: 'vertical',
-  primaryColor: 'default',
+  // RENTS blue (the kit's green 'default' did not match rents.ma and the store app)
+  primaryColor: 'cyan',
   navColor: 'integrate',
   compactLayout: true,
   fontFamily: defaultFont,

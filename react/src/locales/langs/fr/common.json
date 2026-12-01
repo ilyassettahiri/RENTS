@@ -1207,5 +1207,13 @@
   "Partner portal": "Espace partenaire",
   "Need help?": "Besoin d'aide ?",
   "Our team in Tamraght answers sellers by email and WhatsApp.": "Notre équipe à Tamraght répond aux loueurs par e-mail et WhatsApp.",
-  "Open rents.ma": "Ouvrir rents.ma"
+  "Open rents.ma": "Ouvrir rents.ma",
+  "Required": "Obligatoire",
+  "Company details": "Informations de la société",
+  "Documents": "Documents",
+  "Send for review": "Envoi pour vérification",
+  "Step {{n}}": "Étape {{n}}",
+  "Private: only you and the rents.ma team can see your documents.": "Confidentiel : seuls vous et l'équipe rents.ma pouvez voir vos documents.",
+  "{{done}} of {{total}} required documents uploaded": "{{done}} sur {{total}} documents obligatoires envoyés",
+  "Partner account": "Compte partenaire"
 }

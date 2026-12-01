@@ -179,9 +179,30 @@ function Header({ user, isDemo }) {
               />
             </Grid>
             <Grid item xs>
-              <Stack direction="row" alignItems="center" justifyContent="flex-start" sx={{ ml: 2 }}>
-                {renderEditOrSaveButton}
-              </Stack>
+              {/* Who is signed in (the card showed only the photo and "Edit") */}
+              <SoftBox sx={{ ml: { xs: 0, sm: 1 } }}>
+                <SoftBox display="flex" alignItems="center" gap={1} flexWrap="wrap">
+                  <SoftTypography variant="h6" fontWeight="bold" sx={{ lineHeight: 1.3 }}>
+                    {user.name || `${user.first_name || ""} ${user.last_name || ""}`.trim() || user.email}
+                  </SoftTypography>
+                  <SoftTypography
+                    component="span"
+                    variant="caption"
+                    fontWeight="bold"
+                    sx={{ px: 1, py: 0.25, borderRadius: "0.5rem", color: "#1e90ff", backgroundColor: "rgba(30,144,255,0.1)", fontSize: "0.7rem" }}
+                  >
+                    {t("Partner account")}
+                  </SoftTypography>
+                </SoftBox>
+                {user.email && (
+                  <SoftTypography variant="button" color="text" fontWeight="regular" display="block" sx={{ overflowWrap: "anywhere" }}>
+                    {user.email}
+                  </SoftTypography>
+                )}
+                <Stack direction="row" alignItems="center" justifyContent="flex-start" sx={{ mt: 0.75 }}>
+                  {renderEditOrSaveButton}
+                </Stack>
+              </SoftBox>
             </Grid>
           </Grid>
         </SoftBox>
