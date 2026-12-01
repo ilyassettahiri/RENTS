@@ -54,7 +54,18 @@ export default function StoreHero({ StoreData }) {
     total_reviews,
     profile,
     verified,
+    listings,
   } = StoreData.attributes;
+
+  // Trust badges under the store card (verified company, city, how payment and cancellation work)
+  const listingCount = Array.isArray(listings) ? listings.length : 0;
+  const trust = [
+    verified && { icon: 'solar:verified-check-bold-duotone', label: t('verifiedCompany'), title: t('verifiedCompanyTooltip'), strong: true },
+    city && { icon: 'solar:map-point-bold-duotone', label: capitalizeFirstLetter(city) },
+    listingCount > 0 && { icon: 'solar:list-bold-duotone', label: t('storeListingsCount', { count: listingCount }) },
+    { icon: 'solar:hand-money-bold-duotone', label: t('heroChipPay') },
+    { icon: 'solar:calendar-mark-bold-duotone', label: t('heroChipCancel') },
+  ].filter(Boolean);
 
   const year = dayjs(created_at).format('YYYY');
   const storeUrl = `https://rents.ma${paths.eCommerce.stores}/${url}`;
@@ -120,6 +131,9 @@ export default function StoreHero({ StoreData }) {
               src={`${IMAGE_BASE}${picture}`}
               alt={name}
               loading="eager"
+              // The banner photo is the largest thing on screen: fetch it first (React 18: lowercase)
+              // eslint-disable-next-line react/no-unknown-property
+              fetchpriority="high"
               decoding="async"
             />
           )}
@@ -281,6 +295,15 @@ export default function StoreHero({ StoreData }) {
                 )}
               </div>
             </div>
+
+            <ul className={styles.trust}>
+              {trust.map((item) => (
+                <li key={item.label} className={`${styles.trustItem} ${item.strong ? styles.trustStrong : ''}`} title={item.title}>
+                  <BundleIcon icon={item.icon} size={16} />
+                  {item.label}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -305,6 +328,7 @@ StoreHero.propTypes = {
       zip: PropTypes.string,
       id: PropTypes.number,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
+      listings: PropTypes.array,
       url: PropTypes.string,
       total_reviews: PropTypes.number,
     }).isRequired,

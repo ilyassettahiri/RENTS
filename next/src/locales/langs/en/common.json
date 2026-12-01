@@ -352,5 +352,7 @@
   "heroStoresLine_other": "{{count}} verified rental companies",
   "heroChipVerified": "Verified companies",
   "heroChipPay": "Pay at pickup",
-  "heroChipCancel": "Free cancellation"
+  "heroChipCancel": "Free cancellation",
+  "storeListingsCount_one": "{{count}} listing",
+  "storeListingsCount_other": "{{count}} listings"
 }

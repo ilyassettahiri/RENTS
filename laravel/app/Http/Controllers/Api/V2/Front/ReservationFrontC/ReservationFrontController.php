@@ -281,6 +281,11 @@ class ReservationFrontController extends Controller
             ], 409);
         }
 
+        // The company the customer books with, shown on the checkout ("You book with … · Verified
+        // company"). Public data only, the same as on the listing page.
+        $user = $listing->user;
+        $userStore = $user ? $user->onlinestore : null;
+
         return response()->json([
             'data' => [
                 'type' => $listing->category,
@@ -300,6 +305,11 @@ class ReservationFrontController extends Controller
                     'created_at'  => $listing->created_at,
                     'startdate'   => $listing->startdate ?? null,
                     'enddate'     => $listing->enddate ?? null,
+                    'seller'      => [
+                        'name'     => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'url'      => $userStore ? $userStore->url : null,
+                        'verified' => \App\Support\StoreVerification::isVerified($userStore),
+                    ],
                 ],
             ],
         ]);

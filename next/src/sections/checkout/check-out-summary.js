@@ -21,6 +21,7 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import ProductPrice from 'src/sections/store/common/product-price';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
+import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales/use-locales';
 import { formatMad, isPerBooking } from 'src/utils/price-display';
 
@@ -296,6 +297,42 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
       >
         {t('Complete Booking')}
       </LoadingButton>
+
+      {/* Reassurance under the button: who the traveller books with and how it works */}
+      <Box sx={{ mt: 3, pt: 2.5, borderTop: (theme) => `1px dashed ${theme.palette.divider}` }}>
+        {attributes.seller?.name && (
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {t('You book with')}
+            </Typography>
+            <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>
+              {attributes.seller.name}
+            </Typography>
+            {attributes.seller.verified && (
+              <Stack direction="row" spacing={0.5} alignItems="center" sx={{ color: 'primary.main', flexShrink: 0 }}>
+                <Iconify icon="solar:verified-check-bold" width={16} />
+                <Typography variant="caption" sx={{ fontWeight: 700 }}>
+                  {t('verifiedCompany')}
+                </Typography>
+              </Stack>
+            )}
+          </Stack>
+        )}
+        <Stack spacing={1.25}>
+          {[
+            { icon: 'solar:calendar-mark-bold-duotone', text: t('Free cancellation up to 24 hours before pickup') },
+            { icon: 'solar:hand-money-bold-duotone', text: t('Nothing to pay online: you pay the company at pickup.') },
+            { icon: 'solar:letter-bold-duotone', text: t('Your booking summary is sent to your email.') },
+          ].map((item) => (
+            <Stack key={item.text} direction="row" spacing={1.25} alignItems="flex-start">
+              <Iconify icon={item.icon} width={18} sx={{ color: 'success.main', flexShrink: 0, mt: '1px' }} />
+              <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5 }}>
+                {item.text}
+              </Typography>
+            </Stack>
+          ))}
+        </Stack>
+      </Box>
     </Card>
   );
 }
@@ -313,6 +350,7 @@ CheckOutSummary.propTypes = {
       per: PropTypes.string.isRequired,
       category: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
+      seller: PropTypes.shape({ name: PropTypes.string, verified: PropTypes.bool }),
     }).isRequired,
   }),
 };

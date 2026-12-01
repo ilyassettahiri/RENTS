@@ -11,7 +11,8 @@
   position: relative;
   height: 260px;
   overflow: hidden;
-  background: #212b36;
+  /* shown while the cover photo loads, or when the store has none */
+  background: #0b0d10 radial-gradient(ellipse at top, rgba(30, 144, 255, 0.25) 0%, transparent 60%);
 }
 
 .coverImg {
@@ -92,10 +93,10 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  line-height: 36.8px;
+  line-height: 1.3;
   color: #212b36;
 }
 
@@ -283,6 +284,40 @@
   background: rgba(69, 79, 91, 0.08);
 }
 
+/* Trust badges under the store card */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(69, 79, 91, 0.2);
+}
+
+.trustItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #454f5b;
+  background: rgba(69, 79, 91, 0.06);
+}
+
+.trustItem svg {
+  color: #1e90ff;
+  flex-shrink: 0;
+}
+
+.trustStrong {
+  color: #0b5cad;
+  background: rgba(30, 144, 255, 0.1);
+}
+
 @media (min-width: 600px) {
   .cover {
     height: 360px;
@@ -310,6 +345,10 @@
   .avatar {
     width: 88px;
     height: 88px;
+  }
+
+  .name {
+    font-size: 28px;
   }
 
   .toolbar {

@@ -1,10 +1,5 @@
-import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
-
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 
 import {
   perFr,
@@ -24,6 +19,7 @@ import {
 import MainLayout from 'src/layouts/main';
 
 import StoreView from 'src/sections/store/store-view';
+import StoreAbout from 'src/sections/store/landing/store-about';
 
 // Cached page: built on its first visit, reused for everyone for 10 minutes, then rebuilt in
 // the background. Public data only (no login cookie). Booked dates and favourites are
@@ -247,55 +243,27 @@ export default async function StorePage({ params }) {
 
       <StoreView params={params} storeData={slimStoreListingImages(storeData)} />
 
-      {/* Server-rendered heading, description and rental links (the view above loads in the browser) */}
-      <Container component="section" sx={{ pb: { xs: 8, md: 10 } }}>
-        <Typography component="h2" variant="h4" sx={{ mb: 2 }}>
-          {storeName}
-          {attributes.city ? ` – Locations ${inCityFr(attributes.city)}` : ''}
-        </Typography>
-        {fullDescription && (
-          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: 4 }}>
-            {fullDescription}
-          </Typography>
-        )}
-
-        {listings.length > 0 && (
-          <>
-            <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
-              Locations de {storeName}
-            </Typography>
-            <Box
-              component="ul"
-              sx={{
-                m: 0,
-                p: 0,
-                listStyle: 'none',
-                display: 'grid',
-                gap: 1.5,
-                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
-                '& a': { color: 'text.primary', textDecoration: 'none' },
-                '& a:hover': { textDecoration: 'underline' },
-              }}
-            >
-              {listings.map((listing) => (
-                <li key={listing.id ?? listing.url}>
-                  <Link href={listingPath(listing, 'fr')}>{listing.title}</Link>
-                  {Number(listing.price) > 0 && (
-                    <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
-                      {' '}
-                      · {Number(listing.price)} {listing.currency || 'MAD'} / {perFr(listing.per, listing.category)}
-                    </Typography>
-                  )}
-                </li>
-              ))}
-            </Box>
-          </>
-        )}
-
-        <Typography variant="body2" sx={{ mt: 4, '& a': { color: 'text.primary', fontWeight: 600 } }}>
-          <Link href="/fr/stores">Voir tous les partenaires de location</Link>
-        </Typography>
-      </Container>
+      {/* Section « à propos » rendue sur le serveur : description et liens vers chaque location */}
+      <StoreAbout
+        lang="fr"
+        title={`${storeName}${attributes.city ? ` – Locations ${inCityFr(attributes.city)}` : ''}`}
+        description={fullDescription}
+        verified={Boolean(attributes.verified)}
+        city={attributes.city ? formatLabel(attributes.city) : undefined}
+        address={attributes.address}
+        since={attributes.created_at ? String(new Date(attributes.created_at).getFullYear()) : undefined}
+        rentalsTitle={`Locations de ${storeName}`}
+        rentals={listings.map((listing) => ({
+          key: listing.id ?? listing.url,
+          href: listingPath(listing, 'fr'),
+          title: listing.title,
+          price:
+            Number(listing.price) > 0
+              ? `${Number(listing.price)} ${listing.currency || 'MAD'} / ${perFr(listing.per, listing.category)}`
+              : null,
+        }))}
+        allHref="/fr/stores"
+      />
     </MainLayout>
   );
 }

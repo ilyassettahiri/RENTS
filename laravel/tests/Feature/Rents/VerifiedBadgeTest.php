@@ -25,4 +25,24 @@ class VerifiedBadgeTest extends RentsTestCase
         $tour = $this->makeListing($verified, ['category' => 'tours', 'url' => 'badge-tour-' . uniqid()]);
         $this->assertTrue($this->api('GET', "tours/{$tour->url}")->assertOk()->json('data.attributes.seller.verified'));
     }
+
+    /** The checkout says who the customer books with, and whether the company is verified. */
+    public function test_checkout_shows_the_company_and_its_badge(): void
+    {
+        $verified = $this->makeVerified($this->makeStore($this->makeUser('seller'), ['name' => 'Checkout Verified Co']));
+        $plain = $this->makeStore($this->makeUser('seller'), ['name' => 'Checkout Plain Co']);
+
+        $a = $this->makeListing($verified);
+        $this->api('GET', "checkoutdetails/{$a->category}/{$a->url}")->assertOk()
+            ->assertJsonPath('data.attributes.seller.name', 'Checkout Verified Co')
+            ->assertJsonPath('data.attributes.seller.url', $verified->url)
+            ->assertJsonPath('data.attributes.seller.verified', true);
+
+        $b = $this->makeListing($plain);
+        $seller = $this->api('GET', "checkoutdetails/{$b->category}/{$b->url}")->assertOk()->json('data.attributes.seller');
+        $this->assertSame('Checkout Plain Co', $seller['name']);
+        $this->assertFalse($seller['verified']);
+        // public data only
+        $this->assertSame(['name', 'url', 'verified'], array_keys($seller));
+    }
 }

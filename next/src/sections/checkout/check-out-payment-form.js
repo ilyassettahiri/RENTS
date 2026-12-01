@@ -21,9 +21,9 @@ const PAYMENT_OPTIONS = [
   {
     // Was "vehicle hand-over… or TPE/POS terminal": wrong for surf gear or storage, and most
     // providers have no card terminal. Same wording as the booking box and the help centre.
-    label: 'Pay the provider',
+    label: 'Pay the company',
     value: 'ondelivery',
-    description: 'Nothing to pay online. You pay the provider at pickup or delivery, in cash or as agreed with them.',
+    description: 'Nothing to pay online. You pay the company at pickup or delivery, in cash or as agreed with them.',
   },
   // {
   //   label: 'Pay Online',

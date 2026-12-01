@@ -29,6 +29,7 @@ import { AuthContext } from 'src/context/AuthContextProvider';
 import ShippingFormSkeleton from 'src/sections/checkout/shipping-form-skeleton';
 import CheckOutSummarySkeleton from 'src/sections/checkout/check-out-summary-skeleton';
 import FormProvider from 'src/components/hook-form';
+import Iconify from 'src/components/iconify';
 import CheckOutSummary from './check-out-summary';
 import CheckOutPaymentForm from './check-out-payment-form';
 import CheckOutShippingForm from './check-out-shipping-form';
@@ -310,29 +311,55 @@ export default function CheckoutView({ params }) {
     <Container
       maxWidth={false}
       sx={{
-        overflow: 'hidden',
+        overflow: 'clip', // clip, not hidden: hidden stopped the summary staying in view (sticky)
         pt: 5,
         pb: { xs: 8, md: 15 },
         px: { xs: '8px', lg: '50px' },
       }}
     >
-      {/* Page heading for screen readers (the checkout had none; the design shows numbered steps) */}
-      <Typography
-        component="h1"
-        sx={{
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          p: 0,
-          m: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0 0 0 0)',
-          whiteSpace: 'nowrap',
-          border: 0,
-        }}
-      >
-        {t('Complete your booking')}
-      </Typography>
+      {/* Visible heading and progress (it was a screen-reader-only heading): where the traveller is
+          and that nothing is paid online */}
+      <Box sx={{ mb: { xs: 3, md: 4 } }}>
+        <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: 26, md: 34 }, lineHeight: 1.2, mb: 1 }}>
+          {t('Complete your booking')}
+        </Typography>
+        <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary', mb: 2.5 }}>
+          <Iconify icon="solar:shield-check-bold" width={18} sx={{ color: 'success.main', flexShrink: 0 }} />
+          <Typography variant="body2" sx={{ lineHeight: 1.5 }}>{t('Nothing to pay online: you pay the company at pickup.')}</Typography>
+        </Stack>
+        <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+          {[t('Choose dates'), t('Your details'), t('Confirmation')].map((label, index) => {
+            const done = index === 0;
+            const active = index === 1;
+            return (
+              <Stack key={label} direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }}>
+                {index > 0 && <Box sx={{ width: { xs: 16, sm: 32 }, height: 2, borderRadius: 1, bgcolor: done || active ? 'primary.main' : 'divider' }} />}
+                <Stack direction="row" alignItems="center" spacing={0.75}>
+                  <Box
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 12,
+                      fontWeight: 800,
+                      color: done || active ? 'common.white' : 'text.disabled',
+                      bgcolor: done || active ? 'primary.main' : 'action.hover',
+                    }}
+                  >
+                    {done ? <Iconify icon="eva:checkmark-fill" width={14} /> : index + 1}
+                  </Box>
+                  <Typography variant="body2" sx={{ lineHeight: 1.4, fontWeight: active ? 700 : 500, color: active ? 'text.primary' : 'text.secondary' }}>
+                    {label}
+                  </Typography>
+                </Stack>
+              </Stack>
+            );
+          })}
+        </Stack>
+      </Box>
       <FormProvider methods={methods} onSubmit={onSubmit}>
         <Grid container spacing={{ xs: 4, md: 5 }}>
           <Grid xs={12} md={7}>
@@ -375,7 +402,13 @@ export default function CheckoutView({ params }) {
                       </Button>
                     </Stack>
                   }
-                  sx={{ borderRadius: 2 }}
+                  // Phones: the buttons go under the text (they squeezed it into a narrow column)
+                  sx={{
+                    borderRadius: 2,
+                    flexWrap: 'wrap',
+                    '& .MuiAlert-message': { flex: '1 1 180px', lineHeight: 1.5 },
+                    '& .MuiAlert-action': { ml: 'auto', pl: 1 },
+                  }}
                 >
                   {t('Have an account? Log in for faster checkout.')}
                 </Alert>
@@ -420,7 +453,7 @@ export default function CheckoutView({ params }) {
 
           {/* Sidebar Summary */}
           <Grid xs={12} md={5}>
-            <Box sx={{ position: { md: 'sticky' }, }}>
+            <Box sx={{ position: { md: 'sticky' }, top: { md: 96 } }}>
               {submitError && (
                 <Alert severity="error" sx={{ mb: 3 }}>
                   {submitError}
@@ -472,7 +505,7 @@ function StepLabel({ step, title }) {
       >
         {step}
       </Box>
-      <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 800, lineHeight: 1.35 }}>
         {title}
       </Typography>
     </Stack>

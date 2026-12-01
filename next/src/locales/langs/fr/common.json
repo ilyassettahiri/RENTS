@@ -916,5 +916,15 @@
   "heroStoresLine_other": "{{count}} sociétés de location vérifiées",
   "heroChipVerified": "Sociétés vérifiées",
   "heroChipPay": "Paiement sur place",
-  "heroChipCancel": "Annulation gratuite"
+  "heroChipCancel": "Annulation gratuite",
+  "storeListingsCount_one": "{{count}} annonce",
+  "storeListingsCount_other": "{{count}} annonces",
+  "Choose dates": "Choix des dates",
+  "Your details": "Vos informations",
+  "Confirmation": "Confirmation",
+  "You book with": "Vous réservez auprès de",
+  "Nothing to pay online: you pay the company at pickup.": "Rien à payer en ligne : vous payez la société à la prise en charge.",
+  "Your booking summary is sent to your email.": "Le récapitulatif de votre réservation est envoyé par e-mail.",
+  "Pay the company": "Paiement à la société",
+  "Nothing to pay online. You pay the company at pickup or delivery, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez la société à la prise en charge ou à la livraison, en espèces ou comme convenu avec elle."
 }
