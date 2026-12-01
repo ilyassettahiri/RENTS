@@ -45,7 +45,7 @@ const defaultValues = {
   message: '',
 };
 
-export default function ContactForm({ lang = 'en' }) {
+export default function ContactForm({ lang = 'en', title, subtitle, titleComponent = 'h1' }) {
   const theme = useTheme();
   const s = contactStrings(lang);
   const schema = useMemo(() => contactSchema(contactStrings(lang).errors), [lang]);
@@ -97,7 +97,6 @@ export default function ContactForm({ lang = 'en' }) {
       elevation={0}
       sx={{
         p: { xs: 3, md: 5 },
-        mb: 6,
         borderRadius: 3,
         border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
         boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.04)}`,
@@ -105,13 +104,13 @@ export default function ContactForm({ lang = 'en' }) {
       }}
     >
       <Grid container spacing={4} justifyContent="center">
-        <Grid xs={12} md={10} lg={8}>
-          <Stack spacing={1.5} sx={{ mb: 4, textAlign: 'center' }}>
-            <Typography component="h1" variant="h3" sx={{ fontWeight: 800 }}>
-              {s.title}
+        <Grid xs={12}>
+          <Stack spacing={1} sx={{ mb: 4 }}>
+            <Typography component={titleComponent} sx={{ fontWeight: 800, fontSize: { xs: 24, md: 30 }, lineHeight: 1.25 }}>
+              {title || s.title}
             </Typography>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-              {s.subtitle}
+              {subtitle || s.subtitle}
             </Typography>
           </Stack>
 
@@ -153,7 +152,7 @@ export default function ContactForm({ lang = 'en' }) {
               <RHFTextField
                 name="message"
                 multiline
-                rows={4}
+                rows={6}
                 label={s.message}
               />
 
@@ -167,7 +166,7 @@ export default function ContactForm({ lang = 'en' }) {
                   mt: 1,
                   py: 1.5,
                   px: 6,
-                  alignSelf: 'center',
+                  alignSelf: { xs: 'stretch', sm: 'flex-start' },
                   borderRadius: 2,
                   fontWeight: 700,
                   boxShadow: (t) => t.customShadows?.primary || 'none',
@@ -185,4 +184,7 @@ export default function ContactForm({ lang = 'en' }) {
 
 ContactForm.propTypes = {
   lang: PropTypes.string,
+  title: PropTypes.string,
+  subtitle: PropTypes.string,
+  titleComponent: PropTypes.string,
 };

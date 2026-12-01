@@ -86,7 +86,7 @@ export default function FaqsView({ faqData, lang = 'en' }) {
         }}
       >
         <Typography variant="subtitle2" color="text.secondary">
-          {s.topics}: <strong>{topic}</strong>
+          {s.topics}{lang === 'fr' ? ' : ' : ': '}<strong>{topic}</strong>
         </Typography>
         <IconButton onClick={mobileOpen.onTrue} aria-label={s.openTopics}>
           <Iconify icon="solar:hamburger-menu-bold-duotone" />

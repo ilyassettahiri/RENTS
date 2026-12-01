@@ -34,3 +34,14 @@ export async function getHomeSections(listedCategories) {
 
   return { rows, totals, stats };
 }
+
+// Key numbers only (About page): verified companies, cities and kinds of rentals.
+export async function getMarketplaceStats(listedCategories) {
+  const stores = await fetchApi('/business', undefined, 600);
+  const cities = Object.keys(listedCategories?.byCity || {}).filter((city) => city && city !== 'morocco');
+  return {
+    companies: stores?.ok && Array.isArray(stores.data?.data) ? stores.data.data.length : null,
+    cities: cities.length || null,
+    categories: Array.isArray(listedCategories?.all) ? listedCategories.all.length : null,
+  };
+}

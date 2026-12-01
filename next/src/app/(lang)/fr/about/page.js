@@ -1,4 +1,5 @@
-import { SITE_URL, toJsonLd, fetchApi } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, fetchApi, getListedCategories } from 'src/utils/listing-seo';
+import { getMarketplaceStats } from 'src/utils/home-data';
 
 import MainLayout from 'src/layouts/main';
 
@@ -11,7 +12,7 @@ const PAGE_URL = `${SITE_URL}/fr/about`;
 const EN_URL = `${SITE_URL}/about`;
 const TITLE = 'À propos de RENTS.ma – Location de scooters, voitures et surf à Tamraght';
 const DESCRIPTION =
-  'RENTS.ma met en relation les voyageurs avec des loueurs locaux à Tamraght, Taghazout et Agadir : scooters, voitures, matériel de surf et activités, payés au loueur à la prise en charge.';
+  'RENTS.ma est la marketplace de location de confiance pour les voyageurs au Maroc : scooters, voitures, matériel de surf et activités de sociétés immatriculées vérifiées par notre équipe, payés à la prise en charge.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {
@@ -44,7 +45,8 @@ async function getAboutData() {
 }
 
 export default async function AboutPageFr() {
-  const aboutData = await getAboutData();
+  const [aboutData, listedCategories] = await Promise.all([getAboutData(), getListedCategories()]);
+  const stats = await getMarketplaceStats(listedCategories);
 
   const schema = {
     '@context': 'https://schema.org',
@@ -79,7 +81,7 @@ export default async function AboutPageFr() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
-      <AboutView aboutData={aboutData} lang="fr" />
+      <AboutView aboutData={aboutData} stats={stats} lang="fr" />
     </MainLayout>
   );
 }

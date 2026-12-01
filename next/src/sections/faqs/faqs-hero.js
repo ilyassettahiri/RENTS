@@ -20,25 +20,27 @@ export default function SupportHero({ searchQuery, onSearchChange, lang = 'en' }
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
+        pt: { xs: 6, md: 9 },
+        pb: { xs: 8, md: 11 },
         px: 2.5,
         textAlign: 'center',
-        bgcolor: 'grey.900',
+        bgcolor: '#0b0d10',
+        backgroundImage: `radial-gradient(ellipse at top, ${alpha(theme.palette.primary.main, 0.25)} 0%, transparent 60%)`,
         color: 'common.white',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
       <Stack spacing={2} alignItems="center" sx={{ position: 'relative', zIndex: 2, maxWidth: 680, mx: 'auto' }}>
-        <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 800, letterSpacing: 1.5 }}>
+        <Typography variant="overline" sx={{ color: 'primary.light', fontWeight: 800, letterSpacing: 1.5 }}>
           {s.overline}
         </Typography>
 
-        <Typography component="h1" variant="h2" sx={{ fontWeight: 800 }}>
+        <Typography component="h1" sx={{ fontWeight: 800, lineHeight: 1.15, fontSize: { xs: 34, md: 52 } }}>
           {s.title}
         </Typography>
 
-        <Typography variant="body1" sx={{ color: 'grey.400', mb: 2 }}>
+        <Typography sx={{ color: 'grey.400', mb: 2, lineHeight: 1.75, fontSize: { xs: 16, md: 18 } }}>
           {s.subtitle}
         </Typography>
 
@@ -55,7 +57,7 @@ export default function SupportHero({ searchQuery, onSearchChange, lang = 'en' }
               </InputAdornment>
             ),
             sx: {
-              height: 56,
+              height: 60,
               borderRadius: 2.5,
               bgcolor: 'background.paper',
               color: 'text.primary',

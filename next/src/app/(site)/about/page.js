@@ -1,4 +1,5 @@
-import { SITE_URL, toJsonLd, fetchApi } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, fetchApi, getListedCategories } from 'src/utils/listing-seo';
+import { getMarketplaceStats } from 'src/utils/home-data';
 
 import MainLayout from 'src/layouts/main';
 
@@ -9,7 +10,7 @@ import AboutView from 'src/sections/about/about-view';
 const PAGE_URL = `${SITE_URL}/about`;
 const TITLE = 'About RENTS.ma – Scooter, Car & Surf Rentals from Tamraght';
 const DESCRIPTION =
-  'RENTS.ma connects travellers with local rental partners in Tamraght, Taghazout and Agadir: surf scooters, cars, surf gear and activities, paid to the provider at pickup.';
+  'RENTS.ma is the trusted rental marketplace for travellers in Morocco: scooters, cars, surf gear and activities from registered companies checked by our team, paid to the company at pickup.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {
@@ -43,7 +44,8 @@ async function getAboutData() {
 }
 
 export default async function AboutPage() {
-  const aboutData = await getAboutData();
+  const [aboutData, listedCategories] = await Promise.all([getAboutData(), getListedCategories()]);
+  const stats = await getMarketplaceStats(listedCategories);
 
   const schema = {
     '@context': 'https://schema.org',
@@ -81,7 +83,7 @@ export default async function AboutPage() {
       />
 
       {/* The visible H1 is the hero title in AboutView (about-hero.js) */}
-      <AboutView aboutData={aboutData} lang="en" />
+      <AboutView aboutData={aboutData} stats={stats} lang="en" />
     </MainLayout>
   );
 }

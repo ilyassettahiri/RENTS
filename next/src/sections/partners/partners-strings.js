@@ -9,6 +9,15 @@ export const REGISTER_URL = 'https://accounts.rents.ma/auth/register';
 
 const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_DAYS }) => ({
   en: {
+    heroOverline: 'For rental companies',
+    heroSecondary: 'See pricing',
+    heroPoints: ['Registered companies only', 'No commission on your rentals', 'Customers pay you directly'],
+    heroCardTitle: 'Your store on RENTS.ma',
+    heroCardBadge: 'Verified company',
+    whoCategories: ['Scooters & motorcycles', 'Cars', 'Bikes', 'Surf gear', 'Boats', 'Villas & apartments', 'Airport transfers', 'Tours & activities', 'Luggage & board storage'],
+    crumbHome: 'Home',
+    whoEligible: 'Registered rental companies in Morocco only (SARL, SARL AU, SA…). Individuals and auto-entrepreneurs cannot list.',
+    whoWhat: 'What you can list',
     metaTitle: 'Become a partner – List your rentals on RENTS.ma',
     metaDescription: `Registered rental companies in Morocco: list your scooters, cars, surf gear, tours and activities on RENTS.ma and get bookings from international travellers. ${PRICE} DH per month, first month free.`,
     breadcrumb: 'Become a partner',
@@ -64,6 +73,15 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
   },
 
   fr: {
+    heroOverline: 'Pour les sociétés de location',
+    heroSecondary: 'Voir le tarif',
+    heroPoints: ['Sociétés immatriculées uniquement', 'Aucune commission sur vos locations', 'Les clients vous paient directement'],
+    heroCardTitle: 'Votre boutique sur RENTS.ma',
+    heroCardBadge: 'Société vérifiée',
+    whoCategories: ['Scooters et motos', 'Voitures', 'Vélos', 'Matériel de surf', 'Bateaux', 'Villas et appartements', 'Transferts aéroport', 'Excursions et activités', 'Consigne bagages et planches'],
+    crumbHome: 'Accueil',
+    whoEligible: 'Uniquement les sociétés de location enregistrées au Maroc (SARL, SARL AU, SA…). Les particuliers et les auto-entrepreneurs ne peuvent pas publier.',
+    whoWhat: 'Ce que vous pouvez proposer',
     metaTitle: 'Devenir partenaire – Proposez vos locations sur RENTS.ma',
     metaDescription: `Sociétés de location enregistrées au Maroc : proposez vos scooters, voitures, matériel de surf, excursions et activités sur RENTS.ma et recevez des réservations de voyageurs internationaux. ${PRICE} DH par mois, premier mois offert.`,
     breadcrumb: 'Devenir partenaire',

@@ -62,8 +62,7 @@ export function BlogBookingCta() {
           href="/en/morocco/motorcycle-rentals"
           variant="contained"
           size="large"
-          color="primary"
-          sx={{ textTransform: 'none' }}
+          sx={{ textTransform: 'none', bgcolor: 'common.white', color: '#0b0d10', fontWeight: 700, '&:hover': { bgcolor: 'grey.200' } }}
         >
           Browse rentals
         </Button>
