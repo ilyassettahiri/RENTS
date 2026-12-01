@@ -1,11 +1,9 @@
-import DashboardChatView from 'src/sections/dashboard/dashboard-chat-view';
+import { redirect } from 'next/navigation';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Messages',
-};
-
+// Chat is off for launch (2026-12-01): travellers contact companies by WhatsApp or phone, and no
+// page could start a conversation. Old links to the Messages page open the bookings instead.
 export default function DashboardChatPage() {
-  return <DashboardChatView />;
+  redirect('/fr/dashboard/reservations');
 }

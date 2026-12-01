@@ -31,7 +31,6 @@ import CrudService from 'src/services/cruds-service';
 import AuthService from 'src/services/auth-service';
 
 import UserIcon from 'src/assets/icons/UserIcon';
-import ChatIcon from 'src/assets/icons/ChatIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 
 export default function Nav({ open, onClose }) {
@@ -46,7 +45,6 @@ export default function Nav({ open, onClose }) {
     () => [
       { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
       { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
-      { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon width="24" /> },
       { title: 'Reservations', path: paths.eCommerce.reservations, icon: <Iconify icon="carbon:document" width={24} /> },
       { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={24} /> },
     ],

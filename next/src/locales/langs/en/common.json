@@ -357,7 +357,7 @@
   "storeListingsCount_other": "{{count}} listings",
   "accountHello": "Hello, {{name}}",
   "accountHelloNoName": "Your account",
-  "accountIntro": "Your bookings, saved rentals and messages in one place.",
+  "accountIntro": "Your bookings and saved rentals in one place.",
   "accountBrowse": "Browse rentals",
   "thankYouStep1Title": "Booking sent",
   "thankYouStep1Text": "Your booking summary is in your email.",

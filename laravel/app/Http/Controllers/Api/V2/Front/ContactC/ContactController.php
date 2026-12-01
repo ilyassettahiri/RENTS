@@ -65,7 +65,9 @@ class ContactController extends JsonApiController
                 "Email: {$attributes['email']}\n\n" .
                 "Message:\n{$attributes['message']}",
                 function ($message) use ($attributes) {
+                    // Reply-To: pressing "Reply" answers the visitor (it went to rents.ma's own address)
                     $message->to('contact@rents.ma')
+                        ->replyTo($attributes['email'], $attributes['fullName'])
                         ->subject($attributes['subject']);
                 }
             );

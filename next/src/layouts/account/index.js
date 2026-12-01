@@ -31,7 +31,6 @@ import { useRouter, usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { AuthContext, AuthContextProvider } from 'src/context/AuthContextProvider';
 
-import ChatIcon from 'src/assets/icons/ChatIcon';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import UserIcon from 'src/assets/icons/UserIcon';
 
@@ -52,7 +51,6 @@ export default function AccountLayout({ children }) {
   const navigations = [
     { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
-    { title: 'Messages', path: paths.eCommerce.chat, icon: <ChatIcon width="24"/> },
     { title: 'Reservations', path: paths.eCommerce.reservations, icon: <Iconify icon="carbon:document" width={25}/> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={25}/> },
   ];

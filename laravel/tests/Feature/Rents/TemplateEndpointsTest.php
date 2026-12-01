@@ -64,4 +64,15 @@ class TemplateEndpointsTest extends RentsTestCase
             $this->assertNotContains($status, [404, 405], "GET {$type} should still answer, got {$status}");
         }
     }
+
+    /** Chat is off for launch: its endpoints (and the messagefronts leftover) answer nothing. */
+    public function test_chat_endpoints_are_switched_off(): void
+    {
+        $user = $this->makeUser('customer');
+        foreach (['GET chat/conversations', 'GET chat/check?userID=1', 'GET chat/conversation?id=1', 'GET chat/clickconversation?id=1',
+                  'POST chat/sendmessage', 'POST chat/createconversation?userID=1', 'GET messagefronts'] as $call) {
+            [$method, $uri] = explode(' ', $call, 2);
+            $this->api($method, $uri, [], $user)->assertNotFound();
+        }
+    }
 }

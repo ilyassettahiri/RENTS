@@ -129,7 +129,9 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
   });
 
   const login = useCallback((accessToken) => {
-    Cookies.set("authToken", accessToken, { expires: 1, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
+    // 30 days, like the server's sign-in token (SANCTUM_EXPIRATION) and the store app: with 1 day,
+    // travellers had to sign in again every day
+    Cookies.set("authToken", accessToken, { expires: 30, sameSite: 'Lax', secure: true, domain: '.rents.ma' });
     setIsAuthenticated(true);
   }, []);
 

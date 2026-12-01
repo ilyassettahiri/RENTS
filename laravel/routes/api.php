@@ -264,7 +264,8 @@ JsonApiRoute::server('v2')
         // the store app use the plain routes below (favorite/{category}/{id} toggles, GET favorites).
         // $server->resource('favorites', FavoriteController::class);
         $server->resource('invoicefronts', InvoiceFrontController::class)->readOnly();
-        $server->resource('messagefronts', MessageFrontController::class);
+        // Off: a template leftover that served listing collections (not messages) under another name.
+        // $server->resource('messagefronts', MessageFrontController::class);
         $server->resource('paymentfronts', PaymentFrontController::class)->readOnly();
         $server->resource('reservationfronts', ReservationFrontController::class); // Fixed: ReservationFrontController instead of ReservationFront
         $server->resource('reviewfronts', ReviewFrontController::class)->readOnly();
@@ -406,12 +407,16 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     Route::get('/favoritestores', [FavoriteController::class, 'getFavoritestore'])->middleware('public.listings');
 
     // Real-Time Chat Engine
-    Route::get('chat/conversations', [MessageFrontController::class, 'getConversations']);
-    Route::get('chat/check', [MessageFrontController::class, 'checkConversation']);
-    Route::get('chat/conversation', [MessageFrontController::class, 'getConversation']);
-    Route::get('chat/clickconversation', [MessageFrontController::class, 'clickConversation']);
-    Route::post('chat/sendmessage', [MessageFrontController::class, 'sendMessage']);
-    Route::post('chat/createconversation', [MessageFrontController::class, 'createConversation']);
+    // Chat switched off for launch (2026-12-01): no page can start a conversation (creating one
+    // failed: conversations.seller_id was never set), travellers contact companies by WhatsApp or
+    // phone, and createConversation accepted any user id and returned that user's email, address
+    // and phone. Rebuild with checks on who may message whom before switching these back on.
+    // Route::get('chat/conversations', [MessageFrontController::class, 'getConversations']);
+    // Route::get('chat/check', [MessageFrontController::class, 'checkConversation']);
+    // Route::get('chat/conversation', [MessageFrontController::class, 'getConversation']);
+    // Route::get('chat/clickconversation', [MessageFrontController::class, 'clickConversation']);
+    // Route::post('chat/sendmessage', [MessageFrontController::class, 'sendMessage']);
+    // Route::post('chat/createconversation', [MessageFrontController::class, 'createConversation']);
 
     // Checkout Transitions
     Route::get('customer/reservations', [ReservationFrontController::class, 'getCustomerReservations']);
