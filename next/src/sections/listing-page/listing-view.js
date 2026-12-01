@@ -20,6 +20,7 @@ import { ReportLink } from 'src/sections/components/report/report-dialog';
 // Description, specifications and FAQ render on the server: they were browser-only (ssr:false),
 import Qa from './qa';
 import TrustStrip from './trust-strip';
+import MapHeading from './map-heading';
 import CompanyCard from './company-card';
 import ListingForm from './listing-form';
 import ListingImage from './listing-image';
@@ -218,8 +219,13 @@ export default function ListingView({ params, listingData: serverData}) {
 
 
                   {/* Google Map, reviews and recommendations load when the visitor scrolls near them */}
+                  <MapHeading
+                    address={listingData?.data?.attributes?.address}
+                    city={listingData?.data?.attributes?.city}
+                    sx={{ mt: 15 }}
+                  />
                   <LazyWhenVisible minHeight={300}>
-                    <Map offices={listingData.data} sx={{ borderRadius: 2, mt: 15 }} />
+                    <Map offices={listingData.data} sx={{ borderRadius: 2 }} />
                   </LazyWhenVisible>
 
 

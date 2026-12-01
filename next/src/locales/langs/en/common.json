@@ -369,5 +369,10 @@
   "menuHelp": "Help & company",
   "menuTrust": "Verified companies only",
   "menuTrustText": "Nothing to pay online: you pay the company at pickup.",
-  "menuMyAccount": "My account"
+  "menuMyAccount": "My account",
+  "mapTitle": "Location",
+  "mapText": "Where you meet the company for pickup.",
+  "reviewsVerifiedNote": "Only travellers who booked this rental can leave a review.",
+  "reviewsEmptyTitle": "No reviews yet",
+  "reviewsEmptyText": "Reviews appear here after travellers complete a booking."
 }

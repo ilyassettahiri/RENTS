@@ -392,6 +392,7 @@ class SearchController extends JsonApiController
                     'seller' => [
                         'id'            => $user->id ?? null,
                         'name'          => $userStore ? $userStore->name : ($user->name ?? 'Partner Rents'),
+                        'verified'      => \App\Support\StoreVerification::isVerified($userStore), // badge on the listing card
                         'profile_image' => $userStore ? $userStore->profile_picture : ($user->profile_image ?? null),
                         'created_at'    => $user ? $user->created_at->toIso8601String() : null,
                     ],

@@ -325,3 +325,32 @@
 .savesIcon {
   color: #ff5630;
 }
+
+/* Company renting it out, under the title */
+.company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #637381;
+}
+
+.companyName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.companyIcon {
+  flex-shrink: 0;
+  color: #919eab;
+}
+
+.companyVerified {
+  flex-shrink: 0;
+  color: #1e90ff;
+}

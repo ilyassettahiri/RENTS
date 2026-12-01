@@ -33,6 +33,7 @@ import ListingBreadcrumbs from 'src/sections/listing-page/listing-breadcrumbs';
 
 import ServicesItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton'; // Assuming you have a skeleton for service items
 import { useFreshDetail } from 'src/hooks/use-fresh-detail';
+import MapHeading from 'src/sections/listing-page/map-heading';
 
 const ListingList = dynamic(() => import('src/sections/components/listings/list/listings-list'), {
   ssr: false,
@@ -321,7 +322,12 @@ export default function ActivitiePageView({ params, serviceData: serverData}) {
 
 
 
-              <Map offices={serviceData.data} sx={{ borderRadius: 2, mt: 7 }} />
+              <MapHeading
+                address={serviceData?.data?.attributes?.address}
+                city={serviceData?.data?.attributes?.city}
+                sx={{ mt: 7 }}
+              />
+              <Map offices={serviceData.data} sx={{ borderRadius: 2 }} />
 
 
 

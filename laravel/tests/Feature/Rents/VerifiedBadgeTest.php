@@ -45,4 +45,20 @@ class VerifiedBadgeTest extends RentsTestCase
         // public data only
         $this->assertSame(['name', 'url', 'verified'], array_keys($seller));
     }
+
+    /** Listing cards (category pages, home) say whether the company is verified. */
+    public function test_listing_cards_show_the_company_badge(): void
+    {
+        $city = 'badgecity' . strtolower(\Illuminate\Support\Str::random(5));
+        $verified = $this->makeVerified($this->makeStore($this->makeUser('seller')));
+        $plain = $this->makeStore($this->makeUser('seller'));
+        $a = $this->makeListing($verified, ['category' => 'motorcycles', 'city' => $city]);
+        $b = $this->makeListing($plain, ['category' => 'motorcycles', 'city' => $city]);
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $cards = collect($this->api('GET', "search/{$city}/motorcycles?page=1")->assertOk()->json('data'))
+            ->keyBy(fn ($card) => (int) $card['id']);
+        $this->assertTrue($cards[$a->id]['attributes']['seller']['verified']);
+        $this->assertFalse($cards[$b->id]['attributes']['seller']['verified']);
+    }
 }

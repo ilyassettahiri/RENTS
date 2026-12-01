@@ -247,6 +247,7 @@ class ServicePageController extends JsonApiController
 
                                 'seller' => [
                                     'name' => $recentStore ? $recentStore->name : ($recentUser->name ?? 'Partner Rents'),
+                                    'verified'      => \App\Support\StoreVerification::isVerified($recentStore), // badge on the listing card
                                     'id' => $recentUser->id ?? null,
                                     'profile_image' => $recentStore ? $recentStore->profile_picture : ($recentUser->profile_image ?? null),
                                     'created_at' => $recentUser ? $recentUser->created_at->toIso8601String() : null,

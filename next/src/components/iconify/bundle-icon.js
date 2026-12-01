@@ -27,6 +27,8 @@ export const CARD_ICONS = [
   'solar:map-point-wave-bold-duotone',
   'solar:phone-calling-bold-duotone',
   'logos:whatsapp-icon',
+  'solar:verified-check-bold-duotone',
+  'solar:user-bold-duotone',
 ];
 
 export function IconSprite({ icons = CARD_ICONS }) {

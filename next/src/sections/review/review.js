@@ -75,18 +75,21 @@ export default function Review({ category, url, reviews, seller }) {
     <Box component="section" id="reviews" ref={sectionRef} sx={{ mt: 15, scrollMarginTop: 96 }}>
       <Container maxWidth={false} disableGutters sx={{ overflow: 'hidden' }}>
         <Grid container spacing={{ xs: 3, md: 6 }}>
-          <Grid
-            xs={12}
-            md={5}
-            lg={3.5}
-            sx={{
-              display: { xs: 'none', md: 'block' },
-            }}
-          >
-            <ReviewSummary reviews={reviewList} reviewNumber={reviewList.length} />
-          </Grid>
+          {/* Summary only once there are reviews (it showed an empty "New · No reviews yet" box) */}
+          {reviewList.length > 0 && (
+            <Grid
+              xs={12}
+              md={5}
+              lg={3.5}
+              sx={{
+                display: { xs: 'none', md: 'block' },
+              }}
+            >
+              <ReviewSummary reviews={reviewList} reviewNumber={reviewList.length} />
+            </Grid>
+          )}
 
-          <Grid xs={12} md={7} lg={8.5}>
+          <Grid xs={12} md={reviewList.length > 0 ? 7 : 12} lg={reviewList.length > 0 ? 8.5 : 12}>
             <ReviewToolbar
               sort={sort}
               totalReviews={reviewList.length}

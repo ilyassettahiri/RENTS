@@ -53,7 +53,23 @@ class StoreVerification
         if (!$store) {
             return false;
         }
-        return self::exempt($store) || StoreBusiness::where('onlinestore_id', $store->id)->whereNotNull('verified_at')->exists();
+        if (self::exempt($store)) {
+            return true;
+        }
+
+        // Listing cards ask this once per listing: remember the answer per store for the rest of
+        // this web request (one query per company, not per card). Not in console jobs (a queue
+        // worker runs for hours and must see documents approved in the meantime).
+        $memo = (!app()->runningInConsole() || app()->runningUnitTests()) ? request()->attributes : null;
+        $key = 'rents.store_verified.' . $store->id;
+        if ($memo && $memo->has($key)) {
+            return $memo->get($key);
+        }
+
+        $verified = StoreBusiness::where('onlinestore_id', $store->id)->whereNotNull('verified_at')->exists();
+        $memo?->set($key, $verified);
+
+        return $verified;
     }
 
     public static function business(Onlinestore $store): StoreBusiness

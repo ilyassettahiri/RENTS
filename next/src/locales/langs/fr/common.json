@@ -943,5 +943,10 @@
   "menuHelp": "Aide et société",
   "menuTrust": "Uniquement des sociétés vérifiées",
   "menuTrustText": "Rien à payer en ligne : vous payez la société à la prise en charge.",
-  "menuMyAccount": "Mon compte"
+  "menuMyAccount": "Mon compte",
+  "mapTitle": "Emplacement",
+  "mapText": "Où retrouver la société pour la prise en charge.",
+  "reviewsVerifiedNote": "Seuls les voyageurs qui ont réservé cette location peuvent laisser un avis.",
+  "reviewsEmptyTitle": "Pas encore d'avis",
+  "reviewsEmptyText": "Les avis apparaissent ici une fois qu'un voyageur a terminé sa réservation."
 }

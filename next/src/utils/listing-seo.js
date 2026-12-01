@@ -357,6 +357,10 @@ export function slimListingsForCards(items = []) {
     attributes: {
       ...Object.fromEntries(CARD_FIELDS.filter((k) => k in attributes).map((k) => [k, attributes[k]])),
       images: (attributes.images || []).map(({ picturesmall }) => ({ picturesmall })),
+      // The company shown on the card (name and, when the API sends it, the verified badge)
+      ...(attributes.seller?.name && {
+        seller: { name: attributes.seller.name, ...(attributes.seller.verified !== undefined && { verified: !!attributes.seller.verified }) },
+      }),
     },
   }));
 }

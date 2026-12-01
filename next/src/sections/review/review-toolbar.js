@@ -14,6 +14,7 @@ import { alpha } from '@mui/material/styles';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
 import ChevronDownIcon from 'src/assets/icons/ChevronDownIcon';
+import Iconify from 'src/components/iconify';
 import ReviewSummary from './review-summary';
 
 // Loaded when it opens (it brought the sign-in form code into every page load).
@@ -57,9 +58,10 @@ export default function ReviewToolbar({
         gap={2}
         sx={{ mb: 3 }}
       >
-        {/* Title & Count Badge */}
+        {/* Title & Count Badge, and who can review (only travellers who booked) */}
+        <Box>
         <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Typography variant="h4" component="h2" sx={{ fontWeight: 800 }}>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 800, fontSize: { xs: 22, md: 26 }, lineHeight: 1.25 }}>
             {t('Reviews')}
           </Typography>
 
@@ -68,7 +70,7 @@ export default function ReviewToolbar({
               px: 1.25,
               py: 0.25,
               borderRadius: '12px',
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.1),
               color: 'primary.main',
               fontWeight: 700,
               fontSize: '0.85rem',
@@ -77,6 +79,13 @@ export default function ReviewToolbar({
             {totalReviews}
           </Box>
         </Stack>
+        <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mt: 0.75, color: 'text.secondary' }}>
+          <Iconify icon="solar:verified-check-bold" width={16} sx={{ color: 'success.main', flexShrink: 0 }} />
+          <Typography variant="body2" sx={{ lineHeight: 1.4 }}>
+            {t('reviewsVerifiedNote')}
+          </Typography>
+        </Stack>
+        </Box>
 
         {/* Action Controls */}
         <Stack direction="row" spacing={1.5} alignItems="center">

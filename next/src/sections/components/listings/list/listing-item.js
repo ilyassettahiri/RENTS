@@ -75,7 +75,11 @@ export default function ListingsItem({ tour }) {
     url,
     id,
     images = [],
+    seller,
   } = attributes;
+  // The company renting it out (seller is an object; some old endpoints sent an empty array)
+  const companyName = seller && !Array.isArray(seller) ? seller.name : null;
+  const companyVerified = !!(seller && !Array.isArray(seller) && seller.verified);
 
   const { t, currentLang } = useTranslate();
 
@@ -232,6 +236,19 @@ export default function ListingsItem({ tour }) {
             <span className={styles.newLabel}>{isFr ? 'Nouveau' : 'New'}</span>
           )}
         </div>
+
+        {/* Who rents it out: the company (and its verified badge when the API sends it) */}
+        {companyName && (
+          <span className={styles.company}>
+            <BundleIcon
+              sprite
+              icon={companyVerified ? 'solar:verified-check-bold-duotone' : 'solar:user-bold-duotone'}
+              size={16}
+              className={companyVerified ? styles.companyVerified : styles.companyIcon}
+            />
+            <span className={styles.companyName}>{companyName}</span>
+          </span>
+        )}
 
         {/* Social proof: travellers who saved it (only sent where ranking uses it, e.g. home page) */}
         {Number(saves) >= 2 && (

@@ -7,6 +7,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { alpha } from '@mui/material/styles';
+import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales/use-locales';
 
 import ReviewItem from './review-item';
@@ -53,7 +54,7 @@ export default function ReviewList({ reviews, category, url }) {
     return (
       <Box
         sx={{
-          py: 8,
+          py: 6,
           px: 3,
           textAlign: 'center',
           borderRadius: 3,
@@ -61,11 +62,12 @@ export default function ReviewList({ reviews, category, url }) {
           border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
         }}
       >
-        <Typography variant="h6" component="p" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-          {t('No reviews yet')}
+        <Iconify icon="solar:star-bold-duotone" width={40} sx={{ color: 'warning.main', mb: 1 }} />
+        <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
+          {t('reviewsEmptyTitle')}
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.disabled', mt: 0.5 }}>
-          {t('Be the first verified customer to leave feedback for this listing!')}
+        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5, lineHeight: 1.6 }}>
+          {t('reviewsEmptyText')}
         </Typography>
       </Box>
     );
