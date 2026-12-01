@@ -8,7 +8,7 @@ import { TERMS } from 'src/sections/legal/legal-content';
 // ----------------------------------------------------------------------
 
 export default function TermconditionView({ lang = 'en' }) {
-  return <LegalView doc={TERMS[lang === 'fr' ? 'fr' : 'en']} lang={lang} heroWidth="md" />;
+  return <LegalView doc={TERMS[lang === 'fr' ? 'fr' : 'en']} lang={lang} heroWidth="md" current="terms" />;
 }
 
 TermconditionView.propTypes = {

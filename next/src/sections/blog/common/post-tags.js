@@ -2,25 +2,15 @@ import PropTypes from 'prop-types';
 
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { useTranslate } from 'src/locales/use-locales';
 
-// ----------------------------------------------------------------------
+// Article tags (labels only: there is no page per tag)
 
-export default function PostTags({ tags }) {
-  const { t } = useTranslate();
-
+export default function PostTags({ tags = [] }) {
   return (
-    <Stack direction="row" alignItems="center" flexWrap="wrap" sx={{ mt: 5 }}>
-      <Typography variant="bodyh6" sx={{ mr: 1 }}>
-        {t('Tags:')}
-      </Typography>
-
-      <Stack direction="row" flexWrap="wrap" spacing={1}>
-        {tags.map((tag) => (
-          <Chip key={tag} size="small" variant="soft" label={tag} onClick={() => {}} />
-        ))}
-      </Stack>
+    <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1}>
+      {tags.map((tag) => (
+        <Chip key={tag} size="small" variant="soft" label={`#${tag}`} />
+      ))}
     </Stack>
   );
 }

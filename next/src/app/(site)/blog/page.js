@@ -1,6 +1,3 @@
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-
 import { SITE_URL, toJsonLd, fetchApi } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
@@ -84,16 +81,7 @@ export default async function BlogPage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
       />
 
-      {/* The blog view has no title, so the page's visible H1 is rendered here */}
-      <Container sx={{ pt: { xs: 4, md: 6 } }}>
-        <Typography component="h1" variant="h3" sx={{ mb: 1 }}>
-          RENTS.ma Blog
-        </Typography>
-        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 720 }}>
-          Surf, scooter and travel guides for Taghazout, Tamraght, Agadir and the rest of Morocco.
-        </Typography>
-      </Container>
-
+      {/* The visible H1 is in the blog view's hero */}
       <BlogView blogData={blogData} />
     </MainLayout>
   );

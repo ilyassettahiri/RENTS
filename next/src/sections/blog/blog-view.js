@@ -1,102 +1,210 @@
 'use client';
 
 import PropTypes from 'prop-types';
-
-import { useState, useMemo } from "react";
-import CrudService from "src/services/cruds-service";
-
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
-import Pagination, { paginationClasses } from '@mui/material/Pagination';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
-import PostSidebar from './common/post-sidebar';
-import Posts from './travel/posts';
-import PostSearchMobile from './common/post-search-mobile';
-import FeaturedPosts from './travel/featured-posts';
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Link from '@mui/material/Link';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import { alpha, useTheme } from '@mui/material/styles';
+import Pagination, { paginationClasses } from '@mui/material/Pagination';
+
+import { RouterLink } from 'src/routes/components';
+
+import CrudService from 'src/services/cruds-service';
+
+import Iconify from 'src/components/iconify';
+
+import BlogCard from './common/blog-card';
+import PostItemSkeleton from './travel/post-item-skeleton';
+
+// ----------------------------------------------------------------------
+
+// Blog index (/blog, English only). Redesigned 2026-11-30: dark hero, the newest guide as a large
+// card, the others in a grid (they were shown twice before: in the "featured" block and again in
+// the list), and a booking call to action. The categories list was removed: its links led to 404.
+
+const PER_PAGE = 12;
+
+export function BlogBookingCta() {
+  const theme = useTheme();
+  return (
+    <Box
+      sx={{
+        p: { xs: 3.5, md: 6 },
+        borderRadius: 4,
+        color: 'common.white',
+        bgcolor: '#0b0d10',
+        backgroundImage: `radial-gradient(ellipse at top right, ${alpha(theme.palette.primary.main, 0.28)} 0%, transparent 55%)`,
+        display: 'flex',
+        flexDirection: { xs: 'column', md: 'row' },
+        alignItems: { md: 'center' },
+        gap: 3,
+      }}
+    >
+      <Box sx={{ flexGrow: 1 }}>
+        <Typography variant="h4" component="p" sx={{ fontWeight: 800, mb: 1 }}>
+          Ready to explore Morocco?
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'grey.400', maxWidth: 560 }}>
+          Book scooters, cars, surfboards and activities from verified, registered local companies.
+          Nothing to pay online: you pay the company at pickup.
+        </Typography>
+      </Box>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ flexShrink: 0 }}>
+        <Button
+          component={RouterLink}
+          href="/en/morocco/motorcycle-rentals"
+          variant="contained"
+          size="large"
+          color="primary"
+          sx={{ textTransform: 'none' }}
+        >
+          Browse rentals
+        </Button>
+        <Button
+          component={RouterLink}
+          href="/en/activities"
+          variant="outlined"
+          size="large"
+          sx={{ textTransform: 'none', color: 'common.white', borderColor: alpha(theme.palette.common.white, 0.32) }}
+        >
+          See activities
+        </Button>
+      </Stack>
+    </Box>
+  );
+}
 
 export default function BlogView({ blogData: initialBlogData }) {
-  // Pagination state and posts per page.
+  const theme = useTheme();
   const [page, setPage] = useState(1);
 
-  // Fetch paginated blogs. The API should support query parameters for pagination.
-  const { data: blogData, isLoading, error: blogError } = useQuery({
+  const { data: blogData, isLoading } = useQuery({
     queryKey: ['blogs', page],
     queryFn: () => CrudService.getBlogFetsh(page),
-    onError: (error) => {
-      console.error('Failed to fetch data:', error);
-    },
     keepPreviousData: true,
-    // Page 1 comes from the server: before, the server sent skeletons and no article links.
+    // Page 1 comes from the server, so the cards and links are in the first HTML
     initialData: page === 1 && initialBlogData ? initialBlogData : undefined,
   });
 
-  // Extract the articles, total count, and blog categories from the API response.
   const articles = useMemo(() => blogData?.data?.articles || [], [blogData]);
-  const totalArticles = blogData?.data?.total || 0;
-  const blogCategories = useMemo(() => blogData?.data?.blogcategories || [], [blogData]);
+  const total = blogData?.data?.total || articles.length;
+  const pages = Math.ceil(total / PER_PAGE);
 
-  // Helper function to extract unique tags.
-  const extractUniqueTags = (posts) => {
-    const tags = posts.flatMap(post => post.attributes.tag);
-    return [...new Set(tags)];
-  };
+  // Newest first; the newest one is the large card on page 1
+  const sorted = useMemo(
+    () => [...articles].sort((a, b) => new Date(b.attributes.created_at) - new Date(a.attributes.created_at)),
+    [articles]
+  );
+  const featured = page === 1 ? sorted[0] : null;
+  const rest = featured ? sorted.slice(1) : sorted;
 
-  // Handler for page change.
   const handlePageChange = (event, value) => {
     setPage(value);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <>
-      <PostSearchMobile />
-
-      <FeaturedPosts posts={articles.slice(-5)} Loading={isLoading} />
-
-      <Container
-        maxWidth={false}
+    <Box sx={{ pb: { xs: 8, md: 12 } }}>
+      {/* Hero */}
+      <Box
         sx={{
-          mt: { xs: 4, md: 10 },
-          paddingLeft: {xs: '8px', lg: '50px' },
-          paddingRight: {xs: '8px', lg: '50px' },
+          pt: { xs: 6, md: 9 },
+          pb: { xs: 10, md: 14 },
+          px: 2.5,
+          textAlign: 'center',
+          color: 'common.white',
+          bgcolor: '#0b0d10',
+          backgroundImage: `radial-gradient(ellipse at top, ${alpha(theme.palette.primary.main, 0.22)} 0%, transparent 60%)`,
         }}
       >
-        <Grid container spacing={{ md: 8 }}>
-          <Grid xs={12} md={8}>
-            {/* Render posts for the current page */}
-            <Posts posts={articles} Loading={isLoading} />
-
-            {/* Pagination controls rendered in the parent */}
-            <Pagination
-              count={Math.ceil(totalArticles / 12)}
-              page={page}
-              onChange={handlePageChange}
-              color="primary"
-              sx={{
-                py: { xs: 8, md: 10 },
-                [`& .${paginationClasses.ul}`]: {
-                  justifyContent: 'center',
-                },
-              }}
-            />
-          </Grid>
-
-          <Grid xs={12} md={4}>
-            {articles && (
-              <PostSidebar
-                popularTags={extractUniqueTags(articles)}
-                categories={blogCategories.map(category => ({
-                  label: category.attributes.name.trim(),
-                  path: `/category/${category.attributes.name.trim().toLowerCase()}`,
-                }))}
-                recentPosts={{ list: articles.slice(-4) }}
+        <Container maxWidth="md">
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mb: 2.5, typography: 'caption', color: 'grey.500' }}>
+            <Link component={RouterLink} href="/en" color="inherit" underline="hover">
+              Home
+            </Link>
+            <Box component="span">/</Box>
+            <Box component="span">Blog</Box>
+          </Stack>
+          <Typography component="h1" variant="h2" sx={{ fontWeight: 800, mb: 2, lineHeight: 1.2, fontSize: { xs: 34, md: 52 } }}>
+            RENTS.ma Blog
+          </Typography>
+          <Typography variant="body1" sx={{ color: 'grey.400', maxWidth: 620, mx: 'auto', lineHeight: 1.75, mb: 3.5 }}>
+            Surf, scooter and travel guides for Taghazout, Tamraght, Agadir and the rest of Morocco,
+            written by people who live and ride here.
+          </Typography>
+          <Stack direction="row" flexWrap="wrap" justifyContent="center" useFlexGap spacing={1}>
+            {[
+              { icon: 'solar:notebook-bold-duotone', label: `${total} ${total === 1 ? 'guide' : 'guides'}` },
+              { icon: 'solar:map-point-bold-duotone', label: 'Written locally in Morocco' },
+              { icon: 'solar:shield-check-bold-duotone', label: 'Verified companies only' },
+            ].map((item) => (
+              <Chip
+                key={item.label}
+                icon={<Iconify icon={item.icon} width={16} />}
+                label={item.label}
+                size="small"
+                sx={{
+                  height: 30,
+                  px: 0.5,
+                  color: 'grey.300',
+                  bgcolor: alpha(theme.palette.common.white, 0.06),
+                  border: `solid 1px ${alpha(theme.palette.common.white, 0.1)}`,
+                  '& .MuiChip-icon': { color: 'primary.light' },
+                }}
               />
-            )}
-          </Grid>
-        </Grid>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
+      <Container maxWidth="lg" sx={{ mt: { xs: -6, md: -9 }, position: 'relative' }}>
+        {featured && (
+          <Box sx={{ mb: { xs: 4, md: 6 } }}>
+            <BlogCard post={featured} featured />
+          </Box>
+        )}
+
+        {(isLoading || rest.length > 0) && (
+          <>
+            <Typography variant="h4" component="h2" sx={{ fontWeight: 800, mb: 3 }}>
+              {page === 1 ? 'More guides' : `Guides · page ${page}`}
+            </Typography>
+            <Box
+              sx={{
+                display: 'grid',
+                gap: { xs: 3, md: 4 },
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+              }}
+            >
+              {isLoading
+                ? Array.from({ length: 6 }).map((_, index) => <PostItemSkeleton key={index} />)
+                : rest.map((post) => <BlogCard key={post.id} post={post} headingComponent="h3" />)}
+            </Box>
+          </>
+        )}
+
+        {pages > 1 && (
+          <Pagination
+            count={pages}
+            page={page}
+            onChange={handlePageChange}
+            color="primary"
+            sx={{ pt: { xs: 6, md: 8 }, [`& .${paginationClasses.ul}`]: { justifyContent: 'center' } }}
+          />
+        )}
+
+        <Box sx={{ mt: { xs: 8, md: 12 } }}>
+          <BlogBookingCta />
+        </Box>
       </Container>
-    </>
+    </Box>
   );
 }
 
