@@ -47,6 +47,8 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
         flexDirection: "column",
         borderRadius: "1rem",
         boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
+        transition: "box-shadow .2s, transform .2s",
+        "&:hover": { boxShadow: "0 10px 28px rgba(0, 0, 0, 0.08)", transform: "translateY(-1px)" },
       }}
     >
       {/* Compact so five fit in one row on large screens: icon + label, then the value */}
@@ -74,7 +76,14 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
         </SoftTypography>
       </SoftBox>
 
-      <SoftTypography variant="h4" fontWeight="bold" color="dark" lineHeight={1.2} sx={{ whiteSpace: "nowrap" }}>
+      {/* The number is what sellers look for: larger (it rendered at body size) */}
+      <SoftTypography
+        variant="h4"
+        fontWeight="bold"
+        color="dark"
+        lineHeight={1.15}
+        sx={{ whiteSpace: "nowrap", fontSize: { xs: "1.5rem", lg: "1.75rem" }, letterSpacing: "-0.02em", mt: "auto" }}
+      >
         {formattedCount}
       </SoftTypography>
 

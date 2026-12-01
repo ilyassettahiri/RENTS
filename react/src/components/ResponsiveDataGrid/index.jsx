@@ -62,6 +62,28 @@ export default function ResponsiveDataGrid(props) {
         "& .MuiTablePagination-toolbar": { flexWrap: "wrap" },
         // room for the empty-list message (it was squeezed into ~100px)
         "--DataGrid-overlayHeight": "260px",
+        // Clearer tables (2026-12-01): light header band, softer row lines, row hover, no focus box
+        border: "none",
+        "--DataGrid-rowBorderColor": "#eef0f3",
+        "& .MuiDataGrid-columnHeaders, & .MuiDataGrid-columnHeader, & .MuiDataGrid-filler": {
+          backgroundColor: "#f8f9fb",
+        },
+        "& .MuiDataGrid-columnHeaderTitle": {
+          fontSize: "0.72rem",
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+          textTransform: "uppercase",
+          color: "#67748e",
+        },
+        "& .MuiDataGrid-row:hover": { backgroundColor: "rgba(30, 144, 255, 0.04)" },
+        "& .MuiDataGrid-row.Mui-selected, & .MuiDataGrid-row.Mui-selected:hover": {
+          backgroundColor: "rgba(30, 144, 255, 0.08)",
+        },
+        "& .MuiDataGrid-cell": { display: "flex", alignItems: "center" },
+        "& .MuiDataGrid-cell:focus, & .MuiDataGrid-cell:focus-within, & .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within": {
+          outline: "none",
+        },
+        "& .MuiDataGrid-footerContainer": { borderTop: "1px solid #eef0f3" },
       },
       ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
     ].filter(Boolean);

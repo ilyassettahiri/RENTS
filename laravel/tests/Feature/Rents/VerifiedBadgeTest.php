@@ -61,4 +61,20 @@ class VerifiedBadgeTest extends RentsTestCase
         $this->assertTrue($cards[$a->id]['attributes']['seller']['verified']);
         $this->assertFalse($cards[$b->id]['attributes']['seller']['verified']);
     }
+
+    /**
+     * rents.ma's own free stores need no documents: the store app must not ask them to verify
+     * (/me loaded the store without approved_at, so they were never recognised as exempt).
+     */
+    public function test_own_free_stores_are_not_asked_to_verify(): void
+    {
+        $owner = $this->makeUser('seller');
+        $this->makeStore($owner, ['subscription_status' => Onlinestore::FREE, 'subscription_ends_at' => null]);
+        $this->assertNull($this->api('GET', 'me', [], $owner)->json('data.attributes.store_verification'));
+
+        $partner = $this->makeUser('seller');
+        $this->makeStore($partner);
+        $this->assertNotNull($this->api('GET', 'me', [], $partner)->json('data.attributes.store_verification'));
+        $this->assertNotSame('verified', $this->api('GET', 'me', [], $partner)->json('data.attributes.store_verification'));
+    }
 }

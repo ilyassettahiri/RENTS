@@ -269,11 +269,40 @@ function Sidenav({
 
   return (
     <SidenavRoot {...rest} variant="permanent" ownerState={{ miniSidenav }}>
-      <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="/dashboard" display="flex" alignItems="center" justifyContent="center">
+      <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="/dashboard" display="flex" flexDirection="column" alignItems="center" justifyContent="center" sx={{ textDecoration: "none" }}>
         <SoftBox component="img" src={brand} alt="Rents.ma" width="6rem" sx={{ cursor: "pointer" }} />
+        {/* Which side of rents.ma this is (sellers also book as travellers on the public site) */}
+        {!miniSidenav && (
+          <SoftTypography variant="caption" fontWeight="bold" sx={{ mt: 0.5, color: "#1e90ff", letterSpacing: "0.06em", textTransform: "uppercase", fontSize: "0.65rem" }}>
+            {t("Partner portal")}
+          </SoftTypography>
+        )}
       </SoftBox>
       <Divider />
       <List>{renderRoutes}</List>
+
+      {/* Help, always one tap away (2026-12-01) */}
+      {!miniSidenav && (
+        <SoftBox mt="auto" mx={2} mb={2} p={2} sx={{ borderRadius: "0.9rem", backgroundColor: "rgba(30,144,255,0.06)", border: "1px solid rgba(30,144,255,0.15)", whiteSpace: "normal", overflowWrap: "anywhere", "& *": { whiteSpace: "normal" } }}>
+          <SoftTypography variant="button" fontWeight="bold" display="block" color="dark">
+            {t("Need help?")}
+          </SoftTypography>
+          <SoftTypography variant="caption" color="text" display="block" sx={{ lineHeight: 1.5, mb: 1 }}>
+            {t("Our team in Tamraght answers sellers by email and WhatsApp.")}
+          </SoftTypography>
+          <SoftBox display="flex" flexDirection="column" gap={0.5}>
+            <Link href="mailto:contact@rents.ma" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#1e90ff" }}>
+              contact@rents.ma
+            </Link>
+            <Link href="https://wa.me/212673044836" target="_blank" rel="noopener noreferrer" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#1ebe5a" }}>
+              WhatsApp +212 673-044836
+            </Link>
+            <Link href="https://rents.ma" target="_blank" rel="noopener noreferrer" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#67748e" }}>
+              {t("Open rents.ma")} ↗
+            </Link>
+          </SoftBox>
+        </SoftBox>
+      )}
     </SidenavRoot>
   );
 }

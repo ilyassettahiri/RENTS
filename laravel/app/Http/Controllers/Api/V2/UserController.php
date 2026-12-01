@@ -155,7 +155,7 @@ class UserController extends JsonApiController
             // Check if the user has an associated store
         $hasStore = $user->onlinestore()->exists();
         // Phase 3A: approval / subscription state of the account's store (store app banner)
-        $ownStore = $hasStore ? $user->onlinestore()->first(['id', 'admin_status', 'rejection_reason', 'subscription_status', 'subscription_ends_at']) : null;
+        $ownStore = $hasStore ? $user->onlinestore()->first(['id', 'admin_status', 'approved_at', 'rejection_reason', 'subscription_status', 'subscription_ends_at']) : null;
         $paying = $ownStore && $ownStore->isApproved() && $ownStore->subscription_status !== \App\Models\Onlinestore::FREE;
 
         // Prepare the roles data for inclusion
