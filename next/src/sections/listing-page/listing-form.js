@@ -325,7 +325,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
                 </Typography>
                 {hourly && (
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-                    {t('Price for 1 hour: agree the length with the provider.')}
+                    {t('Price for 1 hour: agree the length with the company.')}
                   </Typography>
                 )}
 
@@ -378,7 +378,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             ✓ {t('Free cancellation up to 24 hours before pickup')}
           </Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-            {t('Nothing to pay now: you pay the provider at pickup')}
+            {t('Nothing to pay now: you pay the company at pickup')}
           </Typography>
         </Stack>
       </Stack>

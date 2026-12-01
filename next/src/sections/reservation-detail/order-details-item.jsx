@@ -52,7 +52,7 @@ export function OrderDetailsItems({
 
       {/* "Total Paid" was misleading: nothing is paid online */}
       <Box sx={{ color: 'text.secondary', typography: 'caption' }}>
-        {t('Paid to the provider at pickup, in MAD.')}
+        {t('Paid to the company at pickup, in MAD.')}
       </Box>
     </Stack>
   );

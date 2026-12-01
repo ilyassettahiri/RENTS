@@ -72,17 +72,15 @@ export default function Footer() {
               ))}
             </div>
 
+            {/* How payment works. It showed Payzone / VISA / Mastercard logos, but nothing is paid
+                online on RENTS.ma: travellers pay the company at pickup (2026-12-01). */}
             <div className={styles.payment}>
-              <span className={styles.caption}>
-                {t('Accepted Payment Methods') || 'Accepted Payment Methods'}
-              </span>
-              <img
-                className={styles.paymentImg}
-                src={`${STATIC_URL}/payment.png`}
-                alt="Payment Methods"
-                loading="lazy"
-                decoding="async"
-              />
+              <span className={styles.caption}>{t('footerPayTitle')}</span>
+              <ul className={styles.payList}>
+                <li>{t('footerPayOnline')}</li>
+                <li>{t('footerPayPickup')}</li>
+                <li>{t('footerPayFree')}</li>
+              </ul>
             </div>
           </div>
 

@@ -107,7 +107,7 @@ export default function NotFoundView() {
           </Typography>
           <Typography sx={{ color: 'grey.400', lineHeight: 1.75, mb: 4 }}>
             {gone
-              ? t('The provider removed it or it has been replaced. Similar rentals are still available:')
+              ? t('The company removed it or it has been replaced. Similar rentals are still available:')
               : t('Sorry, we couldn’t find the page you’re looking for. It may have been moved or deleted.')}
           </Typography>
           {gone ? (

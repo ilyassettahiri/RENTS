@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug, citySlug } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, inCityFr, stripHtml, formatLabelFr, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, frenchSnippet, frenchTitle, shareImageUrl, canonicalSlug, citySlug, offerValidUntil } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -142,6 +142,7 @@ export default async function ActivitiePage({ params }) {
         url: pageUrl,
         price: price.toFixed(2),
         priceCurrency: attributes.currency || 'MAD',
+        priceValidUntil: offerValidUntil(),
         availability: 'https://schema.org/InStock',
         ...(seller && { seller }),
       },

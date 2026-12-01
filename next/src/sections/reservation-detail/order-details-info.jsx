@@ -100,7 +100,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             {t('Host / Agency')}
           </Box>
-          <Typography variant="subtitle2">{seller?.name || t('Rental provider')}</Typography>
+          <Typography variant="subtitle2">{seller?.name || t('Rental company')}</Typography>
         </Stack>
 
         {seller?.phone && (

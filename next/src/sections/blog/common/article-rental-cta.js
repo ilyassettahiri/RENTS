@@ -72,7 +72,7 @@ export default function ArticleRentalCta({ title = '', tags = [] }) {
       </Typography>
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         Verified local partners, free cancellation up to 24 hours before pickup, and nothing to pay
-        online: you pay the provider at pickup.
+        online: you pay the company at pickup.
       </Typography>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
         {topic.links.map((link, index) => (

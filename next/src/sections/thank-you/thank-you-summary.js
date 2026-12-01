@@ -166,7 +166,7 @@ export default function ThankYouSummary({ reservation }) {
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
               {t('{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
-                name: attributes.seller.name || t('The rental provider'),
+                name: attributes.seller.name || t('The rental company'),
                 // React escapes text itself; i18next's escaping showed "Surf &amp; Ride"
                 interpolation: { escapeValue: false },
               })}

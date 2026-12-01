@@ -140,7 +140,7 @@ export default function DashboardReservationPage({ params }) {
           )}
           {!reservationData.canCancel && notStarted && (
             <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>
-              {t('Less than 24 hours before pickup: to change or cancel, contact the rental provider.')}
+              {t('Less than 24 hours before pickup: to change or cancel, contact the rental company.')}
             </Typography>
           )}
 
@@ -178,7 +178,7 @@ export default function DashboardReservationPage({ params }) {
         <DialogTitle>{t('Cancel this booking?')}</DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
-            {t('The provider will be told by email and the dates will be freed. This cannot be undone.')}
+            {t('The company will be told by email and the dates will be freed. This cannot be undone.')}
           </Typography>
           <TextField
             fullWidth

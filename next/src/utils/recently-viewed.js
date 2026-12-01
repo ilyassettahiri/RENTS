@@ -5,10 +5,29 @@
 const KEY = 'rents_recently_viewed';
 const MAX = 8;
 
+// The listing page sends the full-size photo name ("x_abc.webp"); the cards load it from the
+// thumbnail folder, which only has "x_abcsmall.webp", so every recently viewed card showed a
+// broken image (2026-12-01). Turn a full-size name into its thumbnail name.
+function thumbName(name) {
+  const value = String(name || '');
+  if (!value || /^https?:\/\//.test(value) || /small\.webp$/.test(value)) return value;
+  return value.replace(/\.webp$/, 'small.webp');
+}
+
+// Also repairs cards saved before the fix, so visitors don't keep a broken one.
+function withThumbs(item) {
+  const images = item?.attributes?.images;
+  if (!Array.isArray(images)) return item;
+  return {
+    ...item,
+    attributes: { ...item.attributes, images: images.map((img) => ({ picturesmall: thumbName(img?.picturesmall) })) },
+  };
+}
+
 export function readRecentlyViewed() {
   try {
     const list = JSON.parse(window.localStorage.getItem(KEY) || '[]');
-    return Array.isArray(list) ? list.filter((item) => item?.attributes?.url) : [];
+    return Array.isArray(list) ? list.filter((item) => item?.attributes?.url).map(withThumbs) : [];
   } catch (error) {
     return [];
   }
@@ -34,8 +53,8 @@ export function rememberListing(listing) {
       phone: a.phone,
       averageRating: Number(a.average_rating ?? a.averageRating) || 0,
       totalReviews: Number(a.total_reviews ?? a.totalReviews) || 0,
-      // The listing page sends "picture"; cards read "picturesmall" (same file names)
-      images: (a.images || []).slice(0, 4).map((img) => ({ picturesmall: img.picturesmall || img.picture })),
+      // The listing page sends "picture" (full size); cards read "picturesmall" (thumbnail)
+      images: (a.images || []).slice(0, 4).map((img) => ({ picturesmall: img.picturesmall || thumbName(img.picture) })),
     },
   };
   try {

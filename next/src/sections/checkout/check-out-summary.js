@@ -301,11 +301,12 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
       {/* Reassurance under the button: who the traveller books with and how it works */}
       <Box sx={{ mt: 3, pt: 2.5, borderTop: (theme) => `1px dashed ${theme.palette.divider}` }}>
         {attributes.seller?.name && (
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          // Label above, full company name below: on phones the name was cut ("Scooters Ta…").
+          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mb: 2, rowGap: 0.25 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', width: 1 }}>
               {t('You book with')}
             </Typography>
-            <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>
+            <Typography variant="subtitle2" sx={{ minWidth: 0, wordBreak: 'break-word' }}>
               {attributes.seller.name}
             </Typography>
             {attributes.seller.verified && (

@@ -450,7 +450,7 @@ export default function ListingHeader({ tour, seller }) {
             }}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t('Contact the provider on WhatsApp')}
+            aria-label={t('Contact the company on WhatsApp')}
             sx={{
               flex: { xs: 1, sm: 'initial' },
               minWidth: { sm: 140 },

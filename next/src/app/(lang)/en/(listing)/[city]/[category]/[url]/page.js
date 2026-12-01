@@ -12,7 +12,9 @@ import {
   listingImageUrl,
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
-  metaDescription, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect, citySlug } from 'src/utils/listing-seo';
+  metaDescription, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect, citySlug,
+  offerValidUntil,
+} from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -175,6 +177,7 @@ export default async function ListingPage({ params }) {
         url: pageUrl,
         price: price.toFixed(2),
         priceCurrency: attributes.currency || 'MAD',
+        priceValidUntil: offerValidUntil(),
         availability: 'https://schema.org/InStock',
         // The price is per day (or per hour/week/month), not for buying the item. Prices per trip
         // or tour (airport transfers, outings) have no time unit: plain price, instead of "per day"

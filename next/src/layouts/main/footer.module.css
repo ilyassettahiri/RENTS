@@ -89,17 +89,6 @@
   color: #9aa4b2;
 }
 
-.paymentImg {
-  display: block;
-  width: 100%;
-  max-width: 200px;
-  height: auto;
-  /* White card so the dark logos (VISA) stay visible on the black footer */
-  box-sizing: border-box;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #ffffff;
-}
 
 /* Links */
 .links {
@@ -245,4 +234,33 @@
   .divider {
     margin: 40px 0;
   }
+}
+
+/* "How you pay" list (replaced the card-logo image) */
+.payList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #c4cbd5;
+}
+
+.payList li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.payList li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #22c55e;
+  border-bottom: 2px solid #22c55e;
+  transform: rotate(-45deg);
 }

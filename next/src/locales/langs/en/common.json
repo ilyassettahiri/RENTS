@@ -375,5 +375,11 @@
   "reviewsVerifiedNote": "Only travellers who booked this rental can leave a review.",
   "reviewsEmptyTitle": "No reviews yet",
   "reviewsEmptyText": "Reviews appear here after travellers complete a booking.",
-  "headerForCompanies": "For companies"
+  "headerForCompanies": "For companies",
+  "footerPayTitle": "How you pay",
+  "footerPayOnline": "Nothing to pay online",
+  "footerPayPickup": "Pay the company at pickup",
+  "footerPayFree": "Free cancellation up to 24 h before",
+  "homeStatOffers_one": "offer from verified companies",
+  "homeStatOffers_other": "offers from verified companies"
 }

@@ -30,6 +30,7 @@ export async function getHomeSections(listedCategories) {
     companies: stores?.ok && Array.isArray(stores.data?.data) ? stores.data.data.length : null,
     cities: cities.length || null,
     categories: Array.isArray(listedCategories?.all) ? listedCategories.all.length : null,
+    offers: Number(listedCategories?.total) || null,
   };
 
   return { rows, totals, stats };
@@ -43,5 +44,6 @@ export async function getMarketplaceStats(listedCategories) {
     companies: stores?.ok && Array.isArray(stores.data?.data) ? stores.data.data.length : null,
     cities: cities.length || null,
     categories: Array.isArray(listedCategories?.all) ? listedCategories.all.length : null,
+    offers: Number(listedCategories?.total) || null,
   };
 }

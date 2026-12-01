@@ -66,8 +66,8 @@ function OptionItem({ option, isCredit, selected }) {
   const { value, label, description } = option;
 
   const renderLabel = (
-    <Stack direction="row" alignItems="center">
-      <Stack spacing={0.5} flexGrow={1}>
+    <Stack direction="row" alignItems="flex-start" spacing={1.5}>
+      <Stack spacing={0.5} flexGrow={1} sx={{ minWidth: 0 }}>
         <Box component="span" sx={{ typography: 'subtitle1' }}>
           {t(label)}
         </Box>
@@ -77,7 +77,7 @@ function OptionItem({ option, isCredit, selected }) {
         </Box>
       </Stack>
 
-      <Stack spacing={1} direction="row" alignItems="center">
+      <Stack spacing={1} direction="row" alignItems="center" sx={{ flexShrink: 0 }}>
         {value === 'creditcard' ? (
           <>
             <Iconify icon="logos:mastercard" width={24} />
@@ -85,8 +85,21 @@ function OptionItem({ option, isCredit, selected }) {
           </>
         ) : (
           <>
-            <Iconify icon="carbon:money" width={24} sx={{ color: 'text.secondary' }} />
-            <Iconify icon="carbon:payment" width={24} sx={{ color: 'text.secondary' }} />
+            {/* One cash icon in a soft badge: two bare icons squeezed the text on phones */}
+            <Box
+              sx={{
+                width: 40,
+                height: 40,
+                borderRadius: 1.5,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'success.dark',
+                bgcolor: (theme) => alpha(theme.palette.success.main, 0.12),
+              }}
+            >
+              <Iconify icon="solar:hand-money-bold-duotone" width={24} />
+            </Box>
           </>
         )}
       </Stack>

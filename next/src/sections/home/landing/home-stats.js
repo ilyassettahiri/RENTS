@@ -9,11 +9,20 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import Iconify from 'src/components/iconify';
 
+const COMPANIES_SHOWN_FROM = 10;
+
 // Key numbers of the marketplace, right under the hero. Only numbers we know are shown.
 export default function HomeStats({ stats }) {
   const { t } = useTranslate();
+  // While there are few companies (launch), "2 verified rental companies" looked thin: show the
+  // number of offers instead, all from verified companies. Companies again from 10 on.
+  const companies = Number(stats?.companies) || 0;
+  const first =
+    companies < COMPANIES_SHOWN_FROM && Number(stats?.offers) > 0
+      ? { n: stats.offers, label: t('homeStatOffers', { count: Number(stats.offers) }), icon: 'solar:verified-check-bold-duotone' }
+      : { n: stats?.companies, label: t('homeStatCompanies', { count: companies }), icon: 'solar:verified-check-bold-duotone' };
   const items = [
-    { n: stats?.companies, label: t('homeStatCompanies', { count: Number(stats?.companies) || 0 }), icon: 'solar:verified-check-bold-duotone' },
+    first,
     { n: stats?.cities, label: t('homeStatCities', { count: Number(stats?.cities) || 0 }), icon: 'solar:map-point-wave-bold-duotone' },
     { n: stats?.categories, label: t('homeStatCategories', { count: Number(stats?.categories) || 0 }), icon: 'solar:widget-5-bold-duotone' },
     { n: '0', label: t('homeStatFees'), icon: 'solar:tag-price-bold-duotone' },

@@ -294,6 +294,8 @@ export async function getListedCategories() {
   });
   return {
     all: [...all],
+    // Number of live listings (home stats show it while there are few companies)
+    total: listings.length,
     byCity: Object.fromEntries(Object.entries(byCity).map(([city, set]) => [city, [...set]])),
   };
 }
@@ -379,4 +381,11 @@ export function localizeAltText(alt = '', lang = 'en') {
   const [, title, category, city] = match;
   const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
   return `${title} - location de ${categoryFr} ${inCityFr(citySlug(city))} - RENTS.ma`;
+}
+
+// Offer.priceValidUntil for listing JSON-LD: Google flags offers without it (all 270 product
+// pages, 2026-12-01). Sellers can change prices at any time, so a rolling date: 31 December of
+// next year, recomputed each time the page is rebuilt.
+export function offerValidUntil(now = new Date()) {
+  return `${now.getUTCFullYear() + 1}-12-31`;
 }
