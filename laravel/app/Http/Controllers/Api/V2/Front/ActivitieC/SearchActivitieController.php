@@ -16,7 +16,7 @@ class SearchActivitieController extends JsonApiController
     {
         $searchKeyword = $request->query('searchKeyword');
         $page = $request->query('page', 1);
-        $perPage = 16;
+        $perPage = 18; // 6 full rows of 3 on the website (was 16: one card alone on the last row)
 
         $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
 
@@ -28,7 +28,7 @@ class SearchActivitieController extends JsonApiController
             $listingsData = $this->executeActivitySearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
         } else {
             $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-            $cacheKey = "search_activities_v2_guest_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_activities_v3_guest_kw_{$safeKeyword}_page_{$page}";
 
             $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
                 $totalCount = 0;
@@ -59,7 +59,7 @@ class SearchActivitieController extends JsonApiController
     {
         $searchKeyword = $request->query('searchKeyword');
         $page = $request->query('page', 1);
-        $perPage = 16;
+        $perPage = 18;
 
         $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
 
@@ -72,7 +72,7 @@ class SearchActivitieController extends JsonApiController
         } else {
             $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
             $safeCity = strtolower($city);
-            $cacheKey = "search_activities_v2_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_activities_v3_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
             $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
                 $totalCount = 0;
@@ -102,7 +102,7 @@ class SearchActivitieController extends JsonApiController
     /**
      * Isolated logic driver for the activity listings domain
      */
-    protected function executeActivitySearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 16, array $favoriteIds = [], &$totalCount = 0)
+    protected function executeActivitySearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 18, array $favoriteIds = [], &$totalCount = 0)
     {
         $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
             ->where('category', 'activities');

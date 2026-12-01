@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 import Collapse from '@mui/material/Collapse';
 
-import { useActiveLink } from 'src/routes/hooks/use-active-link';
+import { usePathname } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -13,7 +13,9 @@ import NavItem from './nav-item';
 // ----------------------------------------------------------------------
 
 export default function NavList({ data, onItemClick }) {
-  const active = useActiveLink(data.path, !!data.children);
+  // The shared useActiveLink only matched addresses ending with "/": the open page was never shown
+  const pathname = usePathname() || '';
+  const active = !!data.path && (pathname === data.path || pathname.startsWith(`${data.path}/`));
 
   const menuOpen = useBoolean();
 

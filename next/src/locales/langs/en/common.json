@@ -364,5 +364,10 @@
   "thankYouStep2Title": "The company confirms",
   "thankYouStep2Text": "It contacts you to confirm pickup or delivery.",
   "thankYouStep3Title": "Pick up and pay",
-  "thankYouStep3Text": "Pay the company at pickup. Free cancellation up to 24 hours before."
+  "thankYouStep3Text": "Pay the company at pickup. Free cancellation up to 24 hours before.",
+  "menuRent": "Rent in Morocco",
+  "menuHelp": "Help & company",
+  "menuTrust": "Verified companies only",
+  "menuTrustText": "Nothing to pay online: you pay the company at pickup.",
+  "menuMyAccount": "My account"
 }

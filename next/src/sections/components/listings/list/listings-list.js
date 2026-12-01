@@ -16,7 +16,7 @@ export default function ListingList({ tours, loading,
   pagination,
   onPageChange,
   columns = 4,
-  // Next to a filter sidebar (category pages): fewer, wider columns until the screen is wide
+  // Next to a filter sidebar (category, city, activities... pages): 1, 2, then at most 3 columns
   withSidebar = false,
   // Home page rows: no 160px space under the grid (the page spaces its sections itself)
   compact = false,
@@ -45,7 +45,8 @@ export default function ListingList({ tours, loading,
           display: 'grid',
           rowGap: { xs: 8, md: 8 },
           gridTemplateColumns: withSidebar
-            ? { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)', xl: 'repeat(4, 1fr)' }
+            ? // max 3 per row, also on very wide screens (4 made the cards and photos too small)
+              { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }
             : {
                 xs: 'repeat(1, 1fr)',
                 sm: 'repeat(2, 1fr)',
@@ -53,7 +54,7 @@ export default function ListingList({ tours, loading,
               },
         }}
       >
-        {(loading ? [...Array(ITEMS_PER_PAGE)] : tours).map((tour, index) =>
+        {(loading ? [...Array(withSidebar ? 12 : ITEMS_PER_PAGE)] : tours).map((tour, index) =>
           tour ? (
             <ListingItem
               key={tour.id}

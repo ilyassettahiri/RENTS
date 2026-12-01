@@ -136,7 +136,7 @@ class SearchController extends JsonApiController
         public function getSearchListings(Request $request)
         {
             $authuser = Auth::guard('sanctum')->user();
-            $perPage = 16;
+            $perPage = 18; // 6 full rows of 3 on the website (was 16: one card alone on the last row)
             $favoriteCategories = [];
             $favoriteIds = [];
 
@@ -205,7 +205,7 @@ class SearchController extends JsonApiController
         {
             $searchKeyword = $request->query('searchKeyword');
             $page = $request->query('page', 1);
-            $perPage = 16;
+            $perPage = 18;
 
             $authuser = Auth::guard('sanctum')->user();
             $favoriteCategories = [];
@@ -276,14 +276,14 @@ class SearchController extends JsonApiController
         public function getSearchCategory(Request $request, $city, $category)
         {
             $page = $request->query('page', 1);
-            $perPage = 16;
+            $perPage = 18;
 
             // The keyword was ignored here: searching "honda" on a category page returned every
             // listing. Same matching as getSearchCity and the activities/tours/services searches.
             $searchKeyword = trim((string) $request->query('searchKeyword', ''));
             $safeKeyword = $searchKeyword !== '' ? md5($searchKeyword) : 'all';
 
-            $cacheKey = "search_category_v2_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_category_v3_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
 
             // 1. Fetch base results out of cache
             $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page, $searchKeyword) {

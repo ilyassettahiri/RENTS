@@ -125,7 +125,7 @@ class SearchTourController extends JsonApiController
         {
             $searchKeyword = $request->query('searchKeyword');
             $page = $request->query('page', 1);
-            $perPage = 16;
+            $perPage = 18; // 6 full rows of 3 on the website (was 16: one card alone on the last row)
 
             $authuser = Auth::user();
 
@@ -137,7 +137,7 @@ class SearchTourController extends JsonApiController
                 $listingsData = $this->executeTourSearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $cacheKey = "search_tours_v2_guest_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v3_guest_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
                     $totalCount = 0;
@@ -168,7 +168,7 @@ class SearchTourController extends JsonApiController
         {
             $searchKeyword = $request->query('searchKeyword');
             $page = $request->query('page', 1);
-            $perPage = 16;
+            $perPage = 18;
 
             $authuser = Auth::user();
 
@@ -181,7 +181,7 @@ class SearchTourController extends JsonApiController
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
                 $safeCity = strtolower($city);
-                $cacheKey = "search_tours_v2_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v3_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
                     $totalCount = 0;
@@ -211,7 +211,7 @@ class SearchTourController extends JsonApiController
         /**
          * Core query worker engine supporting shared schema normalization for tour structures
          */
-        protected function executeTourSearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 16, array $favoriteIds = [], &$totalCount = 0)
+        protected function executeTourSearchQuery($searchKeyword, $city = null, $page = 1, $perPage = 18, array $favoriteIds = [], &$totalCount = 0)
         {
             $query = Listing::with(['user.onlinestore', 'review', 'listingsimg'])
                 ->where('category', 'tours');

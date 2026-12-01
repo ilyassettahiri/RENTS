@@ -126,7 +126,7 @@ public function getSearchServiceListings(Request $request)
 {
     $searchKeyword = $request->query('searchKeyword');
     $page = $request->query('page', 1);
-    $perPage = 16;
+    $perPage = 18; // 6 full rows of 3 on the website (was 16: one card alone on the last row)
 
     $authuser = Auth::user();
 
@@ -141,7 +141,7 @@ public function getSearchServiceListings(Request $request)
         // 2. If it's a guest, generate a unique cache key based on their search terms and page number
         // Clean up the string to ensure it's safe for cache keys
         $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-        $cacheKey = "search_services_v2_guest_kw_{$safeKeyword}_page_{$page}";
+        $cacheKey = "search_services_v3_guest_kw_{$safeKeyword}_page_{$page}";
 
         // Cache the entire formatted payload data structure for 5-10 minutes (300-600 seconds)
         $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
@@ -178,7 +178,7 @@ public function getSearchServiceCity(Request $request, $city)
 {
     $searchKeyword = $request->query('searchKeyword');
     $page = $request->query('page', 1);
-    $perPage = 16;
+    $perPage = 18;
 
     $authuser = Auth::guard('sanctum')->user() ?? Auth::user();
 
@@ -191,7 +191,7 @@ public function getSearchServiceCity(Request $request, $city)
     } else {
         $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
         $safeCity = strtolower($city);
-        $cacheKey = "search_services_v2_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+        $cacheKey = "search_services_v3_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
         $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
             $totalCount = 0;

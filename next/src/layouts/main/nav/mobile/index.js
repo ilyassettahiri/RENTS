@@ -1,7 +1,10 @@
 "use client";
 
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useContext } from 'react';
+import Typography from '@mui/material/Typography';
+import Iconify from 'src/components/iconify';
+import { AuthContext } from 'src/context/AuthContextProvider';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -31,6 +34,7 @@ import { NAV } from '../../../config-layout';
 // button (the drawer code is then only downloaded on the first tap).
 export default function NavMobile({ data, open, onClose }) {
   const pathname = usePathname();
+  const { isAuthenticated } = useContext(AuthContext);
 
   const { t, i18n } = useTranslation();
   const isFr = i18n?.language?.startsWith('fr');
@@ -38,7 +42,8 @@ export default function NavMobile({ data, open, onClose }) {
     { href: isFr ? '/fr/faqs' : '/faqs', label: t('helpCenter') },
     { href: isFr ? '/fr/contact-us' : '/contact-us', label: t('contactUs') },
     { href: isFr ? '/fr/about' : '/about', label: t('about') },
-    { href: 'https://accounts.rents.ma/auth/register', label: t('Become a partner'), external: true },
+    // the partner page explains the offer first (it went straight to the sign-up form)
+    { href: isFr ? '/fr/partners' : '/partners', label: t('Become a partner') },
   ];
 
   const ownState = useBoolean();
@@ -121,6 +126,52 @@ export default function NavMobile({ data, open, onClose }) {
             </Link>
           </Box>
 
+          {/* Account: sign in, or go to the traveller's bookings */}
+          <Stack direction="row" spacing={1} sx={{ px: 2.5, mb: 2 }}>
+            {isAuthenticated ? (
+              <Button
+                fullWidth
+                variant="contained"
+                color="primary"
+                component={RouterLink}
+                href={isFr ? '/fr/dashboard/reservations' : '/en/dashboard/reservations'}
+                onClick={mobileOpen.onFalse}
+                startIcon={<Iconify icon="solar:user-bold-duotone" />}
+                sx={{ textTransform: 'none', fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1.3, py: 1.25 }}
+              >
+                {t('menuMyAccount')}
+              </Button>
+            ) : (
+              <>
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  component={RouterLink}
+                  href={isFr ? '/fr/auth/login' : '/en/auth/login'}
+                  onClick={mobileOpen.onFalse}
+                  sx={{ textTransform: 'none', fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1.3, py: 1.25 }}
+                >
+                  {t('Sign in')}
+                </Button>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  color="inherit"
+                  component={RouterLink}
+                  href={isFr ? '/fr/auth/register' : '/en/auth/register'}
+                  onClick={mobileOpen.onFalse}
+                  sx={{ textTransform: 'none', fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1.3, py: 1.25 }}
+                >
+                  {t('Register')}
+                </Button>
+              </>
+            )}
+          </Stack>
+
+          <Typography variant="overline" sx={{ display: 'block', px: 3, pb: 0.5, color: 'text.disabled' }}>
+            {t('menuRent')}
+          </Typography>
           <List component="nav" disablePadding>
             {data.map((list) => (
               <NavList key={list.title} data={list} onItemClick={mobileOpen.onFalse}/>
@@ -130,6 +181,9 @@ export default function NavMobile({ data, open, onClose }) {
           {/* Help and company pages: on phones they were only in the footer, at the very bottom
               of long pages, and the menu below the 6 rentals links was empty. */}
           <Divider sx={{ mx: 2.5, my: 2, borderStyle: 'dashed' }} />
+          <Typography variant="overline" sx={{ display: 'block', px: 3, pb: 0.5, color: 'text.disabled' }}>
+            {t('menuHelp')}
+          </Typography>
           <Stack component="nav" aria-label={t('helpCenter')} spacing={0.5} sx={{ px: 3 }}>
             {secondaryLinks.map((link) => (
               <Link
@@ -144,6 +198,19 @@ export default function NavMobile({ data, open, onClose }) {
                 {link.label}
               </Link>
             ))}
+          </Stack>
+
+          {/* Why book here, in one line */}
+          <Stack direction="row" spacing={1.5} sx={{ mx: 2.5, mt: 3, p: 2, borderRadius: 2, bgcolor: 'rgba(30,144,255,0.06)' }}>
+            <Iconify icon="solar:verified-check-bold" width={22} sx={{ color: 'primary.main', flexShrink: 0 }} />
+            <Box>
+              <Typography variant="subtitle2" sx={{ lineHeight: 1.4 }}>
+                {t('menuTrust')}
+              </Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.5 }}>
+                {t('menuTrustText')}
+              </Typography>
+            </Box>
           </Stack>
 
 

@@ -938,5 +938,10 @@
   "thankYouStep2Title": "La société confirme",
   "thankYouStep2Text": "Elle vous contacte pour confirmer la prise en charge ou la livraison.",
   "thankYouStep3Title": "Prise en charge et paiement",
-  "thankYouStep3Text": "Payez la société à la prise en charge. Annulation gratuite jusqu'à 24 heures avant."
+  "thankYouStep3Text": "Payez la société à la prise en charge. Annulation gratuite jusqu'à 24 heures avant.",
+  "menuRent": "Louer au Maroc",
+  "menuHelp": "Aide et société",
+  "menuTrust": "Uniquement des sociétés vérifiées",
+  "menuTrustText": "Rien à payer en ligne : vous payez la société à la prise en charge.",
+  "menuMyAccount": "Mon compte"
 }
