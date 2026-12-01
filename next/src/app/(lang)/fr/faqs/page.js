@@ -11,7 +11,7 @@ import FaqsView from 'src/sections/faqs/faqs-view';
 
 const PAGE_URL = `${SITE_URL}/fr/faqs`;
 const EN_URL = `${SITE_URL}/faqs`;
-const TITLE = 'FAQ – Location de scooters, voitures et matériel de surf au Maroc | RENTS.ma';
+const TITLE = 'FAQ – Location de scooters, voitures et surf au Maroc | RENTS.ma';
 const DESCRIPTION =
   'Réponses sur la location de scooters, voitures et matériel de surf sur RENTS.ma : réservation, livraison, paiement au loueur, caution, documents et annulation.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';

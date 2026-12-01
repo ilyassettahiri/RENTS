@@ -10,7 +10,7 @@ import AboutView from 'src/sections/about/about-view';
 const PAGE_URL = `${SITE_URL}/about`;
 const TITLE = 'About RENTS.ma – Scooter, Car & Surf Rentals from Tamraght';
 const DESCRIPTION =
-  'RENTS.ma is the trusted rental marketplace for travellers in Morocco: scooters, cars, surf gear and activities from registered companies checked by our team, paid to the company at pickup.';
+  'RENTS.ma is the trusted rental marketplace for travellers in Morocco: scooters, cars, surf gear and activities from companies checked by our team, paid at pickup.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {

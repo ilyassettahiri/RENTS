@@ -19,9 +19,9 @@ export const revalidate = 600;
 // ----------------------------------------------------------------------
 
 const PAGE_URL = `${SITE_URL}/fr/services`;
-const TITLE = 'Services pour voyageurs au Maroc : consigne bagages et planches | RENTS.ma';
+const TITLE = 'Consigne bagages et planches au Maroc | RENTS.ma';
 const DESCRIPTION =
-  'Réservez des services pour votre séjour au Maroc : consigne à bagages et planches de surf et plus, auprès de partenaires vérifiés à Tamraght, Taghazout, Agadir et ailleurs. Prix en MAD.';
+  'Services pour votre séjour au Maroc : consigne à bagages et planches de surf et plus, auprès de partenaires vérifiés à Tamraght, Taghazout et Agadir.';
 // Section's own cover (it shared the scooter photo for every section)
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/services.jpg';
 

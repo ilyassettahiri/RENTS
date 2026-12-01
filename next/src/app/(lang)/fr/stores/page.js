@@ -14,9 +14,9 @@ import BusinessListView from 'src/sections/business-list/business-list-view';
 // ----------------------------------------------------------------------
 
 const PAGE_URL = `${SITE_URL}/fr/stores`;
-const TITLE = 'Partenaires de location au Maroc : boutiques locales vérifiées | RENTS.ma';
+const TITLE = 'Partenaires de location vérifiés au Maroc | RENTS.ma';
 const DESCRIPTION =
-  'Découvrez les partenaires locaux vérifiés de RENTS.ma : loueurs de scooters et de voitures, surf shops et organisateurs d’excursions à Tamraght, Taghazout, Agadir et ailleurs.';
+  'Les partenaires vérifiés de RENTS.ma : loueurs de scooters et de voitures, surf shops et organisateurs d’excursions à Tamraght, Taghazout et Agadir.';
 // Section's own cover (it shared the scooter photo for every section)
 // stores.jpg on the CDN is not a Moroccan photo: the rental car on the Agadir coast instead
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/cars.jpg';

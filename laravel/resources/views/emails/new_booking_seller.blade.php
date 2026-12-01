@@ -102,6 +102,16 @@
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
         $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
         $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+        // WhatsApp to the customer, with a ready greeting from the store (companies here reach
+        // customers by WhatsApp first; the phone was plain text)
+        $storeId = $reservation->onlinestore_id ?: optional($reservation->listing)->onlinestore_id;
+        $storeName = $storeId ? optional(\App\Models\Onlinestore::withoutGlobalScopes()->find($storeId))->name : null;
+        $waDigits = preg_replace('/\D+/', '', (string) $reservation->phone);
+        $waText = $fr
+            ? 'Bonjour ' . ($reservation->first_name ?: '') . ', ici ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' au sujet de votre réservation n°' . $reservation->id . ' : ' . ($reservation->listing->title ?? '') . '.'
+            : 'Hello ' . ($reservation->first_name ?: '') . ', this is ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' about your booking #' . $reservation->id . ': ' . ($reservation->listing->title ?? '') . '.';
+        $waLink = strlen($waDigits) >= 8 ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode($waText) : null;
+        $toCollect = max(0, (float) ($reservation->total ?? 0) - (float) ($reservation->total_paid ?? 0));
     @endphp
     <div class="container">
         <div class="header">
@@ -110,7 +120,7 @@
         <div class="content">
             <span class="badge-new">{{ $tr('New Reservation', 'Nouvelle réservation') }}</span>
             <h2>{{ $tr('You got a new booking! 🎉', 'Vous avez une nouvelle réservation ! 🎉') }}</h2>
-            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
+            <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
             <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
@@ -137,10 +147,32 @@
                     <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
+                @if(!empty($reservation->persons))
+                <div class="details-row">
+                    <span class="label">{{ $tr('Persons:', 'Personnes :') }}</span>
+                    <span class="value">{{ $reservation->persons }}</span>
+                </div>
+                @endif
+                @if(!empty($reservation->address))
+                <div class="details-row">
+                    <span class="label">{{ $tr('Accommodation / address:', 'Hébergement / adresse :') }}</span>
+                    <span class="value">{{ $reservation->address }}{{ $reservation->city ? ', ' . $reservation->city : '' }}</span>
+                </div>
+                @endif
+                @if(!empty($reservation->nationality))
+                <div class="details-row">
+                    <span class="label">{{ $tr('Nationality:', 'Nationalité :') }}</span>
+                    <span class="value">{{ $reservation->nationality }}</span>
+                </div>
+                @endif
                 @if(isset($reservation->total))
                 <div class="details-row">
                     <span class="label">{{ $tr('Total Amount:', 'Montant total :') }}</span>
                     <span class="value">{{ $money($reservation->total) }} MAD</span>
+                </div>
+                <div class="details-row">
+                    <span class="label">{{ $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
+                    <span class="value" style="color:#b45309;">{{ $money($toCollect) }} MAD</span>
                 </div>
                 @endif
             </div>
@@ -148,7 +180,10 @@
             <p>{{ $tr('Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.', 'Vérifiez la réservation et contactez le client si la prise en charge doit être organisée.') }}</p>
 
             <div class="btn-wrapper">
-                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">{{ $tr('Manage Booking', 'Gérer la réservation') }}</a>
+                @if($waLink)
+                <a href="{{ $waLink }}" class="btn" style="background-color:#25D366; margin: 0 6px 10px;">{{ $tr('Message on WhatsApp', 'Écrire sur WhatsApp') }}</a>
+                @endif
+                <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn" style="margin: 0 6px 10px;">{{ $tr('Manage Booking', 'Gérer la réservation') }}</a>
             </div>
         </div>
         <div class="footer">

@@ -38,7 +38,7 @@
                 <h2>Thanks for renting with us! 🙏</h2>
                 <p>Hello {{ $reservation->first_name ?: ($reservation->name ?: 'there') }},</p>
                 <p>Your rental of <strong>{{ $title }}</strong>@if($store) from <strong>{{ $store }}</strong>@endif is complete. How did it go?</p>
-                <p>Your review helps other travellers choose, and helps {{ $store ?: 'the host' }} get better. It takes less than a minute.</p>
+                <p>Your review helps other travellers choose, and helps {{ $store ?: 'the company' }} get better. It takes less than a minute.</p>
             @endif
 
             <div class="stars">★★★★★</div>
@@ -49,9 +49,9 @@
 
             <div class="note">
                 @if($fr)
-                    Connectez-vous avec <strong>{{ $email }}</strong> pour publier votre avis. Première connexion ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.
+                    Pas besoin de compte : le bouton ouvre directement la page de votre avis. Seuls votre prénom et l'initiale de votre nom sont affichés.
                 @else
-                    Sign in with <strong>{{ $email }}</strong> to post your review. First time signing in? Use “Forgot password?” to set your password.
+                    No account needed: the button opens your review page directly. Only your first name and last initial are shown.
                 @endif
             </div>
         </div>

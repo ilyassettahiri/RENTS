@@ -83,8 +83,12 @@ export async function generateMetadata({ params }) {
   const { ok, data } = await getCityData(city);
   const total = getTotal(data);
 
-  const title = `Location de scooters, voitures et matériel de surf ${inCityFr(city)} | RENTS.ma`;
-  const description = `Trouvez votre location ${inCityFr(city)} : scooters avec porte-planche, voitures, matériel de surf et plus, auprès de partenaires locaux vérifiés. Prix en MAD, réservation en ligne.`;
+  // Shorter than before (70–73 chars were cut in results); /fr/morocco had the home page's title.
+  const title =
+    city === 'morocco'
+      ? 'Toutes les locations au Maroc : scooters, voitures, surf | RENTS.ma'
+      : `Location scooters, voitures et surf ${inCityFr(city)} | RENTS.ma`;
+  const description = `Trouvez votre location ${inCityFr(city)} : scooters avec porte-planche, voitures, matériel de surf et plus, de sociétés vérifiées. Réservation en ligne.`;
   const pageUrl = `${SITE_URL}/fr/${city}`;
   const image = categoryCoverUrl('motorcycles');
 

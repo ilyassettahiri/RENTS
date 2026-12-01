@@ -45,7 +45,7 @@ export default function CompanyCard({ seller }) {
             {seller.name.charAt(0).toUpperCase()}
           </Avatar>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="h6" noWrap>{seller.name}</Typography>
+            <Typography variant="h6" component="h3" noWrap>{seller.name}</Typography>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
               {seller.verified && (
                 <Stack direction="row" spacing={0.5} alignItems="center" sx={{ px: 1, py: 0.25, borderRadius: 1, bgcolor: 'rgba(34, 197, 94, 0.12)', color: '#118D57' }}>

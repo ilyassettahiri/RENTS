@@ -100,13 +100,13 @@
         @endphp
         <div class="content">
             <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ $user->first_name ?: ($user->name ?: '') }}{{ $fr ? ' !' : '!' }} 👋</h2>
-            <p>{!! $tr('Thank you for joining <strong>Rents.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local providers.', 'Merci de votre inscription sur <strong>Rents.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
+            <p>{!! $tr('Thank you for joining <strong>Rents.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>Rents.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
 
             <div class="features">
                 <ul>
                     <li>🛵 {!! $tr('<strong>Book in a minute:</strong> choose your dates, nothing to pay online.', '<strong>Réservez en une minute :</strong> choisissez vos dates, rien à payer en ligne.') !!}</li>
-                    <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many providers bring your rental to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent votre location à votre hôtel ou riad.') !!}</li>
-                    <li>💬 {!! $tr('<strong>Talk to the provider:</strong> by WhatsApp or from your account, before and during the rental.', '<strong>Échangez avec le loueur :</strong> par WhatsApp ou depuis votre compte, avant et pendant la location.') !!}</li>
+                    <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many companies bring your rental to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent votre location à votre hôtel ou riad.') !!}</li>
+                    <li>💬 {!! $tr('<strong>Talk to the company:</strong> by WhatsApp or phone, before and during the rental.', '<strong>Échangez avec le loueur :</strong> par WhatsApp ou par téléphone, avant et pendant la location.') !!}</li>
                 </ul>
             </div>
 

@@ -32,6 +32,23 @@ const CATEGORY_ICON_FOLDERS = {
   villas: 'villas',
 };
 
+// Spec keys whose icon file was never uploaded: the surf form saves brand, type, volume… but the
+// CDN only has these five surf icons, so 9 icons answered 404 on every surf listing (link check,
+// 2026-12-01). Keys not listed here keep <key>.svg.
+const ICON_ALIASES = {
+  surfs: {
+    brand: 'surf_category',
+    type: 'surf_board_types',
+    board_type: 'surf_board_types',
+    condition: 'surf_category',
+    volume: 'surf_board_size',
+    fin_system: 'surf_equipment',
+    includes: 'surf_equipment',
+    accessories: 'surf_equipment',
+    wetsuit: 'wetsuits',
+  },
+};
+
 export default function ListingSummary({ specifications, description, category }) {
   const { t } = useTranslation();
 
@@ -100,7 +117,7 @@ function renderSpecificationsByCategory(category, specifications) {
   return validSpecifications.map(([key, value]) => (
     <OverviewItem
       key={key}
-      icon={`${imageBaseUrl}/categoryicons/${folder}/${key}.svg`}
+      icon={`${imageBaseUrl}/categoryicons/${folder}/${ICON_ALIASES[folder]?.[key] || key}.svg`}
       label={formatLabel(key)}
       text={withUnit(key, category, formatLabel(value))}
     />

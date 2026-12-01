@@ -130,8 +130,13 @@ export function frenchSnippet({ attributes = {}, lead }) {
   if (seller && isLikelyFrench(seller)) return metaDescription(seller);
   const price = Number(attributes.price);
   const priceText = price > 0 ? ` : ${Math.round(price)} MAD / ${perFr(attributes.per, attributes.category)}` : '';
+  // The seller's title keeps each snippet unique: without it up to 22 listings of the same
+  // category, city and price shared one description (SEO check of the sitemap, 2026-12-01).
+  const own = stripHtml(attributes.title || '').trim().replace(/[\s.,;:!–-]+$/, '');
+  const short = own.length > 55 ? `${own.slice(0, 54).replace(/[\s,;:/–-]+\S*$/, '')}…` : own;
+  const titleText = short ? ` – ${short}${short.endsWith('…') ? '' : '.'}` : '.';
   return metaDescription(
-    `${lead}${priceText}. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place.`
+    `${lead}${priceText}${titleText} Partenaire local vérifié, réservation en ligne, paiement sur place.`
   );
 }
 

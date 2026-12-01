@@ -146,7 +146,7 @@
                 $shopName = optional($shop)->name ?: optional(optional($listing)->user)->name;
                 $shopPhone = optional($shop)->phone ?: optional(optional($listing)->user)->phone_number;
             @endphp
-            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ number_format((float) $reservation->total_paid, 0, ',', ' ') }} MAD</strong>{{ $tr(': please contact the provider about it.', ' : contactez le loueur à ce sujet.') }}
+            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ number_format((float) $reservation->total_paid, 0, ',', ' ') }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
             @if($shopPhone)
                 <br><strong>{{ $shopName }}</strong> · <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}">{{ $shopPhone }}</a>
             @endif
@@ -154,7 +154,7 @@
             @else
             <p>{{ $tr('You have nothing to pay for this booking.', "Vous n'avez rien à payer pour cette réservation.") }}</p>
             @endif
-            <p>{{ $tr('Other providers may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
+            <p>{{ $tr('Other companies may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
 
             <div class="btn-wrapper">
                 <a href="{{ $searchUrl }}" class="btn">{{ $tr('Find Another Rental', 'Trouver une autre location') }}</a>

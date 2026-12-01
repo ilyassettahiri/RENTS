@@ -10,9 +10,9 @@ import AboutView from 'src/sections/about/about-view';
 
 const PAGE_URL = `${SITE_URL}/fr/about`;
 const EN_URL = `${SITE_URL}/about`;
-const TITLE = 'À propos de RENTS.ma – Location de scooters, voitures et surf à Tamraght';
+const TITLE = 'À propos de RENTS.ma – Location au Maroc depuis Tamraght';
 const DESCRIPTION =
-  'RENTS.ma est la marketplace de location de confiance pour les voyageurs au Maroc : scooters, voitures, matériel de surf et activités de sociétés immatriculées vérifiées par notre équipe, payés à la prise en charge.';
+  'RENTS.ma, la marketplace de location de confiance au Maroc : scooters, voitures, surf et activités de sociétés vérifiées par notre équipe, payés sur place.';
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {

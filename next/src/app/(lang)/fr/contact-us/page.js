@@ -11,7 +11,7 @@ const PAGE_URL = `${SITE_URL}/fr/contact-us`;
 const EN_URL = `${SITE_URL}/contact-us`;
 const TITLE = 'Contacter RENTS.ma – Assistance location à Tamraght, Maroc';
 const DESCRIPTION =
-  "Contactez RENTS.ma pour la location de scooters, voitures et matériel de surf, une réservation ou pour devenir partenaire. Basés à Tamraght, Agadir. Téléphone, WhatsApp et e-mail.";
+  "Contactez RENTS.ma pour une location, une réservation ou pour devenir partenaire. Équipe basée à Tamraght, près d'Agadir. WhatsApp, téléphone et e-mail.";
 const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg';
 
 export const metadata = {

@@ -136,10 +136,16 @@
             @if($store->subscription_status === 'trial' && $store->subscription_ends_at)
             <div class="details-box">
                 <div class="details-row"><span class="label">{{ $tr('Free month until:', 'Mois offert jusqu\'au :') }}</span><span class="value">{{ $day($store->subscription_ends_at) }}</span></div>
-                <div class="details-row"><span class="label">{{ $tr('Then:', 'Ensuite :') }}</span><span class="value">{{ $tr('200 DH / month', '200 DH / mois') }}</span></div>
+                {{-- the price set in admin.rents.ma > Settings (it was written here as 200 DH) --}}
+                @php($monthly = \App\Support\SubscriptionSettings::get()->price())
+                <div class="details-row"><span class="label">{{ $tr('Then:', 'Ensuite :') }}</span><span class="value">{{ $tr($monthly . ' DH / month', $monthly . ' DH / mois') }}</span></div>
             </div>
             @endif
+            <p>💡 {{ $tr('Tip: listings with several clear photos (front, side, details) and a precise description get many more bookings.', 'Conseil : les annonces avec plusieurs photos nettes (face, côté, détails) et une description précise reçoivent beaucoup plus de réservations.') }}</p>
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/listing/all" class="btn">{{ $tr('Open my store', 'Ouvrir ma boutique') }}</a></div>
+            @if($store->url)
+            <p style="text-align:center; font-size:13px;"><a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/store/{{ $store->url }}" style="color:#2563eb;">{{ $tr('See my store page on rents.ma', 'Voir ma page boutique sur rents.ma') }}</a></p>
+            @endif
         @else
             <span class="badge-bad">{{ $event === 'suspended' ? $tr('Store suspended', 'Boutique suspendue') : $tr('Changes needed', 'Modifications nécessaires') }}</span>
             <h2>{{ $event === 'suspended' ? $tr('Your listings are no longer visible on rents.ma', 'Vos annonces ne sont plus visibles sur rents.ma') : $tr('Your store could not be approved yet', 'Votre boutique n\'a pas encore pu être approuvée') }}</h2>
