@@ -14,6 +14,11 @@ import { useTranslate } from 'src/locales/use-locales';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
+// Banner photo per page. The stores cover on the CDN (categoriescover/stores.jpg) shows city
+// towers that are not Morocco: the stores page uses the rental car on the Agadir coast instead.
+// Remove "stores" here once a Moroccan stores.jpg is uploaded to the CDN.
+const COVER_FOR = { stores: 'cars' };
+
 
 
 
@@ -185,7 +190,7 @@ function CarouselItem({ categoryy, alt }) {
         <Image
           alt={alt || ''}
           priority
-          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${categoryy}.jpg`}
+          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${COVER_FOR[categoryy] || categoryy}.jpg`}
           sx={{
             width: 1,
             height: { xs: 1, md: '69vh' },

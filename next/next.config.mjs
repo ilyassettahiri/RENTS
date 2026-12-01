@@ -139,6 +139,13 @@ const nextConfig = {
       });
     });
 
+    // English site pages live without /en (/about, /faqs...): /en/about etc. answered 404 when
+    // typed or linked from elsewhere. Send them to the real page.
+    ['about', 'contact-us', 'faqs', 'partners', 'partners/terms', 'blog', 'privacy-policy', 'terms-of-service'].forEach((page) => {
+      redirects.push({ source: `/en/${page}`, destination: `/${page}`, permanent: true });
+    });
+    redirects.push({ source: '/en/post/:url', destination: '/post/:url', permanent: true });
+
     return redirects;
   },
 

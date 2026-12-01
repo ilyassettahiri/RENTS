@@ -115,6 +115,7 @@ export default function SupportContent({ contents, lang = 'en' }) {
                 variant="subtitle1"
                 sx={{
                   fontWeight: 700,
+                  lineHeight: 1.45,
                   color: isCurrentExpanded ? 'primary.main' : 'text.primary',
                 }}
               >

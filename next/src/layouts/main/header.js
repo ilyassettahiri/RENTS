@@ -190,8 +190,41 @@ export default function Header({
 
       {/* Action Toolbar */}
       <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }}>
+        {/* Wide screens: a way in for rental companies (the partner page was only in the footer) */}
+        <Button
+          component={RouterLink}
+          href={currentLang.value === 'fr' ? '/fr/partners' : '/partners'}
+          color="inherit"
+          size="small"
+          sx={{ display: { xs: 'none', lg: 'inline-flex' }, textTransform: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
+        >
+          {t('headerForCompanies')}
+        </Button>
+
         <CurrencyPopover />
         <LanguagePopover data-slot="localization" />
+
+        {/* Visitors: a visible "Sign in" next to the account icon (wide screens; tight below 1200px) */}
+        {!isLoading && !isAuthenticated && (
+          <Button
+            component={RouterLink}
+            href={`/${currentLang.value === 'fr' ? 'fr' : 'en'}/auth/login`}
+            variant="outlined"
+            color="inherit"
+            size="small"
+            sx={{
+              display: { xs: 'none', lg: 'inline-flex' },
+              textTransform: 'none',
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+              borderRadius: 5,
+              px: 2,
+              borderColor: alpha(theme.palette.grey[500], 0.32),
+            }}
+          >
+            {t('Sign in')}
+          </Button>
+        )}
 
         <IconButton
           onClick={onOpenNav}

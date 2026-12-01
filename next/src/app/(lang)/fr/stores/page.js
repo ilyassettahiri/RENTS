@@ -18,7 +18,8 @@ const TITLE = 'Partenaires de location au Maroc : boutiques locales vérifiées 
 const DESCRIPTION =
   'Découvrez les partenaires locaux vérifiés de RENTS.ma : loueurs de scooters et de voitures, surf shops et organisateurs d’excursions à Tamraght, Taghazout, Agadir et ailleurs.';
 // Section's own cover (it shared the scooter photo for every section)
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/stores.jpg';
+// stores.jpg on the CDN is not a Moroccan photo: the rental car on the Agadir coast instead
+const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/cars.jpg';
 
 export const metadata = {
   title: TITLE,

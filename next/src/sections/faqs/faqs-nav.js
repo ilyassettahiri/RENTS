@@ -41,7 +41,7 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose, 
   ];
 
   const renderContent = (
-    <Stack spacing={3} sx={{ p: { xs: 2.5, md: 0 }, width: { md: 280 } }}>
+    <Stack spacing={3} sx={{ p: { xs: 2.5, md: 0 }, width: { md: 280 }, position: { md: 'sticky' }, top: { md: 96 }, alignSelf: { md: 'flex-start' } }}>
       {/* Topics List Card */}
       <Card
         elevation={0}
@@ -78,11 +78,15 @@ export default function SupportNav({ topic, data, onChangeTopic, open, onClose, 
                 minHeight: 48,
                 borderRadius: 2,
                 justifyContent: 'flex-start',
+                // labels left-aligned on one or two lines (they were centred and wrapped oddly)
+                textAlign: 'left',
+                lineHeight: 1.35,
+                textTransform: 'none',
                 fontWeight: 600,
                 fontSize: '0.875rem',
                 mb: 0.5,
                 '&.Mui-selected': {
-                  bgcolor: alpha(theme.palette.primary.main, 0.03),
+                  bgcolor: alpha(theme.palette.primary.main, 0.08),
                   color: 'primary.main',
                 },
               }}

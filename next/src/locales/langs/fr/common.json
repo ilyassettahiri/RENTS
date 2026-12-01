@@ -948,5 +948,6 @@
   "mapText": "Où retrouver la société pour la prise en charge.",
   "reviewsVerifiedNote": "Seuls les voyageurs qui ont réservé cette location peuvent laisser un avis.",
   "reviewsEmptyTitle": "Pas encore d'avis",
-  "reviewsEmptyText": "Les avis apparaissent ici une fois qu'un voyageur a terminé sa réservation."
+  "reviewsEmptyText": "Les avis apparaissent ici une fois qu'un voyageur a terminé sa réservation.",
+  "headerForCompanies": "Pour les sociétés"
 }

@@ -374,5 +374,6 @@
   "mapText": "Where you meet the company for pickup.",
   "reviewsVerifiedNote": "Only travellers who booked this rental can leave a review.",
   "reviewsEmptyTitle": "No reviews yet",
-  "reviewsEmptyText": "Reviews appear here after travellers complete a booking."
+  "reviewsEmptyText": "Reviews appear here after travellers complete a booking.",
+  "headerForCompanies": "For companies"
 }

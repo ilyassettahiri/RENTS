@@ -1,12 +1,13 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useMemo, useState, useCallback } from 'react';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
@@ -44,10 +45,55 @@ export default function FaqsView({ faqData, lang = 'en' }) {
   // Google reads, and what shows before the page loads) said "No questions found".
   const topic = selectedTopic || topics[0]?.title || '';
 
-  const handleChangeTopic = useCallback((_, newValue) => {
-    setTopic(newValue);
-    setSearchQuery('');
-  }, []);
+  // All topics are on the page (one after the other): picking one scrolls to it.
+  const sectionId = (id) => `faq-topic-${id}`;
+  const handleChangeTopic = useCallback(
+    (_, newValue) => {
+      setTopic(newValue);
+      setSearchQuery('');
+      const target = topics.find((t) => t.title === newValue);
+      if (target) {
+        setTimeout(() => {
+          document.getElementById(sectionId(target.id))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 0);
+      }
+    },
+    [topics]
+  );
+
+  // Highlight the topic being read in the menu
+  useEffect(() => {
+    if (searchQuery.trim() || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const hit = visible[0] && topics.find((t) => sectionId(t.id) === visible[0].target.id);
+        if (hit) setTopic(hit.title);
+      },
+      { rootMargin: '-100px 0px -55% 0px' }
+    );
+    topics.forEach((t) => {
+      const el = document.getElementById(sectionId(t.id));
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [topics, searchQuery]);
+
+  const cardSx = {
+    p: { xs: 3, md: 4 },
+    borderRadius: 3,
+    border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+    boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.04)}`,
+    bgcolor: 'background.paper',
+  };
+
+  const faqsByTopic = useMemo(
+    () =>
+      topics
+        .map((t) => ({ ...t, faqs: allFaqs.filter((faq) => faq.relationships?.faqsubject?.data?.id === t.id) }))
+        .filter((t) => t.faqs.length > 0),
+    [topics, allFaqs]
+  );
 
   // Filter FAQs based on tab or active search query
   const filteredFaqs = useMemo(() => {
@@ -72,23 +118,33 @@ export default function FaqsView({ faqData, lang = 'en' }) {
     <Box sx={{ pb: { xs: 8, md: 12 },  }}>
       <SupportHero searchQuery={searchQuery} onSearchChange={setSearchQuery} lang={lang} />
 
-      {/* Mobile Drawer Toggle Bar */}
+      {/* Phones: topics as a scrolling row (they were hidden in a side menu), menu for contact */}
       <Stack
         direction="row"
         alignItems="center"
-        justifyContent="space-between"
+        spacing={1}
         sx={{
           py: 1.5,
-          px: 2.5,
+          pl: 2,
+          pr: 1,
           display: { md: 'none' },
           bgcolor: 'background.paper',
           borderBottom: `solid 1px ${theme.palette.divider}`,
         }}
       >
-        <Typography variant="subtitle2" color="text.secondary">
-          {s.topics}{lang === 'fr' ? ' : ' : ': '}<strong>{topic}</strong>
-        </Typography>
-        <IconButton onClick={mobileOpen.onTrue} aria-label={s.openTopics}>
+        <Stack direction="row" spacing={1} sx={{ flexGrow: 1, overflowX: 'auto', '&::-webkit-scrollbar': { display: 'none' } }}>
+          {faqsByTopic.map((t) => (
+            <Chip
+              key={t.id}
+              label={t.title}
+              onClick={() => handleChangeTopic(null, t.title)}
+              color={topic === t.title && !searchQuery ? 'primary' : 'default'}
+              variant={topic === t.title && !searchQuery ? 'filled' : 'outlined'}
+              sx={{ flexShrink: 0, fontWeight: 600 }}
+            />
+          ))}
+        </Stack>
+        <IconButton onClick={mobileOpen.onTrue} aria-label={s.openTopics} sx={{ flexShrink: 0 }}>
           <Iconify icon="solar:hamburger-menu-bold-duotone" />
         </IconButton>
       </Stack>
@@ -104,24 +160,42 @@ export default function FaqsView({ faqData, lang = 'en' }) {
             lang={lang}
           />
 
-          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-            <Card
-              elevation={0}
-              sx={{
-                p: { xs: 3, md: 4 },
-                borderRadius: 3,
-                border: `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
-                boxShadow: `0 12px 32px -4px ${alpha(theme.palette.common.black, 0.04)}`,
-                bgcolor: 'background.paper',
-              }}
-            >
-              <Typography variant="h4" component="h2" sx={{ fontWeight: 800, mb: 3 }}>
-                {searchQuery ? s.results(searchQuery) : topic}
-              </Typography>
-
-              <SupportContent contents={filteredFaqs} lang={lang} />
-            </Card>
-          </Box>
+          <Stack spacing={3} sx={{ flexGrow: 1, minWidth: 0 }}>
+            {searchQuery.trim() ? (
+              <Card elevation={0} sx={cardSx}>
+                <Typography variant="h4" component="h2" sx={{ fontWeight: 800, mb: 3, fontSize: { xs: 22, md: 26 }, lineHeight: 1.3 }}>
+                  {s.results(searchQuery)}
+                </Typography>
+                <SupportContent contents={filteredFaqs} lang={lang} />
+              </Card>
+            ) : (
+              faqsByTopic.map((t) => (
+                <Card key={t.id} id={sectionId(t.id)} elevation={0} sx={{ ...cardSx, scrollMarginTop: 96 }}>
+                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 3 }}>
+                    <Box
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        flexShrink: 0,
+                        borderRadius: 1.5,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: 'primary.main',
+                        bgcolor: alpha(theme.palette.primary.main, 0.1),
+                      }}
+                    >
+                      <Iconify icon="solar:question-square-bold-duotone" width={22} />
+                    </Box>
+                    <Typography variant="h4" component="h2" sx={{ fontWeight: 800, fontSize: { xs: 20, md: 24 }, lineHeight: 1.3 }}>
+                      {t.title}
+                    </Typography>
+                  </Stack>
+                  <SupportContent contents={t.faqs} lang={lang} />
+                </Card>
+              ))
+            )}
+          </Stack>
         </Stack>
       </Container>
     </Box>
