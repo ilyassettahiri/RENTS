@@ -1,7 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useContext, useState, useMemo, useEffect } from 'react';
+import { useRef, useContext, useState, useMemo, useEffect } from 'react';
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import Box from '@mui/material/Box';
@@ -15,6 +15,8 @@ import Avatar from '@mui/material/Avatar';
 import Skeleton from '@mui/material/Skeleton';
 import Link from '@mui/material/Link';
 import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 
 import { useTranslate } from 'src/locales/use-locales';
@@ -25,7 +27,7 @@ import TextMaxLine from 'src/components/text-max-line';
 import AuthService from 'src/services/auth-service';
 import CrudService from 'src/services/cruds-service';
 import { paths as getPaths } from 'src/routes/paths';
-import { useRouter, useActiveLink } from 'src/routes/hooks';
+import { useRouter, usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { AuthContext, AuthContextProvider } from 'src/context/AuthContextProvider';
 
@@ -203,7 +205,10 @@ export default function AccountLayout({ children }) {
         width: 1,
         ...(mdUp && {
           width: 280,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          borderRadius: 3,
+          bgcolor: 'background.paper',
+          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`,
+          boxShadow: '0 16px 32px -16px rgba(16,24,40,0.2)',
         }),
       }}
     >
@@ -258,15 +263,69 @@ export default function AccountLayout({ children }) {
 
   return (
     <AuthContextProvider>
+      {/* Welcome banner (2026-12-01): same dark style as the rest of the site */}
+      <Box
+        sx={{
+          px: { xs: '16px', lg: '50px' },
+          pt: { xs: 4, md: 5 },
+          pb: { xs: 9, md: 10 },
+          color: 'common.white',
+          bgcolor: '#0b0d10',
+          backgroundImage: 'radial-gradient(ellipse at top right, rgba(30,144,255,0.28) 0%, transparent 55%)',
+        }}
+      >
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'center' }} justifyContent="space-between">
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ minWidth: 0 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography component="p" noWrap sx={{ fontWeight: 800, fontSize: { xs: 22, md: 28 }, lineHeight: 1.2 }}>
+                {user?.firstName ? t('accountHello', { name: user.firstName }) : t('accountHelloNoName')}
+              </Typography>
+              <Typography variant="body2" sx={{ color: 'grey.400', lineHeight: 1.5 }}>
+                {t('accountIntro')}
+              </Typography>
+            </Box>
+          </Stack>
+          <Button
+            component={RouterLink}
+            href={`${paths.home}/morocco/motorcycle-rentals`}
+            variant="contained"
+            sx={{ flexShrink: 0, alignSelf: { xs: 'flex-start', sm: 'center' }, textTransform: 'none', fontWeight: 700, bgcolor: 'common.white', color: '#0b0d10', '&:hover': { bgcolor: 'grey.200' } }}
+          >
+            {t('accountBrowse')}
+          </Button>
+        </Stack>
+      </Box>
+
       <Container
         maxWidth={false}
         sx={{
-          marginTop: '30px',
-          marginBottom: '50px',
+          mt: { xs: -6, md: -6 },
+          mb: '50px',
+          position: 'relative',
           paddingLeft: { xs: '8px', lg: '50px' },
           paddingRight: { xs: '8px', lg: '50px' },
         }}
       >
+        {/* Phones: the sections as tabs (the sidebar is desktop only) */}
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            display: { xs: 'flex', md: 'none' },
+            p: 1,
+            mb: 2,
+            overflowX: 'auto',
+            borderRadius: 2,
+            bgcolor: 'background.paper',
+            boxShadow: '0 12px 24px -12px rgba(16,24,40,0.25)',
+            '&::-webkit-scrollbar': { display: 'none' },
+          }}
+        >
+          {navigations.map((item) => (
+            <NavTab key={item.title} item={item} />
+          ))}
+        </Stack>
+
         <Stack direction={{ md: 'row' }} alignItems={{ md: 'flex-start' }}>
           {/* Desktop Sidebar */}
           <Box
@@ -274,6 +333,8 @@ export default function AccountLayout({ children }) {
               display: { xs: 'none', md: 'block' },
               flexShrink: 0,
               width: 280,
+              position: 'sticky',
+              top: 96,
             }}
           >
             {renderContentFix}
@@ -283,9 +344,9 @@ export default function AccountLayout({ children }) {
           <Box
             sx={{
               flexGrow: 1,
-              pl: { md: 8 },
-
-
+              pl: { md: 5 },
+              pt: { md: 9 },
+              minWidth: 0,
               width: { md: `calc(100% - 280px)` },
             }}
           >
@@ -301,8 +362,15 @@ AccountLayout.propTypes = {
   children: PropTypes.node,
 };
 
+// Current section: the shared useActiveLink only matched addresses ending with "/", so the
+// account menu never showed which page was open.
+function useIsCurrent(path) {
+  const pathname = usePathname() || '';
+  return pathname === path || pathname.startsWith(`${path}/`);
+}
+
 function NavItem({ item, onClose }) {
-  const active = useActiveLink(item.path);
+  const active = useIsCurrent(item.path);
   const { t } = useTranslate();
 
   return (
@@ -313,7 +381,14 @@ function NavItem({ item, onClose }) {
       underline="none"
       onClick={onClose}
     >
-      <ListItemButton sx={{ px: 1, height: 44, borderRadius: 1 }}>
+      <ListItemButton
+        sx={{
+          px: 1.5,
+          height: 44,
+          borderRadius: 1.5,
+          ...(active && { bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08) }),
+        }}
+      >
         <ListItemIcon sx={{ color: active ? 'primary.main' : 'inherit' }}>
           {item.icon}
         </ListItemIcon>
@@ -321,13 +396,55 @@ function NavItem({ item, onClose }) {
           primary={t(item.title)}
           primaryTypographyProps={{
             typography: 'body2',
-            ...(active && { typography: 'subtitle2' }),
+            lineHeight: 1.35,
+            ...(active && { typography: 'subtitle2', lineHeight: 1.35 }),
           }}
         />
       </ListItemButton>
     </Link>
   );
 }
+
+// Phone tab (account sections as a row of pills)
+function NavTab({ item }) {
+  const active = useIsCurrent(item.path);
+  const { t } = useTranslate();
+  const ref = useRef(null);
+
+  // Bring the current section into view in the scrolling row (it could be off screen)
+  useEffect(() => {
+    const el = ref.current;
+    if (!active || !el?.parentElement) return;
+    const row = el.parentElement;
+    row.scrollLeft = el.offsetLeft - (row.clientWidth - el.clientWidth) / 2;
+  }, [active]);
+
+  return (
+    <Box
+      ref={ref}
+      component={RouterLink}
+      href={item.path}
+      sx={{
+        px: 1.75,
+        py: 1,
+        flexShrink: 0,
+        borderRadius: 1.5,
+        typography: 'body2',
+        fontWeight: active ? 700 : 500,
+        textDecoration: 'none',
+        color: active ? 'primary.main' : 'text.secondary',
+        bgcolor: active ? (theme) => alpha(theme.palette.primary.main, 0.08) : 'transparent',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {t(item.title)}
+    </Box>
+  );
+}
+
+NavTab.propTypes = {
+  item: PropTypes.shape({ path: PropTypes.string, title: PropTypes.string }),
+};
 
 NavItem.propTypes = {
   item: PropTypes.shape({

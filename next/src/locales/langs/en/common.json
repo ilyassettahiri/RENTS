@@ -354,5 +354,15 @@
   "heroChipPay": "Pay at pickup",
   "heroChipCancel": "Free cancellation",
   "storeListingsCount_one": "{{count}} listing",
-  "storeListingsCount_other": "{{count}} listings"
+  "storeListingsCount_other": "{{count}} listings",
+  "accountHello": "Hello, {{name}}",
+  "accountHelloNoName": "Your account",
+  "accountIntro": "Your bookings, saved rentals and messages in one place.",
+  "accountBrowse": "Browse rentals",
+  "thankYouStep1Title": "Booking sent",
+  "thankYouStep1Text": "Your booking summary is in your email.",
+  "thankYouStep2Title": "The company confirms",
+  "thankYouStep2Text": "It contacts you to confirm pickup or delivery.",
+  "thankYouStep3Title": "Pick up and pay",
+  "thankYouStep3Text": "Pay the company at pickup. Free cancellation up to 24 hours before."
 }

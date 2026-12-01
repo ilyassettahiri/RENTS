@@ -926,5 +926,17 @@
   "Nothing to pay online: you pay the company at pickup.": "Rien à payer en ligne : vous payez la société à la prise en charge.",
   "Your booking summary is sent to your email.": "Le récapitulatif de votre réservation est envoyé par e-mail.",
   "Pay the company": "Paiement à la société",
-  "Nothing to pay online. You pay the company at pickup or delivery, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez la société à la prise en charge ou à la livraison, en espèces ou comme convenu avec elle."
+  "Nothing to pay online. You pay the company at pickup or delivery, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez la société à la prise en charge ou à la livraison, en espèces ou comme convenu avec elle.",
+  "accountHello": "Bonjour {{name}}",
+  "accountHelloNoName": "Votre compte",
+  "accountIntro": "Vos réservations, vos locations enregistrées et vos messages au même endroit.",
+  "accountBrowse": "Voir les locations",
+  "Pay at pickup or delivery, in cash or as agreed with the company (for example a bank transfer). Ask for a receipt.": "Payez à la prise en charge ou à la livraison, en espèces ou comme convenu avec la société (par exemple un virement). Demandez un reçu.",
+  "Booking": "Réservation",
+  "thankYouStep1Title": "Réservation envoyée",
+  "thankYouStep1Text": "Le récapitulatif est dans votre boîte e-mail.",
+  "thankYouStep2Title": "La société confirme",
+  "thankYouStep2Text": "Elle vous contacte pour confirmer la prise en charge ou la livraison.",
+  "thankYouStep3Title": "Prise en charge et paiement",
+  "thankYouStep3Text": "Payez la société à la prise en charge. Annulation gratuite jusqu'à 24 heures avant."
 }

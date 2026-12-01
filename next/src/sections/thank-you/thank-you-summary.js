@@ -223,7 +223,7 @@ export default function ThankYouSummary({ reservation }) {
                 {t('Payment Method')}
               </Typography>
               <Chip
-                label={attributes.payment_method === 'creditcard' ? t('Paid Online') : t('Pay the provider')}
+                label={attributes.payment_method === 'creditcard' ? t('Paid Online') : t('Pay the company')}
 
                 variant="soft"
                 size="small"

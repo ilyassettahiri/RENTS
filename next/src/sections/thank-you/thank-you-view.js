@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useContext } from 'react';
+import { useMemo, useContext } from 'react';
 import PropTypes from 'prop-types';
 import { useQuery } from '@tanstack/react-query';
 
@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import Chip from '@mui/material/Chip';
 import GlobalStyles from '@mui/material/GlobalStyles';
@@ -117,41 +118,87 @@ export default function ThankYouView({ params }) {
         }}
       />
 
-      {/* 🎉 Modern Hero Confirmation Header (once the booking is loaded) */}
-      <Stack
-        spacing={2}
-        alignItems="center"
-        textAlign="center"
-        sx={{ mb: 5, visibility: isLoading ? 'hidden' : 'visible' }}
+      {/* Confirmation header (2026-12-01): booking number and what happens next, in 3 steps */}
+      <Box
+        sx={{
+          mb: 5,
+          mt: { xs: 2, md: 3 },
+          p: { xs: 3, md: 5 },
+          borderRadius: 4,
+          textAlign: 'center',
+          visibility: isLoading ? 'hidden' : 'visible',
+          bgcolor: (theme) => alpha(theme.palette.success.main, 0.06),
+          border: (theme) => `1px solid ${alpha(theme.palette.success.main, 0.2)}`,
+        }}
       >
         <Box
           className="no-print"
           sx={{
-            width: 80,
-            height: 80,
+            width: 72,
+            height: 72,
+            mx: 'auto',
+            mb: 2,
             borderRadius: '50%',
-            bgcolor: 'success.lighter',
-            color: 'success.main',
+            bgcolor: 'success.main',
+            color: 'common.white',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: (theme) => `0 0 24px ${theme.palette.success.main}33`,
+            boxShadow: (theme) => `0 12px 28px -8px ${alpha(theme.palette.success.main, 0.6)}`,
           }}
         >
-          <Iconify icon="solar:check-circle-bold-duotone" width={48} />
+          <Iconify icon="eva:checkmark-fill" width={40} />
         </Box>
+        <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: 26, md: 36 }, lineHeight: 1.2, mb: 1 }}>
+          {t('Reservation Confirmed!')}
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 560, mx: 'auto', lineHeight: 1.6 }}>
+          {t('Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.')}
+        </Typography>
 
-        <Box>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            {t('Reservation Confirmed!')}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t('Thank you for booking with RENTS.ma. Your booking summary is below, and we have emailed you a copy.')}
-          </Typography>
+        <Box
+          className="no-print"
+          sx={{
+            mt: 4,
+            display: 'grid',
+            gap: { xs: 2, md: 3 },
+            textAlign: 'left',
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+          }}
+        >
+          {[
+            { icon: 'solar:letter-bold-duotone', title: t('thankYouStep1Title'), text: t('thankYouStep1Text'), done: true },
+            { icon: 'solar:phone-calling-bold-duotone', title: t('thankYouStep2Title'), text: t('thankYouStep2Text') },
+            { icon: 'solar:hand-money-bold-duotone', title: t('thankYouStep3Title'), text: t('thankYouStep3Text') },
+          ].map((step, index) => (
+            <Stack key={step.title} direction="row" spacing={1.5} sx={{ p: 2, borderRadius: 2, bgcolor: 'background.paper' }}>
+              <Box
+                sx={{
+                  width: 40,
+                  height: 40,
+                  flexShrink: 0,
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: step.done ? 'common.white' : 'primary.main',
+                  bgcolor: (theme) => (step.done ? theme.palette.success.main : alpha(theme.palette.primary.main, 0.1)),
+                }}
+              >
+                <Iconify icon={step.done ? 'eva:checkmark-fill' : step.icon} width={22} />
+              </Box>
+              <Box>
+                <Typography variant="subtitle2" sx={{ lineHeight: 1.4 }}>
+                  {index + 1}. {step.title}
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5 }}>
+                  {step.text}
+                </Typography>
+              </Box>
+            </Stack>
+          ))}
         </Box>
-
-
-      </Stack>
+      </Box>
 
       {/* Grid Content Layout */}
       <Box

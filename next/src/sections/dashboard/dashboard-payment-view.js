@@ -24,8 +24,8 @@ const STEPS = [
   },
   {
     icon: 'solar:hand-money-bold-duotone',
-    title: 'Pay the rental provider',
-    text: 'Pay at pickup or delivery, in cash or as agreed with the provider (for example a bank transfer). Ask for a receipt.',
+    title: 'Pay the company',
+    text: 'Pay at pickup or delivery, in cash or as agreed with the company (for example a bank transfer). Ask for a receipt.',
   },
   {
     icon: 'solar:shield-check-bold-duotone',
