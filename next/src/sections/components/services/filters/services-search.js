@@ -14,6 +14,7 @@ import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { trackEvent } from 'src/utils/analytics';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 import Iconify from 'src/components/iconify';
 
@@ -77,6 +78,12 @@ export default function ServiceSearch({
       return acc;
     }, {});
 
+    // What travellers look for (GA4 "search" event): shows demand, also for things not listed yet
+    trackEvent('search', {
+      search_term: String(searchs.searchKeyword || '').trim().slice(0, 100) || undefined,
+      category: searchs.searchCategories || undefined,
+      location: searchs.searchLocation || undefined,
+    });
     onSearch(nonEmptySearchs);
     mobileOpen.onFalse();
   };

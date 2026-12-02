@@ -17,6 +17,8 @@ import ContactMap from 'src/components/map';
 
 import ContactForm from 'src/sections/contact/contact-form';
 
+import { trackEvent } from 'src/utils/analytics';
+
 import { contactStrings } from './contact-strings';
 
 // ----------------------------------------------------------------------
@@ -110,6 +112,8 @@ export default function ContactView({ lang = 'en' }) {
               key={item.key}
               component="a"
               href={item.href}
+              // whatsapp / email / phone
+              onClick={() => trackEvent(item.key === 'email' ? 'contact_email' : `contact_${item.key === 'phone' ? 'call' : item.key}`, { place: 'contact_page' })}
               {...(item.external && { target: '_blank', rel: 'noopener noreferrer' })}
               elevation={0}
               sx={{

@@ -19,6 +19,8 @@ import { RouterLink } from 'src/routes/components';
 
 import Iconify from 'src/components/iconify';
 
+import { trackEvent } from 'src/utils/analytics';
+
 import { REGISTER_URL, partnersStrings } from './partners-strings';
 
 // ----------------------------------------------------------------------
@@ -118,7 +120,7 @@ export default function PartnersView({ lang = 'en', terms }) {
                 ))}
               </Stack>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-                <Button href={REGISTER_URL} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
+                <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'hero' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
                   {s.heroCta}
                 </Button>
                 <Button
@@ -309,7 +311,7 @@ export default function PartnersView({ lang = 'en', terms }) {
                   </Stack>
                 ))}
               </Stack>
-              <Button href={REGISTER_URL} variant="contained" size="large" fullWidth sx={WHITE_BUTTON}>
+              <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'pricing' })} variant="contained" size="large" fullWidth sx={WHITE_BUTTON}>
                 {s.pricingCta}
               </Button>
             </Box>
@@ -388,7 +390,7 @@ export default function PartnersView({ lang = 'en', terms }) {
               {s.finalTitle}
             </Typography>
             <Typography sx={{ color: 'grey.400', mb: 4 }}>{s.finalText}</Typography>
-            <Button href={REGISTER_URL} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
+            <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'final' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
               {s.heroCta}
             </Button>
           </Box>
