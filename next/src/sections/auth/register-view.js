@@ -158,7 +158,7 @@ export default function RegisterView() {
         {t('Get Started')}
       </Typography>
 
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
         {t('Already have an account?')}{' '}
         <Link
           component={RouterLink}

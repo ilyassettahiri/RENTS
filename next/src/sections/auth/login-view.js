@@ -114,7 +114,7 @@ export default function LoginView() {
         {t('Welcome back')}
       </Typography>
 
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
         {t('Don’t have an account?')}{' '}
         <Link
           component={RouterLink}

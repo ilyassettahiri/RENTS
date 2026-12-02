@@ -207,7 +207,13 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
             </Link>
 
             {/* div: the description is formatted HTML (paragraphs), invalid inside a <p> */}
-            <TextMaxLine line={2} variant="body2" component="div" sx={{ color: 'text.secondary' }}>
+            {/* Normal line spacing: the markdown paragraphs used the theme's 2.3 (big gaps on phones) */}
+            <TextMaxLine
+              line={2}
+              variant="body2"
+              component="div"
+              sx={{ color: 'text.secondary', lineHeight: 1.6, '& p, & *': { lineHeight: 1.6, m: 0, fontSize: 'inherit' } }}
+            >
               <Markdown content={description} />
             </TextMaxLine>
 

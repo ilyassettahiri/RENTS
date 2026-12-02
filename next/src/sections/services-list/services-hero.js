@@ -81,6 +81,9 @@ export default function ServicesHero({ categoryy, htitle, h1Title, resultsCount,
                 width: '100%',
                 textAlign: 'center',
                 color: 'common.white',
+                // The theme's homeH1 line height (2.3) left a 40px gap when the title wraps on phones
+                lineHeight: 1.25,
+                textShadow: '0 2px 12px rgba(0,0,0,0.35)',
               }}
 
               >

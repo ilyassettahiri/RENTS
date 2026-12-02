@@ -159,8 +159,9 @@ export default function ListingHeader({ tour, seller }) {
         component="h1"
         sx={{
           fontWeight: 800,
-          lineHeight: 1.8,
-          py:2,
+          // Was 1.8: two-line titles had a wide gap (theme line heights tightened 2026-12-01)
+          lineHeight: 1.35,
+          py: 2,
           textAlign: { xs: 'left', md: 'left' },
 
         }}

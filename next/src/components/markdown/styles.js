@@ -33,8 +33,8 @@ const StyledMarkdown = styled('div', {
   '& ul, & ol': {
     margin: 0,
     '& li': {
-      lineHeight: 2,
-      marginBottom: 15,
+      lineHeight: 1.65,
+      marginBottom: 8,
     },
   },
 
@@ -52,7 +52,7 @@ const StyledMarkdown = styled('div', {
 
   // Blockquote
   '& blockquote': {
-    lineHeight: 2.5,
+    lineHeight: 1.5,
     fontSize: '1.5em',
     margin: '40px auto',
     position: 'relative',
