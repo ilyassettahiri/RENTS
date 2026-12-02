@@ -77,14 +77,17 @@ function Account() {
         const root = response.data.data || response.data;
         const attributes = root.attributes || root;
         const sellerInfo = attributes.seller || attributes.seller_info || {};
+        // Older accounts only have a full name ("ilyass"): split it so First / Last name are not
+        // empty required fields that had to be typed again before any save (2026-12-02)
+        const nameParts = String(attributes.name || "").trim().split(/\s+/).filter(Boolean);
 
         setUser((prevUser) => ({
           ...prevUser,
           id: root.id || '',
           name: attributes.name || '',
           profile_image: attributes.profile_image || attributes.avatar || sellerInfo.logo || '',
-          firstName: attributes.first_name || '',
-          lastName: attributes.last_name || '',
+          firstName: attributes.first_name || nameParts[0] || '',
+          lastName: attributes.last_name || (attributes.first_name ? '' : nameParts.slice(1).join(' ')),
           emailAddress: attributes.email || '',
           phoneNumber: attributes.phone_number || attributes.phone || '',
           birthday: attributes.birthday ? new Date(attributes.birthday) : null,

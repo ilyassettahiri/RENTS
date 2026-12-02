@@ -362,7 +362,7 @@ export function DashboardNavbar({ userDetails }) {
       </SoftBox>
       <Divider sx={{ my: 1 }} />
 
-      <Box sx={{ overflowY: "auto", maxHeight: "350px" }}>
+      <Box sx={{ overflowY: "auto", overflowX: "hidden", maxHeight: "350px" }}>
         {notifications.length > 0 ? (
           notifications.map((notif) => {
             const iconConfig = getNotificationIcon(notif.type);

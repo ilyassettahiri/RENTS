@@ -656,7 +656,7 @@ function BasicInfo({ user }) {
   return (
     <Card id="basic-info" sx={{ overflow: "visible" }}>
       <SoftBox p={3}>
-        <SoftTypography variant="h5">Basic Info</SoftTypography>
+        <SoftTypography variant="h5">{t("Basic Info")}</SoftTypography>
       </SoftBox>
       <SoftBox pb={3} px={3} component="form" onSubmit={submitHandler} encType="multipart/form-data">
         <Grid container spacing={3}>

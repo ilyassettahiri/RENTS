@@ -1992,7 +1992,7 @@ function CreateListing() {
 
 
                 {renderedComponent || <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
-                  Please select a category to view details.</SoftTypography>}
+                  {t("Please select a category to view details.")}</SoftTypography>}
 
 
 

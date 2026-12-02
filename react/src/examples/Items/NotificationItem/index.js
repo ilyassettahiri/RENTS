@@ -22,13 +22,17 @@ import Image from "components/image";
 
 
 const NotificationItem = forwardRef(({ color, image, title, date, ...rest }, ref) => (
-  <MenuItem {...rest} ref={ref} sx={(theme) => menuItem(theme)}>
+  // Wraps instead of one cut line: the menu showed "New Reservation Reservation From…" and never the
+  // customer's name, with a sideways scrollbar (MenuItem keeps text on one line by default)
+  <MenuItem {...rest} ref={ref} sx={(theme) => ({ ...menuItem(theme), whiteSpace: "normal", alignItems: "flex-start" })}>
     <SoftBox
       width="2.25rem"
       height="2.25rem"
       mt={0.25}
-      mr={2}
+      mr={1.5}
       mb={0.25}
+      flexShrink={0}
+      overflow="hidden"
       borderRadius="lg"
       sx={(theme) => menuImage(theme, { color })}
     >
@@ -39,16 +43,28 @@ const NotificationItem = forwardRef(({ color, image, title, date, ...rest }, ref
           src={`${process.env.REACT_APP_IMAGE_LISTING_SMALL}${image}`}
           alt={title[0]}
           ratio="1/1"
-          sx={{ width: 45, height: 45, borderRadius: "8px" }}
+          sx={{ width: 36, height: 36, borderRadius: "8px" }}
         />
       ) : (
         image
       )}
     </SoftBox>
-    <SoftBox>
-      <SoftTypography variant="button" textTransform="capitalize" fontWeight="regular">
-        <strong>{title[0]}</strong> {title[1]}
+    <SoftBox minWidth={0} flex={1}>
+      <SoftTypography variant="button" fontWeight="bold" color="dark" display="block" lineHeight={1.3}>
+        {title[0]}
       </SoftTypography>
+      {title[1] && (
+        <SoftTypography
+          variant="caption"
+          color="text"
+          display="block"
+          lineHeight={1.4}
+          mt={0.25}
+          sx={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", wordBreak: "break-word" }}
+        >
+          {title[1]}
+        </SoftTypography>
+      )}
       <SoftTypography
         variant="caption"
         color="secondary"

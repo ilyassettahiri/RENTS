@@ -55,10 +55,21 @@ export default function Analytics() {
   const listings = analytics?.listings || { total: 0, active: 0 };
   const reviews = analytics?.reviews || { total: 0, average_rating: 0, approved: 0 };
   const nationalities = analytics?.demographics?.nationalities || [];
-  const chartData = analytics?.charts?.revenue || {
+  const rawChart = analytics?.charts?.revenue || {
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     datasets: [{ label: "Monthly Revenue (MAD)", data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }],
   };
+  // Months of this year up to now: the current month is marked "so far" (on 2 December the line
+  // fell to almost 0 and looked like a crash), later months are left out instead of shown as 0
+  const monthNow = new Date().getMonth();
+  const chartData =
+    Array.isArray(rawChart.labels) && rawChart.labels.length === 12
+      ? {
+          ...rawChart,
+          labels: rawChart.labels.slice(0, monthNow + 1).map((l, i) => (i === monthNow ? `${t(l)} (${t("so far")})` : t(l))),
+          datasets: (rawChart.datasets || []).map((d) => ({ ...d, data: (d.data || []).slice(0, monthNow + 1) })),
+        }
+      : rawChart;
 
   return (
     <SoftBox my={3}>

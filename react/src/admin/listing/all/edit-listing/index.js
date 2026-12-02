@@ -2673,7 +2673,7 @@ function EditListing() {
 
 
                             {renderedComponent || <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
-                              Please select a category to view details.</SoftTypography>}
+                              {t("Please select a category to view details.")}</SoftTypography>}
 
 
 
@@ -2878,7 +2878,7 @@ function EditListing() {
                                           fontWeight="bold"
                                           textTransform="capitalize"
                                         >
-                                          Status
+                                          {t("Status")}
                                         </SoftTypography>
                                       </SoftBox>
                                       <SoftSelect
