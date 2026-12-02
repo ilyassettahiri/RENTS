@@ -124,10 +124,16 @@ class DashboardController extends JsonApiController
             ->whereMonth('created_at', $now->month)
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
+        // Same days of last month (1 Nov – 2 Nov on 2 Dec), not the whole month: comparing two days
+        // with a full month showed "-99%" in red at the start of every month (2026-12-02).
+        $lastMonthStart = $now->copy()->startOfMonth()->subMonthNoOverflow();
+        $lastMonthSameDay = $lastMonthStart->copy()->addDays($now->day - 1)->endOfDay();
+        if ($lastMonthSameDay->greaterThan($lastMonthStart->copy()->endOfMonth())) {
+            $lastMonthSameDay = $lastMonthStart->copy()->endOfMonth();
+        }
         $totalRevenueLastMonth = Reservation::where('seller_id', $user->id)
             ->whereIn('status', $revenueStatuses)
-            ->whereYear('created_at', $lastMonthDate->year)
-            ->whereMonth('created_at', $lastMonthDate->month)
+            ->whereBetween('created_at', [$lastMonthStart, $lastMonthSameDay])
             ->sum(DB::raw('COALESCE(NULLIF(total_paid, 0), total, 0)'));
 
         // 📈 Monthly Revenue Growth Rate (%)

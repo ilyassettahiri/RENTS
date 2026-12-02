@@ -35,12 +35,16 @@ function Row({ item, when, locale, whenText, whenColor, action = null }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const wa = whatsappNumber(item.phone);
+  // Bookings without a time left an empty 3rem column before the name (wasted space on phones)
+  const whenLabel = whenText ?? time(when, locale);
 
   return (
     <SoftBox display="flex" alignItems="center" gap={1.5} py={1} sx={{ borderTop: "1px solid #f0f2f5" }}>
-      <SoftTypography variant="button" fontWeight="bold" color={whenColor ? undefined : "info"} sx={whenColor ? { color: whenColor } : undefined} width="3rem" flexShrink={0}>
-        {whenText ?? time(when, locale)}
-      </SoftTypography>
+      {whenLabel ? (
+        <SoftTypography variant="button" fontWeight="bold" color={whenColor ? undefined : "info"} sx={whenColor ? { color: whenColor } : undefined} width="3rem" flexShrink={0}>
+          {whenLabel}
+        </SoftTypography>
+      ) : null}
       <SoftBox
         flex={1}
         minWidth={0}

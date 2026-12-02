@@ -1215,5 +1215,8 @@
   "Step {{n}}": "Étape {{n}}",
   "Private: only you and the rents.ma team can see your documents.": "Confidentiel : seuls vous et l'équipe rents.ma pouvez voir vos documents.",
   "{{done}} of {{total}} required documents uploaded": "{{done}} sur {{total}} documents obligatoires envoyés",
-  "Partner account": "Compte partenaire"
+  "Partner account": "Compte partenaire",
+  "Same days last month": "Mêmes jours le mois dernier",
+  "Bookings per day this month, compared with the same days last month": "Réservations par jour ce mois-ci, comparées aux mêmes jours du mois dernier",
+  "vs same days last month": "vs mêmes jours du mois dernier"
 }

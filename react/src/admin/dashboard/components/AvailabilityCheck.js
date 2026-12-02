@@ -136,6 +136,9 @@ export default function AvailabilityCheck() {
                   px={1.5}
                   py={1}
                   borderRadius="lg"
+                  // minWidth 0: as a grid item the row grew to the title's width (619px on a phone),
+                  // pushing the Book button off screen instead of cutting the title with "…"
+                  minWidth={0}
                   sx={{ border: "1px solid #e9ecef", bgcolor: "#fcfdfd" }}
                 >
                   <SoftBox width="8px" height="8px" borderRadius="50%" flexShrink={0} sx={{ bgcolor: "#16a34a" }} />

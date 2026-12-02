@@ -23,7 +23,9 @@ const TITLE = 'Traveller Services in Morocco: Luggage & Surf Storage and More | 
 const DESCRIPTION =
   'Book local services for your trip in Morocco: luggage and surfboard storage and more from verified partners in Tamraght, Taghazout, Agadir and beyond. Prices in MAD.';
 // Section's own cover (it shared the scooter photo for every section)
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/services.jpg';
+// Real storage room from a Tamraght listing: services.jpg was a foreign beach-rescue photo
+const SHARE_IMAGE =
+  'https://cdn.rents.ma/storage/listinglarge/services/services-for-rent-in-tamraght_6ae1f33796d97.webp';
 
 const metadata = {
   title: TITLE,

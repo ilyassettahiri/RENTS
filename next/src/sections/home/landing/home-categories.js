@@ -11,9 +11,15 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import SectionHeading from './section-heading';
 
-// "Explore by category": photo tiles, only categories that have listings.
+// Tile photos that replace a category cover. services.jpg showed a foreign beach-rescue team for
+// "Luggage & surf storage": a real storage room from a Tamraght listing (700px, fine for a tile).
+const TILE_PHOTO = {
+  services: 'https://cdn.rents.ma/storage/listinglarge/services/services-for-rent-in-tamraght_6ae1f33796d97.webp',
+};
+
 const STATIC = process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL || 'https://cdn.rents.ma/front';
 
+// "Explore by category": photo tiles, only categories that have listings.
 const TILES = [
   { value: 'motorcycles', label: 'homeCatMotorcycles', path: (l) => `/${l}/morocco/motorcycle-rentals` },
   { value: 'cars', label: 'homeCatCars', path: (l) => `/${l}/morocco/car-rentals` },
@@ -61,7 +67,7 @@ export default function HomeCategories({ listed }) {
           >
             <Box
               component="img"
-              src={`${STATIC}/categoriescover/${tile.value}.jpg`}
+              src={TILE_PHOTO[tile.value] || `${STATIC}/categoriescover/${tile.value}.jpg`}
               alt=""
               loading="lazy"
               decoding="async"

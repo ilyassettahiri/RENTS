@@ -36,7 +36,9 @@ export async function generateStaticParams() {
 // ----------------------------------------------------------------------
 
 // Section's own cover (it shared the scooter photo for every section)
-const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/services.jpg';
+// Real storage room from a Tamraght listing: services.jpg was a foreign beach-rescue photo
+const SHARE_IMAGE =
+  'https://cdn.rents.ma/storage/listinglarge/services/services-for-rent-in-tamraght_6ae1f33796d97.webp';
 
 async function getServicesData(city) {
   return fetchApiOrThrow(`/searchservice/${city}?page=1`, undefined, 600);

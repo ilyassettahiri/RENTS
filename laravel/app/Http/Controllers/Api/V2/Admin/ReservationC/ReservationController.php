@@ -304,7 +304,7 @@ class ReservationController extends JsonApiController
         $blocking = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
         $reopening = in_array($status, $blocking, true) && !in_array($previousStatus, $blocking, true);
 
-        $saved = \Illuminate\Support\Facades\DB::transaction(function () use ($reservation, $status, $reopening, $blocking) {
+        $saved = \Illuminate\Support\Facades\DB::transaction(function () use ($reservation, $status, $previousStatus, $reopening, $blocking) {
             if ($reopening) {
                 \App\Models\Listing::withTrashed()->whereKey($reservation->listing_id)->lockForUpdate()->first();
                 $taken = Reservation::where('listing_id', $reservation->listing_id)
@@ -318,6 +318,26 @@ class ReservationController extends JsonApiController
                 }
             }
             $reservation->status = $status;
+
+            // Customers pay the company at pickup, and companies rarely tapped "Mark as paid": 72
+            // completed rentals still counted as money to collect (2026-12-02). A rental marked
+            // completed is now paid in full. What it was before is kept for 60 days, so "Undo"
+            // (completed -> active again) puts the payment back as it was.
+            $autoPaidKey = 'auto_paid_on_complete_' . $reservation->id;
+            if ($status === 'completed' && $previousStatus !== 'completed'
+                && (float) $reservation->total_paid < (float) $reservation->total) {
+                \Illuminate\Support\Facades\Cache::put($autoPaidKey, [
+                    'total_paid' => $reservation->total_paid,
+                    'payment_status' => $reservation->payment_status,
+                ], now()->addDays(60));
+                $reservation->total_paid = $reservation->total;
+                $reservation->payment_status = 'paid';
+            } elseif ($previousStatus === 'completed' && $status !== 'completed'
+                && ($before = \Illuminate\Support\Facades\Cache::pull($autoPaidKey))) {
+                $reservation->total_paid = $before['total_paid'];
+                $reservation->payment_status = $before['payment_status'];
+            }
+
             $reservation->save();
             return true;
         });

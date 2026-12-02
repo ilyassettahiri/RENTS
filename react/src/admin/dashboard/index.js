@@ -305,9 +305,6 @@ function Dashboard() {
     return currentMonthReservations.reduce((acc, curr) => acc + (Number(curr.count) || 0), 0);
   }, [currentMonthReservations]);
 
-  const lastMonthTotalBookings = useMemo(() => {
-    return lastMonthReservations.reduce((acc, curr) => acc + (Number(curr.count) || 0), 0);
-  }, [lastMonthReservations]);
 
   // Compute Daily & Monthly Growth Rate Calculations
   const dailyGrowth = Number(attributes?.dailyRevenueGrowthPercentage || 0);
@@ -316,42 +313,57 @@ function Dashboard() {
   const growth = Number(attributes?.revenueGrowthPercentage || 0);
   const isPositiveGrowth = growth >= 0;
 
-  // Reservation Overview badge: bookings this month vs last month (it used to show the
-  // revenue growth, e.g. "23.2% more" for 13 bookings vs 11, which is +18.2%).
-  const bookingGrowth = lastMonthTotalBookings
-    ? Math.round(((currentMonthTotalBookings - lastMonthTotalBookings) / lastMonthTotalBookings) * 1000) / 10
+  // Compare this month so far with the SAME days of last month. It compared with the whole of
+  // last month, so on 2 December it showed "95.5% less" (1 booking vs 22) every month start.
+  const today = new Date();
+  const dayOfMonth = today.getDate();
+  const dayOf = (item) => Number(String(item?.date || "").slice(8, 10)) || 0;
+  const lastMonthSamePeriod = useMemo(
+    () => lastMonthReservations.filter((r) => dayOf(r) <= dayOfMonth).reduce((acc, r) => acc + (Number(r.count) || 0), 0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lastMonthReservations, dayOfMonth]
+  );
+
+  // Reservation Overview badge: bookings this month so far vs the same days last month
+  const bookingGrowth = lastMonthSamePeriod
+    ? Math.round(((currentMonthTotalBookings - lastMonthSamePeriod) / lastMonthSamePeriod) * 1000) / 10
     : 0;
   const isPositiveBookingGrowth = bookingGrowth >= 0;
 
-  // Process Chart Data
+  // Process Chart Data: one point per day of this month up to today, last month's bookings on the
+  // same day number. The two lists only hold days that had bookings, and last month's values were
+  // matched by position (its 1st booking day under this month's 1st), not by date.
   const chartData = useMemo(() => {
-    const labels = currentMonthReservations.map((item) => {
-      try {
-        return format(new Date(item.date), "dd MMM");
-      } catch (e) {
-        return item.date;
-      }
-    });
-
-    const currentData = currentMonthReservations.map((item) => item.count);
-    const lastData = labels.map((_, index) => lastMonthReservations[index]?.count || 0);
+    const byDay = (list) => {
+      const map = {};
+      list.forEach((r) => {
+        const d = dayOf(r);
+        if (d) map[d] = (map[d] || 0) + (Number(r.count) || 0);
+      });
+      return map;
+    };
+    const cur = byDay(currentMonthReservations);
+    const last = byDay(lastMonthReservations);
+    const days = Array.from({ length: dayOfMonth }, (_, i) => i + 1);
+    const labels = days.map((d) => format(new Date(today.getFullYear(), today.getMonth(), d), "dd MMM"));
 
     return {
-      labels: labels.length ? labels : [format(new Date(), "dd MMM")],
+      labels,
       datasets: [
         {
           label: t("Current Month"),
           color: "info",
-          data: currentData.length ? currentData : [0],
+          data: days.map((d) => cur[d] || 0),
         },
         {
-          label: t("Last Month"),
+          label: t("Same days last month"),
           color: "dark",
-          data: lastData,
+          data: days.map((d) => last[d] || 0),
         },
       ],
     };
-  }, [currentMonthReservations, lastMonthReservations, t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentMonthReservations, lastMonthReservations, dayOfMonth, t]);
 
   if (isLoading) {
     return (
@@ -445,7 +457,7 @@ function Dashboard() {
                 percentage={{
                   color: isPositiveGrowth ? "success" : "error",
                   text: `${growth > 0 ? "+" : ""}${growth}%`,
-                  label: t("vs last month"),
+                  label: t("vs same days last month"),
                 }}
                 icon={{ color: "success", component: "trending_up" }}
                 isPrice={true}
@@ -492,7 +504,7 @@ function Dashboard() {
                     {t("Reservation Overview")}
                   </SoftTypography>
                   {/* only when there is a month to compare with (it said "0% more" for 0 vs 0) */}
-                  {lastMonthTotalBookings > 0 && (
+                  {lastMonthSamePeriod > 0 && (
                   <SoftBox
                     display="flex"
                     alignItems="center"
@@ -515,7 +527,7 @@ function Dashboard() {
                   )}
                 </SoftBox>
                 <SoftTypography variant="caption" color="text" fontWeight="regular">
-                  {t("Daily reservation volume comparing current vs last month")}
+                  {t("Bookings per day this month, compared with the same days last month")}
                 </SoftTypography>
               </SoftBox>
 
@@ -559,10 +571,10 @@ function Dashboard() {
                   <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#344767" }} />
                   <SoftBox display="flex" flexDirection="column">
                     <SoftTypography variant="caption" fontWeight="bold" color="dark" lineHeight={1}>
-                      {lastMonthTotalBookings}
+                      {lastMonthSamePeriod}
                     </SoftTypography>
                     <SoftTypography variant="caption" color="text" fontSize="10px" lineHeight={1} mt={0.3}>
-                      {t("Last Month")}
+                      {t("Same days last month")}
                     </SoftTypography>
                   </SoftBox>
                 </SoftBox>
