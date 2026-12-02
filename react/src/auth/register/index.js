@@ -43,7 +43,7 @@ function Field({ id, label, hint, error, children }) {
 }
 
 function Register() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const authContext = useContext(AuthContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -133,6 +133,36 @@ function Register() {
             </SoftTypography>
             <SoftTypography variant="button" color="text" fontWeight="regular" display="block">
               {t("Rent out your vehicles and activities on rents.ma.")}
+            </SoftTypography>
+          </SoftBox>
+
+          {/* Who can join, before signing up: individuals signed up and were only refused at the
+              document check. Price and free month are on the partners page (set in admin). */}
+          <SoftBox
+            mb={2.5}
+            p={1.5}
+            borderRadius="lg"
+            sx={{ bgcolor: "rgba(23, 193, 232, 0.07)", border: "1px solid rgba(23, 193, 232, 0.25)" }}
+          >
+            {[t("Registered companies only (SARL, SARL AU, SA…)"), t("Your store goes live once our team has checked your company documents")].map((line) => (
+              <SoftBox key={line} display="flex" alignItems="flex-start" gap={1} mb={0.5}>
+                <Icon sx={{ color: "#17c1e8", fontSize: "18px !important", mt: "2px" }}>verified</Icon>
+                <SoftTypography variant="caption" color="dark" fontWeight="medium" lineHeight={1.5}>
+                  {line}
+                </SoftTypography>
+              </SoftBox>
+            ))}
+            <SoftTypography
+              component="a"
+              href={i18n.language === "fr" ? "https://rents.ma/fr/partners" : "https://rents.ma/partners"}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="caption"
+              color="info"
+              fontWeight="bold"
+              sx={{ display: "inline-block", mt: 0.5, ml: "26px" }}
+            >
+              {t("Pricing and how it works")} →
             </SoftTypography>
           </SoftBox>
 

@@ -1401,5 +1401,14 @@
   "Plate / serial no.": "N° d'immatriculation / de série",
   "Fuel and km at pickup": "Carburant et km au départ",
   "Fuel and km at return": "Carburant et km au retour",
-  "Condition of the vehicle (scratches, damage)": "État du véhicule (rayures, dégâts)"
+  "Condition of the vehicle (scratches, damage)": "État du véhicule (rayures, dégâts)",
+  "Registered companies only (SARL, SARL AU, SA…)": "Sociétés immatriculées uniquement (SARL, SARL AU, SA…)",
+  "Your store goes live once our team has checked your company documents": "Votre boutique est publiée après vérification des documents de votre société par notre équipe",
+  "Pricing and how it works": "Tarifs et fonctionnement",
+  "This page could not be loaded.": "Cette page n'a pas pu être chargée.",
+  "Check your connection and try again. If it keeps happening, contact us.": "Vérifiez votre connexion et réessayez. Si le problème continue, contactez-nous.",
+  "Reload": "Recharger",
+  "Back to dashboard": "Retour au tableau de bord",
+  "Hello, a page of the seller dashboard does not load:": "Bonjour, une page de l'espace vendeur ne s'affiche pas :",
+  "Contact us on WhatsApp": "Nous contacter sur WhatsApp"
 }

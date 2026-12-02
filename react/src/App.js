@@ -15,6 +15,7 @@ import Typography from "@mui/material/Typography";
 import theme from "assets/theme";
 import SoftButton from "components/SoftButton";
 import { Toaster } from "sonner";
+import i18n from "i18next";
 
 import listroutes from "routes";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -66,14 +67,40 @@ class PageLoadError extends Component {
     return { failed: true };
   }
 
+  componentDidCatch(error) {
+    // kept in the browser console for support (the screen below replaces the page)
+    console.error("Page error:", error);
+  }
+
+  // In the seller's language, with a way back to the dashboard and to help (it said only
+  // "This page could not be loaded. / Reload", in English).
   render() {
     if (!this.state.failed) return this.props.children;
+    const t = (k) => i18n.t(k);
     return (
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" minHeight="50vh" gap={2}>
-        <Typography variant="h6">This page could not be loaded.</Typography>
-        <SoftButton variant="gradient" color="info" size="small" onClick={() => window.location.reload()}>
-          Reload
-        </SoftButton>
+      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" textAlign="center" minHeight="50vh" gap={1.5} px={2}>
+        <Typography variant="h5" fontWeight="bold">{t("This page could not be loaded.")}</Typography>
+        <Typography variant="body2" color="text.secondary" maxWidth={420}>
+          {t("Check your connection and try again. If it keeps happening, contact us.")}
+        </Typography>
+        <Box display="flex" gap={1} flexWrap="wrap" justifyContent="center" mt={1}>
+          <SoftButton variant="gradient" color="info" size="small" onClick={() => window.location.reload()}>
+            {t("Reload")}
+          </SoftButton>
+          <SoftButton variant="outlined" color="info" size="small" onClick={() => window.location.assign("/dashboard")}>
+            {t("Back to dashboard")}
+          </SoftButton>
+        </Box>
+        <Typography
+          component="a"
+          href={`https://wa.me/212673044836?text=${encodeURIComponent(`${t("Hello, a page of the seller dashboard does not load:")} ${window.location.href}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="button"
+          sx={{ color: "#128c7e", fontWeight: 600, mt: 1 }}
+        >
+          {t("Contact us on WhatsApp")}
+        </Typography>
       </Box>
     );
   }
