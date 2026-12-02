@@ -155,4 +155,25 @@ class StoreVerificationTest extends RentsTestCase
         $this->assertFalse($this->api('GET', 'my-verification', [], $newCompany)->json('data.exempt'));
         $this->api('POST', "admin/stores/{$pending->id}/approve", [], $admin)->assertStatus(422);
     }
+
+    public function test_a_file_that_cannot_be_stored_gives_a_clear_message_and_is_not_recorded(): void
+    {
+        [$seller, $store] = $this->pendingCompany();
+        $broken = \Mockery::mock(\Illuminate\Contracts\Filesystem\Filesystem::class);
+        $broken->shouldReceive('put')->andThrow(new \RuntimeException('storage is down'));
+        Storage::set(StoreVerification::disk(), $broken);
+
+        $this->send('POST', 'my-verification/documents', ['type' => 'rc', 'file' => UploadedFile::fake()->create('rc.pdf', 100, 'application/pdf')], $seller)
+            ->assertStatus(503)
+            ->assertJsonPath('message', 'Your file could not be saved right now. Please try again in a few minutes.');
+        $this->assertSame(0, DB::table('store_documents')->where('onlinestore_id', $store->id)->count());
+    }
+
+    public function test_documents_use_the_private_r2_bucket_when_it_is_set(): void
+    {
+        config(['filesystems.documents_disk' => 'documents']);
+        $this->assertSame('documents', StoreVerification::disk());
+        $this->assertSame('private', config('filesystems.disks.documents.visibility'));
+        $this->assertTrue(config('filesystems.disks.documents.throw'));
+    }
 }

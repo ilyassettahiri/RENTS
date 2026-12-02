@@ -97,7 +97,11 @@ class StoreVerificationController extends Controller
 
         $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension());
         $path = 'private/store-documents/' . $store->id . '/' . $data['type'] . '-' . Str::random(32) . '.' . $ext;
-        Storage::disk(StoreVerification::disk())->put($path, file_get_contents($file->getRealPath()), 'private');
+        // A file that could not be stored is never recorded as uploaded (it showed "Server Error",
+        // or was counted as sent while missing). The company sees a clear message instead.
+        if (!$this->storeFile($path, $file)) {
+            return response()->json(['message' => 'Your file could not be saved right now. Please try again in a few minutes.'], 503);
+        }
 
         $doc = StoreDocument::create([
             'onlinestore_id' => $store->id, 'type' => $data['type'], 'path' => $path,
@@ -185,6 +189,16 @@ class StoreVerificationController extends Controller
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    private function storeFile(string $path, $file): bool
+    {
+        try {
+            return (bool) Storage::disk(StoreVerification::disk())->put($path, file_get_contents($file->getRealPath()), 'private');
+        } catch (\Throwable $e) {
+            Log::error('Store document not saved', ['path' => $path, 'disk' => StoreVerification::disk(), 'error' => $e->getMessage()]);
+            return false;
+        }
     }
 
     private function removeFile(StoreDocument $doc): void

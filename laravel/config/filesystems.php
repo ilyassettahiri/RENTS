@@ -28,9 +28,9 @@ return [
     |
     */
 
-    // Company documents for verification (StoreVerification): stored as private objects, only
-    // streamed through the API to the store's owner and super-admins.
-    'documents_disk' => env('DOCUMENTS_DISK', 'spaces'),
+    // Company documents and payment receipts: the private R2 bucket when it is set (2026-12-02),
+    // else the old shared disk. DOCUMENTS_DISK still overrides.
+    'documents_disk' => env('DOCUMENTS_DISK', env('R2_DOCUMENTS_BUCKET') ? 'documents' : 'spaces'),
 
     'disks' => [
 
@@ -64,15 +64,37 @@ return [
         ],
 
 
+        // Public files (store photos, blog images, profile photos) on cdn.rents.ma. cdn.rents.ma is
+        // a Cloudflare R2 bucket: the R2_* settings are used when present; the DO_SPACES_* ones
+        // were for the old DigitalOcean Space (kept as a fallback). R2 speaks the S3 protocol.
         'spaces' => [
             'driver' => 's3',
-            'key' => env('DO_SPACES_KEY'), // Your Spaces Access Key
-            'secret' => env('DO_SPACES_SECRET'), // Your Spaces Secret Key
-            'region' => env('DO_SPACES_REGION'), // Region (e.g., nyc3)
-            'bucket' => env('DO_SPACES_BUCKET'), // Bucket Name
-            'endpoint' => env('DO_SPACES_ENDPOINT'), // Spaces Endpoint
+            'key' => env('R2_ACCESS_KEY_ID', env('DO_SPACES_KEY')),
+            'secret' => env('R2_SECRET_ACCESS_KEY', env('DO_SPACES_SECRET')),
+            'region' => env('R2_ENDPOINT') ? env('R2_DEFAULT_REGION', 'auto') : env('DO_SPACES_REGION'),
+            'bucket' => env('R2_PUBLIC_BUCKET', env('R2_BUCKET', env('DO_SPACES_BUCKET'))),
+            'endpoint' => env('R2_ENDPOINT', env('DO_SPACES_ENDPOINT')),
+            'use_path_style_endpoint' => (bool) env('R2_ENDPOINT'),
+            'url' => env('R2_URL'), // https://cdn.rents.ma
             'visibility' => 'public', // Files should be public by default
             'throw' => false,
+        ],
+
+        // Company documents (ID card, RC, ICE…) and payment receipts: a PRIVATE R2 bucket, with no
+        // public access or custom domain. R2 ignores per-file "private" settings, so these must
+        // never go to the public cdn.rents.ma bucket. They are only read by the server, which
+        // streams them to the company and to rents.ma admins. Failures throw (logged), so a file
+        // that was not saved is never recorded as uploaded.
+        'documents' => [
+            'driver' => 's3',
+            'key' => env('R2_ACCESS_KEY_ID'),
+            'secret' => env('R2_SECRET_ACCESS_KEY'),
+            'region' => 'auto',
+            'bucket' => env('R2_DOCUMENTS_BUCKET'),
+            'endpoint' => env('R2_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => true,
         ],
 
 

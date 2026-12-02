@@ -69,7 +69,16 @@ class PaymentReceiptController extends Controller
         if ($file) {
             $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension());
             $path = 'private/payment-receipts/' . $store->id . '/' . Str::random(32) . '.' . $ext;
-            Storage::disk(StoreVerification::disk())->put($path, file_get_contents($file->getRealPath()), 'private');
+            // Not saved: say so instead of recording a receipt whose file is missing
+            try {
+                $saved = (bool) Storage::disk(StoreVerification::disk())->put($path, file_get_contents($file->getRealPath()), 'private');
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('Payment receipt not saved', ['path' => $path, 'error' => $e->getMessage()]);
+                $saved = false;
+            }
+            if (!$saved) {
+                return response()->json(['message' => 'Your file could not be saved right now. Please try again in a few minutes.'], 503);
+            }
         }
         $receipt = PaymentReceipt::create([
             'onlinestore_id' => $store->id, 'amount' => $data['amount'], 'months' => $data['months'], 'method' => $data['method'],
