@@ -173,7 +173,8 @@ function Overview() {
             title="Today"
             icon="today"
             value={money(f.today, cur)}
-            compare={change(f.today, f.yesterday)}
+            // No comparison until today has revenue: "-100% vs yesterday" every morning otherwise
+            compare={Number(f.today) > 0 ? change(f.today, f.yesterday) : null}
             compareLabel="vs yesterday"
           />
         </Grid>
@@ -182,8 +183,10 @@ function Overview() {
             title="This month"
             icon="calendar_month"
             value={money(f.this_month, cur)}
-            compare={change(f.this_month, f.last_month)}
-            compareLabel="vs last month"
+            // Compared with the same days of last month when the API sends them; never with the
+            // whole of last month ("-99%" at the start of every month)
+            compare={f.last_month_same_days != null ? change(f.this_month, f.last_month_same_days) : null}
+            compareLabel="vs same days last month"
           />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>

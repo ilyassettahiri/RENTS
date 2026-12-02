@@ -302,8 +302,9 @@ function DetailReservation() {
       </Card>
 
       <Grid container spacing={3}>
-        {/* Left Column: Rental Item & Pricing Breakdown */}
-        <Grid item xs={12} lg={8}>
+        {/* Left Column: Rental Item & Pricing Breakdown. On phones it comes after the renter
+            (call / WhatsApp is what companies need first; it sat under a full month calendar). */}
+        <Grid item xs={12} lg={8} sx={{ order: { xs: 2, lg: 1 } }}>
           <Grid container spacing={3}>
             {/* Listing Details Card */}
             <Grid item xs={12}>
@@ -333,8 +334,10 @@ function DetailReservation() {
             </Grid>
 
             {/* Calendar Block */}
+            {/* Not on phones: a whole screen of month grid for one booking, whose dates are
+                already at the top of the page */}
             {localStatus !== "pending" && (
-              <Grid item xs={12}>
+              <Grid item xs={12} sx={{ display: { xs: "none", md: "block" } }}>
                 <Card sx={{ p: 2 }}>
                   <SoftTypography variant="h6" fontWeight="bold" mb={2}>
                     {t("Booking Timeline")}
@@ -356,8 +359,8 @@ function DetailReservation() {
 
 
 
-        {/* Right Column: Renter Profile */}
-        <Grid item xs={12} lg={4}>
+        {/* Right Column: Renter Profile (first on phones) */}
+        <Grid item xs={12} lg={4} sx={{ order: { xs: 1, lg: 2 } }}>
           <Card sx={{ overflow: "visible", height: "100%" }}>
             <SoftBox p={2} display="flex" justifyContent="space-between" alignItems="center">
               <SoftTypography variant="h6" fontWeight="bold">

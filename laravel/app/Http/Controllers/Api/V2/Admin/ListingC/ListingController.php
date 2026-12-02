@@ -2382,6 +2382,23 @@ class ListingController extends JsonApiController
                 $imagePathsxlarge = array_merge($imagePathsxlarge, [$image->picturesxlarge]);
             }
 
+            // Photo order chosen by the seller (edit page, 2026-12-02): `imageOrder` lists the large
+            // file names, old and newly uploaded, in the wanted order; the first is the cover. Without
+            // it the order stays as before (new photos first, then the kept ones), so a newly added
+            // photo silently became the cover. Names not in the list keep their place at the end.
+            $imageOrder = $request->input('attributes.imageOrder');
+            if (is_array($imageOrder) && count($imagePathslarge)) {
+                $imagePathslarge = array_values($imagePathslarge);
+                $imagePathssmall = array_values($imagePathssmall);
+                $imagePathsxlarge = array_values($imagePathsxlarge);
+                $rank = array_flip(array_values(array_filter($imageOrder, 'is_string')));
+                $positions = array_keys($imagePathslarge);
+                usort($positions, fn ($a, $b) => (($rank[$imagePathslarge[$a]] ?? PHP_INT_MAX) <=> ($rank[$imagePathslarge[$b]] ?? PHP_INT_MAX)) ?: ($a <=> $b));
+                $imagePathslarge = array_map(fn ($i) => $imagePathslarge[$i], $positions);
+                $imagePathssmall = array_map(fn ($i) => $imagePathssmall[$i] ?? null, $positions);
+                $imagePathsxlarge = array_map(fn ($i) => $imagePathsxlarge[$i] ?? null, $positions);
+            }
+
             $url = $listing->url;
 
 

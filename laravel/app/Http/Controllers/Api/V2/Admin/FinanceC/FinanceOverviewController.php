@@ -42,6 +42,11 @@ class FinanceOverviewController extends Controller
         $thisMonth = $sumBetween($now->copy()->startOfMonth(), $now->copy()->endOfMonth());
         $lastMonthStart = $now->copy()->subMonthNoOverflow()->startOfMonth();
         $lastMonth = $sumBetween($lastMonthStart, $lastMonthStart->copy()->endOfMonth());
+        // Same days of last month (1–2 Nov on 2 Dec), for "This month vs last month": comparing two
+        // days with a whole month showed "-99%" at the start of every month (2026-12-02).
+        $sameDayLastMonth = $lastMonthStart->copy()->addDays($now->day - 1)->endOfDay();
+        $lastMonthEnd = $lastMonthStart->copy()->endOfMonth();
+        $lastMonthSameDays = $sumBetween($lastMonthStart, $sameDayLastMonth->greaterThan($lastMonthEnd) ? $lastMonthEnd : $sameDayLastMonth);
         $thisYear = $sumBetween($now->copy()->startOfYear(), $now->copy()->endOfYear());
 
         $allTime = $base()->selectRaw('COUNT(*) as bookings, SUM(' . self::AMOUNT . ') as revenue')->first();
@@ -107,6 +112,7 @@ class FinanceOverviewController extends Controller
                 'yesterday' => round($yesterday, 2),
                 'this_month' => round($thisMonth, 2),
                 'last_month' => round($lastMonth, 2),
+                'last_month_same_days' => round($lastMonthSameDays, 2),
                 'this_year' => round($thisYear, 2),
                 'all_time' => round($revenue, 2),
                 'bookings_all_time' => $bookings,

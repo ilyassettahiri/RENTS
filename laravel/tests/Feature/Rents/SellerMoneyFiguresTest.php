@@ -89,5 +89,23 @@ class SellerMoneyFiguresTest extends RentsTestCase
         $this->assertEquals(200, (float) $attributes['totalRevenueThisMonth']);
         // 200 vs 200 on the same days = 0%, not -96% against the whole of November
         $this->assertEquals(0, (float) $attributes['revenueGrowthPercentage']);
+
+        // Finances page: same days figure next to the whole of last month
+        $finance = $this->api('GET', 'finance-overview', [], $seller)->assertOk()->json('data');
+        $this->assertEquals(200, (float) $finance['this_month']);
+        $this->assertEquals(200, (float) $finance['last_month_same_days']);
+        $this->assertEquals(5200, (float) $finance['last_month']);
+    }
+
+    public function test_same_days_stop_at_the_end_of_a_shorter_last_month(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-03-31 12:00:00'));   // February has 28 days
+        $seller = $this->makeUser('seller');
+        $listing = $this->makeListing($this->makeStore($seller));
+        $this->makeBooking($listing, $this->makeUser('customer'), 'completed', Carbon::parse('2026-02-28 10:00:00'),
+            Carbon::parse('2026-03-01 10:00:00'), ['total' => 300, 'created_at' => Carbon::parse('2026-02-28 10:00:00')]);
+
+        $finance = $this->api('GET', 'finance-overview', [], $seller)->assertOk()->json('data');
+        $this->assertEquals(300, (float) $finance['last_month_same_days']);
     }
 }

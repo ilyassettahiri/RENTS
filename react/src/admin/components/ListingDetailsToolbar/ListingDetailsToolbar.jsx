@@ -66,8 +66,9 @@ export function ListingDetailsToolbar({
         alignItems={{ xs: "flex-start", md: "center" }}
         spacing={2}
       >
-        {/* Navigation & Title Group */}
-        <Stack direction="row" alignItems="center" spacing={2}>
+        {/* Navigation & Title Group. Full width on phones: in the column layout it took the width
+            of the whole title (864px) and the title / date were cut at the card edge, not with "…" */}
+        <Stack direction="row" alignItems="center" spacing={2} sx={{ minWidth: 0, maxWidth: "100%", width: { xs: "100%", md: "auto" } }}>
           <Tooltip title={t("Back to list")}>
             <IconButton
               component={Link}
@@ -157,7 +158,7 @@ export function ListingDetailsToolbar({
               </Tooltip>
             </SoftBox>
 
-            <SoftBox display="flex" alignItems="center" gap={1} mt={0.5}>
+            <SoftBox display="flex" alignItems="center" flexWrap="wrap" columnGap={1} mt={0.5}>
               <SoftTypography variant="caption" color="text" fontWeight="medium">
                 {t("Listing")} #{listingNumber}
               </SoftTypography>

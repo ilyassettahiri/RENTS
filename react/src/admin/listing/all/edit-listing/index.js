@@ -35,7 +35,7 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 // Custom components
 import Pricing from "admin/listing/all/create-listing/components/Pricing";
 import Address from "components/Address"; // Correct import statement
-import CustomFileInput from "admin/listing/all/create-listing/components/EditFileInput";
+import CustomFileInput from "admin/listing/all/create-listing/components/CustomFileInput";
 
 
 import QA from "admin/listing/all/create-listing/components/QA";
@@ -728,12 +728,16 @@ function EditListing() {
   
 
 
-  const [selectedFiles, setSelectedFiles] = useState([]);
+  // All photos in display order (2026-12-02): file names of saved photos and File objects of new
+  // ones. The first is the cover. oldFiles / selectedFiles are derived from it.
+  const [photos, setPhotos] = useState([]);
+  const oldFiles = photos.filter((p) => typeof p === "string");
+  const selectedFiles = photos.filter((p) => p instanceof File);
   const [fileError, setFileError] = useState("");
 
 
 
-  const [oldFiles, setOldFiles] = useState([]);
+
 
 
   const [description, setDescription] = useState({
@@ -1039,84 +1043,45 @@ function EditListing() {
     });
   };
 
-  const handleFilesChange = async (files) => {
-    const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
-    const maxFileSize = 25 * 1024 * 1024; // Limit raw input to 25MB per file (before compression)
-  
-    // Extract old (existingFiles as strings) and new files (updatedSelectedFiles as File objects)
-    const { existingFiles, updatedSelectedFiles } = files; 
-  
-    // Set the old files (which are paths/URLs)
-    setOldFiles(existingFiles); 
-  
-    // Check if both existingFiles and updatedSelectedFiles are empty
-    if ((!existingFiles || existingFiles.length === 0) && (!updatedSelectedFiles || updatedSelectedFiles.length === 0)) {
-      setFileError("Please select at least one image.");
-      setSelectedFiles([]); // Clear new selected files
+  const MAX_PHOTOS = 10;
+
+  // New photos picked in the photo grid: checked, compressed, then added after the others
+  const handleAddPhotos = async (newFiles) => {
+    // Only what the server accepts (jpg, png, webp)
+    const acceptedTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
+    const maxFileSize = 25 * 1024 * 1024; // raw input, before compression
+
+    if (photos.length + newFiles.length > MAX_PHOTOS) {
+      setFileError(t("You can upload a maximum of {{max}} images.", { max: MAX_PHOTOS }));
       return;
     }
-  
-    // Check if there are any new files (updatedSelectedFiles) to validate and compress
-    if (updatedSelectedFiles && updatedSelectedFiles.length > 0) {
-      // 1. First, validate all new files (types and sizes)
-      for (let i = 0; i < updatedSelectedFiles.length; i++) {
-        const file = updatedSelectedFiles[i];
-
-        // Check if file type is acceptable
-        if (!acceptedTypes.includes(file.type)) {
-          setFileError("Only image files (jpg, png, gif, tiff, webp) are allowed.");
-          setSelectedFiles([]); 
-          return;
-        }
-
-        // Check file size (prevent massive files before processing)
-        if (file.size > maxFileSize) {
-          setFileError(`File size must be less than 25MB. "${file.name}" is too large.`);
-          setSelectedFiles([]);
-          return;
-        }
+    for (const file of newFiles) {
+      if (!acceptedTypes.includes(file.type)) {
+        setFileError(t("Unsupported file type. Only JPG, PNG and WEBP photos are allowed."));
+        return;
       }
+      if (file.size > maxFileSize) {
+        setFileError(`File size must be less than 25MB. "${file.name}" is too large.`);
+        return;
+      }
+    }
+    setFileError("");
 
-      // 2. Clear any existing file errors and start compression on new files
-      setFileError("");
-
-      const processedFiles = [];
-      const compressionOptions = {
-        maxSizeMB: 1.5,          // Targets ~1.5MB max per image
-        maxWidthOrHeight: 2048,  // Caps resolution at 2K (perfect for rents.ma listings)
-        useWebWorker: true,      // Compresses in background thread so the UI doesn't lag
-      };
-
-      try {
-        for (let i = 0; i < updatedSelectedFiles.length; i++) {
-          const file = updatedSelectedFiles[i];
-
-          // Compress if file is an image and larger than 1.5MB
-          if (file.type.startsWith('image/') && file.size > 1.5 * 1024 * 1024) {
-            const compressedBlob = await imageCompression(file, compressionOptions);
-
-            // Re-create the File object to keep its original filename
-            const compressedFile = new File([compressedBlob], file.name, {
-              type: file.type,
-              lastModified: Date.now()
-            });
-            processedFiles.push(compressedFile);
-          } else {
-            processedFiles.push(file); // Leave small files untouched
+    const compressionOptions = { maxSizeMB: 1.5, maxWidthOrHeight: 2048, useWebWorker: true };
+    try {
+      const processed = await Promise.all(
+        newFiles.map(async (file) => {
+          if (file.size > 1.5 * 1024 * 1024) {
+            const blob = await imageCompression(file, compressionOptions);
+            return new File([blob], file.name, { type: file.type, lastModified: Date.now() });
           }
-        }
-
-        // Update selected files with the new compressed file instances
-        setSelectedFiles(processedFiles);
-      } catch (error) {
-        console.error("Compression failed in edit view:", error);
-        setFileError("Something went wrong while processing your new images. Please try again.");
-        setSelectedFiles([]);
-      }
-    } else {
-      // If no new files were added (only existing images modified/rearranged), just clear errors
-      setFileError("");
-      setSelectedFiles([]);
+          return file;
+        })
+      );
+      setPhotos((prev) => [...prev, ...processed]);
+    } catch (error) {
+      console.error("Compression failed in edit view:", error);
+      setFileError("Something went wrong while processing your new images. Please try again.");
     }
   };
   
@@ -1261,7 +1226,7 @@ function EditListing() {
         setSelectedStatus(status);
         setInitialStatus(status);
 
-        setOldFiles(images);
+        setPhotos(Array.isArray(images) ? images : []);
         
   
         // Switch statement to handle category-specific data
@@ -2414,6 +2379,13 @@ function EditListing() {
             updatedListing.attributes.thumb = response.thumb; // Assign the thumb value
           
         }
+
+        // Order chosen in the photo grid: saved photos by name, new ones by the name the upload
+        // returned (same order as sent). The server stores the photos in this order; first = cover.
+        let newPhotoIndex = 0;
+        updatedListing.attributes.imageOrder = photos
+          .map((p) => (typeof p === "string" ? p : response?.imagePathslarge?.[newPhotoIndex++]))
+          .filter(Boolean);
         
         
 
@@ -2724,11 +2696,25 @@ function EditListing() {
                               <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
                                 {t("Images")} 
                                 <span style={{ color: "red" }}> * </span>
-                                  (JPG, JPEG, PNG, GIF, WEBP, TIFF. Max size: 6MB)
+                                  (JPG, PNG, WEBP)
                                   
                               </SoftTypography>
                               
-                              <CustomFileInput onFilesChange={handleFilesChange} oldFiles={oldFiles}/>
+                              {/* Same photo grid as "Create listing": saved and new photos together,
+                                  reorder by drag / arrows / star, first = cover photo */}
+                              <CustomFileInput
+                                files={photos}
+                                onAdd={(files) => {
+                                  setDirty(true);
+                                  handleAddPhotos(files);
+                                }}
+                                onChange={(list) => {
+                                  setDirty(true);
+                                  setPhotos(list);
+                                  setFileError(list.length ? "" : t("Please select at least one image file."));
+                                }}
+                                max={MAX_PHOTOS}
+                              />
 
 
                               {fileError && (

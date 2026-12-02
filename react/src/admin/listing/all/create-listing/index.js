@@ -948,7 +948,8 @@ function CreateListing() {
   const MAX_FILES = 10;
 
   const handleFilesChange = async (files) => {
-    const acceptedTypes = ["image/jpeg", "image/png", "image/tiff", "image/jpg", "image/webp", "image/gif"];
+    // Only what the server accepts (jpg, png, webp): GIF and TIFF passed here and failed on submit
+    const acceptedTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
     const maxFileSize = 25 * 1024 * 1024;
 
     if (files.length === 0) {
@@ -966,7 +967,7 @@ function CreateListing() {
       const file = files[i];
 
       if (!acceptedTypes.includes(file.type)) {
-        setFileError(`Unsupported file type. Only jpg, png, gif, tiff, webp are allowed.`);
+        setFileError(t("Unsupported file type. Only JPG, PNG and WEBP photos are allowed."));
         return;
       }
 
@@ -2065,12 +2066,22 @@ function CreateListing() {
                   <SoftTypography component="label" variant="caption" fontWeight="bold" textTransform="capitalize">
                   {t("Images")} 
                     <span style={{ color: "red" }}> * </span>
-                       (JPG, JPEG, PNG, GIF, WEBP, TIFF. Max size: 6MB)
+                       (JPG, PNG, WEBP)
                       
                   </SoftTypography>
 
                   
-                  <CustomFileInput onFilesChange={handleFilesChange} />
+                  {/* Gets only the new photos (checked and compressed here); reorder / remove
+                      replace the list, whose order is the upload order (first = cover photo) */}
+                  <CustomFileInput
+                    files={selectedFiles}
+                    onAdd={handleFilesChange}
+                    onChange={(files) => {
+                      setSelectedFiles(files);
+                      setFileError("");
+                    }}
+                    max={MAX_FILES}
+                  />
 
 
                   {fileError && (

@@ -1218,5 +1218,17 @@
   "Partner account": "Compte partenaire",
   "Same days last month": "Mêmes jours le mois dernier",
   "Bookings per day this month, compared with the same days last month": "Réservations par jour ce mois-ci, comparées aux mêmes jours du mois dernier",
-  "vs same days last month": "vs mêmes jours du mois dernier"
+  "vs same days last month": "vs mêmes jours du mois dernier",
+  "Tap to choose, or drop photos here. Up to {{max}} photos.": "Touchez pour choisir, ou déposez vos photos ici. Jusqu'à {{max}} photos.",
+  "The first photo is the cover on rents.ma. Drag photos to reorder them, or use the arrows and the star.": "La première photo est la photo de couverture sur rents.ma. Faites glisser les photos pour changer l'ordre, ou utilisez les flèches et l'étoile.",
+  "Photo {{n}}": "Photo {{n}}",
+  "Cover photo": "Photo de couverture",
+  "Remove": "Retirer",
+  "Remove photo {{n}}": "Retirer la photo {{n}}",
+  "Move photo {{n}} left": "Déplacer la photo {{n}} vers la gauche",
+  "Move photo {{n}} right": "Déplacer la photo {{n}} vers la droite",
+  "Make cover photo": "Choisir comme photo de couverture",
+  "Make photo {{n}} the cover": "Mettre la photo {{n}} en couverture",
+  "Unsupported file type. Only JPG, PNG and WEBP photos are allowed.": "Format non pris en charge. Seules les photos JPG, PNG et WEBP sont acceptées.",
+  "You can upload a maximum of {{max}} images.": "Vous pouvez ajouter jusqu'à {{max}} photos."
 }
